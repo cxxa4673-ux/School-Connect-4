@@ -1,0 +1,410 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 2,
+  "chapterTitle": "Electrochemistry",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Electrochemistry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Electrochemistry - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vidyut-rasayan (________): rasiyan aur bijli ka sambandh.",
+     "a": "electrochemistry"
+    },
+    {
+     "q": "Table dekhkar batao: Nernst ka sutra kya hai?",
+     "a": "E = E0 - (0.059/n) log Q"
+    },
+    {
+     "q": "Sahi ya galat batao: Snran (corrosion) aur usse bachav - galvanization, painting, cathodic protection.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic)."
+  },
+  {
+   "type": "p",
+   "text": "Faraday ke vidyut-apghanan (electrolysis) ke niyam - dhaara x samay = aavesh."
+  },
+  {
+   "type": "p",
+   "text": "Galvani cell aur elektrode vibhav (electrode potential) ka bhav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Faraday ke ________ (electrolysis) ke niyam - dhaara x samay = aavesh.",
+     "a": "vidyut-apghanan"
+    },
+    {
+     "q": "Sahi ya galat batao: Battery aur fuel cell: dry cell, lead storage, H2-O2 fuel cell.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nernst samikaran: E = E0 - (0.059/n) log Q (298 K par)."
+  },
+  {
+   "type": "p",
+   "text": "EMF (vidyut chalit bal) aur Gibbs urja: delta G = -n F E(cell)."
+  },
+  {
+   "type": "p",
+   "text": "Chaalakta (conductivity) aur molar chaalakta; Kohlrausch ka niyam."
+  },
+  {
+   "type": "p",
+   "text": "Battery aur fuel cell: dry cell, lead storage, H2-O2 fuel cell."
+  },
+  {
+   "type": "p",
+   "text": "Snran (corrosion) aur usse bachav - galvanization, painting, cathodic protection."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Nernst",
+     "E = E0 - (0.059/n) log Q"
+    ],
+    [
+     "Gibbs",
+     "dG = -nFE"
+    ],
+    [
+     "Faraday",
+     "Q = It = nF"
+    ],
+    [
+     "1 F",
+     "96500 C"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nernst samikaran likho.",
+    "EMF aur Gibbs urja ka sambandh?",
+    "Corrosion se kaise bachein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Coin electrolysis",
+   "text": "Namak ke paani me 9 V battery se 2 taar daalo - kya dikhta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "electrochemistry"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vidyut-rasayanik (electrochemical) cell ka parichay",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Galvanic cell: rasayanik urja se vidyut (Daniell cell); electrolytic cell: vidyut se rasayanik abhikriya - dono me electron ke pravah ki disha ulti.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Standard electrode vibhav (potential)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "E^0 se cell ka emf; E^0_cell = E^0_cathode - E^0_anode; SHE (standard hydrogen electrode) ko shunya maana jata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Nernst samikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "E_cell = E^0_cell - (0.059/n) log ([utpad]/[kriya-karak]) 25 C par; isse santulan sthirank (equilibrium constant) nikala jata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gibbs urja aur emf ka sambandh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "DeltaG = -nFE; deltaG rinatmak ho, E dhanatmak ho to abhikriya khud chalti hai - board me siddh karne wala prashn.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Chaalakta (conductivity)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Molar conductivity = k x 1000/M; taapman ke saath badhti hai; kamzoor vidyutapaghati (weak electrolyte) me tanaavan (dilution) par badhti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kohlrausch ka niyam aur upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Anth (limiting) molar chaalakta alag-alag aayan ki chaalakta ka jod hai; isse kamzoor vidyutapaghati ki anth chaalakta nikalti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Faraday ke vidyut-apnayan (electrolysis) ke niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pehla: nikale padarth ka dravyaman aavesh ke samanupati; doosra: same aavesh se saman tulya-dravyaman (equivalent weight) nikalti hai - isse plating ka hisaab.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Vidyut-rasayanik (electrochemical) cell ka parichay, Standard electrode vibhav (potential), Nernst samikaran, Gibbs urja aur emf ka sambandh, Chaalakta (conductivity), Kohlrausch ka niyam aur upyog - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 F kitna coulomb?",
+       "options": [
+        "96500",
+        "1000",
+        "9.65"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nernst samikaran me 298 K par?",
+       "options": [
+        "0.059/n",
+        "n/0.059",
+        "RT"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "dG = ?",
+       "options": [
+        "-nFE",
+        "nFE",
+        "FE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lead storage battery me?",
+       "options": [
+        "H2SO4",
+        "HCl",
+        "NaOH"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Galvanization me?",
+       "options": [
+        "zinc ki parat",
+        "paint",
+        "plastic"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh.\nKaaran (R): DeltaG = -nFE; deltaG rinatmak ho, E dhanatmak ho to abhikriya khud chalti hai - board me siddh karne wala prashn.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic).\nKaaran (R): E_cell = E^0_cell - (0.059/n) log ([utpad]/[kriya-karak]) 25 C par; isse santulan sthirank (equilibrium constant) nikala jata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Faraday ke vidyut-apghanan (electrolysis) ke niyam - dhaara x samay = aavesh.\nKaaran (R): Galvani cell aur elektrode vibhav (electrode potential) ka bhav.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Electrode potential kya hai?",
+       "a": "Electrode par vibhav ka vikas."
+      },
+      {
+       "q": "Fuel cell ka fayda.",
+       "a": "Paryavaran-friendly, high efficiency."
+      },
+      {
+       "q": "Salt bridge ka kaam.",
+       "a": "Ion ka bahav aur circuit pura karna."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "2 A dhaara 30 minute - aavesh q nikaalo.",
+       "a": "Q = 2 x 1800 = 3600 C."
+      },
+      {
+       "q": "E0(cell) = 1.1 V, n = 2 - delta G nikaalo.",
+       "a": "dG = -2 x 96500 x 1.1 = -212 kJ/mol."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kohlrausch ka niyam likho aur ek udaharan do.",
+       "a": "Lambd0 = nu+ Lambd+ + nu- Lambd-."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Electrochemistry",
+       "passage": "Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh. Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"electrochemistry\" shabd ka arth apne shabdon me likho.",
+         "a": "Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Battery aur fuel cell: dry cell, lead storage, H2-O2 fuel cell.",
+         "a": "Battery aur fuel cell: dry cell, lead storage, H2-O2 fuel cell."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Nernst ke liye kya diya gaya hai?",
+         "a": "E = E0 - (0.059/n) log Q"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mobile ki battery charge hone me kya hota hai - 4 line.",
+       "a": "Electrolysis aur ion ka bahav."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Nernst, dG = -nFE aur Faraday ke niyam - board me zaroori."
+  }
+ ]
+}

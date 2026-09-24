@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 10,
+  "chapterTitle": "Walls Tell Stories",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Walls Tell Stories",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Purane kile ki ________ moti hoti thi - dushman ko rokne ke liye.",
+     "a": "deewarein"
+    },
+    {
+     "q": "Table dekhkar batao: Kile ki deewar ka khaas kya hai?",
+     "a": "moti, hamla rokne ke liye"
+    },
+    {
+     "q": "Sahi ya galat batao: Mandir, masjid, girjaghar aur gurudwara - sabki deewarein alag tarah se banti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Deewarein bhi bolti hain! Kile, mahal aur purane ghar sab batate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unme burj aur teer ________ ke liye chhed hote the.",
+     "a": "chhodne"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Purane kile ki deewarein moti hoti thi - dushman ko rokne ke liye. Unme burj aur teer chhodne ke liye chhed hote the."
+  },
+  {
+   "type": "p",
+   "text": "Kuch deewaron par chitra bane hote hain - unse pata chalta hai log kaise rehte the."
+  },
+  {
+   "type": "p",
+   "text": "Mandir, masjid, girjaghar aur gurudwara - sabki deewarein alag tarah se banti hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Deewar",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Kile ki deewar",
+     "moti, hamla rokne ke liye"
+    ],
+    [
+     "Ghar ki deewar",
+     "patli, taangi"
+    ],
+    [
+     "Mandir ki deewar",
+     "chitrakala"
+    ],
+    [
+     "Purana mahal",
+     "patthar ki jaali"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kile ki deewarein moti kyun hoti thi?",
+    "Purani deewarein humein kya batati hain?",
+    "Aaj ke ghar ki deewar kaisi banti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Wall watch",
+   "text": "Apne ghar ya school ki ek deewar dekho. Uska rang, mitti/eent aur nishaan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "deewar (wall)",
+    "kila (fort)",
+    "chitrakala (painting)",
+    "nishaan (mark)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kile ki deewarein ___ hoti thi.",
+       "options": [
+        "moti",
+        "patli",
+        "kachi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Purani deewaron par kya milta hai?",
+       "options": [
+        "chitra",
+        "TV",
+        "dukan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Deewar par chhed-teer kis liye hote the?",
+       "options": [
+        "hamla rokne ke liye",
+        "hawa ke liye",
+        "sajne ke liye"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Purane kilon se humein kya pata chalta hai?",
+       "a": "Log kaise rehte aur ladte the."
+      },
+      {
+       "q": "Ek dharmik sthal ka naam likho jiski deewar sundar hai.",
+       "a": "Kisi bhi mandir/masjid/gurudwara ka naam."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne ilaake ke kisi purane sthal ke baare me 4 line likho.",
+       "a": "Apne shabdon me likho: Purane kile ki deewarein moti hoti thi - dushman ko rokne ke liye. Unme burj aur teer chhodne ke liye chhed hote the. Kuch deewaron par chitra bane hote hain - unse pata chalta hai log kaise rehte the."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Deewarein kitaab hain - unhe dekhkar itihaas padho."
+  }
+ ]
+}

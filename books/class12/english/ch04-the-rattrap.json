@@ -1,0 +1,310 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "The Rattrap",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The Rattrap",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 4"
+  },
+  {
+   "type": "p",
+   "text": "Selma Lagerlof ki kahani - ek pedlar (phiriwala) rattrap (chuhedani) bechta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pedlar duniya ko ek bada ________ samajh ta hai - jaal jisme sab phans jaate hain.",
+     "a": "rattrap"
+    },
+    {
+     "q": "Table dekhkar batao: Pedlar ka khaas kya hai?",
+     "a": "shak wala, badla"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"character aur transformation\" par sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pedlar duniya ko ek bada rattrap samajh ta hai - jaal jisme sab phans jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Wo chor ki tarah sone ke sikke chura leta hai - raat ko galti se zameendar ke ghar."
+  },
+  {
+   "type": "p",
+   "text": "Edla Willmansson (beti) uski izzat karti hai - usse bhai ki tarah."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Edla ________ (beti) uski izzat karti hai - usse bhai ki tarah.",
+     "a": "Willmansson"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: daya, vishwas aur imaandaar hone ka badlav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pedlar ne chori ki baat maani - par Edla ne phir bhi usse rakha."
+  },
+  {
+   "type": "p",
+   "text": "Ant me pedlar ne sone ki sikke wapas kar diye - imaandaari ki jeet."
+  },
+  {
+   "type": "p",
+   "text": "Edla ka vishwas pedlar ko achha insaan bana deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: daya, vishwas aur imaandaar hone ka badlav."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"character aur transformation\" par sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Pedlar",
+     "shak wala, badla"
+    ],
+    [
+     "Edla",
+     "dayalu"
+    ],
+    [
+     "Firon (father)",
+     "sakht"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pedlar duniya ko kya samajhta hai?",
+    "Edla ne kya kiya?",
+    "Ant kaisa hua?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trust test",
+   "text": "Kisi dost ko chhoti zimmedari do - 5 line likho, kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the rattrap"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "Selma Lagerlof",
+        "Daudet",
+        "Anees Jung"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pedlar kya bechta hai?",
+       "options": [
+        "rattrap",
+        "joote",
+        "kapde"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sikka kaun chura leta hai?",
+       "options": [
+        "pedlar",
+        "Edla",
+        "father"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Edla ne usse kya kaha?",
+       "options": [
+        "bhai",
+        "naukar",
+        "chor"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ant me pedlar ne kya kiya?",
+       "options": [
+        "sikka wapas",
+        "bhaag gaya",
+        "jhooth bola"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Selma Lagerlof ki kahani - ek pedlar (phiriwala) rattrap (chuhedani) bechta hai.\nKaaran (R): Board me \"character aur transformation\" par sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pedlar duniya ko ek bada rattrap samajh ta hai - jaal jisme sab phans jaate hain.\nKaaran (R): Vishay: daya, vishwas aur imaandaar hone ka badlav.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Edla Willmansson (beti) uski izzat karti hai - usse bhai ki tarah.\nKaaran (R): Pedlar ne chori ki baat maani - par Edla ne phir bhi usse rakha.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Rattrap\" ka pratik (symbol) kya hai?",
+       "a": "Duniya ka jaal - tras aur faisle."
+      },
+      {
+       "q": "Edla ka charitran likho.",
+       "a": "Pyaar, vishwas aur samman."
+      },
+      {
+       "q": "Pedlar ne kyun wapas kiya?",
+       "a": "Vishwas ne usse badal diya."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Pedlar ka badlav kaise hua - 100 shabd me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "\"Daya se sudhar\" - kahani se sabit karo.",
+       "a": "Edla ka vyavhaar."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Rattrap",
+       "passage": "Selma Lagerlof ki kahani - ek pedlar (phiriwala) rattrap (chuhedani) bechta hai. Pedlar duniya ko ek bada rattrap samajh ta hai - jaal jisme sab phans jaate hain.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"character aur transformation\" par sawaal.",
+         "a": "Board me \"character aur transformation\" par sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Pedlar ke liye kya diya gaya hai?",
+         "a": "shak wala, badla"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kisi ko dusre mauka dene ka anubhav likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pedlar ka transformation aur Edla ki bhumika - 5 mark me poochha jaata hai."
+  }
+ ]
+}

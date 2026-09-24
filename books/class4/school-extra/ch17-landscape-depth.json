@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 17,
+  "chapterTitle": "Landscape with Depth",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Landscape with Depth",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Landscape with Depth (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Dur ki cheezein chhoti, paas ki badi dikhti hain."
+  },
+  {
+   "type": "p",
+   "text": "Kshitij rekha se zameen aur aakash alag."
+  },
+  {
+   "type": "p",
+   "text": "Paas ke rang gehre, door ke halke (aerial view)."
+  },
+  {
+   "type": "p",
+   "text": "Pehle background, phir middle, aant me foreground."
+  },
+  {
+   "type": "p",
+   "text": "Sabra rakho - layer par layer banao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Layer",
+    "Kya"
+   ],
+   "rows": [
+    [
+     "Background",
+     "aakash, pahad"
+    ],
+    [
+     "Middle",
+     "ped"
+    ],
+    [
+     "Foreground",
+     "ghaas, phool"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Door ki cheezein kaisi dikhti hain?",
+    "Layer kaise banaege?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Depth art",
+   "text": "Ek landscape 3 layers me banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "landscape",
+    "depth",
+    "kshitij",
+    "layer"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Landscape with Depth ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Dur ki cheezein chhoti, paas ki badi dikhti hain",
+        "Ye baat paath me nahi aati",
+        "Iska Landscape with Depth se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Landscape with Depth ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Kshitij rekha se zameen aur aakash alag",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Landscape with Depth ke bare me ek line likho.",
+       "a": "Dur ki cheezein chhoti, paas ki badi dikhti hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: landscape"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Landscape with Depth par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 13,
+  "chapterTitle": "Oscillations",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Oscillations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Oscillations - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Dolan (oscillation) - bar-bar aage-peeche gati, ek samay (period T) me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aavart gati (simple harmonic motion, SHM): tvaran a = -omega^2 x - bal visthapan ke ________ aur ulta.",
+     "a": "samanupati"
+    },
+    {
+     "q": "Table dekhkar batao: Spring ka aavart kaal t kya hai?",
+     "a": "2 pi sqrt(m/k)"
+    },
+    {
+     "q": "Sahi ya galat batao: Practical: ghadi (pendulum), sarangi ki taar, jhoola, aur dam ke paani ke dolan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aavart kaal (period) T, aavritti (frequency) f = 1/T; konik aavritti omega = 2 pi f."
+  },
+  {
+   "type": "p",
+   "text": "Aavart gati (simple harmonic motion, SHM): tvaran a = -omega^2 x - bal visthapan ke samanupati aur ulta."
+  },
+  {
+   "type": "p",
+   "text": "SHM ke samikaran: x = A sin(omega t + phi); v = A omega cos(...); a = -A omega^2 sin(...)."
+  },
+  {
+   "type": "p",
+   "text": "Visthapan (velocity) adhiktam kendra par, tvaran adhiktam sira (extreme) par."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (velocity) adhiktam kendra par, tvaran adhiktam sira (extreme) par.",
+     "a": "Visthapan"
+    },
+    {
+     "q": "Sahi ya galat batao: Ainakee (free) dolan, awamandit (damped) dolan (aayam kam hoti), aur majboor (forced) dolan (resonance).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Spring ka dolan: T = 2 pi sqrt(m/k)."
+  },
+  {
+   "type": "p",
+   "text": "Pendulum ka dolan: T = 2 pi sqrt(L/g) - chhote kone ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Urja: kul urja = (1/2) k A^2 - sthir; KE aur PE ke beech badalti hai."
+  },
+  {
+   "type": "p",
+   "text": "Ainakee (free) dolan, awamandit (damped) dolan (aayam kam hoti), aur majboor (forced) dolan (resonance)."
+  },
+  {
+   "type": "p",
+   "text": "Practical: ghadi (pendulum), sarangi ki taar, jhoola, aur dam ke paani ke dolan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vastu",
+    "Aavart kaal T"
+   ],
+   "rows": [
+    [
+     "Spring",
+     "2 pi sqrt(m/k)"
+    ],
+    [
+     "Pendulum",
+     "2 pi sqrt(L/g)"
+    ],
+    [
+     "SHM (any)",
+     "2 pi / omega"
+    ]
+   ],
+   "widths": [
+    170,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "SHM ki paribhasha likho.",
+    "Pendulum ka T kis par nirbhar?",
+    "Urja sanrakshan kaise hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pendulum home lab",
+   "text": "Ek dhaage par sikka bandho, 20 dolan ka samay naapo, T nikaalo aur L badal kar dekho. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "oscillations"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aavart gati (periodic motion) aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Aavart gati = nishchit samay me dohrai; saral aavart me dohrai ka path wahi, aavart gati me kuch bhi (chakra bhi).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Saral aavart gati (SHM)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bal visthapan ke samanupati aur vipreet: F = -kx; samikaran y = A sin(omega t + phi), omega = sqrt(k/m).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "SHM me urja",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "KE = (1/2)m omega^2 (A^2 - y^2), PE = (1/2)m omega^2 y^2; kul urja (1/2)m omega^2 A^2 - kendra par KE adhiktam.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pendulam (simple pendulum)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chhote kone ke liye T = 2 pi sqrt(l/g) - lambai aur g par nirbhar, dravyaman par nahi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Spring ka dolan (oscillation)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "T = 2 pi sqrt(m/k); spring ke sanyojan me shreni me 1/k = 1/k1 + 1/k2, samantar me k = k1 + k2.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Avmanda (damped) aur pratidhvani (resonance)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Avmanda me amplitude dhire-dhire ghatta hai (urja ushma me jaati hai); resonance jab driving aavartti natural aavartti ke barabar ho - pul aur building ke prashn.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Aavart gati (periodic motion) aur uske prakar, Saral aavart gati (SHM), SHM me urja, Pendulam (simple pendulum), Spring ka dolan (oscillation), Avmanda (damped) aur pratidhvani (resonance) - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "SHM me tvaran?",
+       "options": [
+        "-omega^2 x",
+        "omega x",
+        "g"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pendulum ka T?",
+       "options": [
+        "2 pi sqrt(L/g)",
+        "2 pi sqrt(m/k)",
+        "2 pi L"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adhiktam chaal kahan?",
+       "options": [
+        "kendra",
+        "sira",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "f aur T ka sambandh?",
+       "options": [
+        "f = 1/T",
+        "f = T",
+        "f = 2T"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Damped dolan me kya?",
+       "options": [
+        "aayam kam",
+        "aayam badh",
+        "sthir"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Dolan (oscillation) - bar-bar aage-peeche gati, ek samay (period T) me.\nKaaran (R): Chhote kone ke liye T = 2 pi sqrt(l/g) - lambai aur g par nirbhar, dravyaman par nahi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Aavart kaal (period) T, aavritti (frequency) f = 1/T; konik aavritti omega = 2 pi f.\nKaaran (R): Practical: ghadi (pendulum), sarangi ki taar, jhoola, aur dam ke paani ke dolan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Aavart gati (simple harmonic motion, SHM): tvaran a = -omega^2 x - bal visthapan ke samanupati aur ulta.\nKaaran (R): Visthapan (velocity) adhiktam kendra par, tvaran adhiktam sira (extreme) par.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kul urja ka sutra likho.",
+       "a": "(1/2) k A^2."
+      },
+      {
+       "q": "Dolan ka prayog likho.",
+       "a": "Ghadi ka pendulum."
+      },
+      {
+       "q": "Resonance kya hai?",
+       "a": "Majboor aavritti svabhavik ke barabar hone par aayam badhna."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Ek spring (k = 200 N/m) me 0.5 kg ka bhare latak hai - T nikaalo.",
+       "a": "T = 2 pi sqrt(0.5/200) = 2 pi x 0.05 = 0.314 s."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "SHM me visthapan, chaal aur tvaran ke graaf banao.",
+       "a": "Apne shabdon me likho: Dolan (oscillation) - bar-bar aage-peeche gati, ek samay (period T) me. Aavart kaal (period) T, aavritti (frequency) f = 1/T; konik aavritti omega = 2 pi f."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Oscillations",
+       "passage": "Dolan (oscillation) - bar-bar aage-peeche gati, ek samay (period T) me. Aavart kaal (period) T, aavritti (frequency) f = 1/T; konik aavritti omega = 2 pi f.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Ainakee (free) dolan, awamandit (damped) dolan (aayam kam hoti), aur majboor (forced) dola",
+         "a": "Ainakee (free) dolan, awamandit (damped) dolan (aayam kam hoti), aur majboor (forced) dolan (resonance)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Spring ke liye kya diya gaya hai?",
+         "a": "2 pi sqrt(m/k)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Jhoola dheere-dheere kyun rukta hai - 3 line.",
+       "a": "Hawa aur ragad se awamandit (damping)."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: SHM ke teen samikaran + spring/pendulum ka T - sabse zaroori."
+  }
+ ]
+}

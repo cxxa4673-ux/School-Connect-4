@@ -1,0 +1,295 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 8,
+  "chapterTitle": "Water Resources",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Water Resources",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "p",
+   "text": "Paani jeevan hai - kheti, peene aur udyog ke liye zaroori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat me paani ke srot: nadi, jhilein, ________ jal (ground water) aur barish.",
+     "a": "bhoomigat"
+    },
+    {
+     "q": "Table dekhkar batao: Nadi ka udaharan kya hai?",
+     "a": "Ganga, Godavari"
+    },
+    {
+     "q": "Sahi ya galat batao: Rajasthan me \"tankas\" aur \"khadin\" jaise purane tarike aaj bhi kaam aate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharat me paani ke srot: nadi, jhilein, bhoomigat jal (ground water) aur barish."
+  },
+  {
+   "type": "p",
+   "text": "Multipurpose projects: Bhakra Nangal, Hirakud, Damodar Valley - bijli, sinchai aur flood control."
+  },
+  {
+   "type": "p",
+   "text": "Dam ke nuksaan bhi hote hain - visthapan (displacement), mitti ksharan aur nadi kae poora nahi rehna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ projects: Bhakra Nangal, Hirakud, Damodar Valley - bijli, sinchai aur flood control.",
+     "a": "Multipurpose"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me bhoomigat jal (ground water) tez ghat raha hai - borewell ke karan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jal sanchay (rainwater harvesting): chhat ka paani, talab, gaddhe, aur kuan recharge."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me bhoomigat jal (ground water) tez ghat raha hai - borewell ke karan."
+  },
+  {
+   "type": "p",
+   "text": "Rajasthan me \"tankas\" aur \"khadin\" jaise purane tarike aaj bhi kaam aate hain."
+  },
+  {
+   "type": "p",
+   "text": "Paani bachana har nagrik ki zimmedari hai - brush karte waqt tap band, leak theek karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Srot",
+    "Udaharan",
+    "Upyog"
+   ],
+   "rows": [
+    [
+     "Nadi",
+     "Ganga, Godavari",
+     "sinchai, peena"
+    ],
+    [
+     "Talab",
+     "Rajasthan",
+     "sanchay"
+    ],
+    [
+     "Barish",
+     "chhat jal",
+     "recharge"
+    ]
+   ],
+   "widths": [
+    130,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Multipurpose project ke 3 fayde likho.",
+    "Dam ke 2 nuksaan likho.",
+    "Jal sanchay ke 2 tarike likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water audit",
+   "text": "Ek din me ghar me kitna paani kharch hota hai? Anuman lagao (balti gino) aur bachane ke 5 tarike likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jal sanchay",
+    "multipurpose project",
+    "bhoomigat jal",
+    "sinchai"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bhakra Nangal kis nadi par?",
+       "options": [
+        "Sutlej",
+        "Ganga",
+        "Yamuna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tanka kahan use hota hai?",
+       "options": [
+        "Rajasthan",
+        "Kerala",
+        "Punjab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ground water kis se ghatta hai?",
+       "options": [
+        "borewell",
+        "barish",
+        "nadi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jal sanchay ka fayda?",
+       "options": [
+        "paani bacha",
+        "paani ghatta",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Jal sanchay (rainwater harvesting): chhat ka paani, talab, gaddhe, aur kuan recharge.\nKaaran (R): Bharat me bhoomigat jal (ground water) tez ghat raha hai - borewell ke karan.",
+       "a": "a - Paath kehta hai: Bharat me bhoomigat jal (ground water) tez ghat raha hai - borewell ke karan.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Paani jeevan hai - kheti, peene aur udyog ke liye zaroori.\nKaaran (R): Rajasthan me \"tankas\" aur \"khadin\" jaise purane tarike aaj bhi kaam aate hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat me paani ke srot: nadi, jhilein, bhoomigat jal (ground water) aur barish.\nKaaran (R): Multipurpose projects: Bhakra Nangal, Hirakud, Damodar Valley - bijli, sinchai aur flood control.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Sinchai kyun zaroori hai?",
+       "a": "Fasal ke liye paani."
+      },
+      {
+       "q": "Ek purana jal sanchay tarika likho.",
+       "a": "Tanka, khadin, ya ohran."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Multipurpose project ke fayde aur nuksaan likho (5 line).",
+       "a": "Bijli-sinchai-flood control; visthapan, mitti ksharan."
+      },
+      {
+       "q": "Jal sanrakshan ke 5 tarike likho.",
+       "a": "Chhat jal, talab, drip sinchai, leak theek, reuse."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Water Resources",
+       "passage": "Paani jeevan hai - kheti, peene aur udyog ke liye zaroori. Bharat me paani ke srot: nadi, jhilein, bhoomigat jal (ground water) aur barish.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"bhoomigat jal\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Paani jeevan hai - kheti, peene aur udyog ke liye zaroori."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Rajasthan me \"tankas\" aur \"khadin\" jaise purane tarike aaj bhi kaam aate hain.",
+         "a": "Rajasthan me \"tankas\" aur \"khadin\" jaise purane tarike aaj bhi kaam aate hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Nadi ke liye kya diya gaya hai?",
+         "a": "Ganga, Godavari"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dam ke fayde-nuksaan wala sawaal board me aam hai."
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Science",
+  "chapterNo": 3,
+  "chapterTitle": "Electricity: Circuits and their Components",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Electricity: Circuits and their Components",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bijli ka rasta - circuit banate hain!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Cell ka ________ (+) aur rin-atmak (-) sira hota hai.",
+     "a": "dhan-atmak"
+    },
+    {
+     "q": "Table dekhkar batao: Cell ka kaam kya hai?",
+     "a": "bijli deta hai"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghar me sambandh (series) aur samantar (parallel) jod ka farak hota hai - ghar me parallel jod hota hai taaki ek kharab ho to doosra chale.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bijli ke liye cell (battery), taar, switch aur bulb chahiye - inhe jodne par bandh paripath (circuit) banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Paripath bandh ho to bijli behti hai; khula ho to nahi. Switch isi liye lagta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bijli ke conductor: copper, ________ - inme bijli behti hai.",
+     "a": "aluminium"
+    },
+    {
+     "q": "Sahi ya galat batao: Insulator: plastic, lakdi - inme nahi behti (safety ke liye).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bijli ka behta hai - ise dhara (current) kehte hain. Cell ka dhan-atmak (+) aur rin-atmak (-) sira hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Bijli ke conductor: copper, aluminium - inme bijli behti hai. Insulator: plastic, lakdi - inme nahi behti (safety ke liye)."
+  },
+  {
+   "type": "p",
+   "text": "Ghar me sambandh (series) aur samantar (parallel) jod ka farak hota hai - ghar me parallel jod hota hai taaki ek kharab ho to doosra chale."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Cell",
+     "bijli deta hai"
+    ],
+    [
+     "Taar",
+     "bijli le jaata hai"
+    ],
+    [
+     "Switch",
+     "paripath khole/band kare"
+    ],
+    [
+     "Bulb",
+     "bijli se roshni"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bandh paripath me kya hota hai?",
+    "Conductor aur insulator me kya farak hai?",
+    "Ghar me parallel jod kyun lagta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make a circuit",
+   "text": "Ek cell, 2 taar, bulb aur switch se circuit banao. Switch daba kar dekho - bulb jalega. Diagram banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paripath (circuit)",
+    "dhara (current)",
+    "conductor",
+    "insulator"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bijli ke achhe conductor kaun?",
+       "options": [
+        "copper",
+        "plastic",
+        "lakdi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Switch ka kaam?",
+       "options": [
+        "circuit band-khol",
+        "bijli banana",
+        "roshni dena"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghar me kaun sa jod hota hai?",
+       "options": [
+        "parallel",
+        "series",
+        "koi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do insulator ke naam likho.",
+       "a": "Plastic, lakdi."
+      },
+      {
+       "q": "Cell ke kitne sire hote hain aur kya kehte hain?",
+       "a": "Do - dhan (+) aur rin (-)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek circuit ka diagram banao aur likho bulb kab jalega.",
+       "a": "Bulb ka arth: bijli se roshni."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bijli se khelo mat - taar, paani aur chhu na - ye khatarnak hai."
+  }
+ ]
+}

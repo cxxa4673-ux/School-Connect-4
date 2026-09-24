@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 6,
+  "chapterTitle": "Internet and Email",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Internet and Email",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Internet and Email (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Internet duniya ka jaal hai - jaankari ka sagar."
+  },
+  {
+   "type": "p",
+   "text": "Browser se website kholte hain."
+  },
+  {
+   "type": "p",
+   "text": "URL - website ka pata (www.kahan.com)."
+  },
+  {
+   "type": "p",
+   "text": "Email se patra bhejte hain - To, Subject, Body."
+  },
+  {
+   "type": "p",
+   "text": "Netiquettes - online vyavhaar ke niyam."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Browser",
+     "website kholne wala"
+    ],
+    [
+     "URL",
+     "website ka pata"
+    ],
+    [
+     "Email",
+     "internet patra"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "URL kya hai?",
+    "Netiquette kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Safe browsing",
+   "text": "Bado ke saath ek website dekho aur uski jaankari likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "internet",
+    "browser",
+    "url",
+    "email"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Internet and Email ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Internet duniya ka jaal hai - jaankari ka sagar",
+        "Ye baat paath me nahi aati",
+        "Iska Internet and Email se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Internet and Email ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Browser se website kholte hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Internet and Email ke bare me ek line likho.",
+       "a": "Internet duniya ka jaal hai - jaankari ka sagar"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: internet"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Internet and Email par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 15,
+  "chapterTitle": "Bharat (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Bharat (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bharat (Kavita) - kavita | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________, Ganga, samudra, registan - sab Bharat me.",
+     "a": "Himalaya"
+    },
+    {
+     "q": "Table dekhkar batao: Himalaya ka vishesta kya hai?",
+     "a": "sabse uncha pahad"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: desh prem, vividhata aur ekta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki sundarta aur vividhata (diversity)."
+  },
+  {
+   "type": "p",
+   "text": "Himalaya, Ganga, samudra, registan - sab Bharat me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sabhi Bharatiya ________ - ekta.",
+     "a": "bhai-behen"
+    },
+    {
+     "q": "Sahi ya galat batao: Anek bhasha, tyohaar aur khaan-paan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Anek bhasha, tyohaar aur khaan-paan."
+  },
+  {
+   "type": "p",
+   "text": "Sabhi Bharatiya bhai-behen - ekta."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: desh prem, vividhata aur ekta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthaan",
+    "Vishesta"
+   ],
+   "rows": [
+    [
+     "Himalaya",
+     "sabse uncha pahad"
+    ],
+    [
+     "Ganga",
+     "pavitra nadi"
+    ],
+    [
+     "Thar",
+     "registan"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bharat me kya-kya hai?",
+    "Ekta kaise dikhti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "India map",
+   "text": "Bharat ka naksha banao aur rashtrapati ke sthaan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bharat",
+    "himalaya",
+    "ganga",
+    "ekta"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Himalaya kaisa hai?",
+       "options": [
+        "sabse uncha",
+        "chhota",
+        "samudra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me kitni bhashayein?",
+       "options": [
+        "anek",
+        "ek",
+        "do"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek rashtra-prateek likho.",
+       "a": "Tiranga."
+      },
+      {
+       "q": "Ek tyohaar ka naam likho.",
+       "a": "Diwali, Holi, Id."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bharat ki sundarta par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Ekta par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bharat ka naksha banao aur 3 sthaan likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ko bhaav ke saath padho."
+  }
+ ]
+}

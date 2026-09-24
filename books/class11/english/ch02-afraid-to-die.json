@@ -1,0 +1,306 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "We're Not Afraid to Die... if We Can All Be Together",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "We're Not Afraid to Die... if We Can All Be Together",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 2"
+  },
+  {
+   "type": "p",
+   "text": "Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage) par the."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Lekhak Gordon Cook apne ________ ke saath samudri yatra (sea voyage) par the.",
+     "a": "parivar"
+    },
+    {
+     "q": "Table dekhkar batao: Toofan ka yogdan kya hai?",
+     "a": "pariksha"
+    },
+    {
+     "q": "Sahi ya galat batao: Optimism aur courage ki misaal - board me \"adventure and courage\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya."
+  },
+  {
+   "type": "p",
+   "text": "Lekhak ki biwi aur bachche bhi sahsi rahe - \"hum saath hain to darr nahi\"."
+  },
+  {
+   "type": "p",
+   "text": "Naveek (navigator) Larry aur engineer Herb ne jahaaz ko bachaya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Raste me toofan aaya - lehar ne ________ ko takkar maari aur paani andar aa gaya.",
+     "a": "jahaaz"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani batati hai - himmat, teamwork aur parivar ka pyaar sabse bada hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bachche Sue aur Jonathan ne bhi madad ki - bachche kuchh nahi darr te the."
+  },
+  {
+   "type": "p",
+   "text": "Aakhir me Woollard island mila - zameen dekh kar sab ro pade."
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - himmat, teamwork aur parivar ka pyaar sabse bada hai."
+  },
+  {
+   "type": "p",
+   "text": "Optimism aur courage ki misaal - board me \"adventure and courage\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaarak",
+    "Yogdan"
+   ],
+   "rows": [
+    [
+     "Toofan",
+     "pariksha"
+    ],
+    [
+     "Parivar",
+     "himmat"
+    ],
+    [
+     "Team",
+     "jaan bachai"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Toofan kab aaya?",
+    "Bachchon ne kya kaha?",
+    "Kahani ka mool bhav kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Team task",
+   "text": "Ghar me kisi kaam (safai/painting) me sabko saath lagao - 5 line likho ki teamwork kaise rahi."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "we're not afraid to die... if we can all be together"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak ka naam?",
+       "options": [
+        "Gordon Cook",
+        "Khushwant Singh",
+        "Ruskin Bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jahaaz ko kya takkar maari?",
+       "options": [
+        "lehar",
+        "pahad",
+        "machhli"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachchon ke naam?",
+       "options": [
+        "Sue aur Jonathan",
+        "Anne aur Jim",
+        "Larry aur Herb"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaunsa island mila?",
+       "options": [
+        "Woollard",
+        "Andaman",
+        "Lakshadweep"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka bhav?",
+       "options": [
+        "himmat aur teamwork",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage) par the.\nKaaran (R): Optimism aur courage ki misaal - board me \"adventure and courage\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya.\nKaaran (R): Kahani batati hai - himmat, teamwork aur parivar ka pyaar sabse bada hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Lekhak ki biwi aur bachche bhi sahsi rahe - \"hum saath hain to darr nahi\".\nKaaran (R): Naveek (navigator) Larry aur engineer Herb ne jahaaz ko bachaya.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Lekhak ka sapna kya tha?",
+       "a": "Apne parivar ke saath samudri yatra."
+      },
+      {
+       "q": "\"We are not afraid to die\" ka matlab?",
+       "a": "Maut se darr nahi jab sab saath hain."
+      },
+      {
+       "q": "Bachchon ne himmat kaise dikhayi?",
+       "a": "Darte nahi the, madad karte rahe."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Toofan ke samay ki ghatna 100 shabdon me likho.",
+       "a": "Toofan ka arth: pariksha."
+      },
+      {
+       "q": "Teamwork ka mahatva is kahani se samjhao.",
+       "a": "Larry, Herb, parivar - sab mile."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: We're Not Afraid to Die... if We Can All Be Together",
+       "passage": "Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage) par the. Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Optimism aur courage ki misaal - board me \"adventure and courage\" ka sawaal.",
+         "a": "Optimism aur courage ki misaal - board me \"adventure and courage\" ka sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Toofan ke liye kya diya gaya hai?",
+         "a": "pariksha"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek adventure trip ka plan banao (5 line) - kya seekhoge?",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: parivar ki himmat aur teamwork - 3-5 mark ke answer me likho."
+  }
+ ]
+}

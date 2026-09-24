@@ -1,0 +1,160 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 2,
+  "chapterTitle": "A Snake Charmer's Story",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "A Snake Charmer's Story",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ log saanp pakadte the, unhe palkar dikhate the aur been bajate the.",
+     "a": "Kalbeliya"
+    },
+    {
+     "q": "Sahi ya galat batao: Ab kanoon kehta hai ki jungle se saanp pakadna mana hai, isliye kalbeliya log doosre kaam karte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Been bajaa kar saanp naachta tha - par asli sach kya hai?"
+  },
+  {
+   "type": "p",
+   "text": "Kalbeliya log saanp pakadte the, unhe palkar dikhate the aur been bajate the."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ asli me been ki awaaz nahi sunta - uske paas bahar wale kaan nahi hote.",
+     "a": "Saanp"
+    },
+    {
+     "q": "Sahi ya galat batao: Saanp apni skin chhodkar badhta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Saanp asli me been ki awaaz nahi sunta - uske paas bahar wale kaan nahi hote."
+  },
+  {
+   "type": "p",
+   "text": "Wo been aur haath ki hilchal dekhkar hilta hai. Saanp apni skin chhodkar badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Ab kanoon kehta hai ki jungle se saanp pakadna mana hai, isliye kalbeliya log doosre kaam karte hain."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Saanp been ki awaaz sunta hai?",
+    "Kalbeliya log kya karte the?",
+    "Saanp pakadna ab kyun rok diya gaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Snake facts",
+   "text": "Saanp ke baare me 5 sach aur 5 galat baatein (jo log kehte hain) likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "saanp (snake)",
+    "zeher (poison)",
+    "jungle",
+    "kanoon (law)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Saanp ke bahar wale kaan hote hain?",
+       "options": [
+        "nahi",
+        "haan",
+        "sirf ek"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Saanp kitni baar skin chhodta hai?",
+       "options": [
+        "kayi baar",
+        "kabhi nahi",
+        "sirf ek"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ab jungle se saanp pakadna ___",
+       "options": [
+        "mana hai",
+        "free hai",
+        "majboori hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Saanp kis cheez se hilta hai?",
+       "a": "Beeen aur haath ki hilchal dekh kar."
+      },
+      {
+       "q": "Kalbeliya log saanp kahan rakhte the?",
+       "a": "Tokri (basket) me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Saanp ko dekh kar kya karna chahiye? 4 line likho.",
+       "a": "Door raho, halla mat karo, bade ko bulao."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Janwar ko tang karna kanoon bhi mana karta hai."
+  }
+ ]
+}

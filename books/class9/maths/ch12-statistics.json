@@ -1,0 +1,292 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Statistics: Collect, Organise and Interpret",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Statistics: Collect, Organise and Interpret",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Data ko samajhna - madhya, madhyak aur bahulak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aankde (data) ko table me lagana hi ________ kadam hai.",
+     "a": "pratham"
+    },
+    {
+     "q": "histogram kya hai? Apne shabdon me likho.",
+     "a": "Bar graph aur histogram se tulna aasan hoti hai."
+    },
+    {
+     "q": "Table dekhkar batao: Mean ka sutra kya hai?",
+     "a": "jod / ginti"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aankde (data) ko table me lagana hi pratham kadam hai."
+  },
+  {
+   "type": "p",
+   "text": "Madhya (mean) = sab observation ka jod / total sankhya."
+  },
+  {
+   "type": "p",
+   "text": "Madhyak (median) = kram me lagane par beech ka moolya (even ginti me do beech wale ka ausat)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Madhya (________) = sab observation ka jod / total sankhya.",
+     "a": "mean"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: cricket average, mausam ka record, class ke marks ka vishleshan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bahulak (mode) = sabse zyada baar aane wala moolya."
+  },
+  {
+   "type": "p",
+   "text": "Bar graph aur histogram se tulna aasan hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Range = adhiktam - nyuntam (spread ka pata)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: cricket average, mausam ka record, class ke marks ka vishleshan."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Data: 4, 6, 8, 6, 10 - mean, median, mode nikaalo.",
+   "text": "Mean = 34/5 = 6.8; kram: 4,6,6,8,10 -> median = 6; mode = 6 (do baar aaya)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Naap",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Mean",
+     "jod / ginti"
+    ],
+    [
+     "Median",
+     "kram ka beech"
+    ],
+    [
+     "Mode",
+     "sabse zyada baar"
+    ],
+    [
+     "Range",
+     "max - min"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mean ka sutra likho?",
+    "Mode kise kehte hain?",
+    "Even ginti me median kaise nikaalte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class survey",
+   "text": "Apne 10 doston ki joote ka size poochho aur mean, median aur mode nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mean",
+    "median",
+    "mode",
+    "range",
+    "histogram"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Data 3, 5, 7, 9 ka mean?",
+       "options": [
+        "6",
+        "7",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Data 2, 2, 3, 4 ka mode?",
+       "options": [
+        "2",
+        "3",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Range ka sutra?",
+       "options": [
+        "max - min",
+        "max + min",
+        "mean"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Aankde (data) ko table me lagana hi pratham kadam hai.\nKaaran (R): Upyog: cricket average, mausam ka record, class ke marks ka vishleshan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Madhya (mean) = sab observation ka jod / total sankhya.\nKaaran (R): Range = adhiktam - nyuntam (spread ka pata).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Madhyak (median) = kram me lagane par beech ka moolya (even ginti me do beech wale ka ausat).\nKaaran (R): Bahulak (mode) = sabse zyada baar aane wala moolya.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Median nikaalne se pehle kya karte hain?",
+       "a": "Data ko kram me lagate hain."
+      },
+      {
+       "q": "Mean kya batata hai?",
+       "a": "Ausat (average) moolya."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Marks: 12, 15, 10, 18, 15 ka mean, median, mode nikaalo.",
+       "a": "Mean = 14, median = 15, mode = 15."
+      },
+      {
+       "q": "Ek class me 5 bachchon ki unchai 120, 125, 130, 135, 140 cm hai - range aur mean likho.",
+       "a": "Range = 20 cm, mean = 130 cm."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Statistics: Collect, Organise and Interpret",
+       "passage": "Aankde (data) ko table me lagana hi pratham kadam hai. Madhya (mean) = sab observation ka jod / total sankhya.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"mean\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Aankde (data) ko table me lagana hi pratham kadam hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: cricket average, mausam ka record, class ke marks ka vishleshan.",
+         "a": "Upyog: cricket average, mausam ka record, class ke marks ka vishleshan."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Mean ke liye kya diya gaya hai?",
+         "a": "jod / ginti"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Data ko pehle kram me lagao - aadhi galtiyan wahin ruk jaati hain."
+  }
+ ]
+}

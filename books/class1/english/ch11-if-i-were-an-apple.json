@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "If I Were an Apple",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "If I Were an Apple",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Socho agar tum seb hote to kahan latakte? Ye kavita padho."
+  },
+  {
+   "type": "p",
+   "text": "If I were an apple"
+  },
+  {
+   "type": "p",
+   "text": "and grew on a tree,"
+  },
+  {
+   "type": "p",
+   "text": "I would not fall down"
+  },
+  {
+   "type": "p",
+   "text": "for a boy to eat me."
+  },
+  {
+   "type": "p",
+   "text": "I would like to stay"
+  },
+  {
+   "type": "p",
+   "text": "in the tall green tree"
+  },
+  {
+   "type": "p",
+   "text": "and play with the birds"
+  },
+  {
+   "type": "p",
+   "text": "so happy and free."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachcha seb ban kar kya nahi karna chaahta?",
+    "Wo kis ke saath khelna chaahta hai?",
+    "Agar tum ped hote to kya karte?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "apple (seb)",
+    "tree",
+    "fall down",
+    "stay",
+    "free"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Grammar time - \"If I were...\""
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "If I were a bird, I would fly.",
+    "If I were a fish, I would swim.",
+    "Ab bolo: If I were a ___, I would ___."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Soch ki udaan",
+   "text": "Kagaz par likho aur sajayo: \"If I were a ___, I would ___.\" Class me sab bolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The apple grows on a ___",
+       "options": [
+        "tree",
+        "pot",
+        "roof"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The apple wants to play with the ___",
+       "options": [
+        "birds",
+        "cats",
+        "boys"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The apple does not want to fall down for a ___.",
+       "options": [
+        "boy",
+        "bird",
+        "tree"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What is the colour of an apple?",
+       "a": "Red or green."
+      },
+      {
+       "q": "Why do you think the apple wants to stay on the tree?",
+       "a": "It likes the tree and its bird friends."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write: If I were a bird, I would ___.",
+       "a": "If I were a bird, I would fly."
+      },
+      {
+       "q": "Write three fruits you like.",
+       "a": "Apple, banana, mango (any three)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Fruit roz khao - sehata ke liye zaroori hai."
+  }
+ ]
+}

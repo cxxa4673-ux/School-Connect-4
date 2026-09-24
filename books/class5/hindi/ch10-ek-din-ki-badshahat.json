@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 10,
+  "chapterTitle": "Ek Din ki Badshahat (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Ek Din ki Badshahat (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek Din ki Badshahat (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Adhikar (right) ke saath ________ (duty) bhi.",
+     "a": "kartavya"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka mool bhav: atirek (excess) bura hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek din ke liye raja banne ka mauka - aur uska galat upyog."
+  },
+  {
+   "type": "p",
+   "text": "Satta (power) ka nasha kaisa hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Sahi nirnay (decision) lena kitna zaroori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sahi ________ (decision) lena kitna zaroori.",
+     "a": "nirnay"
+    },
+    {
+     "q": "Sahi ya galat batao: Hasya aur vyang ke saath seekh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Adhikar (right) ke saath kartavya (duty) bhi."
+  },
+  {
+   "type": "p",
+   "text": "Mauke ka sahi upyog karna seekho."
+  },
+  {
+   "type": "p",
+   "text": "Hasya aur vyang ke saath seekh."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka mool bhav: atirek (excess) bura hota hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Badshahat",
+     "raaj"
+    ],
+    [
+     "Satta",
+     "adhikar/shakti"
+    ],
+    [
+     "Nirnay",
+     "faisla"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ek din ka raja kya karta hai?",
+    "Kartavya kya tha?",
+    "Kahani ka vyang?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "One-day leader",
+   "text": "Ek din ke liye ghar ka \"kaam-bantar\" plan banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "badshahat",
+    "satta",
+    "nirnay",
+    "kartavya",
+    "mauka"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Raja kis liye bana?",
+       "options": [
+        "ek din",
+        "saal bhar",
+        "hamesha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Satta ka nasha kaisa?",
+       "options": [
+        "bura",
+        "achha",
+        "bekaar nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adhikar ke saath kya zaroori?",
+       "options": [
+        "kartavya",
+        "ghamand",
+        "jit"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nirnay ka matlab likho.",
+       "a": "Faisla."
+      },
+      {
+       "q": "Sahi mauke ka upyog kaise karein?",
+       "a": "Doosron ki bhalaai ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Ek din ke liye raja banne ka mauka - aur uska galat upyog. Satta (power) ka nasha kaisa hota hai."
+      },
+      {
+       "q": "Adhikar aur kartavya par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek din class ka monitor banne ka mauka mile to kya karoge - likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: vyang wale answers me udaharan do."
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 3,
+  "chapterTitle": "The Making of a Global World",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "The Making of a Global World",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part A - History"
+  },
+  {
+   "type": "p",
+   "text": "Vishwa ek doosre se juda hua hai - vyapar, palayan (migration), paisa aur technology se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prachin sone ka rasta (silk route), Arab vyapari, aur ________ masale - yeh global vyapar ki jadein.",
+     "a": "Bharatiya"
+    },
+    {
+     "q": "Table dekhkar batao: Prachin ka khaas kya hai?",
+     "a": "silk route, masale"
+    },
+    {
+     "q": "Sahi ya galat batao: Aaj globalisation me MNC, WTO aur internet - sab jode hue hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prachin sone ka rasta (silk route), Arab vyapari, aur Bharatiya masale - yeh global vyapar ki jadein."
+  },
+  {
+   "type": "p",
+   "text": "1492 ke baad Europe ke khogjour ne naye samudri raste khoje - America, Africa aur Asia jude."
+  },
+  {
+   "type": "p",
+   "text": "Colonisation se bazaar bade, par ghulami (slavery) aur bhookh (famine) bhi badhi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 1492 ke baad Europe ke ________ ne naye samudri raste khoje - America, Africa aur Asia jude.",
+     "a": "khogjour"
+    },
+    {
+     "q": "Sahi ya galat batao: 1918 ke bad (flue, Great Depression) ne duniya ki arthavyavastha hilayi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "19ve sadi me railway, steamer aur telegraph ne doori ghatayi - vyapar tez badha."
+  },
+  {
+   "type": "p",
+   "text": "Bharat se anaj, chai, kapda aur mazdoor jaate; invented cloth ne British karkhane majboot kiye."
+  },
+  {
+   "type": "p",
+   "text": "1918 ke bad (flue, Great Depression) ne duniya ki arthavyavastha hilayi."
+  },
+  {
+   "type": "p",
+   "text": "Aaj globalisation me MNC, WTO aur internet - sab jode hue hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Daur",
+    "Khaas",
+    "Asar"
+   ],
+   "rows": [
+    [
+     "Prachin",
+     "silk route, masale",
+     "vyapar aur sanskriti"
+    ],
+    [
+     "Colonisation",
+     "slavery, bazaar",
+     "loot aur bhookh"
+    ],
+    [
+     "Aadhunik",
+     "rail, steamer",
+     "global vyapar"
+    ]
+   ],
+   "widths": [
+    140,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sone ka rasta kya tha?",
+    "Colonisation ke 2 burayi likho.",
+    "Globalisation ke 2 achhayi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trade map",
+   "text": "Ek duniya ka naksha lo aur 5 vastuye likho jo tumhare ghar me hain par videsh se aati hain (mobile, chai, tel)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "globalisation",
+    "colonisation",
+    "silk route",
+    "Great Depression",
+    "MNC"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Silk route kis liye?",
+       "options": [
+        "vyapar",
+        "yuddh",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Great Depression kab?",
+       "options": [
+        "1929",
+        "1900",
+        "1945"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "MNC ka matlab?",
+       "options": [
+        "Multinational Corporation",
+        "Municipal",
+        "Mandir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghulami kis se judi?",
+       "options": [
+        "colonisation",
+        "vyapar",
+        "railway"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Vishwa ek doosre se juda hua hai - vyapar, palayan (migration), paisa aur technology se.\nKaaran (R): Aaj globalisation me MNC, WTO aur internet - sab jode hue hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Prachin sone ka rasta (silk route), Arab vyapari, aur Bharatiya masale - yeh global vyapar ki jadein.\nKaaran (R): 1918 ke bad (flue, Great Depression) ne duniya ki arthavyavastha hilayi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): 1492 ke baad Europe ke khogjour ne naye samudri raste khoje - America, Africa aur Asia jude.\nKaaran (R): Colonisation se bazaar bade, par ghulami (slavery) aur bhookh (famine) bhi badhi.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Bharat ka global vyapar me kya jaata tha?",
+       "a": "Masale, kapda, chai, anaj."
+      },
+      {
+       "q": "WTO kya karta hai?",
+       "a": "Deshon ke vyapar ke niyam banata hai."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Colonisation ke 4 asar likho (achhe-bure).",
+       "a": "Vyapar badha, par loot, ghulami, bhookh."
+      },
+      {
+       "q": "Aaj globalisation ka hamare jeevan par kya asar hai - 5 line.",
+       "a": "Sasta saamaan, MNC jobs, par local udyog par daba."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Making of a Global World",
+       "passage": "Vishwa ek doosre se juda hua hai - vyapar, palayan (migration), paisa aur technology se. Prachin sone ka rasta (silk route), Arab vyapari, aur Bharatiya masale - yeh global vyapar ki jadein.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"silk route\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Vishwa ek doosre se juda hua hai - vyapar, palayan (migration), paisa aur technology se."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Aaj globalisation me MNC, WTO aur internet - sab jode hue hain.",
+         "a": "Aaj globalisation me MNC, WTO aur internet - sab jode hue hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Prachin ke liye kya diya gaya hai?",
+         "a": "silk route, masale"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: 19ve sadi ke badlav aur 1929 ke depression ko jod kar padho."
+  }
+ ]
+}

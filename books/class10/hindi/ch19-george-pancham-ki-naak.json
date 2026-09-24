@@ -1,0 +1,270 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 19,
+  "chapterTitle": "George Pancham ki Naak (Kahani - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "George Pancham ki Naak (Kahani - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "George Pancham ki Naak (Kahani - Kritika) - kahani | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ki kahani - vyang aur samajik aakrosh.",
+     "a": "Kamleshwar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: rajneeti, vyang aur samajik chinta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kamleshwar ki kahani - vyang aur samajik aakrosh."
+  },
+  {
+   "type": "p",
+   "text": "Netaji aur murti (statue) ke rajneeti ka vyang."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Netaji aur murti (statue) ke ________ ka vyang.",
+     "a": "rajneeti"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha me chust (crisp) aur halka-halka vyang.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samasyaon se bhaagne ki manovritti."
+  },
+  {
+   "type": "p",
+   "text": "Vyang (satire) ki tez dhaar."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me chust (crisp) aur halka-halka vyang."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: rajneeti, vyang aur samajik chinta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Vyang",
+     "satire"
+    ],
+    [
+     "Aakrosh",
+     "anger"
+    ],
+    [
+     "Manovritti",
+     "attitude"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kahani ka vyang kis par?",
+    "Naak ka kya pratik?",
+    "Bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Satire write",
+   "text": "Ek samajik samasya par vyang likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "george pancham",
+    "naak",
+    "vyang",
+    "rajneeti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Kamleshwar ki kahani - vyang aur samajik aakrosh",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Netaji aur murti (statue) ke rajneeti ka vyang",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Netaji aur murti (statue) ke rajneeti ka vyang.\nKaaran (R): Samasyaon se bhaagne ki manovritti.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Samasyaon se bhaagne ki manovritti.\nKaaran (R): Bhasha me chust (crisp) aur halka-halka vyang.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bhasha me chust (crisp) aur halka-halka vyang.\nKaaran (R): Vishay: rajneeti, vyang aur samajik chinta.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Kamleshwar ki kahani - vyang aur samajik aakrosh. Netaji aur murti (statue) ke rajneeti ka vyang."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Kamleshwar ki kahani - vyang aur samajik aakrosh. Netaji aur murti (statue) ke rajneeti ka vyang."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Kamleshwar ki kahani - vyang aur samajik aakrosh. Netaji aur murti (statue) ke rajneeti ka vyang."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: George Pancham ki Naak (Kahani - Kritika)",
+       "passage": "Kamleshwar ki kahani - vyang aur samajik aakrosh. Netaji aur murti (statue) ke rajneeti ka vyang.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"vyang\" shabd ka arth apne shabdon me likho.",
+         "a": "Kamleshwar ki kahani - vyang aur samajik aakrosh."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: rajneeti, vyang aur samajik chinta.",
+         "a": "Vishay: rajneeti, vyang aur samajik chinta."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vyang ke liye kya diya gaya hai?",
+         "a": "satire"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vyang ka lakshya likhna zaroori hai - warna marks kam."
+  }
+ ]
+}

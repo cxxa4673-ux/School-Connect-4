@@ -1,0 +1,322 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "Mijbil the Otter",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Mijbil the Otter",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 6"
+  },
+  {
+   "type": "p",
+   "text": "Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Lekhak Gavin Maxwell ne Iraq me ek ________ paalna shuru kiya - usne usko \"Mijbil\" naam diya.",
+     "a": "otter"
+    },
+    {
+     "q": "otter kya hai? Apne shabdon me likho.",
+     "a": "Lekhak ne dekha - otter ka dil bada, samajh tez aur pyaar bhara hota hai."
+    },
+    {
+     "q": "Table dekhkar batao: Paani ka varnan kya hai?",
+     "a": "shower/tub me khelna"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha."
+  },
+  {
+   "type": "p",
+   "text": "London jaane ke liye usne Mijbil ko hawai jahaaz me le jaana - sab ne kaha \"yeh sambhav nahi\"."
+  },
+  {
+   "type": "p",
+   "text": "Mijbil ne flight me sabko hairan kar diya - wo thanda paani maangta, chaaron taraf ghoomta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mijbil paani me khelna, gend se khelna aur ________ ki awaazein nikalna pasand karta tha.",
+     "a": "tarah-tarah"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani batati hai - jaanwar bhi pyaar aur dekhbhal ka haqdaar hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Lekhak ne dekha - otter ka dil bada, samajh tez aur pyaar bhara hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Mijbil duniya ke liye naya tha - kuch log ise \"mink\" samajhte the."
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - jaanwar bhi pyaar aur dekhbhal ka haqdaar hai."
+  },
+  {
+   "type": "p",
+   "text": "Board ke liye: Mijbil ki aadatein aur Maxwell ka pyaar - note karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mijbil ki aadat",
+    "Varnan"
+   ],
+   "rows": [
+    [
+     "Paani",
+     "shower/tub me khelna"
+    ],
+    [
+     "Khel",
+     "gend, ball se"
+    ],
+    [
+     "Awaaz",
+     "kya-kya bhaashaein"
+    ],
+    [
+     "Pyaar",
+     "lekhak ke paas rehna"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mijbil kaun tha?",
+    "Mijbil ko London le jaana mushkil kyun tha?",
+    "Otter ki aadatein likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pet diary",
+   "text": "Agar tumhe ek jaanwar paalna ho to kaun sa? Uski dekhbhal ka plan 6 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "otter",
+    "pet",
+    "care",
+    "companion",
+    "Mijbil"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Mijbil kya tha?",
+       "options": [
+        "otter",
+        "billi",
+        "kutta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak ka naam?",
+       "options": [
+        "Gavin Maxwell",
+        "Ruskin Bond",
+        "R.K. Narayan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mijbil kis desh se aaya?",
+       "options": [
+        "Iraq",
+        "Iran",
+        "India"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mijbil ko kya pasand tha?",
+       "options": [
+        "paani",
+        "aag",
+        "havai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak ne kya seekha?",
+       "options": [
+        "jaanwar ka pyaar",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya.\nKaaran (R): Kahani batati hai - jaanwar bhi pyaar aur dekhbhal ka haqdaar hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha.\nKaaran (R): Lekhak ne dekha - otter ka dil bada, samajh tez aur pyaar bhara hota hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): London jaane ke liye usne Mijbil ko hawai jahaaz me le jaana - sab ne kaha \"yeh sambhav nahi\".\nKaaran (R): Mijbil ne flight me sabko hairan kar diya - wo thanda paani maangta, chaaron taraf ghoomta.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Mijbil ko hawai jahaaz me kaise le gaye?",
+       "a": "Box me, khaas vyavastha se."
+      },
+      {
+       "q": "Mijbil ki awaaz kaisi thi?",
+       "a": "Taraha-taraha ki - chhoti bayein."
+      },
+      {
+       "q": "Otter kahan rehta hai?",
+       "a": "Paani ke aas-paas."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Mijbil aur lekhak ka rishta - 100 shabdon me likho.",
+       "a": "Pyaar, dekhbhal, saath, jaanwar ka vishwas."
+      },
+      {
+       "q": "Jaanwar paalna kya sikhata hai - 6 line likho.",
+       "a": "Zimmedari, pyaar, samay dena, sabra."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Mijbil the Otter",
+       "passage": "Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya. Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"otter\" shabd ka arth apne shabdon me likho.",
+         "a": "Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kahani batati hai - jaanwar bhi pyaar aur dekhbhal ka haqdaar hai.",
+         "a": "Kahani batati hai - jaanwar bhi pyaar aur dekhbhal ka haqdaar hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Paani ke liye kya diya gaya hai?",
+         "a": "shower/tub me khelna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Jaanwar ka samman kyun zaroori hai - 5 line likho.",
+       "a": "Apne shabdon me likho: Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya. Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha."
+      },
+      {
+       "q": "\"Pets are family\" - is par 4 line likho.",
+       "a": "Apne shabdon me likho: Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya. Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Mijbil ki aadatein + lekhak ka prem - 3 mark."
+  }
+ ]
+}

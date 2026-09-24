@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 15,
+  "chapterTitle": "Ila Sachani - Embroidering Dreams",
+  "level": "middle"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Ila Sachani - Embroidering Dreams",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 5 - Culture and Tradition"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ila Sachani ka janm Gujarat ke ________ me hua - woh paon se kaam karne wali kalaakaar hain.",
+     "a": "Surendranagar"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: kala aur hausla kabhi kamzoor nahi hota.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ila Sachani ka janm Gujarat ke Surendranagar me hua - woh paon se kaam karne wali kalaakaar hain."
+  },
+  {
+   "type": "p",
+   "text": "Haath se kaam na kar sakne par bhi usne maa se paon se kadhai (embroidery) karna seekha."
+  },
+  {
+   "type": "p",
+   "text": "Voh binduon wale \"mirror work\" aur \"kathiawadi\" kadhai me mashhoor hui - sari, chunri aur dupatte par."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Haath se kaam na kar sakne par bhi usne maa se paon se kadhai (________) karna seekha.",
+     "a": "embroidery"
+    },
+    {
+     "q": "Sahi ya galat batao: Unka kehna: \"Kami sharir me thi, hausle me nahi.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Uske kaam Gujarat aur videsh me bikne laga; usne kaee mahilaon ko rozgaar diya."
+  },
+  {
+   "type": "p",
+   "text": "Unhe Rashtrapati se samman mila - himmat ka samman."
+  },
+  {
+   "type": "p",
+   "text": "Unka kehna: \"Kami sharir me thi, hausle me nahi.\""
+  },
+  {
+   "type": "p",
+   "text": "Sabak: kala aur hausla kabhi kamzoor nahi hota."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "embroidery",
+     "kadhai"
+    ],
+    [
+     "disability",
+     "viklangta"
+    ],
+    [
+     "craft",
+     "kala"
+    ],
+    [
+     "courage",
+     "himmat"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ila kahan ki thi?",
+    "Unhone kaam kaise seekha?",
+    "Unka kehna kya tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Craft time",
+   "text": "Ek kagaz par kadhai jaisa design banao (thread ya rang se). Apna design 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "embroidery",
+    "craft",
+    "courage",
+    "inspiration"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ila kis rajya ki?",
+       "options": [
+        "Gujarat",
+        "Punjab",
+        "Kerala"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unhone kaam kis se kiya?",
+       "options": [
+        "paon se",
+        "haath se",
+        "danton se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unka kehna tha?",
+       "options": [
+        "hausla kam nahi",
+        "kaam mushkil",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ila ki kala ka naam likho.",
+       "a": "Kadhai / mirror work."
+      },
+      {
+       "q": "Unhe kya samman mila?",
+       "a": "Rashtrapati se samman."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ila ki kahani se 4 sabak likho.",
+       "a": "Himmat, mehnat, kala, doosron ki madad."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sharir ki kami hausle ko kam nahi kar sakti."
+  }
+ ]
+}

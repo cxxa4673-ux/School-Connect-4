@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 8,
+  "chapterTitle": "Time and Clock",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Time and Clock",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Time and Clock (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Ghadi (clock) samay batati hai."
+  },
+  {
+   "type": "p",
+   "text": "Ghante ki sui chhoti, minute ki sui lambi."
+  },
+  {
+   "type": "p",
+   "text": "60 minute = 1 ghanta, 60 second = 1 minute."
+  },
+  {
+   "type": "p",
+   "text": "Subah, dopahar, shaam, raat - din ke bhaag."
+  },
+  {
+   "type": "p",
+   "text": "Samay ka sadupyog (time management) karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Naap",
+    "Kitna"
+   ],
+   "rows": [
+    [
+     "1 ghanta",
+     "60 minute"
+    ],
+    [
+     "1 minute",
+     "60 second"
+    ],
+    [
+     "1 din",
+     "24 ghante"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ghante me kitne minute?",
+    "Abhi ghadi me kya samay hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Time log",
+   "text": "Ek din ka apna samay-chart banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ghadi",
+    "samay",
+    "minute",
+    "ghanta"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Time and Clock ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Ghadi (clock) samay batati hai",
+        "Ye baat paath me nahi aati",
+        "Iska Time and Clock se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Time and Clock ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Ghante ki sui chhoti, minute ki sui lambi",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Time and Clock ke bare me ek line likho.",
+       "a": "Ghadi (clock) samay batati hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: ghadi"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Time and Clock par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

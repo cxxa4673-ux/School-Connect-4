@@ -1,0 +1,393 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 14,
+  "chapterTitle": "Mathematical Reasoning",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Mathematical Reasoning",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mathematical Reasoning - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Kathan (statement) wo vaakya hai jiske baare me satya ya asatya kaha ja sake."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sanyukta (compound) kathan ke ________ (truth table) se nirnay.",
+     "a": "satya-sarni"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: computer logic, kanoon, aur dawa ke faisle me.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sanyojak (connectives): \"aur\" (and), \"ya\" (or), \"nahi\" (not), \"yadi-tab\" (if-then), \"yadi aur keval yadi\"."
+  },
+  {
+   "type": "p",
+   "text": "Sangyan (negation) me satya maan palat jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Sanyukta (compound) kathan ke satya-sarni (truth table) se nirnay."
+  },
+  {
+   "type": "p",
+   "text": "Viparyay (converse): p -> q ka converse q -> p."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Viparyay ka satya maan mool kathan jaisa nahi hota, par ________ ka hota hai.",
+     "a": "prativachak"
+    },
+    {
+     "q": "Sahi ya galat batao: Virodh (contradiction) aur tarka (fallacy) pehchaano.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vyutkram (inverse): ~p -> ~q; prativachak (contrapositive): ~q -> ~p."
+  },
+  {
+   "type": "p",
+   "text": "Viparyay ka satya maan mool kathan jaisa nahi hota, par prativachak ka hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Manav (validity) - kathan ke roop se nirnay, arth se nahi."
+  },
+  {
+   "type": "p",
+   "text": "Virodh (contradiction) aur tarka (fallacy) pehchaano."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: computer logic, kanoon, aur dawa ke faisle me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanyojak",
+    "Chinh",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Aur",
+     "p  aur  q",
+     "dono satya"
+    ],
+    [
+     "Ya",
+     "p  ya  q",
+     "kam se kam ek satya"
+    ],
+    [
+     "Yadi-tab",
+     "p -> q",
+     "p satya to q satya"
+    ]
+   ],
+   "widths": [
+    150,
+    130,
+    213
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Statement kya hota hai?",
+    "Converse aur contrapositive me farak?",
+    "Truth table kya dikhata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Logic puzzle",
+   "text": "Ek \"yadi-tab\" kathan likho (jaise: yadi padhunga to pass hounga) aur uska contrapositive banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mathematical reasoning"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kathan (statement) aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kathan: satya ya asatya (dono nahi); \"2 + 2 = 4\" satya kathan; mishrit (compound) kathan me \"aur\", \"ya\", \"nahi\".",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sanyojak (connectives) aur satya-sarni (truth table)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "nagation (~), conjunction (aur, ^), disjunction (ya, v), conditional (agar...to), biconditional - truth table se satya pata karo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Virodhi (contrapositive) aur vilom (converse)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Agar p to q ka contrapositive: agar q nahi to p nahi; converse: agar q to p; contrapositive asli kathan ke barabar hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Tulyak (tautology) aur virtrata (contradiction)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Har sthiti me satya kathan = tautology; har sthiti me asatya = contradiction; inhe truth table se jaanchte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Matra-parak (quantifier): sabhi aur koi",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sabhi ke liye (forall) ka negation: kam se kam ek ke liye nahi; kisi ke liye ka negation: sabhi ke liye nahi - board me poochha jata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ganitiya tark (mathematical reasoning) ke upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Siddh (proof) ko suchit karne me, kathan ki jaanch me aur vipreet siddh (contradiction) me iska upyog hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Kathan (statement) aur uske prakar, Sanyojak (connectives) aur satya-sarni (truth table), Virodhi (contrapositive) aur vilom (converse), Tulyak (tautology) aur virtrata (contradiction), Matra-parak (quantifier): sabhi aur koi, Ganitiya tark (mathematical reasoning) ke upyog - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"2 + 2 = 5\" kya hai?",
+       "options": [
+        "statement (asatya)",
+        "sawaal",
+        "aadesh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "p -> q ka converse?",
+       "options": [
+        "q -> p",
+        "~p -> ~q",
+        "~q -> ~p"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"aur\" ka chinh?",
+       "options": [
+        " aur ",
+        " ya ",
+        ">"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Negation me satya maan?",
+       "options": [
+        "palat jaata",
+        "same",
+        "gayab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Valid reasoning kis par nirbhar?",
+       "options": [
+        "roop",
+        "arth",
+        "lambai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Kathan (statement) wo vaakya hai jiske baare me satya ya asatya kaha ja sake.\nKaaran (R): Sabhi ke liye (forall) ka negation: kam se kam ek ke liye nahi; kisi ke liye ka negation: sabhi ke liye nahi - board me poochha jata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sanyojak (connectives): \"aur\" (and), \"ya\" (or), \"nahi\" (not), \"yadi-tab\" (if-then), \"yadi aur keval yadi\".\nKaaran (R): Siddh (proof) ko suchit karne me, kathan ki jaanch me aur vipreet siddh (contradiction) me iska upyog hota hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sangyan (negation) me satya maan palat jaata hai.\nKaaran (R): Sanyukta (compound) kathan ke satya-sarni (truth table) se nirnay.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kaun sa vaakya statement nahi hai?",
+       "a": "\"Kripya baith jaiye\" - aadesh hai."
+      },
+      {
+       "q": "Truth table ka upyog likho.",
+       "a": "Sanyukta kathan ka satya maan batana."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Contrapositive likho p -> q ke liye.",
+       "a": "~q -> ~p."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Yadi baarish hogi to fasal achhi hogi\" ka converse, inverse aur contrapositive likho.",
+       "a": "Converse: fasal achhi to baarish; inverse: baarish nahi to fasal achhi nahi; contrapositive: fasal achhi nahi to baarish nahi."
+      },
+      {
+       "q": "Truth table banao p  aur  q aur p  ya  q ke liye.",
+       "a": "Aur ka arth: p  aur  q."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Mathematical Reasoning",
+       "passage": "Kathan (statement) wo vaakya hai jiske baare me satya ya asatya kaha ja sake. Sanyojak (connectives): \"aur\" (and), \"ya\" (or), \"nahi\" (not), \"yadi-tab\" (if-then), \"yadi aur keval yadi\".",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: computer logic, kanoon, aur dawa ke faisle me.",
+         "a": "Upyog: computer logic, kanoon, aur dawa ke faisle me."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Aur ke liye kya diya gaya hai?",
+         "a": "p  aur  q"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek jhoota tarka (fallacy) ka udaharan do.",
+       "a": "\"Sabhi pakshi udte hain; penguin pakshi hai; penguin udta hai\" - fallacy."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: converse, inverse, contrapositive - teenon likhna yaad rakho."
+  }
+ ]
+}

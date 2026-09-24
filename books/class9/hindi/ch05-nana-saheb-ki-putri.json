@@ -1,0 +1,270 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 5,
+  "chapterTitle": "Nana Saheb ki Putri Devi Maina ko Bhasm kar Diya Gaya (Kavita)",
+  "level": "secondary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Nana Saheb ki Putri Devi Maina ko Bhasm kar Diya Gaya (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nana Saheb ki Putri Devi Maina ko Bhasm kar Diya Gaya (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke swatantrata sangram ki ghata ka varnan.",
+     "a": "1857"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: itihaas, sangram aur desh prem.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "1857 ke swatantrata sangram ki ghata ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Angrezon ki nirdayta (cruelty) aur unka atyachar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Itihas se seekh - ________ ki keemat.",
+     "a": "swatantrata"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me vyang (irony) aur karuna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki veerta aur balidan."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me vyang (irony) aur karuna."
+  },
+  {
+   "type": "p",
+   "text": "Itihas se seekh - swatantrata ki keemat."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: itihaas, sangram aur desh prem."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bhasm",
+     "ash"
+    ],
+    [
+     "Atyachar",
+     "cruelty"
+    ],
+    [
+     "Balidan",
+     "sacrifice"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ye ghata kis saal ki hai?",
+    "Kavita me vyang kahan hai?",
+    "Kavi kya kehna chahta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "1857 timeline",
+   "text": "1857 ke sangram ke 5 bindu likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "1857",
+    "nana saheb",
+    "swatantrata",
+    "balidan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "1857 ke swatantrata sangram ki ghata ka varnan",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Angrezon ki nirdayta (cruelty) aur unka atyachar",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Angrezon ki nirdayta (cruelty) aur unka atyachar.\nKaaran (R): Vishay: itihaas, sangram aur desh prem.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vishay: itihaas, sangram aur desh prem.\nKaaran (R): Angrezon ki nirdayta (cruelty) aur unka atyachar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kavita me vyang (irony) aur karuna.\nKaaran (R): Itihas se seekh - swatantrata ki keemat.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: 1857 ke swatantrata sangram ki ghata ka varnan. Angrezon ki nirdayta (cruelty) aur unka atyachar."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: 1857 ke swatantrata sangram ki ghata ka varnan. Angrezon ki nirdayta (cruelty) aur unka atyachar."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: 1857 ke swatantrata sangram ki ghata ka varnan. Angrezon ki nirdayta (cruelty) aur unka atyachar."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Nana Saheb ki Putri Devi Maina ko Bhasm kar Diya Gaya (Kavit",
+       "passage": "1857 ke swatantrata sangram ki ghata ka varnan. Angrezon ki nirdayta (cruelty) aur unka atyachar.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"1857\" shabd ka arth apne shabdon me likho.",
+         "a": "1857 ke swatantrata sangram ki ghata ka varnan."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: itihaas, sangram aur desh prem.",
+         "a": "Vishay: itihaas, sangram aur desh prem."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Bhasm ke liye kya diya gaya hai?",
+         "a": "ash"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: itihas wale answers me saal zaroor likho."
+  }
+ ]
+}

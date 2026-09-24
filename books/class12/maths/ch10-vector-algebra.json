@@ -1,0 +1,392 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Vector Algebra",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Vector Algebra",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vector Algebra - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf magnitude."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sadish ka jod (triangle aur ________ niyam).",
+     "a": "parallelogram"
+    },
+    {
+     "q": "Table dekhkar batao: Dot ka sutra kya hai?",
+     "a": "|a||b| cos theta"
+    },
+    {
+     "q": "Sahi ya galat batao: Sadish ka prayog: geometry (area, volume) aur physics (force, velocity).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi (collinear)."
+  },
+  {
+   "type": "p",
+   "text": "Sadish ka jod (triangle aur parallelogram niyam)."
+  },
+  {
+   "type": "p",
+   "text": "Ghatak (components): a = a1 i + a2 j + a3 k."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (direction cosines) - l, m, n; l^2 + m^2 + n^2 = 1.",
+     "a": "Disha-kosain"
+    },
+    {
+     "q": "Sahi ya galat batao: Do vectors lambavat (perpendicular) ho to a.b = 0; samrekhi ho to a x b = 0.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Disha-kosain (direction cosines) - l, m, n; l^2 + m^2 + n^2 = 1."
+  },
+  {
+   "type": "p",
+   "text": "Bindu gunan (dot product): a.b = |a||b| cos theta; kaam W = F.d."
+  },
+  {
+   "type": "p",
+   "text": "Cross gunan (a x b) = |a||b| sin theta n; area nikaalne me."
+  },
+  {
+   "type": "p",
+   "text": "Do vectors lambavat (perpendicular) ho to a.b = 0; samrekhi ho to a x b = 0."
+  },
+  {
+   "type": "p",
+   "text": "Sadish ka prayog: geometry (area, volume) aur physics (force, velocity)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gunan",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Dot",
+     "|a||b| cos theta"
+    ],
+    [
+     "Cross",
+     "|a||b| sin theta"
+    ],
+    [
+     "Unit vector",
+     "a/|a|"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dot aur cross me farak?",
+    "Perpendicular hone ka test?",
+    "Direction cosines ka gun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Vector walk",
+   "text": "Ghar se school tak ki disha aur doori ko vector banao (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vector algebra"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sanketik (vector) ki buniyaad",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pariman + disha; aakaar (magnitude) aur disha; i, j, k aksh-vahak (unit vectors) - teen aayaam me koi bhi vector a i + b j + c k.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Do sanketkon ka jod aur bhag (addition)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Tribhuj niyam aur samantar chaturbhuj niyam; component jod-ne se jod aasan; doosre se pehla ghatakar palat (resultant) nikalta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Bindu (dot) gunanfal (product)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "a . b = |a||b| cos theta; a . b = 0 matlab lambvat; i . i = 1, i . j = 0; kaam (work) ka sutra bhi yahi hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Tirchha (cross) gunanfal",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "a x b = |a||b| sin theta n; kshetr (area) of parallelogram = |a x b|; tribhuj ka kshetrafal = 1/2 |a x b|.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pralekh (projection) aur component",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pralekh = (a . b)/|b|; yeh scalar hai; samasyaon me pehle vectors ko i, j, k me likho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sanketik (vector) ke aankik prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Do vectors ke beech kona, kshetrafal, aur samrekhiya (collinear) check - board me inhe hi poochha jaata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Sanketik (vector) ki buniyaad, Do sanketkon ka jod aur bhag (addition), Bindu (dot) gunanfal (product), Tirchha (cross) gunanfal, Pralekh (projection) aur component, Sanketik (vector) ke aankik prashn - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Perpendicular ho to?",
+       "options": [
+        "a.b = 0",
+        "a.b = 1",
+        "axb = 0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unit vector?",
+       "options": [
+        "a/|a|",
+        "|a|a",
+        "a^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "l^2 + m^2 + n^2 = ?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cross product ka natija?",
+       "options": [
+        "vector",
+        "scalar",
+        "number"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dot product ka natija?",
+       "options": [
+        "scalar",
+        "vector",
+        "area"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf magnitude.\nKaaran (R): Do vectors ke beech kona, kshetrafal, aur samrekhiya (collinear) check - board me inhe hi poochha jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi (collinear).\nKaaran (R): j = 0; kaam (work) ka sutra bhi yahi hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sadish ka jod (triangle aur parallelogram niyam).\nKaaran (R): Ghatak (components): a = a1 i + a2 j + a3 k.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Collinear vectors ka test.",
+       "a": "a = k b ya a x b = 0."
+      },
+      {
+       "q": "Work ka sutra vector me.",
+       "a": "W = F . d."
+      },
+      {
+       "q": "Direction cosines kya hain?",
+       "a": "Vector ke kon ke cosine."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "a = 2i + 3j, b = i - j - dot aur cross nikaalo.",
+       "a": "a.b = -1; a x b = -5k."
+      },
+      {
+       "q": "|a| nikaalo jab a = 3i + 4j.",
+       "a": "5."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Do vectors ka area (parallelogram) nikaalo.",
+       "a": "|a x b|."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Vector Algebra",
+       "passage": "Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf magnitude. Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi (collinear).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Do vectors lambavat (perpendicular) ho to a.b = 0; samrekhi ho to a x b = 0.",
+         "a": "Do vectors lambavat (perpendicular) ho to a.b = 0; samrekhi ho to a x b = 0."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Dot ke liye kya diya gaya hai?",
+         "a": "|a||b| cos theta"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek cricket ball ki chaal (speed + disha) ko vector me likho. 4 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dot/cross ke numerical aur direction cosines - board me pakke."
+  }
+ ]
+}

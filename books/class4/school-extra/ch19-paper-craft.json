@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 19,
+  "chapterTitle": "Paper Craft",
+  "level": "primary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Paper Craft",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paper Craft (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Kaagaz mod kar (fold) kai cheezein banti hain."
+  },
+  {
+   "type": "p",
+   "text": "Paper boat, plane aur top aasan hai."
+  },
+  {
+   "type": "p",
+   "text": "Fold ki rekha nakhun se dabao - saaf mod."
+  },
+  {
+   "type": "p",
+   "text": "Kaatne ke liye sai (scissors) savdhani se."
+  },
+  {
+   "type": "p",
+   "text": "Purane kaagaz ka upyog karo - paryavaran bachao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Craft",
+    "Kaagaz"
+   ],
+   "rows": [
+    [
+     "Boat",
+     "1 sheet"
+    ],
+    [
+     "Plane",
+     "1 sheet"
+    ],
+    [
+     "Top",
+     "chaukor"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paper boat kaise banate hain?",
+    "Sai se savdhani kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Paper craft",
+   "text": "Ek paper boat banao aur paani me chalao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "craft",
+    "fold",
+    "boat",
+    "scissors"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paper Craft ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Kaagaz mod kar (fold) kai cheezein banti hain",
+        "Ye baat paath me nahi aati",
+        "Iska Paper Craft se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paper Craft ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Paper boat, plane aur top aasan hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Paper Craft ke bare me ek line likho.",
+       "a": "Kaagaz mod kar (fold) kai cheezein banti hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: craft"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paper Craft par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

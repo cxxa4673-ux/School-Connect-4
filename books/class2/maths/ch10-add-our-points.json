@@ -1,0 +1,154 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Add Our Points",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Add Our Points",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Khel me point jodte hain! Do anka wale numbers ko jodna seekho."
+  },
+  {
+   "type": "p",
+   "text": "Bade numbers jodne ke liye dahai alag aur ikai alag jodo. Ikai ka jawaab 9 se bada ho to 10 aage le jaao (carry)."
+  },
+  {
+   "type": "h2",
+   "text": "1. Bina carry wala jod"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "23 + 15 = 38 (20+10 = 30, 3+5 = 8)",
+    "41 + 27 = 68",
+    "52 + 36 = 88"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "2. Carry wala jod"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "27 + 15: 7 + 5 = 12 -> 2 likho, 1 carry; 2 + 1 + 1 = 4 -> 42",
+    "36 + 28 = 64",
+    "49 + 25 = 74"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "24 + 13 kitna hoga?",
+    "Carry kab lagta hai?",
+    "45 + 38 me pehle kya jodein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Point ka khel",
+   "text": "Do dost mil kar khelo. Har sahi jawaab par 10 point. 5 sawaal ke baad sabse zyada point wala jeeta."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jod (addition)",
+    "carry (aage le jaana)",
+    "kul (total)",
+    "point"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "27 + 15 = ?",
+       "options": [
+        "32",
+        "42",
+        "52"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "43 + 26 = ?",
+       "options": [
+        "69",
+        "59",
+        "79"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Carry kab karte hain?",
+       "options": [
+        "jab ikai 9 se zyada ho",
+        "jab dahai kam ho",
+        "kabhi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "35 + 24 = ___",
+       "a": "59"
+      },
+      {
+       "q": "48 + 17 = ___",
+       "a": "65"
+      },
+      {
+       "q": "56 + 39 = ___",
+       "a": "95"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek dukan me 34 laddoo the. 28 aur aaye. Ab kitne?",
+       "a": "34 + 28 = 62 laddoo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Do number banao jinka jod 50 aaye.",
+       "a": "Jaise 25 + 25 ya 30 + 20."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Pehle ikai jodo, phir dahai - carry bhoolna nahi."
+  }
+ ]
+}

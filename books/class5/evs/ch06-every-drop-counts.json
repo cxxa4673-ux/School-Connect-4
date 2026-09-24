@@ -1,0 +1,132 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 6,
+  "chapterTitle": "Every Drop Counts",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Every Drop Counts",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paani ki ek boond bhi keemti hai - isko bachana hamara kaam!"
+  },
+  {
+   "type": "p",
+   "text": "Duniya me bahut paani hai, par peene layak paani bahut kam."
+  },
+  {
+   "type": "p",
+   "text": "Kuch jagah log tanker se paani laate hain, kuch jagah haath se pump karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Paani bachane ke tarike: nal band rakhna, baalti me nahana, boond-bood wali sinchai, barsaat ka paani jama karna."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Brush karte samay nal band rakho.",
+    "Kapde dho kar paani se farsh dhote ho? Use karo.",
+    "Baarish ka paani chhat se tanki me jama karo."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paani kahan se aata hai?",
+    "Paani bachane ke kya tarike hain?",
+    "Baarish ka paani kaise jama karte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water audit",
+   "text": "Ek din me tum kitne baar paani use karte ho - list banao. Phir 3 tarike likho jinse bachaya ja sakta hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paani (water)",
+    "boond (drop)",
+    "sinchai (irrigation)",
+    "sanrakshan (conserve)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Peene layak paani kitna hai?",
+       "options": [
+        "bahut kam",
+        "poora samundar",
+        "aadha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Brush karte samay nal band rakhne se kya hota hai?",
+       "options": [
+        "paani bachta hai",
+        "paani badhta hai",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rainwater harvesting ka matlab?",
+       "options": [
+        "baarish ka paani jama karna",
+        "paani bechna",
+        "nadi banana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Paani bachane ke do tarike likho.",
+       "a": "Nal band, baalti se nahana."
+      },
+      {
+       "q": "Paani ganda karne se kya nuksan hota hai?",
+       "a": "Bimariyan failti hain aur machhliyan marti hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne school me paani bachane ka ek plan 4 line me likho.",
+       "a": "Apne shabdon me likho: Duniya me bahut paani hai, par peene layak paani bahut kam. Kuch jagah log tanker se paani laate hain, kuch jagah haath se pump karte hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Boond-boond se sagar banta hai - ek boond bhi mat barbaad karo."
+  }
+ ]
+}

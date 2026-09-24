@@ -1,0 +1,155 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Halves and Quarters",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Halves and Quarters",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aadha, chauthai, teen chauthai - baantne ka hisaab!"
+  },
+  {
+   "type": "p",
+   "text": "Kisi cheez ko do barabar hisson me baanto to har hissa aadha (1/2) hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Chaar barabar hisson me baanto to har hissa chauthai (1/4) hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Aadhe se aadha = chauthai. Do chauthai = aadha."
+  },
+  {
+   "type": "objects",
+   "shape": "apple",
+   "count": 4,
+   "caption": "Ek seb ke 4 barabar hisse - har hissa 1/4."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Baanta",
+    "Har hissa"
+   ],
+   "rows": [
+    [
+     "2 hisse",
+     "1/2 (aadha)"
+    ],
+    [
+     "4 hisse",
+     "1/4 (chauthai)"
+    ],
+    [
+     "3 hisse",
+     "1/3 (tihai)"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chauthai ka matlab kya hai?",
+    "4 roti ke chauthai kitne hisse honge?",
+    "Aadha aur chauthai me kaun bada hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Paper folding",
+   "text": "Ek kaagaz ko 2, phir 4, phir 8 barabar hisson me mod kar kaato. Har hisse ka naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aadha (half)",
+    "chauthai (quarter)",
+    "barabar (equal)",
+    "hissa (part)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "2 barabar hisse me ek hissa kya kehlata hai?",
+       "options": [
+        "aadha",
+        "chauthai",
+        "tihai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1/2 aur 1/4 me kaun bada?",
+       "options": [
+        "1/2",
+        "1/4",
+        "barabar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "8 ke chauthai kitne?",
+       "options": [
+        "2",
+        "4",
+        "1"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "12 ke aadhe kitne hote hain?",
+       "a": "6."
+      },
+      {
+       "q": "20 ka chauthai kitna?",
+       "a": "5."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek cake 8 hisson me kata. Tumne 2 hisse khaye. Kitna hissa khaya? Aadha hua ya chauthai?",
+       "a": "2/8 = 1/4 - chauthai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bhinn me neeche wala number jitna bada, hissa utna chhota."
+  }
+ ]
+}

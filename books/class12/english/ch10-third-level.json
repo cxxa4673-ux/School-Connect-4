@@ -1,0 +1,306 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "The Third Level",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "The Third Level",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vistas - 1"
+  },
+  {
+   "type": "p",
+   "text": "Jack Finney ki kahani - Grand Central Station ka \"teesra star\" (third level)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jack Finney ki kahani - Grand ________ Station ka \"teesra star\" (third level).",
+     "a": "Central"
+    },
+    {
+     "q": "Table dekhkar batao: Third level ka baat kya hai?",
+     "a": "1894 ki duniya"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"fantasy aur reality\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Charley ko teesre star par 1894 ki duniya milti hai - purani America."
+  },
+  {
+   "type": "p",
+   "text": "Wahan se usne gaadi (currency) badal kar tikat khareedi."
+  },
+  {
+   "type": "p",
+   "text": "Sam (dost) ne kaha - teesra star sirf kalpna hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sam (dost) ne kaha - teesra star sirf ________ hai.",
+     "a": "kalpna"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: samay ki yatra, bhagna (escape) aur kalpna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Charley ki patni Louisa ko bhi sapna aata hai - 1894."
+  },
+  {
+   "type": "p",
+   "text": "Sam gayab ho jaata hai - shayad teesre star me chala gaya."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: samay ki yatra, bhagna (escape) aur kalpna."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"fantasy aur reality\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Baat"
+   ],
+   "rows": [
+    [
+     "Third level",
+     "1894 ki duniya"
+    ],
+    [
+     "Sam",
+     "gayab"
+    ],
+    [
+     "Charley",
+     "hairan"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Third level kya hai?",
+    "Sam kahan gaya?",
+    "Kahani ka vishay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Time travel",
+   "text": "Apne shahar ka 1910 aur 2026 ka chitra soch kar likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the third level"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Station kaun sa?",
+       "options": [
+        "Grand Central",
+        "New Delhi",
+        "Kings Cross"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Third level par kaun sa saal?",
+       "options": [
+        "1894",
+        "1994",
+        "1850"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tikat kis liye?",
+       "options": [
+        "Galesburg",
+        "Delhi",
+        "London"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sam ka kya hua?",
+       "options": [
+        "gayab",
+        "wapas",
+        "bimar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "samay-yatra aur kalpna",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Jack Finney ki kahani - Grand Central Station ka \"teesra star\" (third level).\nKaaran (R): Board me \"fantasy aur reality\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Charley ko teesre star par 1894 ki duniya milti hai - purani America.\nKaaran (R): Vishay: samay ki yatra, bhagna (escape) aur kalpna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Wahan se usne gaadi (currency) badal kar tikat khareedi.\nKaaran (R): Sam (dost) ne kaha - teesra star sirf kalpna hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Charley ka kaam kya tha?",
+       "a": "Businessman (vyapari)."
+      },
+      {
+       "q": "Louisa kaun thi?",
+       "a": "Charley ki patni."
+      },
+      {
+       "q": "Kalpna (fantasy) aur asliyat me farak likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Teisre star ka varnan likho (100 shabd).",
+       "a": "1894 ka mahaul, purani cheezein."
+      },
+      {
+       "q": "Kahani fantasy kyun hai - samjhao.",
+       "a": "Samay ki yatra sambhav nahi."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Third Level",
+       "passage": "Jack Finney ki kahani - Grand Central Station ka \"teesra star\" (third level). Charley ko teesre star par 1894 ki duniya milti hai - purani America.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"fantasy aur reality\" ka sawaal.",
+         "a": "Board me \"fantasy aur reality\" ka sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Third level ke liye kya diya gaya hai?",
+         "a": "1894 ki duniya"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Agar tum 100 saal peeche ja sakte to kya dekhoge - 5 line.",
+       "a": "Apne shabdon me likho: Jack Finney ki kahani - Grand Central Station ka \"teesra star\" (third level). Charley ko teesre star par 1894 ki duniya milti hai - purani America."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: third level ka varnan aur fantasy ka vishleshan - 5 mark."
+  }
+ ]
+}

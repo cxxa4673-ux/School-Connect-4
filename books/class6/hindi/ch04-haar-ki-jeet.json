@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Haar ki Jeet (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Haar ki Jeet (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Haar ki Jeet (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Patra har baar asafal hota hai, par ________ nahi maanta.",
+     "a": "haar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: himmat, prayas aur safalta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Haar me chhupi jeet ki kahani."
+  },
+  {
+   "type": "p",
+   "text": "Patra har baar asafal hota hai, par haar nahi maanta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ki madad se rasta aasaan hota hai.",
+     "a": "Doosron"
+    },
+    {
+     "q": "Sahi ya galat batao: Sachcha sukh doosron ko khush karne me hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sahanshilta (patience) aur lagan (dedication)."
+  },
+  {
+   "type": "p",
+   "text": "Doosron ki madad se rasta aasaan hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Sachcha sukh doosron ko khush karne me hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: himmat, prayas aur safalta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Haar",
+     "defeat"
+    ],
+    [
+     "Lagan",
+     "dedication"
+    ],
+    [
+     "Sahanshilta",
+     "sabra"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Patra ne haar ko jeet me kaise badla?",
+    "Lagan ka matlab?",
+    "Kahani ki seekh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Try again",
+   "text": "Ek mushkil kaam 3 tarike se karne ki koshish karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "haar",
+    "jeet",
+    "lagan",
+    "mehnat"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "haar se jeet",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Safalta ke liye kya zaroori?",
+       "options": [
+        "lagan aur mehnat",
+        "kismat",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Lagan ka matlab likho.",
+       "a": "Poori nishtha se kaam."
+      },
+      {
+       "q": "Asafalta se kya seekha?",
+       "a": "Phir se koshish karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kahani ka saar 6 line me likho.",
+       "a": "Saar: Haar me chhupi jeet ki kahani. Patra har baar asafal hota hai, par haar nahi maanta."
+      },
+      {
+       "q": "Apni ek asafalta aur usse mili seekh likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek kaam jisme pehle fail hue - dobara try karo aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: prerna wali line likho - answer prabhavi lagega."
+  }
+ ]
+}

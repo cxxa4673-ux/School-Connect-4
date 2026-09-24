@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "chapterNo": 7,
+  "chapterTitle": "India's Cultural Roots",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "India's Cultural Roots",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat ki ________ jadein bahut gehari hain.",
+     "a": "sanskritik"
+    },
+    {
+     "q": "Table dekhkar batao: Sahitya ka yogdan kya hai?",
+     "a": "Ved, Upanishad, Mahakavya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharatiya ganit me shunya, dashamlav paddhati aur Aryabhatta ka yogdan bada hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Bharat ki sanskritik jadein - Ved, Ramayan, Mahabharat aur jaati-vividhta!"
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki sanskritik jadein bahut gehari hain. Sabse puraani jaankari Vedon me hai - Rigveda, Samaveda, Yajurveda, Atharvaveda."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Upanishad, Puran aur do mahakavya - Ramayan aur ________ - hamari parampara ke bade stambh hain.",
+     "a": "Mahabharat"
+    },
+    {
+     "q": "Sahi ya galat batao: Sangam sahitya Tamil ka puraana khand-kavya hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Upanishad, Puran aur do mahakavya - Ramayan aur Mahabharat - hamari parampara ke bade stambh hain."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha ke kshetra me Sanskrit, Pali, Prakrit aur Tamil jaise puraane bhashaayein hain."
+  },
+  {
+   "type": "p",
+   "text": "Sangam sahitya Tamil ka puraana khand-kavya hai. Bharatiya ganit me shunya, dashamlav paddhati aur Aryabhatta ka yogdan bada hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Yogdan"
+   ],
+   "rows": [
+    [
+     "Sahitya",
+     "Ved, Upanishad, Mahakavya"
+    ],
+    [
+     "Ganit",
+     "shunya aur dashamlav"
+    ],
+    [
+     "Aayurveda",
+     "charaka, sushruta"
+    ],
+    [
+     "Kala",
+     "natya, sangeet, chitrakala"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Char Ved ke naam likho.",
+    "Do mahakavya kaun se hain?",
+    "Bharatiya ganit me kya yogdan raha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family heritage",
+   "text": "Apne ghar me jo parampara/puja/tyohaar nibhai jaati hai, uske baare me 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sanskriti (culture)",
+    "Ved",
+    "mahakavya (epic)",
+    "parampara (tradition)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse puraana Ved?",
+       "options": [
+        "Rigveda",
+        "Samaveda",
+        "Yajurveda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shunya ka yogdan kis kshetra me?",
+       "options": [
+        "ganit",
+        "sangeet",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sangam sahitya kis bhasha me hai?",
+       "options": [
+        "Tamil",
+        "Hindi",
+        "Bengali"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do mahakavya ke naam likho.",
+       "a": "Ramayan aur Mahabharat."
+      },
+      {
+       "q": "Aayurveda ke do mahaan naam likho.",
+       "a": "Charaka aur Sushruta."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bharat ki sanskriti ki 3 baatein likho jispar tumhe garv hai.",
+       "a": "Apne shabdon me likho: Bharat ki sanskritik jadein bahut gehari hain. Sabse puraani jaankari Vedon me hai - Rigveda, Samaveda, Yajurveda, Atharvaveda. Upanishad, Puran aur do mahakavya - Ramayan aur Mahabharat - hamari parampara ke bade stambh hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Apni sanskriti jaanne se apni jadein mazboot hoti hain."
+  }
+ ]
+}

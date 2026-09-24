@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 6,
+  "chapterTitle": "Birbal ki Khichdi (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Birbal ki Khichdi (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Birbal ki Khichdi (Kahani) - kahani | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________: buddhi, sabra aur hasya.",
+     "a": "Vishay"
+    },
+    {
+     "q": "Sahi ya galat batao: Raja ki shart aur Birbal ki upaay (trick).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Birbal ne khichdi (rice-lentil dish) bina aag ke kaise banayi?"
+  },
+  {
+   "type": "p",
+   "text": "Buddhi (cleverness) se mushkil kaam mumkin."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Sabra (patience) ka mazedaar sabak.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sabra (patience) ka mazedaar sabak."
+  },
+  {
+   "type": "p",
+   "text": "Raja ki shart aur Birbal ki upaay (trick)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: buddhi, sabra aur hasya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Khichdi",
+     "rice-lentil dish"
+    ],
+    [
+     "Sabra",
+     "patience"
+    ],
+    [
+     "Upaay",
+     "trick"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Birbal ne kya kiya?",
+    "Raja ne kya shart rakhi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Clever riddle",
+   "text": "Ek paheli likho aur uska uttar bhi."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "birbal",
+    "khichdi",
+    "buddhi",
+    "raja"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Birbal kis ke darbar me the?",
+       "options": [
+        "Akbar",
+        "Babur",
+        "Sher Shah"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Birbal ki khaas baat?",
+       "options": [
+        "buddhi",
+        "dhan",
+        "shakti"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Khichdi kis se banti hai?",
+       "a": "Chawal aur dal."
+      },
+      {
+       "q": "Sabra ka matlab likho.",
+       "a": "Intezar karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Birbal ne khichdi (rice-lentil dish) bina aag ke kaise banayi? Buddhi (cleverness) se mushkil kaam mumkin."
+      },
+      {
+       "q": "Birbal ki buddhi ka ek udaharan likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek paheli banao aur dost se poochho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ka ant apne shabdon me likho."
+  }
+ ]
+}

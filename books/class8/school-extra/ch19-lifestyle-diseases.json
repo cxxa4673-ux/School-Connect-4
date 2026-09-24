@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 19,
+  "chapterTitle": "Health: Lifestyle Diseases",
+  "level": "middle"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Health: Lifestyle Diseases",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Health: Lifestyle Diseases (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Jeevan-shaili (lifestyle) se hone wali bimariyan."
+  },
+  {
+   "type": "p",
+   "text": "Motapa (obesity), diabetes aur hypertension."
+  },
+  {
+   "type": "p",
+   "text": "Kaaran - junk food, kam vyayam, stress."
+  },
+  {
+   "type": "p",
+   "text": "Bachav - santulit aahar, roz khel, acchi neend."
+  },
+  {
+   "type": "p",
+   "text": "Samay par jaanch (checkup) karwao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bimari",
+    "Bachav"
+   ],
+   "rows": [
+    [
+     "Diabetes",
+     "kam cheeni"
+    ],
+    [
+     "Obesity",
+     "vyayam"
+    ],
+    [
+     "Hypertension",
+     "kam namak"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lifestyle disease ke 2 udaharan?",
+    "Bachav ke 3 tarike?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Habit audit",
+   "text": "Apni 5 aadatein likho aur ek badalne ka plan."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lifestyle",
+    "diabetes",
+    "obesity",
+    "bachav"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Health: Lifestyle Diseases ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Jeevan-shaili (lifestyle) se hone wali bimariyan",
+        "Ye baat paath me nahi aati",
+        "Iska Health: Lifestyle Diseases se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Health: Lifestyle Diseases ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Motapa (obesity), diabetes aur hypertension",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Health: Lifestyle Diseases ke bare me ek line likho.",
+       "a": "Jeevan-shaili (lifestyle) se hone wali bimariyan"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: lifestyle"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Health: Lifestyle Diseases par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

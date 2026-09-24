@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "The Chair",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "The Chair",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 2 - Friendship"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dada ji ki purani kursi toot gayi thi - pariwar ne nayi kursi ________ chahi.",
+     "a": "kharidni"
+    },
+    {
+     "q": "quality kya hai? Apne shabdon me likho.",
+     "a": "Agle saal kursi waise hi mazboot thi aur bachche ne seekha - quality mehngi nahi, samajhdari hoti hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Bachche ne achhi kursi chuni aur dada ji ne usme baith kar kaha - \"Ab yeh meri dost hai.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dada ji ki purani kursi toot gayi thi - pariwar ne nayi kursi kharidni chahi."
+  },
+  {
+   "type": "p",
+   "text": "Bachche ne kaha - \"Purani kursi phenk do.\" Dada ji ne kaha - \"Ek baar bajaar le chalo.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ne kaha - \"Purani kursi phenk do.\" Dada ji ne kaha - \"Ek baar bajaar le chalo.\"",
+     "a": "Bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Dada ji ne kaha - \"Yeh sasti hai par kamzor bhi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bajaar me sabse sasti kursi khareedi gayi - par woh tez hil-ti thi."
+  },
+  {
+   "type": "p",
+   "text": "Dada ji ne kaha - \"Yeh sasti hai par kamzor bhi. Zindagi me sabse sasti nahi, sabse tikau cheez chuno.\""
+  },
+  {
+   "type": "p",
+   "text": "Bachche ne achhi kursi chuni aur dada ji ne usme baith kar kaha - \"Ab yeh meri dost hai.\""
+  },
+  {
+   "type": "p",
+   "text": "Agle saal kursi waise hi mazboot thi aur bachche ne seekha - quality mehngi nahi, samajhdari hoti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "sturdy",
+     "mazboot"
+    ],
+    [
+     "bargain",
+     "sasta sauda"
+    ],
+    [
+     "quality",
+     "gunvatta"
+    ],
+    [
+     "wisdom",
+     "samajhdari"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachche ne kya kaha?",
+    "Dada ji ne kya samjhaya?",
+    "Kursi ka kaam kya tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Quality check",
+   "text": "Ghar me 3 cheezein dekho jo purani hain par abhi bhi achhi hain. Likho wo kis padarth ki hain."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sturdy",
+    "quality",
+    "wisdom",
+    "bargain"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kis ki kursi toot gayi?",
+       "options": [
+        "Dada ji",
+        "maa",
+        "bachcha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dada ji ne kya kaha?",
+       "options": [
+        "sabse tikau chuno",
+        "sabse sasta chuno",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Saal bhar baad kursi?",
+       "options": [
+        "mazboot thi",
+        "toot gayi",
+        "bech di"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Sturdy\" ka matlab likho.",
+       "a": "Mazboot."
+      },
+      {
+       "q": "Kursi kis liye khareedi gayi?",
+       "a": "Dada ji ke baithne ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Sasta ro kar, mehnga so kar\" - is kahani ke aadhar par 5 line likho.",
+       "a": "Apne shabdon me likho: Dada ji ki purani kursi toot gayi thi - pariwar ne nayi kursi kharidni chahi. Bachche ne kaha - \"Purani kursi phenk do.\" Dada ji ne kaha - \"Ek baar bajaar le chalo.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Hamesha tikau cheez chuno - quality pehle."
+  }
+ ]
+}

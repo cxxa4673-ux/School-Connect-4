@@ -1,0 +1,33 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "tagline": "Poorvi 6 ke 5 units par apni writing - kahani, kavita, vyakaran aur lekhan ke saath",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class6/english/ch01-bottle-of-dew.json",
+  "/home/user/School-Connect-4/books/class6/english/ch02-raven-and-fox.json",
+  "/home/user/School-Connect-4/books/class6/english/ch03-rama-to-the-rescue.json",
+  "/home/user/School-Connect-4/books/class6/english/ch04-unlikely-best-friends.json",
+  "/home/user/School-Connect-4/books/class6/english/ch05-friends-prayer.json",
+  "/home/user/School-Connect-4/books/class6/english/ch06-the-chair.json",
+  "/home/user/School-Connect-4/books/class6/english/ch07-neem-baba.json",
+  "/home/user/School-Connect-4/books/class6/english/ch08-what-a-bird-thought.json",
+  "/home/user/School-Connect-4/books/class6/english/ch09-spices-that-heal-us.json",
+  "/home/user/School-Connect-4/books/class6/english/ch10-change-of-heart.json",
+  "/home/user/School-Connect-4/books/class6/english/ch11-the-winner.json",
+  "/home/user/School-Connect-4/books/class6/english/ch12-yoga-way-of-life.json",
+  "/home/user/School-Connect-4/books/class6/english/ch13-hamara-bharat.json",
+  "/home/user/School-Connect-4/books/class6/english/ch14-the-kites.json",
+  "/home/user/School-Connect-4/books/class6/english/ch15-ila-sachani.json",
+  "/home/user/School-Connect-4/books/class6/english/ch16-national-war-memorial.json",
+  "/home/user/School-Connect-4/books/class6/english/ch17-grammar-corner.json",
+  "/home/user/School-Connect-4/books/class6/english/ch18-writing-corner.json"
+ ],
+ "coverArt": "books/assets/middle-english-stories.jpg",
+ "howToUse": "Har chapter me pehle shabd (table) padho, phir kahani/kavita, phir \"Socho aur batao\" muh se karo. Abhyas likhkar answer key se jaancho. Kavita zor se padho aur kahani apne shabdon me sunao."
+}

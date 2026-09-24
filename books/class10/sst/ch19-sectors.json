@@ -1,0 +1,296 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 19,
+  "chapterTitle": "Sectors of the Indian Economy",
+  "level": "senior"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Sectors of the Indian Economy",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part D - Economics"
+  },
+  {
+   "type": "p",
+   "text": "Arthavyavastha ke 3 kshetra: prathmik (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Arthavyavastha ke 3 kshetra: ________ (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana).",
+     "a": "prathmik"
+    },
+    {
+     "q": "Table dekhkar batao: Prathmik ka udaharan kya hai?",
+     "a": "kheti, machhli"
+    },
+    {
+     "q": "Sahi ya galat batao: Saksharta aur kaushal (skill) se log aage badh sakte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prathmik me pratyaksh prakriti se kaam; dvitiyak me kachcha maal tayyar banana; tritiyak me seva."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me ab bhi sabse zyada log kheti me kaam karte hain (prathmik kshetra)."
+  },
+  {
+   "type": "p",
+   "text": "GDP me sabse bada hissa tritiyak kshetra ka hai - par wahan kaam kam logon ko milta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prathmik me ________ prakriti se kaam; dvitiyak me kachcha maal tayyar banana; tritiyak me seva.",
+     "a": "pratyaksh"
+    },
+    {
+     "q": "Sahi ya galat batao: MGNREGA (2005) gaon me 100 din ka rozgaar deti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aspashth (unorganised) kshetra me log kam tankhwah, bina suraksha ke kaam karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Rojgar badhane ke liye manufacturing aur chhoti udyog ko badhana zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "MGNREGA (2005) gaon me 100 din ka rozgaar deti hai."
+  },
+  {
+   "type": "p",
+   "text": "Saksharta aur kaushal (skill) se log aage badh sakte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Udaharan",
+    "GDP me"
+   ],
+   "rows": [
+    [
+     "Prathmik",
+     "kheti, machhli",
+     "kam"
+    ],
+    [
+     "Dvitiyak",
+     "kapda, gadi",
+     "medium"
+    ],
+    [
+     "Tritiyak",
+     "bank, IT, school",
+     "sabse zyada"
+    ]
+   ],
+   "widths": [
+    130,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Teen kshetra ke naam likho.",
+    "Tritiyak kshetra me kya aata hai?",
+    "MGNREGA kya deti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Job survey",
+   "text": "Apne ghar ke 10 logon ke kaam likho aur unhe kshetra me baanto (prathmik/dvitiyak/tritiyak). Kaun sa sabse zyada?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "prathmik",
+    "dvitiyak",
+    "tritiyak",
+    "MGNREGA",
+    "unorganised"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kheti kis kshetra me?",
+       "options": [
+        "prathmik",
+        "dvitiyak",
+        "tritiyak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bank kis kshetra me?",
+       "options": [
+        "tritiyak",
+        "prathmik",
+        "dvitiyak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "MGNREGA kab?",
+       "options": [
+        "2005",
+        "1991",
+        "1950"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "GDP me sabse bada?",
+       "options": [
+        "tritiyak",
+        "prathmik",
+        "dvitiyak"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Arthavyavastha ke 3 kshetra: prathmik (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana).\nKaaran (R): Saksharta aur kaushal (skill) se log aage badh sakte hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Prathmik me pratyaksh prakriti se kaam; dvitiyak me kachcha maal tayyar banana; tritiyak me seva.\nKaaran (R): MGNREGA (2005) gaon me 100 din ka rozgaar deti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat me ab bhi sabse zyada log kheti me kaam karte hain (prathmik kshetra).\nKaaran (R): GDP me sabse bada hissa tritiyak kshetra ka hai - par wahan kaam kam logon ko milta hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Dvitiyak kshetra ka udaharan.",
+       "a": "Kapda ya Gadi banane wali udyog."
+      },
+      {
+       "q": "Unorganised sector ka matlab?",
+       "a": "Bina suraksha aur kam tankhwah wala kaam."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Teen kshetra ki tulna karo (5 line).",
+       "a": "Prathmik - prakriti, dvitiyak - udyog, tritiyak - seva."
+      },
+      {
+       "q": "Rojgar badhane ke 5 upay likho.",
+       "a": "Manufacturing, skill, MSME, MGNREGA, tourism."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Sectors of the Indian Economy",
+       "passage": "Arthavyavastha ke 3 kshetra: prathmik (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana). Prathmik me pratyaksh prakriti se kaam; dvitiyak me kachcha maal tayyar banana; tritiyak me seva.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"prathmik\" shabd ka arth apne shabdon me likho.",
+         "a": "Arthavyavastha ke 3 kshetra: prathmik (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Saksharta aur kaushal (skill) se log aage badh sakte hain.",
+         "a": "Saksharta aur kaushal (skill) se log aage badh sakte hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Prathmik ke liye kya diya gaya hai?",
+         "a": "kheti, machhli"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen kshetra aur unke udaharan - table banao."
+  }
+ ]
+}

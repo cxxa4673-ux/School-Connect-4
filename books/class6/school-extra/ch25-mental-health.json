@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 25,
+  "chapterTitle": "Mental Health and Wellbeing",
+  "level": "middle"
+ },
+ "chapterNo": 25,
+ "chapterTitle": "Mental Health and Wellbeing",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mental Health and Wellbeing (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Mansik swasthya utna hi zaroori hai jitna saririk."
+  },
+  {
+   "type": "p",
+   "text": "Bhaavnaon (emotions) ko pehchano aur naam do."
+  },
+  {
+   "type": "p",
+   "text": "Gehri saans (deep breathing) se ghabrahat kam hoti."
+  },
+  {
+   "type": "p",
+   "text": "Kisi se baat karo - akela mat raho."
+  },
+  {
+   "type": "p",
+   "text": "Neend poore 8-9 ghante - dimaag aaram."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tareeka",
+    "Fayda"
+   ],
+   "rows": [
+    [
+     "Gehri saans",
+     "shaanti"
+    ],
+    [
+     "Baat karna",
+     "halkapan"
+    ],
+    [
+     "Neend",
+     "taza dimaag"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ghabrahat kam kaise karein?",
+    "Neend kitni zaroori?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mood diary",
+   "text": "7 din apna mood likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mansik",
+    "bhaavna",
+    "neend",
+    "breathe"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Mental Health and Wellbeing ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Mansik swasthya utna hi zaroori hai jitna saririk",
+        "Ye baat paath me nahi aati",
+        "Iska Mental Health and Wellbeing se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mental Health and Wellbeing ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Bhaavnaon (emotions) ko pehchano aur naam do",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Mental Health and Wellbeing ke bare me ek line likho.",
+       "a": "Mansik swasthya utna hi zaroori hai jitna saririk"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: mansik"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Mental Health and Wellbeing par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

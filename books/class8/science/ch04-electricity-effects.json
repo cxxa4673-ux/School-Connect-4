@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 4,
+  "chapterTitle": "Electricity: Magnetic and Heating Effects",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Electricity: Magnetic and Heating Effects",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bijli se garmi bhi, magnet bhi - current ke do kaam!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bijli ke taar me charge ka bahav (________) hota hai - ampere me naapte hain.",
+     "a": "current"
+    },
+    {
+     "q": "Table dekhkar batao: Heater ka kaam kya hai?",
+     "a": "garmi"
+    },
+    {
+     "q": "Sahi ya galat batao: Bijli se bachav: sookhe haath, pura taar, MCB/fuse, bijli ke kaam me bade se madad.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bijli ke taar me charge ka bahav (current) hota hai - ampere me naapte hain."
+  },
+  {
+   "type": "p",
+   "text": "Heating effect: current taron se guzarte waqt garmi paida karta hai - heater, iron, bulb, toaster."
+  },
+  {
+   "type": "p",
+   "text": "Fuse: patla taar jo zyada current par pighal kar circuit tod deta hai - ghar bachaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Heating effect: ________ taron se guzarte waqt garmi paida karta hai - heater, iron, bulb, toaster.",
+     "a": "current"
+    },
+    {
+     "q": "Sahi ya galat batao: Electromagnet ke upyog: bell, crane (kabadi uthana), door lock, motor, speaker.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Magnetic effect: Oersted ne dekha ki current wale taar ke paas compass sui hilti hai."
+  },
+  {
+   "type": "p",
+   "text": "Electromagnet: lohe ki keel par insulated taar lipto, current do - magnet ban gaya; current hatao - magnet khatam."
+  },
+  {
+   "type": "p",
+   "text": "Electromagnet ke upyog: bell, crane (kabadi uthana), door lock, motor, speaker."
+  },
+  {
+   "type": "p",
+   "text": "Bijli se bachav: sookhe haath, pura taar, MCB/fuse, bijli ke kaam me bade se madad."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Yantra",
+    "Kaam",
+    "Effect"
+   ],
+   "rows": [
+    [
+     "Heater",
+     "garmi",
+     "heating"
+    ],
+    [
+     "Door bell",
+     "awaaz",
+     "magnetic"
+    ],
+    [
+     "Fuse",
+     "suraksha",
+     "heating"
+    ],
+    [
+     "Crane",
+     "lohe uthana",
+     "magnetic"
+    ]
+   ],
+   "widths": [
+    150,
+    170,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Heating effect ka 2 udaharan do.",
+    "Fuse kaam kaise karta hai?",
+    "Electromagnet kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make an electromagnet",
+   "text": "Ek lambi keel par insulated taar 50 baar lipto. Sirre battery se jodo aur pinni (clip) uthao. Turns badhao - kitni pinni uthati hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "current",
+    "heating effect",
+    "magnetic effect",
+    "electromagnet",
+    "fuse"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Current ki unit?",
+       "options": [
+        "ampere",
+        "volt",
+        "watt"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fuse kis dhatu ka banta hai?",
+       "options": [
+        "tin-sikha mishran",
+        "loha",
+        "taamba"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Electromagnet ko kaise band karte hain?",
+       "options": [
+        "current hata kar",
+        "turns badha kar",
+        "keel tod kar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Heating effect ke 2 udaharan likho.",
+       "a": "Heater aur iron."
+      },
+      {
+       "q": "Oersted ne kya khoj kiya?",
+       "a": "Current wale taar ke paas compass sui hilti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bijli se bachne ke 5 niyam likho.",
+       "a": "Sookhe haath, kharab taar theek karna, MCB, bade ka sahara, geeli jagah se bachav."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bijli bekar nahi jaati - ya garmi banti hai ya magnet."
+  }
+ ]
+}

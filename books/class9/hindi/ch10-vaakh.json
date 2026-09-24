@@ -1,0 +1,270 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 10,
+  "chapterTitle": "Vaakh (Laldyad)",
+  "level": "secondary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Vaakh (Laldyad)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vaakh (Laldyad) - vaakh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Laldyad (Lalleshwari) ke ________ - Kashmir ki bhakt kavi.",
+     "a": "vaakh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bhakti, atm-gyaan aur sant kavya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi."
+  },
+  {
+   "type": "p",
+   "text": "Shiv bhagti (Shaivism) aur atm-gyaan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ bhasha se Hindi anuvad.",
+     "a": "Kashmiri"
+    },
+    {
+     "q": "Sahi ya galat batao: Deh (body) aur aatma ka vivechan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Deh (body) aur aatma ka vivechan."
+  },
+  {
+   "type": "p",
+   "text": "Kashmiri bhasha se Hindi anuvad."
+  },
+  {
+   "type": "p",
+   "text": "Guru aur shishya ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bhakti, atm-gyaan aur sant kavya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Vaakh",
+     "saying"
+    ],
+    [
+     "Atm-gyaan",
+     "self knowledge"
+    ],
+    [
+     "Deh",
+     "body"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Laldyad kaun thi?",
+    "Vaakh ka vishay?",
+    "Atm-gyaan kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Vaakh recite",
+   "text": "Ek vaakh suno aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vaakh",
+    "laldyad",
+    "shiv",
+    "aatma"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Shiv bhagti (Shaivism) aur atm-gyaan",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi.\nKaaran (R): Vishay: bhakti, atm-gyaan aur sant kavya.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kashmiri bhasha se Hindi anuvad.\nKaaran (R): Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Shiv bhagti (Shaivism) aur atm-gyaan.\nKaaran (R): Deh (body) aur aatma ka vivechan.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi. Shiv bhagti (Shaivism) aur atm-gyaan."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi. Shiv bhagti (Shaivism) aur atm-gyaan."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi. Shiv bhagti (Shaivism) aur atm-gyaan."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Vaakh (Laldyad)",
+       "passage": "Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi. Shiv bhagti (Shaivism) aur atm-gyaan.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"vaakh\" shabd ka arth apne shabdon me likho.",
+         "a": "Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: bhakti, atm-gyaan aur sant kavya.",
+         "a": "Vishay: bhakti, atm-gyaan aur sant kavya."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vaakh ke liye kya diya gaya hai?",
+         "a": "saying"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: vaakh ke bhavaarth apne shabdon me likho."
+  }
+ ]
+}

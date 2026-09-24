@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "A Square and A Cube",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "A Square and A Cube",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Varg aur ghan - square aur cube ke jaadu!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kisi ________ ka varg (square) usko khud se guna karne par milta hai: 7 ka varg 49.",
+     "a": "sankhya"
+    },
+    {
+     "q": "Table dekhkar batao: 2 ka varg kya hai?",
+     "a": "4"
+    },
+    {
+     "q": "Sahi ya galat batao: Varg-mool nikaalne ke tarike: abhajya gunankhandan aur lamba bhaag (long division).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kisi sankhya ka varg (square) usko khud se guna karne par milta hai: 7 ka varg 49."
+  },
+  {
+   "type": "p",
+   "text": "Ghan (cube) usko do baar khud se guna karne par: 3 ka ghan 27."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (square root) nikaalne par wahi sankhya milti hai jiska varg diya ho.",
+     "a": "Varg-mool"
+    },
+    {
+     "q": "Sahi ya galat batao: Perfect square ke gun: unke ant me 0, 1, 4, 5, 6 ya 9 hota hai; negative sankhya ka varg-mool asli sankhya me nahi hota.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Varg-mool (square root) nikaalne par wahi sankhya milti hai jiska varg diya ho. 144 ka varg-mool 12, kyunki 12 x 12 = 144."
+  },
+  {
+   "type": "p",
+   "text": "Ghan-mool (cube root) nikaalne par wahi sankhya milti hai jiska ghan diya ho. 64 ka ghan-mool 4, kyunki 4 x 4 x 4 = 64."
+  },
+  {
+   "type": "p",
+   "text": "Perfect square ke gun: unke ant me 0, 1, 4, 5, 6 ya 9 hota hai; negative sankhya ka varg-mool asli sankhya me nahi hota."
+  },
+  {
+   "type": "p",
+   "text": "Varg-mool nikaalne ke tarike: abhajya gunankhandan aur lamba bhaag (long division)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Varg",
+    "Ghan"
+   ],
+   "rows": [
+    [
+     "2",
+     "4",
+     "8"
+    ],
+    [
+     "5",
+     "25",
+     "125"
+    ],
+    [
+     "10",
+     "100",
+     "1000"
+    ],
+    [
+     "12",
+     "144",
+     "1728"
+    ]
+   ],
+   "widths": [
+    120,
+    120,
+    203
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Varg aur ghan me kya farak hai?",
+    "169 ka varg-mool kitna hoga?",
+    "Kya 1 ke alawa kisi number ka ant 2, 3, 7, 8 par perfect square hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Square hunt",
+   "text": "1 se 30 tak ke perfect squares aur cubes dhoondo aur table banao. Kaun se sankhya dono hain?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "varg (square)",
+    "ghan (cube)",
+    "varg-mool (square root)",
+    "ghan-mool (cube root)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "13 ka varg?",
+       "options": [
+        "169",
+        "139",
+        "196"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "125 ka ghan-mool = ?",
+       "options": [
+        "5",
+        "25",
+        "15"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "225 ka varg-mool = ?",
+       "options": [
+        "15",
+        "25",
+        "12"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "17 ka varg batao.",
+       "a": "289."
+      },
+      {
+       "q": "343 ka ghan-mool batao.",
+       "a": "7."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Varg-mool nikaalo: 1024 (abhajya gunankhandan se). Steps likho.",
+       "a": "32."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Varg = sankhya x sankhya; ghan = sankhya x sankhya x sankhya."
+  }
+ ]
+}

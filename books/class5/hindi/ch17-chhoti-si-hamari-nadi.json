@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 17,
+  "chapterTitle": "Chhoti-si Hamari Nadi (Nibandh)",
+  "level": "middle"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Chhoti-si Hamari Nadi (Nibandh)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chhoti-si Hamari Nadi (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gaon ki chhoti ________ - jeevan ka aadhar.",
+     "a": "nadi"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: paryavaran aur zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gaon ki chhoti nadi - jeevan ka aadhar."
+  },
+  {
+   "type": "p",
+   "text": "Nadi me paani, machhli, aur bachchon ka khel."
+  },
+  {
+   "type": "p",
+   "text": "Nadi ka pradushan (pollution) - kachra aur factory ka paani."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Nadi me paani, machhli, aur ________ ka khel.",
+     "a": "bachchon"
+    },
+    {
+     "q": "Sahi ya galat batao: Nadi aur sanskriti - snan, pooja, mela.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nadi ko saaf rakhna sabka kaam."
+  },
+  {
+   "type": "p",
+   "text": "Nadi aur sanskriti - snan, pooja, mela."
+  },
+  {
+   "type": "p",
+   "text": "Nadi ka sanrakshan - ped lagao, kachra na daalo."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: paryavaran aur zimmedari."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Nadi",
+     "river"
+    ],
+    [
+     "Pradushan",
+     "pollution"
+    ],
+    [
+     "Zimmedari",
+     "kartavya"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chhoti nadi kaisi thi?",
+    "Pradushan se kya hani?",
+    "Nadi bachane ke 3 upay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Clean drive",
+   "text": "Ghar ke aas-paas 10 kachra uthao aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nadi",
+    "paani",
+    "pradushan",
+    "safai",
+    "sangrakshan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Nadi me kya hota hai?",
+       "options": [
+        "paani aur machhli",
+        "kachra hi",
+        "ped"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pradushan ka kaaran?",
+       "options": [
+        "kachra aur factory",
+        "barish",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nadi bachane me kaun kaam kare?",
+       "options": [
+        "sab log",
+        "sirf sarkar",
+        "koi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nadi ka ek upyog likho.",
+       "a": "Peene ka paani / kheti."
+      },
+      {
+       "q": "Nadi saaf rakhne ka 1 niyam likho.",
+       "a": "Kachra na daalo."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Chhoti nadi ka varnan 5 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Pradushan rokne ke 4 upay likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kshetra ki kisi nadi ya talab ka naam likho.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: nibandh me bhumika, vishay aur upasanghar likho."
+  }
+ ]
+}

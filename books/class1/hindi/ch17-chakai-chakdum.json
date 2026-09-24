@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 17,
+  "chapterTitle": "Chakai ke Chakdum (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Chakai ke Chakdum (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chakai ke Chakdum (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "p",
+   "text": "Chakai (waterhen) pakshi ka khel - chakdum."
+  },
+  {
+   "type": "p",
+   "text": "Pakshi paani me tairta hai."
+  },
+  {
+   "type": "p",
+   "text": "Pakshiyon ke rang aur aawaz."
+  },
+  {
+   "type": "p",
+   "text": "Prakriti me anokhe jeev."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: pakshi aur prakriti."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-crow.jpg",
+   "caption": "Pyaasa kauwa aur ghat - samajhdari se kaam ban gaya.",
+   "frac": 0.86
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chakai",
+     "waterhen"
+    ],
+    [
+     "Pakshi",
+     "bird"
+    ],
+    [
+     "Anokha",
+     "unique"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chakai kahan rehti hai?",
+    "Pakshiyon ke naam likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bird watch",
+   "text": "5 pakshi dekho aur unke rang likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chakai",
+    "pakshi",
+    "paani",
+    "rang"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Chakai (waterhen) pakshi ka khel - chakdum. Pakshi paani me tairta hai."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Chakai (waterhen) pakshi ka khel - chakdum. Pakshi paani me tairta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Chakai (waterhen) pakshi ka khel - chakdum. Pakshi paani me tairta hai."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: 5 pakshiyon ke naam likho."
+  }
+ ]
+}

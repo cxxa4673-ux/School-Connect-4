@@ -1,0 +1,1086 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Science",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "tagline": "NCERT Exploration 9 ke 13 adhyayon par apni writing - concept, activity aur abhyas ke saath",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khand",
+    "Prashn ka prakar",
+    "Sankhya",
+    "Ank (pratyek)",
+    "Kul ank"
+   ],
+   "rows": [
+    [
+     "A",
+     "Bahuvikalpiya prashn (MCQ)",
+     "16",
+     "1",
+     "16"
+    ],
+    [
+     "A",
+     "Abhikathan aur kaaran",
+     "4",
+     "1",
+     "4"
+    ],
+    [
+     "B",
+     "Laghu uttariya",
+     "6",
+     "2",
+     "12"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "E",
+     "Strotaadharit (case-based) prashn",
+     "3",
+     "4",
+     "12"
+    ],
+    [
+     "",
+     "Kul",
+     "39",
+     "",
+     "80"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 80 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Amoeba me prajanan?",
+       "options": [
+        "binary fission",
+        "budding",
+        "spore"
+       ]
+      },
+      {
+       "q": "Paani le jaane wala tissue?",
+       "options": [
+        "xylem",
+        "phloem",
+        "parenchyma"
+       ]
+      },
+      {
+       "q": "Nucleus kis kingdom me nahi?",
+       "options": [
+        "Monera",
+        "Protista",
+        "Fungi"
+       ]
+      },
+      {
+       "q": "Kaam ki unit?",
+       "options": [
+        "joule",
+        "watt",
+        "newton"
+       ]
+      },
+      {
+       "q": "Nirdesh kendra?",
+       "options": [
+        "nucleus",
+        "cytoplasm",
+        "vacuole"
+       ]
+      },
+      {
+       "q": "Namak-paani alag karne ka tarika?",
+       "options": [
+        "vapnan",
+        "filtration",
+        "distillation"
+       ]
+      },
+      {
+       "q": "Paani kis mandal me?",
+       "options": [
+        "jalmandal",
+        "vayumandal",
+        "bhumandal"
+       ]
+      },
+      {
+       "q": "Lambai ki SI unit?",
+       "options": [
+        "meter",
+        "kilogram",
+        "second"
+       ]
+      },
+      {
+       "q": "Proton ka aavesh?",
+       "options": [
+        "+1",
+        "0",
+        "-1"
+       ]
+      },
+      {
+       "q": "Bal ki unit?",
+       "options": [
+        "newton",
+        "joule",
+        "watt"
+       ]
+      },
+      {
+       "q": "Avogadro sankhya?",
+       "options": [
+        "6.022 x 10^23",
+        "3.14",
+        "9.8"
+       ]
+      },
+      {
+       "q": "Chaal ka unit?",
+       "options": [
+        "m/s",
+        "m",
+        "s"
+       ]
+      },
+      {
+       "q": "Sound kis me nahi chalti?",
+       "options": [
+        "nirvayat",
+        "paani",
+        "loha"
+       ]
+      },
+      {
+       "q": "Yeast me?",
+       "options": [
+        "budding",
+        "fission",
+        "sexual"
+       ]
+      },
+      {
+       "q": "Beej se kya banta hai?",
+       "options": [
+        "naya paudha",
+        "phool",
+        "phal"
+       ]
+      },
+      {
+       "q": "Sperm aur egg ka milap?",
+       "options": [
+        "fertilisation",
+        "pollination",
+        "budding"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain.\nKaaran (R): Board favourite: asexual ke prakar, flower ka diagram, aur pollination ke prakar.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Jantu tissue ke 4 prakar: epithelial (dhakna), connective (jodna), muscular (hilana), nervous (signal).\nKaaran (R): Epithelial tissue sharir ko dhakta hai aur pachan me avshoshan karta hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sanrakshan (conservation): forest, wildlife sanctuary, national park aur biosphere reserve - jeev vividhta bachane ke liye.\nKaaran (R): Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W = F x s; unit joule (J).\nKaaran (R): Oorja sanrakshan niyam: oorja banti ya khatam nahi hoti, sirf roop badalti hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Vegetative propagation ka ek udaharan."
+      },
+      {
+       "q": "Sclerenchyma ka kya kaam hai?"
+      },
+      {
+       "q": "Ek Protista ka udaharan do."
+      },
+      {
+       "q": "Ek pulley ka ek fayda likho."
+      },
+      {
+       "q": "Cell theory likho."
+      },
+      {
+       "q": "Filtration ke liye ek udaharan do."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Zygote se kya banta hai?"
+      },
+      {
+       "q": "Tendon aur ligament me farak likho."
+      },
+      {
+       "q": "Binomial nomenclature ke do naam likho."
+      },
+      {
+       "q": "5 N bal se 3 m chalna - kaam?"
+      },
+      {
+       "q": "Ribosome kya banata hai?"
+      },
+      {
+       "q": "Kya mixture ke gun apne hisson jaise hote hain?"
+      },
+      {
+       "q": "Biosphere kya hai?"
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Phool ke 4 bhaag likho aur kaam batao."
+      },
+      {
+       "q": "Ek paudhe ka tana (stem) mazboot kaise hota hai - tissue ke naam likho."
+      },
+      {
+       "q": "Paanch kingdom likho aur ek-ek udaharan do."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Reproduction: How Life Continues",
+       "passage": "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain. Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"prajanan\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board favourite: asexual ke prakar, flower ka diagram, aur pollination ke prakar."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Binary fission ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Tissues in Action",
+       "passage": "Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai. Paudha tissue: meristem (badhne wala), parenchyma (bharne wala), collenchyma (lacheelapan), sclerenchyma (mazboot), xylem (paani), phloem (khana).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"tissue\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Paudha tissue nirjiv material se madad paate hain, jantu tissue zyada active hote hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Epithelial ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Patterns in Life: Diversity and Classification",
+       "passage": "Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain. Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"vividhta\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Monera ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (?)    [1]",
+    "Q2. (?)    [1]",
+    "Q3. (?)    [1]",
+    "Q4. (?)    [1]",
+    "Q5. (?)    [1]",
+    "Q6. (?)    [1]",
+    "Q7. (?)    [1]",
+    "Q8. (?)    [1]",
+    "Q9. (?)    [1]",
+    "Q10. (?)    [1]",
+    "Q11. (?)    [1]",
+    "Q12. (?)    [1]",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q17. (?)    [1]",
+    "Q18. (?)    [1]",
+    "Q19. (?)    [1]",
+    "Q20. (?)    [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q21. paath dekho   [2]",
+    "Q22. paath dekho   [2]",
+    "Q23. paath dekho   [2]",
+    "Q24. paath dekho   [2]",
+    "Q25. paath dekho   [2]",
+    "Q26. paath dekho   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q27. paath dekho   [3]",
+    "Q28. paath dekho   [3]",
+    "Q29. paath dekho   [3]",
+    "Q30. paath dekho   [3]",
+    "Q31. paath dekho   [3]",
+    "Q32. paath dekho   [3]",
+    "Q33. paath dekho   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q34. paath dekho   [5]",
+    "Q35. paath dekho   [5]",
+    "Q36. paath dekho   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q37. Aadhaar paath: Reproduction: How Life Continues",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q38. Aadhaar paath: Tissues in Action",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q39. Aadhaar paath: Patterns in Life: Diversity and Classificatio",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Namak-paani alag karne ka tarika?",
+       "options": [
+        "vapnan",
+        "filtration",
+        "distillation"
+       ]
+      },
+      {
+       "q": "Paani le jaane wala tissue?",
+       "options": [
+        "xylem",
+        "phloem",
+        "parenchyma"
+       ]
+      },
+      {
+       "q": "Avogadro sankhya?",
+       "options": [
+        "6.022 x 10^23",
+        "3.14",
+        "9.8"
+       ]
+      },
+      {
+       "q": "Lambai ki SI unit?",
+       "options": [
+        "meter",
+        "kilogram",
+        "second"
+       ]
+      },
+      {
+       "q": "Sound kis me nahi chalti?",
+       "options": [
+        "nirvayat",
+        "paani",
+        "loha"
+       ]
+      },
+      {
+       "q": "Bal ki unit?",
+       "options": [
+        "newton",
+        "joule",
+        "watt"
+       ]
+      },
+      {
+       "q": "Nirdesh kendra?",
+       "options": [
+        "nucleus",
+        "cytoplasm",
+        "vacuole"
+       ]
+      },
+      {
+       "q": "Chaal ka unit?",
+       "options": [
+        "m/s",
+        "m",
+        "s"
+       ]
+      },
+      {
+       "q": "Nucleus kis kingdom me nahi?",
+       "options": [
+        "Monera",
+        "Protista",
+        "Fungi"
+       ]
+      },
+      {
+       "q": "Proton ka aavesh?",
+       "options": [
+        "+1",
+        "0",
+        "-1"
+       ]
+      },
+      {
+       "q": "Amoeba me prajanan?",
+       "options": [
+        "binary fission",
+        "budding",
+        "spore"
+       ]
+      },
+      {
+       "q": "Kaam ki unit?",
+       "options": [
+        "joule",
+        "watt",
+        "newton"
+       ]
+      },
+      {
+       "q": "Paani kis mandal me?",
+       "options": [
+        "jalmandal",
+        "vayumandal",
+        "bhumandal"
+       ]
+      },
+      {
+       "q": "Do dravia alag karne ka tarika?",
+       "options": [
+        "utpadan",
+        "chhanna",
+        "magnat"
+       ]
+      },
+      {
+       "q": "Mixture kya hai?",
+       "options": [
+        "do ya zyada padarth",
+        "ek element",
+        "ek compound"
+       ]
+      },
+      {
+       "q": "Chromatography kis liye?",
+       "options": [
+        "rang alag karna",
+        "paani saaf",
+        "namak"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Shudh padarth (pure substance) ek hi prakar ka hota hai - element ya compound; mixture me do ya zyada alag-alag.\nKaaran (R): Rozana me: paani ka shodhan, doodh se makkhan, chai chhanna - sab separation hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Jantu tissue ke 4 prakar: epithelial (dhakna), connective (jodna), muscular (hilana), nervous (signal).\nKaaran (R): Epithelial tissue sharir ko dhakta hai aur pachan me avshoshan karta hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain.\nKaaran (R): Numerical tip: pehle molar mass nikaalo, phir mol, phir kan ki sankhya.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence).\nKaaran (R): Aage ke chapters me hum in teenon ko alag-alag aur saath me padhenge.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Filtration ke liye ek udaharan do."
+      },
+      {
+       "q": "Sclerenchyma ka kya kaam hai?"
+      },
+      {
+       "q": "Ek mol oxygen me kitne molecule?"
+      },
+      {
+       "q": "Theory kya hoti hai?"
+      },
+      {
+       "q": "Sound ki chaal sabse tez kis me?"
+      },
+      {
+       "q": "Rocket kyun upar jaata hai?"
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kya mixture ke gun apne hisson jaise hote hain?"
+      },
+      {
+       "q": "Tendon aur ligament me farak likho."
+      },
+      {
+       "q": "Molar mass ka unit?"
+      },
+      {
+       "q": "Kaun si rashi kilogram me naapte hain?"
+      },
+      {
+       "q": "Echo ke liye kam se kam doori?"
+      },
+      {
+       "q": "Santulit bal ka udaharan do."
+      },
+      {
+       "q": "Cell theory likho."
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Namak, rait aur loha ka mixture kaise alag karoge - steps likho."
+      },
+      {
+       "q": "Ek paudhe ka tana (stem) mazboot kaise hota hai - tissue ke naam likho."
+      },
+      {
+       "q": "Na atom (Z = 11) aur Cl (Z = 17) ke aavesh batao aur formula likho."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Exploring Mixtures and their Separation",
+       "passage": "Shudh padarth (pure substance) ek hi prakar ka hota hai - element ya compound; mixture me do ya zyada alag-alag. Bhanjan (solution) ek saman mixture hota hai; nilanjan (suspension) me kan bade hote hain.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"mixture\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Rozana me: paani ka shodhan, doodh se makkhan, chai chhanna - sab separation hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Filtration ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Tissues in Action",
+       "passage": "Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai. Paudha tissue: meristem (badhne wala), parenchyma (bharne wala), collenchyma (lacheelapan), sclerenchyma (mazboot), xylem (paani), phloem (khana).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"tissue\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Paudha tissue nirjiv material se madad paate hain, jantu tissue zyada active hote hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Epithelial ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Atomic Foundation of Matter",
+       "passage": "Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain. Rasayanik samikaran me santulan zaroori hai - dravyaman sanrakshan niyam.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"santulan\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Numerical tip: pehle molar mass nikaalo, phir mol, phir kan ki sankhya."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Paani ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (?)    [1]",
+    "Q2. (?)    [1]",
+    "Q3. (?)    [1]",
+    "Q4. (?)    [1]",
+    "Q5. (?)    [1]",
+    "Q6. (?)    [1]",
+    "Q7. (?)    [1]",
+    "Q8. (?)    [1]",
+    "Q9. (?)    [1]",
+    "Q10. (?)    [1]",
+    "Q11. (?)    [1]",
+    "Q12. (?)    [1]",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q17. (?)    [1]",
+    "Q18. (?)    [1]",
+    "Q19. (?)    [1]",
+    "Q20. (?)    [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q21. paath dekho   [2]",
+    "Q22. paath dekho   [2]",
+    "Q23. paath dekho   [2]",
+    "Q24. paath dekho   [2]",
+    "Q25. paath dekho   [2]",
+    "Q26. paath dekho   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q27. paath dekho   [3]",
+    "Q28. paath dekho   [3]",
+    "Q29. paath dekho   [3]",
+    "Q30. paath dekho   [3]",
+    "Q31. paath dekho   [3]",
+    "Q32. paath dekho   [3]",
+    "Q33. paath dekho   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q34. paath dekho   [5]",
+    "Q35. paath dekho   [5]",
+    "Q36. paath dekho   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q37. Aadhaar paath: Exploring Mixtures and their Separation",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q38. Aadhaar paath: Tissues in Action",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q39. Aadhaar paath: Atomic Foundation of Matter",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Exploring: Entering the World of Secondary Science"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Secondary science me swagat - ab hum kaise sochte hain, wahi seekhenge.",
+    "Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence).",
+    "Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya ...",
+    "Yaad rakho: observation, hypothesis, SI unit, scientific method"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Cell: The Building Block of Life"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Itni chhoti ki aankh se na dikhe - par poori zindagi isi se.",
+    "Cell jeevan ki sabse chhoti ikai hai - sab jeev ek ya zyada cellon se bane hain.",
+    "Cell theory: sab jeev cellon se bane hain; naya cell purane cell se hi banta hai.",
+    "Yaad rakho: cell, nucleus, cytoplasm, mitochondria, chloroplast"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Tissues in Action"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek jaise cellon ka samooh - tissue aur unka kaam.",
+    "Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai.",
+    "Paudha tissue: meristem (badhne wala), parenchyma (bharne wala), collenchyma (lacheelapan), sclerenchyma (mazboot), xylem (paani), phloem (khana).",
+    "Yaad rakho: tissue, xylem, phloem, epithelial, neuron"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Describing Motion Around Us"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Gati, chaal aur dravya - motion ka hisaab.",
+    "Gati (motion) tab hoti hai jab cheez ka sthan samay ke saath badalta hai; visham aur samaan gati bhi hoti hai.",
+    "Doori (distance) aur visthapan (displacement) me farak: doori kul chal, visthapan seedha antar.",
+    "Yaad rakho: gati, chaal, veg, tvaran, visthapan"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Exploring Mixtures and their Separation"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mixture aur shudh padarth - alag karne ke 6 tarike.",
+    "Shudh padarth (pure substance) ek hi prakar ka hota hai - element ya compound; mixture me do ya zyada alag-alag.",
+    "Bhanjan (solution) ek saman mixture hota hai; nilanjan (suspension) me kan bade hote hain.",
+    "Yaad rakho: mixture, shudh padarth, utpadan, chromatography, suspension"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: How Forces Affect Motion"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bal, jadatva aur Newton ke teen niyam.",
+    "Bal (force) dhakka ya khinchav hai - unit newton (N).",
+    "Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage.",
+    "Yaad rakho: bal, jadatva, Newton ke niyam, sanveg, tvaran"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Work, Energy and Simple Machines"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kaam, oorja aur saral yantra - rozana ka physics.",
+    "Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W = F x s; unit joule (J).",
+    "Agar bal aur visthapan lambavat (90°) hon to kaam shunya - jaise sir par bojh utha kar chalna.",
+    "Yaad rakho: kaam, oorja, shakti, saral yantra, pulley"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Journey Inside the Atom"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Atom ke andar - electron, proton aur neutron.",
+    "Atom padarth ki sabse chhoti ikai hai jo rasayanik abhikriya me bhaag leta hai.",
+    "Atom ke andar: proton (dhan), neutron (udaseen) nucleus me aur electron (rin) bahar chakkar lagate hain.",
+    "Yaad rakho: atom, proton, neutron, electron, isotope"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Atomic Foundation of Matter"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kan, mol aur santulan - rasayan ka ganit.",
+    "Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain.",
+    "Rasayanik samikaran me santulan zaroori hai - dravyaman sanrakshan niyam.",
+    "Yaad rakho: mol, Avogadro sankhya, molar mass, santulan, ion"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Sound Waves: Characteristics and Applications"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Awaaz ka safar - tarang, aavritti aur pratidhwani.",
+    "Sound ek yantrik tarang (mechanical wave) hai jo madhyam (hawa, paani, thos) me chalti hai; nirvayat (vacuum) me nahi.",
+    "Aavritti (frequency) Hz me - shruti (audible) range 20 Hz se 20,000 Hz.",
+    "Yaad rakho: tarang, aavritti, echo, sonar, decibel"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Reproduction: How Life Continues"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek se do - jeevan ki nirantarta.",
+    "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain.",
+    "Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation.",
+    "Yaad rakho: prajanan, pollination, fertilisation, zygote, puberty"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Patterns in Life: Diversity and Classification"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Duniya ke jeevon ka parichay - vargikaran ke kanoon.",
+    "Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain.",
+    "Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath.",
+    "Yaad rakho: vividhta, vargikaran, binomial, kingdom, sanrakshan"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Earth as a System: Energy, Matter, and Life"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prithvi - ek poora system, jisme sab jude hain.",
+    "Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere).",
+    "Oorja ka srot sooraj hai - photosynthesis se khana, hawa ka chalna, aur paani ka chakra sab sooraj se.",
+    "Yaad rakho: vayumandal, jalmandal, bhumandal, jeevmandal, chakra"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

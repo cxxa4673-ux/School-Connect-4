@@ -1,0 +1,270 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 7,
+  "chapterTitle": "Mere Bachpan ke Din (Rekhachitr)",
+  "level": "secondary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Mere Bachpan ke Din (Rekhachitr)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mere Bachpan ke Din (Rekhachitr) - rekhachitr | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mahadevi Verma apne ________ ka varnan karti hain.",
+     "a": "bachpan"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: smriti, shiksha aur samaj.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Mahadevi Verma apne bachpan ka varnan karti hain."
+  },
+  {
+   "type": "p",
+   "text": "Bachpan me swatantrata, khel aur jigyasa."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bachpan me ________, khel aur jigyasa.",
+     "a": "swatantrata"
+    },
+    {
+     "q": "Sahi ya galat batao: Rekhachitr (memoir) ki bhasha aur bhav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ladkiyon ki shiksha ki sthiti."
+  },
+  {
+   "type": "p",
+   "text": "Samay ka badlav aur bachpan ki girah."
+  },
+  {
+   "type": "p",
+   "text": "Rekhachitr (memoir) ki bhasha aur bhav."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: smriti, shiksha aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Rekhachitr",
+     "memoir"
+    ],
+    [
+     "Jigyasa",
+     "curiosity"
+    ],
+    [
+     "Sthiti",
+     "condition"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhika ka bachpan kaisa tha?",
+    "Shiksha ki sthiti kaisi thi?",
+    "Lekhika ki bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My childhood",
+   "text": "Apne bachpan ki 5 yaadein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bachpan",
+    "smriti",
+    "shiksha",
+    "lekhika"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Mahadevi Verma apne bachpan ka varnan karti hain",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Bachpan me swatantrata, khel aur jigyasa",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Mahadevi Verma apne bachpan ka varnan karti hain.\nKaaran (R): Vishay: smriti, shiksha aur samaj.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rekhachitr (memoir) ki bhasha aur bhav.\nKaaran (R): Mahadevi Verma apne bachpan ka varnan karti hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bachpan me swatantrata, khel aur jigyasa.\nKaaran (R): Samay ka badlav aur bachpan ki girah.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Mahadevi Verma apne bachpan ka varnan karti hain. Bachpan me swatantrata, khel aur jigyasa."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Mahadevi Verma apne bachpan ka varnan karti hain. Bachpan me swatantrata, khel aur jigyasa."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Mahadevi Verma apne bachpan ka varnan karti hain. Bachpan me swatantrata, khel aur jigyasa."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Mere Bachpan ke Din (Rekhachitr)",
+       "passage": "Mahadevi Verma apne bachpan ka varnan karti hain. Bachpan me swatantrata, khel aur jigyasa.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"bachpan\" shabd ka arth apne shabdon me likho.",
+         "a": "Mahadevi Verma apne bachpan ka varnan karti hain."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: smriti, shiksha aur samaj.",
+         "a": "Vishay: smriti, shiksha aur samaj."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Rekhachitr ke liye kya diya gaya hai?",
+         "a": "memoir"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: lekhika ki bhasha aur bhav alag likho."
+  }
+ ]
+}

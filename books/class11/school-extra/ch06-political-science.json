@@ -1,0 +1,282 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 6,
+  "chapterTitle": "Political Science (Rajnitishastra)",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Political Science (Rajnitishastra)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Political Science (Rajnitishastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Rajneeti vigyan - satta (power), shasan aur samaj."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ka samvidhan (constitution) - 1950 me lagu."
+  },
+  {
+   "type": "p",
+   "text": "Samvidhan sabha aur Dr. B.R. Ambedkar ka yogdan."
+  },
+  {
+   "type": "p",
+   "text": "Mool adhikar (fundamental rights) aur mool kartavya."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra (democracy) - janta ka shasan, chunav aur samanata."
+  },
+  {
+   "type": "p",
+   "text": "Rajya ke ang: vidhayika, karyapalika, nyaypalika."
+  },
+  {
+   "type": "p",
+   "text": "Sanghvad (federalism) - kendra aur rajya ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Rajneetik siddhant (theory): swatantrata, samanata, nyay."
+  },
+  {
+   "type": "p",
+   "text": "Panchayati raj aur sthaaniya shasan."
+  },
+  {
+   "type": "p",
+   "text": "Nagrik (citizen) ki bhumika - vote, jaagrukta, aur kanoon ka palan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sangathan",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Vidhayika",
+     "kanoon banana"
+    ],
+    [
+     "Karyapalika",
+     "lagu karna"
+    ],
+    [
+     "Nyaypalika",
+     "nyay dena"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Samvidhan kab lagu hua?",
+    "Mool adhikar kya hain?",
+    "Loktantra me vote ka mahatva?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rights chart",
+   "text": "Apni class ke liye 5 adhikar aur 3 kartavya likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "political science (rajnitishastra)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Samvidhan kab lagu?",
+       "options": [
+        "26 Jan 1950",
+        "15 Aug 1947",
+        "1952"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mool adhikar kitne?",
+       "options": [
+        "6",
+        "4",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vidhayika ka kaam?",
+       "options": [
+        "kanoon banana",
+        "nyay",
+        "tax"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Federalism kis ke beech?",
+       "options": [
+        "kendra aur rajya",
+        "do desh",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Panchayat kis star par?",
+       "options": [
+        "gaon",
+        "desh",
+        "rajya"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Rajneeti vigyan - satta (power), shasan aur samaj.\nKaaran (R): Nagrik (citizen) ki bhumika - vote, jaagrukta, aur kanoon ka palan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat ka samvidhan (constitution) - 1950 me lagu.\nKaaran (R): Panchayati raj aur sthaaniya shasan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mool adhikar (fundamental rights) aur mool kartavya.\nKaaran (R): Loktantra (democracy) - janta ka shasan, chunav aur samanata.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Loktantra ka matlab likho.",
+       "a": "Janta ka, janta ke liye shasan."
+      },
+      {
+       "q": "Mool kartavya ka ek udaharan.",
+       "a": "Samvidhan ka palan, rashtriya nishan ka samman."
+      },
+      {
+       "q": "Ambedkar ko samvidhan ka nirmata kyun kehte hain?",
+       "a": "Draft committee ke adhyaksh."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Mool adhikaron ki 6 suchi likho.",
+       "a": "Samanata, swatantrata, shoshan ke viruddh, dharm, sanskriti-shiksha, samvidhan upchar."
+      },
+      {
+       "q": "Sanghvad ke fayde aur chunauti likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Nagrik ke 3 kartavya likho.",
+       "a": "Vote, kanoon palan, samman."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Political Science (Rajnitishastra)",
+       "passage": "Rajneeti vigyan - satta (power), shasan aur samaj. Bharat ka samvidhan (constitution) - 1950 me lagu.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Panchayati raj aur sthaaniya shasan.",
+         "a": "Panchayati raj aur sthaaniya shasan."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vidhayika ke liye kya diya gaya hai?",
+         "a": "kanoon banana"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek loktantrik mulya likho jise tum roz jee sakte ho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: adhikar, kartavya aur samvidhan ke anuchchhed - yaad rakho."
+  }
+ ]
+}

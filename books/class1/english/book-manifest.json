@@ -1,0 +1,33 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "tagline": "Simple reading passages, word lists, sound practice aur kaam karne wale sawaal - Marigold-1 ke theme par likhi apni passages",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "coverArt": "books/assets/class1-english-cover.jpg",
+ "howToUse": "Bachche ko pehle passage zor se padhkar sunao, phir wo khud padhe. Har chapter me \"Sound time\" (phonics), \"Grammar time\", \"Socho aur batao\" aur \"Abhyas\" hai. Sawaal uska jawaab pehle muh se, phir likhkar. Answer key har chapter ke ant me hai - jaldi jawaab na dikhao, pehle bachche ko sochne do.",
+ "chapters": [
+  "books/class1/english/ch01-a-happy-child.json",
+  "books/class1/english/ch02-three-little-pigs.json",
+  "books/class1/english/ch03-after-a-bath.json",
+  "books/class1/english/ch04-the-bubble-the-straw-and-the-shoe.json",
+  "books/class1/english/ch05-one-little-kitten.json",
+  "books/class1/english/ch06-lalu-and-peelu.json",
+  "books/class1/english/ch07-once-i-saw-a-little-bird.json",
+  "books/class1/english/ch08-mittu-and-the-yellow-mango.json",
+  "books/class1/english/ch09-merrygoround.json",
+  "books/class1/english/ch10-circle.json",
+  "books/class1/english/ch11-if-i-were-an-apple.json",
+  "books/class1/english/ch12-our-tree.json",
+  "books/class1/english/ch13-a-little-turtle.json",
+  "books/class1/english/ch14-the-tiger-and-the-mosquito.json",
+  "books/class1/english/ch15-clouds.json",
+  "books/class1/english/ch16-anandis-rainbow.json",
+  "books/class1/english/ch17-flying-man.json",
+  "books/class1/english/ch18-the-tailor-and-his-friend.json"
+ ]
+}

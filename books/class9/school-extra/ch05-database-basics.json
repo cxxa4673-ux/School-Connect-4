@@ -1,0 +1,237 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 5,
+  "chapterTitle": "Database Basics and DBMS",
+  "level": "secondary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Database Basics and DBMS",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Database Basics and DBMS (Information Technology) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Database - organised data ka sangrah."
+  },
+  {
+   "type": "p",
+   "text": "Table - row (record) aur column (field)."
+  },
+  {
+   "type": "p",
+   "text": "Primary key - har record ki alag pehchaan."
+  },
+  {
+   "type": "p",
+   "text": "Query se sawaal puchhte hain - SQL."
+  },
+  {
+   "type": "p",
+   "text": "DBMS ke fayde - suraksha, speed, sharing."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Record",
+     "ek row"
+    ],
+    [
+     "Field",
+     "ek column"
+    ],
+    [
+     "Query",
+     "sawaal"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Primary key kya hai?",
+    "DBMS ke 2 fayde?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Design a table",
+   "text": "Students table banao (5 field, 5 record)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "database",
+    "table",
+    "primary key",
+    "sql"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Database Basics and DBMS ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Database - organised data ka sangrah",
+        "Ye baat paath me nahi aati",
+        "Iska Database Basics and DBMS se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Database Basics and DBMS ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Table - row (record) aur column (field)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Database - organised data ka sangrah.\nKaaran (R): DBMS ke fayde - suraksha, speed, sharing.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Query se sawaal puchhte hain - SQL.\nKaaran (R): Database - organised data ka sangrah.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Table - row (record) aur column (field).\nKaaran (R): Primary key - har record ki alag pehchaan.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Database Basics and DBMS ke bare me ek line likho.",
+       "a": "Database - organised data ka sangrah"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: database"
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Database Basics and DBMS par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Database Basics and DBMS",
+       "passage": "Database - organised data ka sangrah. Table - row (record) aur column (field).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"database\" shabd ka arth apne shabdon me likho.",
+         "a": "Database - organised data ka sangrah."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: DBMS ke fayde - suraksha, speed, sharing.",
+         "a": "DBMS ke fayde - suraksha, speed, sharing."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Record ke liye kya diya gaya hai?",
+         "a": "ek row"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

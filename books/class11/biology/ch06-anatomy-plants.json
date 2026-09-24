@@ -1,0 +1,382 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 6,
+  "chapterTitle": "Anatomy of Flowering Plants",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Anatomy of Flowering Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Anatomy of Flowering Plants - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Uttak (tissue) kya hai - saman koshikaon ka samooh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Uttak (tissue) kya hai - saman ________ ka samooh.",
+     "a": "koshikaon"
+    },
+    {
+     "q": "Table dekhkar batao: Xylem ka kaam kya hai?",
+     "a": "paani aur khanij"
+    },
+    {
+     "q": "Sahi ya galat batao: Kaasth (wood) ke chakra (annual rings) se umar ka andaza.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vibhajan (meristematic) uttak: shirsh (apical), visthapit (lateral, cambium), aur adhaar (intercalary)."
+  },
+  {
+   "type": "p",
+   "text": "Sthayi (permanent) uttak: saral (simple) - parenchyma, collenchyma, sclerenchyma."
+  },
+  {
+   "type": "p",
+   "text": "Sanyukt (complex) uttak: xylem (paani le jaata hai) aur phloem (khana le jaata hai)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________, periderm aur cork (kaapu) - bahari raksha.",
+     "a": "Epidermis"
+    },
+    {
+     "q": "Sahi ya galat batao: Divtiyik vriddhi (secondary growth) - cambium se tana mota hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Epidermis, periderm aur cork (kaapu) - bahari raksha."
+  },
+  {
+   "type": "p",
+   "text": "Ek-beejpatri (monocot) aur do-beejpatri (dicot) jad aur tana me farak."
+  },
+  {
+   "type": "p",
+   "text": "Divtiyik vriddhi (secondary growth) - cambium se tana mota hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Kaasth (wood) ke chakra (annual rings) se umar ka andaza."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Uttak",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Xylem",
+     "paani aur khanij"
+    ],
+    [
+     "Phloem",
+     "bhojan (sucrose)"
+    ],
+    [
+     "Cambium",
+     "nayi koshikayein"
+    ],
+    [
+     "Epidermis",
+     "raksha"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Meristematic uttak ke 3 prakar likho.",
+    "Xylem aur phloem ka kaam?",
+    "Annual rings kya batati hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Stem slice",
+   "text": "Ek dhaage ke paudhe (dhaniya) ka tana kaato aur lobe se dekho - uttak dikhte hain?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "anatomy of flowering plants"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ootak (tissue) kya hai",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ek jaise koshikaon ka samooh jo ek kaam karta hai; paudhon me meristematic (badhne wala) aur sthir (permanent) ootak.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sthir ootak ke prakar: saral",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Parenchyma (photosynthesis, bhandaar), collenchyma (lacchadar, patyo me), sclerenchyma (kathor - nariyal ka chhilka).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jaalvahi (complex) ootak: xylem aur phloem",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Xylem: tracheids, vessels, fibre, parenchyma - paani upar le jaata hai; phloem: sieve tube, companion cell - khana baantta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dvibeeji aur ikabeeji tana me antar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dvibeeji: puraana xylem kendra me, cambium ki ring; ikabeeji: scattered vascular bundle (chidke hue) - chord, karyakshetra.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Patte ki antahsanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Upper epidermis, palisade (zyada chloroplast), spongy ootak (samanantar), xylem-phloem wali shira; stomata aur guard cell.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sanrachna aur karye ka sambandh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Xylem ke vessel patli aur khokhli hain - isliye paani aage badhta hai; phloem ki sieve plate khana bhejne me madad karti hai (structure-function link).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Ootak (tissue) kya hai, Sthir ootak ke prakar: saral, Jaalvahi (complex) ootak: xylem aur phloem, Dvibeeji aur ikabeeji tana me antar, Patte ki antahsanrachna, Sanrachna aur karye ka sambandh - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paani kis uttak se?",
+       "options": [
+        "xylem",
+        "phloem",
+        "cambium"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khana kis uttak se?",
+       "options": [
+        "phloem",
+        "xylem",
+        "cork"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cambium kahan?",
+       "options": [
+        "visthapit meristem",
+        "shirsh",
+        "adhaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sthayi uttak ka prakar?",
+       "options": [
+        "saral aur sanyukt",
+        "sirf saral",
+        "sirf sanyukt"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Annual rings se kya pata?",
+       "options": [
+        "umar",
+        "rang",
+        "bhaar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Uttak (tissue) kya hai - saman koshikaon ka samooh.\nKaaran (R): Upper epidermis, palisade (zyada chloroplast), spongy ootak (samanantar), xylem-phloem wali shira; stomata aur guard cell.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vibhajan (meristematic) uttak: shirsh (apical), visthapit (lateral, cambium), aur adhaar (intercalary).\nKaaran (R): Xylem: tracheids, vessels, fibre, parenchyma - paani upar le jaata hai; phloem: sieve tube, companion cell - khana baantta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sthayi (permanent) uttak: saral (simple) - parenchyma, collenchyma, sclerenchyma.\nKaaran (R): Sanyukt (complex) uttak: xylem (paani le jaata hai) aur phloem (khana le jaata hai).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Uttak ki paribhasha likho.",
+       "a": "Saman koshikaon ka samooh jo vishesh kaam karta hai."
+      },
+      {
+       "q": "Sclerenchyma ke gun likho.",
+       "a": "Sakht deewar, ghan (dead) koshikayein."
+      },
+      {
+       "q": "Cork kya karta hai?",
+       "a": "Paani aur rog se raksha."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Monocot aur dicot tana me 5 farak likho.",
+       "a": "Vascular bundles ka bichhav, cambium, pith, xylem ka aakar."
+      },
+      {
+       "q": "Secondary growth ka varnan karo (6 line).",
+       "a": "Cambium se naye xylem-phloem; tana mota."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Anatomy of Flowering Plants",
+       "passage": "Uttak (tissue) kya hai - saman koshikaon ka samooh. Vibhajan (meristematic) uttak: shirsh (apical), visthapit (lateral, cambium), aur adhaar (intercalary).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kaasth (wood) ke chakra (annual rings) se umar ka andaza.",
+         "a": "Kaasth (wood) ke chakra (annual rings) se umar ka andaza."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Xylem ke liye kya diya gaya hai?",
+         "a": "paani aur khanij"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek podhe ke tane ka chhota transverse section banao aur bhaag likho.",
+       "a": "Apne shabdon me likho: Uttak (tissue) kya hai - saman koshikaon ka samooh. Vibhajan (meristematic) uttak: shirsh (apical), visthapit (lateral, cambium), aur adhaar (intercalary)."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: xylem-phloem ke kaam aur monocot-dicot farak - dono zaroori."
+  }
+ ]
+}

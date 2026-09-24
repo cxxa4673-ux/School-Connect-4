@@ -1,0 +1,1019 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Mathematics",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "tagline": "Class 12 Mathematics - formula tables, step-by-step method aur solved numericals",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khand",
+    "Prashn ka prakar",
+    "Sankhya",
+    "Ank (pratyek)",
+    "Kul ank"
+   ],
+   "rows": [
+    [
+     "A",
+     "Bahuvikalpiya prashn (MCQ)",
+     "20",
+     "1",
+     "20"
+    ],
+    [
+     "B",
+     "Ati laghu uttariya",
+     "5",
+     "2",
+     "10"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "6",
+     "3",
+     "18"
+    ],
+    [
+     "D",
+     "Deergh uttariya",
+     "4",
+     "5",
+     "20"
+    ],
+    [
+     "E",
+     "Strotaadharit (case-based) prashn",
+     "3",
+     "4",
+     "12"
+    ],
+    [
+     "",
+     "Kul",
+     "38",
+     "",
+     "80"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 80 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rekha ka samikaran?",
+       "options": [
+        "(x-x1)/a = (y-y1)/b",
+        "x + y = z",
+        "ax + by = c"
+       ]
+      },
+      {
+       "q": "A 3x2 aur B 2x4 ka gunan?",
+       "options": [
+        "3x4",
+        "2x2",
+        "nahi hota"
+       ]
+      },
+      {
+       "q": "Optimum solution kahan?",
+       "options": [
+        "corner points",
+        "beech me",
+        "bahar"
+       ]
+      },
+      {
+       "q": "x^n ka sammelan?",
+       "options": [
+        "x^(n+1)/(n+1)",
+        "nx^(n-1)",
+        "x^n/n"
+       ]
+      },
+      {
+       "q": "sin^-1 x + cos^-1 x?",
+       "options": [
+        "pi/2",
+        "pi",
+        "0"
+       ]
+      },
+      {
+       "q": "sin^-1 x ka derivative?",
+       "options": [
+        "1/sqrt(1-x^2)",
+        "cos x",
+        "-1/sqrt(1-x^2)"
+       ]
+      },
+      {
+       "q": "Independent hone par?",
+       "options": [
+        "P(A N B) = P(A)P(B)",
+        "P(A) + P(B)",
+        "P(A)/P(B)"
+       ]
+      },
+      {
+       "q": "Equivalence relation me kitne gun?",
+       "options": [
+        "3",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "q": "Circle ka area?",
+       "options": [
+        "pi r^2",
+        "2 pi r",
+        "pi r"
+       ]
+      },
+      {
+       "q": "f''(x) < 0 par?",
+       "options": [
+        "maximum",
+        "minimum",
+        "kuch nahi"
+       ]
+      },
+      {
+       "q": "dy/dx + Py = Q me IF?",
+       "options": [
+        "e^(int P dx)",
+        "int Q dx",
+        "P Q"
+       ]
+      },
+      {
+       "q": "2x2 determinant?",
+       "options": [
+        "ad - bc",
+        "ab - cd",
+        "a + d"
+       ]
+      },
+      {
+       "q": "Perpendicular ho to?",
+       "options": [
+        "a.b = 0",
+        "a.b = 1",
+        "axb = 0"
+       ]
+      },
+      {
+       "q": "Plane ka normal?",
+       "options": [
+        "(a,b,c)",
+        "(x,y,z)",
+        "(0,0,0)"
+       ]
+      },
+      {
+       "q": "Do rekhayein lambavat jab?",
+       "options": [
+        "a1a2 + b1b2 + c1c2 = 0",
+        "= 1",
+        "cross = 0"
+       ]
+      },
+      {
+       "q": "Doori ka sutra?",
+       "options": [
+        "|ax1+by1+cz1-d|/|n|",
+        "ax1+by1",
+        "|n|"
+       ]
+      },
+      {
+       "q": "Origin se plane ki doori?",
+       "options": [
+        "|d|/|n|",
+        "d",
+        "0"
+       ]
+      },
+      {
+       "q": "Symmetric matrix me?",
+       "options": [
+        "A = A'",
+        "A = -A'",
+        "A = 0"
+       ]
+      },
+      {
+       "q": "Identity matrix me?",
+       "options": [
+        "diagonal 1",
+        "sab 1",
+        "sab 0"
+       ]
+      },
+      {
+       "q": "A + B ke liye?",
+       "options": [
+        "saman order",
+        "saman row",
+        "kuch nahi"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Direction ratios kya hain?"
+      },
+      {
+       "q": "Matrix aur determinant me farak likho."
+      },
+      {
+       "q": "Corner point ka mahatva kyun?"
+      },
+      {
+       "q": "ILATE ka matlab likho."
+      },
+      {
+       "q": "Principal branch kyun chahiye?"
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (6 x 3 = 18 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Samantar rekhayein ka test."
+      },
+      {
+       "q": "Skew-symmetric ka udaharan."
+      },
+      {
+       "q": "Infeasible kya hai?"
+      },
+      {
+       "q": "Nishchit sammelan ka kshetrafal se sambandh."
+      },
+      {
+       "q": "cos^-1 (-x) ka matlab."
+      },
+      {
+       "q": "Roll's theorem ki shart likho."
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (4 x 5 = 20 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "(1,2,3) aur (4,6,9) ke beech doori nikaalo."
+      },
+      {
+       "q": "[1 2; 3 4] ka transpose likho."
+      },
+      {
+       "q": "Z = 3x + 2y ko x + y <= 4, x, y >= 0 me maximise karo."
+      },
+      {
+       "q": "Integral (2x + 3) dx nikaalo."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Three Dimensional Geometry",
+       "passage": "Bindu ke nirdeshank (coordinates): (x, y, z). Do binduon ke beech doori = sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Rekha aur samtal ke beech ka kon."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Rekha ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Matrices",
+       "passage": "Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein. Koshthak (order) m x n - rows x columns; element a(ij).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Matrix ka prayog: equation hal karna aur transformation."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Jod ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Linear Programming",
+       "passage": "Rekhik pranayan (linear programming) - sabse kam/sabse zyada ka ganit. Uddeshya falan (objective function) Z = ax + by - maximise/minimise.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"linear programming\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Rekhik pranayan ka itihaas - Dantzig ka simplex method."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Objective ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (?)    [1]",
+    "Q2. (?)    [1]",
+    "Q3. (?)    [1]",
+    "Q4. (?)    [1]",
+    "Q5. (?)    [1]",
+    "Q6. (?)    [1]",
+    "Q7. (?)    [1]",
+    "Q8. (?)    [1]",
+    "Q9. (?)    [1]",
+    "Q10. (?)    [1]",
+    "Q11. (?)    [1]",
+    "Q12. (?)    [1]",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "Q17. (?)    [1]",
+    "Q18. (?)    [1]",
+    "Q19. (?)    [1]",
+    "Q20. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q21. paath dekho   [2]",
+    "Q22. paath dekho   [2]",
+    "Q23. paath dekho   [2]",
+    "Q24. paath dekho   [2]",
+    "Q25. paath dekho   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q26. paath dekho   [3]",
+    "Q27. paath dekho   [3]",
+    "Q28. paath dekho   [3]",
+    "Q29. paath dekho   [3]",
+    "Q30. paath dekho   [3]",
+    "Q31. paath dekho   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q32. paath dekho   [5]",
+    "Q33. paath dekho   [5]",
+    "Q34. paath dekho   [5]",
+    "Q35. paath dekho   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q36. Aadhaar paath: Three Dimensional Geometry",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q37. Aadhaar paath: Matrices",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q38. Aadhaar paath: Linear Programming",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "sin^-1 x ka derivative?",
+       "options": [
+        "1/sqrt(1-x^2)",
+        "cos x",
+        "-1/sqrt(1-x^2)"
+       ]
+      },
+      {
+       "q": "A 3x2 aur B 2x4 ka gunan?",
+       "options": [
+        "3x4",
+        "2x2",
+        "nahi hota"
+       ]
+      },
+      {
+       "q": "dy/dx + Py = Q me IF?",
+       "options": [
+        "e^(int P dx)",
+        "int Q dx",
+        "P Q"
+       ]
+      },
+      {
+       "q": "Equivalence relation me kitne gun?",
+       "options": [
+        "3",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "q": "Perpendicular ho to?",
+       "options": [
+        "a.b = 0",
+        "a.b = 1",
+        "axb = 0"
+       ]
+      },
+      {
+       "q": "f''(x) < 0 par?",
+       "options": [
+        "maximum",
+        "minimum",
+        "kuch nahi"
+       ]
+      },
+      {
+       "q": "sin^-1 x + cos^-1 x?",
+       "options": [
+        "pi/2",
+        "pi",
+        "0"
+       ]
+      },
+      {
+       "q": "2x2 determinant?",
+       "options": [
+        "ad - bc",
+        "ab - cd",
+        "a + d"
+       ]
+      },
+      {
+       "q": "Optimum solution kahan?",
+       "options": [
+        "corner points",
+        "beech me",
+        "bahar"
+       ]
+      },
+      {
+       "q": "Circle ka area?",
+       "options": [
+        "pi r^2",
+        "2 pi r",
+        "pi r"
+       ]
+      },
+      {
+       "q": "Rekha ka samikaran?",
+       "options": [
+        "(x-x1)/a = (y-y1)/b",
+        "x + y = z",
+        "ax + by = c"
+       ]
+      },
+      {
+       "q": "x^n ka sammelan?",
+       "options": [
+        "x^(n+1)/(n+1)",
+        "nx^(n-1)",
+        "x^n/n"
+       ]
+      },
+      {
+       "q": "Independent hone par?",
+       "options": [
+        "P(A N B) = P(A)P(B)",
+        "P(A) + P(B)",
+        "P(A)/P(B)"
+       ]
+      },
+      {
+       "q": "Chain niyam?",
+       "options": [
+        "dy/du x du/dx",
+        "dy/dx + du/dx",
+        "dy du"
+       ]
+      },
+      {
+       "q": "Differentiable to?",
+       "options": [
+        "continuous",
+        "discontinuous",
+        "kuch nahi"
+       ]
+      },
+      {
+       "q": "ln x ka derivative?",
+       "options": [
+        "1/x",
+        "x",
+        "e^x"
+       ]
+      },
+      {
+       "q": "MVT kis par?",
+       "options": [
+        "continuous + differentiable",
+        "sirf continuous",
+        "kuch nahi"
+       ]
+      },
+      {
+       "q": "Symmetric matrix me?",
+       "options": [
+        "A = A'",
+        "A = -A'",
+        "A = 0"
+       ]
+      },
+      {
+       "q": "Identity matrix me?",
+       "options": [
+        "diagonal 1",
+        "sab 1",
+        "sab 0"
+       ]
+      },
+      {
+       "q": "A + B ke liye?",
+       "options": [
+        "saman order",
+        "saman row",
+        "kuch nahi"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Roll's theorem ki shart likho."
+      },
+      {
+       "q": "Matrix aur determinant me farak likho."
+      },
+      {
+       "q": "Degree kya hai?"
+      },
+      {
+       "q": "Reflexive ka matlab likho."
+      },
+      {
+       "q": "Collinear vectors ka test."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (6 x 3 = 18 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Logarithmic differentiation kab use karein?"
+      },
+      {
+       "q": "Skew-symmetric ka udaharan."
+      },
+      {
+       "q": "Particular solution kab milta hai?"
+      },
+      {
+       "q": "Aik-aik falan kya hai?"
+      },
+      {
+       "q": "Work ka sutra vector me."
+      },
+      {
+       "q": "Maxima ka matlab likho."
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (4 x 5 = 20 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "y = (x^2 + 1)^3 ka derivative nikaalo."
+      },
+      {
+       "q": "[1 2; 3 4] ka transpose likho."
+      },
+      {
+       "q": "Radioactive kshaya ka samikaran likho aur hal karo."
+      },
+      {
+       "q": "Sanyojan ka udaharan do aur samjhao."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Continuity and Differentiability",
+       "passage": "Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a). Vibhedyata (differentiability) - derivative ka hona.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Second order derivative aur uska matlab (acceleration, curvature)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: sin x ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Matrices",
+       "passage": "Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein. Koshthak (order) m x n - rows x columns; element a(ij).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Matrix ka prayog: equation hal karna aur transformation."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Jod ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Differential Equations",
+       "passage": "Avyavart samikaran (differential equation) - derivative wala samikaran. Koti (order) - sabse zyada derivative ki koti; ghaat (degree) - us derivative ki ghaat.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bharat me ganit ka itihaas - yeh adhyay hamari parampara se jodta hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Variable separable ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (?)    [1]",
+    "Q2. (?)    [1]",
+    "Q3. (?)    [1]",
+    "Q4. (?)    [1]",
+    "Q5. (?)    [1]",
+    "Q6. (?)    [1]",
+    "Q7. (?)    [1]",
+    "Q8. (?)    [1]",
+    "Q9. (?)    [1]",
+    "Q10. (?)    [1]",
+    "Q11. (?)    [1]",
+    "Q12. (?)    [1]",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "Q17. (?)    [1]",
+    "Q18. (?)    [1]",
+    "Q19. (?)    [1]",
+    "Q20. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q21. paath dekho   [2]",
+    "Q22. paath dekho   [2]",
+    "Q23. paath dekho   [2]",
+    "Q24. paath dekho   [2]",
+    "Q25. paath dekho   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q26. paath dekho   [3]",
+    "Q27. paath dekho   [3]",
+    "Q28. paath dekho   [3]",
+    "Q29. paath dekho   [3]",
+    "Q30. paath dekho   [3]",
+    "Q31. paath dekho   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q32. paath dekho   [5]",
+    "Q33. paath dekho   [5]",
+    "Q34. paath dekho   [5]",
+    "Q35. paath dekho   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q36. Aadhaar paath: Continuity and Differentiability",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q37. Aadhaar paath: Matrices",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q38. Aadhaar paath: Differential Equations",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Relations and Functions"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Relations and Functions - board pattern: formula + method + solved example.",
+    "Sambandh (relation) - do samuchay (sets) ke elements ke beech jodi.",
+    "Sambandh ke prakar: tatstha (reflexive), samasit (symmetric), sancharak (transitive).",
+    "Yaad rakho: relations and functions"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Inverse Trigonometric Functions"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Inverse Trigonometric Functions - board pattern: formula + method + solved example.",
+    "Sin, cos, tan ke inverse falan - sin^-1 x, cos^-1 x, tan^-1 x.",
+    "Principal value branch - output ka mukhya antar (range) fix rehta hai.",
+    "Yaad rakho: inverse trigonometric functions"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Matrices"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Matrices - board pattern: formula + method + solved example.",
+    "Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein.",
+    "Koshthak (order) m x n - rows x columns; element a(ij).",
+    "Yaad rakho: matrices"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Determinants"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Determinants - board pattern: formula + method + solved example.",
+    "Sarunik (determinant) - varg matrix se ek sankhya.",
+    "3x3 ka sarunik - pehli pankti se expansion (asaar/cofactor).",
+    "Yaad rakho: determinants"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Continuity and Differentiability"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Continuity and Differentiability - board pattern: formula + method + solved example.",
+    "Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a).",
+    "Vibhedyata (differentiability) - derivative ka hona.",
+    "Yaad rakho: continuity and differentiability"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Application of Derivatives"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Application of Derivatives - board pattern: formula + method + solved example.",
+    "Badhti (increasing) aur ghatti (decreasing) falan - dy/dx ka chinh.",
+    "Sthaniya adhiktam (local maximum) aur nyuntam (minimum) - first derivative test.",
+    "Yaad rakho: application of derivatives"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Integrals"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Integrals - board pattern: formula + method + solved example.",
+    "Sammelan (integration) - derivative ka ulata; ant-bhedak (antiderivative).",
+    "Pratisthapan (substitution) vidhi - u = g(x) rakh kar hum.",
+    "Yaad rakho: integrals"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Application of Integrals"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Application of Integrals - board pattern: formula + method + solved example.",
+    "Curve ke neeche ka kshetrafal (area) - integral se.",
+    "X-axis ke upar ka area = int y dx.",
+    "Yaad rakho: application of integrals"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Differential Equations"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Differential Equations - board pattern: formula + method + solved example.",
+    "Avyavart samikaran (differential equation) - derivative wala samikaran.",
+    "Koti (order) - sabse zyada derivative ki koti; ghaat (degree) - us derivative ki ghaat.",
+    "Yaad rakho: differential equations"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Vector Algebra"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Vector Algebra - board pattern: formula + method + solved example.",
+    "Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf magnitude.",
+    "Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi (collinear).",
+    "Yaad rakho: vector algebra"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Three Dimensional Geometry"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Three Dimensional Geometry - board pattern: formula + method + solved example.",
+    "Bindu ke nirdeshank (coordinates): (x, y, z).",
+    "Do binduon ke beech doori = sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2).",
+    "Yaad rakho: three dimensional geometry"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Linear Programming"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Linear Programming - board pattern: formula + method + solved example.",
+    "Rekhik pranayan (linear programming) - sabse kam/sabse zyada ka ganit.",
+    "Uddeshya falan (objective function) Z = ax + by - maximise/minimise.",
+    "Yaad rakho: linear programming"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Probability"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Probability - board pattern: formula + method + solved example.",
+    "Prayikta (probability) - kisi ghatna ke hone ka bharosa.",
+    "Conditional probability: P(A|B) = P(A  N  B) / P(B).",
+    "Yaad rakho: probability"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 8,
+  "chapterTitle": "Rituraj - Kanyadaan",
+  "level": "secondary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Rituraj - Kanyadaan",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rituraj - Kanyadaan - kavita | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rituraj ki kavita - ________ aur vivah ki bhaavna.",
+     "a": "kanyadaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: parivar, riti aur bhaav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rituraj ki kavita - kanyadaan aur vivah ki bhaavna."
+  },
+  {
+   "type": "p",
+   "text": "Pita ki bhaavna aur beti ka bhavishya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ riti (custom) ka chitr.",
+     "a": "Samajik"
+    },
+    {
+     "q": "Sahi ya galat batao: Pita ki bhaavna aur beti ka bhavishya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samajik riti (custom) ka chitr."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me mamta aur karuna."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: parivar, riti aur bhaav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Kanyadaan",
+     "giving away daughter"
+    ],
+    [
+     "Mamta",
+     "affection"
+    ],
+    [
+     "Riti",
+     "custom"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kanyadaan ka kya arth?",
+    "Pita ki bhaavna likho?",
+    "Kavita ka vishay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family talk",
+   "text": "Apne parivar ki bhaavna par 4 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kanyadaan",
+    "pita",
+    "beti",
+    "bhaav"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Rituraj ki kavita - kanyadaan aur vivah ki bhaavna",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Pita ki bhaavna aur beti ka bhavishya",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Rituraj ki kavita - kanyadaan aur vivah ki bhaavna.\nKaaran (R): Vishay: parivar, riti aur bhaav.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vishay: parivar, riti aur bhaav.\nKaaran (R): Rituraj ki kavita - kanyadaan aur vivah ki bhaavna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pita ki bhaavna aur beti ka bhavishya.\nKaaran (R): Samajik riti (custom) ka chitr.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Rituraj ki kavita - kanyadaan aur vivah ki bhaavna. Pita ki bhaavna aur beti ka bhavishya."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Rituraj ki kavita - kanyadaan aur vivah ki bhaavna. Pita ki bhaavna aur beti ka bhavishya."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Rituraj ki kavita - kanyadaan aur vivah ki bhaavna. Pita ki bhaavna aur beti ka bhavishya."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Rituraj - Kanyadaan",
+       "passage": "Rituraj ki kavita - kanyadaan aur vivah ki bhaavna. Pita ki bhaavna aur beti ka bhavishya.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"kanyadaan\" shabd ka arth apne shabdon me likho.",
+         "a": "Rituraj ki kavita - kanyadaan aur vivah ki bhaavna."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: parivar, riti aur bhaav.",
+         "a": "Vishay: parivar, riti aur bhaav."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Kanyadaan ke liye kya diya gaya hai?",
+         "a": "giving away daughter"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: bhaav wale prashn me \"karuna ras\" likho."
+  }
+ ]
+}

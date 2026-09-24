@@ -1,0 +1,386 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 2,
+  "chapterTitle": "Electrostatic Potential and Capacitance",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Electrostatic Potential and Capacitance",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Electrostatic Potential and Capacitance - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Samvibhav sthaliya (________ surface) - kaam 0, E uske lambavat.",
+     "a": "equipotential"
+    },
+    {
+     "q": "Table dekhkar batao: Shreni ka sutra kya hai?",
+     "a": "1/C = 1/C1 + 1/C2"
+    },
+    {
+     "q": "Sahi ya galat batao: Van de Graaff generator aur unke upyog (tvarak-kann).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1)."
+  },
+  {
+   "type": "p",
+   "text": "Samvibhav sthaliya (equipotential surface) - kaam 0, E uske lambavat."
+  },
+  {
+   "type": "p",
+   "text": "Dhaar mak (capacitor): do chapad aur unke beech parivahan (dielectric)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ C = Q/V; samantar plate ke liye C = epsilon0 A / d.",
+     "a": "Capacitance"
+    },
+    {
+     "q": "Sahi ya galat batao: Urja: U = (1/2) C V^2; urja ghanatva = (1/2) epsilon0 E^2.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Capacitance C = Q/V; samantar plate ke liye C = epsilon0 A / d."
+  },
+  {
+   "type": "p",
+   "text": "Shreni (series) aur samantar (parallel) sanyojan ke sutra."
+  },
+  {
+   "type": "p",
+   "text": "Dhaar kita (dielectric) ki bhumika - C badhta hai (K gunak se)."
+  },
+  {
+   "type": "p",
+   "text": "Urja: U = (1/2) C V^2; urja ghanatva = (1/2) epsilon0 E^2."
+  },
+  {
+   "type": "p",
+   "text": "Van de Graaff generator aur unke upyog (tvarak-kann)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanyojan",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Shreni",
+     "1/C = 1/C1 + 1/C2"
+    ],
+    [
+     "Samantar",
+     "C = C1 + C2"
+    ],
+    [
+     "Urja",
+     "U = (1/2) C V^2"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vibhav aur kshetra me farak?",
+    "Capacitor kya hai?",
+    "Dielectric C ko kaise badhata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Capacitor model",
+   "text": "Aluminium foil aur plastic se ek chhota capacitor model banao - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "electrostatic potential and capacitance"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vidyut vibhav (potential) V",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "V = W/q (parikshan aavesh ko anant se laya gaya karya per unit charge); skalar raashi - jodte samay chinh ka dhyan rakho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vibhav antar aur uski ganana",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bindu aavesh: V = kq/r; aavesh ke sangrah ke liye algebraic jod; E = -dV/dr (vibhav ka dhal).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Samatal (equipotential) satah",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Saman vibhav wali satah par karya shunya; E hamesha samatal ke lambvat hota hai - chaalak ki satah samatal hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dharita (capacitance)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "C = Q/V; samantar pattika (parallel plate) C = epsilon0 A/d; girole (spherical) C = 4 pi epsilon0 R; unit farad.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dharita ka sanyojan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Shreni me q samaan, C_eq ka ulta joda; samantar me V samaan, C jodte hain - urja U = (1/2)CV^2 = (1/2)Q^2/C.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dielectric aur polarisation",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dielectric lagane par C = KC (K = dielectric constant); atoms ke dipole kshetra ke vipreet mudte hain - isliye vibhav ghatta hai aur dharita badhta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Vidyut vibhav (potential) V, Vibhav antar aur uski ganana, Samatal (equipotential) satah, Dharita (capacitance), Dharita ka sanyojan, Dielectric aur polarisation - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "V ka sutra (bindu aavesh)?",
+       "options": [
+        "kq/r",
+        "kq/r^2",
+        "qE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samantar plate ka C?",
+       "options": [
+        "epsilon0 A/d",
+        "epsilon0 A d",
+        "d/epsilon0 A"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shreni me 1/C = ?",
+       "options": [
+        "1/C1 + 1/C2",
+        "C1 + C2",
+        "C1 C2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Urja ka sutra?",
+       "options": [
+        "(1/2) CV^2",
+        "CV",
+        "QV^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Equipotential par kaam?",
+       "options": [
+        "0",
+        "max",
+        "negative"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi.\nKaaran (R): Shreni me q samaan, C_eq ka ulta joda; samantar me V samaan, C jodte hain - urja U = (1/2)CV^2 = (1/2)Q^2/C.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1).\nKaaran (R): Van de Graaff generator aur unke upyog (tvarak-kann).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Samvibhav sthaliya (equipotential surface) - kaam 0, E uske lambavat.\nKaaran (R): Dhaar mak (capacitor): do chapad aur unke beech parivahan (dielectric).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Capacitance ka unit likho.",
+       "a": "Farad (F)."
+      },
+      {
+       "q": "Vibhav ka matlab likho.",
+       "a": "Ek unit dhanatmak aavesh ko lekar aane me kaam."
+      },
+      {
+       "q": "Dielectric ka ek udaharan.",
+       "a": "Kanch, abhrak (mica)."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "4 microF aur 6 microF shreni me ho to saman C nikaalo.",
+       "a": "1/C = 1/4 + 1/6 -> C = 2.4 microF."
+      },
+      {
+       "q": "12 V par 4 microF capacitor ki urja nikaalo.",
+       "a": "U = 1/2 x 4e-6 x 144 = 2.88 x 10^-4 J."
+      },
+      {
+       "q": "Dielectric ki bhumika samjhao (5 line).",
+       "a": "Kshetra kam karta hai, C badhta hai."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Electrostatic Potential and Capacitance",
+       "passage": "Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi. Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Urja: U = (1/2) C V^2; urja ghanatva = (1/2) epsilon0 E^2.",
+         "a": "Urja: U = (1/2) C V^2; urja ghanatva = (1/2) epsilon0 E^2."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Shreni ke liye kya diya gaya hai?",
+         "a": "1/C = 1/C1 + 1/C2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kyun flash (bijli) gire to ped se door rehna chahiye - 4 line.",
+       "a": "Vibhav antar bahut bada hota hai."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: shreni-samantar ke sutra aur urja ka numerical - pakke karo."
+  }
+ ]
+}

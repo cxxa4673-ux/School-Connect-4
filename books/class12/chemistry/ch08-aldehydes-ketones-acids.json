@@ -1,0 +1,410 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 8,
+  "chapterTitle": "Aldehydes, Ketones and Carboxylic Acids",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Aldehydes, Ketones and Carboxylic Acids",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aldehydes, Ketones and Carboxylic Acids - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Carbonyl group (C=O) - aldehyde me ek taraf H, ketone me dono taraf R."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ group (C=O) - aldehyde me ek taraf H, ketone me dono taraf R.",
+     "a": "Carbonyl"
+    },
+    {
+     "q": "Table dekhkar batao: Tollens ka kaam kya hai?",
+     "a": "aldehyde detect"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: formaldehyde (preservative), acetone (solvent), vinegar (acetic acid).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nomenclature: methanal (formaldehyde), ethanal, propanone (acetone), ethanoic acid."
+  },
+  {
+   "type": "p",
+   "text": "Banane ke tarike: alcohol ka oxidation, ozonolysis, aur Rosenmund reduction."
+  },
+  {
+   "type": "p",
+   "text": "Carbonyl ka nucleophilic addition - HCN, NaHSO3, alcohol se addition."
+  },
+  {
+   "type": "p",
+   "text": "Aldehyde aur ketone me farak ke test: Tollens, Fehling, Benedict, aur iodoform."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Banane ke tarike: alcohol ka oxidation, ________, aur Rosenmund reduction.",
+     "a": "ozonolysis"
+    },
+    {
+     "q": "Sahi ya galat batao: Ester ka upyog: phal (fruit) ki khushbu, flavour aur solvent.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aldol condensation aur Cannizzaro reaction."
+  },
+  {
+   "type": "p",
+   "text": "Carboxylic acid (R-COOH) - aml gun; banane ke tarike."
+  },
+  {
+   "type": "p",
+   "text": "Aml ke gun: acidity, esterification, decarboxylation."
+  },
+  {
+   "type": "p",
+   "text": "Ester ka upyog: phal (fruit) ki khushbu, flavour aur solvent."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: formaldehyde (preservative), acetone (solvent), vinegar (acetic acid)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Test",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Tollens",
+     "aldehyde detect"
+    ],
+    [
+     "Fehling",
+     "aldehyde detect"
+    ],
+    [
+     "Iodoform",
+     "CH3CO- detect"
+    ],
+    [
+     "NaHCO3",
+     "acid detect"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aldehyde aur ketone me farak?",
+    "Aldol condensation kya hai?",
+    "Vinegar kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Aldol idea",
+   "text": "Pakaye hue khaane me khushbu (vanilla) wali cheez dhoondho - ester ka kaam."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aldehydes, ketones and carboxylic acids"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Carbonyl samuh (group) ki pehchaan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Aldehyde (-CHO) aur ketone (-CO-); carbonyl ka karbon dhruviya (polar) - isliye nucleophile aakraman karta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Naamkaran aur sanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "IUPAC: aldehyde me -al, ketone me -one; common naam: formaldehyde, acetaldehyde; C=O ka pi bond aur sp2 nature.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Carbonyl ki abhikriyaayein: nucleophilic addition",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "HCN se cyanohydrin, alcohol se acetal, amine se imine; isliye carbonyl add-abhikriya deta hai (alkene se alag).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aldehyde aur ketone me antar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Tollens (silver mirror) aur Fehling pariksha sirf aldehyde deta hai; iodine pariksha (iodoform) methyl ketone ki pehchaan - board me pakka prashn.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Carboxylic acid ki sanrachna aur acidta",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "RCOOH; acidta ka kram: HCOOH > CH3COOH (alkyl samuh ka electron daan acidta ghatata hai); benzoic acid aur uske lavan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Carboxylic acid ki abhikriyaayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ester bananna (alcohol + acid + H2SO4), amide bananna, decarboxylation; ester ka hydrolysis sabun banata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aadhunik upyog aur mahatva",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Formalin (preservative), acetic acid (sirka), ester (sugandh aur flavour), aspirin aur terylene - sab isi khand ke padarth.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Carbonyl samuh (group) ki pehchaan, Naamkaran aur sanrachna, Carbonyl ki abhikriyaayein: nucleophilic addition, Aldehyde aur ketone me antar, Carboxylic acid ki sanrachna aur acidta, Carboxylic acid ki abhikriyaayein - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tollens test kis liye?",
+       "options": [
+        "aldehyde",
+        "ketone",
+        "ether"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Acetone ka formula?",
+       "options": [
+        "CH3COCH3",
+        "CH3CHO",
+        "CH3COOH"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vinegar me kaun sa aml?",
+       "options": [
+        "acetic acid",
+        "citric",
+        "HCl"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aldol condensation me?",
+       "options": [
+        "alpha-H",
+        "beta-H",
+        "koi H nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Formaldehyde ka upyog?",
+       "options": [
+        "preservative",
+        "fuel",
+        "dye"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Upyog: formaldehyde (preservative), acetone (solvent), vinegar (acetic acid).\nKaaran (R): Aldehyde (-CHO) aur ketone (-CO-); carbonyl ka karbon dhruviya (polar) - isliye nucleophile aakraman karta hai.",
+       "a": "a - Paath kehta hai: Aldehyde (-CHO) aur ketone (-CO-); carbonyl ka karbon dhruviya (polar) - isliye nucleophile aakraman karta hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Carbonyl group (C=O) - aldehyde me ek taraf H, ketone me dono taraf R.\nKaaran (R): Upyog: formaldehyde (preservative), acetone (solvent), vinegar (acetic acid).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): IUPAC: aldehyde me -al, ketone me -one; common naam: formaldehyde, acetaldehyde; C=O ka pi bond aur sp2 nature.\nKaaran (R): HCN se cyanohydrin, alcohol se acetal, amine se imine; isliye carbonyl add-abhikriya deta hai (alkene se alag).",
+       "a": "a - Paath kehta hai: HCN se cyanohydrin, alcohol se acetal, amine se imine; isliye carbonyl add-abhikriya deta hai (alkene se alag).",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ester ki khushbu ka udaharan.",
+       "a": "Banana, pineapple (fruit ester)."
+      },
+      {
+       "q": "Fehling solution ka rang?",
+       "a": "Neela; aldehyde se laal."
+      },
+      {
+       "q": "Carboxylic acid acidic kyun?",
+       "a": "Resonance-stabilised carboxylate ion."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Tollens aur Fehling test me farak likho (5 line).",
+       "a": "Reagent, sensitivity, product."
+      },
+      {
+       "q": "Carboxylic acid ke 3 upyog likho.",
+       "a": "Vinegar, ester, dawa."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Aldol condensation ka samikaran likho.",
+       "a": "2 CH3CHO -> CH3CH(OH)CH2CHO."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Aldehydes, Ketones and Carboxylic Acids",
+       "passage": "Carbonyl group (C=O) - aldehyde me ek taraf H, ketone me dono taraf R. Nomenclature: methanal (formaldehyde), ethanal, propanone (acetone), ethanoic acid.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Aml ke gun: acidity, esterification, decarboxylation.",
+         "a": "Aml ke gun: acidity, esterification, decarboxylation."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Tollens ke liye kya diya gaya hai?",
+         "a": "aldehyde detect"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me vinegar aur imli ka kaam likho - 4 line.",
+       "a": "Acid ka swad aur preservation."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Tollens/Fehling/iodoform tests aur aldol - board me zaroori."
+  }
+ ]
+}

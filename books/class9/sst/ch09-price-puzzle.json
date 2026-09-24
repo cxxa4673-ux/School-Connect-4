@@ -1,0 +1,301 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 9,
+  "chapterTitle": "The Price Puzzle: What Drives the Market",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "The Price Puzzle: What Drives the Market",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Daam kaise banta hai - manga aur purti ka khel!"
+  },
+  {
+   "type": "p",
+   "text": "Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bazaar me daam (price) ________ (demand) aur purti (supply) se tay hota hai.",
+     "a": "manga"
+    },
+    {
+     "q": "Table dekhkar batao: Manga badhi ka daam par asar kya hai?",
+     "a": "daam badha"
+    },
+    {
+     "q": "Sahi ya galat batao: Upbhokta ka adhikaar: sahi daam, jaankari, aur shikayat ka mauka.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Manga badhne par daam badhta hai; purti badhne par daam ghatta hai."
+  },
+  {
+   "type": "p",
+   "text": "Santulan daam (equilibrium price): jahan manga = purti."
+  },
+  {
+   "type": "p",
+   "text": "Badlav ke kaarak: aay, ruchi, mausam, tech, kar, aur aas-paas ke bazaar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Manga ________ par daam badhta hai; purti badhne par daam ghatta hai.",
+     "a": "badhne"
+    },
+    {
+     "q": "Sahi ya galat batao: Mudra (money) badhne se mehngai (inflation) badhti hai - rupee ki keemat ghatti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Purti ki uchit lagat (cost of production) se neeche vyapari bechna nahi chahta."
+  },
+  {
+   "type": "p",
+   "text": "Sarkar zaroori cheezon par najar rakhti hai - khaadya tel, chini, daal; MSP kisanon ko daam deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Mudra (money) badhne se mehngai (inflation) badhti hai - rupee ki keemat ghatti hai."
+  },
+  {
+   "type": "p",
+   "text": "Upbhokta ka adhikaar: sahi daam, jaankari, aur shikayat ka mauka."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Badlav",
+    "Daam par asar"
+   ],
+   "rows": [
+    [
+     "Manga badhi",
+     "daam badha"
+    ],
+    [
+     "Purti badhi",
+     "daam ghata"
+    ],
+    [
+     "Mehngai",
+     "rupee ki keemat ghati"
+    ],
+    [
+     "MSP",
+     "kisan ko daam"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Santulan daam kya hai?",
+    "Daam badhne ke 2 kaaran likho.",
+    "MSP kaun lete hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rate survey",
+   "text": "Apne mohalle me 3 sabzi ka daam poochho. Phir bazaar me ja kar tulo. Antar kyun hai - 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "manga",
+    "purti",
+    "santulan daam",
+    "mehngai",
+    "MSP"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Manga badhi to daam?",
+       "options": [
+        "badha",
+        "ghata",
+        "same"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Santulan daam par?",
+       "options": [
+        "manga = purti",
+        "manga > purti",
+        "purti > manga"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mehngai me rupee ki keemat?",
+       "options": [
+        "ghatti hai",
+        "badhti hai",
+        "same"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "MSP kis liye?",
+       "options": [
+        "kisan",
+        "vyapari",
+        "upbhokta"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai.\nKaaran (R): Mudra (money) badhne se mehngai (inflation) badhti hai - rupee ki keemat ghatti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Badlav ke kaarak: aay, ruchi, mausam, tech, kar, aur aas-paas ke bazaar.\nKaaran (R): Upbhokta ka adhikaar: sahi daam, jaankari, aur shikayat ka mauka.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Manga badhne par daam badhta hai; purti badhne par daam ghatta hai.\nKaaran (R): Santulan daam (equilibrium price): jahan manga = purti.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Supply ka matlab?",
+       "a": "Bazaar me kitna maal hai."
+      },
+      {
+       "q": "Mausam daam par kaise asar dalta hai?",
+       "a": "Fasal kharab ho to purti kam, daam badhe."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Upbhokta ke 4 adhikaar likho.",
+       "a": "Sahi jaankari, surakshit vastu, shikayat, chunav."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek udaharan se samjhao ki manga-purti se daam kaise badalta hai.",
+       "a": "Apne shabdon me likho: Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai. Manga badhne par daam badhta hai; purti badhne par daam ghatta hai."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Price Puzzle: What Drives the Market",
+       "passage": "Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai. Manga badhne par daam badhta hai; purti badhne par daam ghatta hai.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"manga\" shabd ka arth apne shabdon me likho.",
+         "a": "Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upbhokta ka adhikaar: sahi daam, jaankari, aur shikayat ka mauka.",
+         "a": "Upbhokta ka adhikaar: sahi daam, jaankari, aur shikayat ka mauka."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Manga badhi ke liye kya diya gaya hai?",
+         "a": "daam badha"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Daam hi bazaar ki bhasha hai - manga-purti se banti hai."
+  }
+ ]
+}

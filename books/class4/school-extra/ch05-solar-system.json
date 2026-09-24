@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 5,
+  "chapterTitle": "Solar System",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Solar System",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Solar System (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Suraj ke chaaron or 8 grah (planets) ghoomte hain."
+  },
+  {
+   "type": "p",
+   "text": "Kram: Budh, Shukra, Prithvi, Mangal, Brihaspati, Shani, Arun, Varun."
+  },
+  {
+   "type": "p",
+   "text": "Prithvi - ekmatra jeevan wala grah."
+  },
+  {
+   "type": "p",
+   "text": "Brihaspati sabse bada grah."
+  },
+  {
+   "type": "p",
+   "text": "Chaand prithvi ka upgrah (satellite) hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Grah",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Prithvi",
+     "jeevan"
+    ],
+    [
+     "Brihaspati",
+     "sabse bada"
+    ],
+    [
+     "Shukra",
+     "sabse garam"
+    ],
+    [
+     "Mangal",
+     "laal grah"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kitne grah hain?",
+    "Sabse bada grah kaun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Planet order",
+   "text": "8 grahon ke naam kram me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "suraj",
+    "grah",
+    "prithvi",
+    "chaand"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Solar System ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Suraj ke chaaron or 8 grah (planets) ghoomte hain",
+        "Ye baat paath me nahi aati",
+        "Iska Solar System se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Solar System ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Kram: Budh, Shukra, Prithvi, Mangal, Brihaspati, Shani, Arun,...",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Solar System ke bare me ek line likho.",
+       "a": "Suraj ke chaaron or 8 grah (planets) ghoomte hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: suraj"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Solar System par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

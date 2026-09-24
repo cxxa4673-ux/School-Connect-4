@@ -1,0 +1,157 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 18,
+  "chapterTitle": "A House Like This",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "A House Like This",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sab ke ghar alag hote hain - baraf ka ghar, patton ka ghar, tairta ghar!"
+  },
+  {
+   "type": "p",
+   "text": "Kashmir me baraf ke ghar (igloo), Assam me bamboo aur mitti ka ghar, Kerala me khaprail ki chhat wala ghar, Rajasthan me kachche ghar - mausam ke hisaab se ghar banate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jagah",
+    "Ghar",
+    "Kyun aisa"
+   ],
+   "rows": [
+    [
+     "Kashmir",
+     "igloo / mitti-patthar ka",
+     "thandi se bachne ke liye"
+    ],
+    [
+     "Assam",
+     "bamboo aur geeli mitti",
+     "baarish zyada"
+    ],
+    [
+     "Kerala",
+     "khaprail ki chhat",
+     "baarish aur garmi"
+    ],
+    [
+     "Rajasthan",
+     "mitti ke patt",
+     "garmi se bachne ke liye"
+    ],
+    [
+     "Boat wale",
+     "tairta ghar (boat)",
+     "paani me rehna"
+    ]
+   ],
+   "widths": [
+    130,
+    200,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kashmir me barf ke ghar kyun bante hain?",
+    "Kerala me khaprail ki chhat kyun?",
+    "Tumhara ghar kaisa hai - patthar, mitti ya cement?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna ghar banao",
+   "text": "Kagaz ka dabba, patte aur taar se ek chhota ghar banao jisme khidki aur darwaza ho. Batao wo kis mausam ke liye sahi hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ghar (house)",
+    "igloo",
+    "bamboo",
+    "mausam (climate)",
+    "chhat (roof)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Igloo kis cheez ka banta hai?",
+       "options": [
+        "baraf",
+        "lakdi",
+        "kagaz"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assam me ghar kis se bante hain?",
+       "options": [
+        "bamboo aur mitti",
+        "cement",
+        "patthar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghar banane me sabse pehle kya dekhna chahiye?",
+       "options": [
+        "mausam",
+        "rang",
+        "size"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do jagahon ke naam likho aur wahan ke ghar ka khaas baat batao.",
+       "a": "Kashmir - igloo; Kerala - khaprail ki chhat."
+      },
+      {
+       "q": "Tumhare ghar me khidki kyun hoti hai?",
+       "a": "Hawa aur roshni aane ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne ghar ke baare me 4 line likho - kitne kamre, kaisa chhat, ghar ke aas-paas kya.",
+       "a": "Apne shabdon me likho: Kashmir me baraf ke ghar (igloo), Assam me bamboo aur mitti ka ghar, Kerala me khaprail ki chhat wala ghar, Rajasthan me kachche ghar - mausam ke hisaab se ghar banate hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har jagah ka ghar wahan ke mausam ke hisaab se banta hai - soch samajh kar banaya gaya hai."
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "My Dear Soldiers (Unit 5)",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "My Dear Soldiers (Unit 5)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sainikon ke liye ek geet jaisa patra!"
+  },
+  {
+   "type": "p",
+   "text": "My dear soldiers, far away,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: who ________ the hills and hold the bay,",
+     "a": "guard"
+    },
+    {
+     "q": "Sahi ya galat batao: you bought that peace, you did not lease.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "who guard the hills and hold the bay,"
+  },
+  {
+   "type": "p",
+   "text": "the wind is cold, the night is long,"
+  },
+  {
+   "type": "p",
+   "text": "yet you stand steady, brave and strong."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: the wind is cold, the ________ is long,",
+     "a": "night"
+    },
+    {
+     "q": "Sahi ya galat batao: We sit at home and sleep in peace -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "We sit at home and sleep in peace -"
+  },
+  {
+   "type": "p",
+   "text": "you bought that peace, you did not lease."
+  },
+  {
+   "type": "p",
+   "text": "So here is what my heart will say:"
+  },
+  {
+   "type": "p",
+   "text": "thank you, soldier, every day."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "guard - raksha karna",
+    "steady - atal",
+    "peace - shaanti",
+    "lease - kiraye par"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me sainikon ki kaun si baatein batayi gayi hain?",
+    "Hamein shaanti kaise mili hai?",
+    "Kavita sainikon se kya keh rahi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Letter to the family",
+   "text": "Ek sainik ke parivaar ke liye 5 line ka sandesh likho - unki himmat ke liye."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "soldier",
+    "peace",
+    "gratitude",
+    "sacrifice"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The soldiers guard the hills and hold the ___",
+       "options": [
+        "bay",
+        "school",
+        "market"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We sleep in ___ because of them.",
+       "options": [
+        "peace",
+        "fear",
+        "noise"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The poem ends with ___",
+       "options": [
+        "thank you",
+        "goodbye",
+        "sorry"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Where do soldiers stand guard?",
+       "a": "In hills, deserts, forests and at sea."
+      },
+      {
+       "q": "What is the tone of the poem?",
+       "a": "Grateful and respectful."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write 4 lines about a soldier or officer you have met or read about.",
+       "a": "Apne shabdon me likho: My dear soldiers, far away, who guard the hills and hold the bay,"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jin raksha karte hain unhe dhanyavaad bolo."
+  }
+ ]
+}

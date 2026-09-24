@@ -1,0 +1,218 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 14,
+  "chapterTitle": "Bagh Aaya Us Raat (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Bagh Aaya Us Raat (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bagh Aaya Us Raat (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-night-owl.jpg",
+   "caption": "Ullu raat ko jaagta hai - chanda aur taaron ke beech.",
+   "frac": 0.74
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Raat me gaon me ________ (tiger) aata hai - darr ka mahaul.",
+     "a": "bagh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sahas, ekta aur paryavaran.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Raat me gaon me bagh (tiger) aata hai - darr ka mahaul."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me darr (fear) aur sahas (courage) dono."
+  },
+  {
+   "type": "p",
+   "text": "Log milkar bagh ko bhagate hain - ekta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Log milkar ________ ko bhagate hain - ekta.",
+     "a": "bagh"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me raat ka varnan chitramay (vivid).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vanya jeev (wild animals) aur unke ghar (jungle)."
+  },
+  {
+   "type": "p",
+   "text": "Jungle katne se jaanvar gaon me aate hain."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me raat ka varnan chitramay (vivid)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sahas, ekta aur paryavaran."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bagh",
+     "sher"
+    ],
+    [
+     "Mahaul",
+     "condition"
+    ],
+    [
+     "Vanya",
+     "jungle ka"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bagh kyun aaya?",
+    "Log kitne darr gaye?",
+    "Kavita ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Night sounds",
+   "text": "Raat me 5 aawaz sun kar likho (pankha, cricket, kutta)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bagh",
+    "raat",
+    "darr",
+    "sahas",
+    "jungle"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bagh kis samay aaya?",
+       "options": [
+        "raat",
+        "dopahar",
+        "subah"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Logon ne kya kiya?",
+       "options": [
+        "bhaga diya",
+        "pakda",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jungle katne se?",
+       "options": [
+        "jaanvar gaon me",
+        "kuch nahi",
+        "barish"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek vanya jeev ka naam likho.",
+       "a": "Bagh, sher, hiran."
+      },
+      {
+       "q": "Paryavaran bachane ke 2 tarike likho.",
+       "a": "Jungle bachao, ped lagao."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kavita ka saar 5 line me likho.",
+       "a": "Saar: Raat me gaon me bagh (tiger) aata hai - darr ka mahaul. Kavita me darr (fear) aur sahas (courage) dono."
+      },
+      {
+       "q": "Manushya aur jaanvar ke sambandh par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni raat ka ek manzar likho (kya sunai deta hai).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka mahaul (setting) likhna na bhoolo."
+  }
+ ]
+}

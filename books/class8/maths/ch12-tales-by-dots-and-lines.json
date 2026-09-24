@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Tales by Dots and Lines",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Tales by Dots and Lines",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Data ki kahani - dot plot, mean aur graph!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Data ko samajhne ke tarike: ________, bar graph, line graph aur infographic.",
+     "a": "dot plot"
+    },
+    {
+     "q": "Table dekhkar batao: 1 ka kitne pariwar kya hai?",
+     "a": "6"
+    },
+    {
+     "q": "Sahi ya galat batao: Data padhne me dhyan rakho - average ke saath range bhi dekho; warna galat nateeja nikalta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Data ko samajhne ke tarike: dot plot, bar graph, line graph aur infographic."
+  },
+  {
+   "type": "p",
+   "text": "Mean (ausat) saare aankdon ka jod / sankhya. Median beech wala aankda. Mode sabse zyada baar aane wala."
+  },
+  {
+   "type": "p",
+   "text": "Range = sabse bada - sabse chhota aankda."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mode ________ zyada baar aane wala.",
+     "a": "sabse"
+    },
+    {
+     "q": "Sahi ya galat batao: Infographic me chitra aur numbers milkar kahani banate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dot plot me har aankda ek bindu se dikhate hain - turant ginti dikh jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Line graph samay ke saath badlav dikhaata hai - jaise taapman ya bikri."
+  },
+  {
+   "type": "p",
+   "text": "Infographic me chitra aur numbers milkar kahani banate hain."
+  },
+  {
+   "type": "p",
+   "text": "Data padhne me dhyan rakho - average ke saath range bhi dekho; warna galat nateeja nikalta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghar ke bachche",
+    "Kitne pariwar",
+    "Dot plot"
+   ],
+   "rows": [
+    [
+     "1",
+     "6",
+     "......"
+    ],
+    [
+     "2",
+     "9",
+     "........."
+    ],
+    [
+     "3",
+     "4",
+     "...."
+    ]
+   ],
+   "widths": [
+    180,
+    130,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mean kaise nikaalte hain?",
+    "Dot plot kya dikhata hai?",
+    "Range nikaalne ka tarika kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family survey",
+   "text": "Apni class ke 20 bachchon se poochho unke ghar me kitne bachche hain. Dot plot banao aur mean nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dot plot",
+    "mean",
+    "median",
+    "range"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "2, 4, 6, 8, 10 ka mean?",
+       "options": [
+        "6",
+        "5",
+        "7"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Range nikaalne ka tarika?",
+       "options": [
+        "bada - chhota",
+        "jodna",
+        "guna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Line graph kya dikhata hai?",
+       "options": [
+        "samay ke saath badlav",
+        "sirf rang",
+        "sirf nakshe"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "3, 5, 5, 7, 10 ka median batao.",
+       "a": "5."
+      },
+      {
+       "q": "Mode kya hota hai?",
+       "a": "Sabse zyada baar aane wala aankda."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek hafte ka apna padhai ka samay likho aur uska mean, median aur range nikaalo.",
+       "a": "Apne shabdon me likho: Data ko samajhne ke tarike: dot plot, bar graph, line graph aur infographic. Mean (ausat) saare aankdon ka jod / sankhya. Median beech wala aankda. Mode sabse zyada baar aane wala."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Data ki kahani padhne ke liye mean, median aur range - teenon dekho."
+  }
+ ]
+}

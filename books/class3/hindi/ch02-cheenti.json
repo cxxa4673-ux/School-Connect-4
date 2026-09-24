@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Cheenti (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Cheenti (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Cheenti (Kavita) - kavita | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka milkar kaam - ekta (unity).",
+     "a": "Cheenti"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: mehnat, ekta aur dhairya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Cheenti (ant) chhoti par mehnati."
+  },
+  {
+   "type": "p",
+   "text": "Cheenti ka milkar kaam - ekta (unity)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chhoti ________ badi seekh deti hai.",
+     "a": "cheenti"
+    },
+    {
+     "q": "Sahi ya galat batao: Dana (grain) uthana - shram (labour) ki mahima.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dana (grain) uthana - shram (labour) ki mahima."
+  },
+  {
+   "type": "p",
+   "text": "Chhoti cheenti badi seekh deti hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: mehnat, ekta aur dhairya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Cheenti",
+     "ant"
+    ],
+    [
+     "Shram",
+     "labour"
+    ],
+    [
+     "Ekta",
+     "unity"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Cheenti kaisi hoti hai?",
+    "Cheenti se kya seekha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ant watch",
+   "text": "Cheenti ka rasta dekho aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cheenti",
+    "mehnat",
+    "ekta",
+    "dana"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Cheenti kaisi hai?",
+       "options": [
+        "mehnati",
+        "aalsi",
+        "gusse me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cheenti milkar kya karti hai?",
+       "options": [
+        "kaam",
+        "jhagda",
+        "sona"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ekta ka matlab likho.",
+       "a": "Milkarm."
+      },
+      {
+       "q": "Ek mehnati jaanvar ka naam likho.",
+       "a": "Cheenti, madhumakhi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kavita ka saar 4 line me likho.",
+       "a": "Saar: Cheenti (ant) chhoti par mehnati. Cheenti ka milkar kaam - ekta (unity)."
+      },
+      {
+       "q": "Mehnat par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "5 minute cheenti ko dekho aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita zor se padho - lay yaad rahegi."
+  }
+ ]
+}

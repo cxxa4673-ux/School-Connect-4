@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 1,
+  "chapterTitle": "Exploring the Investigative World of Science",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Exploring the Investigative World of Science",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sawaal poochho, test karo, seekho - science ka asli tarika!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ wo aage ka andaaza hai jo test kiya ja sakta hai - \"paani garam karne se cheeni jaldi ghulti hai\".",
+     "a": "Anumaan"
+    },
+    {
+     "q": "variable kya hai? Apne shabdon me likho.",
+     "a": "Fair test me sirf ek cheez badalte hain (variable) aur baaki sab same rakhte hain."
+    },
+    {
+     "q": "Table dekhkar batao: Lambai ka si unit kya hai?",
+     "a": "meter (m)"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Science sirf kitaab ka gyaan nahi - ek tarika hai sochne ka: dekho, poochho, test karo."
+  },
+  {
+   "type": "p",
+   "text": "Scientific method ke step: nirikshan (observation) -> sawaal -> anumaan (hypothesis) -> prayog -> data -> nateeja."
+  },
+  {
+   "type": "p",
+   "text": "Anumaan wo aage ka andaaza hai jo test kiya ja sakta hai - \"paani garam karne se cheeni jaldi ghulti hai\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke liye SI units: lambai meter, dravyaman kilogram, samay second, taapman kelvin.",
+     "a": "Measurement"
+    },
+    {
+     "q": "Sahi ya galat batao: Galat nateeje se ghabrana nahi - wo bhi gyaan dete hain; phir anumaan sudhaaro.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Fair test me sirf ek cheez badalte hain (variable) aur baaki sab same rakhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Measurement ke liye SI units: lambai meter, dravyaman kilogram, samay second, taapman kelvin."
+  },
+  {
+   "type": "p",
+   "text": "Data ko table aur graph me likhna chahiye - tab pattern dikhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Galat nateeje se ghabrana nahi - wo bhi gyaan dete hain; phir anumaan sudhaaro."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "SI unit",
+    "Yantra"
+   ],
+   "rows": [
+    [
+     "Lambai",
+     "meter (m)",
+     "scale/tape"
+    ],
+    [
+     "Dravyaman",
+     "kilogram (kg)",
+     "taraju"
+    ],
+    [
+     "Samay",
+     "second (s)",
+     "ghadi"
+    ],
+    [
+     "Taapman",
+     "kelvin (K)",
+     "thermometer"
+    ]
+   ],
+   "widths": [
+    140,
+    150,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Scientific method ke 4 step likho.",
+    "Fair test me kya same rakhte hain?",
+    "Dravyaman ki SI unit kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fair test karo",
+   "text": "Do glass lo - ek me thanda paani, ek me garam. Dono me ek-ek chammach cheeni daalo aur ghulne ka samay naapo. Kaun jaldi ghuli?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nirikshan (observation)",
+    "anumaan (hypothesis)",
+    "variable",
+    "SI unit"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lambai ki SI unit?",
+       "options": [
+        "meter",
+        "kilogram",
+        "second"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anumaan kya hota hai?",
+       "options": [
+        "test karne layak andaaza",
+        "pakka jawaab",
+        "koi cheez nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fair test me kitne variable badalte hain?",
+       "options": [
+        "ek",
+        "do",
+        "teen"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Samay naapne ki SI unit likho.",
+       "a": "Second."
+      },
+      {
+       "q": "Ek hypothesis ka udaharan do.",
+       "a": "Garam paani me cheeni jaldi ghulti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek sawaal socho (jaise \"paudhe dhoop me tezi se badhte hain?\") aur uska fair test plan likho.",
+       "a": "Apne shabdon me likho: Science sirf kitaab ka gyaan nahi - ek tarika hai sochne ka: dekho, poochho, test karo. Scientific method ke step: nirikshan (observation) -> sawaal -> anumaan (hypothesis) -> prayog -> data -> nateeja."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Science ka tareeka: dekho - poochho - test karo - seekho."
+  }
+ ]
+}

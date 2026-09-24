@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 6,
+  "chapterTitle": "Dijibharatam - Yugaparivartanam (Digital Bharat)",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Dijibharatam - Yugaparivartanam (Digital Bharat)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Dijibharatam - Yugaparivartanam (Digital Bharat) - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Digital Bharat - yug ka ________ (change).",
+     "a": "parivartan"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: taknik, badlav aur sahi upyog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Digital Bharat - yug ka parivartan (change)."
+  },
+  {
+   "type": "p",
+   "text": "Internet, mobile aur computer se badlav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________, mobile aur computer se badlav.",
+     "a": "Internet"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - dijibharatam (digital Bharat), yugaparivartanam (yug parivartan).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shiksha, bank aur sarkari seva online."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - dijibharatam (digital Bharat), yugaparivartanam (yug parivartan)."
+  },
+  {
+   "type": "p",
+   "text": "Taknik ka sahi upyog karo."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: taknik, badlav aur sahi upyog."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "dijibharatam",
+     "digital Bharat"
+    ],
+    [
+     "yugaparivartanam",
+     "yug parivartan"
+    ],
+    [
+     "sanganakam",
+     "computer"
+    ],
+    [
+     "jalam",
+     "internet"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Digital Bharat kya hai?",
+    "Taknik se kya badla?",
+    "Taknik ka sahi upyog kaise karein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tech word list",
+   "text": "5 taknik shabd Sanskrit/Hinglish me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dijibharatam",
+    "sanganakam",
+    "yugaparivartanam",
+    "takniki"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "dijibharatam ka matlab kya hai?",
+       "options": [
+        "dijibharatam - digital Bharat",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Digital Bharat - yug ka parivartan (change). Internet, mobile aur computer se badlav."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Digital Bharat - yug ka parivartan (change). Internet, mobile aur computer se badlav."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: Digital Bharat - yug ka parivartan (change). Internet, mobile aur computer se badlav."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Digital Bharat - yug ka parivartan (change). Internet, mobile aur computer se badlav."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: naye shabd (taknik) Sanskrit me likho."
+  }
+ ]
+}

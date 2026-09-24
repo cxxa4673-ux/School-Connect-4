@@ -1,0 +1,390 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Straight Lines",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Straight Lines",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Straight Lines - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Do binduon ke beech dhalan (slope) m = (y2 - y1)/(x2 - x1)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do ________ ke beech dhalan (slope) m = (y2 - y1)/(x2 - x1).",
+     "a": "binduon"
+    },
+    {
+     "q": "Table dekhkar batao: Dhalan-bindu ka samikaran kya hai?",
+     "a": "y - y1 = m (x - x1)"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: nakshe, raste, imarat ke design aur data ka trend line.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rekha ke samikaran: dhalan-bindu roop y - y1 = m(x - x1)."
+  },
+  {
+   "type": "p",
+   "text": "Do-bindu roop, antar-khand (intercept) roop x/a + y/b = 1, aur saamaanya roop ax + by + c = 0."
+  },
+  {
+   "type": "p",
+   "text": "Samantar (parallel) rekhaon ki dhalan barabar; lambavat (perpendicular) ka m1 m2 = -1."
+  },
+  {
+   "type": "p",
+   "text": "Do rekhaon ke beech ka kona: tan theta = |(m1 - m2)/(1 + m1 m2)|."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rekha ke samikaran: ________ roop y - y1 = m(x - x1).",
+     "a": "dhalan-bindu"
+    },
+    {
+     "q": "Sahi ya galat batao: Kendra (origin) se guzarne wali rekha ka samikaran y = mx.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek bindu se rekha ki doori: d = |ax1 + by1 + c| / sqrt(a^2 + b^2)."
+  },
+  {
+   "type": "p",
+   "text": "Do samantar rekhaon ke beech ki doori: |c1 - c2| / sqrt(a^2 + b^2)."
+  },
+  {
+   "type": "p",
+   "text": "Rekha ke samikaran ko dhalaan-antarkhand roop y = mx + c me likhna aasan hai."
+  },
+  {
+   "type": "p",
+   "text": "Kendra (origin) se guzarne wali rekha ka samikaran y = mx."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: nakshe, raste, imarat ke design aur data ka trend line."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Roop",
+    "Samikaran"
+   ],
+   "rows": [
+    [
+     "Dhalan-bindu",
+     "y - y1 = m (x - x1)"
+    ],
+    [
+     "Do-bindu",
+     "(y - y1)/(x - x1) = (y2 - y1)/(x2 - x1)"
+    ],
+    [
+     "Antarkhand",
+     "x/a + y/b = 1"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dhalan ka sutra likho.",
+    "Samantar aur lambavat rekhaon ki dhalan ka sambandh?",
+    "Bindu se rekha ki doori ka sutra?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Slope walk",
+   "text": "Apne ghar ki seedhi ki dhalan nikaalo (unchai / aadhaar). 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "straight lines"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Nirdeshank jyamiti (coordinate geometry) ki buniyaad",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Do binduon ke beech doori = sqrt((x2 - x1)^2 + (y2 - y1)^2); vibhajan (section) formula se bindu ke nirdeshank.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rekha ki dhaal (slope)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "m = (y2 - y1)/(x2 - x1) = tan theta; samantar rekhayein m1 = m2; lambvat rekhayein m1 m2 = -1.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rekha ke samikaran ke roop",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Slope-intercept y = mx + c; point-slope; do-point; intercept roop x/a + y/b = 1; samanya (general) roop Ax + By + C = 0.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Do rekhayein ke beech kona aur doori",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "tan theta = |(m1 - m2)/(1 + m1 m2)|; bindu se rekhayein doori = |Ax1 + By1 + C|/sqrt(A^2 + B^2).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Samantar aur lambvat rekhayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dono ke samikaran likhkar m nikalna, phir shart lagana - aksar board me \"rekhayein ka samikaran likho\" aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Tribhuj aur chaturbhuj ke prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Teen bindu se kshetrafal, kendra-nirdeshank (centroid), aur samantarat (concurrency) - nirdeshank ke sabse upyogi prashn.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Nirdeshank jyamiti (coordinate geometry) ki buniyaad, Rekha ki dhaal (slope), Rekha ke samikaran ke roop, Do rekhayein ke beech kona aur doori, Samantar aur lambvat rekhayein, Tribhuj aur chaturbhuj ke prashn - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Slope of x-axis?",
+       "options": [
+        "0",
+        "1",
+        "infinite"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Perpendicular ka m1 m2 = ?",
+       "options": [
+        "-1",
+        "1",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "y = 2x + 3 ki dhalan?",
+       "options": [
+        "2",
+        "3",
+        "1/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parallel lines ki dhalan?",
+       "options": [
+        "barabar",
+        "ulat",
+        "zero"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x/a + y/b = 1 kaunsa roop?",
+       "options": [
+        "intercept",
+        "slope",
+        "general"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Do binduon ke beech dhalan (slope) m = (y2 - y1)/(x2 - x1).\nKaaran (R): Teen bindu se kshetrafal, kendra-nirdeshank (centroid), aur samantarat (concurrency) - nirdeshank ke sabse upyogi prashn.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rekha ke samikaran: dhalan-bindu roop y - y1 = m(x - x1).\nKaaran (R): Upyog: nakshe, raste, imarat ke design aur data ka trend line.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Do-bindu roop, antar-khand (intercept) roop x/a + y/b = 1, aur saamaanya roop ax + by + c = 0.\nKaaran (R): Samantar (parallel) rekhaon ki dhalan barabar; lambavat (perpendicular) ka m1 m2 = -1.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "(1, 2) aur (3, 6) se guzarne wali rekha ki dhalan likho.",
+       "a": "m = 2."
+      },
+      {
+       "q": "Rekha 3x + 4y - 12 = 0 ka x-intercept?",
+       "a": "4."
+      },
+      {
+       "q": "Lambavat rekha ka udaharan do (slope 2).",
+       "a": "Slope -1/2."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "(2, 3) se guzarne wali aur dhalan 4 wali rekha ka samikaran likho.",
+       "a": "y - 3 = 4(x - 2) -> 4x - y - 5 = 0."
+      },
+      {
+       "q": "Rekha 3x + 4y - 10 = 0 se bindu (1, 2) ki doori nikaalo.",
+       "a": "d = |3 + 8 - 10|/5 = 0.2."
+      },
+      {
+       "q": "Do rekhaon 2x + 3y = 6 aur 4x + 6y = 12 ke beech ka sambandh batao.",
+       "a": "Samantar (same slope) - ek hi rekha."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Straight Lines",
+       "passage": "Do binduon ke beech dhalan (slope) m = (y2 - y1)/(x2 - x1). Rekha ke samikaran: dhalan-bindu roop y - y1 = m(x - x1).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Rekha ke samikaran ko dhalaan-antarkhand roop y = mx + c me likhna aasan hai.",
+         "a": "Rekha ke samikaran ko dhalaan-antarkhand roop y = mx + c me likhna aasan hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Dhalan-bindu ke liye kya diya gaya hai?",
+         "a": "y - y1 = m (x - x1)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek nakshe par 3 bindu lo aur unse guzarne wali rekha ka samikaran nikaalo.",
+       "a": "Apne shabdon me likho: Do binduon ke beech dhalan (slope) m = (y2 - y1)/(x2 - x1). Rekha ke samikaran: dhalan-bindu roop y - y1 = m(x - x1)."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: slope ke roop aur doori ka sutra - numerical me hamesha."
+  }
+ ]
+}

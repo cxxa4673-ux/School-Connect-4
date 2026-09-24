@@ -1,0 +1,304 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Quadrilaterals and Their Properties",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Quadrilaterals and Their Properties",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Char bhujaon wali band aakriti - quadrilateral aur uske khaas roop."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke char bhuja, char shirsh (vertices) aur char kon hote hain; konon ka jod 360 degree.",
+     "a": "Quadrilateral"
+    },
+    {
+     "q": "diagonal kya hai? Apne shabdon me likho.",
+     "a": "Diagonal ke gun: samantar chaturbhuj ke diagonal ek doosre ko samdvibhajit karte hain."
+    },
+    {
+     "q": "Table dekhkar batao: Parallelogram ka vishesh kya hai?",
+     "a": "sammukh bhuja saman"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Quadrilateral ke char bhuja, char shirsh (vertices) aur char kon hote hain; konon ka jod 360 degree."
+  },
+  {
+   "type": "p",
+   "text": "Samantar chaturbhuj (parallelogram): sammukh bhujayein barabar aur samantar."
+  },
+  {
+   "type": "p",
+   "text": "Aayat (rectangle): char samkon; varg (square): char samkon + char barabar bhujayein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Samasan ________ (rhombus): char barabar bhujayein; samantar bhujaon ka jod 180 degree.",
+     "a": "chaturbhuj"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: tiling, frame banana, nakshe me khet ka area nikaalna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samasan chaturbhuj (rhombus): char barabar bhujayein; samantar bhujaon ka jod 180 degree."
+  },
+  {
+   "type": "p",
+   "text": "Trapiziyam: ek jodi samantar bhujayein; samdwandwa (kite) me do jodi barabar bhujayein."
+  },
+  {
+   "type": "p",
+   "text": "Diagonal ke gun: samantar chaturbhuj ke diagonal ek doosre ko samdvibhajit karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: tiling, frame banana, nakshe me khet ka area nikaalna."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Ek samantar chaturbhuj me ek kon 70 degree hai - baaki kon nikaalo.",
+   "text": "Sammukh kon barabar: 70, 70. Baaki do = (360 - 140)/2 = 110 degree each."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakriti",
+    "Vishesh",
+    "Diagonal"
+   ],
+   "rows": [
+    [
+     "Parallelogram",
+     "sammukh bhuja saman",
+     "samdvibhajit"
+    ],
+    [
+     "Rhombus",
+     "char bhuja saman",
+     "samkon par milte"
+    ],
+    [
+     "Rectangle",
+     "char samkon",
+     "barabar"
+    ],
+    [
+     "Square",
+     "sab saman",
+     "barabar + samkon"
+    ]
+   ],
+   "widths": [
+    150,
+    200,
+    133
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Quadrilateral ke konon ka jod?",
+    "Rhombus aur square me farak?",
+    "Trapiziyam ki vishesh pehchaan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shape hunt",
+   "text": "Ghar me 5 chaturbhuj aakritiyan dhoondo aur unka naam likho (kitabein, darwaza, tile)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "quadrilateral",
+    "parallelogram",
+    "rhombus",
+    "trapezium",
+    "diagonal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Quadrilateral ke konon ka jod?",
+       "options": [
+        "360",
+        "180",
+        "270"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kis chaturbhuj ke char kon samkon?",
+       "options": [
+        "rectangle",
+        "rhombus",
+        "kite"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jiski ek jodi samantar ho?",
+       "options": [
+        "trapezium",
+        "square",
+        "rectangle"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Quadrilateral ke char bhuja, char shirsh (vertices) aur char kon hote hain; konon ka jod 360 degree.\nKaaran (R): Upyog: tiling, frame banana, nakshe me khet ka area nikaalna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Aayat (rectangle): char samkon; varg (square): char samkon + char barabar bhujayein.\nKaaran (R): Diagonal ke gun: samantar chaturbhuj ke diagonal ek doosre ko samdvibhajit karte hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Samantar chaturbhuj (parallelogram): sammukh bhujayein barabar aur samantar.\nKaaran (R): Aayat (rectangle): char samkon; varg (square): char samkon + char barabar bhujayein.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Square aur rhombus me ek samanta likho.",
+       "a": "Dono me char bhujayein barabar."
+      },
+      {
+       "q": "Parallelogram ke sammukh kon kaisa hota hai?",
+       "a": "Barabar."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Samantar chaturbhuj ke do kon 110 aur 70 hain - baaki nikaalo.",
+       "a": "110 aur 70 (sammukh barabar)."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Square ko rectangle aur rhombus dono kyun kehte hain?",
+       "a": "Char samkon (rectangle) aur char barabar bhujayein (rhombus)."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Quadrilaterals and Their Properties",
+       "passage": "Quadrilateral ke char bhuja, char shirsh (vertices) aur char kon hote hain; konon ka jod 360 degree. Samantar chaturbhuj (parallelogram): sammukh bhujayein barabar aur samantar.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"quadrilateral\" shabd ka arth apne shabdon me likho.",
+         "a": "Quadrilateral ke char bhuja, char shirsh (vertices) aur char kon hote hain; konon ka jod 360 degree."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: tiling, frame banana, nakshe me khet ka area nikaalna.",
+         "a": "Upyog: tiling, frame banana, nakshe me khet ka area nikaalna."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Parallelogram ke liye kya diya gaya hai?",
+         "a": "sammukh bhuja saman"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Aakriti ka naam dekh kar gun yaad karo - formula khud ban jayega."
+  }
+ ]
+}

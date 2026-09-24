@@ -1,0 +1,154 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 8,
+  "chapterTitle": "Flying High",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Flying High",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kaun kaun udta hai? Chidiya, titli, patang aur hawai jahaz - sab aasman me!"
+  },
+  {
+   "type": "p",
+   "text": "Pakshi ke pankh hote hain, patang ko hawa chahiye aur hawai jahaz ko itni taakat ki wo hawa me tair sake."
+  },
+  {
+   "type": "p",
+   "text": "Pakshi apne pankh fadfadaate hain; patang ko dori se niyantrit karte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Udne wala",
+    "Kaise udta hai"
+   ],
+   "rows": [
+    [
+     "Pakshi",
+     "pankh se"
+    ],
+    [
+     "Titli",
+     "halke pankh se"
+    ],
+    [
+     "Patang",
+     "hawa aur dori se"
+    ],
+    [
+     "Hawai jahaz",
+     "engine aur pankh se"
+    ],
+    [
+     "Gubbara",
+     "halki gas se"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Patang ko kya chahiye udne ke liye?",
+    "Pakshi kitne pankh se udta hai (bade pakshi)?",
+    "Hawai jahaz me kitne engine hote hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Patang banao",
+   "text": "Kagaz aur patli patti se chhoti patang banao. Dori lagao aur kholi jagah me udaakar dekho. Dori kis liye hai - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "udna (fly)",
+    "pankh (wings)",
+    "patang (kite)",
+    "hawa (air)",
+    "engine"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Patang udne ke liye kya chahiye?",
+       "options": [
+        "hawa aur dori",
+        "engine",
+        "paani"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pakshi udta hai:",
+       "options": [
+        "pankh se",
+        "cycle se",
+        "dori se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hawai jahaz kaun chalata hai?",
+       "options": [
+        "pilot",
+        "driver",
+        "teacher"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do cheezein batao jo hawa me udti hain par jeev nahi hain.",
+       "a": "Patang aur hawai jahaz."
+      },
+      {
+       "q": "Titli ke pankh kaise hote hain?",
+       "a": "Halke aur rangeen."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Agar tumhe udna hota, to tum kaun sa zariya chunte aur kyun?",
+       "a": "Apne shabdon me likho: Pakshi ke pankh hote hain, patang ko hawa chahiye aur hawai jahaz ko itni taakat ki wo hawa me tair sake. Pakshi apne pankh fadfadaate hain; patang ko dori se niyantrit karte hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Udhne ke liye halka hona aur sahi santulan zaroori hai - jaise patang me dori."
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Symmetry",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Symmetry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aina, patte aur titli - symmetry ka jaadu!"
+  },
+  {
+   "type": "p",
+   "text": "Jab koi aakar beech se baantne par dono taraf ek jaisa dikhe, to usme rekhik symmetry hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Symmetry ki lakeer (axis) wo lakeer hoti hai jis par aakar ko modne par dono hisse ek jaise ho jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Kuch aakar me ek se zyada symmetry lakeerein hoti hain - jaise circle me ank! (infinite) aur square me 4."
+  },
+  {
+   "type": "p",
+   "text": "Ghumane par bhi symmetry dikh sakti hai - jaise fan ki pankh (rotational symmetry)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Symmetry lakeerein"
+   ],
+   "rows": [
+    [
+     "Square",
+     "4"
+    ],
+    [
+     "Rectangle",
+     "2"
+    ],
+    [
+     "Samabahu triangle",
+     "3"
+    ],
+    [
+     "Circle",
+     "ank! (infinite)"
+    ],
+    [
+     "Akshar A",
+     "1"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Symmetry ki lakeer kya hoti hai?",
+    "Square me kitni symmetry lakeerein hoti hain?",
+    "Tumhare naam me kaun se akshar symmetric hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ink blot",
+   "text": "Kagaz par syahi/peint ki boond lagao, aadha mod kar dabao aur kholo. Jo aakar bana - uski symmetry dekho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "symmetry",
+    "axis (lakeer)",
+    "aakar (shape)",
+    "mirror (aina)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Square me kitni symmetry lakeerein?",
+       "options": [
+        "4",
+        "2",
+        "1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Circle me kitni?",
+       "options": [
+        "ank! (infinite)",
+        "4",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rect me kitni?",
+       "options": [
+        "2",
+        "4",
+        "3"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do akshar likho jo symmetric hain.",
+       "a": "A, H, M, O, T, U, V, W, X, Y."
+      },
+      {
+       "q": "Do aakar likho jisme symmetry hoti hai.",
+       "a": "Titli, patta."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kagaz par ek aakar banao jisme 2 symmetry lakeerein hon, aur dono lakeerein dikhao.",
+       "a": "Apne shabdon me likho: Jab koi aakar beech se baantne par dono taraf ek jaisa dikhe, to usme rekhik symmetry hoti hai. Symmetry ki lakeer (axis) wo lakeer hoti hai jis par aakar ko modne par dono hisse ek jaise ho jaate hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Symmetry dekhne ka test: modne par dono hisse ek jaise hone chahiye."
+  }
+ ]
+}

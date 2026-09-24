@@ -1,0 +1,242 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 10,
+  "chapterTitle": "Swayam Prakash - Netaji ka Chashma",
+  "level": "secondary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Swayam Prakash - Netaji ka Chashma",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Swayam Prakash - Netaji ka Chashma - kahani | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Netaji (Subhash ________ Bose) ka chashma - kahani.",
+     "a": "Chandra"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: desh prem, smriti aur samaj.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Netaji (Subhash Chandra Bose) ka chashma - kahani."
+  },
+  {
+   "type": "p",
+   "text": "Gaon ke log aur unki bhaavna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Murti aur smarak ke ________ ka arth.",
+     "a": "peeche"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rashtra prem aur samman."
+  },
+  {
+   "type": "p",
+   "text": "Murti aur smarak ke peeche ka arth."
+  },
+  {
+   "type": "p",
+   "text": "Hasya aur karuna ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: desh prem, smriti aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chashma",
+     "spectacles"
+    ],
+    [
+     "Smarak",
+     "memorial"
+    ],
+    [
+     "Bhaavna",
+     "emotion"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chashma kis ka tha?",
+    "Gaon walon ne kya kiya?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Statue visit",
+   "text": "Apne kshetra ki murti/smarak ka varnan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "netaji",
+    "chashma",
+    "desh",
+    "samman"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Netaji (Subhash Chandra Bose) ka chashma - kahani",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Gaon ke log aur unki bhaavna",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Murti aur smarak ke peeche ka arth.\nKaaran (R): Vishay: desh prem, smriti aur samaj.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Netaji (Subhash Chandra Bose) ka chashma - kahani. Gaon ke log aur unki bhaavna."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Netaji (Subhash Chandra Bose) ka chashma - kahani. Gaon ke log aur unki bhaavna."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Netaji (Subhash Chandra Bose) ka chashma - kahani. Gaon ke log aur unki bhaavna."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Swayam Prakash - Netaji ka Chashma",
+       "passage": "Netaji (Subhash Chandra Bose) ka chashma - kahani. Murti aur smarak ke peeche ka arth.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"netaji\" shabd ka arth apne shabdon me likho.",
+         "a": "Netaji (Subhash Chandra Bose) ka chashma - kahani."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: desh prem, smriti aur samaj.",
+         "a": "Vishay: desh prem, smriti aur samaj."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Chashma ke liye kya diya gaya hai?",
+         "a": "spectacles"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: desh prem wale prashn me udaharan zaroor do."
+  }
+ ]
+}

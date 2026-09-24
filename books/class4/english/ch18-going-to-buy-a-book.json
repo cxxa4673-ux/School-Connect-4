@@ -1,0 +1,174 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 18,
+  "chapterTitle": "Going to Buy a Book",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Going to Buy a Book",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bhai-behen kitaab ki dukan gaye - socha 1 kitaab, liya kya?"
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/kids-reading.jpg",
+   "caption": "Ped ke neeche baithkar padhna.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rina and her little brother Bunty went to a ________ with fifty rupees.",
+     "a": "bookshop"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Readers are my best friends,\" he said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rina and her little brother Bunty went to a bookshop with fifty rupees."
+  },
+  {
+   "type": "p",
+   "text": "\"We will buy one book,\" said Rina. Bunty nodded."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bunty ________ and said, \"Didi, you take the poem book.",
+     "a": "thought"
+    },
+    {
+     "q": "Sahi ya galat batao: The shopkeeper smiled and gave them a small comic free.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Inside, there were shelves up to the ceiling - story books, picture books and books about animals."
+  },
+  {
+   "type": "p",
+   "text": "Bunty found a book of dinosaurs. Rina found a book of poems. Both cost thirty rupees."
+  },
+  {
+   "type": "p",
+   "text": "Bunty thought and said, \"Didi, you take the poem book. I will read it too.\""
+  },
+  {
+   "type": "p",
+   "text": "The shopkeeper smiled and gave them a small comic free. \"Readers are my best friends,\" he said."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rina aur Bunty ke paas kitne paise the?",
+    "Dono ne kaun-kaun si kitaabein pasand ki?",
+    "Ant me unhe kya mila?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bookshop visit",
+   "text": "Apne school library ya dukan dekho. 3 kitaabein likho jo tum padhna chahoge."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bookshop",
+    "shelf",
+    "price",
+    "share"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rina had ___ rupees.",
+       "options": [
+        "fifty",
+        "twenty",
+        "hundred"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bunty liked the book of ___",
+       "options": [
+        "dinosaurs",
+        "flowers",
+        "cars"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The shopkeeper gave them a free ___",
+       "options": [
+        "comic",
+        "pen",
+        "bag"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Why could they buy only one book?",
+       "a": "Each book cost thirty rupees and they had fifty."
+      },
+      {
+       "q": "Who shared the poem book?",
+       "a": "Both Rina and Bunty."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write about a thing you shared with someone. 4 lines.",
+       "a": "Apne shabdon me likho: Rina and her little brother Bunty went to a bookshop with fifty rupees. \"We will buy one book,\" said Rina. Bunty nodded."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kitaab padhna aur baantna - dono achhi aadatein hain."
+  }
+ ]
+}

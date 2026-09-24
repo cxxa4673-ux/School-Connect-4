@@ -1,0 +1,216 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 14,
+  "chapterTitle": "Muft Hi Muft (Gujarati Lokkatha)",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Muft Hi Muft (Gujarati Lokkatha)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Muft Hi Muft (Gujarati Lokkatha) - lokkatha | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gujarati lokkatha - \"________ hi muft\" (muft me hi muft).",
+     "a": "muft"
+    },
+    {
+     "q": "seekh kya hai? Apne shabdon me likho.",
+     "a": "Lok-kathayein (folk tales) me seekh chhupi hoti hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka sandesh: lalach nahi, samajhdari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gujarati lokkatha - \"muft hi muft\" (muft me hi muft)."
+  },
+  {
+   "type": "p",
+   "text": "Lalach (greed) me aadmi sab kuch kho deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Muft ki cheez ka mol (value) nahi samajhta log."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (greed) me aadmi sab kuch kho deta hai.",
+     "a": "Lalach"
+    },
+    {
+     "q": "Sahi ya galat batao: Hasya (humour) ke saath naitik (moral) shiksha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sanyam (control) aur santosh ka paath."
+  },
+  {
+   "type": "p",
+   "text": "Lok-kathayein (folk tales) me seekh chhupi hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Hasya (humour) ke saath naitik (moral) shiksha."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka sandesh: lalach nahi, samajhdari."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Muft",
+     "bina paise"
+    ],
+    [
+     "Lalach",
+     "lobh"
+    ],
+    [
+     "Santosh",
+     "santusht hona"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Muft ki cheez ka kya hota hai?",
+    "Lalach se kya hani?",
+    "Kahani ka naitik?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Folk story",
+   "text": "Ek lok-katha apne shabdon me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "muft",
+    "lalach",
+    "santosh",
+    "lokkatha",
+    "seekh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"Muft\" ka matlab?",
+       "options": [
+        "bina paise",
+        "mehenga",
+        "sasta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lalach se kya hota hai?",
+       "options": [
+        "nuksaan",
+        "labh",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Santosh ka matlab?",
+       "options": [
+        "khush rehna",
+        "lalach",
+        "krodh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Lok-katha kya hoti hai?",
+       "a": "Purani janta ki kahani."
+      },
+      {
+       "q": "Kahani ka naitik likho.",
+       "a": "Lalach bura hota hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Gujarati lokkatha - \"muft hi muft\" (muft me hi muft). Lalach (greed) me aadmi sab kuch kho deta hai."
+      },
+      {
+       "q": "Gujarat ki ek aur lok-katha ka naam likho.",
+       "a": "Apne shabdon me likho: Gujarati lokkatha - \"muft hi muft\" (muft me hi muft). Lalach (greed) me aadmi sab kuch kho deta hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek lok-katha likho jo tumne dadi-nani se suni.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: lok-katha ke ant se seekh alag line me likho."
+  }
+ ]
+}

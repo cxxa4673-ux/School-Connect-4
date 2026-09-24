@@ -1,0 +1,282 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 4,
+  "chapterTitle": "Geography (Bhugol)",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Geography (Bhugol)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Geography (Bhugol) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhugol - dharti, prakriti aur manav ke sambandh ka adhyayan."
+  },
+  {
+   "type": "p",
+   "text": "Bhaugolik (physical) bhugol: bhoomi, jal, vaayu, jeev."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ka bhaugolik svaroop - parvat, maidan, pathar, tat, dwarip (island)."
+  },
+  {
+   "type": "p",
+   "text": "Jalvayu (climate) - monsoon ka prabhav aur krishi."
+  },
+  {
+   "type": "p",
+   "text": "Prakritik vanaspati (natural vegetation) aur vanya jeev."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki nadiyaan - Himalaya ki aur Praaydwipiya."
+  },
+  {
+   "type": "p",
+   "text": "Manav bhugol - jansankhya, kheti, udyog aur nagar."
+  },
+  {
+   "type": "p",
+   "text": "Maanchitr (maps): samatal, upgranh (contour), symbols."
+  },
+  {
+   "type": "p",
+   "text": "Topography aur nakshe padhne ki kala."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki bhogolik vividhata - asia ke baaki deshon se alag."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Vishay"
+   ],
+   "rows": [
+    [
+     "Physical",
+     "prakriti"
+    ],
+    [
+     "Human",
+     "manav aur samaj"
+    ],
+    [
+     "Regional",
+     "kshetr vishesh"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Physical aur human geography me farak?",
+    "Monsoon ka mahatva?",
+    "Map ke kitne prakar?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sketch map",
+   "text": "Apne ghar se school tak ka sketch map banao - 5 symbols use karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "geography (bhugol)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bharat ke kitne pathar?",
+       "options": [
+        "kai",
+        "1",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Monsoon ka matlab?",
+       "options": [
+        "mausami hawa",
+        "barish",
+        "toofan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Map ke prakar?",
+       "options": [
+        "samatal aur upgranh",
+        "ek hi",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nadiyon ka prakar?",
+       "options": [
+        "Himalayan aur Peninsular",
+        "ek hi",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vanaspati kis par nirbhar?",
+       "options": [
+        "jaLvayu aur mitti",
+        "paisa",
+        "nagar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Bhugol - dharti, prakriti aur manav ke sambandh ka adhyayan.\nKaaran (R): Bharat ki bhogolik vividhata - asia ke baaki deshon se alag.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bhaugolik (physical) bhugol: bhoomi, jal, vaayu, jeev.\nKaaran (R): Topography aur nakshe padhne ki kala.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat ka bhaugolik svaroop - parvat, maidan, pathar, tat, dwarip (island).\nKaaran (R): Jalvayu (climate) - monsoon ka prabhav aur krishi.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Geography ka matlab likho.",
+       "a": "Dharti ka varnan - bhoomi ke aadhar par."
+      },
+      {
+       "q": "Ppathar kya hai?",
+       "a": "Pathar wala uncha ilaaka (plateau)."
+      },
+      {
+       "q": "Scale kya hai?",
+       "a": "Naqshe par doori ka anupat."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bharat ke 3 bhaugolik kshetra likho.",
+       "a": "Parvat, maidan, pathar."
+      },
+      {
+       "q": "Monsoon ka jeevan par prabhav likho (5 line).",
+       "a": "Krishi, paani, tyohaar."
+      },
+      {
+       "q": "Samatal aur upgranh naqshe me 3 farak likho.",
+       "a": "Cartographic vs landform."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Geography (Bhugol)",
+       "passage": "Bhugol - dharti, prakriti aur manav ke sambandh ka adhyayan. Bhaugolik (physical) bhugol: bhoomi, jal, vaayu, jeev.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Maanchitr (maps): samatal, upgranh (contour), symbols.",
+         "a": "Maanchitr (maps): samatal, upgranh (contour), symbols."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Physical ke liye kya diya gaya hai?",
+         "a": "prakriti"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kshetra ka chhota naqsha banao - school, ghar, mandir likho.",
+       "a": "Apne shabdon me likho: Bhugol - dharti, prakriti aur manav ke sambandh ka adhyayan. Bhaugolik (physical) bhugol: bhoomi, jal, vaayu, jeev."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: map-based sawaal me spelling aur location - dono sahi likho."
+  }
+ ]
+}

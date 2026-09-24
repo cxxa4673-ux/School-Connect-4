@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 15,
+  "chapterTitle": "Ekkii-Dokkii (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Ekkii-Dokkii (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ekkii-Dokkii (Kavita) - kavita | padho, samjho aur maza karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ - ginti aur khel ki kavita.",
+     "a": "Ekkii-dokkii"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: ginti, khel aur khushi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ekkii-dokkii - ginti aur khel ki kavita."
+  },
+  {
+   "type": "p",
+   "text": "Gin-gin kar bachche khelte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ kar bachche khelte hain.",
+     "a": "Gin-gin"
+    },
+    {
+     "q": "Sahi ya galat batao: Ginti (counting) ka aasan abhyas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ginti (counting) ka aasan abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Khel-khel me seekhna."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: ginti, khel aur khushi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Ekkii-dokkii",
+     "counting rhyme"
+    ],
+    [
+     "Ginti",
+     "counting"
+    ],
+    [
+     "Khel",
+     "game"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ekkii-dokkii me kya karte hain?",
+    "Ginti kaise seekhi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Count with claps",
+   "text": "Taali baja kar 20 tak ginti karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ekkii-dokkii",
+    "ginti",
+    "khel",
+    "khushi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ekkii-dokkii kya hai?",
+       "options": [
+        "ginti ka khel",
+        "kahani",
+        "gaana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ginti seekhne se kya milta hai?",
+       "options": [
+        "hisab",
+        "neend",
+        "bhookh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek se paanch tak ginti likho.",
+       "a": "1 2 3 4 5."
+      },
+      {
+       "q": "Ek ginti ka geet likho.",
+       "a": "Ginti ka arth: counting."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kavita ka saar 2 line me likho.",
+       "a": "Saar: Ekkii-dokkii - ginti aur khel ki kavita. Gin-gin kar bachche khelte hain."
+      },
+      {
+       "q": "Apna ek khel likho jisme ginti ho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar ke sikkon ki ginti karo aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 1 se 20 tak ginti bolo."
+  }
+ ]
+}

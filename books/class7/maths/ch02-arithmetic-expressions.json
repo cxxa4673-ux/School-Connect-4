@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Arithmetic Expressions",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Arithmetic Expressions",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Arithmetic ________ me kaee sankriyayein (operations) hoti hain.",
+     "a": "expression"
+    },
+    {
+     "q": "Table dekhkar batao: 2 + 3 x 4 ka sahi jawaab kya hai?",
+     "a": "14"
+    },
+    {
+     "q": "Sahi ya galat batao: Bina kram ke jawaab galat aa jaata hai: 2 + 3 x 4 = 14, na ki 20.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Jod, ghatav, guna, bhaag - BODMAS ka niyam!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unhe sahi kram me karna ________ hai.",
+     "a": "zaroori"
+    },
+    {
+     "q": "Sahi ya galat batao: BODMAS: Bracket, Of, Division, Multiplication, Addition, Subtraction.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Arithmetic expression me kaee sankriyayein (operations) hoti hain. Unhe sahi kram me karna zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "BODMAS: Bracket, Of, Division, Multiplication, Addition, Subtraction."
+  },
+  {
+   "type": "p",
+   "text": "Bina kram ke jawaab galat aa jaata hai: 2 + 3 x 4 = 14, na ki 20."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Expression",
+    "Sahi jawaab",
+    "Galat andaza"
+   ],
+   "rows": [
+    [
+     "2 + 3 x 4",
+     "14",
+     "20"
+    ],
+    [
+     "(2 + 3) x 4",
+     "20",
+     "14"
+    ],
+    [
+     "20 - 3 x 4",
+     "8",
+     "68"
+    ]
+   ],
+   "widths": [
+    180,
+    150,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "BODMAS ka poora naam kya hai?",
+    "Bracket ka kya kaam hai?",
+    "10 - 2 x 3 kitna hoga?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make me true",
+   "text": "4, 3, 9, 12 ki madad se aise expressions banao jo 24, 0 aur 100 ke barabar hon. Bracket ka use karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "expression",
+    "BODMAS",
+    "bracket",
+    "operation"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "BODMAS me pehle kya karte hain?",
+       "options": [
+        "bracket",
+        "jod",
+        "ghatav"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "5 x (6 - 2) = ?",
+       "options": [
+        "20",
+        "28",
+        "22"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "18 - 3 x 5 = ?",
+       "options": [
+        "3",
+        "75",
+        "15"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "BODMAS ke saare kadam likho.",
+       "a": "Bracket, Of, Division, Multiplication, Addition, Subtraction."
+      },
+      {
+       "q": "Expression me bracket kyun lagate hain?",
+       "a": "Kram badalne ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne 3 expressions banao jinka jawaab 18 aaye - alag-alag sankriyayein use karo.",
+       "a": "Apne shabdon me likho: Arithmetic expression me kaee sankriyayein (operations) hoti hain. Unhe sahi kram me karna zaroori hai. BODMAS: Bracket, Of, Division, Multiplication, Addition, Subtraction."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Pehle bracket, phir guna-bhaag, aakhir me jod-ghatav."
+  }
+ ]
+}

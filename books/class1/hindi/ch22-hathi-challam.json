@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 22,
+  "chapterTitle": "Hathi Challam Challam (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 22,
+ "chapterTitle": "Hathi Challam Challam (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hathi Challam Challam (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-elephant.jpg",
+   "caption": "Hathi challam-challam chalte hue paani ke paas.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Hathi (elephant) ________ chalte hue aata hai.",
+     "a": "challam-challam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: jaanvar varnan aur hasya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hathi (elephant) challam-challam chalte hue aata hai."
+  },
+  {
+   "type": "p",
+   "text": "Hathi ka bada sharir aur chhote aankh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Hathi paani se ________ hai - soond (trunk) se paani.",
+     "a": "khelta"
+    },
+    {
+     "q": "Sahi ya galat batao: Hathi ka bhaari chaal (gait) aur mazedaar aawaz.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hathi paani se khelta hai - soond (trunk) se paani."
+  },
+  {
+   "type": "p",
+   "text": "Hathi ka bhaari chaal (gait) aur mazedaar aawaz."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: jaanvar varnan aur hasya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Hathi",
+     "elephant"
+    ],
+    [
+     "Soond",
+     "trunk"
+    ],
+    [
+     "Chaal",
+     "gait"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hathi kaisa chalta hai?",
+    "Hathi paani kaise peeta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Elephant art",
+   "text": "Hathi ka chitr banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "hathi",
+    "soond",
+    "paani",
+    "chaal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Hathi (elephant) challam-challam chalte hue aata hai. Hathi ka bada sharir aur chhote aankh."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Hathi (elephant) challam-challam chalte hue aata hai. Hathi ka bada sharir aur chhote aankh."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Hathi (elephant) challam-challam chalte hue aata hai. Hathi ka bada sharir aur chhote aankh."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: jaanvaron ka varnan 2 line me likho."
+  }
+ ]
+}

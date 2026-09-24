@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 9,
+  "chapterTitle": "India's Long Road to Independence",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "India's Long Road to Independence",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "1885 se 1947 - sangharsh ki lambi yatra!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 1885 me Indian National ________ bana - A.O.",
+     "a": "Congress"
+    },
+    {
+     "q": "Table dekhkar batao: 1920-22 ka andolan kya hai?",
+     "a": "Asahyog"
+    },
+    {
+     "q": "Sahi ya galat batao: Netaji Subhas Chandra Bose ne \"tum mujhe khoon do, main tumhe azaadi dunga\" kaha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "1885 me Indian National Congress bana - A.O. Hume aur bharatiya netaon ki pahal."
+  },
+  {
+   "type": "p",
+   "text": "Moderate daur (1885-1905): yachika, appeal, sansad me sawaal. Phir Garam dal (Lokmanya Tilak, Lala Lajpat Rai, Bipin Chandra Pal)."
+  },
+  {
+   "type": "p",
+   "text": "1905 Bengal ka vichaajan hua to swadeshi aur boycott andolan chala - \"Vande Mataram\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Hume aur ________ netaon ki pahal.",
+     "a": "bharatiya"
+    },
+    {
+     "q": "Sahi ya galat batao: 1947 15 August - azaadi mili, par desh ka batwara bhi hua.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "1919 Jallianwala Bagh hatyakand (Amritsar) ne pure desh ko jaga diya."
+  },
+  {
+   "type": "p",
+   "text": "1920 se Mahatma Gandhi ne asahyog andolan shuru kiya - satya aur ahimsa ka hathiyar."
+  },
+  {
+   "type": "p",
+   "text": "1930 Dandi yatra se namak satyagrah; \"Karo ya maro\" ka nara 1942 ke Quit India me."
+  },
+  {
+   "type": "p",
+   "text": "1947 15 August - azaadi mili, par desh ka batwara bhi hua. Netaji Subhas Chandra Bose ne \"tum mujhe khoon do, main tumhe azaadi dunga\" kaha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samay",
+    "Andolan",
+    "Neta"
+   ],
+   "rows": [
+    [
+     "1920-22",
+     "Asahyog",
+     "Gandhi"
+    ],
+    [
+     "1930",
+     "Dandi yatra",
+     "Gandhi"
+    ],
+    [
+     "1942",
+     "Quit India",
+     "Gandhi, Nehru"
+    ],
+    [
+     "1943-45",
+     "INA",
+     "Netaji Bose"
+    ]
+   ],
+   "widths": [
+    120,
+    160,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Congress kab bana?",
+    "Dandi yatra ka kya maksad tha?",
+    "INA ka netritva kisne kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Freedom timeline",
+   "text": "1885 se 1947 tak ke 10 ghatna likho aur unhe timeline par lagao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "moderate",
+    "swadeshi",
+    "satyagrah",
+    "Quit India",
+    "INA"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Congress kab bana?",
+       "options": [
+        "1885",
+        "1905",
+        "1919"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jallianwala Bagh hatyakand kis saal?",
+       "options": [
+        "1919",
+        "1849",
+        "1930"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dandi yatra ka vishay?",
+       "options": [
+        "namak",
+        "cheeni",
+        "kapda"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Swadeshi ka matlab kya hai?",
+       "a": "Desh me bani cheezein use karna."
+      },
+      {
+       "q": "\"Karo ya maro\" ka nara kis andolan me diya gaya?",
+       "a": "Quit India 1942."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Gandhi ji ke 5 kaam likho jinhone azaadi me madad ki.",
+       "a": "Asahyog, Dandi, Quit India, khadi, harijan seva."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Azaadi aasan nahi mili - qurbaani yaad rakho."
+  }
+ ]
+}

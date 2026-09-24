@@ -1,0 +1,148 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 9,
+  "chapterTitle": "Changing Families",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Changing Families",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kabhi ________ ka koi sadasya doosre shehar kaam ke liye chala jaata hai.",
+     "a": "parivaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Aise badlav har parivaar me hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Kuch ghar chhote ho jaate hain, kuch me naye log aate hain - parivaar badalte hain!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Kabhi naya sadasya aata hai (chhota bhai-behen).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kuch parivaar me nana-nani rehte hain, kuch me mama-mami. Kabhi naya sadasya aata hai (chhota bhai-behen)."
+  },
+  {
+   "type": "p",
+   "text": "Kabhi parivaar ka koi sadasya doosre shehar kaam ke liye chala jaata hai. Aise badlav har parivaar me hote hain."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare parivaar me kitne log hain?",
+    "Kya tumhare parivaar me koi badlav hua?",
+    "Naya bhai-bahen aane par kaisa lagta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Parivaar chart",
+   "text": "Kagaz par apne parivaar ka chitra banao. Har sadasya ke aage likho: wo kya kaam karta hai aur tumhe kya sikhaata hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "parivaar (family)",
+    "badlav (change)",
+    "sadasya (member)",
+    "rishta (relation)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Parivaar me kabhi kabhi naye log ___",
+       "options": [
+        "aate hain",
+        "nahi aate",
+        "gayab ho jaate hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Koi shehar kaam ke liye kyun jaata hai?",
+       "options": [
+        "paisa kamane ke liye",
+        "khel ke liye",
+        "khaana banane ke liye"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parivaar ka matlab?",
+       "options": [
+        "pyar se rehne wale log",
+        "sirf kamre",
+        "dost"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Parivaar me kaun sa badlav ho sakta hai?",
+       "a": "Koi sadasya judna, koi door jaana, shaadi hona."
+      },
+      {
+       "q": "Chhote bhai-behen ke saath kaisa bartav karna chahiye?",
+       "a": "Pyar aur dhyaan se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne parivaar ke sadasya ke baare me 4 line likho.",
+       "a": "Apne shabdon me likho: Kuch parivaar me nana-nani rehte hain, kuch me mama-mami. Kabhi naya sadasya aata hai (chhota bhai-behen). Kabhi parivaar ka koi sadasya doosre shehar kaam ke liye chala jaata hai. Aise badlav har parivaar me hote hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Parivaar badalta rehta hai - pyar sabko jodta hai."
+  }
+ ]
+}

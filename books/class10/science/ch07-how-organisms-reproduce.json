@@ -1,0 +1,334 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 7,
+  "chapterTitle": "How do Organisms Reproduce?",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "How do Organisms Reproduce?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek se do, do se chaar - jeevan aage badhta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prajanan (reproduction): ashaiya (________ - ek jeev se) aur laingik (sexual - do gamete se).",
+     "a": "asexual"
+    },
+    {
+     "q": "Table dekhkar batao: Binary fission ka udaharan kya hai?",
+     "a": "Amoeba"
+    },
+    {
+     "q": "Sahi ya galat batao: Yeh chapter \"reproductive health\" ka bhi hai - safai, sahi jaankari aur samman.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prajanan (reproduction): ashaiya (asexual - ek jeev se) aur laingik (sexual - do gamete se)."
+  },
+  {
+   "type": "p",
+   "text": "Asexual ke prakar: binaaj(n) viyojan (amoeba me binary fission), niroop buddin (yeast me budding), khanda (planaria), spore (Rhizopus), punarutpadan (Hydra), uparjanan (vegetative propagation - potato ke aankh)."
+  },
+  {
+   "type": "p",
+   "text": "Shukraanuo (sperm) purush se, andanuo (egg) stree se; unka milap = nourit (fertilisation) -> zygote -> bhroon (embryo)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Manav me purush janan tantra: vrishan (testis), shukraana (vas deferens), shishn; stree janan tantra: andashay (ovary), fallopian tube, ________ (uterus).",
+     "a": "garbhashay"
+    },
+    {
+     "q": "Sahi ya galat batao: Garbh-nirodhak (contraception): condom, goli, loop, surgery; isse jansankhya aur bimari se bachav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Manav me purush janan tantra: vrishan (testis), shukraana (vas deferens), shishn; stree janan tantra: andashay (ovary), fallopian tube, garbhashay (uterus)."
+  },
+  {
+   "type": "p",
+   "text": "Antahsrav (puberty) me badan me kaee badlav - hormones ke karan."
+  },
+  {
+   "type": "p",
+   "text": "Garbh-nirodhak (contraception): condom, goli, loop, surgery; isse jansankhya aur bimari se bachav."
+  },
+  {
+   "type": "p",
+   "text": "Yeh chapter \"reproductive health\" ka bhi hai - safai, sahi jaankari aur samman."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Udaharan",
+    "Kaise"
+   ],
+   "rows": [
+    [
+     "Binary fission",
+     "Amoeba",
+     "do hisson me"
+    ],
+    [
+     "Budding",
+     "Yeast",
+     "dana banta hai"
+    ],
+    [
+     "Spore",
+     "Rhizopus",
+     "sporangium"
+    ],
+    [
+     "Vegetative",
+     "Potato",
+     "aankh se"
+    ]
+   ],
+   "widths": [
+    160,
+    140,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Asexual aur sexual reproduction me 2 farak likho.",
+    "Fertilisation kahan hoti hai (manav me)?",
+    "Contraception ke 2 tarike likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Yeast budding",
+   "text": "Cheeni aur garam paani me yeast daalo - 20 minute baad microscope/pane se dekho (bade lens). Kya dikha?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "asexual",
+    "sexual",
+    "fertilisation",
+    "zygote",
+    "contraception"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Amoeba kis se badhta hai?",
+       "options": [
+        "binary fission",
+        "budding",
+        "spore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fertilisation manav me kahan?",
+       "options": [
+        "fallopian tube",
+        "uterus",
+        "ovary"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yeast me prajanan ka tarika?",
+       "options": [
+        "budding",
+        "fission",
+        "spore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Garbhashay kya hai?",
+       "options": [
+        "uterus",
+        "ovary",
+        "testis"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Condom kya karta hai?",
+       "options": [
+        "shukranu rokta hai",
+        "hormone deta hai",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prajanan (reproduction): ashaiya (asexual - ek jeev se) aur laingik (sexual - do gamete se).\nKaaran (R): Yeh chapter \"reproductive health\" ka bhi hai - safai, sahi jaankari aur samman.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Garbh-nirodhak (contraception): condom, goli, loop, surgery; isse jansankhya aur bimari se bachav.\nKaaran (R): Prajanan (reproduction): ashaiya (asexual - ek jeev se) aur laingik (sexual - do gamete se).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Antahsrav (puberty) me badan me kaee badlav - hormones ke karan.\nKaaran (R): Garbh-nirodhak (contraception): condom, goli, loop, surgery; isse jansankhya aur bimari se bachav.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Zygote se kya banta hai?",
+       "a": "Embryo."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Vegetative propagation ke 2 udaharan likho.",
+       "a": "Potato, sugarcane."
+      },
+      {
+       "q": "Reproductive health ke 2 niyam likho.",
+       "a": "Safai, sahi jaankari."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Asexual prajanan ke 5 tarike udaharan ke saath likho.",
+       "a": "Fission - Amoeba; Budding - Yeast; Fragmentation - Planaria; Spore - Rhizopus; Vegetative - Potato."
+      },
+      {
+       "q": "Manav stree janan tantra ke 4 ang likho aur kaam batao.",
+       "a": "Ovary - egg; fallopian tube - fertilisation; uterus - baby badhta hai; vagina - janm ka marg."
+      },
+      {
+       "q": "Contraception kyun zaroori hai - 4 point likho.",
+       "a": "Jansankhya niyantran, maa ki sehat, bimari se bachav, sikhsha-padhai ka samay."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: How do Organisms Reproduce?",
+       "passage": "Prajanan (reproduction): ashaiya (asexual - ek jeev se) aur laingik (sexual - do gamete se). Manav me purush janan tantra: vrishan (testis), shukraana (vas deferens), shishn; stree janan tantra: andashay (ovary), fallopian tube, garbhashay (uterus).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"asexual\" shabd ka arth apne shabdon me likho.",
+         "a": "Prajanan (reproduction): ashaiya (asexual - ek jeev se) aur laingik (sexual - do gamete se)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Yeh chapter \"reproductive health\" ka bhi hai - safai, sahi jaankari aur samman.",
+         "a": "Yeh chapter \"reproductive health\" ka bhi hai - safai, sahi jaankari aur samman."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Binary fission ke liye kya diya gaya hai?",
+         "a": "Amoeba"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek kisan aalu ke kande se naya paudha ugaata hai. Yeh kaun sa prajanan hai? 3 line likho.",
+       "a": "Vegetative propagation (asexual) - kande ki aankh se naya paudha."
+      },
+      {
+       "q": "Kyun HIV jaise rog se bachne ke liye jaankari zaroori hai?",
+       "a": "Sahi jaankari se bachav aur samman bana rehta hai."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: reproductive health ke sawaal me \"sahi jaankari + samman\" likhna mat bhoolo."
+  }
+ ]
+}

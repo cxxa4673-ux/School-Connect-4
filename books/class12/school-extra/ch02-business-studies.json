@@ -1,0 +1,282 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 2,
+  "chapterTitle": "Business Studies",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Business Studies",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Business Studies - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "p",
+   "text": "Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan."
+  },
+  {
+   "type": "p",
+   "text": "Management ke kaam: planning, organising, staffing, directing, controlling."
+  },
+  {
+   "type": "p",
+   "text": "Prabandhan ke siddhant - Fayol ke 14 siddhant aur Taylor ka scientific management."
+  },
+  {
+   "type": "p",
+   "text": "Vyavsayik paryavaran aur vishvikaran (globalisation) ka prabhav."
+  },
+  {
+   "type": "p",
+   "text": "Niyojan (planning) - uddeshya, strategi, niti aur kaaryakram."
+  },
+  {
+   "type": "p",
+   "text": "Sangathan (organising) - vibhajan, adhikar aur zimmedari, kendrikaran."
+  },
+  {
+   "type": "p",
+   "text": "Karmchari chayan (staffing) aur prashikshan (training)."
+  },
+  {
+   "type": "p",
+   "text": "Nirdeshan (directing) - netritva, prerana (motivation), sanchar."
+  },
+  {
+   "type": "p",
+   "text": "Niyantran (controlling) - manak aur antar, sudhaarak kadam."
+  },
+  {
+   "type": "p",
+   "text": "Vittiya prabandhan, marketing aur upbhokta sanrakshan (consumer protection)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Planning",
+     "kya aur kaise"
+    ],
+    [
+     "Organising",
+     "kaun karega"
+    ],
+    [
+     "Controlling",
+     "kaam sahi hua?"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Management ke 5 kaam likho.",
+    "Fayol aur Taylor me farak?",
+    "Consumer protection kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mini manager",
+   "text": "Apne kamre ke safai ka plan (kaun, kab, kaise) likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "business studies"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Management ka pehla kaam?",
+       "options": [
+        "planning",
+        "controlling",
+        "staffing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fayol ke siddhant kitne?",
+       "options": [
+        "14",
+        "10",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Marketing ka 4P?",
+       "options": [
+        "product, price, place, promotion",
+        "people, plan",
+        "profit"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Consumer protection kis liye?",
+       "options": [
+        "grahak ke adhikar",
+        "vyapar ko nuksaan",
+        "tax"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prerana ka matlab?",
+       "options": [
+        "motivation",
+        "punishment",
+        "salary"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan.\nKaaran (R): Niyantran (controlling) - manak aur antar, sudhaarak kadam.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Management ke kaam: planning, organising, staffing, directing, controlling.\nKaaran (R): Vittiya prabandhan, marketing aur upbhokta sanrakshan (consumer protection).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Prabandhan ke siddhant - Fayol ke 14 siddhant aur Taylor ka scientific management.\nKaaran (R): Vyavsayik paryavaran aur vishvikaran (globalisation) ka prabhav.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Management ko kala kyun kehte hain?",
+       "a": "Vyaktigat kaushal chahiye."
+      },
+      {
+       "q": "Delegation kya hai?",
+       "a": "Kaam aur adhikar dena."
+      },
+      {
+       "q": "Ek marketing mix ka hissa likho.",
+       "a": "Price / product / place / promotion."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Management ke 5 kaam likh kar samjhao.",
+       "a": "Apne shabdon me likho: Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan. Management ke kaam: planning, organising, staffing, directing, controlling."
+      },
+      {
+       "q": "Taylor ke 4 siddhant likho.",
+       "a": "Science, harmony, cooperation, development."
+      },
+      {
+       "q": "Consumer ke 4 adhikar likho.",
+       "a": "Suraksha, jaankari, chunav, sunwai."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Business Studies",
+       "passage": "Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan. Management ke kaam: planning, organising, staffing, directing, controlling.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Nirdeshan (directing) - netritva, prerana (motivation), sanchar.",
+         "a": "Nirdeshan (directing) - netritva, prerana (motivation), sanchar."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Planning ke liye kya diya gaya hai?",
+         "a": "kya aur kaise"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek chhota vyapar ka management plan banao (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: planning-controlling aur marketing mix - board me har saal."
+  }
+ ]
+}

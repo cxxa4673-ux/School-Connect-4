@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Expressions using Letter-Numbers",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Expressions using Letter-Numbers",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Algebra me sankhya ke liye akshar (________) use karte hain.",
+     "a": "variable"
+    },
+    {
+     "q": "Table dekhkar batao: 3x + 5y ka pad (terms) kya hai?",
+     "a": "3x, 5y"
+    },
+    {
+     "q": "Sahi ya galat batao: Expression ka maan nikaalne ke liye akshar ki jagah sankhya rakhi jaati hai: x = 4 rakho to 2x + 3 = 11.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "X, y aur z - maths me akshar bhi sankhya ban jaate hain!"
+  },
+  {
+   "type": "p",
+   "text": "Algebra me sankhya ke liye akshar (variable) use karte hain. Jaise x + 5, 3y, a - b."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pad (terms) jodne ke liye samaan akshar wale pad ho ne ________: 3x + 5x = 8x, par 3x + 5y waise hi rehta hai.",
+     "a": "chahiye"
+    },
+    {
+     "q": "Sahi ya galat batao: Akshar ke aage likhi sankhya gunank (coefficient) kehlati hai: 3y me 3 gunank hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Akshar ke aage likhi sankhya gunank (coefficient) kehlati hai: 3y me 3 gunank hai."
+  },
+  {
+   "type": "p",
+   "text": "Pad (terms) jodne ke liye samaan akshar wale pad ho ne chahiye: 3x + 5x = 8x, par 3x + 5y waise hi rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Expression ka maan nikaalne ke liye akshar ki jagah sankhya rakhi jaati hai: x = 4 rakho to 2x + 3 = 11."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Expression",
+    "Pad (terms)",
+    "Gunank"
+   ],
+   "rows": [
+    [
+     "3x + 5y",
+     "3x, 5y",
+     "3, 5"
+    ],
+    [
+     "7a - 2b + 4",
+     "7a, -2b, 4",
+     "7, -2"
+    ]
+   ],
+   "widths": [
+    180,
+    180,
+    123
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Variable kya hota hai?",
+    "3y + 5y kitna hoga?",
+    "x = 5 par 4x - 3 ka maan kya hoga?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pattern to algebra",
+   "text": "Matchstick se aakar banao: 1 ghar me 5 sticks, 2 ghar me 9, 3 me 13. n ghar ke liye expression likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "variable",
+    "coefficient",
+    "pad (term)",
+    "expression"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "x = 3 par 5x = ?",
+       "options": [
+        "15",
+        "8",
+        "53"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "3a + 4a = ?",
+       "options": [
+        "7a",
+        "7a2",
+        "12a"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2x + 3 me gunank?",
+       "options": [
+        "2",
+        "3",
+        "x"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Variable kya hota hai?",
+       "a": "Akshar jo sankhya ke liye use hota hai."
+      },
+      {
+       "q": "8y - 3y kitna hoga?",
+       "a": "5y."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne naam ke akshar ko variable maan kar 3 expression banao aur x = 2 par maan nikaalo.",
+       "a": "Apne shabdon me likho: Algebra me sankhya ke liye akshar (variable) use karte hain. Jaise x + 5, 3y, a - b. Akshar ke aage likhi sankhya gunank (coefficient) kehlati hai: 3y me 3 gunank hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Akshar sirf chhupi hui sankhya hai - darna nahi."
+  }
+ ]
+}

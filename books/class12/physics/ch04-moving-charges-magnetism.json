@@ -1,0 +1,400 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 4,
+  "chapterTitle": "Moving Charges and Magnetism",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Moving Charges and Magnetism",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Moving Charges and Magnetism - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya kshetra B; dhaara lekar chalne wale taar ke aas-paas chumbakiya kshetra banta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ kshetra B; dhaara lekar chalne wale taar ke aas-paas chumbakiya kshetra banta hai.",
+     "a": "Chumbakiya"
+    },
+    {
+     "q": "Table dekhkar batao: Biot-Savart ka sutra kya hai?",
+     "a": "mu0 I dl sin theta / 4 pi r^2"
+    },
+    {
+     "q": "Sahi ya galat batao: Do samantar taar ke beech bal - same disha me aakarshan, vipreet me pratikarshan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Biot-Savart ka niyam: dB = (mu0/4pi) I dl sin theta / r^2."
+  },
+  {
+   "type": "p",
+   "text": "Ampere ka paripath (circuital) niyam - phir se sammitata ka fayda."
+  },
+  {
+   "type": "p",
+   "text": "Lamba sphai (straight) taar: B = mu0 I / 2 pi r."
+  },
+  {
+   "type": "p",
+   "text": "Bala-kumbh (solenoid) ke andar B = mu0 n I."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka niyam: dB = (mu0/4pi) I dl sin theta / r^2.",
+     "a": "Biot-Savart"
+    },
+    {
+     "q": "Sahi ya galat batao: Galvanometer (dhaara naapak) aur uska conversion (ammeter, voltmeter).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya bal: F = q v B sin theta; F = B I L sin theta."
+  },
+  {
+   "type": "p",
+   "text": "Fleming ka bayen haath ka niyam (motor ke liye) aur daayen haath ka niyam (generator)."
+  },
+  {
+   "type": "p",
+   "text": "Dhaara loop (current loop) chumbakiya dvi-dhruv ki tarah - moment m = N I A."
+  },
+  {
+   "type": "p",
+   "text": "Galvanometer (dhaara naapak) aur uska conversion (ammeter, voltmeter)."
+  },
+  {
+   "type": "p",
+   "text": "Do samantar taar ke beech bal - same disha me aakarshan, vipreet me pratikarshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Biot-Savart",
+     "mu0 I dl sin theta / 4 pi r^2"
+    ],
+    [
+     "Taar ka B",
+     "mu0 I / 2 pi r"
+    ],
+    [
+     "Bal",
+     "B I L sin theta"
+    ],
+    [
+     "Solenoid",
+     "mu0 n I"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Biot-Savart ka niyam likho.",
+    "Fleming ke niyam ka upyog?",
+    "Solenoid me B ka sutra?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Compass map",
+   "text": "Compass se apne ghar me 4 dishaayein likho - kis taraf uttar hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "moving charges and magnetism"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gati-man (moving charge) par bal",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "F = q(v x B), gativity = qvB sin theta; dhara wale chaalak par F = BIL sin theta; fleming ka baayan haath ka niyam.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Chakri (circular) gati aur helices",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "v, B ke lambvat ho to r = mv/qB, T = 2 pi m/qB; kuch kone par path helix banata hai - cyclotron isi par kaam karta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Biot-Savart ka niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "dB = (mu0/4pi) I dl x r /r^3; sidhi anant taar ke liye B = mu0 I/2 pi a; chakra ke kendra par B = mu0 I/2R.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ampere ka paripath (circular) niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bheeta B . dl = mu0 I; solenoid ke andar B = mu0 n I; toroid ke liye bhi isi niyam se.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Do dhaaraon ke beech bal",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Samantar dhaaraayein aakarshit, vipreet dhaaraayein pratikarshit karti hain; F/L = mu0 I1 I2/2 pi d - ampere ki paribhasha ka aadhaar.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Chumbakiya dvitiya aur galvanometer",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dhara-path (current loop) chumbak ki sooi ghumata hai - galvanometer isi siddhant par; iska sensitivity badhane ke liye N, B, A badhate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Gati-man (moving charge) par bal, Chakri (circular) gati aur helices, Biot-Savart ka niyam, Ampere ka paripath (circular) niyam, Do dhaaraon ke beech bal, Chumbakiya dvitiya aur galvanometer - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "B ka sutra lamba taar?",
+       "options": [
+        "mu0 I/2pi r",
+        "mu0 nI",
+        "BIL"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chumbakiya bal?",
+       "options": [
+        "qvB sin theta",
+        "qE",
+        "mgh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fleming ka niyam kis liye?",
+       "options": [
+        "motor/generator",
+        "dhaara",
+        "taap"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dhaara loop kis tarah?",
+       "options": [
+        "magnetic dipole",
+        "charge",
+        "capacitor"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "mu0 ka maan?",
+       "options": [
+        "4pi x 10^-7",
+        "9 x 10^9",
+        "3.14"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Chumbakiya kshetra B; dhaara lekar chalne wale taar ke aas-paas chumbakiya kshetra banta hai.\nKaaran (R): Samantar dhaaraayein aakarshit, vipreet dhaaraayein pratikarshit karti hain; F/L = mu0 I1 I2/2 pi d - ampere ki paribhasha ka aadhaar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Biot-Savart ka niyam: dB = (mu0/4pi) I dl sin theta / r^2.\nKaaran (R): v, B ke lambvat ho to r = mv/qB, T = 2 pi m/qB; kuch kone par path helix banata hai - cyclotron isi par kaam karta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ampere ka paripath (circuital) niyam - phir se sammitata ka fayda.\nKaaran (R): Lamba sphai (straight) taar: B = mu0 I / 2 pi r.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ampere ka niyam likho.",
+       "a": "Kul B.dl = mu0 I (enclosed)."
+      },
+      {
+       "q": "Galvanometer ka upyog?",
+       "a": "Chhoti dhaara naapna."
+      },
+      {
+       "q": "Ampere aur voltmeter me farak.",
+       "a": "Ammeter shreni me, voltmeter samantar me."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "2 A dhaara wale lamba taar se 20 cm door B nikaalo.",
+       "a": "B = 2 x 10^-6 T."
+      },
+      {
+       "q": "Dhaara loop ka magnetic moment ka sutra likho aur 20 turn, 0.1 A, 0.02 m^2 ke liye nikaalo.",
+       "a": "m = N I A = 0.04 A m^2."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Motor aur generator ke kaam me farak samjhao.",
+       "a": "Bijli se gati; gati se bijli."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Moving Charges and Magnetism",
+       "passage": "Chumbakiya kshetra B; dhaara lekar chalne wale taar ke aas-paas chumbakiya kshetra banta hai. Biot-Savart ka niyam: dB = (mu0/4pi) I dl sin theta / r^2.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Dhaara loop (current loop) chumbakiya dvi-dhruv ki tarah - moment m = N I A.",
+         "a": "Dhaara loop (current loop) chumbakiya dvi-dhruv ki tarah - moment m = N I A."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Biot-Savart ke liye kya diya gaya hai?",
+         "a": "mu0 I dl sin theta / 4 pi r^2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Compass kahan kaam aata hai - 4 line likho.",
+       "a": "Disha (direction) jaanne ke liye."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Biot-Savart, Ampere aur bal ke sutra - numerical me pakke."
+  }
+ ]
+}

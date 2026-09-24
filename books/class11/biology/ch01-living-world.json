@@ -1,0 +1,380 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 1,
+  "chapterTitle": "The Living World",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "The Living World",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "The Living World - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Jeev (living) aur nirjeev (non-living) me farak: vriddhi, janan, upachar, uttejya-anukriya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ki ikaiyan: jaati (species), vansh (genus), kula (family), gana (order), varga (class), sangh (phylum), jagat (kingdom).",
+     "a": "Vargikaran"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat mega-diverse deshon me - 2.4% kshetrafal par 8.1% jaatiyaan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jeevon ka vargikaran (classification) - aakar, sanrachna aur vansh (evolution) ke aadhar par."
+  },
+  {
+   "type": "p",
+   "text": "Vargikaran ki ikaiyan: jaati (species), vansh (genus), kula (family), gana (order), varga (class), sangh (phylum), jagat (kingdom)."
+  },
+  {
+   "type": "p",
+   "text": "DVinary naamkaran (binomial nomenclature): Genus + species - jaise Homo sapiens."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sangrah (herbarium), ________ (museum), jeevashm (zoological park) aur kunji (key) - adhyayan ke sadhan.",
+     "a": "sangrahalay"
+    },
+    {
+     "q": "Sahi ya galat batao: Jeev-vividhta (biodiversity) - duniya me 1.7-1.8 million jaatiyaan jani ja chuki hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Taksonomi (taxonomy) aur sistmatik (systematics) me farak - ek pehchaan, doosra vansh ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Sangrah (herbarium), sangrahalay (museum), jeevashm (zoological park) aur kunji (key) - adhyayan ke sadhan."
+  },
+  {
+   "type": "p",
+   "text": "Jeev-vividhta (biodiversity) - duniya me 1.7-1.8 million jaatiyaan jani ja chuki hain."
+  },
+  {
+   "type": "p",
+   "text": "Bharat mega-diverse deshon me - 2.4% kshetrafal par 8.1% jaatiyaan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Taxonomy",
+     "vargikaran ka vigyan"
+    ],
+    [
+     "Systematics",
+     "vansh-sambandh ka adhyayan"
+    ],
+    [
+     "Herbarium",
+     "sukhe podhon ka sangrah"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Jeev ke 4 lakshan likho.",
+    "Binomial naamkaran kya hai?",
+    "Taxonomy aur systematics me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Local survey",
+   "text": "Apne aas-paas 5 jeev likho aur unka vargikaran karo (jaati tak bhi try karo). 6 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the living world"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jeev aur nirjeev (living vs non-living)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Jeev me vriddhi, upchay, janan, anukriya aur upaapchay (metabolism) dikhta hai; virus jaisa dwivedhi (borderline) jeev bhi hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jeevan ke lakshan aur unki paribhasha",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sampurn jeevaniya lakshan ek saath: vriddhi, janan, chetna, upaapchay, swayam-anukriti (self-replication) aur anukulan (adaptation).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vargikaran ki zaroorat aur takson (taxon)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Crore yogik jeevon ke adhyayan ke liye vargikaran; takson = sangathan ka star (jaati > gan > kul > gan > varg > sangh > rajya).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vargikaran ke teen kshetra (domains)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Archaebacteria, Bacteria aur Eukarya; paanch rajya: Monera, Protista, Fungi, Plantae, Animalia.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dwinaamkaran (binomial nomenclature)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Linnaeus ki vidhi: pehla naam gan (genus), doosra jaati (species); jaise Mangifera indica - tirchha (italic) me likha jata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sangrah (herbarium) aur sangrahalaya",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Herbarium: sookhe paudhon ka sanrakshan; botanical garden, museum aur zoological park - jeev-vividhata ke adhyayan ke sadhan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Jeev aur nirjeev (living vs non-living), Jeevan ke lakshan aur unki paribhasha, Vargikaran ki zaroorat aur takson (taxon), Vargikaran ke teen kshetra (domains), Dwinaamkaran (binomial nomenclature), Sangrah (herbarium) aur sangrahalaya - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Scientific naam ka pehla shabd?",
+       "options": [
+        "genus",
+        "species",
+        "family"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Herbarium kya hai?",
+       "options": [
+        "sukhe podhon ka sangrah",
+        "zoo",
+        "museum"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me jaatiyon ka hissa?",
+       "options": [
+        "8.1%",
+        "2.4%",
+        "50%"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jeevon ki sabse chhoti ikai?",
+       "options": [
+        "species",
+        "genus",
+        "kingdom"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Homo sapiens ka genus?",
+       "options": [
+        "Homo",
+        "sapiens",
+        "Primata"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Jeev (living) aur nirjeev (non-living) me farak: vriddhi, janan, upachar, uttejya-anukriya.\nKaaran (R): Linnaeus ki vidhi: pehla naam gan (genus), doosra jaati (species); jaise Mangifera indica - tirchha (italic) me likha jata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Jeevon ka vargikaran (classification) - aakar, sanrachna aur vansh (evolution) ke aadhar par.\nKaaran (R): Herbarium: sookhe paudhon ka sanrakshan; botanical garden, museum aur zoological park - jeev-vividhata ke adhyayan ke sadhan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): DVinary naamkaran (binomial nomenclature): Genus + species - jaise Homo sapiens.\nKaaran (R): Taksonomi (taxonomy) aur sistmatik (systematics) me farak - ek pehchaan, doosra vansh ke saath.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Jeev ke lakshan likho.",
+       "a": "Janan, vriddhi, upachar, uttejya-anukriya."
+      },
+      {
+       "q": "DVinary naamkaran ke niyam likho.",
+       "a": "Genus bada, species chhota; italic."
+      },
+      {
+       "q": "Kunji (key) ka upyog?",
+       "a": "Jaati pehchaanna."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Biodiversity ka mahatva 5 line me likho.",
+       "a": "Paryavaran santulan, dawa, kheti."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Vargikaran ki saato ikaiyaan kram se likho (udaharan ke saath).",
+       "a": "Species, genus, family, order, class, phylum, kingdom."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Living World",
+       "passage": "Jeev (living) aur nirjeev (non-living) me farak: vriddhi, janan, upachar, uttejya-anukriya. Jeevon ka vargikaran (classification) - aakar, sanrachna aur vansh (evolution) ke aadhar par.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bharat mega-diverse deshon me - 2.4% kshetrafal par 8.1% jaatiyaan.",
+         "a": "Bharat mega-diverse deshon me - 2.4% kshetrafal par 8.1% jaatiyaan."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Taxonomy ke liye kya diya gaya hai?",
+         "a": "vargikaran ka vigyan"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kshetra ke 5 podhe/pakshi ke naam likho (sathhiya aur English).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vargikaran ki ikaiyaan kram me - yaad rakho, bahut poochha jaata hai."
+  }
+ ]
+}

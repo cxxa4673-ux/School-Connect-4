@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 15,
+  "chapterTitle": "Rhyme: Titli Udi",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Rhyme: Titli Udi",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rhyme: Titli Udi (Rhymes) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "\"Titli udi, ud na paayi\" - titli ke bare me rhyme."
+  },
+  {
+   "type": "p",
+   "text": "Titli ke pankh rangeen hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Titli phool se phool tak udti hai."
+  },
+  {
+   "type": "p",
+   "text": "Rhyme me titli ke ghoomne ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Prakriti ke keede-makode ko chhedna nahi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Titli",
+     "butterfly"
+    ],
+    [
+     "Pankh",
+     "wings"
+    ],
+    [
+     "Phool",
+     "flower"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Titli kya peeti hai?",
+    "Titli ke pankh kaise?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Butterfly art",
+   "text": "Titli ka chitr banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "titli",
+    "pankh",
+    "phool",
+    "udi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rhyme: Titli Udi ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "\"Titli udi, ud na paayi\" - titli ke bare me rhyme",
+        "Ye baat paath me nahi aati",
+        "Iska Rhyme: Titli Udi se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rhyme: Titli Udi ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Titli ke pankh rangeen hote hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Rhyme: Titli Udi ke bare me ek line likho.",
+       "a": "\"Titli udi, ud na paayi\" - titli ke bare me rhyme"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: titli"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Rhyme: Titli Udi par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

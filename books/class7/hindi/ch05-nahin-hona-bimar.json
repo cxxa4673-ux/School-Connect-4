@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 5,
+  "chapterTitle": "Nahin Hona Bimar (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Nahin Hona Bimar (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nahin Hona Bimar (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bimari se bachne ka ________ - \"nahin hona bimar\".",
+     "a": "sandesh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: swasthya, safai aur aadat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bimari se bachne ka sandesh - \"nahin hona bimar\"."
+  },
+  {
+   "type": "p",
+   "text": "Safai aur swasthya ka sambandh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Safai aur ________ ka sambandh.",
+     "a": "swasthya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachav - saaf paani, haath dhona, tika (vaccine).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Santulit aahaar, neend aur vyayam."
+  },
+  {
+   "type": "p",
+   "text": "Bachav - saaf paani, haath dhona, tika (vaccine)."
+  },
+  {
+   "type": "p",
+   "text": "Mansik swasthya ka bhi dhyan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: swasthya, safai aur aadat."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bimar",
+     "rogi"
+    ],
+    [
+     "Safai",
+     "cleanliness"
+    ],
+    [
+     "Santulit",
+     "balanced"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bimari se kaise bachein?",
+    "Safai ka mahatva?",
+    "Mansik swasthya kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Health diary",
+   "text": "7 din apni neend aur vyayam ka record likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "swasthya",
+    "safai",
+    "aahar",
+    "vyayam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bimari se bachne ka upay?",
+       "options": [
+        "saaf paani aur haath",
+        "gandagi",
+        "bhookh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Swasthya ke liye?",
+       "options": [
+        "vyayam aur neend",
+        "sirf dawa",
+        "sirf khana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Santulit aahaar kya hai?",
+       "a": "Sab poshak tatva wala bhojan."
+      },
+      {
+       "q": "Ek safai niyam likho.",
+       "a": "Khaane se pehle haath dhona."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Swasth rahne ke 5 niyam likho.",
+       "a": "Apne shabdon me likho: Bimari se bachne ka sandesh - \"nahin hona bimar\". Safai aur swasthya ka sambandh."
+      },
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Bimari se bachne ka sandesh - \"nahin hona bimar\". Safai aur swasthya ka sambandh."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek hafte apni aadatein likho (neend, vyayam, paani).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: bimari-kaaran aur bachav ki jodi likho."
+  }
+ ]
+}

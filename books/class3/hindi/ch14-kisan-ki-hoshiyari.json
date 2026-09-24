@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 14,
+  "chapterTitle": "Kisan ki Hoshiyari (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Kisan ki Hoshiyari (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kisan ki Hoshiyari (Kahani) - kahani | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kisan (farmer) ki ________ (cleverness) ki kahani.",
+     "a": "hoshiyari"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: kheti, buddhi aur mehnat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kisan (farmer) ki hoshiyari (cleverness) ki kahani."
+  },
+  {
+   "type": "p",
+   "text": "Kheti me samay aur samajh zaroori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mausam (weather) ka anumaan aur ________.",
+     "a": "fasal"
+    },
+    {
+     "q": "Sahi ya galat batao: Buddhi se paisa bachaya aur fasal bachayi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Mausam (weather) ka anumaan aur fasal."
+  },
+  {
+   "type": "p",
+   "text": "Buddhi se paisa bachaya aur fasal bachayi."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: kheti, buddhi aur mehnat."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Hoshiyari",
+     "cleverness"
+    ],
+    [
+     "Fasal",
+     "crop"
+    ],
+    [
+     "Mausam",
+     "weather"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kisan ne kya hoshiyari dikhayi?",
+    "Fasal kaisi hoti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Farm visit",
+   "text": "Ek khet dekho aur 3 cheezein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kisan",
+    "hoshiyari",
+    "fasal",
+    "mausam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kisan ne kya bachaya?",
+       "options": [
+        "fasal",
+        "kapda",
+        "paisa nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mausam ka anumaan kyun zaroori?",
+       "options": [
+        "fasal ke liye",
+        "khel ke liye",
+        "sona ke liye"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kisan ka kaam likho.",
+       "a": "Kheti karna."
+      },
+      {
+       "q": "Ek fasal ka naam likho.",
+       "a": "Gehun, chawal, ganna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Kisan (farmer) ki hoshiyari (cleverness) ki kahani. Kheti me samay aur samajh zaroori."
+      },
+      {
+       "q": "Kisan ki mehnat par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek kisan se kheti ke bare me poochho aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: fasal aur mahine ka jod likho."
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "Magnifying Glass",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Magnifying Glass",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 5 - Science and Curiosity"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aditi ko birthday par ek ________ glass mila - tab se duniya usse badal gayi.",
+     "a": "magnifying"
+    },
+    {
+     "q": "lens kya hai? Apne shabdon me likho.",
+     "a": "Madam ne samjhaya: lens prakash (light) ko ek bindu par jama karta hai - isse garmi badhti hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: chhote se dekho, bada seekho.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aditi ko birthday par ek magnifying glass mila - tab se duniya usse badal gayi."
+  },
+  {
+   "type": "p",
+   "text": "Usne apni hatheli ki lakeerein dekhi, patte ki naas, titli ke pankh ke rang, aur chawal ke daane ki shakal."
+  },
+  {
+   "type": "p",
+   "text": "Jab usne kaagaz par dhoop me magnifying glass rakha, kaagaz jalne laga - \"Prakash ek jagah jama hota hai.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Usne apni hatheli ki ________ dekhi, patte ki naas, titli ke pankh ke rang, aur chawal ke daane ki shakal.",
+     "a": "lakeerein"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne ek \"Discovery Diary\" shuru ki - 30 cheezein zoom karke dekhna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Madam ne samjhaya: lens prakash (light) ko ek bindu par jama karta hai - isse garmi badhti hai."
+  },
+  {
+   "type": "p",
+   "text": "Aditi ne apne bhai ki ghadi ke panne (gears) dekhe, phool ki pankhuri (pollen) dekhi - science use maza aane laga."
+  },
+  {
+   "type": "p",
+   "text": "Usne ek \"Discovery Diary\" shuru ki - 30 cheezein zoom karke dekhna."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: chhote se dekho, bada seekho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "magnify",
+     "bada karke dikhana"
+    ],
+    [
+     "lens",
+     "kaancha jisse dekhne me bada dikhta hai"
+    ],
+    [
+     "focus",
+     "ek jagah jama karna"
+    ],
+    [
+     "detail",
+     "bareeki"
+    ]
+   ],
+   "widths": [
+    150,
+    353
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aditi ko kya mila?",
+    "Kaagaz jalne ka karan kya tha?",
+    "Discovery Diary kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Zoom in",
+   "text": "Ek magnifying glass (ya paani ki boond wala glass) se 10 cheezein dekho aur 10 line likho - kya naya dikha?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "magnify",
+    "lens",
+    "focus",
+    "observation"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Magnifying glass kya karta hai?",
+       "options": [
+        "bada karke dikhata hai",
+        "chhota karta hai",
+        "rang badalta hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaagaz kyun jala?",
+       "options": [
+        "prakash jama hua",
+        "hawa chali",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aditi ne kya shuru kiya?",
+       "options": [
+        "Discovery Diary",
+        "school bag",
+        "garden"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Focus\" ka matlab likho.",
+       "a": "Ek jagah jama karna."
+      },
+      {
+       "q": "Ek cheez jo magnifying glass se dekh sakte hain.",
+       "a": "Patte ki naas / hatheli ki lakeerein."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Observation ke 4 fayde likho.",
+       "a": "Naya seekhna, detail, science, maza."
+      },
+      {
+       "q": "Apno 5 jagahon ki list banao jahan tum observe karna chahoge.",
+       "a": "Apne shabdon me likho: Aditi ko birthday par ek magnifying glass mila - tab se duniya usse badal gayi. Usne apni hatheli ki lakeerein dekhi, patte ki naas, titli ke pankh ke rang, aur chawal ke daane ki shakal."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chhoti cheezein badi sach dikhati hain."
+  }
+ ]
+}

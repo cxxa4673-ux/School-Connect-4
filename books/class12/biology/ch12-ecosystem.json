@@ -1,0 +1,410 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 12,
+  "chapterTitle": "Ecosystem",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Ecosystem",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ecosystem - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Pariytantra (ecosystem) = jeev + bhautik paryavaran."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________: abhiotic (hawa, paani, mitti) aur biotic (paudhe, jaanvar, microbes).",
+     "a": "Components"
+    },
+    {
+     "q": "Table dekhkar batao: Producer ka udaharan kya hai?",
+     "a": "paudhe"
+    },
+    {
+     "q": "Sahi ya galat batao: Utsarge (ecological succession) aur climax community.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Components: abhiotic (hawa, paani, mitti) aur biotic (paudhe, jaanvar, microbes)."
+  },
+  {
+   "type": "p",
+   "text": "Kharja (energy) ka pravah - sooraj se shuru, ek disha me."
+  },
+  {
+   "type": "p",
+   "text": "Kharja piramid - number, biomass aur energy ki piramid."
+  },
+  {
+   "type": "p",
+   "text": "Bhojan shrinkhla (food chain) aur bhojan jaal (web)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bhojan ________ (food chain) aur bhojan jaal (web).",
+     "a": "shrinkhla"
+    },
+    {
+     "q": "Sahi ya galat batao: Poshak chakra (nutrient cycle): carbon, phosphorus.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Utpadak (producer), uplabhakta (consumer), apghatak (decomposer)."
+  },
+  {
+   "type": "p",
+   "text": "Stithi (productivity): primary aur secondary."
+  },
+  {
+   "type": "p",
+   "text": "Upbhoga-samarth (decomposition) ke charan."
+  },
+  {
+   "type": "p",
+   "text": "Poshak chakra (nutrient cycle): carbon, phosphorus."
+  },
+  {
+   "type": "p",
+   "text": "Utsarge (ecological succession) aur climax community."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Staar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Producer",
+     "paudhe"
+    ],
+    [
+     "Herbivore",
+     "ghas khane wale"
+    ],
+    [
+     "Carnivore",
+     "mansahari"
+    ],
+    [
+     "Decomposer",
+     "bacteria/fungi"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ecosystem ke do bhaag likho.",
+    "Energy piramid kya dikhati hai?",
+    "Decomposition ke 4 charan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Food web",
+   "text": "Apne aas-paas ka ek chhota food web banao - 6 jeev likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ecosystem"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Paryavaran tantra (ecosystem) ki sanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Jaivik (biotic) aur abiotik (abiotic) ghatak; utpadak (producer), upbhokta (consumer) aur viyojak (decomposer) - charon ka sangh.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Urja ka pravah (energy flow)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "10% niyam (Lindeman): ek trofik star se doosre me sirf 10% urja pahunchti hai; sooraj se A A urja ki ek-disha dhara - board me piramidal chitra.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Khady shreni (food chain) aur jaal (web)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ghass -> hiran -> sher (charahe); tinkaa -> keet -> mendhak -> saanp -> baaz; kai shreniyan milkar jaal banati hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Utpadakta (productivity)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sakal praathamik (gross) aur shudh praathamik (net = gross - respiration); dvitiyak utpadakta upbhokta ke star par.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Viyojan (decomposition) aur uske kadam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Vibhajan (fragmentation), rikshav (leaching), upchayan (catabolism), humification aur mineralisation - paryavaran me recycle ke liye zaroori.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Paryavaran tantra ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Vann (forest), ghass-sthal (grassland), marusthal (desert), jaleeya (aquatic) aur manav-nirmit (crop field) - har ek ki apni visheshata.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Paryavaran tantra ke karya aur sevaayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Utpadakta, viyojan, urja ka pravah, paani ka shodhan aur jeev-vividhata - inhe paryavaran ki sevaayein kehte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Paryavaran tantra (ecosystem) ki sanrachna, Urja ka pravah (energy flow), Khady shreni (food chain) aur jaal (web), Utpadakta (productivity), Viyojan (decomposition) aur uske kadam, Paryavaran tantra ke prakar - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Energy ka pravah?",
+       "options": [
+        "ek disha",
+        "do disha",
+        "chakra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Producer kaun?",
+       "options": [
+        "paudhe",
+        "sher",
+        "mushroom"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Decomposer kaun?",
+       "options": [
+        "fungi",
+        "ghas",
+        "bakri"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Piramid kitne prakar?",
+       "options": [
+        "3",
+        "2",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Succesion ka ant?",
+       "options": [
+        "climax",
+        "pond",
+        "rock"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Components: abhiotic (hawa, paani, mitti) aur biotic (paudhe, jaanvar, microbes).\nKaaran (R): Vann (forest), ghass-sthal (grassland), marusthal (desert), jaleeya (aquatic) aur manav-nirmit (crop field) - har ek ki apni visheshata.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kharja (energy) ka pravah - sooraj se shuru, ek disha me.\nKaaran (R): Sakal praathamik (gross) aur shudh praathamik (net = gross - respiration); dvitiyak utpadakta upbhokta ke star par.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kharja piramid - number, biomass aur energy ki piramid.\nKaaran (R): Bhojan shrinkhla (food chain) aur bhojan jaal (web).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Food chain aur food web me farak.",
+       "a": "Rekha aur jaal."
+      },
+      {
+       "q": "Nutrient cycle kya hai?",
+       "a": "Poshak ka chakra - mitti se jeev aur wapas."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "10% niyam kya hai?",
+       "a": "Energy ka 10% agle star me jaata hai."
+      },
+      {
+       "q": "Ecosystem ke components samjhao (6 line).",
+       "a": "Abiotic + biotic."
+      },
+      {
+       "q": "Carbon cycle ka chitra mann me banao aur likho (5 line).",
+       "a": "Photosynthesis, respiration, combustion."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Energy piramid aur number piramid me farak likho.",
+       "a": "Apne shabdon me likho: Pariytantra (ecosystem) = jeev + bhautik paryavaran. Components: abhiotic (hawa, paani, mitti) aur biotic (paudhe, jaanvar, microbes)."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Ecosystem",
+       "passage": "Components: abhiotic (hawa, paani, mitti) aur biotic (paudhe, jaanvar, microbes). Kharja (energy) ka pravah - sooraj se shuru, ek disha me.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Poshak chakra (nutrient cycle): carbon, phosphorus.",
+         "a": "Poshak chakra (nutrient cycle): carbon, phosphorus."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Producer ke liye kya diya gaya hai?",
+         "a": "paudhe"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek talaab ka ecosystem likho (5 line) - kaun kise khata hai?",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: food chain/web aur energy piramid - diagram banao to marks pakke."
+  }
+ ]
+}

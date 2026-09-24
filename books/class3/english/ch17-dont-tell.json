@@ -1,0 +1,161 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 17,
+  "chapterTitle": "Don’t Tell",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Don’t Tell",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek raaz hai - kisi ko batana nahi! Chalo dekhein raaz kya hai."
+  },
+  {
+   "type": "p",
+   "text": "Don’t tell, don’t tell"
+  },
+  {
+   "type": "p",
+   "text": "about the little star"
+  },
+  {
+   "type": "p",
+   "text": "that I caught in the water"
+  },
+  {
+   "type": "p",
+   "text": "of my drinking jar."
+  },
+  {
+   "type": "p",
+   "text": "Don’t tell, don’t tell"
+  },
+  {
+   "type": "p",
+   "text": "about the bird so small"
+  },
+  {
+   "type": "p",
+   "text": "who sings on my window"
+  },
+  {
+   "type": "p",
+   "text": "at every morning call."
+  },
+  {
+   "type": "p",
+   "text": "Well, if you keep the secret -"
+  },
+  {
+   "type": "p",
+   "text": "I will share with you"
+  },
+  {
+   "type": "p",
+   "text": "the biggest, brightest secret"
+  },
+  {
+   "type": "p",
+   "text": "of the sky so blue!"
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachcha kaun sa raaz chhupa raha hai?",
+    "Chidiya kis kamre me gaati hai?",
+    "Bachcha kis ke saath raaz baantega?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Secret sharing",
+   "text": "Ek achha raaz (surprise) socho jo tum ghar me karoge - jaise mummy ke liye card. Kisi ek dost ko batao to, dono milkar karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "secret (raaz)",
+    "tell",
+    "share",
+    "star",
+    "window"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The child caught a little star in a water ___",
+       "options": [
+        "jar",
+        "pond",
+        "river"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The bird sings at the ___",
+       "options": [
+        "window",
+        "door",
+        "gate"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The child will share the secret with ___",
+       "options": [
+        "you",
+        "nobody",
+        "the bird"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "What are the two secrets in the poem?",
+       "a": "A star in the water jar and a small bird."
+      },
+      {
+       "q": "Why does the child say \"don’t tell\"?",
+       "a": "Because it is a happy secret to share with a friend."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write about a surprise you planned for someone.",
+       "a": "Apne shabdon me likho: Don’t tell, don’t tell about the little star"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Achhe raaz baantiye, bure raaz bade ko bataiye."
+  }
+ ]
+}

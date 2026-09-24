@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "Topsy-turvy Land",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Topsy-turvy Land",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ulta-pulta desh - jahan sab kuch ulta hota hai!"
+  },
+  {
+   "type": "p",
+   "text": "The people walk upon their heads,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ walk upon their heads,",
+     "a": "people"
+    },
+    {
+     "q": "Sahi ya galat batao: and the teacher learns from you!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "and sleep in beds on the wall,"
+  },
+  {
+   "type": "p",
+   "text": "the sun comes up when the moon goes down"
+  },
+  {
+   "type": "p",
+   "text": "in that funny land of all."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: the sun ________ up when the moon goes down",
+     "a": "comes"
+    },
+    {
+     "q": "Sahi ya galat batao: the children sit in the sky at night",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "There birds swim and fishes fly,"
+  },
+  {
+   "type": "p",
+   "text": "and the cows wear shiny shoes,"
+  },
+  {
+   "type": "p",
+   "text": "the children sit in the sky at night"
+  },
+  {
+   "type": "p",
+   "text": "and the teacher learns from you!"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "topsy-turvy - ulta-pulta",
+    "shiny - chamakdar",
+    "learn - seekhna",
+    "funny - mazedaar"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Us desh me log kaise chalte hain?",
+    "Machhliyan kya karti hain?",
+    "Agar tum ulti duniya banao to kya-kya badloge?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Upside-down page",
+   "text": "Ek chhota paragraph likho aur uske neeche usi ko ulta likho. Dost ko padhne ko do."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "topsy-turvy",
+    "imagination",
+    "upside down",
+    "funny"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "In the poem people walk on their ___",
+       "options": [
+        "heads",
+        "toes",
+        "hands"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "In that land, fishes ___",
+       "options": [
+        "fly",
+        "swim in trees",
+        "sing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The poem is full of ___",
+       "options": [
+        "imagination",
+        "history",
+        "numbers"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "What do the cows wear?",
+       "a": "Shiny shoes."
+      },
+      {
+       "q": "Who learns from the children?",
+       "a": "The teacher."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write 4 funny lines about your own topsy-turvy land.",
+       "a": "Apne shabdon me likho: The people walk upon their heads, and sleep in beds on the wall,"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kalpana se chhoti cheez bhi mazedaar ban jaati hai."
+  }
+ ]
+}

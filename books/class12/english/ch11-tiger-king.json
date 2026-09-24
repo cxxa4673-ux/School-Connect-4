@@ -1,0 +1,306 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "The Tiger King",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "The Tiger King",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vistas - 2"
+  },
+  {
+   "type": "p",
+   "text": "Kalki ki vyang (satire) kahani - Pratibandapuram ka Maharaja."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kalki ki vyang (satire) kahani - ________ ka Maharaja.",
+     "a": "Pratibandapuram"
+    },
+    {
+     "q": "Table dekhkar batao: 99 tiger ka vyang kya hai?",
+     "a": "shakti ka dikhava"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"satire aur irony\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Janm ke samay jyotishi (astrologer) ne kaha - maut tiger se hogi."
+  },
+  {
+   "type": "p",
+   "text": "Maharaja ne 99 tiger maar daale - khatra door karne ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Rashtriy (state) me tiger khatm - doosre rajya se mangwaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ne 99 tiger maar daale - khatra door karne ke liye.",
+     "a": "Maharaja"
+    },
+    {
+     "q": "Sahi ya galat batao: Vyang: shakti ka ghamand aur bhagya (destiny) ka aage chalna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek buudha tiger (100th) bacha - Maharaja ne use maara."
+  },
+  {
+   "type": "p",
+   "text": "Ant me maut - kataa (surgical) blade se, jo \"tiger\" ke naam wale dhaatu se."
+  },
+  {
+   "type": "p",
+   "text": "Vyang: shakti ka ghamand aur bhagya (destiny) ka aage chalna."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"satire aur irony\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Vyang"
+   ],
+   "rows": [
+    [
+     "99 tiger",
+     "shakti ka dikhava"
+    ],
+    [
+     "100th tiger",
+     "khel"
+    ],
+    [
+     "Maut",
+     "irony"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Jyotishi ne kya kaha?",
+    "Maharaja ne kitne tiger maare?",
+    "Ant me maut kaise hui?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Wildlife thought",
+   "text": "Ek poster banao: \"Baghon ko bachao\" - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the tiger king"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "Kalki",
+        "Frost",
+        "Keats"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kitne tiger maare?",
+       "options": [
+        "99",
+        "50",
+        "10"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Maut ka kaaran?",
+       "options": [
+        "infection from blade",
+        "tiger attack",
+        "bimari"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "vyang aur niyati",
+        "prem",
+        "yuddh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Maharaja kis rajya ka?",
+       "options": [
+        "Pratibandapuram",
+        "Kashi",
+        "Delhi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Kalki ki vyang (satire) kahani - Pratibandapuram ka Maharaja.\nKaaran (R): Ant me maut - kataa (surgical) blade se, jo \"tiger\" ke naam wale dhaatu se.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Janm ke samay jyotishi (astrologer) ne kaha - maut tiger se hogi.\nKaaran (R): Board me \"satire aur irony\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Maharaja ne 99 tiger maar daale - khatra door karne ke liye.\nKaaran (R): Rashtriy (state) me tiger khatm - doosre rajya se mangwaye.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Vyang kya hai?",
+       "a": "Hasi ke saath sudhaar."
+      },
+      {
+       "q": "Irony ka udaharan do.",
+       "a": "Tiger se bachne wale ki maut tiger ke naam se."
+      },
+      {
+       "q": "Jyotishi ka vyavhaar kaisa?",
+       "a": "Darr aur chatur."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"The Tiger King\" ki vyang (satire) samjhao (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Shakta aur niyati ka khel likho.",
+       "a": "Bhagya se bacha nahi ja sakta."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Tiger King",
+       "passage": "Kalki ki vyang (satire) kahani - Pratibandapuram ka Maharaja. Janm ke samay jyotishi (astrologer) ne kaha - maut tiger se hogi.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"satire aur irony\" ka sawaal.",
+         "a": "Board me \"satire aur irony\" ka sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: 99 tiger ke liye kya diya gaya hai?",
+         "a": "shakti ka dikhava"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Chidiyaghar (zoo) jaakar tiger ka ek varnan likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: satire aur irony ke udaharan - 5 mark me poochha jaata hai."
+  }
+ ]
+}

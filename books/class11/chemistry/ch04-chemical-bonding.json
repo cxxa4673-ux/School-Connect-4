@@ -1,0 +1,424 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 4,
+  "chapterTitle": "Chemical Bonding and Molecular Structure",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Chemical Bonding and Molecular Structure",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chemical Bonding and Molecular Structure - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik bandh (bond) - do paramanu ke beech aakarshan jo sthir yogik banata hai."
+  },
+  {
+   "type": "p",
+   "text": "Ayanik (ionic) bandh: electron ka pura hatna - dhatu se adhatu; jaise NaCl."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ bandh (bond) - do paramanu ke beech aakarshan jo sthir yogik banata hai.",
+     "a": "Rasayanik"
+    },
+    {
+     "q": "Table dekhkar batao: CH4 ka aakar kya hai?",
+     "a": "tetrahedral"
+    },
+    {
+     "q": "Sahi ya galat batao: Dipolar (polar) aur apolar anu: vidyut-rinata antar se polarity.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sahyojak (covalent) bandh: electron ka saanjha - Lewis sanket se dikhate hain."
+  },
+  {
+   "type": "p",
+   "text": "Bindu (octet) niyam: 8 electron ki sthiti noble gas jaisi."
+  },
+  {
+   "type": "p",
+   "text": "Bandh koti (bond order) = (bandhi electron - virodhi electron)/2."
+  },
+  {
+   "type": "p",
+   "text": "Bandh lambai aur bandh urja: chhoti lambai = zyada urja."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ayanik (ionic) bandh: ________ ka pura hatna - dhatu se adhatu; jaise NaCl.",
+     "a": "electron"
+    },
+    {
+     "q": "Sahi ya galat batao: H-bond: paani, HF, aur DNA me; isse ubalnaank (boiling point) badhta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "VSEPR: aakar electron jodiyaan (pairs) ke dhakelav se tay hota hai."
+  },
+  {
+   "type": "p",
+   "text": "CH4 tetrahedral (109.5°), NH3 pyramidal (107°), H2O bent (104.5°) - akela joda (lone pair) kone ko ghatata hai."
+  },
+  {
+   "type": "p",
+   "text": "Sanhyojakta (hybridisation): sp (seedha 180°), sp2 (traykon 120°), sp3 (chaturbhuj 109.5°)."
+  },
+  {
+   "type": "p",
+   "text": "Anugundhan (resonance): O3, CO3^2- me; MO siddhant se O2 ka anuchumbakiya vyaavhaar samjha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "H-bond: paani, HF, aur DNA me; isse ubalnaank (boiling point) badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Dipolar (polar) aur apolar anu: vidyut-rinata antar se polarity."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Anu",
+    "Aakar",
+    "Kona"
+   ],
+   "rows": [
+    [
+     "CH4",
+     "tetrahedral",
+     "109.5°"
+    ],
+    [
+     "NH3",
+     "pyramidal",
+     "107°"
+    ],
+    [
+     "H2O",
+     "bent",
+     "104.5°"
+    ],
+    [
+     "CO2",
+     "linear",
+     "180°"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ionic aur covalent bandh me farak likho.",
+    "VSEPR kya batata hai?",
+    "H-bond ka ek udaharan do?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ball and stick",
+   "text": "Matchstick/toothpick aur mitti se paani (H2O) ka model banao - kona dikhao. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chemical bonding and molecular structure"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ionic (aayanik) aabandh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dhatu + adhatu; electron poorn hastantran; aayanik sthiti par lattice urja; Fajans ka niyam se covalent gun badhta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Covalent aabandh aur Lewis sanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Electron bhaajit hoti hai; octet niyam; double/triple bond; resonance se asli sanrachna samjhaate hain (jaise CO3^2-).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "VSEPR siddhant aur aakaar (shape)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Electron pair ek doosre ko dhakelte hain - isliye kone bante hain: linear (180), trigonal planar (120), tetrahedral (109.5), pyramidal, bent.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sankarne (hybridisation)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "sp (linear), sp2 (trigonal), sp3 (tetrahedral); sp3d (trigonal bipyramidal), sp3d2 (octahedral) - %, sigma bond, akele jode (lone pair) dekhkar tay karo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aabandh ke prakar aur ushmatmikta",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sigma bond seedha, pi bond bagal me overlap; aabandh koshthak (bond order) = (bonding - antibonding)/2; O2 paramagnetic kyun hota hai woh MOT se samjhao.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dipole aaghoorn aur aabandh kone",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Samaan aabandh ke vipreet dipole ek doosre ko kat lete hain; asymmetric molecule ka net dipole hota hai - isse polar/nonpolar tay hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hydrogen aabandh aur uske prabhav",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "H - F/O/N ke beech kamzor aakarshann; isse paani ka ubaal bindu, barf ka tairna (ice kam ghana) aur DNA ka double helix ban-ta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Ionic (aayanik) aabandh, Covalent aabandh aur Lewis sanrachna, VSEPR siddhant aur aakaar (shape), Sankarne (hybridisation), Aabandh ke prakar aur ushmatmikta, Dipole aaghoorn aur aabandh kone - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "NaCl me kaunsa bandh?",
+       "options": [
+        "ionic",
+        "covalent",
+        "H-bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "CH4 ka aakar?",
+       "options": [
+        "tetrahedral",
+        "linear",
+        "bent"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "sp2 ka kona?",
+       "options": [
+        "120°",
+        "180°",
+        "109.5°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bandh order ka sutra?",
+       "options": [
+        "(bandhi - virodhi)/2",
+        "bandhi + virodhi",
+        "n/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pani me kaun sa bandh?",
+       "options": [
+        "H-bond",
+        "ionic",
+        "metallic"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): VSEPR: aakar electron jodiyaan (pairs) ke dhakelav se tay hota hai.\nKaaran (R): CH4 tetrahedral (109.5°), NH3 pyramidal (107°), H2O bent (104.5°) - akela joda (lone pair) kone ko ghatata hai.",
+       "a": "a - Paath kehta hai: CH4 tetrahedral (109.5°), NH3 pyramidal (107°), H2O bent (104.5°) - akela joda (lone pair) kone ko ghatata hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rasayanik bandh (bond) - do paramanu ke beech aakarshan jo sthir yogik banata hai.\nKaaran (R): Dhatu + adhatu; electron poorn hastantran; aayanik sthiti par lattice urja; Fajans ka niyam se covalent gun badhta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ayanik (ionic) bandh: electron ka pura hatna - dhatu se adhatu; jaise NaCl.\nKaaran (R): Sahyojak (covalent) bandh: electron ka saanjha - Lewis sanket se dikhate hain.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Bindu niyam likho.",
+       "a": "Atom 8 electron paana chahta hai."
+      },
+      {
+       "q": "Resonance kya hai?",
+       "a": "Ek hi anu ke kai samvidha (structures)."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Hybridisation ke 3 prakar likho.",
+       "a": "sp, sp2, sp3."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "CH4, NH3 aur H2O ke aakar aur kone samjhao.",
+       "a": "Lone pair ke karan kona ghatta hai: 109.5 -> 107 -> 104.5."
+      },
+      {
+       "q": "O2 ke anu ka MO varnan likho.",
+       "a": "Do apari (unpaired) electron - paramagnetic."
+      },
+      {
+       "q": "Covalent bandh ki 2 khasiyat likho.",
+       "a": "Saanjha electron, nishchit disha."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Chemical Bonding and Molecular Structure",
+       "passage": "Rasayanik bandh (bond) - do paramanu ke beech aakarshan jo sthir yogik banata hai. Ayanik (ionic) bandh: electron ka pura hatna - dhatu se adhatu; jaise NaCl.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: CH4 tetrahedral (109.5°), NH3 pyramidal (107°), H2O bent (104.5°) - akela joda (lone pair)",
+         "a": "CH4 tetrahedral (109.5°), NH3 pyramidal (107°), H2O bent (104.5°) - akela joda (lone pair) kone ko ghatata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: CH4 ke liye kya diya gaya hai?",
+         "a": "tetrahedral"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni kitaab me 3 yogik chuno aur bandh batao.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: VSEPR shapes aur hybridisation ki table - har saal ka sawaal."
+  }
+ ]
+}

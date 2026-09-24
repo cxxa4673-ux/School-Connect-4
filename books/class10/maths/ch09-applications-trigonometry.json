@@ -1,0 +1,333 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Some Applications of Trigonometry",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Some Applications of Trigonometry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unchaai aur doori - trigonometri ka asli kaam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ kon (angle of elevation): neeche se upar dekhne ka kona.",
+     "a": "Unchaai-drishti"
+    },
+    {
+     "q": "line of sight kya hai? Apne shabdon me likho.",
+     "a": "Har samasya me ek samkon triangle banao - lamb (height), aadhar (distance), aur karn (line of sight)."
+    },
+    {
+     "q": "Table dekhkar batao: Unchaai + doori ka sutra kya hai?",
+     "a": "tan kon"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Unchaai-drishti kon (angle of elevation): neeche se upar dekhne ka kona."
+  },
+  {
+   "type": "p",
+   "text": "Avasan kon (angle of depression): upar se neeche dekhne ka kona - yeh kshitij ke samantar rekha se naapa jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Har samasya me ek samkon triangle banao - lamb (height), aadhar (distance), aur karn (line of sight)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aam ________: minar ki unchaai, ped ki chhaya, seedhi, hawa mein udta patang, aur nadi ki chaurai.",
+     "a": "samasyaein"
+    },
+    {
+     "q": "Sahi ya galat batao: Tip: kon ko hamesha kshitij (horizontal) se naapo - warna tan/cot ulta ho jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sutra chuno: tan se unchaai-doori, sin/cos se karn (seedhi/ladder)."
+  },
+  {
+   "type": "p",
+   "text": "Aam samasyaein: minar ki unchaai, ped ki chhaya, seedhi, hawa mein udta patang, aur nadi ki chaurai."
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: diagram banane ke 1 mark, samikaran ke 2, hal ke 2."
+  },
+  {
+   "type": "p",
+   "text": "Tip: kon ko hamesha kshitij (horizontal) se naapo - warna tan/cot ulta ho jaata hai."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Ek minar ki chhaya 30 m hai jab suraj ka unchaai kon 45° hai. Minar ki unchaai?",
+   "text": "tan 45° = h/30 -> 1 = h/30 -> h = 30 m."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Diya hua",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Unchaai + doori",
+     "tan kon"
+    ],
+    [
+     "Seedhi (karn) + kon",
+     "sin ya cos"
+    ],
+    [
+     "Do kon + ek doori",
+     "do samikaran"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Angle of elevation kya hai?",
+    "tan ka use kab karte hain?",
+    "Diagram banane ka fayda kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tree height",
+   "text": "Ped se 20 m door khade ho kar unchaai kon naapo (protractor se). tan se ped ki unchaai nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "unchaai kon",
+    "avasan kon",
+    "line of sight",
+    "tan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Suraj 45° par, chhaya 30 m to unchaai?",
+       "options": [
+        "30 m",
+        "15 m",
+        "60 m"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unchaai-drishti kon kis liye?",
+       "options": [
+        "upar dekhna",
+        "neeche dekhna",
+        "door dekhna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "tan 60° = ?",
+       "options": [
+        "sqrt3",
+        "1",
+        "1/sqrt3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Line of sight kya hai?",
+       "options": [
+        "aankh se vastu tak rekha",
+        "chhaya",
+        "unchaai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Angle of depression kahan banta hai?",
+       "options": [
+        "kshitij se",
+        "deewar se",
+        "karn se"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Unchaai-drishti kon (angle of elevation): neeche se upar dekhne ka kona.\nKaaran (R): Tip: kon ko hamesha kshitij (horizontal) se naapo - warna tan/cot ulta ho jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Avasan kon (angle of depression): upar se neeche dekhne ka kona - yeh kshitij ke samantar rekha se naapa jaata hai.\nKaaran (R): Board favourite: diagram banane ke 1 mark, samikaran ke 2, hal ke 2.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Har samasya me ek samkon triangle banao - lamb (height), aadhar (distance), aur karn (line of sight).\nKaaran (R): Aam samasyaein: minar ki unchaai, ped ki chhaya, seedhi, hawa mein udta patang, aur nadi ki chaurai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Hawa mein udte patang ka sutra banane ke liye kaun sa sutra?",
+       "a": "sin kon = unchaai/karn."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Ped 10 m uncha; suraj 30° par - chhaya kitni?",
+       "a": "tan 30° = 10/x -> x = 10sqrt3 lagbhag 17.3 m."
+      },
+      {
+       "q": "Kya elevation 90° ho sakta hai?",
+       "a": "Haan - seedha upar dekhne par."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek 1.5 m lamba ladka 30 m door khade minar ko 60° par dekhta hai. Minar ki unchaai nikaalo.",
+       "a": "tan 60° = h/30 -> h = 30sqrt3 lagbhag 52 m; kul = 53.5 m."
+      },
+      {
+       "q": "Do khambhe 20 m aur 35 m unche hain. Ek hi rekha me, unke bech ki doori 10 m - kone nikaalo.",
+       "a": "tan kon = 15/10 = 1.5 -> kon lagbhag 56°."
+      },
+      {
+       "q": "Ek nadi ke kinare se doosre kinare par khade ped ka unchaai kon 45° hai; doori 40 m - nadi ki chaurai?",
+       "a": "tan 45° = h/40 -> h = 40 m (aur chaurai 40 m)."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Some Applications of Trigonometry",
+       "passage": "Unchaai-drishti kon (angle of elevation): neeche se upar dekhne ka kona. Avasan kon (angle of depression): upar se neeche dekhne ka kona - yeh kshitij ke samantar rekha se naapa jaata hai.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"avasan kon\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Unchaai-drishti kon (angle of elevation): neeche se upar dekhne ka kona."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Tip: kon ko hamesha kshitij (horizontal) se naapo - warna tan/cot ulta ho jaata hai.",
+         "a": "Tip: kon ko hamesha kshitij (horizontal) se naapo - warna tan/cot ulta ho jaata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Unchaai + doori ke liye kya diya gaya hai?",
+         "a": "tan kon"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek helicopter 300 m unchaai par hai; pilot ko jameen par ek sthan 30° depression par dikhta hai. Doori nikaalo.",
+       "a": "tan 30° = 300/x -> x = 300sqrt3 lagbhag 519 m."
+      },
+      {
+       "q": "Kyun trigonometri ke bina nakshe/unchaai naapna mushkil hota? 4 line likho.",
+       "a": "Kyunki seedha naapna sambhav nahi hota - kone se ganit se nikaalte hain."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pehle diagram, phir sutra - 90% galtiyaan diagram galat banane se hoti hain."
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "The Ailing Planet: the Green Movement's Role",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The Ailing Planet: the Green Movement's Role",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 4"
+  },
+  {
+   "type": "p",
+   "text": "Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Lekhak Nani ________ prithvi (earth) ko ek beemar (ailing) grah batate hain.",
+     "a": "Palkhivala"
+    },
+    {
+     "q": "Table dekhkar batao: Jangal katai ka kaaran kya hai?",
+     "a": "kapas/kheti aur nirmaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm."
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran ka \"hastaantar (transfer)\" - ek peedhi se doosri tak."
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran ka vikalp nahi - yeh vishwa virasat (world heritage) hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Manav ne ________ ko kitna nuksaan kiya - jangal katai, kilk (species) khatm.",
+     "a": "paryavaran"
+    },
+    {
+     "q": "Sahi ya galat batao: Jansankhya (population) badhne se paryavaran par dabav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran ke saath vikas - sustainable development ki zaroorat."
+  },
+  {
+   "type": "p",
+   "text": "Green movement (paryavaran andolan) ka yogdan - kanoon aur jaagrukta."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me paryavaran adalat, forest conservation act jaise kadam."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya (population) badhne se paryavaran par dabav."
+  },
+  {
+   "type": "p",
+   "text": "Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samashya",
+    "Kaaran"
+   ],
+   "rows": [
+    [
+     "Jangal katai",
+     "kapas/kheti aur nirmaan"
+    ],
+    [
+     "Pradushan",
+     "gaadi udyog"
+    ],
+    [
+     "Kilk lupt",
+     "shikar aur aawas"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Ailing planet\" ka matlab kya hai?",
+    "Green movement kya karta hai?",
+    "Sustainable development kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Green audit",
+   "text": "Apne ghar/school me 3 cheezein likho jo paryavaran ko nuksaan pahuncha rahi hain - samadhan ke saath."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the ailing planet: the green movement's role"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Nani Palkhivala",
+        "Khushwant Singh",
+        "Gordon Cook"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prithvi ko kya kaha?",
+       "options": [
+        "beemar grah",
+        "sundar",
+        "khali"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sustainable development ka matlab?",
+       "options": [
+        "aane wali peedhi ke liye bachana",
+        "sab kharch karna",
+        "vriddhi rokna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Green movement kis liye?",
+       "options": [
+        "paryavaran",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jansankhya badhne se?",
+       "options": [
+        "paryavaran par dabav",
+        "faayda",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain.\nKaaran (R): Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat me paryavaran adalat, forest conservation act jaise kadam.\nKaaran (R): Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm.\nKaaran (R): Green movement (paryavaran andolan) ka yogdan - kanoon aur jaagrukta.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Bharat me 2 paryavaran kanoon likho.",
+       "a": "Environment Protection Act 1986; Forest Conservation Act 1980."
+      },
+      {
+       "q": "Paryavaran andolan ka ek udaharan do.",
+       "a": "Chipko andolan."
+      },
+      {
+       "q": "Hum paryavaran ko kaise bachayein (3 tarike)?",
+       "a": "Ped lagana, plastic kam, kachra alg."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Hum prithvi ke uttaradhikari (custodian) hain, maalik nahi\" - 100 shabdon me likho.",
+       "a": "Apne shabdon me likho: Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain. Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm."
+      },
+      {
+       "q": "Green movement ke yogdan par 6 line likho.",
+       "a": "Jaagrukta, kanoon, jungle bachav."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Ailing Planet: the Green Movement's Role",
+       "passage": "Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain. Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi.",
+         "a": "Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Jangal katai ke liye kya diya gaya hai?",
+         "a": "kapas/kheti aur nirmaan"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne mohalle me 3 paryavaran samashya likho aur unka samadhan batao.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: sustainable development aur green movement - dono likho."
+  }
+ ]
+}

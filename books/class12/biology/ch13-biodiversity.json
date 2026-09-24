@@ -1,0 +1,406 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 13,
+  "chapterTitle": "Biodiversity and Conservation",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Biodiversity and Conservation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biodiversity and Conservation - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Jaiv-vividhata (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata.",
+     "a": "Jaiv-vividhata"
+    },
+    {
+     "q": "Table dekhkar batao: In-situ ka udaharan kya hai?",
+     "a": "national park, biosphere"
+    },
+    {
+     "q": "Sahi ya galat batao: Hum sab mil kar bacha sakte hain - chhote kadam bade badlav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharat mega-diverse desh - 2.4% dharti par 8% kilk (species)."
+  },
+  {
+   "type": "p",
+   "text": "Prakritik pattern: latitudinal aur altitudinal gradient - ameeri me zyada prakar."
+  },
+  {
+   "type": "p",
+   "text": "Kilk-vinash (extinction) - jaati ke khatm hone ke kaaran."
+  },
+  {
+   "type": "p",
+   "text": "Kilk-vinash ke kaaran: aawas ka nash, ati-shikar, pradushan, aakraman."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat ________ desh - 2.4% dharti par 8% kilk (species).",
+     "a": "mega-diverse"
+    },
+    {
+     "q": "Sahi ya galat batao: Ramsar sthal (wetlands) aur unka mahatva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kilkon ka labh: khana, dawa, paryavaran santulan."
+  },
+  {
+   "type": "p",
+   "text": "Sanrakshan ke tarike: in-situ (national park, biosphere reserve) aur ex-situ (zoo, seed bank)."
+  },
+  {
+   "type": "p",
+   "text": "Hotspots - 34 hotspots, Bharat me 4 (Western Ghats, Himalaya, Indo-Burma, Sundaland/Nicobar)."
+  },
+  {
+   "type": "p",
+   "text": "Ramsar sthal (wetlands) aur unka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Hum sab mil kar bacha sakte hain - chhote kadam bade badlav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanrakshan",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "In-situ",
+     "national park, biosphere"
+    ],
+    [
+     "Ex-situ",
+     "zoo, seed bank"
+    ],
+    [
+     "Hotspot",
+     "Western Ghats"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Biodiversity kya hai?",
+    "In-situ aur ex-situ me farak?",
+    "Kilk-vinash ke kaaran likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bio survey",
+   "text": "Apne ghar ke aas-paas 10 jeev (paudhe/jaanvar) likho - 1 hafte me."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biodiversity and conservation"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jeev-vividhata (biodiversity) kya hai",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Jaati (species), gen aur paryavaran tantra ki vividhata; duniya me ~70 lakh (1.5-1.8 million documented) jaatiyan - sankhya yaad rakho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jeev-vividhata ke prakar aur patt (pattern)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Latitudinal gradient (dhaar ke paas zyada), sthanik (endemic) jaati, aur Bharat ke biosphere (Western Ghats, Himalaya) - hot-spot ki baat.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jaati ki vipannata (loss) aur uske karan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chaak (habitat) nash, atishikan (over-exploitation), aakramanik (invasive) jaati aur sa-prabhav (co-extinction) - \"evil quartet\".",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vipann jaati aur suraksha ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Vipann (endangered), asamrakshit (vulnerable), dirgh (rare); IUCN ki laal soochi; Bharat me baagh, gangeya dolphin.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jeev-vividhata ka mahatva",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Arthik (dawa, khaan-paan), paryavarik (oxygen, paani ka chakra) aur saanskritik mahatva - \"har jaati ka apna mol\".",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sanrakshan ke tarike",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bhaag (in-situ): national park, biosphere reserve, sacred grove; bahir (ex-situ): zoo, botanical garden, gen bank.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sanrakshan aur vikas ka santulan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sanrakshan aur vikas dono chahiye - sustainable development; samanvay ke saath uttar likhne par poore ank milte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Jeev-vividhata (biodiversity) kya hai, Jeev-vividhata ke prakar aur patt (pattern), Jaati ki vipannata (loss) aur uske karan, Vipann jaati aur suraksha ke prakar, Jeev-vividhata ka mahatva, Sanrakshan ke tarike - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Hotspots kitne?",
+       "options": [
+        "34",
+        "20",
+        "50"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me hotspots?",
+       "options": [
+        "4",
+        "2",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "In-situ ka udaharan?",
+       "options": [
+        "national park",
+        "zoo",
+        "seed bank"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Diversity ka star?",
+       "options": [
+        "gene, species, ecosystem",
+        "sirf gene",
+        "sirf ecosystem"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kilkon ka nash - bada kaaran?",
+       "options": [
+        "aawas ka nash",
+        "barish",
+        "hawa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prakritik pattern: latitudinal aur altitudinal gradient - ameeri me zyada prakar.\nKaaran (R): Kilk-vinash (extinction) - jaati ke khatm hone ke kaaran.",
+       "a": "a - Paath kehta hai: Kilk-vinash (extinction) - jaati ke khatm hone ke kaaran.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Jaiv-vividhata (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata.\nKaaran (R): Arthik (dawa, khaan-paan), paryavarik (oxygen, paani ka chakra) aur saanskritik mahatva - \"har jaati ka apna mol\".",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat mega-diverse desh - 2.4% dharti par 8% kilk (species).\nKaaran (R): Prakritik pattern: latitudinal aur altitudinal gradient - ameeri me zyada prakar.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Species-area sambandh likho.",
+       "a": "Bada area -> zyada species (curve)."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Ex-situ ke 2 udaharan.",
+       "a": "Zoo, botanical garden."
+      },
+      {
+       "q": "Bharat ke 2 hotspot ke naam likho.",
+       "a": "Western Ghats, Himalaya."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Biodiversity ke 3 star likho aur 3 labh likho.",
+       "a": "Apne shabdon me likho: Jaiv-vividhata (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata. Bharat mega-diverse desh - 2.4% dharti par 8% kilk (species)."
+      },
+      {
+       "q": "Kilk-vinash ke 4 kaaran likho.",
+       "a": "Habitat loss, over-exploitation, pollution, invasion."
+      },
+      {
+       "q": "In-situ aur ex-situ me farak likho (5 line).",
+       "a": "In-situ ka arth: national park, biosphere."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Biodiversity and Conservation",
+       "passage": "Jaiv-vividhata (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata. Bharat mega-diverse desh - 2.4% dharti par 8% kilk (species).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Hotspots - 34 hotspots, Bharat me 4 (Western Ghats, Himalaya, Indo-Burma, Sundaland/Nicoba",
+         "a": "Hotspots - 34 hotspots, Bharat me 4 (Western Ghats, Himalaya, Indo-Burma, Sundaland/Nicobar)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: In-situ ke liye kya diya gaya hai?",
+         "a": "national park, biosphere"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kshetra ke 3 paudhe/jaanvar likho jo kam ho rahe hain - 5 line.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: hotspots, in-situ/ex-situ aur extinction ke kaaran - teenon yaad karo."
+  }
+ ]
+}

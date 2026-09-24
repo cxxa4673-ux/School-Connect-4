@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Power Play",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Power Play",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ghaat (power) - bade guna ka chhota roop!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: a^0 = 1 (a ________ 0 na ho) aur a^(-n) = 1/a^n.",
+     "a": "kabhi"
+    },
+    {
+     "q": "Table dekhkar batao: a^m x a^n ka udaharan kya hai?",
+     "a": "2^3 x 2^4 = 2^7 = 128"
+    },
+    {
+     "q": "Sahi ya galat batao: Computer aur vigyan me ghaat ka istemaal bahut hota hai - jaise 1 GB = 2^30 byte.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ghaat me adhaar (base) aur ghaatank (exponent) hote hain: 2^5 = 2 x 2 x 2 x 2 x 2 = 32."
+  },
+  {
+   "type": "p",
+   "text": "Ghaat ke niyam: a^m x a^n = a^(m+n); a^m ÷ a^n = a^(m-n); (a^m)^n = a^(m x n)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bade numbers ko ________ notation me likhte hain: 4,50,000 = 4.5 x 10^5.",
+     "a": "scientific"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghaat me adhaar (base) aur ghaatank (exponent) hote hain: 2^5 = 2 x 2 x 2 x 2 x 2 = 32.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "a^0 = 1 (a kabhi 0 na ho) aur a^(-n) = 1/a^n."
+  },
+  {
+   "type": "p",
+   "text": "Bade numbers ko scientific notation me likhte hain: 4,50,000 = 4.5 x 10^5."
+  },
+  {
+   "type": "p",
+   "text": "Computer aur vigyan me ghaat ka istemaal bahut hota hai - jaise 1 GB = 2^30 byte."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "a^m x a^n",
+     "2^3 x 2^4 = 2^7 = 128"
+    ],
+    [
+     "a^m ÷ a^n",
+     "5^6 ÷ 5^4 = 5^2 = 25"
+    ],
+    [
+     "(a^m)^n",
+     "(3^2)^3 = 3^6 = 729"
+    ],
+    [
+     "a^0 aur a^(-n)",
+     "7^0 = 1; 2^(-3) = 1/8"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ghaat ke 2 niyam likho.",
+    "5^0 kitna hoga?",
+    "2^(-2) ka matlab kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Power of doubling",
+   "text": "Ek kagaz ko 6 baar mod kar kaato - kitne tukde bane? 2^n ke roop me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ghaat (power)",
+    "adhaar (base)",
+    "ghaatank (exponent)",
+    "scientific notation"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "3^4 = ?",
+       "options": [
+        "81",
+        "12",
+        "64"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2^5 x 2^3 = ?",
+       "options": [
+        "2^8",
+        "2^15",
+        "4^8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "10^0 = ?",
+       "options": [
+        "1",
+        "0",
+        "10"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Simplify: (5^3)^2.",
+       "a": "5^6 = 15625."
+      },
+      {
+       "q": "2^(-4) ka maan likho.",
+       "a": "1/16."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bharat ki jansankhya lagbhag 1.4 x 10^9 hai. Ise aam ankon me likho.",
+       "a": "140,00,00,000 (140 crore)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ghaat likhna hi aasaan hai - par niyam yaad rakho."
+  }
+ ]
+}

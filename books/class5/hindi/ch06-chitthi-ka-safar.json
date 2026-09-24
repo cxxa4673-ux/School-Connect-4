@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 6,
+  "chapterTitle": "Chitthi ka Safar (Nibandh)",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Chitthi ka Safar (Nibandh)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chitthi ka Safar (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chitthi (letter) likhne se ________ tak ka safar.",
+     "a": "pahunchne"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sampreshan (communication) ke sadhan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chitthi (letter) likhne se pahunchne tak ka safar."
+  },
+  {
+   "type": "p",
+   "text": "Post box, dakkhana (post office), dak-sevak (postman)."
+  },
+  {
+   "type": "p",
+   "text": "PIN code ka matlab aur mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Post box, dakkhana (post office), ________ (postman).",
+     "a": "dak-sevak"
+    },
+    {
+     "q": "Sahi ya galat batao: Sahi pata (address) likhna zaroori.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Email aur mobile ke zamane me bhi chitthi ka apna maza."
+  },
+  {
+   "type": "p",
+   "text": "Chitthi likhne ke prakar: vyaktigat, vyavsayik."
+  },
+  {
+   "type": "p",
+   "text": "Sahi pata (address) likhna zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sampreshan (communication) ke sadhan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chitthi",
+     "letter"
+    ],
+    [
+     "Dakkhana",
+     "post office"
+    ],
+    [
+     "PIN code",
+     "pata ka number"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chitthi ka safar kya hai?",
+    "PIN code kya batata hai?",
+    "Email aur chitthi me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Letter day",
+   "text": "Apne mitra ko chitthi likho aur post karo (ya likho)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chitthi",
+    "dak",
+    "pata",
+    "post",
+    "sandesh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chitthi kis se jaati hai?",
+       "options": [
+        "dakkhana",
+        "school",
+        "hospital"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "PIN code me kitne ankh?",
+       "options": [
+        "6",
+        "4",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chitthi par kya likhna zaroori?",
+       "options": [
+        "pata",
+        "rang",
+        "chitr"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Dak-sevak ka kaam likho.",
+       "a": "Chitthi pahunchana."
+      },
+      {
+       "q": "Ek patra ka hissa likho.",
+       "a": "Patra ka pata / shubhkamna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Chitthi ke safar ko 6 line me likho.",
+       "a": "Chitthi ka arth: letter."
+      },
+      {
+       "q": "Apne mitra ko ek chitthi likho (8 line).",
+       "a": "Chitthi ka arth: letter."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar ka poora pata likho (PIN code ke saath).",
+       "a": "PIN code ka arth: pata ka number."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: patra likhne ka format yaad karo - board me kaam aayega."
+  }
+ ]
+}

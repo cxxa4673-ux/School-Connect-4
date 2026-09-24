@@ -1,0 +1,324 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "Triangles",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Triangles",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Samroopta (similarity) - aakar same, maap badle."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Samroop (similar) triangles me kone barabar aur ________ samanupati hoti hain.",
+     "a": "bhujaayein"
+    },
+    {
+     "q": "Sahi ya galat batao: Tip: diagram me saman kone chinh se dikhao - examiner ko saaf dikhta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samroop (similar) triangles me kone barabar aur bhujaayein samanupati hoti hain."
+  },
+  {
+   "type": "p",
+   "text": "Aao (AAA), AaoA (AA), BhuaaBhu (SSS) aur BhuAaBhu (SAS) samroopta ki shartein hain."
+  },
+  {
+   "type": "p",
+   "text": "Thales pramey (BPT): agar kisi triangle ki ek bhuja ke samantar rekha khinchi jaaye to baaki do bhujaayein samanupati me bantt jaati hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aao (AAA), AaoA (AA), BhuaaBhu (SSS) aur BhuAaBhu (SAS) ________ ki shartein hain.",
+     "a": "samroopta"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me aksar: BPT ka proof, samroopta sabit karna, aur side nikaalna aate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samroop triangles me: area ka anupat = saman bhujaon ke vargon ka anupat."
+  },
+  {
+   "type": "p",
+   "text": "Pythagoras pramey: samkon triangle me karn^2 = aadhar^2 + lamb^2; iska vilom bhi sahi hai."
+  },
+  {
+   "type": "p",
+   "text": "Board me aksar: BPT ka proof, samroopta sabit karna, aur side nikaalna aate hain."
+  },
+  {
+   "type": "p",
+   "text": "Tip: diagram me saman kone chinh se dikhao - examiner ko saaf dikhta hai."
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Samroop triangles aur BPT ka basic diagram."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shart",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "AA",
+     "do kone barabar"
+    ],
+    [
+     "SSS",
+     "teenon bhuja samanupati"
+    ],
+    [
+     "SAS",
+     "do bhuja + beech ka kona"
+    ]
+   ],
+   "widths": [
+    120,
+    363
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "BPT kya kehta hai?",
+    "Samroop triangles me area ka anupat kya hota hai?",
+    "Pythagoras pramey likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shadow maths",
+   "text": "Ek chhadi ki chhaya aur ek ped ki chhaya naapo. Samroopta se ped ki unchai nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "samroop",
+    "BPT",
+    "Pythagoras",
+    "samanupat"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "AA kis liye?",
+       "options": [
+        "samroopta",
+        "kshetrafal",
+        "parimap"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Karn^2 = ?",
+       "options": [
+        "a^2 + b^2",
+        "a + b",
+        "a^2 - b^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samroop me kone?",
+       "options": [
+        "barabar",
+        "alag",
+        "anupat me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Area ka anupat?",
+       "options": [
+        "bhujaon ke varg ka anupat",
+        "bhujaon ka anupat",
+        "barabar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "BPT kis se juda?",
+       "options": [
+        "samantar rekha",
+        "vritt",
+        "kon"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Samroop (similar) triangles me kone barabar aur bhujaayein samanupati hoti hain.\nKaaran (R): Pythagoras pramey: samkon triangle me karn^2 = aadhar^2 + lamb^2; iska vilom bhi sahi hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Aao (AAA), AaoA (AA), BhuaaBhu (SSS) aur BhuAaBhu (SAS) samroopta ki shartein hain.\nKaaran (R): Tip: diagram me saman kone chinh se dikhao - examiner ko saaf dikhta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pythagoras pramey: samkon triangle me karn^2 = aadhar^2 + lamb^2; iska vilom bhi sahi hai.\nKaaran (R): Board me aksar: BPT ka proof, samroopta sabit karna, aur side nikaalna aate hain.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do samroop triangles ke kone barabar hote hain - haan/na.",
+       "a": "Haan."
+      },
+      {
+       "q": "Samroopta ka sahi chinh likho.",
+       "a": "~ (tilde)."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "3, 4, 5 samkon triangle hai? Kaaran.",
+       "a": "Haan - 9 + 16 = 25."
+      },
+      {
+       "q": "Ek 6 m unchai ke khambhe ki chhaya 4 m hai. Usi samay 15 m unchai wale ped ki chhaya kitni?",
+       "a": "6/4 = 15/x -> x = 10 m."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "BPT ka praman likho (chhote shabdon me).",
+       "a": "DE || BC to AD/DB = AE/EC - samroop triangles aur samanupat se sabit hota hai."
+      },
+      {
+       "q": "Pythagoras pramey ka praman likho.",
+       "a": "Samroop triangles bana kar ya area method se: karn^2 = aadhar^2 + lamb^2."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Triangles",
+       "passage": "Samroop (similar) triangles me kone barabar aur bhujaayein samanupati hoti hain. Aao (AAA), AaoA (AA), BhuaaBhu (SSS) aur BhuAaBhu (SAS) samroopta ki shartein hain.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"samroop\" shabd ka arth apne shabdon me likho.",
+         "a": "Samroop (similar) triangles me kone barabar aur bhujaayein samanupati hoti hain."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Tip: diagram me saman kone chinh se dikhao - examiner ko saaf dikhta hai.",
+         "a": "Tip: diagram me saman kone chinh se dikhao - examiner ko saaf dikhta hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: AA ke liye kya diya gaya hai?",
+         "a": "do kone barabar"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek triangle me DE || BC, AD = 3 cm, DB = 5 cm, AE = 4.5 cm. EC nikaalo.",
+       "a": "AD/DB = AE/EC -> 3/5 = 4.5/EC -> EC = 7.5 cm."
+      },
+      {
+       "q": "Do samroop triangles ke area 81 cm^2 aur 49 cm^2 hain; bhujaon ka anupat nikaalo.",
+       "a": "Sqrt(81/49) = 9:7."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: samroopta me bhujaon ka anupat likhna mat bhoolo - warna proof adhoora."
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 17,
+  "chapterTitle": "Here Comes a Letter",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Here Comes a Letter",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (letter) likhne ke baad postbox me daali jaati hai.",
+     "a": "Chitthi"
+    },
+    {
+     "q": "Sahi ya galat batao: Wahan postman use ghar tak pahunchata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Chitthi aayi! Postman ne diya - kaun-kaun se haath se guzri?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Post office me ________ lagti hai, phir gaadi, train ya hawai jahaz se doosre sheher jaati hai.",
+     "a": "chhaant"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chitthi (letter) likhne ke baad postbox me daali jaati hai. Post office me chhaant lagti hai, phir gaadi, train ya hawai jahaz se doosre sheher jaati hai. Wahan postman use ghar tak pahunchata hai."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Likho -> lifafa me daalo -> postbox -> post office -> chhaant",
+    "-> train / gaadi / hawai jahaz -> doosra post office -> postman -> ghar"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chitthi ka safar likho (4 kadam).",
+    "Postman ka kya kaam hai?",
+    "Aaj log chitthi ke bajaye kya bhejte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Chitthi likho",
+   "text": "Apne dost ya saparivaar ko chhota letter likho. Lifafa banao, pata likho aur class ke \"postbox\" me daalo. Dost padhkar jawaab likhega."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chitthi (letter)",
+    "postman",
+    "post office",
+    "lifafa (envelope)",
+    "pata (address)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chitthi daalne ki jagah?",
+       "options": [
+        "postbox",
+        "fridge",
+        "bag"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chitthi ghar tak kaun laata hai?",
+       "options": [
+        "postman",
+        "driver",
+        "teacher"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pata kyun likhte hain?",
+       "options": [
+        "sahi ghar pahunchane ke liye",
+        "sajne ke liye",
+        "mazak ke liye"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Chitthi ka ek kadam likho.",
+       "a": "Postbox me daalna / postman ka ghar pahunchana."
+      },
+      {
+       "q": "Aaj hum jaldi sandesh kaise bhejte hain?",
+       "a": "Mobile phone / email se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Chitthi ka poora safar likho.",
+       "a": "Likhna -> postbox -> post office -> train/gaadi -> postman -> ghar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chitthi likhna ek achhi aadat hai - kisi ko khush karne ka sabse pyaara tarika."
+  }
+ ]
+}

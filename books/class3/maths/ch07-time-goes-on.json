@@ -1,0 +1,170 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Time Goes On",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Time Goes On",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Subah 7 baje uthte hain, raat 9 baje sote hain - poora din time ka hisaab!"
+  },
+  {
+   "type": "p",
+   "text": "Ghadi me chhoti sui ghanta aur lambi sui minute batati hai. 1 ghante me 60 minute, 1 minute me 60 second hote hain."
+  },
+  {
+   "type": "clock",
+   "time": "7:00",
+   "caption": "Subah 7 baje - school ke liye taiyaar hone ka samay."
+  },
+  {
+   "type": "clock",
+   "time": "9:30",
+   "caption": "Raat 9:30 - sone ka samay."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Aam samay"
+   ],
+   "rows": [
+    [
+     "Uthna",
+     "6:00 - 7:00 baje"
+    ],
+    [
+     "School",
+     "8:00 se 2:00"
+    ],
+    [
+     "Khelna",
+     "4:00 se 6:00"
+    ],
+    [
+     "Padhai",
+     "6:00 se 7:30"
+    ],
+    [
+     "Sona",
+     "9:00 baje"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tum kitne baje uthte ho?",
+    "School kitne ghante chalta hai?",
+    "Din me kitne ghante hote hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera time table",
+   "text": "Ek din ka time table banao - uthne se sone tak. Har kaam ke saamne samay likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ghanta (hour)",
+    "minute",
+    "second",
+    "time table",
+    "din"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 ghante me kitne minute hote hain?",
+       "options": [
+        "30",
+        "60",
+        "100"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "1 minute me kitne second?",
+       "options": [
+        "30",
+        "60",
+        "120"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Din me kitne ghante hote hain?",
+       "options": [
+        "12",
+        "24",
+        "48"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "2 ghante me kitne minute honge?",
+       "a": "120 minute."
+      },
+      {
+       "q": "Aadhe ghante me kitne minute?",
+       "a": "30 minute."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Agar tum 8 baje school jaate ho aur 2 baje ghar aate ho, to school me kitne ghante rehte ho?",
+       "a": "2 - 8 = 6 ghante."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek kaam me 45 minute lagte hain. Do kaam me kitne minute?",
+       "a": "90 minute = 1 ghanta 30 minute."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Waqt ka hisaab rakho - late hone se kaam bigadta hai."
+  }
+ ]
+}

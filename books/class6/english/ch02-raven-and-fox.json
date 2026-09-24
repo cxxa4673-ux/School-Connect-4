@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "The Raven and the Fox",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "The Raven and the Fox",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 1 - Fables and Folk Tales"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ________ hai - use roti ka tukda mila.",
+     "a": "kauwa"
+    },
+    {
+     "q": "Sahi ya galat batao: Isi kahani ka pura naam: mithi baaton se dhokha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek kauwa hai - use roti ka tukda mila. Woh ped par baith kar khaane hi wala tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek lomdi (fox) ne dekha. Usne mithi baatein shuru kin - \"Kitne sundar pankh hain! Kitni madhur awaaz hogi tumhari!\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Woh ped par baith kar ________ hi wala tha.",
+     "a": "khaane"
+    },
+    {
+     "q": "Sahi ya galat batao: Kauwe ne seekha - jhuti tareef se bachna chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kauwa khush hokar gaana gaane laga - \"Kawwaa!\" Tukda neeche gir gaya."
+  },
+  {
+   "type": "p",
+   "text": "Lomdi tukda lekar bhaag gayi. Kauwe ne seekha - jhuti tareef se bachna chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Isi kahani ka pura naam: mithi baaton se dhokha."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: tareef sunte waqt sochna chahiye - kya sach hai?"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "raven",
+     "kauwa"
+    ],
+    [
+     "fox",
+     "lomdi"
+    ],
+    [
+     "flatter",
+     "mithi baatein karna"
+    ],
+    [
+     "snatch",
+     "jhatak lena"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lomdi ne kaise tareef ki?",
+    "Tukda kaise gira?",
+    "Is kahani se kya seekh milti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Role play",
+   "text": "Do doston ke saath kahani ka role-play karo - ek kauwa, ek lomdi. Ant badal kar dikhao (agar kauwa na gaaye)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "raven",
+    "fox",
+    "flattery",
+    "fable"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kauwa kis ped par baitha?",
+       "options": [
+        "ped par",
+        "chhat par",
+        "bandar par"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lomdi ne kya maanga?",
+       "options": [
+        "gaana",
+        "tukda",
+        "paani"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabak?",
+       "options": [
+        "mithi baaton se bacho",
+        "gaana gaao",
+        "roti khao"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Flatter\" ka matlab likho.",
+       "a": "Mithi baatein karke khush karna."
+      },
+      {
+       "q": "Kauwe ne kya galti ki?",
+       "a": "Bina soche gaana gaaya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kahani ka moral likho aur apne jeevan ka ek udaharan do.",
+       "a": "Apne shabdon me likho: Ek kauwa hai - use roti ka tukda mila. Woh ped par baith kar khaane hi wala tha. Ek lomdi (fox) ne dekha. Usne mithi baatein shuru kin - \"Kitne sundar pankh hain! Kitni madhur awaaz hogi tumhari!\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Tareef sunne se pehle socho - kya sach hai?"
+  }
+ ]
+}

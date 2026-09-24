@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 7,
+  "chapterTitle": "Rasoi Ghar (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Rasoi Ghar (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rasoi Ghar (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gas chulhe par ________ (care).",
+     "a": "savdhani"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: parivar, khana aur savdhani.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rasoi ghar (kitchen) me khana banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bartan (vessels) - kadhai, chamach, thali."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rasoi ghar (kitchen) me ________ banta hai.",
+     "a": "khana"
+    },
+    {
+     "q": "Sahi ya galat batao: Bartan (vessels) - kadhai, chamach, thali.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gas chulhe par savdhani (care)."
+  },
+  {
+   "type": "p",
+   "text": "Sabke mil kar khane me aanand."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: parivar, khana aur savdhani."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Rasoi",
+     "kitchen"
+    ],
+    [
+     "Bartan",
+     "utensils"
+    ],
+    [
+     "Savdhani",
+     "care"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rasoi me kya-kya hota hai?",
+    "Aag se savdhani kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kitchen tour",
+   "text": "Rasoi ki 5 cheezein dekho aur naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rasoi",
+    "bartan",
+    "khana",
+    "parivar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Rasoi ghar (kitchen) me khana banta hai. Bartan (vessels) - kadhai, chamach, thali."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Rasoi ghar (kitchen) me khana banta hai. Bartan (vessels) - kadhai, chamach, thali."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Rasoi ghar (kitchen) me khana banta hai. Bartan (vessels) - kadhai, chamach, thali."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: rasoi ki cheezon ke naam likho."
+  }
+ ]
+}

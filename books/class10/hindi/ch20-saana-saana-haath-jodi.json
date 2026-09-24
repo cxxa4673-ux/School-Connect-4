@@ -1,0 +1,270 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 20,
+  "chapterTitle": "Saana-Saana Haath Jodi (Yatra-vritant - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Saana-Saana Haath Jodi (Yatra-vritant - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Saana-Saana Haath Jodi (Yatra-vritant - Kritika) - yatra-vritant | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Madhu Kankariya ka ________ - Bastar ki yatra.",
+     "a": "yatra-vritant"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: adivasi, vikas aur manav adhikar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Madhu Kankariya ka yatra-vritant - Bastar ki yatra."
+  },
+  {
+   "type": "p",
+   "text": "Adivasi jeevan aur unki sanskriti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prakriti aur ________ ka samman.",
+     "a": "parampara"
+    },
+    {
+     "q": "Sahi ya galat batao: Lekhika ki samvedansheel (sensitive) drishti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vikas (development) aur visthapan (displacement)."
+  },
+  {
+   "type": "p",
+   "text": "Prakriti aur parampara ka samman."
+  },
+  {
+   "type": "p",
+   "text": "Lekhika ki samvedansheel (sensitive) drishti."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: adivasi, vikas aur manav adhikar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Adivasi",
+     "tribal"
+    ],
+    [
+     "Visthapan",
+     "displacement"
+    ],
+    [
+     "Samvedansheel",
+     "sensitive"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhika ne kya dekha?",
+    "Vikas ka kya asar?",
+    "Adivasi sanskriti kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tribal talk",
+   "text": "Kisi adivasi samaj ki 4 baatein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bastar",
+    "adivasi",
+    "vikas",
+    "sanskriti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Madhu Kankariya ka yatra-vritant - Bastar ki yatra",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Adivasi jeevan aur unki sanskriti",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Madhu Kankariya ka yatra-vritant - Bastar ki yatra.\nKaaran (R): Vishay: adivasi, vikas aur manav adhikar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Adivasi jeevan aur unki sanskriti.\nKaaran (R): Lekhika ki samvedansheel (sensitive) drishti.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vikas (development) aur visthapan (displacement).\nKaaran (R): Prakriti aur parampara ka samman.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Madhu Kankariya ka yatra-vritant - Bastar ki yatra. Adivasi jeevan aur unki sanskriti."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Madhu Kankariya ka yatra-vritant - Bastar ki yatra. Adivasi jeevan aur unki sanskriti."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Madhu Kankariya ka yatra-vritant - Bastar ki yatra. Adivasi jeevan aur unki sanskriti."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Saana-Saana Haath Jodi (Yatra-vritant - Kritika)",
+       "passage": "Madhu Kankariya ka yatra-vritant - Bastar ki yatra. Adivasi jeevan aur unki sanskriti.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"bastar\" shabd ka arth apne shabdon me likho.",
+         "a": "Madhu Kankariya ka yatra-vritant - Bastar ki yatra."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: adivasi, vikas aur manav adhikar.",
+         "a": "Vishay: adivasi, vikas aur manav adhikar."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Adivasi ke liye kya diya gaya hai?",
+         "a": "tribal"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: yatra-vritant me sthaan, log aur anubhav - teeno likho."
+  }
+ ]
+}

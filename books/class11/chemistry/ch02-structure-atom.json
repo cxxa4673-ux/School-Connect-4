@@ -1,0 +1,412 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 2,
+  "chapterTitle": "Structure of Atom",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Structure of Atom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Structure of Atom - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui."
+  },
+  {
+   "type": "p",
+   "text": "Electron: J.J. Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se charge 1.602 x 10^-19 C."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dalton se ________ tak - parmanu ke andar electron, proton aur neutron ki khoj hui.",
+     "a": "Rutherford"
+    },
+    {
+     "q": "Table dekhkar batao: n ka kya batati hai kya hai?",
+     "a": "kach (shell) aur aakar"
+    },
+    {
+     "q": "Sahi ya galat batao: Electronic vinyas (configuration) aur aavart sarni (periodic table) ka sambandh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Proton: Goldstein (1886) aur Rutherford; neutron: Chadwick (1932)."
+  },
+  {
+   "type": "p",
+   "text": "Rutherford ka alpha-scattering pramey: parmanu ka bahut chhota kendra (nucleus) dhanatmak, baaki khaali."
+  },
+  {
+   "type": "p",
+   "text": "Bohr ka model: electron keval nishchit urja kach (shell) me chalte hain; urja ka oochna ya nichli kach me aana."
+  },
+  {
+   "type": "p",
+   "text": "Bohr ke aavart kaal, chakra ki trijya aur urja ke sutra; hydrogen ke liye energy levels negative."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Thomson (1897), e/m -1.76 x 10^8 C/g; ________ ki tel ki boond se charge 1.602 x 10^-19 C.",
+     "a": "Millikan"
+    },
+    {
+     "q": "Sahi ya galat batao: Heisenberg ka anishchitata (uncertainty) siddhant: sthiti aur samveg dono sateek nahi - orbital ki soch achhi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Parimanik (quantum) sankhyein: n (kach), l (upkach), m (disha), s (chakra)."
+  },
+  {
+   "type": "p",
+   "text": "Orbital: 1s, 2s, 2p, 3s... Aufbau siddhant ke hisaab se injan (filling) hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Hund ke niyam: ek hi upkach me pehle alag-alag orbital me single electron bharo."
+  },
+  {
+   "type": "p",
+   "text": "Paul ka apvarg (exclusion) siddhant: 4 parimanik sankhya ek jaisi nahi ho sakti - 2 electron ek orbital me."
+  },
+  {
+   "type": "p",
+   "text": "Heisenberg ka anishchitata (uncertainty) siddhant: sthiti aur samveg dono sateek nahi - orbital ki soch achhi."
+  },
+  {
+   "type": "p",
+   "text": "Electronic vinyas (configuration) aur aavart sarni (periodic table) ka sambandh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Parimanik sankhya",
+    "Kya batati hai"
+   ],
+   "rows": [
+    [
+     "n",
+     "kach (shell) aur aakar"
+    ],
+    [
+     "l",
+     "upkach (s, p, d)"
+    ],
+    [
+     "m",
+     "orbital ki disha"
+    ],
+    [
+     "s",
+     "chakra (+1/2, -1/2)"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rutherford ke model ki 2 kamiyan likho.",
+    "Hund ka niyam kya hai?",
+    "Orbital aur orbit me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Spectrum fun",
+   "text": "Ek prism ya CD se sooraj ki roshni ka rang dekho - kis-kis rang ki patti banti hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "structure of atom"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Cathode kiran aur electron ki khoj",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Discharge tube me cathode se nikalne wali kiran - rinatmak aavesh, dhaatu patti me chhed deti hai; isse electron ka e/m (Thomson) mila.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Millikan ka tel-bundh (oil drop) prayog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Tel ki bundh par electron aavesh - isse electron ka aavesh (1.6 x 10^-19 C) tay hua; proton ka dravyaman electron se 1836 guna.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rutherford ka model aur uski kami",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kendra chhoti aur dhanatmak; par electron ke ghoomne se urja nikalna (radioactive kshaya) - isliye model tikaa nahi, aage Bohr aaya.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Bohr ka model aur postulates",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Electron keval nishchit kaksha (orbit) me, kona sanketur (angular momentum) ka guna; urja se roshni ka utsarjan: E_n = -13.6/n^2 eV (hydrogen).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hydrogen spectrum aur Lyman/Balmer series",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Lambda = 1/lambda = R(1/n1^2 - 1/n2^2); Lyman (UV, n1=1), Balmer (drishya, n1=2), Paschen (IR, n1=3) - board me series ka nikalna aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Heisenberg ka anishchitata siddhant aur orbit vs orbital",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "dx . dp >= h/4pi; isliye orbit (path) ki jagah orbital (kshetra jahan electron milne ki sambhavna) ki baat karte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Quantum number",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "n (kaksha), l (upakaksha: s, p, d, f), m (sanyojan), s (chakra - +/- 1/2); har electron ke chaar quantum number alag - Pauli ka niyam.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Cathode kiran aur electron ki khoj, Millikan ka tel-bundh (oil drop) prayog, Rutherford ka model aur uski kami, Bohr ka model aur postulates, Hydrogen spectrum aur Lyman/Balmer series, Heisenberg ka anishchitata siddhant aur orbit vs orbital - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Neutron kisne khoja?",
+       "options": [
+        "Chadwick",
+        "Bohr",
+        "Dalton"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2p me l ka maan?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek orbital me max electron?",
+       "options": [
+        "2",
+        "6",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Heisenberg siddhant?",
+       "options": [
+        "anishchitata",
+        "apvarg",
+        "Aufbau"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "s-orbital ka aakar?",
+       "options": [
+        "gol",
+        "dumbbell",
+        "chaturbhuj"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Tel ki bundh par electron aavesh - isse electron ka aavesh (1.6 x 10^-19 C) tay hua; proton ka dravyaman electron se 1836 guna.\nKaaran (R): Kendra chhoti aur dhanatmak; par electron ke ghoomne se urja nikalna (radioactive kshaya) - isliye model tikaa nahi, aage Bohr aaya.",
+       "a": "a - Paath kehta hai: Kendra chhoti aur dhanatmak; par electron ke ghoomne se urja nikalna (radioactive kshaya) - isliye model tikaa nahi, aage Bohr aaya.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui.\nKaaran (R): Electronic vinyas (configuration) aur aavart sarni (periodic table) ka sambandh.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se charge 1.602 x 10^-19 C.\nKaaran (R): Proton: Goldstein (1886) aur Rutherford; neutron: Chadwick (1932).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Bohr ka pahla siddhant likho.",
+       "a": "Electron keval nishchit urja kach me chalte hain."
+      },
+      {
+       "q": "Aufbau siddhant kya kehta hai?",
+       "a": "Kam urja wala orbital pehle bharta hai."
+      },
+      {
+       "q": "Pauli siddhant likho.",
+       "a": "Do electron ki chaaron sankhya same nahi."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bohr model ki 2 upabdhiyaan aur 2 seemayein likho.",
+       "a": "Hydrogen ka spectrum samjhaya; par bahu-electron aur Zeeman prabhav nahi."
+      },
+      {
+       "q": "Na (11) aur Cl (17) ka electronic vinyas likho.",
+       "a": "Na: 2,8,1; Cl: 2,8,7."
+      },
+      {
+       "q": "n = 2 ke liye kitne orbital aur kitne electron?",
+       "a": "4 orbital (2s + 3 p) -> 8 electron."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Structure of Atom",
+       "passage": "Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui. Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se charge 1.602 x 10^-19 C.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Hund ke niyam: ek hi upkach me pehle alag-alag orbital me single electron bharo.",
+         "a": "Hund ke niyam: ek hi upkach me pehle alag-alag orbital me single electron bharo."
+        },
+        {
+         "q": "Table ke aadhaar par batao: n ke liye kya diya gaya hai?",
+         "a": "kach (shell) aur aakar"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Atom ka diagram banao aur bhaag ka naam likho.",
+       "a": "Nucleus, electron, kach."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: parimanik sankhya aur electronic vinyas - chemistry ka pehla adhyay."
+  }
+ ]
+}

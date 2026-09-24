@@ -1,0 +1,152 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 24,
+  "chapterTitle": "Home and Abroad",
+  "level": "primary"
+ },
+ "chapterNo": 24,
+ "chapterTitle": "Home and Abroad",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ammu didi ________ chali gayi thi.",
+     "a": "videsh"
+    },
+    {
+     "q": "Sahi ya galat batao: Wahan baraf padti hai, isliye log mote kapde pehente hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Ek chitthi videsh se - nayi jagah, naye log, alag khaana!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Usne khat likha: wahan log alag kapde ________ hain aur alag bhasha bolte hain.",
+     "a": "pehente"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ammu didi videsh chali gayi thi. Usne khat likha: wahan log alag kapde pehente hain aur alag bhasha bolte hain."
+  },
+  {
+   "type": "p",
+   "text": "Wahan baraf padti hai, isliye log mote kapde pehente hain."
+  },
+  {
+   "type": "p",
+   "text": "Par kuch cheezein same hoti hain - bachche school jaate hain, khelte hain, tyohaar manate hain."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ammu didi kahan gayi?",
+    "Wahan khaana kaisa hai?",
+    "Wahan aur yahan same kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ammu ko khat",
+   "text": "Ammu didi ko ek chhota khat likho - apne school aur tyohaar ke baare me 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "videsh (abroad)",
+    "khat (letter)",
+    "bhasha (language)",
+    "same-different"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ammu didi ne kya bheja?",
+       "options": [
+        "khat",
+        "khel",
+        "kapde"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Videsh me baraf padne par log kya pehente hain?",
+       "options": [
+        "mote kapde",
+        "patle kapde",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghar aur videsh me same kya hai?",
+       "options": [
+        "pyaar aur school",
+        "khaana",
+        "bhasha"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do cheezein likho jo videsh me alag hain.",
+       "a": "Khaana, kapde, bhasha, mausam."
+      },
+      {
+       "q": "Ammu ko kya miss karta hoga?",
+       "a": "Ghar ka khaana aur parivaar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Agar tum kisi doosre desh jaao to tum kya khaoge? 3 line likho.",
+       "a": "Apne shabdon me likho: Ammu didi videsh chali gayi thi. Usne khat likha: wahan log alag kapde pehente hain aur alag bhasha bolte hain. Wahan baraf padti hai, isliye log mote kapde pehente hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har jagah log alag hain - par pyaar ek jaisa hota hai."
+  }
+ ]
+}

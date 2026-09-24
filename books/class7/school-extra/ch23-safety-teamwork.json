@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 23,
+  "chapterTitle": "Safety, Discipline and Teamwork",
+  "level": "middle"
+ },
+ "chapterNo": 23,
+ "chapterTitle": "Safety, Discipline and Teamwork",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Safety, Discipline and Teamwork (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Khel me safety gear - shoes, guards."
+  },
+  {
+   "type": "p",
+   "text": "Anushasan (discipline) se jeet aasan."
+  },
+  {
+   "type": "p",
+   "text": "Teamwork - ek saath kaam karne ki shakti."
+  },
+  {
+   "type": "p",
+   "text": "Captain ko sahyog dena aur sahana (support)."
+  },
+  {
+   "type": "p",
+   "text": "Haar ko samman se lena."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Fayda"
+   ],
+   "rows": [
+    [
+     "Discipline",
+     "nishchit kaam"
+    ],
+    [
+     "Teamwork",
+     "badi safalta"
+    ],
+    [
+     "Safety",
+     "chot se bachav"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Teamwork ka fayda?",
+    "Safety gear kya-kya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Team game",
+   "text": "Ek team khel khel kar apna role likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "teamwork",
+    "anushasan",
+    "captain",
+    "safety"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Safety, Discipline and Teamwork ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Khel me safety gear - shoes, guards",
+        "Ye baat paath me nahi aati",
+        "Iska Safety, Discipline and Teamwork se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Safety, Discipline and Teamwork ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Anushasan (discipline) se jeet aasan",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Safety, Discipline and Teamwork ke bare me ek line likho.",
+       "a": "Khel me safety gear - shoes, guards"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: teamwork"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Safety, Discipline and Teamwork par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

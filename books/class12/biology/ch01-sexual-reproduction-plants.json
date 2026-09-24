@@ -1,0 +1,410 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 1,
+  "chapterTitle": "Sexual Reproduction in Flowering Plants",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Sexual Reproduction in Flowering Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sexual Reproduction in Flowering Plants - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Purush (male) bhag: pumnishch (stamen) - ________ (anther) aur dandi.",
+     "a": "paragkosh"
+    },
+    {
+     "q": "Table dekhkar batao: Androecium ka kagaz (part) kya hai?",
+     "a": "stamen"
+    },
+    {
+     "q": "Sahi ya galat batao: Apushpi, parthenocarpy aur polyembryony - board me theory sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Purush (male) bhag: pumnishch (stamen) - paragkosh (anther) aur dandi."
+  },
+  {
+   "type": "p",
+   "text": "Stree (female) bhag: andpad (pistil) - vartikagr (stigma), vartika (style), beejandashay (ovary)."
+  },
+  {
+   "type": "p",
+   "text": "Paragkosh me sukshm-kon (microspore) se parag-kon (pollen grain) banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Beejandashay me beejanda (ovule) - bhurntthali (embryo sac) banta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Stree (female) bhag: andpad (pistil) - vartikagr (stigma), vartika (style), ________ (ovary).",
+     "a": "beejandashay"
+    },
+    {
+     "q": "Sahi ya galat batao: Beej (seed) aur phal (fruit) ka banna; bhurntthali se apushpi (apomixis) bhi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Paragann (pollination) ke prakar: swayamparagann (self) aur parparagann (cross)."
+  },
+  {
+   "type": "p",
+   "text": "Paragann ke madhyam: hawa, paani, keede (insects), pakshi."
+  },
+  {
+   "type": "p",
+   "text": "Dvigun-pravan (double fertilisation) - ek shukranu beejanda se, doosra kendra se."
+  },
+  {
+   "type": "p",
+   "text": "Beej (seed) aur phal (fruit) ka banna; bhurntthali se apushpi (apomixis) bhi."
+  },
+  {
+   "type": "p",
+   "text": "Apushpi, parthenocarpy aur polyembryony - board me theory sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhag",
+    "Kagaz (part)"
+   ],
+   "rows": [
+    [
+     "Androecium",
+     "stamen"
+    ],
+    [
+     "Gynoecium",
+     "pistil"
+    ],
+    [
+     "Calyx",
+     "sepal"
+    ],
+    [
+     "Corolla",
+     "petal"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Flower ke chaturang likho.",
+    "Double fertilisation kya hai?",
+    "Self aur cross pollination me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Flower study",
+   "text": "Ek phool lo, uske petals, stamens, pistil alag karo - 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sexual reproduction in flowering plants"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pushp ki sanrachna aur laingikta",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chaar chakka: calyx, corolla, androecium, gynoecium; pushp aikalingi ya dvilingi hote hain - janan ke pehle ka board-important topic.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pumang (stamen) aur parag-kosh (anther) ka vikas",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Microsporangium me microspore mata (mother) cell se 4 microspore (pollen) bante hain; tapetum poshan deta hai; pollen ka dvi-koshikiya (2-celled) roop.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Streekesar (ovule) aur beej-kosh (embryo sac) ka vikas",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Megaspore mother cell se meiosis se 4 megaspore; teen nasht, ek se 8-nucleate embryo sac (7-cell, 8-nucleus) - aavashi (monosporic) vikas.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Paragann (pollination) aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Swayamparagann (self) aur parparagann (cross); hawa (anemophily), paani, keet (entomophily) - sabhi ka varnan table me likhna aasan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dvivishishth (double fertilisation)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ek purush yugmak (male gamete) se and (egg) ka sanjog (syngamy) aur doosra se dvi-dhvani kendra (2n) milta hai - isliye bhartiya (endosperm) 3n banata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Beej aur fal ka vikas",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ovule se beej (beej-chhol, bhrun), ovary se fal; aavartbeeji (angiosperm) me fal ka prakar: sakh (legume), berry, drupe - board me chitra banake likhna.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Beej ka prabandh (dormancy) aur ankuran (germination)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sookha beej varshon tak jeevit reh sakta hai; paani, oxygen aur taapman se ankurann shuru; apomixis (beej bina fertilisation) ka udaharan - kela.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Pushp ki sanrachna aur laingikta, Pumang (stamen) aur parag-kosh (anther) ka vikas, Streekesar (ovule) aur beej-kosh (embryo sac) ka vikas, Paragann (pollination) aur uske prakar, Dvivishishth (double fertilisation), Beej aur fal ka vikas - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Male ang?",
+       "options": [
+        "stamen",
+        "pistil",
+        "sepal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Female ang?",
+       "options": [
+        "pistil",
+        "stamen",
+        "petal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Embryo sac kahan?",
+       "options": [
+        "ovule",
+        "anther",
+        "stem"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Apomixis kya hai?",
+       "options": [
+        "beej bina nishchechan",
+        "paragann",
+        "fruit banna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Double fertilisation me?",
+       "options": [
+        "ek shukranu beejanda, ek kendra",
+        "dono beejanda",
+        "koi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium.\nKaaran (R): Swayamparagann (self) aur parparagann (cross); hawa (anemophily), paani, keet (entomophily) - sabhi ka varnan table me likhna aasan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Purush (male) bhag: pumnishch (stamen) - paragkosh (anther) aur dandi.\nKaaran (R): Megaspore mother cell se meiosis se 4 megaspore; teen nasht, ek se 8-nucleate embryo sac (7-cell, 8-nucleus) - aavashi (monosporic) vikas.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Stree (female) bhag: andpad (pistil) - vartikagr (stigma), vartika (style), beejandashay (ovary).\nKaaran (R): Beejandashay me beejanda (ovule) - bhurntthali (embryo sac) banta hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Paragann ka matlab likho.",
+       "a": "Paragkosh se vartikagr tak pollen pahunchana."
+      },
+      {
+       "q": "Beej ka bhag likho.",
+       "a": "Bhurntthali, beej-kosh, beej-chol."
+      },
+      {
+       "q": "Parthenocarpy ka udaharan.",
+       "a": "Kela (banana) - beej bina phal."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Phool ke bhagon ko diagram se samjhao (6 line).",
+       "a": "Apne shabdon me likho: Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium. Purush (male) bhag: pumnishch (stamen) - paragkosh (anther) aur dandi."
+      },
+      {
+       "q": "Parparagann ke 3 udaharan likho.",
+       "a": "Makkai (wind), lotus (water), sunflower (insect)."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Double fertilisation ki ghatnayein likho.",
+       "a": "Pollen tube, shukranu, zygote, endosperm."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Sexual Reproduction in Flowering Plants",
+       "passage": "Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium. Purush (male) bhag: pumnishch (stamen) - paragkosh (anther) aur dandi.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Chaar chakka: calyx, corolla, androecium, gynoecium; pushp aikalingi ya dvilingi hote hain",
+         "a": "Chaar chakka: calyx, corolla, androecium, gynoecium; pushp aikalingi ya dvilingi hote hain - janan ke pehle ka board-important topic."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Androecium ke liye kya diya gaya hai?",
+         "a": "stamen"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar ke phool ke ang dikhao aur likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: flower ka diagram aur double fertilisation - 3 mark me pakka."
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "tagline": "Class 12 school subjects - 10 elective vishayon ka board companion (shabd, table aur tip)",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class12/school-extra/ch01-accountancy.json",
+  "/home/user/School-Connect-4/books/class12/school-extra/ch02-business-studies.json",
+  "/home/user/School-Connect-4/books/class12/school-extra/ch03-economics.json",
+  "/home/user/School-Connect-4/books/class12/school-extra/ch04-geography.json",
+  "/home/user/School-Connect-4/books/class12/school-extra/ch05-history.json",
+  "/home/user/School-Connect-4/books/class12/school-extra/ch06-political-science.json",
+  "/home/user/School-Connect-4/books/class12/school-extra/ch07-psychology.json",
+  "/home/user/School-Connect-4/books/class12/school-extra/ch08-sociology.json",
+  "/home/user/School-Connect-4/books/class12/school-extra/ch09-physical-education.json",
+  "/home/user/School-Connect-4/books/class12/school-extra/ch10-computer-science.json"
+ ],
+ "coverArt": "books/assets/senior-sst-board.jpg",
+ "howToUse": "Har vishay ke shabd aur table yaad karo, phir udaharan se jodo. Board me pehle wahi likho jo pakka aata hai - points me likhna isse aasaan hai."
+}

@@ -1,0 +1,150 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Subtraction",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Subtraction",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "5 laddoo the, 2 kha liye. Ab kitne bache? Isko ghatana kehte hain - subtraction."
+  },
+  {
+   "type": "p",
+   "text": "Jab kuch cheezein kam ho jaati hain to hum ghatana (-) karte hain. Jaise 5 - 2 = 3. Ghatane par jawaab chhota ho jaata hai."
+  },
+  {
+   "type": "objects",
+   "shape": "ball",
+   "count": 5,
+   "caption": "5 gend thi. 2 gend udhar chali gayi. Ab 3 bachi - 5 - 2 = 3"
+  },
+  {
+   "type": "numberline",
+   "from": 0,
+   "to": 10,
+   "step": 1,
+   "caption": "Ghatane ke liye number line par peeche kadam badho: 5 se 2 kadam peeche - 3 par pahunch gaye."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "4 - 1 = 3",
+    "6 - 3 = 3",
+    "7 - 7 = 0 (sab nikal gaye to zero bachta hai)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "3 me se 3 nikaal dein to kitna bachega?",
+    "8 - 2 kitna hai? Number line par dikhao.",
+    "Ghatane par jawaab chhota hota hai ya bada?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rangoli wala ghatav",
+   "text": "Kagaz par 6 gol banayein. 3 par cross lagayein. Ab gino kitne bache - yahi 6 - 3 = 3 hai."
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "ghatana (subtraction)",
+    "- ka chinh",
+    "bachna (left)",
+    "kam hona"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "5 - 2 = ?",
+       "options": [
+        "2",
+        "3",
+        "4"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "4 - 4 = ?",
+       "options": [
+        "0",
+        "1",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "7 - 3 = ?",
+       "options": [
+        "3",
+        "4",
+        "5"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Ghatav karo",
+     "items": [
+      {
+       "q": "6 - 1 = ___",
+       "a": "5"
+      },
+      {
+       "q": "8 - 3 = ___",
+       "a": "5"
+      },
+      {
+       "q": "9 - 5 = ___",
+       "a": "4"
+      },
+      {
+       "q": "5 - 5 = ___",
+       "a": "0"
+      },
+      {
+       "q": "10 - 4 = ___",
+       "a": "6"
+      }
+     ]
+    },
+    {
+     "name": "C. Kahani wale sawaal",
+     "items": [
+      {
+       "q": "Ek tiffin me 4 roti thi. Bacche ne 1 kha li. Kitni roti bachi?",
+       "a": "4 - 1 = 3 roti."
+      },
+      {
+       "q": "Ped par 6 aam the. 2 gir gaye. Ab kitne bache?",
+       "a": "6 - 2 = 4 aam."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ghatane par jawaab chhota hota hai. Ghatane ke liye number line par peeche kadam badhao."
+  }
+ ]
+}

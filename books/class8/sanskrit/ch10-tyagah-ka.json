@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 10,
+  "chapterTitle": "Sannimitte Varam Tyagah (Ka-bhagah) (Tyag - 1)",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Sannimitte Varam Tyagah (Ka-bhagah) (Tyag - 1)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sannimitte Varam Tyagah (Ka-bhagah) (Tyag - 1) - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Sannimitte varam ________\" - samay par kiya tyag behtar.",
+     "a": "tyagah"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - nimitte (avsar par), tyagah (tyag), varam (behtar).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Sannimitte varam tyagah\" - samay par kiya tyag behtar."
+  },
+  {
+   "type": "p",
+   "text": "Nirnay (decision) lene me samay ki samajh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Zyada lalch (greed) ________ deta hai.",
+     "a": "nuksaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Nirnay (decision) lene me samay ki samajh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Zyada lalch (greed) nuksaan deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - nimitte (avsar par), tyagah (tyag), varam (behtar)."
+  },
+  {
+   "type": "p",
+   "text": "Vivek (wisdom) se faisla karo."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: tyag, vivek aur niti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "nimitte",
+     "avsar par"
+    ],
+    [
+     "varam",
+     "behtar"
+    ],
+    [
+     "tyagah",
+     "tyag"
+    ],
+    [
+     "lobhah",
+     "lalch"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Varam\" ka arth?",
+    "Tyag kis samay behtar?",
+    "Lalch se kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Decision story",
+   "text": "Ek nirnay ki kahani likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tyagah",
+    "nimitte",
+    "varam",
+    "vivekah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "tyagah ka matlab kya hai?",
+       "options": [
+        "tyagah - tyag",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Sannimitte varam tyagah\" - samay par kiya tyag behtar. Nirnay (decision) lene me samay ki samajh."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Sannimitte varam tyagah\" - samay par kiya tyag behtar. Nirnay (decision) lene me samay ki samajh."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: \"Sannimitte varam tyagah\" - samay par kiya tyag behtar. Nirnay (decision) lene me samay ki samajh."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Sannimitte varam tyagah\" - samay par kiya tyag behtar. Nirnay (decision) lene me samay ki samajh."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ka saar apne shabdon me likho."
+  }
+ ]
+}

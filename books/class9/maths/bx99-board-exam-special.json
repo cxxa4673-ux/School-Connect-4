@@ -1,0 +1,1022 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Mathematics",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "tagline": "NCERT Ganita Manjari 9 ke 8 adhyayon par apni writing - solved examples aur abhyas ke saath",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khand",
+    "Prashn ka prakar",
+    "Sankhya",
+    "Ank (pratyek)",
+    "Kul ank"
+   ],
+   "rows": [
+    [
+     "A",
+     "Bahuvikalpiya prashn (MCQ)",
+     "20",
+     "1",
+     "20"
+    ],
+    [
+     "B",
+     "Ati laghu uttariya",
+     "5",
+     "2",
+     "10"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "6",
+     "3",
+     "18"
+    ],
+    [
+     "D",
+     "Deergh uttariya",
+     "4",
+     "5",
+     "20"
+    ],
+    [
+     "E",
+     "Strotaadharit (case-based) prashn",
+     "3",
+     "4",
+     "12"
+    ],
+    [
+     "",
+     "Kul",
+     "38",
+     "",
+     "80"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 80 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "s ka sutra?",
+       "options": [
+        "(a+b+c)/2",
+        "a+b+c",
+        "abc/2"
+       ]
+      },
+      {
+       "q": "Ek sikka - P(tail)?",
+       "options": [
+        "1/2",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "q": "sqrt81?",
+       "options": [
+        "9",
+        "8",
+        "18"
+       ]
+      },
+      {
+       "q": "2x - 6 ka shunyak?",
+       "options": [
+        "3",
+        "-3",
+        "6"
+       ]
+      },
+      {
+       "q": "Ghar par pankha?",
+       "options": [
+        "rotation",
+        "translation",
+        "reflection"
+       ]
+      },
+      {
+       "q": "Data 3, 5, 7, 9 ka mean?",
+       "options": [
+        "6",
+        "7",
+        "5"
+       ]
+      },
+      {
+       "q": "Origin ke nirdeshank?",
+       "options": [
+        "(0,0)",
+        "(1,1)",
+        "(0,1)"
+       ]
+      },
+      {
+       "q": "AP 2, 5, 8 ka d?",
+       "options": [
+        "3",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "q": "12 cm x 5 cm aayat ka area?",
+       "options": [
+        "60",
+        "34",
+        "17"
+       ]
+      },
+      {
+       "q": "Quadrilateral ke konon ka jod?",
+       "options": [
+        "360",
+        "180",
+        "270"
+       ]
+      },
+      {
+       "q": "(x + 5)^2?",
+       "options": [
+        "x^2 + 10x + 25",
+        "x^2 + 25",
+        "x^2 + 5x + 25"
+       ]
+      },
+      {
+       "q": "Sabse badi jya?",
+       "options": [
+        "vyas",
+        "trijya",
+        "chhap"
+       ]
+      },
+      {
+       "q": "Gola ka prishth?",
+       "options": [
+        "4 pi r^2",
+        "2 pi r^2",
+        "pi r^2"
+       ]
+      },
+      {
+       "q": "Bhujayein 3, 4, 5 - area?",
+       "options": [
+        "6",
+        "12",
+        "8"
+       ]
+      },
+      {
+       "q": "Dice par 4 aane ki sambhavna?",
+       "options": [
+        "1/6",
+        "1/4",
+        "4/6"
+       ]
+      },
+      {
+       "q": "P(E) = 1 ka matlab?",
+       "options": [
+        "nishchit",
+        "asambhav",
+        "mushkil"
+       ]
+      },
+      {
+       "q": "Taash me 52 me se heart?",
+       "options": [
+        "13",
+        "26",
+        "4"
+       ]
+      },
+      {
+       "q": "P(E) + P(not E)?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "q": "pi kaunsa?",
+       "options": [
+        "aparimey",
+        "parimey",
+        "poorn"
+       ]
+      },
+      {
+       "q": "0.333... kis roop me?",
+       "options": [
+        "1/3",
+        "3/10",
+        "33/100"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ghanabh ka aayatan likho."
+      },
+      {
+       "q": "Do sikke ke kul parinaam likho."
+      },
+      {
+       "q": "Ek aparimey sankhya likho."
+      },
+      {
+       "q": "Shunyak ka doosra naam kya hai?"
+      },
+      {
+       "q": "Ek samkon chaturbhuj ki kitni jal rekha?"
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (6 x 3 = 18 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Shanku ka aayatan likho."
+      },
+      {
+       "q": "Dice par 7 ki sambhavna?"
+      },
+      {
+       "q": "144 ka vargmul likho."
+      },
+      {
+       "q": "3x + 9 = 0 hal karo."
+      },
+      {
+       "q": "Ek udaharan jal symmetry ka."
+      },
+      {
+       "q": "Median nikaalne se pehle kya karte hain?"
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (4 x 5 = 20 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bhujayein 9, 12, 15 ka area Heron se nikaalo."
+      },
+      {
+       "q": "Do sikke uchhaalne par kam se kam ek head ki sambhavna?"
+      },
+      {
+       "q": "Sidh karo ki sqrt3 aparimey hai (mantra ke saath)."
+      },
+      {
+       "q": "Ek mobile plan: 200 rupaye + 1.5 rupaye/minute. 300 minute ka bill nikaalo aur samikaran likho."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Heron's Formula, Surface Area and Volume",
+       "passage": "Heron's formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap). Formula tab kaam aata hai jab teen bhujayein malum ho aur unchai nahi.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"Heron\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gola (sphere): aayatan = (4/3) pi r^3, prishth = 4 pi r^2."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ghan ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: The Mathematics of Maybe: Introduction to Probability",
+       "passage": "Probability (sambhavna) kisi ghatna ke hone ke chances batati hai. Roop: P(E) = anukool parinaam / kul parinaam.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"probability\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ek sikka ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: The World of Numbers",
+       "passage": "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey. HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"parimey\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: 3/4 ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (?)    [1]",
+    "Q2. (?)    [1]",
+    "Q3. (?)    [1]",
+    "Q4. (?)    [1]",
+    "Q5. (?)    [1]",
+    "Q6. (?)    [1]",
+    "Q7. (?)    [1]",
+    "Q8. (?)    [1]",
+    "Q9. (?)    [1]",
+    "Q10. (?)    [1]",
+    "Q11. (?)    [1]",
+    "Q12. (?)    [1]",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "Q17. (?)    [1]",
+    "Q18. (?)    [1]",
+    "Q19. (?)    [1]",
+    "Q20. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q21. paath dekho   [2]",
+    "Q22. paath dekho   [2]",
+    "Q23. paath dekho   [2]",
+    "Q24. paath dekho   [2]",
+    "Q25. paath dekho   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q26. paath dekho   [3]",
+    "Q27. paath dekho   [3]",
+    "Q28. paath dekho   [3]",
+    "Q29. paath dekho   [3]",
+    "Q30. paath dekho   [3]",
+    "Q31. paath dekho   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q32. paath dekho   [5]",
+    "Q33. paath dekho   [5]",
+    "Q34. paath dekho   [5]",
+    "Q35. paath dekho   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q36. Aadhaar paath: Heron's Formula, Surface Area and Volume",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q37. Aadhaar paath: The Mathematics of Maybe: Introduction to Pro",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q38. Aadhaar paath: The World of Numbers",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ghar par pankha?",
+       "options": [
+        "rotation",
+        "translation",
+        "reflection"
+       ]
+      },
+      {
+       "q": "sqrt81?",
+       "options": [
+        "9",
+        "8",
+        "18"
+       ]
+      },
+      {
+       "q": "Quadrilateral ke konon ka jod?",
+       "options": [
+        "360",
+        "180",
+        "270"
+       ]
+      },
+      {
+       "q": "Origin ke nirdeshank?",
+       "options": [
+        "(0,0)",
+        "(1,1)",
+        "(0,1)"
+       ]
+      },
+      {
+       "q": "Sabse badi jya?",
+       "options": [
+        "vyas",
+        "trijya",
+        "chhap"
+       ]
+      },
+      {
+       "q": "12 cm x 5 cm aayat ka area?",
+       "options": [
+        "60",
+        "34",
+        "17"
+       ]
+      },
+      {
+       "q": "2x - 6 ka shunyak?",
+       "options": [
+        "3",
+        "-3",
+        "6"
+       ]
+      },
+      {
+       "q": "(x + 5)^2?",
+       "options": [
+        "x^2 + 10x + 25",
+        "x^2 + 25",
+        "x^2 + 5x + 25"
+       ]
+      },
+      {
+       "q": "Data 3, 5, 7, 9 ka mean?",
+       "options": [
+        "6",
+        "7",
+        "5"
+       ]
+      },
+      {
+       "q": "AP 2, 5, 8 ka d?",
+       "options": [
+        "3",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "q": "s ka sutra?",
+       "options": [
+        "(a+b+c)/2",
+        "a+b+c",
+        "abc/2"
+       ]
+      },
+      {
+       "q": "Ek sikka - P(tail)?",
+       "options": [
+        "1/2",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "q": "Vritt me vyas = ?",
+       "options": [
+        "2r",
+        "r",
+        "r/2"
+       ]
+      },
+      {
+       "q": "Tangent vritt ko kaise chhooti hai?",
+       "options": [
+        "ek bindu",
+        "do bindu",
+        "teen"
+       ]
+      },
+      {
+       "q": "Vritt ka kshetrafal?",
+       "options": [
+        "pi r^2",
+        "2 pi r",
+        "pi d"
+       ]
+      },
+      {
+       "q": "90° rotation kitne degrees?",
+       "options": [
+        "90",
+        "180",
+        "360"
+       ]
+      },
+      {
+       "q": "pi kaunsa?",
+       "options": [
+        "aparimey",
+        "parimey",
+        "poorn"
+       ]
+      },
+      {
+       "q": "0.333... kis roop me?",
+       "options": [
+        "1/3",
+        "3/10",
+        "33/100"
+       ]
+      },
+      {
+       "q": "2^5?",
+       "options": [
+        "32",
+        "10",
+        "25"
+       ]
+      },
+      {
+       "q": "sqrt ka ulta?",
+       "options": [
+        "varg",
+        "ghan",
+        "jod"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek samkon chaturbhuj ki kitni jal rekha?"
+      },
+      {
+       "q": "Ek aparimey sankhya likho."
+      },
+      {
+       "q": "Square aur rhombus me ek samanta likho."
+      },
+      {
+       "q": "(a, b) ka ordinate kaun?"
+      },
+      {
+       "q": "Vyas aur trijya ka sambandh likho."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (6 x 3 = 18 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek udaharan jal symmetry ka."
+      },
+      {
+       "q": "144 ka vargmul likho."
+      },
+      {
+       "q": "Parallelogram ke sammukh kon kaisa hota hai?"
+      },
+      {
+       "q": "(4, 0) kahan hai?"
+      },
+      {
+       "q": "Cyclic quadrilateral ke sammukh kon?"
+      },
+      {
+       "q": "Ring ka area ka sutra likho."
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (4 x 5 = 20 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Vritt ke 5 bhaag likho aur unka kaam batao."
+      },
+      {
+       "q": "Sidh karo ki sqrt3 aparimey hai (mantra ke saath)."
+      },
+      {
+       "q": "Square ko rectangle aur rhombus dono kyun kehte hain?"
+      },
+      {
+       "q": "Sidh karo ki (3, 4), (7, 4), (7, 8) ek samkon triangle banate hain."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: I am Up and Down, and Round and Round",
+       "passage": "Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai. Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Rozana: jhoola (up-down), pankha (round-round), pahiye (rotation) - sab yahi hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Translation ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: The World of Numbers",
+       "passage": "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey. HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"parimey\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: 3/4 ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Quadrilaterals and Their Properties",
+       "passage": "Quadrilateral ke char bhuja, char shirsh (vertices) aur char kon hote hain; konon ka jod 360 degree. Samantar chaturbhuj (parallelogram): sammukh bhujayein barabar aur samantar.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"quadrilateral\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: tiling, frame banana, nakshe me khet ka area nikaalna."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Parallelogram ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (?)    [1]",
+    "Q2. (?)    [1]",
+    "Q3. (?)    [1]",
+    "Q4. (?)    [1]",
+    "Q5. (?)    [1]",
+    "Q6. (?)    [1]",
+    "Q7. (?)    [1]",
+    "Q8. (?)    [1]",
+    "Q9. (?)    [1]",
+    "Q10. (?)    [1]",
+    "Q11. (?)    [1]",
+    "Q12. (?)    [1]",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "Q17. (?)    [1]",
+    "Q18. (?)    [1]",
+    "Q19. (?)    [1]",
+    "Q20. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q21. paath dekho   [2]",
+    "Q22. paath dekho   [2]",
+    "Q23. paath dekho   [2]",
+    "Q24. paath dekho   [2]",
+    "Q25. paath dekho   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q26. paath dekho   [3]",
+    "Q27. paath dekho   [3]",
+    "Q28. paath dekho   [3]",
+    "Q29. paath dekho   [3]",
+    "Q30. paath dekho   [3]",
+    "Q31. paath dekho   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q32. paath dekho   [5]",
+    "Q33. paath dekho   [5]",
+    "Q34. paath dekho   [5]",
+    "Q35. paath dekho   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q36. Aadhaar paath: I am Up and Down, and Round and Round",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q37. Aadhaar paath: The World of Numbers",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q38. Aadhaar paath: Quadrilaterals and Their Properties",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Orienting Yourself: The Use of Coordinates"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Nakshe par jagah dhoondhna - x, y aur quadrant.",
+    "Coordinate system me do akhsh (axes) hote hain - x-aksh (horizontal) aur y-aksh (vertical).",
+    "Har bindu do sankhyaon se likha jaata hai: (x, y) - pehle x (abscissa), phir y (ordinate).",
+    "Yaad rakho: coordinate, quadrant, abscissa, ordinate, origin"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Introduction to Linear Polynomials"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek ghaat wale bahupad - rekha aur shunyak.",
+    "Raikhiya bahupad (linear polynomial) ka roop: ax + b (a != 0) - ghaat 1.",
+    "Shunyak (zero) wo maan hai jahan bahupad 0 ho jaata hai: x = -b/a.",
+    "Yaad rakho: linear, polynomial, shunyak, slope, equation"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The World of Numbers"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sankhyaon ki duniya - aparimey, vargmul aur dashamlav.",
+    "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey.",
+    "HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike.",
+    "Yaad rakho: parimey, aparimey, vargmul, scientific notation"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Exploring Algebraic Identities"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sarvalikaran (identities) - hisaab ka shortcut.",
+    "Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai.",
+    "(a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2.",
+    "Yaad rakho: identity, vistar, gunankhandan, shortcut"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: I am Up and Down, and Round and Round"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chalna, mudna aur symmetric - transformations aur circles.",
+    "Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai.",
+    "Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna).",
+    "Yaad rakho: translation, reflection, rotation, symmetry, tangent"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Measuring Space: Perimeter and Area"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ghere ki lambai aur andar ki jagah.",
+    "Kshetrafal (area) matlab aakar ke andar ki jagah - square unit me.",
+    "Aayat ka area = l x b; parimap = 2(l + b).",
+    "Yaad rakho: parimap, kshetrafal, Heron, area, tiles"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Mathematics of Maybe: Introduction to Probability"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Probability (sambhavna) kisi ghatna ke hone ke chances batati hai.",
+    "Roop: P(E) = anukool parinaam / kul parinaam.",
+    "P(E) = 0 matlab asambhav, P(E) = 1 matlab nishchit.",
+    "Yaad rakho: probability, event, outcome, experiment"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Predicting What Comes Next: Sequences and Progressions"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Anukram (sequence) sankhyaon ki suchi hai jisme kram (order) ka matlab hota hai.",
+    "Samaan antar wali shreni = AP (arithmetic progression); jaise 3, 7, 11, 15 (d = 4).",
+    "AP ka nth pad: an = a + (n - 1)d.",
+    "Yaad rakho: sequence, AP, GP, Fibonacci, sum"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Quadrilaterals and Their Properties"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Char bhujaon wali band aakriti - quadrilateral aur uske khaas roop.",
+    "Quadrilateral ke char bhuja, char shirsh (vertices) aur char kon hote hain; konon ka jod 360 degree.",
+    "Samantar chaturbhuj (parallelogram): sammukh bhujayein barabar aur samantar.",
+    "Yaad rakho: quadrilateral, parallelogram, rhombus, trapezium, diagonal"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Circles: Chords, Arcs and Angles"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Vritt (circle) aur uske bhag - jya, chhap aur kon.",
+    "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r.",
+    "Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas (diameter) = 2r.",
+    "Yaad rakho: circle, radius, chord, arc, segment"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Heron's Formula, Surface Area and Volume"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Tribhuj ka area bina unchai, aur thos (solid) ka kshetrafal-volume.",
+    "Heron's formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap).",
+    "Formula tab kaam aata hai jab teen bhujayein malum ho aur unchai nahi.",
+    "Yaad rakho: Heron, ardh-parimap, aayatan, prishth, vakr prishth"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Statistics: Collect, Organise and Interpret"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Data ko samajhna - madhya, madhyak aur bahulak.",
+    "Aankde (data) ko table me lagana hi pratham kadam hai.",
+    "Madhya (mean) = sab observation ka jod / total sankhya.",
+    "Yaad rakho: mean, median, mode, range, histogram"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

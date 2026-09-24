@@ -1,0 +1,404 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 1,
+  "chapterTitle": "Some Basic Concepts of Chemistry",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Some Basic Concepts of Chemistry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Some Basic Concepts of Chemistry - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Rasayan vigyan (chemistry) padarth (matter) ke gun, banaavat aur badlav ka adhyayan hai."
+  },
+  {
+   "type": "p",
+   "text": "Padarth ke 3 avastha: thos, drav, gais; inhe bhaotik (physical) aur rasayanik (chemical) gun se pehchaan te hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dalton ka parmanu (atomic) ________: poore (whole) sankhya anupat me judte hain.",
+     "a": "siddhant"
+    },
+    {
+     "q": "Table dekhkar batao: Mole ka sutra kya hai?",
+     "a": "bhaar / mol bhaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Sarthak ankh (significant figures) aur rasayanik hisaab me unke niyam.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Tatv (element), yogik (compound) aur mishran (mixture) me farak - yogik nishchit anupat (fixed ratio) me judta hai."
+  },
+  {
+   "type": "p",
+   "text": "Dalton ka parmanu (atomic) siddhant: poore (whole) sankhya anupat me judte hain."
+  },
+  {
+   "type": "p",
+   "text": "Paramanu bhaar (atomic mass) carbon-12 ke 1/12 ke roop me napa jaata hai; amu me 1 u = 1.66 x 10^-24 g."
+  },
+  {
+   "type": "p",
+   "text": "Mol: 6.022 x 10^23 (Avogadro sankhya) kan (particles) ka samooh - mol bhaar (molar mass) g/mol me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Ekagrata (concentration): molarity (mol/L), molality (mol/kg), mole fraction aur mass percent.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Mol ganit: mole = diya gaya bhaar / mol bhaar = kan / Avogadro sankhya = aayatan/22.4 L (STP)."
+  },
+  {
+   "type": "p",
+   "text": "Pratishat (percentage) sanrachna: tatv ka bhaar / yogik ka mol bhaar x 100."
+  },
+  {
+   "type": "p",
+   "text": "Moolanupat (empirical) sutra - sabse saral anupat; anupatak (molecular) sutra - asli anupat (n x empirical)."
+  },
+  {
+   "type": "p",
+   "text": "Ekagrata (concentration): molarity (mol/L), molality (mol/kg), mole fraction aur mass percent."
+  },
+  {
+   "type": "p",
+   "text": "Sarthak ankh (significant figures) aur rasayanik hisaab me unke niyam."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Mole",
+     "bhaar / mol bhaar"
+    ],
+    [
+     "Mol bhaar",
+     "sum of atomic masses"
+    ],
+    [
+     "Molarity",
+     "mole solute / litre solution"
+    ],
+    [
+     "Molality",
+     "mole solute / kg solvent"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mol ka matlab kya hai?",
+    "Molarity aur molality me farak?",
+    "Empirical aur molecular sutra me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kitchen mole",
+   "text": "Ek chamach cheeni (sucrose, 342 g/mol) ka bhaar andaza karo aur mol nikaalo. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "some basic concepts of chemistry"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rasayan vigyan aur uski shakhaayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Padarth, uske gun aur unme hone wale parivartan ka adhyayan; organic (karbon), inorganic (khanij), physical (urja-taar), analytical aur biochemistry me baant.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Padarth ke gun: bhaurik aur rasayanik",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bhaurik gun: rang, gandh, galan-bindu (melting point), ghanatva - koi naya padarth nahi banta. Rasayanik gun: jalna, jang lagna - naya padarth banta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dravyaman aur uske maap",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sthir anupat (law of definite proportions) aur bahu-anupat (law of multiple proportions) - rasayanik sanyojan ke niyam; dalton ka parmanu siddhant.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Mol aur avogadro sankhya",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "1 mol = 6.022 x 10^23 kank = kank ke dravyaman (gram) ke barabar; molar mass = gram/mol; isse kank-kank ka pul banta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Molarity, molality aur mole fraction",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Molarity = mol/litre (taapman se badalti hai), molality = mol/kg solvent (nahi badalti), mole fraction = mol / kul mol (total moles) - teenon sadhan (concentration) ke maap.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Stoichiometry aur seemant abhikarmak",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Santulit samikaran se mol-anupat nikalo; jo padarth pehle khatam ho woh seemant abhikarmak (limiting reagent), usse utpad (product) tay hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Prashatik (percentage) yield aur sanyojan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Prashatik yield = (vaastavik utpad/theoretical utpad) x 100; moolak (empirical) sutra se anvik (molecular) sutra: n = molar mass / empirical mass.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Rasayan vigyan aur uski shakhaayein, Padarth ke gun: bhaurik aur rasayanik, Dravyaman aur uske maap, Mol aur avogadro sankhya, Molarity, molality aur mole fraction, Stoichiometry aur seemant abhikarmak - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Avogadro sankhya?",
+       "options": [
+        "6.022 x 10^23",
+        "3.14 x 10^23",
+        "9.8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mol bhaar ka unit?",
+       "options": [
+        "g/mol",
+        "g/L",
+        "mol"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "STP par 1 mol gais ka aayatan?",
+       "options": [
+        "22.4 L",
+        "11.2 L",
+        "1 L"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Molarity ka unit?",
+       "options": [
+        "mol/L",
+        "mol/kg",
+        "g/mol"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pani ka mol bhaar?",
+       "options": [
+        "18 g/mol",
+        "16",
+        "2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Rasayan vigyan (chemistry) padarth (matter) ke gun, banaavat aur badlav ka adhyayan hai.\nKaaran (R): Sarthak ankh (significant figures) aur rasayanik hisaab me unke niyam.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Padarth ke 3 avastha: thos, drav, gais; inhe bhaotik (physical) aur rasayanik (chemical) gun se pehchaan te hain.\nKaaran (R): Ekagrata (concentration): molarity (mol/L), molality (mol/kg), mole fraction aur mass percent.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Tatv (element), yogik (compound) aur mishran (mixture) me farak - yogik nishchit anupat (fixed ratio) me judta hai.\nKaaran (R): Dalton ka parmanu (atomic) siddhant: poore (whole) sankhya anupat me judte hain.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Tatv aur yogik me farak likho.",
+       "a": "Tatv ek prakar ka paramanu; yogik do ya adhik tatv nishchit anupat me."
+      },
+      {
+       "q": "Empirical sutra kya hai?",
+       "a": "Sabse saral poorn sankhya anupat."
+      },
+      {
+       "q": "Dalton ka siddhant likho.",
+       "a": "Padarth chhote avibhajya kanon se bana hai."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "18 g paani me kitne mol aur kitne anu hote hain?",
+       "a": "1 mol = 6.022 x 10^23 anu."
+      },
+      {
+       "q": "Ek yogik me C 40%, H 6.7%, O 53.3% hai - empirical sutra nikaalo.",
+       "a": "Mole anupat 1:2:1 -> CH2O."
+      },
+      {
+       "q": "Molarity ka sutra likho aur 0.5 mol NaCl ko 250 mL me ghoulne par molarity nikaalo.",
+       "a": "M = 0.5/0.25 = 2 M."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Some Basic Concepts of Chemistry",
+       "passage": "Rasayan vigyan (chemistry) padarth (matter) ke gun, banaavat aur badlav ka adhyayan hai. Padarth ke 3 avastha: thos, drav, gais; inhe bhaotik (physical) aur rasayanik (chemical) gun se pehchaan te hain.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Ekagrata (concentration): molarity (mol/L), molality (mol/kg), mole fraction aur mass perc",
+         "a": "Ekagrata (concentration): molarity (mol/L), molality (mol/kg), mole fraction aur mass percent."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Mole ke liye kya diya gaya hai?",
+         "a": "bhaar / mol bhaar"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Rasayan vigyan ke 4 upyog likho (dawa, kheti, plastic, saaf paani).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: mole, molarity aur empirical sutra ke numerical - Class 11 ka aadhar."
+  }
+ ]
+}

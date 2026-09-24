@@ -1,0 +1,170 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 1,
+  "chapterTitle": "Sangachchhadhvam Samvadadhvam (Ekta)",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Sangachchhadhvam Samvadadhvam (Ekta)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sangachchhadhvam Samvadadhvam (Ekta) - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Sangachchhadhvam samvadadhvam\" - saath chalo, saath bolo."
+  },
+  {
+   "type": "p",
+   "text": "Ekta (unity) me shakti hai."
+  },
+  {
+   "type": "p",
+   "text": "Ved ka sandesh - milkar kaam karo."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - sangachchhadhvam (saath chalo), samvadadhvam (saath bolo)."
+  },
+  {
+   "type": "p",
+   "text": "Sangathan se badi safalta milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: ekta, sahyog aur sandesh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "sangachchhadhvam",
+     "saath chalo"
+    ],
+    [
+     "samvadadhvam",
+     "saath bolo"
+    ],
+    [
+     "ekata",
+     "ekta"
+    ],
+    [
+     "sahyogah",
+     "sahyog"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Sangachchhadhvam\" ka arth?",
+    "Ekta se kya milta hai?",
+    "Ved ka sandesh kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Team slogan",
+   "text": "Team ke liye ek Sanskrit slogan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sangachchhadhvam",
+    "samvadadhvam",
+    "ekata",
+    "sahyogah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "sangachchhadhvam ka matlab kya hai?",
+       "options": [
+        "sangachchhadhvam - saath chalo",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Sangachchhadhvam samvadadhvam\" - saath chalo, saath bolo. Ekta (unity) me shakti hai."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Sangachchhadhvam samvadadhvam\" - saath chalo, saath bolo. Ekta (unity) me shakti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: \"Sangachchhadhvam samvadadhvam\" - saath chalo, saath bolo. Ekta (unity) me shakti hai."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Sangachchhadhvam samvadadhvam\" - saath chalo, saath bolo. Ekta (unity) me shakti hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: mantra lay me bolo - yaad karna aasan hoga."
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 16,
+  "chapterTitle": "Rhyme: Machhli Jal ki Rani",
+  "level": "primary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Rhyme: Machhli Jal ki Rani",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rhyme: Machhli Jal ki Rani (Rhymes) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "\"Machhli jal ki rani hai\" - machhli ke bare me rhyme."
+  },
+  {
+   "type": "p",
+   "text": "Machhli paani me rehti hai."
+  },
+  {
+   "type": "p",
+   "text": "Jeevan bina paani machhli nahi reh sakti."
+  },
+  {
+   "type": "p",
+   "text": "Rhyme me ghumne-phirne ka zikr."
+  },
+  {
+   "type": "p",
+   "text": "Paani bachao - ye sandesh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Machhli",
+     "fish"
+    ],
+    [
+     "Jal",
+     "water"
+    ],
+    [
+     "Rani",
+     "queen"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Machhli kahan rehti hai?",
+    "Paani ke bina kya hoga?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fish drawing",
+   "text": "Machhli ka chitr banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "machhli",
+    "jal",
+    "raani",
+    "paani"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rhyme: Machhli Jal ki Rani ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "\"Machhli jal ki rani hai\" - machhli ke bare me rhyme",
+        "Ye baat paath me nahi aati",
+        "Iska Rhyme: Machhli Jal ki Rani se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rhyme: Machhli Jal ki Rani ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Machhli paani me rehti hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Rhyme: Machhli Jal ki Rani ke bare me ek line likho.",
+       "a": "\"Machhli jal ki rani hai\" - machhli ke bare me rhyme"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: machhli"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Rhyme: Machhli Jal ki Rani par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

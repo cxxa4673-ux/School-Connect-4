@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "chapterNo": 2,
+  "chapterTitle": "Oceans and Continents",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Oceans and Continents",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Prithvi ka 71% hissa paani - 5 mahasagar aur 7 mahadesh!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Saat mahadesh: Asia, Africa, North America, South America, ________, Europe, Australia.",
+     "a": "Antarctica"
+    },
+    {
+     "q": "Table dekhkar batao: Pacific ka khaas baat kya hai?",
+     "a": "sabse bada aur gehra"
+    },
+    {
+     "q": "Sahi ya galat batao: Samundar ka paani khara hota hai kyunki usme namak ghula hua hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ki satah ke 3 hisse paani (mahasagar) aur 1 hissa zameen (mahadesh) hain."
+  },
+  {
+   "type": "p",
+   "text": "Saat mahadesh: Asia, Africa, North America, South America, Antarctica, Europe, Australia."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pacific sabse bada aur gehla ________ hai.",
+     "a": "mahasagar"
+    },
+    {
+     "q": "Sahi ya galat batao: Marina Trench sabse gehri jagah hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Paanch mahasagar: Pacific, Atlantic, Indian, Southern (Antarctic), Arctic."
+  },
+  {
+   "type": "p",
+   "text": "Pacific sabse bada aur gehla mahasagar hai. Marina Trench sabse gehri jagah hai."
+  },
+  {
+   "type": "p",
+   "text": "Samundar ka paani khara hota hai kyunki usme namak ghula hua hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mahasagar",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Pacific",
+     "sabse bada aur gehra"
+    ],
+    [
+     "Atlantic",
+     "vyapaar ke liye mashhoor"
+    ],
+    [
+     "Indian",
+     "Bharat ke naam par"
+    ],
+    [
+     "Arctic",
+     "sabse thanda"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kitne mahasagar hain?",
+    "Sabse bada mahasagar kaun sa hai?",
+    "Samundar ka paani khara kyun hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Continents map",
+   "text": "Duniya ke naksha par 7 mahadesh aur 5 mahasagar dhoondo aur unke naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mahasagar (ocean)",
+    "mahadesh (continent)",
+    "khara (salty)",
+    "theela (shallow)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse bada mahasagar?",
+       "options": [
+        "Pacific",
+        "Atlantic",
+        "Indian"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat ke naam par kaun sa mahasagar?",
+       "options": [
+        "Indian",
+        "Arctic",
+        "Atlantic"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prithvi ka kitna hissa paani hai?",
+       "options": [
+        "71%",
+        "29%",
+        "50%"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Saat mahadesh ke naam likho.",
+       "a": "Asia, Africa, NA, SA, Antarctica, Europe, Australia."
+      },
+      {
+       "q": "Samundar ka paani khara kyun hai?",
+       "a": "Usme namak aur khanij ghule hue hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek mahasagar ke baare me 4 line likho - size, khaas baat, kis mahadesh ke paas.",
+       "a": "Apne shabdon me likho: Prithvi ki satah ke 3 hisse paani (mahasagar) aur 1 hissa zameen (mahadesh) hain. Saat mahadesh: Asia, Africa, North America, South America, Antarctica, Europe, Australia."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Dharti ka zyada hissa paani hai - phir bhi peene layak paani kam hai."
+  }
+ ]
+}

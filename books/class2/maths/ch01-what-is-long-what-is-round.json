@@ -1,0 +1,179 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "What is Long, What is Round?",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "What is Long, What is Round?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gend gol hai, wo luddhakti hai. Pencil lambi hai, wo luddhakti nahi. Chalo dekhein kaun si cheezein luddhakti hain aur kaun si nahi."
+  },
+  {
+   "type": "p",
+   "text": "Gol cheezein luddhakti hain kyunki unka koi kona nahi hota. Jis cheez me kona hota hai, wo ruk jaati hai - jaise kitaab, box, carrom board."
+  },
+  {
+   "type": "objects",
+   "shape": "ball",
+   "count": 6,
+   "caption": "Ye gend gol hain - dhakka do to ludhakti hain."
+  },
+  {
+   "type": "h2",
+   "text": "1. Luddhakne wali cheezein"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Luddhakti hain: gend, sikka, thali, roti, orange, bangle.",
+    "Nahi luddhakti: kitaab, pencil, box, brick, mobile.",
+    "Kone wali cheezein rukti hain, gol cheezein chalti rehti hain."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Shape",
+    "Luddhakti hai?"
+   ],
+   "rows": [
+    [
+     "Gend",
+     "gol",
+     "haan"
+    ],
+    [
+     "Kitaab",
+     "rectangle",
+     "nahi"
+    ],
+    [
+     "Bangle",
+     "gol",
+     "haan"
+    ],
+    [
+     "Brick",
+     "rectangle",
+     "nahi"
+    ]
+   ],
+   "widths": [
+    150,
+    150,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare ghar me teen gol cheezein batao jo ludhakti hain.",
+    "Ek cheez batao jo ludhakne ke baad ruk jaati hai - kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ludhako aur dekho",
+   "text": "Ek gend aur ek kitaab ko mez par dhakka do. Kaun zyada door gaya? Kaun ruk gaya? Likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gol (round)",
+    "luddhakna (roll)",
+    "kona (corner)",
+    "lamba (long)",
+    "chhota (short)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Gend ka shape kya hai?",
+       "options": [
+        "gol",
+        "chaura",
+        "teen kona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun si cheez luddhak sakti hai?",
+       "options": [
+        "thali",
+        "kitaab",
+        "box"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Brick luddhakti hai?",
+       "options": [
+        "haan",
+        "nahi",
+        "kabhi kabhi"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Gol cheezein kyun luddhakti hain?",
+       "a": "Kyunki unka koi kona nahi hota."
+      },
+      {
+       "q": "Do kone wali cheezein batao.",
+       "a": "Kitaab aur box."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Gend aur kitaab me farak likho.",
+       "a": "Gend gol hai isliye luddhakti hai; kitaab ke kone hain isliye ruk jaati hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar ki 5 cheezein gino jo luddhak sakti hain.",
+       "a": "Jaise: sikka, bangle, orange, thali, bottle ka dhakkan."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kona wali cheez rukti hai, gol cheez ludhakti hai."
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "The Scholar's Mother Tongue",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "The Scholar's Mother Tongue",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Panditji bade shabd bolte the - par chor unki hi bhasha me baat kar raha tha!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A ________ was proud of his Sanskrit.",
+     "a": "scholar"
+    },
+    {
+     "q": "Sahi ya galat batao: Next day he told his students, \"Learn many languages, but never forget your mother tongue.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "A scholar was proud of his Sanskrit. He used big words for everything."
+  },
+  {
+   "type": "p",
+   "text": "One night a thief came into his house. The scholar shouted in Sanskrit, \"Who are you?\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ tried other big words - still nothing.",
+     "a": "scholar"
+    },
+    {
+     "q": "Sahi ya galat batao: The scholar understood that simple sentence at once.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The thief did not understand. The scholar tried other big words - still nothing."
+  },
+  {
+   "type": "p",
+   "text": "Then the thief's friend outside called in the local language, \"Come out quickly!\""
+  },
+  {
+   "type": "p",
+   "text": "The scholar understood that simple sentence at once."
+  },
+  {
+   "type": "p",
+   "text": "Next day he told his students, \"Learn many languages, but never forget your mother tongue.\""
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Scholar kis bhasha me baat karte the?",
+    "Chor unki baat kyun nahi samjha?",
+    "Unhone bachchon ko kya sikhaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mother tongue",
+   "text": "Apni matra bhasha ke 5 muhavare ya kahavatein likho aur unka matlab batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "scholar",
+    "mother tongue",
+    "language",
+    "understand"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The scholar spoke in ___",
+       "options": [
+        "Sanskrit",
+        "English",
+        "Tamil"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who understood the friend's call?",
+       "options": [
+        "the scholar",
+        "the thief",
+        "nobody"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We should never forget our ___",
+       "options": [
+        "mother tongue",
+        "shoes",
+        "homework"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Why could the thief not understand the scholar?",
+       "a": "He used difficult Sanskrit words."
+      },
+      {
+       "q": "What is the message?",
+       "a": "Love your mother tongue and learn other languages too."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write 4 lines on why your mother tongue is special to you.",
+       "a": "Apne shabdon me likho: A scholar was proud of his Sanskrit. He used big words for everything. One night a thief came into his house. The scholar shouted in Sanskrit, \"Who are you?\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Matra bhasha apni hoti hai - usme garv karo."
+  }
+ ]
+}

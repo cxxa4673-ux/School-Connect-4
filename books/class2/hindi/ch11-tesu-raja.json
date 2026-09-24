@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 11,
+  "chapterTitle": "Tesu Raja Beech Bazar (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Tesu Raja Beech Bazar (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Tesu Raja Beech Bazar (Kavita) - kavita | padho, samjho aur maza karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me log khush hote hain.",
+     "a": "Tyohaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: tyohaar, rang aur sanskriti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Tesu (palash flower) raja bazaar me - rangon ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Tesu ke phool se rang (colour) banta hai - holi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Tesu (palash flower) ________ bazaar me - rangon ka mel.",
+     "a": "raja"
+    },
+    {
+     "q": "Sahi ya galat batao: Bazaar (market) ki bheed aur mithaai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bazaar (market) ki bheed aur mithaai."
+  },
+  {
+   "type": "p",
+   "text": "Tyohaar me log khush hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: tyohaar, rang aur sanskriti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Tesu",
+     "palash flower"
+    ],
+    [
+     "Bazaar",
+     "market"
+    ],
+    [
+     "Rang",
+     "colour"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tesu kya hai?",
+    "Tesu se kya banta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Festival card",
+   "text": "Ek tyohaar ka card banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tesu",
+    "raja",
+    "bazaar",
+    "rang"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tesu ka phool kis rang ka?",
+       "options": [
+        "laal",
+        "neela",
+        "kala"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tesu se kya banta hai?",
+       "options": [
+        "rang",
+        "kapda",
+        "khaana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Tyohaar ke naam likho.",
+       "a": "Holi, Diwali, Id, Christmas."
+      },
+      {
+       "q": "Rangon ke 3 naam likho.",
+       "a": "Laal, peela, hara."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kavita ka saar 3 line me likho.",
+       "a": "Saar: Tesu (palash flower) raja bazaar me - rangon ka mel. Tesu ke phool se rang (colour) banta hai - holi."
+      },
+      {
+       "q": "Apne pasandida tyohaar par 4 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek tyohaar ka chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: tyohaar aur unke mahine yaad karo."
+  }
+ ]
+}

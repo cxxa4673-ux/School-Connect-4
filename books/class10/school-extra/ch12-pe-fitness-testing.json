@@ -1,0 +1,237 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 12,
+  "chapterTitle": "Health & PE: Fitness Testing and Training Plan",
+  "level": "secondary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Health & PE: Fitness Testing and Training Plan",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Health & PE: Fitness Testing and Training Plan (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Fitness test - push-up, sit-up, shuttle run, sit and reach."
+  },
+  {
+   "type": "p",
+   "text": "Test se kamzori pata chalti hai."
+  },
+  {
+   "type": "p",
+   "text": "Training plan - frequency, intensity, time, type (FITT)."
+  },
+  {
+   "type": "p",
+   "text": "Progressive overload aur recovery."
+  },
+  {
+   "type": "p",
+   "text": "Record rakho - sudhaar dikhega."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Test",
+    "Naapti"
+   ],
+   "rows": [
+    [
+     "Push-up",
+     "strength"
+    ],
+    [
+     "Shuttle run",
+     "speed"
+    ],
+    [
+     "Sit and reach",
+     "flexibility"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "FITT ka matlab?",
+    "Recovery kyun zaroori?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fitness card",
+   "text": "Apne 5 fitness test ke score likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "fitt",
+    "overload",
+    "recovery",
+    "shuttle run"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Health & PE: Fitness Testing and Training Plan ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Fitness test - push-up, sit-up, shuttle run, sit and reach",
+        "Ye baat paath me nahi aati",
+        "Iska Health & PE: Fitness Testing and Training Plan se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Health & PE: Fitness Testing and Training Plan ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Test se kamzori pata chalti hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Fitness test - push-up, sit-up, shuttle run, sit and reach.\nKaaran (R): Progressive overload aur recovery.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Progressive overload aur recovery.\nKaaran (R): Fitness test - push-up, sit-up, shuttle run, sit and reach.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Test se kamzori pata chalti hai.\nKaaran (R): Training plan - frequency, intensity, time, type (FITT).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Health & PE: Fitness Testing and Training Plan ke bare me ek line likho.",
+       "a": "Fitness test - push-up, sit-up, shuttle run, sit and reach"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: fitt"
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Health & PE: Fitness Testing and Training Plan par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Health & PE: Fitness Testing and Training Plan",
+       "passage": "Fitness test - push-up, sit-up, shuttle run, sit and reach. Test se kamzori pata chalti hai.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"shuttle run\" shabd ka arth apne shabdon me likho.",
+         "a": "Fitness test - push-up, sit-up, shuttle run, sit and reach."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Progressive overload aur recovery.",
+         "a": "Progressive overload aur recovery."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Push-up ke liye kya diya gaya hai?",
+         "a": "strength"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

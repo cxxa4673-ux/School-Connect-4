@@ -1,0 +1,903 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Biology",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "tagline": "Class 12 Biology - NCERT base par apni writing, diagrams aur board pattern answers",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khand",
+    "Prashn ka prakar",
+    "Sankhya",
+    "Ank (pratyek)",
+    "Kul ank"
+   ],
+   "rows": [
+    [
+     "A",
+     "Bahuvikalpiya prashn (MCQ)",
+     "16",
+     "1",
+     "16"
+    ],
+    [
+     "B",
+     "Ati laghu uttariya",
+     "5",
+     "2",
+     "10"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Strotaadharit (case-based) prashn",
+     "2",
+     "4",
+     "8"
+    ],
+    [
+     "E",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "",
+     "Kul",
+     "33",
+     "",
+     "70"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 70 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 70. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Logistic vriddhi ka graph?",
+       "options": [
+        "S-akar",
+        "J-akar",
+        "line"
+       ]
+      },
+      {
+       "q": "Condom kya rokta hai?",
+       "options": [
+        "garbhdharan",
+        "hormone",
+        "doodh"
+       ]
+      },
+      {
+       "q": "Energy ka pravah?",
+       "options": [
+        "ek disha",
+        "do disha",
+        "chakra"
+       ]
+      },
+      {
+       "q": "Malaria kis se?",
+       "options": [
+        "Plasmodium",
+        "virus",
+        "fungus"
+       ]
+      },
+      {
+       "q": "Sperm kahan banta hai?",
+       "options": [
+        "testes",
+        "ovary",
+        "uterus"
+       ]
+      },
+      {
+       "q": "Base pairing me A ke saath?",
+       "options": [
+        "T",
+        "G",
+        "C"
+       ]
+      },
+      {
+       "q": "Hotspots kitne?",
+       "options": [
+        "34",
+        "20",
+        "50"
+       ]
+      },
+      {
+       "q": "Male ang?",
+       "options": [
+        "stamen",
+        "pistil",
+        "sepal"
+       ]
+      },
+      {
+       "q": "Dahi me?",
+       "options": [
+        "Lactobacillus",
+        "Yeast",
+        "Virus"
+       ]
+      },
+      {
+       "q": "Natural selection kis ne diya?",
+       "options": [
+        "Darwin",
+        "Lamarck",
+        "Mendel"
+       ]
+      },
+      {
+       "q": "DNA kaatne wala enzyme?",
+       "options": [
+        "restriction",
+        "ligase",
+        "polymerase"
+       ]
+      },
+      {
+       "q": "Monohybrid anupat?",
+       "options": [
+        "3:1",
+        "1:1",
+        "9:3:3:1"
+       ]
+      },
+      {
+       "q": "Bt cotton me?",
+       "options": [
+        "Bt toxin gene",
+        "vitamin",
+        "hormone"
+       ]
+      },
+      {
+       "q": "Mutualism ka udaharan?",
+       "options": [
+        "lichen",
+        "ghas aur bakri",
+        "amla aur keeda"
+       ]
+      },
+      {
+       "q": "Parasitism ka udaharan?",
+       "options": [
+        "cuscuta",
+        "lichen",
+        "mycorrhiza"
+       ]
+      },
+      {
+       "q": "Population ghanatva ka matlab?",
+       "options": [
+        "per area jeev",
+        "total jeev",
+        "weight"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Habitat aur niche me farak."
+      },
+      {
+       "q": "Reproductive health kya hai?"
+      },
+      {
+       "q": "Food chain aur food web me farak."
+      },
+      {
+       "q": "Antibody kya hai?"
+      },
+      {
+       "q": "Menstrual cycle kya batata hai?"
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Commensalism ka udaharan."
+      },
+      {
+       "q": "Surrogacy kya hai?"
+      },
+      {
+       "q": "Nutrient cycle kya hai?"
+      },
+      {
+       "q": "Innate immunity kya hai?"
+      },
+      {
+       "q": "Zygote aur embryo me farak."
+      },
+      {
+       "q": "Transcription kya hai?"
+      },
+      {
+       "q": "Species-area sambandh likho."
+      }
+     ]
+    },
+    {
+     "name": "D. Strotaadharit (case-based) prashn (2 x 4 = 8 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Organisms and Populations",
+       "passage": "Jeev ka anukulan (adaptation) - registan, pahad, samudra me. Jansankhya (population) - ek jagah ek hi jaati ke jeev.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Jeev aur paryavaran - niche aur habitat me farak."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Mutualism ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Reproductive Health",
+       "passage": "Prajanan swasthya - shaaririk, mansik aur samajik swasthya. Jansankhya vriddhi (population growth) - vishv me sabse bada mudda.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Ling bhed-bhav (gender issue) aur samajik jaagrukta."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Condom ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "E. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Logistic vriddhi ka samikaran likho aur samjhao."
+      },
+      {
+       "q": "Family planning ke 4 tarike likho aur samjhao."
+      },
+      {
+       "q": "Energy piramid aur number piramid me farak likho."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (?)    [1]",
+    "Q2. (?)    [1]",
+    "Q3. (?)    [1]",
+    "Q4. (?)    [1]",
+    "Q5. (?)    [1]",
+    "Q6. (?)    [1]",
+    "Q7. (?)    [1]",
+    "Q8. (?)    [1]",
+    "Q9. (?)    [1]",
+    "Q10. (?)    [1]",
+    "Q11. (?)    [1]",
+    "Q12. (?)    [1]",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q17. paath dekho   [2]",
+    "Q18. paath dekho   [2]",
+    "Q19. paath dekho   [2]",
+    "Q20. paath dekho   [2]",
+    "Q21. paath dekho   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q22. paath dekho   [3]",
+    "Q23. paath dekho   [3]",
+    "Q24. paath dekho   [3]",
+    "Q25. paath dekho   [3]",
+    "Q26. paath dekho   [3]",
+    "Q27. paath dekho   [3]",
+    "Q28. paath dekho   [3]",
+    "",
+    "D. Strotaadharit (case-based) prashn",
+    "Q29. Aadhaar paath: Organisms and Populations",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q30. Aadhaar paath: Reproductive Health",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "",
+    "E. Deergh uttariya",
+    "Q31. paath dekho   [5]",
+    "Q32. paath dekho   [5]",
+    "Q33. paath dekho   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 70. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Base pairing me A ke saath?",
+       "options": [
+        "T",
+        "G",
+        "C"
+       ]
+      },
+      {
+       "q": "Condom kya rokta hai?",
+       "options": [
+        "garbhdharan",
+        "hormone",
+        "doodh"
+       ]
+      },
+      {
+       "q": "DNA kaatne wala enzyme?",
+       "options": [
+        "restriction",
+        "ligase",
+        "polymerase"
+       ]
+      },
+      {
+       "q": "Male ang?",
+       "options": [
+        "stamen",
+        "pistil",
+        "sepal"
+       ]
+      },
+      {
+       "q": "Bt cotton me?",
+       "options": [
+        "Bt toxin gene",
+        "vitamin",
+        "hormone"
+       ]
+      },
+      {
+       "q": "Natural selection kis ne diya?",
+       "options": [
+        "Darwin",
+        "Lamarck",
+        "Mendel"
+       ]
+      },
+      {
+       "q": "Sperm kahan banta hai?",
+       "options": [
+        "testes",
+        "ovary",
+        "uterus"
+       ]
+      },
+      {
+       "q": "Monohybrid anupat?",
+       "options": [
+        "3:1",
+        "1:1",
+        "9:3:3:1"
+       ]
+      },
+      {
+       "q": "Energy ka pravah?",
+       "options": [
+        "ek disha",
+        "do disha",
+        "chakra"
+       ]
+      },
+      {
+       "q": "Dahi me?",
+       "options": [
+        "Lactobacillus",
+        "Yeast",
+        "Virus"
+       ]
+      },
+      {
+       "q": "Logistic vriddhi ka graph?",
+       "options": [
+        "S-akar",
+        "J-akar",
+        "line"
+       ]
+      },
+      {
+       "q": "Malaria kis se?",
+       "options": [
+        "Plasmodium",
+        "virus",
+        "fungus"
+       ]
+      },
+      {
+       "q": "Hotspots kitne?",
+       "options": [
+        "34",
+        "20",
+        "50"
+       ]
+      },
+      {
+       "q": "DNA replication kaisi?",
+       "options": [
+        "semi-conservative",
+        "conservative",
+        "random"
+       ]
+      },
+      {
+       "q": "Start codon?",
+       "options": [
+        "AUG",
+        "UAA",
+        "GUA"
+       ]
+      },
+      {
+       "q": "Codon me kitne base?",
+       "options": [
+        "3",
+        "2",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Transcription kya hai?"
+      },
+      {
+       "q": "Reproductive health kya hai?"
+      },
+      {
+       "q": "Ligase ka kaam likho."
+      },
+      {
+       "q": "Paragann ka matlab likho."
+      },
+      {
+       "q": "GM fasal kya hai?"
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "lac operon ka kaam."
+      },
+      {
+       "q": "Surrogacy kya hai?"
+      },
+      {
+       "q": "Palindromic sequence kya hai?"
+      },
+      {
+       "q": "Beej ka bhag likho."
+      },
+      {
+       "q": "Transgenic jaanvar ka udaharan."
+      },
+      {
+       "q": "Fossil kya batate hain?"
+      },
+      {
+       "q": "Menstrual cycle kya batata hai?"
+      }
+     ]
+    },
+    {
+     "name": "D. Strotaadharit (case-based) prashn (2 x 4 = 8 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Molecular Basis of Inheritance",
+       "passage": "Anuvanshikta ka aadhar DNA; DNA ek polymer - nucleotide se banta. DNA ka dhanch (Watson-Crick): double helix, antiparallel, base pairing A-T aur G-C.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gene regulation - lac operon ka udaharan."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Replication ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Reproductive Health",
+       "passage": "Prajanan swasthya - shaaririk, mansik aur samajik swasthya. Jansankhya vriddhi (population growth) - vishv me sabse bada mudda.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Ling bhed-bhav (gender issue) aur samajik jaagrukta."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Condom ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "E. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Central dogma likho aur samjhao."
+      },
+      {
+       "q": "Family planning ke 4 tarike likho aur samjhao."
+      },
+      {
+       "q": "rDNA technology ke 3 mukhya kadam likho."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (?)    [1]",
+    "Q2. (?)    [1]",
+    "Q3. (?)    [1]",
+    "Q4. (?)    [1]",
+    "Q5. (?)    [1]",
+    "Q6. (?)    [1]",
+    "Q7. (?)    [1]",
+    "Q8. (?)    [1]",
+    "Q9. (?)    [1]",
+    "Q10. (?)    [1]",
+    "Q11. (?)    [1]",
+    "Q12. (?)    [1]",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q17. paath dekho   [2]",
+    "Q18. paath dekho   [2]",
+    "Q19. paath dekho   [2]",
+    "Q20. paath dekho   [2]",
+    "Q21. paath dekho   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q22. paath dekho   [3]",
+    "Q23. paath dekho   [3]",
+    "Q24. paath dekho   [3]",
+    "Q25. paath dekho   [3]",
+    "Q26. paath dekho   [3]",
+    "Q27. paath dekho   [3]",
+    "Q28. paath dekho   [3]",
+    "",
+    "D. Strotaadharit (case-based) prashn",
+    "Q29. Aadhaar paath: Molecular Basis of Inheritance",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q30. Aadhaar paath: Reproductive Health",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "",
+    "E. Deergh uttariya",
+    "Q31. paath dekho   [5]",
+    "Q32. paath dekho   [5]",
+    "Q33. paath dekho   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Sexual Reproduction in Flowering Plants"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sexual Reproduction in Flowering Plants - board pattern: concept + diagram + short answer.",
+    "Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium.",
+    "Purush (male) bhag: pumnishch (stamen) - paragkosh (anther) aur dandi.",
+    "Yaad rakho: sexual reproduction in flowering plants"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Human Reproduction"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Human Reproduction - board pattern: concept + diagram + short answer.",
+    "Manav prajanan - ling (sexual) vidhi se.",
+    "Purush prajanan tantra: vrishan (testes), epiditymis, vas deferens, shukra-granthi.",
+    "Yaad rakho: human reproduction"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Reproductive Health"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Reproductive Health - board pattern: concept + diagram + short answer.",
+    "Prajanan swasthya - shaaririk, mansik aur samajik swasthya.",
+    "Jansankhya vriddhi (population growth) - vishv me sabse bada mudda.",
+    "Yaad rakho: reproductive health"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Principles of Inheritance and Variation"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Principles of Inheritance and Variation - board pattern: concept + diagram + short answer.",
+    "Aanuvanshikta (inheritance) - gun (trait) ek peedhi se doosri me.",
+    "Mendel ke niyam: prabhavita (dominance), viyojan (segregation), swatantra apvyanjan (independent assortment).",
+    "Yaad rakho: principles of inheritance and variation"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Molecular Basis of Inheritance"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Molecular Basis of Inheritance - board pattern: concept + diagram + short answer.",
+    "Anuvanshikta ka aadhar DNA; DNA ek polymer - nucleotide se banta.",
+    "DNA ka dhanch (Watson-Crick): double helix, antiparallel, base pairing A-T aur G-C.",
+    "Yaad rakho: molecular basis of inheritance"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Evolution"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Evolution - board pattern: concept + diagram + short answer.",
+    "Vikasvad (evolution) - jeevon me samay ke saath badlav.",
+    "Charles Darwin - prakrutik vran (natural selection) ka siddhant; HMS Beagle ki yatra.",
+    "Yaad rakho: evolution"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Human Health and Disease"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Human Health and Disease - board pattern: concept + diagram + short answer.",
+    "Swasthya - shaaririk aur mansik santulan.",
+    "Rog ke prakar: sankramak (infectious) aur asankramak.",
+    "Yaad rakho: human health and disease"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Microbes in Human Welfare"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Microbes in Human Welfare - board pattern: concept + diagram + short answer.",
+    "Sukshmjeev (microbes) - dhoomrapaan (invisible) par bahut upyogi.",
+    "Ghar me: dahi, achaar, idli, dosa, cheese, bread - microbes se.",
+    "Yaad rakho: microbes in human welfare"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Biotechnology: Principles and Processes"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Biotechnology: Principles and Processes - board pattern: concept + diagram + short answer.",
+    "Jaiv praudyogiki (biotechnology) - jeevon se upyogi cheez banana.",
+    "Do mukhya tarike: traditional (fermentation) aur modern (rDNA).",
+    "Yaad rakho: biotechnology: principles and processes"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Biotechnology and its Applications"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Biotechnology and its Applications - board pattern: concept + diagram + short answer.",
+    "Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal.",
+    "Bt toxin - Bacillus thuringiensis se; keede ko maarta hai.",
+    "Yaad rakho: biotechnology and its applications"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Organisms and Populations"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Organisms and Populations - board pattern: concept + diagram + short answer.",
+    "Jeev ka anukulan (adaptation) - registan, pahad, samudra me.",
+    "Jansankhya (population) - ek jagah ek hi jaati ke jeev.",
+    "Yaad rakho: organisms and populations"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Ecosystem"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ecosystem - board pattern: concept + diagram + short answer.",
+    "Components: abhiotic (hawa, paani, mitti) aur biotic (paudhe, jaanvar, microbes).",
+    "Kharja (energy) ka pravah - sooraj se shuru, ek disha me.",
+    "Yaad rakho: ecosystem"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Biodiversity and Conservation"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Biodiversity and Conservation - board pattern: concept + diagram + short answer.",
+    "Jaiv-vividhata (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata.",
+    "Bharat mega-diverse desh - 2.4% dharti par 8% kilk (species).",
+    "Yaad rakho: biodiversity and conservation"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

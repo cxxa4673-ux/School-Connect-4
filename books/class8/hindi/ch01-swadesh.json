@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Swadesh (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Swadesh (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Swadesh (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (apna desh) ke liye kavi ka prem.",
+     "a": "Swadesh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: rashtra prem aur kartavya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Swadesh (apna desh) ke liye kavi ka prem."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki mitti, nadi aur logon ka varnan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Desh ki seva aur ________ ka bhav.",
+     "a": "balidan"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me ras aur alankar (simile, metaphor) ka prayog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Desh ki seva aur balidan ka bhav."
+  },
+  {
+   "type": "p",
+   "text": "Videsh me rah kar bhi desh ki yaad."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me ras aur alankar (simile, metaphor) ka prayog."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: rashtra prem aur kartavya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Swadesh",
+     "apna desh"
+    ],
+    [
+     "Balidan",
+     "tyag"
+    ],
+    [
+     "Alankar",
+     "ornament of speech"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavi swadesh ko kya kehte hain?",
+    "Desh ke liye kya kar sakte hain?",
+    "Alankar ka ek udaharan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Patriot diary",
+   "text": "Desh ke liye 3 kaam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "swadesh",
+    "desh",
+    "mitti",
+    "balidan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Swadesh (apna desh) ke liye kavi ka prem",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Bharat ki mitti, nadi aur logon ka varnan",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Swadesh (apna desh) ke liye kavi ka prem. Bharat ki mitti, nadi aur logon ka varnan."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Swadesh (apna desh) ke liye kavi ka prem. Bharat ki mitti, nadi aur logon ka varnan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Swadesh (apna desh) ke liye kavi ka prem. Bharat ki mitti, nadi aur logon ka varnan."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka ras aur alankar alag likho."
+  }
+ ]
+}

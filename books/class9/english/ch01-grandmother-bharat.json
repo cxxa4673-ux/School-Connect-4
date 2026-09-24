@@ -1,0 +1,273 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "How I Taught My Grandmother to Read | Bharat Our Land",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "How I Taught My Grandmother to Read | Bharat Our Land",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 1"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ gaon ki ek ladki apni dadi ke saath rehti thi.",
+     "a": "Kaveri"
+    },
+    {
+     "q": "Sahi ya galat batao: POEM - \"Bharat Our Land\": Hamara desh pahad, nadiyaan, khet aur samundar ka desh hai; yahan ki mitti me hi hamara mann basta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
+  },
+  {
+   "type": "p",
+   "text": "Ek din patrika band ho gayi. Dadi udaas ho gayi - \"Main kabhi padhna nahi seekh paayi.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dadi ko ________ padhna bahut pasand tha - par padhna aata nahi tha.",
+     "a": "kitaabein"
+    },
+    {
+     "q": "Sahi ya galat batao: Kaveri ne seekha - padhna sirf kitaab nahi, azaadi hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kaveri ne kaha - \"Dadi, main aapko padhna sikhaungi.\" Roz raat dono baithte - akshar se shabd, shabd se vaakya."
+  },
+  {
+   "type": "p",
+   "text": "Kuch mahine me Dadi apni patrika khud padhne lagi. Uski aankhon me aansu the."
+  },
+  {
+   "type": "p",
+   "text": "Kaveri ne seekha - padhna sirf kitaab nahi, azaadi hai."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Bharat Our Land\": Hamara desh pahad, nadiyaan, khet aur samundar ka desh hai; yahan ki mitti me hi hamara mann basta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "weekly",
+     "saptahik"
+    ],
+    [
+     "determination",
+     "sankalp"
+    ],
+    [
+     "literacy",
+     "sakshar hona"
+    ],
+    [
+     "legacy",
+     "virasat"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dadi ko kya mushkil thi?",
+    "Kaveri ne kya kiya?",
+    "Aapka koi padhne me madad karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Teach someone",
+   "text": "Kisi badon ya chhote ko ek naya shabd ya ginti sikhao. Unka reaction 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "literacy",
+    "determination",
+    "legacy",
+    "poem"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Dadi kis cheez ko padhna chahti thi?",
+       "options": [
+        "weekly patrika",
+        "kitaab",
+        "akhbaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaveri ne kya kiya?",
+       "options": [
+        "padhna sikhaya",
+        "patrika band ki",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaveri ne kya seekha?",
+       "options": [
+        "padhna azaadi hai",
+        "paisa",
+        "kaam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Kaveri gaon ki ek ladki apni dadi ke saath rehti thi.\nKaaran (R): POEM - \"Bharat Our Land\": Hamara desh pahad, nadiyaan, khet aur samundar ka desh hai; yahan ki mitti me hi hamara mann basta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): POEM - \"Bharat Our Land\": Hamara desh pahad, nadiyaan, khet aur samundar ka desh hai; yahan ki mitti me hi hamara mann basta hai.\nKaaran (R): Dadi udaas ho gayi - \"Main kabhi padhna nahi seekh paayi.\"",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Dadi udaas ho gayi - \"Main kabhi padhna nahi seekh paayi.\"\nKaaran (R): Kaveri ne kaha - \"Dadi, main aapko padhna sikhaungi.\" Roz raat dono baithte - akshar se shabd, shabd se vaakya.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Determination\" ka matlab likho.",
+       "a": "Sankalp, thaan lena."
+      },
+      {
+       "q": "Poem \"Bharat Our Land\" ka vishay kya hai?",
+       "a": "Bharat ki prakriti aur mitti ka prem."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Dadi aur Kaveri ke rishte ka varnan 6 line me likho.",
+       "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
+      },
+      {
+       "q": "Apni 8 line ki \"Mera Bharat\" kavita likho.",
+       "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: How I Taught My Grandmother to Read | Bharat Our Land",
+       "passage": "Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: POEM - \"Bharat Our Land\": Hamara desh pahad, nadiyaan, khet aur samundar ka desh hai; yaha",
+         "a": "POEM - \"Bharat Our Land\": Hamara desh pahad, nadiyaan, khet aur samundar ka desh hai; yahan ki mitti me hi hamara mann basta hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: weekly ke liye kya diya gaya hai?",
+         "a": "saptahik"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Padhna sikhaana - sabse bada tohfa."
+  }
+ ]
+}

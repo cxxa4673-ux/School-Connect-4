@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "Continents and Oceans",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Continents and Oceans",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Continents and Oceans (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Duniya me 7 mahadeep (continents) hain."
+  },
+  {
+   "type": "p",
+   "text": "Asia sabse bada, Australia sabse chhota."
+  },
+  {
+   "type": "p",
+   "text": "5 mahasagar (oceans) - Prashant, Atlantic, Hind, Arctic, Dakshin."
+  },
+  {
+   "type": "p",
+   "text": "Prashant Mahasagar sabse bada aur gehra."
+  },
+  {
+   "type": "p",
+   "text": "Globe aur atlas se duniya dekho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mahadeep",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Asia",
+     "sabse bada"
+    ],
+    [
+     "Africa",
+     "garam"
+    ],
+    [
+     "Australia",
+     "sabse chhota"
+    ],
+    [
+     "Antarctica",
+     "barf"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kitne mahadeep?",
+    "Sabse bada mahasagar kaun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "World map",
+   "text": "7 mahadeep ke naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mahadeep",
+    "mahasagar",
+    "asia",
+    "globe"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Continents and Oceans ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Duniya me 7 mahadeep (continents) hain",
+        "Ye baat paath me nahi aati",
+        "Iska Continents and Oceans se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Continents and Oceans ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Asia sabse bada, Australia sabse chhota",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Continents and Oceans ke bare me ek line likho.",
+       "a": "Duniya me 7 mahadeep (continents) hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: mahadeep"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Continents and Oceans par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

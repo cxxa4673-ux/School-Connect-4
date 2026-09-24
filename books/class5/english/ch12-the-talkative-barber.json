@@ -1,0 +1,168 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "The Talkative Barber",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "The Talkative Barber",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Barber ki hajaamat khatam nahi hoti - kyunki baatein khatam nahi hoti!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ said, \"Please hurry, I have work.\"",
+     "a": "traveller"
+    },
+    {
+     "q": "Sahi ya galat batao: The barber laughed and finished the shave in silence - and it was the best shave he had ever given.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "There was a barber in a small town who could not stop talking."
+  },
+  {
+   "type": "p",
+   "text": "A traveller came for a shave. He sat on the chair. The barber began, \"Have you heard about the merchant's camel?\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: I will tell you about work,\" said the ________ and talked about his uncle's shop.",
+     "a": "barber"
+    },
+    {
+     "q": "Sahi ya galat batao: At last the traveller stood up with soap on half his face and said, \"Bhaiya, baat bhi theek hai - par kaam pehle!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The traveller said, \"Please hurry, I have work.\""
+  },
+  {
+   "type": "p",
+   "text": "\"Work? I will tell you about work,\" said the barber and talked about his uncle's shop."
+  },
+  {
+   "type": "p",
+   "text": "At last the traveller stood up with soap on half his face and said, \"Bhaiya, baat bhi theek hai - par kaam pehle!\""
+  },
+  {
+   "type": "p",
+   "text": "The barber laughed and finished the shave in silence - and it was the best shave he had ever given."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Barber ki kya aadat thi?",
+    "Traveller ko kya taklif hui?",
+    "Ant me barber ne kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Two-minute talk",
+   "text": "Do dost le kar 2 minute tak ek topic par baat karo - par sunne wale ko tokna nahi hai. Kaisa laga?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "barber - naai",
+    "shave - hajaamat",
+    "hurry - jaldi",
+    "silence - chup"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The barber could not stop ___",
+       "options": [
+        "talking",
+        "eating",
+        "sleeping"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The traveller wanted a ___",
+       "options": [
+        "shave",
+        "haircut",
+        "bath"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The best shave happened in ___",
+       "options": [
+        "silence",
+        "song",
+        "anger"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Why did the traveller stand up?",
+       "a": "He was getting late because of the talk."
+      },
+      {
+       "q": "What is the lesson of the story?",
+       "a": "Work should not suffer because of too much talking."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write a funny story of your own about a talkative friend. 5 lines.",
+       "a": "Apne shabdon me likho: There was a barber in a small town who could not stop talking. A traveller came for a shave. He sat on the chair. The barber began, \"Have you heard about the merchant's camel?\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kaam ka samay kaam, baat ka samay baat."
+  }
+ ]
+}

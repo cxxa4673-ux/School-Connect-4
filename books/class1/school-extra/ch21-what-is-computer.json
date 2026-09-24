@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 21,
+  "chapterTitle": "What is a Computer?",
+  "level": "primary"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "What is a Computer?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "What is a Computer? (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Computer ek machine hai jo fast kaam karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Isse likhna, chitr banana aur khelna hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Ismein screen (monitor) par sab dikhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Computer bijli se chalta hai - savdhani rakho."
+  },
+  {
+   "type": "p",
+   "text": "Computer ko dhool aur paani se bachao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Monitor",
+     "dekhna"
+    ],
+    [
+     "Keyboard",
+     "likhna"
+    ],
+    [
+     "Mouse",
+     "chunna"
+    ],
+    [
+     "CPU",
+     "dimaag"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Computer se kya-kya hota hai?",
+    "Computer kaise chalta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Computer walk",
+   "text": "Computer ke 5 hisse dekho aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "computer",
+    "machine",
+    "screen",
+    "bijli"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "What is a Computer? ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Computer ek machine hai jo fast kaam karti hai",
+        "Ye baat paath me nahi aati",
+        "Iska What is a Computer? se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What is a Computer? ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Isse likhna, chitr banana aur khelna hota hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "What is a Computer? ke bare me ek line likho.",
+       "a": "Computer ek machine hai jo fast kaam karti hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: computer"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "What is a Computer? par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

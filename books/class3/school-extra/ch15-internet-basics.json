@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 15,
+  "chapterTitle": "Internet Basics",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Internet Basics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Internet Basics (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Internet se duniya bhar ki jaankari milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Browser se website kholte hain."
+  },
+  {
+   "type": "p",
+   "text": "Search engine me sawaal likho - jawab milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Internet se padhai, map aur video dekhe ja sakte hain."
+  },
+  {
+   "type": "p",
+   "text": "Bado ki nigrani me internet chalao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Auzaar"
+   ],
+   "rows": [
+    [
+     "Jaankari",
+     "search engine"
+    ],
+    [
+     "Video",
+     "website"
+    ],
+    [
+     "Map",
+     "maps site"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Internet se kya milta hai?",
+    "Browser kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Safe search",
+   "text": "Ek sawaal ka jawab internet par dhoondo (bado ke saath)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "internet",
+    "browser",
+    "search",
+    "website"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Internet Basics ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Internet se duniya bhar ki jaankari milti hai",
+        "Ye baat paath me nahi aati",
+        "Iska Internet Basics se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Internet Basics ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Browser se website kholte hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Internet Basics ke bare me ek line likho.",
+       "a": "Internet se duniya bhar ki jaankari milti hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: internet"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Internet Basics par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

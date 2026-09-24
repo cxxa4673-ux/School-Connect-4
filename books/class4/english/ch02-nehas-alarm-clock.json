@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "Neha's Alarm Clock",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Neha's Alarm Clock",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Neha ka alarm 6 baje bajta hai - aaj usne alarm ko chhupa diya!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One ________ she was very sleepy.",
+     "a": "morning"
+    },
+    {
+     "q": "Table dekhkar batao: 6:00 ka neha kya karti hai kya hai?",
+     "a": "uthna"
+    },
+    {
+     "q": "Sahi ya galat batao: \"I will never hide you again,\" she said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Neha had a small clock. Every night she set it for six o'clock."
+  },
+  {
+   "type": "p",
+   "text": "One morning she was very sleepy. She put the clock under her pillow and slept on."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: She put the clock under her ________ and slept on.",
+     "a": "pillow"
+    },
+    {
+     "q": "Sahi ya galat batao: That night Neha kept the clock on the table.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "When she opened her eyes, the sun was high. The clock showed half past eight!"
+  },
+  {
+   "type": "p",
+   "text": "She ran to school without breakfast. The gate was closed."
+  },
+  {
+   "type": "p",
+   "text": "\"Sorry,\" said the watchman. \"School starts at eight.\""
+  },
+  {
+   "type": "p",
+   "text": "That night Neha kept the clock on the table. \"I will never hide you again,\" she said."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samay",
+    "Neha kya karti hai"
+   ],
+   "rows": [
+    [
+     "6:00",
+     "uthna"
+    ],
+    [
+     "7:15",
+     "naashta aur bag"
+    ],
+    [
+     "7:45",
+     "school ke liye nikalna"
+    ],
+    [
+     "8:00",
+     "school shuru"
+    ]
+   ],
+   "widths": [
+    130,
+    353
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Neha ne alarm kahan rakha?",
+    "Wo der se kyun utthi?",
+    "Samay par pahunchne ke liye tum kya karte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My timetable",
+   "text": "Apne roz ke kaam ka samay-chart banao aur agle hafte follow karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "alarm",
+    "clock",
+    "punctual",
+    "timetable"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Neha's clock rang at ___",
+       "options": [
+        "six",
+        "eight",
+        "seven"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "She hid the clock under her ___",
+       "options": [
+        "pillow",
+        "bag",
+        "book"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "When she woke up, the clock showed ___",
+       "options": [
+        "half past eight",
+        "six",
+        "seven"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Why was the school gate closed?",
+       "a": "Because Neha reached school late."
+      },
+      {
+       "q": "What did Neha decide?",
+       "a": "To keep the clock on the table and never hide it."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Why is being on time important? Write 4 lines.",
+       "a": "Apne shabdon me likho: Neha had a small clock. Every night she set it for six o'clock. One morning she was very sleepy. She put the clock under her pillow and slept on."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Samay ka palan karo - samay ke saath chalo."
+  }
+ ]
+}

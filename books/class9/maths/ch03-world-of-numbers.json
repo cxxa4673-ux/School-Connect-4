@@ -1,0 +1,333 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "The World of Numbers",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "The World of Numbers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sankhyaon ki duniya - aparimey, vargmul aur dashamlav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), ________ (Q) aur aparimey.",
+     "a": "parimey"
+    },
+    {
+     "q": "parimey kya hai? Apne shabdon me likho.",
+     "a": "Dashamlav (decimal) parimey ke sant ya aavarti hote hain; aparimey asanta aur apaunravarti."
+    },
+    {
+     "q": "Table dekhkar batao: 3/4 ka prakar kya hai?",
+     "a": "parimey"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey."
+  },
+  {
+   "type": "p",
+   "text": "HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike."
+  },
+  {
+   "type": "p",
+   "text": "Vargmul (sqrt) aur ghanmul (cbrt) - sqrt ka matlab wo sankhya jiska varg diya ho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: HCF/LCM, abhajya ________ aur Euclid lemma - sankhyaon ke bade tarike.",
+     "a": "gunankhandan"
+    },
+    {
+     "q": "Sahi ya galat batao: Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aparimey sankhya (irrational): sqrt2, sqrt3, pi - inhe p/q me nahi likh sakte."
+  },
+  {
+   "type": "p",
+   "text": "Dashamlav (decimal) parimey ke sant ya aavarti hote hain; aparimey asanta aur apaunravarti."
+  },
+  {
+   "type": "p",
+   "text": "Vigyanik sankhyankan (scientific notation): bade/small numbers - 3.4 x 10^5."
+  },
+  {
+   "type": "p",
+   "text": "Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Prakar",
+    "Kaaran"
+   ],
+   "rows": [
+    [
+     "3/4",
+     "parimey",
+     "p/q roop"
+    ],
+    [
+     "sqrt7",
+     "aparimey",
+     "p/q nahi"
+    ],
+    [
+     "0.25",
+     "parimey",
+     "25/100"
+    ],
+    [
+     "pi",
+     "aparimey",
+     "asanta, apaunravarti"
+    ]
+   ],
+   "widths": [
+    140,
+    130,
+    213
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Parimey aur aparimey me farak likho.",
+    "sqrt2 aparimey kyun hai?",
+    "Scientific notation ka ek udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Number line",
+   "text": "Sankhya rekha par sqrt2 (1.414) aur sqrt3 (1.732) ka sthan banao - 1 se 2 ke beech kidhar?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "parimey",
+    "aparimey",
+    "vargmul",
+    "scientific notation"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "sqrt81?",
+       "options": [
+        "9",
+        "8",
+        "18"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "pi kaunsa?",
+       "options": [
+        "aparimey",
+        "parimey",
+        "poorn"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "0.333... kis roop me?",
+       "options": [
+        "1/3",
+        "3/10",
+        "33/100"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2^5?",
+       "options": [
+        "32",
+        "10",
+        "25"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "sqrt ka ulta?",
+       "options": [
+        "varg",
+        "ghan",
+        "jod"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey.\nKaaran (R): Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike.\nKaaran (R): Dashamlav (decimal) parimey ke sant ya aavarti hote hain; aparimey asanta aur apaunravarti.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vargmul (sqrt) aur ghanmul (cbrt) - sqrt ka matlab wo sankhya jiska varg diya ho.\nKaaran (R): Aparimey sankhya (irrational): sqrt2, sqrt3, pi - inhe p/q me nahi likh sakte.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek aparimey sankhya likho.",
+       "a": "sqrt5."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "144 ka vargmul likho.",
+       "a": "12."
+      },
+      {
+       "q": "27 ka ghanmul likho.",
+       "a": "3."
+      },
+      {
+       "q": "5/8 ko dashamlav me likho.",
+       "a": "0.625."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Sidh karo ki sqrt3 aparimey hai (mantra ke saath).",
+       "a": "Maan lo p/q - 3q^2 = p^2 se virodh."
+      },
+      {
+       "q": "2^3 x 2^4 ko saral karo aur niyam likho.",
+       "a": "2^7 = 128; a^m x a^n = a^(m+n)."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The World of Numbers",
+       "passage": "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey. HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"parimey\" shabd ka arth apne shabdon me likho.",
+         "a": "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules).",
+         "a": "Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: 3/4 ke liye kya diya gaya hai?",
+         "a": "parimey"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek computer 1 GB = 2^30 byte batata hai. Ise approx likho.",
+       "a": "2^30 = 1,073,741,824 byte (lagbhag 107 crore)."
+      },
+      {
+       "q": "Kyun pi aparimey hai - 4 line likho.",
+       "a": "Iski dashamlav ginti khatam nahi hoti aur dohrai nahi jaati."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sankhyaon ke prakar alag pehchaano - tabhi sawaal aasan hote hain."
+  }
+ ]
+}

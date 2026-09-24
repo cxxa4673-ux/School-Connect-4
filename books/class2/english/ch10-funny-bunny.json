@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "Funny Bunny",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Funny Bunny",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek khargosh hai jo har waqt chhalaang lagata hai - Funny Bunny!"
+  },
+  {
+   "type": "p",
+   "text": "Funny Bunny, fluffy and white,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: hops in the ________ day and night.",
+     "a": "garden"
+    },
+    {
+     "q": "Sahi ya galat batao: he makes me laugh wherever we go!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "hops in the garden day and night."
+  },
+  {
+   "type": "p",
+   "text": "His ears are long, his tail is small,"
+  },
+  {
+   "type": "p",
+   "text": "he runs so fast he may not fall."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: His ears are long, his tail is ________,",
+     "a": "small"
+    },
+    {
+     "q": "Sahi ya galat batao: he hides behind the bushes brief.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "He eats a carrot, then a leaf,"
+  },
+  {
+   "type": "p",
+   "text": "he hides behind the bushes brief."
+  },
+  {
+   "type": "p",
+   "text": "I love my Funny Bunny so -"
+  },
+  {
+   "type": "p",
+   "text": "he makes me laugh wherever we go!"
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Funny Bunny kaise lagta hai?",
+    "Wo kya khaata hai?",
+    "Wo kahan chhupata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bunny paper craft",
+   "text": "Kagaz se khargosh banao - kaat kar, kaan aur poonchh chipkao. Class me apne bunny ka naam bolo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bunny (khargosh)",
+    "hops",
+    "carrot",
+    "tail",
+    "bush"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Funny Bunny’s ears are ___",
+       "options": [
+        "long",
+        "short",
+        "round"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He eats a ___",
+       "options": [
+        "carrot",
+        "bone",
+        "fish"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He hides behind the ___",
+       "options": [
+        "bushes",
+        "wall",
+        "tree top"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "What colour is Funny Bunny?",
+       "a": "White."
+      },
+      {
+       "q": "Write two animals that hop.",
+       "a": "Rabbit and kangaroo."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write four lines about a pet or an animal you like.",
+       "a": "Apne shabdon me likho: Funny Bunny, fluffy and white, hops in the garden day and night."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Janwaron se pyaar karo - woh humein hamesha khush karte hain."
+  }
+ ]
+}

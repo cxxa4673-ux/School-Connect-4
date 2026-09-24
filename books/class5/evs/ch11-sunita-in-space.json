@@ -1,0 +1,160 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 11,
+  "chapterTitle": "Sunita in Space",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Sunita in Space",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sunita Williams ek ________ astronaut hain.",
+     "a": "bharatiya-americani"
+    },
+    {
+     "q": "Sahi ya galat batao: Wahan se sheher nahi, sirf badal, samundar aur pahad dikhte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Sunita Williams ne space me 195 din bite - aur wahan paani gola ban jaata hai!"
+  },
+  {
+   "type": "p",
+   "text": "Sunita Williams ek bharatiya-americani astronaut hain. Unhone International Space Station (ISS) par kaam kiya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unhone ________ Space Station (ISS) par kaam kiya.",
+     "a": "International"
+    },
+    {
+     "q": "Sahi ya galat batao: Space station se dharti neeli aur sundar dikhti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Space me wazan nahi hota - sab kuch tairta hai. Paani gola ban kar hawa me latakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Space station se dharti neeli aur sundar dikhti hai. Wahan se sheher nahi, sirf badal, samundar aur pahad dikhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Sunita ne bachchon ko kaha: \"Padho, mehnat karo, aur bade sapne dekho.\""
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sunita space me kitne din rahi?",
+    "Space me paani kaisa dikhta hai?",
+    "Dharti wahan se kaisi dikhti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Gravity test",
+   "text": "Ek rumaal latka kar chhodo, phir apne baal ki rangeen ruii chhodo. Kya hua? Space me kya hota - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "space",
+    "astronaut",
+    "gravity",
+    "ISS"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sunita Williams kis jagah kaam karti hain?",
+       "options": [
+        "space station",
+        "school",
+        "hospital"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Space me paani ka shape?",
+       "options": [
+        "gola",
+        "dabba",
+        "patthar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Space me ___ nahi hota.",
+       "options": [
+        "wazan",
+        "hawa",
+        "dhoop"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Sunita ne bachchon ko kya salah di?",
+       "a": "Padho, mehnat karo aur bade sapne dekho."
+      },
+      {
+       "q": "Dharti space se kaisi dikhti hai?",
+       "a": "Neeli, badalon wali."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Agar tum space jaao to apne saath 4 cheezein kya le jaoge? Kyun?",
+       "a": "Apne shabdon me likho: Sunita Williams ek bharatiya-americani astronaut hain. Unhone International Space Station (ISS) par kaam kiya. Space me wazan nahi hota - sab kuch tairta hai. Paani gola ban kar hawa me latakta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vigyan se sapne poore hote hain - padhai par dhyan do."
+  }
+ ]
+}

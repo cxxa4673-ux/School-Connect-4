@@ -1,0 +1,139 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Lines and Lines",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Lines and Lines",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Seedhi line, tedhi line, gol line - har jagah lines hain."
+  },
+  {
+   "type": "p",
+   "text": "Seedhi line (straight) sabse chhoti doori hoti hai. Gol aur tedhi lines mudi hui hoti hain."
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Straight lines se shapes bante hain: triangle, square, rectangle."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Seedhi line - scale se banayi jaati hai.",
+    "Khubsoorat line - free hand se, thodi tedhi.",
+    "Gol line - circle banane me istemal hoti hai."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ek seedhi line aur ek tedhi line kahan dekhi?",
+    "Square banane me kitni lines lagti hain?",
+    "Triangle me kitni lines lagti hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Line dhoondo",
+   "text": "Class me 5 seedhi lines aur 5 gol lines dhoondo (darwaza, ghadi, kitaab, balti...). Table bana kar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "line",
+    "seedhi (straight)",
+    "tedhi (curved)",
+    "shape"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Square banane me kitni seedhi lines lagti hain?",
+       "options": [
+        "2",
+        "3",
+        "4"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Triangle me kitne kone hote hain?",
+       "options": [
+        "2",
+        "3",
+        "4"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Scale kis liye use hota hai?",
+       "options": [
+        "seedhi line",
+        "rang",
+        "awaaz"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do cheezein jinki lines seedhi hain.",
+       "a": "Kitaab aur darwaza."
+      },
+      {
+       "q": "Ek gol line wali cheez batao.",
+       "a": "Ghadi / balti ka kinara."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kitaab, ghadi aur ball - kis me seedhi lines hain?",
+       "a": "Kitaab me seedhi lines hain; ghadi aur ball me gol lines."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bina scale se ek square banao aur phir scale se banao. Kaun sa sahi laga?",
+       "a": "Scale wala, kyunki uski lines seedhi hoti hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Seedhi line sabse chhoti doori hoti hai - isliye naqsha aur drawing me use hoti hai."
+  }
+ ]
+}

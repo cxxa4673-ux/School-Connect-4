@@ -1,0 +1,864 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Chemistry",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "tagline": "Class 12 Chemistry - NCERT base par apni writing, reactions, equations aur board tips",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khand",
+    "Prashn ka prakar",
+    "Sankhya",
+    "Ank (pratyek)",
+    "Kul ank"
+   ],
+   "rows": [
+    [
+     "A",
+     "Bahuvikalpiya prashn (MCQ)",
+     "16",
+     "1",
+     "16"
+    ],
+    [
+     "B",
+     "Ati laghu uttariya",
+     "5",
+     "2",
+     "10"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Strotaadharit (case-based) prashn",
+     "2",
+     "4",
+     "8"
+    ],
+    [
+     "E",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "",
+     "Kul",
+     "33",
+     "",
+     "70"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 70 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 70. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Phenol acidic kyun?",
+       "options": [
+        "resonance-stabilised ion",
+        "H-bond",
+        "bp"
+       ]
+      },
+      {
+       "q": "Tollens test kis liye?",
+       "options": [
+        "aldehyde",
+        "ketone",
+        "ether"
+       ]
+      },
+      {
+       "q": "Pratham order ka t1/2?",
+       "options": [
+        "0.693/k",
+        "k/0.693",
+        "2k"
+       ]
+      },
+      {
+       "q": "1 F kitna coulomb?",
+       "options": [
+        "96500",
+        "1000",
+        "9.65"
+       ]
+      },
+      {
+       "q": "EDTA kitne dentate?",
+       "options": [
+        "6",
+        "2",
+        "4"
+       ]
+      },
+      {
+       "q": "Molarta ki ikai?",
+       "options": [
+        "mol/L",
+        "mol/kg",
+        "g/L"
+       ]
+      },
+      {
+       "q": "Aliphatic amine ka basic kram?",
+       "options": [
+        "2 > 1 > 3",
+        "1 > 2 > 3",
+        "3 > 2 > 1"
+       ]
+      },
+      {
+       "q": "SN2 me kram?",
+       "options": [
+        "prathmik > tritiya",
+        "tritiya > prathmik",
+        "sama"
+       ]
+      },
+      {
+       "q": "Transition element ki shreni?",
+       "options": [
+        "d",
+        "s",
+        "p"
+       ]
+      },
+      {
+       "q": "Glucose ka prakar?",
+       "options": [
+        "aldose",
+        "ketose",
+        "acid"
+       ]
+      },
+      {
+       "q": "Primary alcohol oxidation se?",
+       "options": [
+        "aldehyde",
+        "ketone",
+        "ether"
+       ]
+      },
+      {
+       "q": "Ether ka upyog?",
+       "options": [
+        "solvent",
+        "dawa",
+        "fuel"
+       ]
+      },
+      {
+       "q": "Lucas test ka reagent?",
+       "options": [
+        "ZnCl2 + HCl",
+        "NaOH",
+        "H2SO4"
+       ]
+      },
+      {
+       "q": "Ethanol ka formula?",
+       "options": [
+        "C2H5OH",
+        "CH3OH",
+        "C3H7OH"
+       ]
+      },
+      {
+       "q": "Acetone ka formula?",
+       "options": [
+        "CH3COCH3",
+        "CH3CHO",
+        "CH3COOH"
+       ]
+      },
+      {
+       "q": "Vinegar me kaun sa aml?",
+       "options": [
+        "acetic acid",
+        "citric",
+        "HCl"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Esterification kya hai?"
+      },
+      {
+       "q": "Ester ki khushbu ka udaharan."
+      },
+      {
+       "q": "Order aur molecularity me farak."
+      },
+      {
+       "q": "Electrode potential kya hai?"
+      },
+      {
+       "q": "Sanyojan sankhya kya hai?"
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Phenol ka ek upyog."
+      },
+      {
+       "q": "Fehling solution ka rang?"
+      },
+      {
+       "q": "Catalyst rate kaise badhata hai?"
+      },
+      {
+       "q": "Fuel cell ka fayda."
+      },
+      {
+       "q": "Chlorophyll me kaun sa metal?"
+      },
+      {
+       "q": "Anaadarsh vilayan kya hai?"
+      },
+      {
+       "q": "Amine ka naamkaran ka niyam likho."
+      }
+     ]
+    },
+    {
+     "name": "D. Strotaadharit (case-based) prashn (2 x 4 = 8 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Alcohols, Phenols and Ethers",
+       "passage": "Alcohol (R-OH), phenol (Ar-OH), ether (R-O-R') - oxygen wale kriya-sheel group. Nomenclature: ethanol, propan-2-ol, phenol, methoxyethane.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Williamson synthesis se ether banta hai (SN2)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Alcohol ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Aldehydes, Ketones and Carboxylic Acids",
+       "passage": "Carbonyl group (C=O) - aldehyde me ek taraf H, ketone me dono taraf R. Nomenclature: methanal (formaldehyde), ethanal, propanone (acetone), ethanoic acid.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Aml ke gun: acidity, esterification, decarboxylation."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Tollens ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "E. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Primary, secondary aur tertiary alcohol ke oxidation ke utpad likho."
+      },
+      {
+       "q": "Aldol condensation ka samikaran likho."
+      },
+      {
+       "q": "Pratham order, k = 0.02 /s - half life nikaalo."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (?)    [1]",
+    "Q2. (?)    [1]",
+    "Q3. (?)    [1]",
+    "Q4. (?)    [1]",
+    "Q5. (?)    [1]",
+    "Q6. (?)    [1]",
+    "Q7. (?)    [1]",
+    "Q8. (?)    [1]",
+    "Q9. (?)    [1]",
+    "Q10. (?)    [1]",
+    "Q11. (?)    [1]",
+    "Q12. (?)    [1]",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q17. paath dekho   [2]",
+    "Q18. paath dekho   [2]",
+    "Q19. paath dekho   [2]",
+    "Q20. paath dekho   [2]",
+    "Q21. paath dekho   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q22. paath dekho   [3]",
+    "Q23. paath dekho   [3]",
+    "Q24. paath dekho   [3]",
+    "Q25. paath dekho   [3]",
+    "Q26. paath dekho   [3]",
+    "Q27. paath dekho   [3]",
+    "Q28. paath dekho   [3]",
+    "",
+    "D. Strotaadharit (case-based) prashn",
+    "Q29. Aadhaar paath: Alcohols, Phenols and Ethers",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q30. Aadhaar paath: Aldehydes, Ketones and Carboxylic Acids",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "",
+    "E. Deergh uttariya",
+    "Q31. paath dekho   [5]",
+    "Q32. paath dekho   [5]",
+    "Q33. paath dekho   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 70. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pratham order ka t1/2?",
+       "options": [
+        "0.693/k",
+        "k/0.693",
+        "2k"
+       ]
+      },
+      {
+       "q": "EDTA kitne dentate?",
+       "options": [
+        "6",
+        "2",
+        "4"
+       ]
+      },
+      {
+       "q": "Molarta ki ikai?",
+       "options": [
+        "mol/L",
+        "mol/kg",
+        "g/L"
+       ]
+      },
+      {
+       "q": "Transition element ki shreni?",
+       "options": [
+        "d",
+        "s",
+        "p"
+       ]
+      },
+      {
+       "q": "SN2 me kram?",
+       "options": [
+        "prathmik > tritiya",
+        "tritiya > prathmik",
+        "sama"
+       ]
+      },
+      {
+       "q": "1 F kitna coulomb?",
+       "options": [
+        "96500",
+        "1000",
+        "9.65"
+       ]
+      },
+      {
+       "q": "Aliphatic amine ka basic kram?",
+       "options": [
+        "2 > 1 > 3",
+        "1 > 2 > 3",
+        "3 > 2 > 1"
+       ]
+      },
+      {
+       "q": "Glucose ka prakar?",
+       "options": [
+        "aldose",
+        "ketose",
+        "acid"
+       ]
+      },
+      {
+       "q": "Tollens test kis liye?",
+       "options": [
+        "aldehyde",
+        "ketone",
+        "ether"
+       ]
+      },
+      {
+       "q": "Phenol acidic kyun?",
+       "options": [
+        "resonance-stabilised ion",
+        "H-bond",
+        "bp"
+       ]
+      },
+      {
+       "q": "Rate ka unit zero order me?",
+       "options": [
+        "mol L-1 s-1",
+        "s-1",
+        "mol"
+       ]
+      },
+      {
+       "q": "Ea ka matlab?",
+       "options": [
+        "activation urja",
+        "energy absorbed",
+        "electrode"
+       ]
+      },
+      {
+       "q": "Arrhenius me k?",
+       "options": [
+        "A e^(-Ea/RT)",
+        "A + Ea",
+        "RT/Ea"
+       ]
+      },
+      {
+       "q": "Taap badhne par rate?",
+       "options": [
+        "badhta",
+        "ghatta",
+        "same"
+       ]
+      },
+      {
+       "q": "[Cu(NH3)4]SO4 ka naam?",
+       "options": [
+        "tetraamminecopper(II) sulphate",
+        "copper ammine",
+        "ammine sulphate"
+       ]
+      },
+      {
+       "q": "Cis-platin ka upyog?",
+       "options": [
+        "cancer dawa",
+        "khaad",
+        "rang"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Order aur molecularity me farak."
+      },
+      {
+       "q": "Sanyojan sankhya kya hai?"
+      },
+      {
+       "q": "Anaadarsh vilayan kya hai?"
+      },
+      {
+       "q": "Transition element ka matlab likho."
+      },
+      {
+       "q": "Iodoform test kya batata hai?"
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Catalyst rate kaise badhata hai?"
+      },
+      {
+       "q": "Chlorophyll me kaun sa metal?"
+      },
+      {
+       "q": "Himank giraavat ka upyog."
+      },
+      {
+       "q": "Lanthanide sankuchan ka kaaran."
+      },
+      {
+       "q": "R-X me X ka matlab likho."
+      },
+      {
+       "q": "Electrode potential kya hai?"
+      },
+      {
+       "q": "Amine ka naamkaran ka niyam likho."
+      }
+     ]
+    },
+    {
+     "name": "D. Strotaadharit (case-based) prashn (2 x 4 = 8 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Chemical Kinetics",
+       "passage": "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan. Order aur molecularity me farak.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sanpatti siddhant (collision theory) - sabhi takraav se reaction nahi hota."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Zero ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Coordination Compounds",
+       "passage": "Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas. Ligand aur unke prakar: unidentate, bidentate, polydentate (EDTA).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Isomerism: cis-trans, ionisation, ligand, coordination."
+        },
+        {
+         "q": "Table ke aadhaar par batao: NH3 ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "E. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Pratham order, k = 0.02 /s - half life nikaalo."
+      },
+      {
+       "q": "Cis-trans isomerism ka udaharan do."
+      },
+      {
+       "q": "18 g glucose 1 L paani me - molarta nikaalo."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (?)    [1]",
+    "Q2. (?)    [1]",
+    "Q3. (?)    [1]",
+    "Q4. (?)    [1]",
+    "Q5. (?)    [1]",
+    "Q6. (?)    [1]",
+    "Q7. (?)    [1]",
+    "Q8. (?)    [1]",
+    "Q9. (?)    [1]",
+    "Q10. (?)    [1]",
+    "Q11. (?)    [1]",
+    "Q12. (?)    [1]",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q17. paath dekho   [2]",
+    "Q18. paath dekho   [2]",
+    "Q19. paath dekho   [2]",
+    "Q20. paath dekho   [2]",
+    "Q21. paath dekho   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q22. paath dekho   [3]",
+    "Q23. paath dekho   [3]",
+    "Q24. paath dekho   [3]",
+    "Q25. paath dekho   [3]",
+    "Q26. paath dekho   [3]",
+    "Q27. paath dekho   [3]",
+    "Q28. paath dekho   [3]",
+    "",
+    "D. Strotaadharit (case-based) prashn",
+    "Q29. Aadhaar paath: Chemical Kinetics",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q30. Aadhaar paath: Coordination Compounds",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "",
+    "E. Deergh uttariya",
+    "Q31. paath dekho   [5]",
+    "Q32. paath dekho   [5]",
+    "Q33. paath dekho   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Solutions"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Solutions - board pattern: concept + equation + numerical.",
+    "Vilayan (solution) = vilayak (solvent) + vilay (solute); do ya zyada padarth ka sammishran.",
+    "Sammishran ke prakar: thos, drav aur gas me vilayan; 9 prakar ke vilayan.",
+    "Yaad rakho: solutions"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Electrochemistry"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Electrochemistry - board pattern: concept + equation + numerical.",
+    "Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh.",
+    "Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic).",
+    "Yaad rakho: electrochemistry"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Chemical Kinetics"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chemical Kinetics - board pattern: concept + equation + numerical.",
+    "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan.",
+    "Order aur molecularity me farak.",
+    "Yaad rakho: chemical kinetics"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The d- and f-Block Elements"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "The d- and f-Block Elements - board pattern: concept + equation + numerical.",
+    "d-block (transition) elements - 3d, 4d, 5d shreni; f-block (inner transition) - lanthanide aur actinide.",
+    "Transition elements ke gun: ashuddh (variable) oxidation avastha, rang, chumbakatva, catalysing.",
+    "Yaad rakho: the d- and f-block elements"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Coordination Compounds"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Coordination Compounds - board pattern: concept + equation + numerical.",
+    "Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas.",
+    "Ligand aur unke prakar: unidentate, bidentate, polydentate (EDTA).",
+    "Yaad rakho: coordination compounds"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Haloalkanes and Haloarenes"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Haloalkanes and Haloarenes - board pattern: concept + equation + numerical.",
+    "Haloalkane (alkyl halide) - R-X; haloarene - Ar-X.",
+    "Nomenclature: chloroethane, 2-bromopropane, chlorobenzene.",
+    "Yaad rakho: haloalkanes and haloarenes"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Alcohols, Phenols and Ethers"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Alcohols, Phenols and Ethers - board pattern: concept + equation + numerical.",
+    "Alcohol (R-OH), phenol (Ar-OH), ether (R-O-R') - oxygen wale kriya-sheel group.",
+    "Nomenclature: ethanol, propan-2-ol, phenol, methoxyethane.",
+    "Yaad rakho: alcohols, phenols and ethers"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Aldehydes, Ketones and Carboxylic Acids"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Aldehydes, Ketones and Carboxylic Acids - board pattern: concept + equation + numerical.",
+    "Carbonyl group (C=O) - aldehyde me ek taraf H, ketone me dono taraf R.",
+    "Nomenclature: methanal (formaldehyde), ethanal, propanone (acetone), ethanoic acid.",
+    "Yaad rakho: aldehydes, ketones and carboxylic acids"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Amines"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Amines - board pattern: concept + equation + numerical.",
+    "Amine - nitrogen wala organic base; R-NH2 (primary), R2NH (secondary), R3N (tertiary).",
+    "Nomenclature: methanamine, N-methylmethanamine, aniline.",
+    "Yaad rakho: amines"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Biomolecules"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Biomolecules - board pattern: concept + equation + numerical.",
+    "Biomolecules - carbohydrates, proteins, enzymes, vitamins, nucleic acids.",
+    "Carbohydrates: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch).",
+    "Yaad rakho: biomolecules"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

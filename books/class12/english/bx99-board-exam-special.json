@@ -1,0 +1,1070 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - English",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "tagline": "Class 12 English - Flamingo aur Vistas par apni writing, theme tables, board tips aur answer key",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khand",
+    "Prashn ka prakar",
+    "Sankhya",
+    "Ank (pratyek)",
+    "Kul ank"
+   ],
+   "rows": [
+    [
+     "A",
+     "Bahuvikalpiya prashn (MCQ)",
+     "20",
+     "1",
+     "20"
+    ],
+    [
+     "B",
+     "Laghu uttariya",
+     "6",
+     "2",
+     "12"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "E",
+     "Strotaadharit (case-based) prashn",
+     "3",
+     "4",
+     "12"
+    ],
+    [
+     "",
+     "Kul",
+     "39",
+     "",
+     "80"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 80 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhika kaun?",
+       "options": [
+        "Pearl S. Buck",
+        "Tishani",
+        "Rich"
+       ]
+      },
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "Kalki",
+        "Frost",
+        "Keats"
+       ]
+      },
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Louis Fischer",
+        "Daudet",
+        "Lagerlof"
+       ]
+      },
+      {
+       "q": "Evans kis ki kahani?",
+       "options": [
+        "Colin Dexter",
+        "Susan Hill",
+        "Updike"
+       ]
+      },
+      {
+       "q": "Saheb kya dhoondhta tha?",
+       "options": [
+        "joote",
+        "kitab",
+        "khana"
+       ]
+      },
+      {
+       "q": "Antarctica ka mahatva?",
+       "options": [
+        "paryavaran indicator",
+        "vyapar",
+        "yuddh"
+       ]
+      },
+      {
+       "q": "YMCA pool kahan?",
+       "options": [
+        "California",
+        "Alaska",
+        "Delhi"
+       ]
+      },
+      {
+       "q": "Station kaun sa?",
+       "options": [
+        "Grand Central",
+        "New Delhi",
+        "Kings Cross"
+       ]
+      },
+      {
+       "q": "Pedlar kya bechta hai?",
+       "options": [
+        "rattrap",
+        "joote",
+        "kapde"
+       ]
+      },
+      {
+       "q": "Roger kaun tha?",
+       "options": [
+        "skunk",
+        "wizard",
+        "owl"
+       ]
+      },
+      {
+       "q": "Kaunsi bhasha ki paath?",
+       "options": [
+        "French",
+        "German",
+        "English"
+       ]
+      },
+      {
+       "q": "Sophie kis se milna chahti thi?",
+       "options": [
+        "Danny Casey",
+        "Geoff",
+        "Jansie"
+       ]
+      },
+      {
+       "q": "Studio kahan?",
+       "options": [
+        "Madras (Chennai)",
+        "Mumbai",
+        "Delhi"
+       ]
+      },
+      {
+       "q": "\"My Mother at Sixty-six\" ke kavi?",
+       "options": [
+        "Kamala Das",
+        "Keats",
+        "Frost"
+       ]
+      },
+      {
+       "q": "Natak ke lekhak?",
+       "options": [
+        "Susan Hill",
+        "Updike",
+        "Buck"
+       ]
+      },
+      {
+       "q": "Kaun interview se darte the?",
+       "options": [
+        "Umberto Eco aur kai writers",
+        "sab",
+        "koi nahi"
+       ]
+      },
+      {
+       "q": "Dr. Sadao kis desh ka?",
+       "options": [
+        "Japan",
+        "America",
+        "India"
+       ]
+      },
+      {
+       "q": "American ki sthiti?",
+       "options": [
+        "ghayal",
+        "khush",
+        "swasth"
+       ]
+      },
+      {
+       "q": "Sadao ne kya kiya?",
+       "options": [
+        "ilaaj aur madad",
+        "jail",
+        "maut"
+       ]
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "manavata",
+        "vyapar",
+        "khel"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Dr. Sadao ka dharm kya tha?"
+      },
+      {
+       "q": "Vyang kya hai?"
+      },
+      {
+       "q": "Satyagraha kya hai?"
+      },
+      {
+       "q": "Evans ka kaam kya tha?"
+      },
+      {
+       "q": "\"Lost spring\" ka matlab likho."
+      },
+      {
+       "q": "Antarctica ki 3 visheshata likho."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Hana kaun thi?"
+      },
+      {
+       "q": "Irony ka udaharan do."
+      },
+      {
+       "q": "Gandhi ka pehla kadam kya tha?"
+      },
+      {
+       "q": "Zitkala-Sa kaisi thi?"
+      },
+      {
+       "q": "Kaanch ki bhatti ke do nuksaan."
+      },
+      {
+       "q": "Gondwana ka kya matlab?"
+      },
+      {
+       "q": "Hydrophobia kya hai?"
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Sadao ki uljhan ka varnan likho (100 shabd)."
+      },
+      {
+       "q": "\"The Tiger King\" ki vyang (satire) samjhao (100 shabd)."
+      },
+      {
+       "q": "Champaran satyagraha ka varnan likho (100 shabd)."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Enemy",
+       "passage": "Yuddh ke samay ek American yudhasi (soldier) ghayal state me aata hai. Sadao aur Hana uski dekhbhal karte hain - desh ka dushman hone par bhi.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"humanity vs patriotism\" ka sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Sadao ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: The Tiger King",
+       "passage": "Kalki ki vyang (satire) kahani - Pratibandapuram ka Maharaja. Janm ke samay jyotishi (astrologer) ne kaha - maut tiger se hogi.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"satire aur irony\" ka sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: 99 tiger ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Indigo",
+       "passage": "Louis Fischer ki Lalbihari (indigo) ki kahani - Bihar me 1917. Rajkumar Shukla - shareef shareer, jiddu (persistent) kisan, Gandhi ke paas aaya.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"indigo\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gandhi ke liye sabse bada dhan - bharosa aur chhota kadam."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Shukla ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (?)    [1]",
+    "Q2. (?)    [1]",
+    "Q3. (?)    [1]",
+    "Q4. (?)    [1]",
+    "Q5. (?)    [1]",
+    "Q6. (?)    [1]",
+    "Q7. (?)    [1]",
+    "Q8. (?)    [1]",
+    "Q9. (?)    [1]",
+    "Q10. (?)    [1]",
+    "Q11. (?)    [1]",
+    "Q12. (?)    [1]",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "Q17. (?)    [1]",
+    "Q18. (?)    [1]",
+    "Q19. (?)    [1]",
+    "Q20. (?)    [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q21. paath dekho   [2]",
+    "Q22. paath dekho   [2]",
+    "Q23. paath dekho   [2]",
+    "Q24. paath dekho   [2]",
+    "Q25. paath dekho   [2]",
+    "Q26. paath dekho   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q27. paath dekho   [3]",
+    "Q28. paath dekho   [3]",
+    "Q29. paath dekho   [3]",
+    "Q30. paath dekho   [3]",
+    "Q31. paath dekho   [3]",
+    "Q32. paath dekho   [3]",
+    "Q33. paath dekho   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q34. paath dekho   [5]",
+    "Q35. paath dekho   [5]",
+    "Q36. paath dekho   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q37. Aadhaar paath: The Enemy",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q38. Aadhaar paath: The Tiger King",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q39. Aadhaar paath: Indigo",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhika kaun?",
+       "options": [
+        "Anees Jung",
+        "Daudet",
+        "Tagore"
+       ]
+      },
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Asokamitran",
+        "Fischer",
+        "Daudet"
+       ]
+      },
+      {
+       "q": "Kaun sa saal?",
+       "options": [
+        "1917",
+        "1947",
+        "1905"
+       ]
+      },
+      {
+       "q": "YMCA pool kahan?",
+       "options": [
+        "California",
+        "Alaska",
+        "Delhi"
+       ]
+      },
+      {
+       "q": "\"My Mother at Sixty-six\" ke kavi?",
+       "options": [
+        "Kamala Das",
+        "Keats",
+        "Frost"
+       ]
+      },
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "John Updike",
+        "Kalki",
+        "Buck"
+       ]
+      },
+      {
+       "q": "Natak ke lekhak?",
+       "options": [
+        "Susan Hill",
+        "Updike",
+        "Buck"
+       ]
+      },
+      {
+       "q": "Station kaun sa?",
+       "options": [
+        "Grand Central",
+        "New Delhi",
+        "Kings Cross"
+       ]
+      },
+      {
+       "q": "Kaunsi bhasha ki paath?",
+       "options": [
+        "French",
+        "German",
+        "English"
+       ]
+      },
+      {
+       "q": "Evans kis ki kahani?",
+       "options": [
+        "Colin Dexter",
+        "Susan Hill",
+        "Updike"
+       ]
+      },
+      {
+       "q": "Antarctica ka mahatva?",
+       "options": [
+        "paryavaran indicator",
+        "vyapar",
+        "yuddh"
+       ]
+      },
+      {
+       "q": "Pedlar kya bechta hai?",
+       "options": [
+        "rattrap",
+        "joote",
+        "kapde"
+       ]
+      },
+      {
+       "q": "Kaun interview se darte the?",
+       "options": [
+        "Umberto Eco aur kai writers",
+        "sab",
+        "koi nahi"
+       ]
+      },
+      {
+       "q": "Sophie kis se milna chahti thi?",
+       "options": [
+        "Danny Casey",
+        "Geoff",
+        "Jansie"
+       ]
+      },
+      {
+       "q": "Kitne tiger maare?",
+       "options": [
+        "99",
+        "50",
+        "10"
+       ]
+      },
+      {
+       "q": "Dr. Sadao kis desh ka?",
+       "options": [
+        "Japan",
+        "America",
+        "India"
+       ]
+      },
+      {
+       "q": "Saheb kya dhoondhta tha?",
+       "options": [
+        "joote",
+        "kitab",
+        "khana"
+       ]
+      },
+      {
+       "q": "Mukesh ka gaon?",
+       "options": [
+        "Firozabad",
+        "Seemapuri",
+        "Delhi"
+       ]
+      },
+      {
+       "q": "Mukesh kya banna chahta tha?",
+       "options": [
+        "car mechanic",
+        "daktar",
+        "adhyaapak"
+       ]
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "bachpan aur gareebi",
+        "vyapar",
+        "khel"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Lost spring\" ka matlab likho."
+      },
+      {
+       "q": "Pancake ka upyog kyun?"
+      },
+      {
+       "q": "Satyagraha kya hai?"
+      },
+      {
+       "q": "Hydrophobia kya hai?"
+      },
+      {
+       "q": "\"A Thing of Beauty\" ka saar likho."
+      },
+      {
+       "q": "Skunk ka kya matlab?"
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kaanch ki bhatti ke do nuksaan."
+      },
+      {
+       "q": "Subbu kaisa insaan tha?"
+      },
+      {
+       "q": "Gandhi ka pehla kadam kya tha?"
+      },
+      {
+       "q": "Practice ka mahatva likho."
+      },
+      {
+       "q": "Roadside stand wale kisan ki samashya."
+      },
+      {
+       "q": "Jo ka kaaran kya tha?"
+      },
+      {
+       "q": "Derry society se door kyun?"
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Saheb aur Mukesh ki zindagi me farak likho (100 shabd)."
+      },
+      {
+       "q": "Gemini Studios ke mahaul ka varnan likho (100 shabd)."
+      },
+      {
+       "q": "Champaran satyagraha ka varnan likho (100 shabd)."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Lost Spring",
+       "passage": "Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\". Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: bachpan ki chori, gareebi ka chakra, aur samajik badlav ki zaroorat."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Saheb ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Poets and Pancakes",
+       "passage": "Asokamitran ki Gemini Studios ke anubhav par rachna. Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bhavna: film studio ka aantar bhaav, aur kavi ki aankh se dekha sansar."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Lekhak ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Indigo",
+       "passage": "Louis Fischer ki Lalbihari (indigo) ki kahani - Bihar me 1917. Rajkumar Shukla - shareef shareer, jiddu (persistent) kisan, Gandhi ke paas aaya.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"indigo\" shabd ka arth apne shabdon me likho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gandhi ke liye sabse bada dhan - bharosa aur chhota kadam."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Shukla ke liye kya diya gaya hai?"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (?)    [1]",
+    "Q2. (?)    [1]",
+    "Q3. (?)    [1]",
+    "Q4. (?)    [1]",
+    "Q5. (?)    [1]",
+    "Q6. (?)    [1]",
+    "Q7. (?)    [1]",
+    "Q8. (?)    [1]",
+    "Q9. (?)    [1]",
+    "Q10. (?)    [1]",
+    "Q11. (?)    [1]",
+    "Q12. (?)    [1]",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "Q17. (?)    [1]",
+    "Q18. (?)    [1]",
+    "Q19. (?)    [1]",
+    "Q20. (?)    [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q21. paath dekho   [2]",
+    "Q22. paath dekho   [2]",
+    "Q23. paath dekho   [2]",
+    "Q24. paath dekho   [2]",
+    "Q25. paath dekho   [2]",
+    "Q26. paath dekho   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q27. paath dekho   [3]",
+    "Q28. paath dekho   [3]",
+    "Q29. paath dekho   [3]",
+    "Q30. paath dekho   [3]",
+    "Q31. paath dekho   [3]",
+    "Q32. paath dekho   [3]",
+    "Q33. paath dekho   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q34. paath dekho   [5]",
+    "Q35. paath dekho   [5]",
+    "Q36. paath dekho   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q37. Aadhaar paath: Lost Spring",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q38. Aadhaar paath: Poets and Pancakes",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "Q39. Aadhaar paath: Indigo",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    "    - dekho paath  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Last Lesson"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad Alsace-Lorraine par Germany ka kabza.",
+    "Franz school jaate hue darta hai - M.",
+    "Hamel ne participle ke bare me poochha tha.",
+    "Yaad rakho: the last lesson"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Lost Spring"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\".",
+    "Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna.",
+    "Mukesh - Firozabad me 20,000 bachche kaanch (glass) ki bhatti me.",
+    "Yaad rakho: lost spring"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Deep Water"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "William Douglas ki aatmkatha (autobiography) ka ansh.",
+    "Bachpan me samudra-tat par lehar ne use dabaya - darr baith gaya.",
+    "California ke YMCA pool me kisi ne paani me dhakel diya - darr gehra hua.",
+    "Yaad rakho: deep water"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Rattrap"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Selma Lagerlof ki kahani - ek pedlar (phiriwala) rattrap (chuhedani) bechta hai.",
+    "Pedlar duniya ko ek bada rattrap samajh ta hai - jaal jisme sab phans jaate hain.",
+    "Edla Willmansson (beti) uski izzat karti hai - usse bhai ki tarah.",
+    "Yaad rakho: the rattrap"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Indigo"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Louis Fischer ki Lalbihari (indigo) ki kahani - Bihar me 1917.",
+    "Rajkumar Shukla - shareef shareer, jiddu (persistent) kisan, Gandhi ke paas aaya.",
+    "Tinakathiya (indigo) ki kheti kisanon ko garib bana rahi thi.",
+    "Yaad rakho: indigo"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Poets and Pancakes"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Asokamitran ki Gemini Studios ke anubhav par rachna.",
+    "Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak.",
+    "Pancakes ka wahi makeup - har artist par lagta tha.",
+    "Yaad rakho: poets and pancakes"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Interview"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Wells, Rudyard Kipling aur Shaw ke vichaar.",
+    "Umberto Eco ka interview - nausar ka daora aur Cambridge.",
+    "Eco ki pustakein aur unki diye jawaab - ek lambi baatcheet.",
+    "Yaad rakho: the interview"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Going Places"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Barton ki kahani - Sophie ki sapno ki duniya.",
+    "Sophie ek ladki - Danny Casey (football star) ke sapne dekhti hai.",
+    "Sophie aur Jansie ka farak - sapna vs asliyata.",
+    "Yaad rakho: going places"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Flamingo Poems: My Mother at Sixty-six, An Elementary School Classroom in a Slum, Keeping Quiet, A Thing of Beauty, A Roadside Stand, Aunt Jennifer's Tigers"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr.",
+    "\"An Elementary School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne.",
+    "\"Keeping Quiet\" (Pablo Neruda) - thodi shanti aur apne andar jhaankna.",
+    "Yaad rakho: flamingo poems: my mother at sixty-six, an elementary school classroom in a slum, keeping quiet, a thing of beauty, a roadside stand, aunt jennifer's tigers"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Third Level"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Jack Finney ki kahani - Grand Central Station ka \"teesra star\" (third level).",
+    "Charley ko teesre star par 1894 ki duniya milti hai - purani America.",
+    "Wahan se usne gaadi (currency) badal kar tikat khareedi.",
+    "Yaad rakho: the third level"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Tiger King"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kalki ki vyang (satire) kahani - Pratibandapuram ka Maharaja.",
+    "Janm ke samay jyotishi (astrologer) ne kaha - maut tiger se hogi.",
+    "Maharaja ne 99 tiger maar daale - khatra door karne ke liye.",
+    "Yaad rakho: the tiger king"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Journey to the End of the Earth"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Tishani Doshi ki Antarctica yatra ka varnan.",
+    "Antarctica - dharti ka sabse thanda, sukha aur hawadar (windy) mahadeep.",
+    "Student group ka \"Journey to the end of the Earth\" - 3 week ka daora.",
+    "Yaad rakho: journey to the end of the earth"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Enemy"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Yuddh ke samay ek American yudhasi (soldier) ghayal state me aata hai.",
+    "Sadao aur Hana uski dekhbhal karte hain - desh ka dushman hone par bhi.",
+    "Naukar (servant) aur gaon ke log shak (suspicion) karte hain.",
+    "Yaad rakho: the enemy"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Should Wizard Hit Mommy"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "John Updike ki kahani - Jack apni beti Jo ko kahani sunata hai.",
+    "Kahani me Roger Skunk (badbu wala skunk) ki durgandh ka ilaaj.",
+    "Wizard ki madad se who gulab jaisi khushbu milti hai.",
+    "Yaad rakho: should wizard hit mommy"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: On the Face of It"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Susan Hill ka natak - Derry (chehre par nishan) aur Mr.",
+    "Derry society se door - log usse dar kar door rehte hain.",
+    "Lamb ki jhopdi - seb ke ped, makkhiyan aur ek ajeeb santosh.",
+    "Yaad rakho: on the face of it"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Evans Tries an O-level & Memories of Childhood"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"Evans Tries an O-level\" (Colin Dexter) - jail ka kaidi Evans pariksha dena chahta hai.",
+    "Governor (jail adhikari) aur shikshak ke saath tayaari.",
+    "Ant me pakda jaata hai - par vardi (dress) ka raaz.",
+    "Yaad rakho: evans tries an o-level & memories of childhood"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

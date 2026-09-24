@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 5,
+  "chapterTitle": "Our National Symbols",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Our National Symbols",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Our National Symbols (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Tiranga - hamara rashtriya dhwaj (flag) - 3 rang."
+  },
+  {
+   "type": "p",
+   "text": "Kesari (sahasi), safed (shanti), hara (hariyali)."
+  },
+  {
+   "type": "p",
+   "text": "Rashtriya pashu - bagh; rashtriya pakshi - mor."
+  },
+  {
+   "type": "p",
+   "text": "Rashtriya fal - aam; rashtriya phool - kamal."
+  },
+  {
+   "type": "p",
+   "text": "Rashtragaan - Jan Gan Man."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prateek",
+    "Kaun"
+   ],
+   "rows": [
+    [
+     "Dhwaj",
+     "tiranga"
+    ],
+    [
+     "Pashu",
+     "bagh"
+    ],
+    [
+     "Pakshi",
+     "mor"
+    ],
+    [
+     "Fal",
+     "aam"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tiranga me kitne rang hain?",
+    "Rashtriya pakshi kaun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Flag colour",
+   "text": "Tiranga banao aur rang bharo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tiranga",
+    "mor",
+    "bagh",
+    "kamal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Our National Symbols ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Tiranga - hamara rashtriya dhwaj (flag) - 3 rang",
+        "Ye baat paath me nahi aati",
+        "Iska Our National Symbols se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Our National Symbols ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Kesari (sahasi), safed (shanti), hara (hariyali)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Our National Symbols ke bare me ek line likho.",
+       "a": "Tiranga - hamara rashtriya dhwaj (flag) - 3 rang"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: tiranga"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Our National Symbols par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

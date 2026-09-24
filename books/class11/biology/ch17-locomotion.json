@@ -1,0 +1,380 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 17,
+  "chapterTitle": "Locomotion and Movement",
+  "level": "senior"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Locomotion and Movement",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Locomotion and Movement - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Gati (movement) - koshika, uttak aur ang ke sthar par; gaman (locomotion) - ek sthaan se doosre."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Asthi rog: ________ (asthi kamzor), arthritis, gout.",
+     "a": "osteoporosis"
+    },
+    {
+     "q": "Table dekhkar batao: Hinge ka udaharan kya hai?",
+     "a": "kuhni (elbow)"
+    },
+    {
+     "q": "Sahi ya galat batao: Jood (joints): hinj (hinge), goman (ball and socket), dhari (pivot) - aur unke examples.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ashi (skeleton) - asthi (bone), upastiy (cartilage), ligaament aur tendon."
+  },
+  {
+   "type": "p",
+   "text": "Ashi ke 2 bhaag: akshiya (axial - khopdi, merudand, pasli) aur upangiya (appendicular - haath-paanv)."
+  },
+  {
+   "type": "p",
+   "text": "Asthi ke prakar: lambi, chhoti, chapati, aniyamit."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Muscle ke sankuchan (contraction) ka sliding filament theory - actin aur myosin.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Manspeshi (muscle) - striated (voluntary), smooth, cardiac."
+  },
+  {
+   "type": "p",
+   "text": "Muscle ke sankuchan (contraction) ka sliding filament theory - actin aur myosin."
+  },
+  {
+   "type": "p",
+   "text": "Jood (joints): hinj (hinge), goman (ball and socket), dhari (pivot) - aur unke examples."
+  },
+  {
+   "type": "p",
+   "text": "Asthi rog: osteoporosis (asthi kamzor), arthritis, gout."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jood",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Hinge",
+     "kuhni (elbow)"
+    ],
+    [
+     "Ball and socket",
+     "kandha (shoulder)"
+    ],
+    [
+     "Pivot",
+     "gardan"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Axial aur appendicular me farak?",
+    "Muscle contraction ka theory likho.",
+    "Jood ke prakar likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Joint count",
+   "text": "Apne haath ke jood gino aur naam likho (ungli, kalai, kuhni)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "locomotion and movement"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gati (movement) aur asthi (skeleton)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Maanav me asthi-pinjar (206 haddiyaan) aur putaniyan; jod (joint) ke prakar: ball-socket, hinge, pivot - gati ko sambhav banate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Haddi (bone) aur upasthi (cartilage) ki sanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Osteocyte, collagen, calcium salt - haddi kathor, upasthi lacchadar; isliye kaan ki nok aur naak lachakdar hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Putani (muscle) ki sanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Actin aur myosin filament; sarcomere hi sankoche-ikaai; I-band/A-band aur Z-line ka khel.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Putani sankoche ka siddhant (sliding filament)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Calcium ion myosin se actin ko jud-ne deta hai, ATP se myosin modta hai - isliye muscle chhoti hoti hai aur bal banta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Red aur white muscle fibre",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Red (myoglobin zyada, aerobic, dheeraj) aur white (fast, anaerobic) - dhaura (marathon) aur sprint ke liye alag.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Asthi-pinjar ke karya aur asthi rog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sahay (support), raksha (khopdi), gati, khoon koshika banana; asthi-kushan (osteoporosis), gout aur arthritis - board me karan poochhte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Gati (movement) aur asthi (skeleton), Haddi (bone) aur upasthi (cartilage) ki sanrachna, Putani (muscle) ki sanrachna, Putani sankoche ka siddhant (sliding filament), Red aur white muscle fibre, Asthi-pinjar ke karya aur asthi rog - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kuhni ka jood?",
+       "options": [
+        "hinge",
+        "pivot",
+        "ball and socket"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kul ashiyan kitni?",
+       "options": [
+        "206",
+        "106",
+        "306"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Muscle contraction me kaun?",
+       "options": [
+        "actin aur myosin",
+        "calcium aur iron",
+        "collagen"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Osteoporosis me?",
+       "options": [
+        "asthi khokhli",
+        "jood dard",
+        "manspeshi dard"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kandha ka jood?",
+       "options": [
+        "ball and socket",
+        "hinge",
+        "pivot"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Maanav me asthi-pinjar (206 haddiyaan) aur putaniyan; jod (joint) ke prakar: ball-socket, hinge, pivot - gati ko sambhav banate hain.\nKaaran (R): Osteocyte, collagen, calcium salt - haddi kathor, upasthi lacchadar; isliye kaan ki nok aur naak lachakdar hoti hai.",
+       "a": "a - Paath kehta hai: Osteocyte, collagen, calcium salt - haddi kathor, upasthi lacchadar; isliye kaan ki nok aur naak lachakdar hoti hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Gati (movement) - koshika, uttak aur ang ke sthar par; gaman (locomotion) - ek sthaan se doosre.\nKaaran (R): Red (myoglobin zyada, aerobic, dheeraj) aur white (fast, anaerobic) - dhaura (marathon) aur sprint ke liye alag.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Actin aur myosin filament; sarcomere hi sankoche-ikaai; I-band/A-band aur Z-line ka khel.\nKaaran (R): Calcium ion myosin se actin ko jud-ne deta hai, ATP se myosin modta hai - isliye muscle chhoti hoti hai aur bal banta hai.",
+       "a": "a - Paath kehta hai: Calcium ion myosin se actin ko jud-ne deta hai, ATP se myosin modta hai - isliye muscle chhoti hoti hai aur bal banta hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Tendon aur ligament me farak.",
+       "a": "Tendon - manspeshi se haddi; ligament - haddi se haddi."
+      },
+      {
+       "q": "Smooth muscle kahan?",
+       "a": "Aant aur rakt-vahika me."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Ashi ke 2 bhaag likho.",
+       "a": "Axial aur appendicular skeleton."
+      },
+      {
+       "q": "Manav ashi ke mukhya bhaag likho (6 line).",
+       "a": "Khopdi, merudand, pasli, haath, paanv, peedvi."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Muscle contraction ka sliding filament theory samjhao.",
+       "a": "Actin myosin par sarki, calcium se trigger."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Locomotion and Movement",
+       "passage": "Gati (movement) - koshika, uttak aur ang ke sthar par; gaman (locomotion) - ek sthaan se doosre. Ashi (skeleton) - asthi (bone), upastiy (cartilage), ligaament aur tendon.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Asthi rog: osteoporosis (asthi kamzor), arthritis, gout.",
+         "a": "Asthi rog: osteoporosis (asthi kamzor), arthritis, gout."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Hinge ke liye kya diya gaya hai?",
+         "a": "kuhni (elbow)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne sharir ke 5 jood chhu kar batao aur naam likho.",
+       "a": "Apne shabdon me likho: Gati (movement) - koshika, uttak aur ang ke sthar par; gaman (locomotion) - ek sthaan se doosre. Ashi (skeleton) - asthi (bone), upastiy (cartilage), ligaament aur tendon."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: jood ke prakar aur asthi ki sankhya 206 - yaad rakho."
+  }
+ ]
+}

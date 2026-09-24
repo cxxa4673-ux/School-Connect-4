@@ -1,0 +1,295 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 18,
+  "chapterTitle": "Development",
+  "level": "senior"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Development",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part D - Economics"
+  },
+  {
+   "type": "p",
+   "text": "Vikas (development) ka matlab alag logon ke liye alag hota hai - kisan ke liye paani, mazdoor ke liye kaam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vikas ki maap (measure): aay (income), ________, swasthya, aur samanata.",
+     "a": "saaksharta"
+    },
+    {
+     "q": "Table dekhkar batao: Aay ka kya dikhata hai kya hai?",
+     "a": "paisa"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabke liye vikas (inclusive growth) hi asli vikas hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vikas ki maap (measure): aay (income), saaksharta, swasthya, aur samanata."
+  },
+  {
+   "type": "p",
+   "text": "Rashtriya aay (national income) average hai - isse garibi aur beth chhupti hai."
+  },
+  {
+   "type": "p",
+   "text": "HDI (Human Development Index) me saaksharta, umar aur aay - teenon hoti hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ aay (national income) average hai - isse garibi aur beth chhupti hai.",
+     "a": "Rashtriya"
+    },
+    {
+     "q": "Sahi ya galat batao: Vikas me paryavaran ka dhyan rakhna zaroori - pradushan se tabahi hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sustaintable development: aaj ki zaroorat poori karo par kal ke liye bacha rakhna."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me vikas ka lakshya: garibi hataana, shiksha, swasthya, aur rojgar."
+  },
+  {
+   "type": "p",
+   "text": "Vikas me paryavaran ka dhyan rakhna zaroori - pradushan se tabahi hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Sabke liye vikas (inclusive growth) hi asli vikas hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Maap",
+    "Kya dikhata hai"
+   ],
+   "rows": [
+    [
+     "Aay",
+     "paisa"
+    ],
+    [
+     "Saaksharta",
+     "padhai"
+    ],
+    [
+     "Swasthya",
+     "jeene ka samay"
+    ],
+    [
+     "HDI",
+     "teenon milkar"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vikas ki 3 maapein likho.",
+    "Sustaintable development kya hai?",
+    "Average aay ka nuksaan kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My goal",
+   "text": "Apne parivar ke liye \"vikas\" ka matlab 5 line me likho (shiksha, ghar, swasthya, paani)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vikas",
+    "aay",
+    "HDI",
+    "sustaintable",
+    "inclusive"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "HDI me kya shaamil?",
+       "options": [
+        "saaksharta, umar, aay",
+        "sirf aay",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sustaintable ka matlab?",
+       "options": [
+        "kal ke liye bachana",
+        "sab kharch karna",
+        "kheti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat ka lakshya?",
+       "options": [
+        "garibi hataana",
+        "tax",
+        "railway"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Average aay se kya chhupta hai?",
+       "options": [
+        "beth",
+        "jod",
+        "guna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Vikas ki maap (measure): aay (income), saaksharta, swasthya, aur samanata.\nKaaran (R): Sustaintable development: aaj ki zaroorat poori karo par kal ke liye bacha rakhna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rashtriya aay (national income) average hai - isse garibi aur beth chhupti hai.\nKaaran (R): Sabke liye vikas (inclusive growth) hi asli vikas hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sustaintable development: aaj ki zaroorat poori karo par kal ke liye bacha rakhna.\nKaaran (R): Bharat me vikas ka lakshya: garibi hataana, shiksha, swasthya, aur rojgar.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Vikas ka matlab kya hai?",
+       "a": "Jeevan ka behtar hona."
+      },
+      {
+       "q": "Inclusive growth kya hai?",
+       "a": "Sabko shaamil karke vikas."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Vikas ki 4 maap likho aur ek udaharan do.",
+       "a": "Aay, shiksha, swasthya, samanata."
+      },
+      {
+       "q": "Sustaintable development kyun zaroori hai - 5 line.",
+       "a": "Paryavaran bachana, aane wali peedhi, kheti, paani."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Development",
+       "passage": "Vikas (development) ka matlab alag logon ke liye alag hota hai - kisan ke liye paani, mazdoor ke liye kaam. Vikas ki maap (measure): aay (income), saaksharta, swasthya, aur samanata.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"vikas\" shabd ka arth apne shabdon me likho.",
+         "a": "Vikas (development) ka matlab alag logon ke liye alag hota hai - kisan ke liye paani, mazdoor ke liye kaam."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sabke liye vikas (inclusive growth) hi asli vikas hai.",
+         "a": "Sabke liye vikas (inclusive growth) hi asli vikas hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Aay ke liye kya diya gaya hai?",
+         "a": "paisa"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vikas ki maap aur sustainable development - 3 mark ka sawaal."
+  }
+ ]
+}

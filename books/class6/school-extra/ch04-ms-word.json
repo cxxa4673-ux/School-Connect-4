@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 4,
+  "chapterTitle": "Word Processing: MS Word",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Word Processing: MS Word",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Word Processing: MS Word (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Word me patra, project aur report likhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Font, size, colour se likhai sundar banate hain."
+  },
+  {
+   "type": "p",
+   "text": "Bold, Italic, Underline se akshar ubharte hain."
+  },
+  {
+   "type": "p",
+   "text": "Bullets, numbering aur table se sundar layout."
+  },
+  {
+   "type": "p",
+   "text": "Spell check se galti sudharti hai - F7."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Tareeka"
+   ],
+   "rows": [
+    [
+     "Bold",
+     "Ctrl+B"
+    ],
+    [
+     "Italic",
+     "Ctrl+I"
+    ],
+    [
+     "Underline",
+     "Ctrl+U"
+    ],
+    [
+     "Save",
+     "Ctrl+S"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Spell check kaise chalate hain?",
+    "Table kyun banate hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make a report",
+   "text": "Ek page ka project report likho aur format karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "font",
+    "bold",
+    "table",
+    "spell check"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Word Processing: MS Word ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Word me patra, project aur report likhte hain",
+        "Ye baat paath me nahi aati",
+        "Iska Word Processing: MS Word se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Word Processing: MS Word ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Font, size, colour se likhai sundar banate hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Word Processing: MS Word ke bare me ek line likho.",
+       "a": "Word me patra, project aur report likhte hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: font"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Word Processing: MS Word par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

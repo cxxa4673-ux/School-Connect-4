@@ -1,0 +1,313 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "Poems: The Tale of Custard the Dragon, For Anne Gregory",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Poems: The Tale of Custard the Dragon, For Anne Gregory",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Poems"
+  },
+  {
+   "type": "p",
+   "text": "\"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"The Tale of Custard the Dragon\" - Ogden Nash: ek billi ________ ke paas ek dragon \"Custard\" tha.",
+     "a": "Belinda"
+    },
+    {
+     "q": "Table dekhkar batao: Custard ka patra kya hai?",
+     "a": "dragon"
+    },
+    {
+     "q": "Sahi ya galat batao: Dono poems \"dikhawa aur sacchai\" par hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Custard bada darpok (coward) tha - sab usse mazaak karte the."
+  },
+  {
+   "type": "p",
+   "text": "Din me chor (pirate) aaya - sab chhip gaye, par Custard ne bahaduri dikhayi."
+  },
+  {
+   "type": "p",
+   "text": "Sabse darpok dikhne wala hi sabse bahadur nikla - yeh kahani ka sabak hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ bada darpok (coward) tha - sab usse mazaak karte the.",
+     "a": "Custard"
+    },
+    {
+     "q": "Sahi ya galat batao: Sandesh: asli sundarta andar ki baat hai, bahari rang nahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"For Anne Gregory\" - W.B. Yeats: ek ladki Anne apne baal (hair) ke rang par charcha karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavi kehte hain - koi insaan \"baalon ke rang\" se pyaar nahi kar sakta, sirf tumse."
+  },
+  {
+   "type": "p",
+   "text": "Sandesh: asli sundarta andar ki baat hai, bahari rang nahi."
+  },
+  {
+   "type": "p",
+   "text": "Dono poems \"dikhawa aur sacchai\" par hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Patra",
+    "Sandesh"
+   ],
+   "rows": [
+    [
+     "Custard",
+     "dragon",
+     "bahaduri chhupi hoti hai"
+    ],
+    [
+     "For Anne Gregory",
+     "Anne",
+     "sundarta andar ki"
+    ]
+   ],
+   "widths": [
+    190,
+    130,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Custard kaisa tha?",
+    "Chor aane par kya hua?",
+    "Anne Gregory ki kavita ka sandesh kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hero in disguise",
+   "text": "Apne aas ke kisi shaant vyakti ki ek bahaduri likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "courage",
+    "appearance",
+    "beauty",
+    "humour"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Custard kaun tha?",
+       "options": [
+        "dragon",
+        "billi",
+        "chor"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Custard kaisa tha?",
+       "options": [
+        "darpok",
+        "bahadur",
+        "chhota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ka lekhak?",
+       "options": [
+        "Ogden Nash",
+        "Yeats",
+        "Frost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"For Anne Gregory\" me charcha kis par?",
+       "options": [
+        "baalon ke rang",
+        "paisa",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sandesh?",
+       "options": [
+        "andar ki sundarta",
+        "bahari rang",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): \"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha.\nKaaran (R): Dono poems \"dikhawa aur sacchai\" par hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Custard bada darpok (coward) tha - sab usse mazaak karte the.\nKaaran (R): Sandesh: asli sundarta andar ki baat hai, bahari rang nahi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Din me chor (pirate) aaya - sab chhip gaye, par Custard ne bahaduri dikhayi.\nKaaran (R): Sabse darpok dikhne wala hi sabse bahadur nikla - yeh kahani ka sabak hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Chor kaise aaya?",
+       "a": "Pirate bankar, talwar ke saath."
+      },
+      {
+       "q": "Custard ne kya kiya?",
+       "a": "Ghar (pirate) par hamla kiya aur use khaya."
+      },
+      {
+       "q": "Anne ka mansha?",
+       "a": "Woh chahti thi ki usse baalon ke rang ke liye na dekha jaaye."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Dikhne me chhota/bada koi mayne nahi - andar ki baat mayne rakhti hai\" - 100 shabdon me likho.",
+       "a": "Apne shabdon me likho: \"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha. Custard bada darpok (coward) tha - sab usse mazaak karte the."
+      },
+      {
+       "q": "Dono kavitaon ki tulna karo - 6 line.",
+       "a": "Dikhawa vs sacchai; humar aur sandesh."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Poems: The Tale of Custard the Dragon, For Anne Gregory",
+       "passage": "\"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha. Custard bada darpok (coward) tha - sab usse mazaak karte the.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Dono poems \"dikhawa aur sacchai\" par hain.",
+         "a": "Dono poems \"dikhawa aur sacchai\" par hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Custard ke liye kya diya gaya hai?",
+         "a": "dragon"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kisi dost ki chhupi hui khoobi likho - 4 line.",
+       "a": "Apne shabdon me likho: \"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha. Custard bada darpok (coward) tha - sab usse mazaak karte the."
+      },
+      {
+       "q": "Hasya kavita padhne ka kya maza hai - 3 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Custard ka double meaning - \"coward\" par bahadur."
+  }
+ ]
+}

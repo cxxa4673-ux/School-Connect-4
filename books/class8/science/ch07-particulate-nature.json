@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 7,
+  "chapterTitle": "Particulate Nature of Matter",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Particulate Nature of Matter",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Cheezein chhote-chhote kanon se bani hain - dekho kaise!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kanon ke beech khali jagah (space) hoti hai; wahan aapse zyada khali jagah hai - ________ wo hilte rehte hain.",
+     "a": "kyunki"
+    },
+    {
+     "q": "Table dekhkar batao: Thos ka kanon ki sthiti kya hai?",
+     "a": "kas kar"
+    },
+    {
+     "q": "Sahi ya galat batao: Sublimation: kuch padarth seedha thos se gas bante hain - jaise camphor (kapoor), naphthalene ki goli.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Padarth kan (particles) se bana hai - bahut chhote, aankh se na dikhne wale."
+  },
+  {
+   "type": "p",
+   "text": "Kanon ke beech khali jagah (space) hoti hai; wahan aapse zyada khali jagah hai - kyunki wo hilte rehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Kanon ki gati (motion) se hi khushbu door tak pahunchti hai - diffusion."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Garam karne par kan tez chalte hain aur ________ chale jaate hain - isi se inkn (ink) paani me faileta hai.",
+     "a": "door-door"
+    },
+    {
+     "q": "Sahi ya galat batao: Avastha badalne par kan wahi rehte hain - sirf unka arrangement badalta hai (barf, paani, bhaapp).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Garam karne par kan tez chalte hain aur door-door chale jaate hain - isi se inkn (ink) paani me faileta hai."
+  },
+  {
+   "type": "p",
+   "text": "Teen avastha: thos (kan kas kar), dravia (kan chhote paas-paas), gas (kan door-door aur bahut tez)."
+  },
+  {
+   "type": "p",
+   "text": "Avastha badalne par kan wahi rehte hain - sirf unka arrangement badalta hai (barf, paani, bhaapp)."
+  },
+  {
+   "type": "p",
+   "text": "Sublimation: kuch padarth seedha thos se gas bante hain - jaise camphor (kapoor), naphthalene ki goli."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Avastha",
+    "Kanon ki sthiti",
+    "Aakar"
+   ],
+   "rows": [
+    [
+     "Thos",
+     "kas kar",
+     "nishchit"
+    ],
+    [
+     "Dravia",
+     "dheela",
+     "patra ka"
+    ],
+    [
+     "Gas",
+     "door-door",
+     "pura patra"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Thos, draw aur gas me kya farak hai?",
+    "Diffusion kya hai?",
+    "Sublimation ka udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Diffusion in water",
+   "text": "Ek glass saaf paani lo, usme ek boond (drop) kali inkn daalo. Har 5 minute par photo/naqsh banao - kitni der me pura failela?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kan (particle)",
+    "diffusion",
+    "sublimation",
+    "avastha (state)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kanon ke beech kya hai?",
+       "options": [
+        "khali jagah",
+        "hawa",
+        "paani"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sublimation ka udaharan?",
+       "options": [
+        "kapoor",
+        "barf",
+        "loha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Garam karne par kan?",
+       "options": [
+        "tez chalte hain",
+        "ruk jaate hain",
+        "gayab ho jaate hain"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Diffusion ka ek udaharan likho.",
+       "a": "Khushbu ka pura kamre me phailna."
+      },
+      {
+       "q": "Barf pighalne par paani kyun banta hai?",
+       "a": "Kan kas ko chhod dete hain, arrangement badalta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek glass paani me namak gholne ka pura process kan ke aadhar par samjhao (5 line).",
+       "a": "Namak ke kan paani ke kanon se door-door chale jaate hain aur ghul jaate hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har cheez kanon se bani hai - avastha badalti hai, kan nahi."
+  }
+ ]
+}

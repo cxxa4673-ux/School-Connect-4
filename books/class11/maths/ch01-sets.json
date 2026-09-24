@@ -1,0 +1,392 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Sets",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Sets",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sets - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Samooh (set) vastuon ka sankalan hai - jaise {1, 2, 3} ya varnamaala ke swar."
+  },
+  {
+   "type": "p",
+   "text": "Nirupan (roster) vidhi: {1, 2, 3}; gun-dharm (set-builder) vidhi: {x : x ek sam prakritik sankhya}."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Samooh (set) vastuon ka sankalan hai - jaise {1, 2, 3} ya ________ ke swar.",
+     "a": "varnamaala"
+    },
+    {
+     "q": "Sahi ya galat batao: Samooh ka upyog: ganit ki poora bhasha aur computer ke database me.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Khaali samooh (empty set) phi, seemit (finite) aur aseemit (infinite) samooh."
+  },
+  {
+   "type": "p",
+   "text": "Upasamooh (subset): A  subset  B ka matlab A ke sab tattv B me hain."
+  },
+  {
+   "type": "p",
+   "text": "Kul (universal) samooh U aur purak (complement) A'."
+  },
+  {
+   "type": "p",
+   "text": "Sangya (union) A  U  B - dono ke tattv; chhish (intersection) A  N  B - sirf saanjhe tattv."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (subset): A  subset  B ka matlab A ke sab tattv B me hain.",
+     "a": "Upasamooh"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghan (power) samooh: A ke sab upasamooh ka samooh; ghan sankhya = 2 raised to n.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Antar (difference) A - B = keval A ke tattv jo B me nahi."
+  },
+  {
+   "type": "p",
+   "text": "Venn aarekh se do samoohon ke sambandh saaf dikhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Ganit (cardinal) sankhya: n(A  U  B) = n(A) + n(B) - n(A  N  B)."
+  },
+  {
+   "type": "p",
+   "text": "Ghan (power) samooh: A ke sab upasamooh ka samooh; ghan sankhya = 2 raised to n."
+  },
+  {
+   "type": "p",
+   "text": "Samooh ka upyog: ganit ki poora bhasha aur computer ke database me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankriya",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "A  U  B",
+     "dono ke tattv"
+    ],
+    [
+     "A  N  B",
+     "saanjhe tattv"
+    ],
+    [
+     "A - B",
+     "A me par B me nahi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Khaali samooh kya hota hai?",
+    "n(A  U  B) ka sutra likho.",
+    "Power set kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class survey",
+   "text": "Apni class me 20 bachchon se poochho - kitne cricket, kitne football khelte hain. Union-intersection nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sets"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Samooh (set) aur nirupan ki vidhiyan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sangrah (collection) ki spasht paribhasha; roster vidhi (elements ginana) aur set-builder vidhi (gun likhna); N, Z, Q, R, Z+ ke chinh.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Samooh ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Khali (empty), parimit (finite), aparimit (infinite), samaan (equal), upasamooh (subset) aur sarvasamaveshi (universal set) U.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Upasamooh aur ghan (power) samooh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "A ke sabhi upasamooh ka samooh P(A); n elements wale set ke 2^n upasamooh hote hain; khaas upasamooh: khali aur khud set.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Samooh sankriyaayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan (union), prachhed (intersection), antar (difference), sammitiya (symmetric difference) aur poornak (complement) - aur unke chitra.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Venn chitra aur De Morgan ke niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "(A u B)c = Ac n Bc aur (A n B)c = Ac u Bc; venn chitra se hi ginti ke prashn hote hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Samooh me ginti (cardinal number)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "n(A u B) = n(A) + n(B) - n(A n B); teen set ke liye vistarit sutra; isse survey wale shabd-prashn hal hote hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Samooh (set) aur nirupan ki vidhiyan, Samooh ke prakar, Upasamooh aur ghan (power) samooh, Samooh sankriyaayein, Venn chitra aur De Morgan ke niyam, Samooh me ginti (cardinal number) - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "A = {1,2,3} ke upasamooh kitne?",
+       "options": [
+        "8",
+        "6",
+        "3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A  U  B me kaun tattv?",
+       "options": [
+        "dono ke",
+        "saanjhe",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Empty set ka chinh?",
+       "options": [
+        "phi",
+        "U",
+        "N"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A - B ka matlab?",
+       "options": [
+        "A me par B me nahi",
+        "B me par A me nahi",
+        "dono ke"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cardinal sankhya batati hai?",
+       "options": [
+        "tattv ki ginti",
+        "samooh ka rang",
+        "tattv ka bhaar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Samooh (set) vastuon ka sankalan hai - jaise {1, 2, 3} ya varnamaala ke swar.\nKaaran (R): Khali (empty), parimit (finite), aparimit (infinite), samaan (equal), upasamooh (subset) aur sarvasamaveshi (universal set) U.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Nirupan (roster) vidhi: {1, 2, 3}; gun-dharm (set-builder) vidhi: {x : x ek sam prakritik sankhya}.\nKaaran (R): A ke sabhi upasamooh ka samooh P(A); n elements wale set ke 2^n upasamooh hote hain; khaas upasamooh: khali aur khud set.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Khaali samooh (empty set) phi, seemit (finite) aur aseemit (infinite) samooh.\nKaaran (R): Upasamooh (subset): A  subset  B ka matlab A ke sab tattv B me hain.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Roster aur set-builder me farak likho.",
+       "a": "Roster me tattv likhe jaate hain; set-builder me niyam."
+      },
+      {
+       "q": "Complement ka udaharan do.",
+       "a": "U = 1..10 me A = even, to A' = odd."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "n(A) = 12, n(B) = 15, n(A  N  B) = 5 ho to n(A  U  B)?",
+       "a": "12 + 15 - 5 = 22."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek class me 40 bachche hain - 25 cricket khelte hain, 20 badminton, 10 dono. Kitne koi khel nahi khelte?",
+       "a": "n(A  U  B) = 25 + 20 - 10 = 35; koi khel nahi = 5."
+      },
+      {
+       "q": "Shakti (power) samooh ka udaharan do A = {a, b} ke liye.",
+       "a": "phi, {a}, {b}, {a, b} - 4 upasamooh."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Sets",
+       "passage": "Samooh (set) vastuon ka sankalan hai - jaise {1, 2, 3} ya varnamaala ke swar. Nirupan (roster) vidhi: {1, 2, 3}; gun-dharm (set-builder) vidhi: {x : x ek sam prakritik sankhya}.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Venn aarekh se do samoohon ke sambandh saaf dikhte hain.",
+         "a": "Venn aarekh se do samoohon ke sambandh saaf dikhte hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: A  U  B ke liye kya diya gaya hai?",
+         "a": "dono ke tattv"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Venn aarekh mein A  N  B ko shade karo.",
+       "a": "A  N  B ka arth: saanjhe tattv."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: n(A  U  B) ka sutra aur power set (2^n) - har saal sawaal."
+  }
+ ]
+}

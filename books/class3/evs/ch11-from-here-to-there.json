@@ -1,0 +1,149 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 11,
+  "chapterTitle": "From Here to There",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "From Here to There",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "School kaise jaate ho? Paid, cycle, bus ya gaadi? Har zariya ka apna maza!"
+  },
+  {
+   "type": "p",
+   "text": "Aaane-jaane ke kaee zariye hain. Kuch ghar ke paas hote hain (paid, cycle), kuch door ke liye (bus, train, hawai jahaz)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Zariya",
+    "Kahan achha"
+   ],
+   "rows": [
+    [
+     "Paid",
+     "ghar ke paas, sehat ke liye"
+    ],
+    [
+     "Cycle",
+     "chhoti doori"
+    ],
+    [
+     "Bus",
+     "sheher me"
+    ],
+    [
+     "Train",
+     "lambi doori, sasti"
+    ],
+    [
+     "Hawai jahaz",
+     "sabse tez, mehnga"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tum school kaise jaate ho?",
+    "Sabse tez zariya kaun sa hai?",
+    "Paidal jaane se kya faayda hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Doori ka naksha",
+   "text": "Kagaz par apne ghar se school tak ka rasta banao. Khoobsoorat cheezein mark karo - ped, dukan, mandir. Likho: 1 km ya 2 km?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paidal (walk)",
+    "sawaari (vehicle)",
+    "doori (distance)",
+    "tez (fast)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse tez sawaari kaun si hai?",
+       "options": [
+        "paidal",
+        "cycle",
+        "hawai jahaz"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Paidal chalne se sehat:",
+       "options": [
+        "achhi hoti hai",
+        "kharab hoti hai",
+        "kuch nahi hota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lambi doori ke liye sahi:",
+       "options": [
+        "train",
+        "cycle",
+        "paidal"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do sawaariyon ke naam likho.",
+       "a": "Bus aur train."
+      },
+      {
+       "q": "Cycle kis liye achhi hai?",
+       "a": "Chhoti doori aur sehat ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne ghar se kisi pasandeeda jagah ka rasta likho aur batao kaise jaoge.",
+       "a": "Apne shabdon me likho: Aaane-jaane ke kaee zariye hain. Kuch ghar ke paas hote hain (paid, cycle), kuch door ke liye (bus, train, hawai jahaz)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sawaari chuno doori ke hisaab se - chhoti doori paidal hi achhi hai."
+  }
+ ]
+}

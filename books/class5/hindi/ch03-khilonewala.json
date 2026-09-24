@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 3,
+  "chapterTitle": "Khilonewala (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Khilonewala (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Khilonewala (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (toy seller) gali me aata hai aur bachche daudte hain.",
+     "a": "Khilonewala"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka bhav: bachpan aur sapne.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Khilonewala (toy seller) gali me aata hai aur bachche daudte hain."
+  },
+  {
+   "type": "p",
+   "text": "Wo tarah-tarah ke khilone laata hai - chimta, mor, ghoda."
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ki nanni aankhon me sapne."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ki nanni aankhon me sapne.",
+     "a": "Bachchon"
+    },
+    {
+     "q": "Sahi ya galat batao: Khilone se seekh - rang, aakaar, aawaz.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavita me karuna (compassion) - kuch bachche kharid nahi paate."
+  },
+  {
+   "type": "p",
+   "text": "Kavi bachchon ke mann ki baat likhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Khilone se seekh - rang, aakaar, aawaz."
+  },
+  {
+   "type": "p",
+   "text": "Kavita ka bhav: bachpan aur sapne."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Khilonewala",
+     "khilone bechne wala"
+    ],
+    [
+     "Karuna",
+     "daya"
+    ],
+    [
+     "Sapne",
+     "kalpana"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Khilonewala kya laata hai?",
+    "Bachche kyun daudte hain?",
+    "Kavita ka bhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Toy talk",
+   "text": "Apne khilone ka 5 line me varnan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "khilonewala",
+    "khilona",
+    "bachche",
+    "karuna",
+    "sapne"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Khilonewala kya bechta hai?",
+       "options": [
+        "khilone",
+        "mitti",
+        "khaana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachche kya karte hain?",
+       "options": [
+        "daudte hain",
+        "rote hain",
+        "sote hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Karuna ka matlab?",
+       "options": [
+        "daya",
+        "krodh",
+        "lalach"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek khilone ka naam likho.",
+       "a": "Ghoda, mor, chimta."
+      },
+      {
+       "q": "Kavita ka mool bhav likho.",
+       "a": "Bachpan ke sapne."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kavita ka saar 5 line me likho.",
+       "a": "Saar: Khilonewala (toy seller) gali me aata hai aur bachche daudte hain. Wo tarah-tarah ke khilone laata hai - chimta, mor, ghoda."
+      },
+      {
+       "q": "Apne ek khilone ki kahani likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek purana khilona kisi chhote bachche ko do - likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita padhte samay ruk kar bachchon ki bhavna socho."
+  }
+ ]
+}

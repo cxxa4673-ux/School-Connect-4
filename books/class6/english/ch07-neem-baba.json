@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Neem Baba",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Neem Baba",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 3 - Nurturing Nature"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gaon me ek purana ________ ka ped tha - sab usse \"Neem Baba\" kehte the.",
+     "a": "neem"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: ped sirf ped nahi - hamara parivar hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gaon me ek purana neem ka ped tha - sab usse \"Neem Baba\" kehte the."
+  },
+  {
+   "type": "p",
+   "text": "Ek ladka Amrit roz uski chhaya me khelta aur usse baatein karta - \"Babaji, aap itne bade kaise hue?\""
+  },
+  {
+   "type": "p",
+   "text": "Neem Baba kehte - \"Dhup, paani, mitti aur sabr - chaaron se bada hota hoon.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Neem Baba kehte - \"Dhup, paani, mitti aur sabr - ________ se bada hota hoon.\"",
+     "a": "chaaron"
+    },
+    {
+     "q": "Sahi ya galat batao: Gaon ne neem ki raksha ki aur naye paudhe bhi lagaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Uske patte kadwe hain, par dawa hai; chhaya thandi hai; aur uski jad zameen ko pakad rakhti hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek din log ped kaatne aaye. Amrit ne gaon walon ko jama kiya - \"Yeh humara baba hai, iski raksha karo.\""
+  },
+  {
+   "type": "p",
+   "text": "Gaon ne neem ki raksha ki aur naye paudhe bhi lagaye."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: ped sirf ped nahi - hamara parivar hota hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "bark",
+     "chhaal"
+    ],
+    [
+     "shade",
+     "chhaya"
+    ],
+    [
+     "medicine",
+     "dawa"
+    ],
+    [
+     "protect",
+     "raksha karna"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Neem Baba kis tarah bade hue?",
+    "Neem ke patte kaise hain?",
+    "Amrit ne kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tree story",
+   "text": "Apne mohalle ke sabse purane ped ke bare me 6 line likho - kya uska naam hai? Kaun baithta hai uski chhaya me?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "neem",
+    "shade",
+    "medicine",
+    "protect"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Neem ke patte kaise?",
+       "options": [
+        "kadwe",
+        "meethe",
+        "khatte"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neem ki chhaya?",
+       "options": [
+        "thandi",
+        "garam",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amrit ne kya kiya?",
+       "options": [
+        "ped bachaya",
+        "kaat diya",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Neem ke 2 upyog likho.",
+       "a": "Dawa aur daant saaf karna (datum)."
+      },
+      {
+       "q": "\"Protect\" ka matlab likho.",
+       "a": "Raksha karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ped hamare liye kyun zaroori hain - 5 line likho.",
+       "a": "Chhaya, oxygen, phal, mitti, jeev - accept sensible."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ped hamare parivar - raksha karo."
+  }
+ ]
+}

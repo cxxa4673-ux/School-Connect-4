@@ -1,0 +1,237 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 2,
+  "chapterTitle": "Operating System and File Management",
+  "level": "secondary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Operating System and File Management",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Operating System and File Management (Information Technology) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "OS user aur hardware ke beech setu (bridge) hai."
+  },
+  {
+   "type": "p",
+   "text": "File extension - .docx, .jpg, .mp3."
+  },
+  {
+   "type": "p",
+   "text": "Folder tree aur path (C:/Users/Name/Docs)."
+  },
+  {
+   "type": "p",
+   "text": "Copy, move, rename, delete - file operations."
+  },
+  {
+   "type": "p",
+   "text": "Backup aur restore - data suraksha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Extension",
+    "Prakaar"
+   ],
+   "rows": [
+    [
+     ".docx",
+     "document"
+    ],
+    [
+     ".jpg",
+     "image"
+    ],
+    [
+     ".mp3",
+     "audio"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "File extension ka kaam?",
+    "Backup kyun zaroori?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "File tree",
+   "text": "Apne subject-wise file tree banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "os",
+    "extension",
+    "path",
+    "backup"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Operating System and File Management ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "OS user aur hardware ke beech setu (bridge) hai",
+        "Ye baat paath me nahi aati",
+        "Iska Operating System and File Management se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Operating System and File Management ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "File extension - .docx, .jpg, .mp3",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): OS user aur hardware ke beech setu (bridge) hai.\nKaaran (R): Backup aur restore - data suraksha.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Copy, move, rename, delete - file operations.\nKaaran (R): OS user aur hardware ke beech setu (bridge) hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): File extension - .docx, .jpg, .mp3.\nKaaran (R): Folder tree aur path (C:/Users/Name/Docs).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Operating System and File Management ke bare me ek line likho.",
+       "a": "OS user aur hardware ke beech setu (bridge) hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: os"
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Operating System and File Management par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Operating System and File Management",
+       "passage": "OS user aur hardware ke beech setu (bridge) hai. File extension - .docx, .jpg, .mp3.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"os\" shabd ka arth apne shabdon me likho.",
+         "a": "OS user aur hardware ke beech setu (bridge) hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Backup aur restore - data suraksha.",
+         "a": "Backup aur restore - data suraksha."
+        },
+        {
+         "q": "Table ke aadhaar par batao: .docx ke liye kya diya gaya hai?",
+         "a": "document"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

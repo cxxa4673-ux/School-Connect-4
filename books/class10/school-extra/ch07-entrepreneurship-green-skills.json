@@ -1,0 +1,233 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 7,
+  "chapterTitle": "IT 402: Employability Skills - Entrepreneurship and Green Skills",
+  "level": "secondary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "IT 402: Employability Skills - Entrepreneurship and Green Skills",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT 402: Employability Skills - Entrepreneurship and Green Skills (Information Technology (IT 402)) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Udyamita - samasya ka samadhan dhoondhna."
+  },
+  {
+   "type": "p",
+   "text": "Business idea, cost aur customer ka basic idea."
+  },
+  {
+   "type": "p",
+   "text": "Green skills - paryavaran ke anukool kaam."
+  },
+  {
+   "type": "p",
+   "text": "Waste management aur energy saving at workplace."
+  },
+  {
+   "type": "p",
+   "text": "Kaushal + naitikta = tikau (sustainable) safalta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Green skill",
+     "solar, recycling"
+    ],
+    [
+     "Entrepreneur",
+     "naya product"
+    ],
+    [
+     "Sustainable",
+     "kam kachra"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Green skill ka udaharan?",
+    "Business idea kaise milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Idea pitch",
+   "text": "Ek business idea 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "entrepreneur",
+    "green skill",
+    "sustainable",
+    "waste"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Udyamita - samasya ka samadhan dhoondhna",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Employability Skills - Entrepreneurship and Green Skills se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Business idea, cost aur customer ka basic idea",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Udyamita - samasya ka samadhan dhoondhna.\nKaaran (R): Kaushal + naitikta = tikau (sustainable) safalta.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Waste management aur energy saving at workplace.\nKaaran (R): Udyamita - samasya ka samadhan dhoondhna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Business idea, cost aur customer ka basic idea.\nKaaran (R): Green skills - paryavaran ke anukool kaam.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me ek line likho.",
+       "a": "Udyamita - samasya ka samadhan dhoondhna"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: entrepreneur"
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: IT 402: Employability Skills - Entrepreneurship and Green Sk",
+       "passage": "Udyamita - samasya ka samadhan dhoondhna. Business idea, cost aur customer ka basic idea.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kaushal + naitikta = tikau (sustainable) safalta.",
+         "a": "Kaushal + naitikta = tikau (sustainable) safalta."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Green skill ke liye kya diya gaya hai?",
+         "a": "solar, recycling"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

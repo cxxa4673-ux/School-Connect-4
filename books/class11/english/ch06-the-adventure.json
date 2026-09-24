@@ -1,0 +1,306 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "The Adventure",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "The Adventure",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 6"
+  },
+  {
+   "type": "p",
+   "text": "Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jayant Narlikar ki ________ (science fiction) - Professor Gaitonde ki kahani.",
+     "a": "vigyan-katha"
+    },
+    {
+     "q": "Table dekhkar batao: Lekhak ka vivaran kya hai?",
+     "a": "Jayant Narlikar"
+    },
+    {
+     "q": "Sahi ya galat batao: Katha batati hai - vigyan, itihaas aur kalpana ka sangam.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Hosh aane par wo ek aisi duniya me hain jahan itihaas alag hai - Maratha rajya vijay hua."
+  },
+  {
+   "type": "p",
+   "text": "Wahan ke log \"Bharat\" ka itihaas doosri tarah likhte hain - aur wo usme mahatvapurn hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gaitonde ek itihaas ke ________ hain - Mumbai se Pune jaate hue accident hote hain.",
+     "a": "vaigyanik"
+    },
+    {
+     "q": "Sahi ya galat batao: Gaitonde wapas aa jaate hain par itihaas ke baare me sochte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gaitonde ko samajh aata hai - yeh parallel universe (samanantar duniya) hai."
+  },
+  {
+   "type": "p",
+   "text": "Theory: kai samanantar duniya ho sakti hain - kisi ek ghatna ke alag parinaam."
+  },
+  {
+   "type": "p",
+   "text": "Gaitonde wapas aa jaate hain par itihaas ke baare me sochte hain."
+  },
+  {
+   "type": "p",
+   "text": "Katha batati hai - vigyan, itihaas aur kalpana ka sangam."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "Vivaran"
+   ],
+   "rows": [
+    [
+     "Lekhak",
+     "Jayant Narlikar"
+    ],
+    [
+     "Vishay",
+     "parallel universe"
+    ],
+    [
+     "Nayak",
+     "Professor Gaitonde"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Gaitonde kaun the?",
+    "Parallel universe kya hai?",
+    "Katha ka mool bhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "What if",
+   "text": "Ek \"kya hota agar...\" likho (jaise: agar koi aavishkar na hota) - 6 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the adventure"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Jayant Narlikar",
+        "Ruskin Bond",
+        "Nani Palkhivala"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaitonde kya the?",
+       "options": [
+        "vaigyanik",
+        "kheladi",
+        "chitrakar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "parallel universe",
+        "yuddh",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaitonde ko kahan hosh aaya?",
+       "options": [
+        "doosri duniya",
+        "ghar",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Katha ka prakar?",
+       "options": [
+        "science fiction",
+        "romance",
+        "hasya"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani.\nKaaran (R): Theory: kai samanantar duniya ho sakti hain - kisi ek ghatna ke alag parinaam.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Wahan ke log \"Bharat\" ka itihaas doosri tarah likhte hain - aur wo usme mahatvapurn hai.\nKaaran (R): Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain.\nKaaran (R): Hosh aane par wo ek aisi duniya me hain jahan itihaas alag hai - Maratha rajya vijay hua.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Parallel universe ka matlab?",
+       "a": "Samanantar duniya jahan ghatnayein alag hui hain."
+      },
+      {
+       "q": "Gaitonde ko kaun sa itihaas mila?",
+       "a": "Jahan Maratha rajya vijayi tha."
+      },
+      {
+       "q": "Narlikar ka yogdan?",
+       "a": "Vigyan-katha aur astrophysics."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Itihaas ek rekha nahi, kai sambhavnayein hain\" - 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Vigyan-katha (science fiction) ka mahatva likho.",
+       "a": "Kalpana se vigyan ko nayi disha."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Adventure",
+       "passage": "Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani. Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Katha batati hai - vigyan, itihaas aur kalpana ka sangam.",
+         "a": "Katha batati hai - vigyan, itihaas aur kalpana ka sangam."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Lekhak ke liye kya diya gaya hai?",
+         "a": "Jayant Narlikar"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni ek vigyan-katha (5 line) likho.",
+       "a": "Apne shabdon me likho: Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani. Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: parallel universe aur Gaitonde ke anubhav - 5 mark me aata hai."
+  }
+ ]
+}

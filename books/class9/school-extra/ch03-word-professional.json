@@ -1,0 +1,237 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 3,
+  "chapterTitle": "Word Processing: Professional Documents",
+  "level": "secondary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Word Processing: Professional Documents",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Word Processing: Professional Documents (Information Technology) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Letter, report, resume aur notice banana."
+  },
+  {
+   "type": "p",
+   "text": "Styles aur theme se ek jaisa format."
+  },
+  {
+   "type": "p",
+   "text": "Table of contents (TOC) automatic banti hai."
+  },
+  {
+   "type": "p",
+   "text": "Track changes aur comments se sudhaar."
+  },
+  {
+   "type": "p",
+   "text": "Save as PDF aur print layout."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Document",
+    "Feature"
+   ],
+   "rows": [
+    [
+     "Report",
+     "TOC, headings"
+    ],
+    [
+     "Resume",
+     "table, style"
+    ],
+    [
+     "Notice",
+     "alignment"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "TOC kaise banti hai?",
+    "Track changes ka fayda?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make a resume",
+   "text": "Apna ek page ka resume banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "styles",
+    "toc",
+    "track changes",
+    "resume"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Word Processing: Professional Documents ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Letter, report, resume aur notice banana",
+        "Ye baat paath me nahi aati",
+        "Iska Word Processing: Professional Documents se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Word Processing: Professional Documents ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Styles aur theme se ek jaisa format",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Letter, report, resume aur notice banana.\nKaaran (R): Track changes aur comments se sudhaar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Track changes aur comments se sudhaar.\nKaaran (R): Letter, report, resume aur notice banana.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Styles aur theme se ek jaisa format.\nKaaran (R): Table of contents (TOC) automatic banti hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Word Processing: Professional Documents ke bare me ek line likho.",
+       "a": "Letter, report, resume aur notice banana"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: styles"
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Word Processing: Professional Documents par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Word Processing: Professional Documents",
+       "passage": "Letter, report, resume aur notice banana. Styles aur theme se ek jaisa format.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"styles\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Letter, report, resume aur notice banana."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Track changes aur comments se sudhaar.",
+         "a": "Track changes aur comments se sudhaar."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Report ke liye kya diya gaya hai?",
+         "a": "TOC, headings"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

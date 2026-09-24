@@ -1,0 +1,237 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 11,
+  "chapterTitle": "Art: Art Appreciation and Portfolio",
+  "level": "secondary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Art: Art Appreciation and Portfolio",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Art: Art Appreciation and Portfolio (Art Education) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Art appreciation - kala ko dekhna aur samajhna."
+  },
+  {
+   "type": "p",
+   "text": "Rang, rekha aur composition par tippani."
+  },
+  {
+   "type": "p",
+   "text": "Portfolio - apne kaam ka sangrah."
+  },
+  {
+   "type": "p",
+   "text": "Har kaam par date aur title likho."
+  },
+  {
+   "type": "p",
+   "text": "Exhibition se atm-vishwas badhta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kya"
+   ],
+   "rows": [
+    [
+     "Title",
+     "naam"
+    ],
+    [
+     "Medium",
+     "saman"
+    ],
+    [
+     "Date",
+     "samay"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Portfolio kya hota hai?",
+    "Art appreciation kaise karein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Portfolio page",
+   "text": "Apne 5 kaam ka portfolio banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "appreciation",
+    "portfolio",
+    "exhibition",
+    "tippani"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Art: Art Appreciation and Portfolio ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Art appreciation - kala ko dekhna aur samajhna",
+        "Ye baat paath me nahi aati",
+        "Iska Art: Art Appreciation and Portfolio se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Art: Art Appreciation and Portfolio ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Rang, rekha aur composition par tippani",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Art appreciation - kala ko dekhna aur samajhna.\nKaaran (R): Exhibition se atm-vishwas badhta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Exhibition se atm-vishwas badhta hai.\nKaaran (R): Art appreciation - kala ko dekhna aur samajhna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rang, rekha aur composition par tippani.\nKaaran (R): Portfolio - apne kaam ka sangrah.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Art: Art Appreciation and Portfolio ke bare me ek line likho.",
+       "a": "Art appreciation - kala ko dekhna aur samajhna"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: appreciation"
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Art: Art Appreciation and Portfolio par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Art: Art Appreciation and Portfolio",
+       "passage": "Art appreciation - kala ko dekhna aur samajhna. Rang, rekha aur composition par tippani.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"appreciation\" shabd ka arth apne shabdon me likho.",
+         "a": "Art appreciation - kala ko dekhna aur samajhna."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Exhibition se atm-vishwas badhta hai.",
+         "a": "Exhibition se atm-vishwas badhta hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Title ke liye kya diya gaya hai?",
+         "a": "naam"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Lines and Angles",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Lines and Angles",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do binduon ko milane wali seedhi lakeer \"________ segment\" kehlati hai.",
+     "a": "line"
+    },
+    {
+     "q": "Table dekhkar batao: Acute (nyoon) ka naap kya hai?",
+     "a": "90° se kam"
+    },
+    {
+     "q": "Sahi ya galat batao: 90° se chhota kona acute, 90° se bada obtuse aur 180° se bada reflex kehlata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Lakeerein aur kone - geometry ki pehli seedhi!"
+  },
+  {
+   "type": "p",
+   "text": "Do binduon ko milane wali seedhi lakeer \"line segment\" kehlati hai. Ek bindu se nikalne wali lakeer \"ray\" hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek bindu se ________ wali lakeer \"ray\" hoti hai.",
+     "a": "nikalne"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jab do ray ek bindu par milti hain to kona (angle) banta hai. Kone ko degree me naapte hain."
+  },
+  {
+   "type": "p",
+   "text": "Right angle = 90°, straight angle = 180°, pura chakkar = 360°."
+  },
+  {
+   "type": "p",
+   "text": "90° se chhota kona acute, 90° se bada obtuse aur 180° se bada reflex kehlata hai."
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Rectangle, square, triangle aur circle - inke kone alag-alag hote hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kona",
+    "Naap"
+   ],
+   "rows": [
+    [
+     "Acute (nyoon)",
+     "90° se kam"
+    ],
+    [
+     "Right",
+     "90°"
+    ],
+    [
+     "Obtuse (adhik)",
+     "90° se zyada, 180° se kam"
+    ],
+    [
+     "Straight",
+     "180°"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Line, ray aur line segment me kya farak hai?",
+    "Kitab ke kone ka angle kitne degree ka hota hai?",
+    "Ek acute angle ka udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Angle tester",
+   "text": "Kagaz ki do pattiyan lo, ek bindu par chipkao. Isse right angle, acute aur obtuse kone check karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "line",
+    "ray",
+    "kona (angle)",
+    "right angle",
+    "degree"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Right angle kitne degree ka hota hai?",
+       "options": [
+        "90°",
+        "180°",
+        "60°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "180° ka angle kya kehlata hai?",
+       "options": [
+        "straight angle",
+        "acute",
+        "reflex"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "90° se chhota kona?",
+       "options": [
+        "acute",
+        "obtuse",
+        "straight"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do acute angles ka jod 90° hai. Ek 30° hai to doosra?",
+       "a": "60°."
+      },
+      {
+       "q": "Ek pura chakkar kitne degree ka hota hai?",
+       "a": "360°."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne naam ke akshar me acute, right aur obtuse kone dhoondo - ek-ek likho.",
+       "a": "Right ka arth: 90°."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kone naapne ke liye protractor ya apna \"angle tester\" kaam aata hai."
+  }
+ ]
+}

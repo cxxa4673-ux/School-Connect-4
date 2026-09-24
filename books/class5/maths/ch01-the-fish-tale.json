@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "The Fish Tale",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "The Fish Tale",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ mandi me machhli kilo ke hisaab se bikti hai.",
+     "a": "Machhli"
+    },
+    {
+     "q": "Table dekhkar batao: Sardine ka lambai kya hai?",
+     "a": "10 cm"
+    },
+    {
+     "q": "Sahi ya galat batao: Machhliyan alag-alag aakaar ki hoti hain - chhoti sardine 10 cm, badi whale 30 metre tak!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Machhli wale bazaar me kitna bada hisaab chalta hai - wazan, keemat, raftaar!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek kilo ________ ka daam 120 rupaye ho to 5 kg ke 600 rupaye.",
+     "a": "machhli"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Machhli mandi me machhli kilo ke hisaab se bikti hai. Ek kilo machhli ka daam 120 rupaye ho to 5 kg ke 600 rupaye."
+  },
+  {
+   "type": "p",
+   "text": "Machhliyan alag-alag aakaar ki hoti hain - chhoti sardine 10 cm, badi whale 30 metre tak!"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Machhli",
+    "Lambai"
+   ],
+   "rows": [
+    [
+     "Sardine",
+     "10 cm"
+    ],
+    [
+     "Rohu",
+     "50 cm"
+    ],
+    [
+     "Shark",
+     "3 m"
+    ],
+    [
+     "Whale",
+     "30 m"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Bade number likhna"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "1000 = ek hazaar",
+    "10,000 = das hazaar",
+    "1,00,000 = ek lakh",
+    "10,00,000 = das lakh",
+    "1,00,00,000 = ek crore"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "1 kg machhli 120 rupaye ho to 3 kg ka kitna?",
+    "Sabse lambi machhli kaun hai?",
+    "Machhli wale log boat par kitne din rehte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fish market maths",
+   "text": "Ghar ke bazaar se 3 cheezein ke daam poochho (1 kg). Phir 2 kg, 3 kg aur aadhe kg ka daam nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "machhli (fish)",
+    "wazan (weight)",
+    "daam (price)",
+    "lambai (length)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 kg = kitne gram?",
+       "options": [
+        "1000 g",
+        "100 g",
+        "10 g"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "5 kg machhli 120 rupaye prati kg par?",
+       "options": [
+        "600",
+        "500",
+        "620"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Whale kitni lambi hoti hai?",
+       "options": [
+        "30 m",
+        "3 m",
+        "50 cm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "10,00,000 ko kya kehte hain?",
+       "a": "Das lakh."
+      },
+      {
+       "q": "1 kg machhli 90 rupaye ho to 4 kg ka daam?",
+       "a": "360 rupaye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Machhli wale ki subah ki bikri ki table banao - 5 entry: wazan aur daam.",
+       "a": "Apne shabdon me likho: Machhli mandi me machhli kilo ke hisaab se bikti hai. Ek kilo machhli ka daam 120 rupaye ho to 5 kg ke 600 rupaye. Machhliyan alag-alag aakaar ki hoti hain - chhoti sardine 10 cm, badi whale 30 metre tak!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kilo, gram aur daam ka rishta yaad rakho: 1 kg = 1000 g."
+  }
+ ]
+}

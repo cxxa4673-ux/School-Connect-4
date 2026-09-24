@@ -1,0 +1,310 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Journey to the End of the Earth",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Journey to the End of the Earth",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vistas - 3"
+  },
+  {
+   "type": "p",
+   "text": "Tishani Doshi ki Antarctica yatra ka varnan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Tishani Doshi ki ________ yatra ka varnan.",
+     "a": "Antarctica"
+    },
+    {
+     "q": "Table dekhkar batao: Antarctica ka tathya kya hai?",
+     "a": "thanda mahadeep"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"travelling aur conservation\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Antarctica - dharti ka sabse thanda, sukha aur hawadar (windy) mahadeep."
+  },
+  {
+   "type": "p",
+   "text": "Student group ka \"Journey to the end of the Earth\" - 3 week ka daora."
+  },
+  {
+   "type": "p",
+   "text": "Gondwana - 650 million saal pehle ka mahadeep."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ - dharti ka sabse thanda, sukha aur hawadar (windy) mahadeep.",
+     "a": "Antarctica"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: paryavaran, paryatan aur mansik jagriti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Antarctica paryavaran parivartan ka sanket (indicator) hai."
+  },
+  {
+   "type": "p",
+   "text": "Global warming aur ice pighalne ka khatra."
+  },
+  {
+   "type": "p",
+   "text": "Hum Antarctica se kya seekh sakte hain - santulan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: paryavaran, paryatan aur mansik jagriti."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"travelling aur conservation\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "Tathya"
+   ],
+   "rows": [
+    [
+     "Antarctica",
+     "thanda mahadeep"
+    ],
+    [
+     "Gondwana",
+     "purana mahadeep"
+    ],
+    [
+     "Khatra",
+     "global warming"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Antarctica kaisa mahadeep hai?",
+    "Gondwana kya hai?",
+    "Paryavaran ka sandesh kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Carbon diary",
+   "text": "Ek din me bijli/paani ka istemal likho - kam karne ka plan banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "journey to the end of the earth"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhika kaun?",
+       "options": [
+        "Tishani Doshi",
+        "Kamala Das",
+        "Rich"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Antarctica ka mahatva?",
+       "options": [
+        "paryavaran indicator",
+        "vyapar",
+        "yuddh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yatra kitne hafte?",
+       "options": [
+        "3",
+        "1",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Global warming se?",
+       "options": [
+        "barf pighalti",
+        "thand",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "paryavaran",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Tishani Doshi ki Antarctica yatra ka varnan.\nKaaran (R): Board me \"travelling aur conservation\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Antarctica - dharti ka sabse thanda, sukha aur hawadar (windy) mahadeep.\nKaaran (R): Vishay: paryavaran, paryatan aur mansik jagriti.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Student group ka \"Journey to the end of the Earth\" - 3 week ka daora.\nKaaran (R): Gondwana - 650 million saal pehle ka mahadeep.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Antarctica ki 3 visheshata likho.",
+       "a": "Thanda, sukha, hawadar."
+      },
+      {
+       "q": "Gondwana ka kya matlab?",
+       "a": "Ek purana mahadeep."
+      },
+      {
+       "q": "Hum kya seekhein?",
+       "a": "Santulan aur sanrakshan."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Lekhika ki yatra ka varnan likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Global warming ke 3 prabhav likho.",
+       "a": "Ice melt, samudra level, jeev khatra."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Journey to the End of the Earth",
+       "passage": "Tishani Doshi ki Antarctica yatra ka varnan. Antarctica - dharti ka sabse thanda, sukha aur hawadar (windy) mahadeep.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: paryavaran, paryatan aur mansik jagriti.",
+         "a": "Vishay: paryavaran, paryatan aur mansik jagriti."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Antarctica ke liye kya diya gaya hai?",
+         "a": "thanda mahadeep"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paryavaran ke liye apne 3 kadam likho (5 line).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Antarctica ka mahatva aur paryavaran ka sandesh - 5 mark."
+  }
+ ]
+}

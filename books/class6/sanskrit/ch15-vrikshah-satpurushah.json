@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 15,
+  "chapterTitle": "Vrikshah Satpurushah Iva (Vriksh)",
+  "level": "middle"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Vrikshah Satpurushah Iva (Vriksh)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vrikshah Satpurushah Iva (Vriksh) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Vrikshah ________ iva\" - ped sadhu purush jaise hote hain.",
+     "a": "satpurushah"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: tyag, paryavaran aur niti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Vrikshah satpurushah iva\" - ped sadhu purush jaise hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Vriksh (ped) khud dhoop me rehta hai, chhaya deta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (ped) khud dhoop me rehta hai, chhaya deta hai.",
+     "a": "Vriksh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vriksharopan (ped lagana) hamara kartavya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Satpurush (sadhu) bhi doosron ki bhalaai karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Ped deta hai - phal, phool, chhaya aur oxygen."
+  },
+  {
+   "type": "p",
+   "text": "Vriksharopan (ped lagana) hamara kartavya."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: tyag, paryavaran aur niti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "vrikshah",
+     "ped"
+    ],
+    [
+     "satpurushah",
+     "sadhu purush"
+    ],
+    [
+     "iva",
+     "jaise"
+    ],
+    [
+     "vriksharopanam",
+     "ped lagana"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ped kis jaise hote hain?",
+    "Ped kya-kya deta hai?",
+    "Vriksharopan kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Plant and say",
+   "text": "Ek paudha lagao aur 3 Sanskrit vakya likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vrikshah",
+    "satpurushah",
+    "chhaya",
+    "vriksharopanam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "vrikshah ka matlab kya hai?",
+       "options": [
+        "vrikshah - ped",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "\"Vrikshah satpurushah iva\" - ped sadhu purush jaise hote hain",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Vrikshah satpurushah iva\" - ped sadhu purush jaise hote hain. Vriksh (ped) khud dhoop me rehta hai, chhaya deta hai."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Vrikshah satpurushah iva\" - ped sadhu purush jaise hote hain. Vriksh (ped) khud dhoop me rehta hai, chhaya deta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: \"Vrikshah satpurushah iva\" - ped sadhu purush jaise hote hain. Vriksh (ped) khud dhoop me rehta hai, chhaya deta hai."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Vrikshah satpurushah iva\" - ped sadhu purush jaise hote hain. Vriksh (ped) khud dhoop me rehta hai, chhaya deta hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: subhashit ka bhav likhna zaroori hai."
+  }
+ ]
+}

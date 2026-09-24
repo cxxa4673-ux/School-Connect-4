@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Teen Buddhiman (Lokkatha)",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Teen Buddhiman (Lokkatha)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Teen Buddhiman (Lokkatha) - lokkatha | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Teen vidwan (________) ka safar aur unki soch.",
+     "a": "buddhiman"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: buddhi, vivek aur vinamrata.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Teen vidwan (buddhiman) ka safar aur unki soch."
+  },
+  {
+   "type": "p",
+   "text": "Buddhi se badi samasya hal hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Buddhi se badi ________ hal hoti hai.",
+     "a": "samasya"
+    },
+    {
+     "q": "Sahi ya galat batao: Aham (ego) se nuksaan hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kitaabi gyaan aur vyavhaar (practical sense) me farak."
+  },
+  {
+   "type": "p",
+   "text": "Lokkatha me hasya aur seekh."
+  },
+  {
+   "type": "p",
+   "text": "Aham (ego) se nuksaan hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: buddhi, vivek aur vinamrata."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Lokkatha",
+     "folk tale"
+    ],
+    [
+     "Vivek",
+     "samajh"
+    ],
+    [
+     "Aham",
+     "ego"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Teen vidwan kaise the?",
+    "Unki galti kya thi?",
+    "Kahani ki seekh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Folk tale",
+   "text": "Ek lokkatha likho aur uska naitik (moral) likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "buddhiman",
+    "lokkatha",
+    "vivek",
+    "vinamrata"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani me kitne vidwan?",
+       "options": [
+        "teen",
+        "do",
+        "chaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kitaabi gyaan aur vyavhaar me?",
+       "options": [
+        "farak hota hai",
+        "same hai",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Lokkatha kya hai?",
+       "a": "Janta ki purani kahani."
+      },
+      {
+       "q": "Vinamrata kyun zaroori?",
+       "a": "Aham nahi badhta."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kahani ka saar 6 line me likho.",
+       "a": "Saar: Teen vidwan (buddhiman) ka safar aur unki soch. Buddhi se badi samasya hal hoti hai."
+      },
+      {
+       "q": "Buddhi aur vyavhaar par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek lokkatha likho jo tumne suni ho.",
+       "a": "Lokkatha ka arth: folk tale."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: hasya wale hisse yaad karke likho - answers me maza aayega."
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 3,
+  "chapterTitle": "Aam ki Tokri (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Aam ki Tokri (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aam ki Tokri (Kahani) - kahani | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-monkey.jpg",
+   "caption": "Bandar aur gilhari - ped par mazedaar khel.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vishay: ginti, ________ aur khushi.",
+     "a": "baantna"
+    },
+    {
+     "q": "Sahi ya galat batao: Fal (fruit) baant kar khane me aanand.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Tokri (basket) me aam bhare jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Tokri me kitne aam? Ginti (counting) seekho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Tokri (basket) me aam bhare jaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Tokri uthana saabhi ka kaam."
+  },
+  {
+   "type": "p",
+   "text": "Fal (fruit) baant kar khane me aanand."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: ginti, baantna aur khushi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Tokri",
+     "basket"
+    ],
+    [
+     "Ginti",
+     "counting"
+    ],
+    [
+     "Baantna",
+     "share"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tokri me kaun-kaun se fal daal sakte hain?",
+    "Baant kar khane me kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Count fruits",
+   "text": "Ghar ke fala ki ginti karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tokri",
+    "aam",
+    "ginti",
+    "baantna"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Tokri (basket) me aam bhare jaate hain. Tokri me kitne aam? Ginti (counting) seekho."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Tokri (basket) me aam bhare jaate hain. Tokri me kitne aam? Ginti (counting) seekho."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Tokri (basket) me aam bhare jaate hain. Tokri me kitne aam? Ginti (counting) seekho."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: ginti likh kar abhyas karo."
+  }
+ ]
+}

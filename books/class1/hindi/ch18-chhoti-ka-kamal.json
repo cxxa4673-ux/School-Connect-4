@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 18,
+  "chapterTitle": "Chhoti ka Kamal (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Chhoti ka Kamal (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chhoti ka Kamal (Kahani) - kahani | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chhoti (________ ladki) ka kamal (wonderful kaam).",
+     "a": "chhoti"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: buddhi, mehnat aur hosla.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chhoti (chhoti ladki) ka kamal (wonderful kaam)."
+  },
+  {
+   "type": "p",
+   "text": "Buddhi (cleverness) se problem hal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Mehnat aur soch se kuch bhi mumkin.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Umar chhoti ho par soch badi."
+  },
+  {
+   "type": "p",
+   "text": "Mehnat aur soch se kuch bhi mumkin."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: buddhi, mehnat aur hosla."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Kamal",
+     "wonder"
+    ],
+    [
+     "Buddhi",
+     "cleverness"
+    ],
+    [
+     "Mumkin",
+     "possible"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chhoti ne kya kiya?",
+    "Buddhi ka udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Clever task",
+   "text": "Ek paheli suljhao aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chhoti",
+    "kamal",
+    "buddhi",
+    "hosla"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Chhoti (chhoti ladki) ka kamal (wonderful kaam). Buddhi (cleverness) se problem hal."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Chhoti (chhoti ladki) ka kamal (wonderful kaam). Buddhi (cleverness) se problem hal."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Chhoti (chhoti ladki) ka kamal (wonderful kaam). Buddhi (cleverness) se problem hal."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: \"maine kiya\" wali line likho."
+  }
+ ]
+}

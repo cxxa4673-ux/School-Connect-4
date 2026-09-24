@@ -1,0 +1,32 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "tagline": "Class 10 School Subjects - Information Technology (IT 402), Art Education aur Health & PE (17 units)",
+  "level": "secondary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class10/school-extra/ch01-digital-documentation.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch02-advanced-spreadsheet.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch03-database-management.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch04-web-applications.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch05-cyber-ethics.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch06-employability-communication.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch07-entrepreneurship-green-skills.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch08-project-viva.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch09-art-composition.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch10-printmaking-digital-art.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch11-art-appreciation.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch12-pe-fitness-testing.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch13-pe-nutrition-drugs.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch14-pe-first-aid-cpr.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch15-pe-mental-health.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch16-pe-sports-officiating.json",
+  "/home/user/School-Connect-4/books/class10/school-extra/ch17-pe-yoga-aerobics.json"
+ ],
+ "coverArt": "books/assets/school-extra-cover.jpg",
+ "howToUse": "Har unit padho, project/practical karo, phir board-style prashn likho. IT me lab abhyas zaroori hai."
+}

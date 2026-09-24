@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Another Peek Beyond the Point",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Another Peek Beyond the Point",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ko 10, 100, 1000 se guna karne par bindu daayein sarakta hai; bhaag karne par baayein.",
+     "a": "Dashamlav"
+    },
+    {
+     "q": "Table dekhkar batao: x 100 ka udaharan kya hai?",
+     "a": "1.75 x 100"
+    },
+    {
+     "q": "Sahi ya galat batao: 0.3 x 0.4 = 0.12 (do ank bindu ke baad).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Dashamlav ka guna-bhaag - bindu sarakta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Dashamlav ko 10, 100, 1000 se guna karne par bindu daayein sarakta hai; bhaag karne par baayein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka guna: pehle bina bindu guna karo, phir dono me bindu ke baad ke ank gin kar utne ank par bindu lagao.",
+     "a": "Dashamlav"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "0.25 x 100 = 25. 4.5 ÷ 10 = 0.45."
+  },
+  {
+   "type": "p",
+   "text": "Dashamlav ka guna: pehle bina bindu guna karo, phir dono me bindu ke baad ke ank gin kar utne ank par bindu lagao."
+  },
+  {
+   "type": "p",
+   "text": "0.3 x 0.4 = 0.12 (do ank bindu ke baad)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankriya",
+    "Udaharan",
+    "Jawaab"
+   ],
+   "rows": [
+    [
+     "x 100",
+     "1.75 x 100",
+     "175"
+    ],
+    [
+     "÷ 100",
+     "250 ÷ 100",
+     "2.5"
+    ],
+    [
+     "x dashamlav",
+     "0.5 x 0.2",
+     "0.10"
+    ],
+    [
+     "÷ dashamlav",
+     "1.2 ÷ 0.4",
+     "3"
+    ]
+   ],
+   "widths": [
+    120,
+    180,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "0.6 x 10 kitna hoga?",
+    "2.5 ÷ 100 kitna hoga?",
+    "0.4 x 0.5 = ?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Money maths",
+   "text": "Ghar ke 5 samaan ki keemat dashamlav me likho aur 3 set kharidne ka kharcha nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dashamlav",
+    "guna (multiply)",
+    "bhaag (divide)",
+    "bindu (point)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "0.7 x 10 = ?",
+       "options": [
+        "7",
+        "0.07",
+        "70"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "0.2 x 0.3 = ?",
+       "options": [
+        "0.06",
+        "0.6",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "4.8 ÷ 100 = ?",
+       "options": [
+        "0.048",
+        "48",
+        "0.48"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "1.25 x 4 batao.",
+       "a": "5."
+      },
+      {
+       "q": "3.6 ÷ 0.6 batao.",
+       "a": "6."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek dudh wala roz 1.5 litre doodh deta hai. 12 din me kitna doodh dega? Uska daam 55 rupaye/litre ho to kul kharcha batao.",
+       "a": "18 litre; 990 rupaye."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Guna me bindu daayein, bhaag me bindu baayein."
+  }
+ ]
+}

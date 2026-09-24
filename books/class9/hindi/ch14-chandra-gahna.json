@@ -1,0 +1,254 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 14,
+  "chapterTitle": "Chandra Gahna se Lautati Ber (Kavita)",
+  "level": "secondary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Chandra Gahna se Lautati Ber (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chandra Gahna se Lautati Ber (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kedarnath Agrawal ki kavita - ________ (evening) ka varnan.",
+     "a": "shaam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: prakriti, shaam aur kalpana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Shaam ke rang, chidiya aur gaon ka drishya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Shaam ke rang, ________ aur gaon ka drishya.",
+     "a": "chidiya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha me srishan (creative imagery).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavi ki aasha aur chintaa."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me srishan (creative imagery)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: prakriti, shaam aur kalpana."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Gahna",
+     "jewellery"
+    ],
+    [
+     "Ber",
+     "berry/evening time"
+    ],
+    [
+     "Srishan",
+     "creation"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me shaam ka varnan kaisa hai?",
+    "Kavi ko kya chintaa hai?",
+    "Chitran likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Evening watch",
+   "text": "Shaam ko 5 rang likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "shaam",
+    "chidiya",
+    "gaon",
+    "kalpana"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Shaam ke rang, chidiya aur gaon ka drishya",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Shaam ke rang, chidiya aur gaon ka drishya.\nKaaran (R): Bhasha me srishan (creative imagery).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bhasha me srishan (creative imagery).\nKaaran (R): Vishay: prakriti, shaam aur kalpana.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Chandra Gahna se Lautati Ber (Kavita)",
+       "passage": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"shaam\" shabd ka arth apne shabdon me likho.",
+         "a": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: prakriti, shaam aur kalpana.",
+         "a": "Vishay: prakriti, shaam aur kalpana."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Gahna ke liye kya diya gaya hai?",
+         "a": "jewellery"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka samay (time) pehchan kar likho."
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "Footprints",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Footprints",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mitti me panje chhod kar chalo - dekho kaun ka panja hai!"
+  },
+  {
+   "type": "p",
+   "text": "Har cheez ka apna nishaan (footprint) hota hai. Gol cheez ka nishaan gol, kone wali cheez ka nishaan kone wala."
+  },
+  {
+   "type": "h2",
+   "text": "1. Nishaan se shape pehchaano"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Nishaan (print)"
+   ],
+   "rows": [
+    [
+     "Bottle ka base",
+     "gol"
+    ],
+    [
+     "Kitaab",
+     "rectangle"
+    ],
+    [
+     "Dabba",
+     "square"
+    ],
+    [
+     "Gend",
+     "gol"
+    ],
+    [
+     "Pen ka cap",
+     "chhota gol"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Apne jute ka nishaan kis shape jaisa hai?",
+    "Gol cheez ka nishaan kaisa banta hai?",
+    "Aisa koi nishaan batao jo teen kona banata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Footprint banao",
+   "text": "Kagaz par rang lagakar apne haath ka nishaan banao. Phir panje ka banao. Dono ko compare karo - kaun bada hai?"
+  },
+  {
+   "type": "image",
+   "path": "books/assets/class1-maths-counting.jpg",
+   "caption": "Chitra me dekho: kaun kaun se nishaan ban rahe hain? Gino aur likho.",
+   "frac": 0.62
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nishaan (print)",
+    "panja (foot)",
+    "chhapa (stamp)",
+    "shape"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Gol cheez ka nishaan kaisa hota hai?",
+       "options": [
+        "gol",
+        "teen kona",
+        "lamba"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kitaab ka nishaan kaisa banega?",
+       "options": [
+        "rectangle",
+        "gol",
+        "star"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kiske nishaan se hum shape pata kar sakte hain?",
+       "options": [
+        "kitaab",
+        "hawa",
+        "awaaz"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do cheezein jinka nishaan gol hai.",
+       "a": "Gend aur thali."
+      },
+      {
+       "q": "Nishaan banane ke liye kya chahiye?",
+       "a": "Kagaz, rang ya syahi aur cheez."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne joote ka nishaan le kar uske shape ka naam likho.",
+       "a": "Joote ka nishaan panje jaisa - lamba aur aage chaura."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mitti me apne haath ka nishaan banao aur dost se poocho ki kaun sa haath hai.",
+       "a": "Jawaab nishaan dekh kar - bada ya chhota."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Nishaan dekh kar cheez ka shape pata chalta hai."
+  }
+ ]
+}

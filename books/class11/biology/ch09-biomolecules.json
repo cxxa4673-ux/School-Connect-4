@@ -1,0 +1,408 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 9,
+  "chapterTitle": "Biomolecules",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Biomolecules",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biomolecules - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Koshika me ________: carbohydrates, proteins, lipids, nucleic acids.",
+     "a": "biomolecules"
+    },
+    {
+     "q": "Table dekhkar batao: Carbohydrate ka monomer kya hai?",
+     "a": "monosaccharide"
+    },
+    {
+     "q": "Sahi ya galat batao: Metabolizm: catabolism (todna) aur anabolism (banaana).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Carbohydrate: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose)."
+  },
+  {
+   "type": "p",
+   "text": "Protein: amino acid ke polymer; 20 amino acids; peptide bond."
+  },
+  {
+   "type": "p",
+   "text": "Lipid: fatty acid aur glycerol - urja bhandar aur membrane ke liye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Carbohydrate: ________ (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose).",
+     "a": "monosaccharide"
+    },
+    {
+     "q": "Sahi ya galat batao: Enzyme ke gun: vishesh (specific), temperature aur pH se prabhavit.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nucleic acid: DNA aur RNA - nucleotide (base + sugar + phosphate)."
+  },
+  {
+   "type": "p",
+   "text": "Enzyme: protein ki tarah ka utprek (catalyst) - kriya ko tez karta hai, kam urja me."
+  },
+  {
+   "type": "p",
+   "text": "Enzyme ke gun: vishesh (specific), temperature aur pH se prabhavit."
+  },
+  {
+   "type": "p",
+   "text": "Metabolizm: catabolism (todna) aur anabolism (banaana)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Biomolecule",
+    "Monomer",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Carbohydrate",
+     "monosaccharide",
+     "urja"
+    ],
+    [
+     "Protein",
+     "amino acid",
+     "nirman aur enzyme"
+    ],
+    [
+     "Lipid",
+     "fatty acid + glycerol",
+     "urja bhandar"
+    ],
+    [
+     "Nucleic acid",
+     "nucleotide",
+     "vansh (heredity)"
+    ]
+   ],
+   "widths": [
+    170,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Biomolecules ke 4 prakar likho.",
+    "Enzyme kya hai?",
+    "DNA aur RNA me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Food test",
+   "text": "Khaane me starch test karo (aatalu/iodine) - rang badla? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biomolecules"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Biomolecule ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kaarbohaidret (carbohydrate), protein, lipid, nucleic acid - char main biomolecules; sabme C, H, O pramukh.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kaarbohaidret aur unke varg",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Monosaccharide (glucose), disaccharide (sucrose, lactose), polysaccharide (starch, cellulose, glycogen) - sugar, urja aur sanrachna ke liye.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Amino acid, peptide aur protein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "20 amino acid; peptide bond se polypeptide; protein ki 4 sanrachanaayein: primary, secondary (helix), tertiary, quaternary - enzyme me use.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Lipid aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Triglyceride, phospholipid (jhilli me), cholesterol (steroid) - urja bhandar aur jhilli ke nirman me.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Enzyme aur unka karya",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Jeevrasayanik (biocatalyst) - abhikriya ki urja ghatate hain; active site par substrate jud-ta hai; temperature/pH par nirbhar.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Enzyme ki kinetika aur avrodhan (inhibition)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Michaelis-Menten (Km) se samajh; competitive aur non-competitive inhibition - doctori dawaon me iska upyog.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Nucleic acid: DNA aur RNA",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Nucleotide: sugar + phosphate + base; DNA double helix (Watson-Crick), RNA ke prakar (mRNA, tRNA, rRNA) - aanuvaanshik (genetic) suchna ke vahak.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Biomolecule ke prakar, Kaarbohaidret aur unke varg, Amino acid, peptide aur protein, Lipid aur uske prakar, Enzyme aur unka karya, Enzyme ki kinetika aur avrodhan (inhibition) - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Protein ka monomer?",
+       "options": [
+        "amino acid",
+        "glucose",
+        "nucleotide"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Enzyme kya hai?",
+       "options": [
+        "biocatalyst",
+        "vitamin",
+        "hormone"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "DNA ka kaam?",
+       "options": [
+        "vansh ki soochna",
+        "urja",
+        "raksha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cellulose kis me?",
+       "options": [
+        "polysaccharide",
+        "disaccharide",
+        "monosaccharide"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Enzyme kaam kaise karta hai?",
+       "options": [
+        "kriya tez karta hai",
+        "kriya rokta",
+        "urja banata"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids.\nKaaran (R): Michaelis-Menten (Km) se samajh; competitive aur non-competitive inhibition - doctori dawaon me iska upyog.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Carbohydrate: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose).\nKaaran (R): Jeevrasayanik (biocatalyst) - abhikriya ki urja ghatate hain; active site par substrate jud-ta hai; temperature/pH par nirbhar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Protein: amino acid ke polymer; 20 amino acids; peptide bond.\nKaaran (R): Lipid: fatty acid aur glycerol - urja bhandar aur membrane ke liye.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Peptide bond kya hai?",
+       "a": "Do amino acid ke beech ka bandh."
+      },
+      {
+       "q": "Enzyme kis se prabhavit hota hai?",
+       "a": "Temperature aur pH se."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Metabolism ke 2 prakar likho.",
+       "a": "Catabolism aur anabolism."
+      },
+      {
+       "q": "Chaaron biomolecules ka kaam 6 line me likho.",
+       "a": "Apne shabdon me likho: Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids. Carbohydrate: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose)."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Enzyme ki kriya par temperature ka asar samjhao.",
+       "a": "Kam taap - dheemi; zyada taap - denature."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Biomolecules",
+       "passage": "Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids. Carbohydrate: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"biomolecules\" shabd ka arth apne shabdon me likho.",
+         "a": "Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Metabolizm: catabolism (todna) aur anabolism (banaana).",
+         "a": "Metabolizm: catabolism (todna) aur anabolism (banaana)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Carbohydrate ke liye kya diya gaya hai?",
+         "a": "monosaccharide"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne khaane me carbohydrate, protein aur fat ke ek-ek source likho.",
+       "a": "Chawal/roti, dal/anda, ghee/tel."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: biomolecules ka monomer + enzyme ke gun - table bana kar yaad karo."
+  }
+ ]
+}

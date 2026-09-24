@@ -1,0 +1,396 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 13,
+  "chapterTitle": "Nuclei",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Nuclei",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nuclei - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Kendra (nucleus) = proton + neutron; tvaran kramank (atomic number) Z aur dravya sankhya (mass) A."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ki trijya R = R0 A^(1/3); R0 = 1.2 x 10^-15 m.",
+     "a": "Kendra"
+    },
+    {
+     "q": "Table dekhkar batao: Kendra trijya ka sutra kya hai?",
+     "a": "R0 A^(1/3)"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog aur savdhani: bijli (reactor), dawa, carbon dating aur radiation safety.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kendra ki trijya R = R0 A^(1/3); R0 = 1.2 x 10^-15 m."
+  },
+  {
+   "type": "p",
+   "text": "Dravya vikriti (mass defect) aur bandhan urja (binding energy) - E = delta m c^2."
+  },
+  {
+   "type": "p",
+   "text": "Prati-nucleon bandhan urja sabse zyada iron (Fe-56) ke paas - nuclear stability."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dravya vikriti (mass defect) aur ________ urja (binding energy) - E = delta m c^2.",
+     "a": "bandhan"
+    },
+    {
+     "q": "Sahi ya galat batao: Alpha, beta aur gamma kshaya ke gun aur unka bhedan shakti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vibhajan (fission): bhaari kendra toot-ta hai; urja nikalta hai (U-235)."
+  },
+  {
+   "type": "p",
+   "text": "Sanlagan (fusion): halke kendra judte hain (sooraj me hydrogen fusion)."
+  },
+  {
+   "type": "p",
+   "text": "Radio-aktiv (radioactive) kshaya ka niyam: N = N0 e^(-lambda t); ardha-ayush (half life)."
+  },
+  {
+   "type": "p",
+   "text": "Alpha, beta aur gamma kshaya ke gun aur unka bhedan shakti."
+  },
+  {
+   "type": "p",
+   "text": "Upyog aur savdhani: bijli (reactor), dawa, carbon dating aur radiation safety."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Kendra trijya",
+     "R0 A^(1/3)"
+    ],
+    [
+     "Kshaya",
+     "N = N0 e^(-lambda t)"
+    ],
+    [
+     "Ardha-ayush",
+     "t1/2 = 0.693/lambda"
+    ],
+    [
+     "Bandhan urja",
+     "delta m c^2"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Fission aur fusion me farak?",
+    "Half life kya hai?",
+    "Bandhan urja ka sutra likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Half life demo",
+   "text": "Ek kaagaz ko baar-baar aadha kaato (4 baar) - kitna bacha? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nuclei"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Atom aur uske urja stara",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bohr ke model se hydrogen ki urja nikalte hain; nucleus ke andar bandhan urja atom ke electron ke bandhan se lakhon guna zyada hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Nuclear bal aur sthirta",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Nucleus me proton ke beech vidyut pratikarshann hota hai, par nuclear bal (short range, sabse prabal) use bandhe rakhta hai - 10^-15 m tak.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dravyaman-urja sambandh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "E = mc^2 (m kg me, E joule me); 1 u = 931.5 MeV; isse bandhan urja per nucleon ka graaf banate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vibhajan aur sangalan ka urja",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Fe ke aas-paas bandhan urja adhiktam - isliye halke nuclei ka sangalan aur bhaari nuclei ka vibhajan dono urja dete hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Radioactive kshaya ke upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Carbon dating (14C ka ardha-aayu 5730 varsh), medical tracer, cancer ki upchaar (gamma), khanan (khajaano) ki jaanch.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Radiation ke jeev par prabhav aur suraksha",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ionising radiation DNA todti hai; suraksha: lead shield, dosimeter, samay-doori-parada (time, distance, shielding) ke niyam.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Atom aur uske urja stara, Nuclear bal aur sthirta, Dravyaman-urja sambandh, Vibhajan aur sangalan ka urja, Radioactive kshaya ke upyog, Radiation ke jeev par prabhav aur suraksha - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Nucleus me proton ke saath?",
+       "options": [
+        "neutron",
+        "electron",
+        "photon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Iron ke paas bandhan urja?",
+       "options": [
+        "sabse zyada",
+        "kam",
+        "zero"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sooraj me kaunsi kriya?",
+       "options": [
+        "fusion",
+        "fission",
+        "combustion"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "t1/2 = ?",
+       "options": [
+        "0.693/lambda",
+        "lambda/0.693",
+        "2 lambda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gamma ki bhedan shakti?",
+       "options": [
+        "sabse zyada",
+        "kam",
+        "zero"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): E = mc^2 (m kg me, E joule me); 1 u = 931.5 MeV; isse bandhan urja per nucleon ka graaf banate hain.\nKaaran (R): Fe ke aas-paas bandhan urja adhiktam - isliye halke nuclei ka sangalan aur bhaari nuclei ka vibhajan dono urja dete hain.",
+       "a": "a - Paath kehta hai: Fe ke aas-paas bandhan urja adhiktam - isliye halke nuclei ka sangalan aur bhaari nuclei ka vibhajan dono urja dete hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kendra (nucleus) = proton + neutron; tvaran kramank (atomic number) Z aur dravya sankhya (mass) A.\nKaaran (R): Carbon dating (14C ka ardha-aayu 5730 varsh), medical tracer, cancer ki upchaar (gamma), khanan (khajaano) ki jaanch.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kendra ki trijya R = R0 A^(1/3); R0 = 1.2 x 10^-15 m.\nKaaran (R): Dravya vikriti (mass defect) aur bandhan urja (binding energy) - E = delta m c^2.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Mass defect kya hai?",
+       "a": "Dravya aur kendra ke bhaar ka antar."
+      },
+      {
+       "q": "Carbon dating kya batati hai?",
+       "a": "Puraane jeevon ki umar."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Radiation se bachav ke 2 tarike.",
+       "a": "Seesa (lead) ki dhaal, doori aur samay kam."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "8 MeV par nucleon bandhan urja ka matlab samjhao.",
+       "a": "Nucleon nikalne ke liye 8 MeV chahiye."
+      },
+      {
+       "q": "Aadha-ayush 5 saal ho to 20 saal me kitna bachega?",
+       "a": "20/5 = 4 half lives -> N0/16."
+      },
+      {
+       "q": "Nuclear reactor ke 3 mukhya bhaag likho.",
+       "a": "Fuel, moderator, control rod."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Nuclei",
+       "passage": "Kendra (nucleus) = proton + neutron; tvaran kramank (atomic number) Z aur dravya sankhya (mass) A. Kendra ki trijya R = R0 A^(1/3); R0 = 1.2 x 10^-15 m.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Alpha, beta aur gamma kshaya ke gun aur unka bhedan shakti.",
+         "a": "Alpha, beta aur gamma kshaya ke gun aur unka bhedan shakti."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Kendra trijya ke liye kya diya gaya hai?",
+         "a": "R0 A^(1/3)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Nuclear energy ke fayde aur nuksaan likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: half life aur bandhan urja ke numerical - pakke karo."
+  }
+ ]
+}

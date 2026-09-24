@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Hudhud (Kavita/Jaanvar)",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Hudhud (Kavita/Jaanvar)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hudhud (Kavita/Jaanvar) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pakshi ki aadat: keede ________, ped par rehna.",
+     "a": "dhoondhna"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka bhav: prakriti se pyaar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hudhud (hoopoe) pakshi ka varnan - sundar pankh aur mukur (crest)."
+  },
+  {
+   "type": "p",
+   "text": "Pakshi ki aadat: keede dhoondhna, ped par rehna."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me pakshi ki chaal aur mithaas (sweetness)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prakriti ke ________ ka jeevan.",
+     "a": "pakshiyon"
+    },
+    {
+     "q": "Sahi ya galat batao: Pakshi bhi ghar (ghoensla) banate hain - parivar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prakriti ke pakshiyon ka jeevan."
+  },
+  {
+   "type": "p",
+   "text": "Pakshiyon ko dana-paani dena - hamara kartavya."
+  },
+  {
+   "type": "p",
+   "text": "Pakshi bhi ghar (ghoensla) banate hain - parivar."
+  },
+  {
+   "type": "p",
+   "text": "Kavita ka bhav: prakriti se pyaar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Hudhud",
+     "hoopoe pakshi"
+    ],
+    [
+     "Mukur",
+     "crest"
+    ],
+    [
+     "Ghoensla",
+     "nest"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hudhud kaisa dikhta hai?",
+    "Pakshiyon ki 2 aadat likho.",
+    "Pakshiyon ki madad kaise?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bird watch",
+   "text": "10 minute pakshi dekho - 3 naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "hudhud",
+    "pakshi",
+    "ghoensla",
+    "pankh",
+    "prakriti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Hudhud kya hai?",
+       "options": [
+        "pakshi",
+        "janwar",
+        "ped"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hudhud ka khaana?",
+       "options": [
+        "keede",
+        "doodh",
+        "roti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pakshi ghar ko kya kehte hain?",
+       "options": [
+        "ghoensla",
+        "bil",
+        "madh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Pakshi ka ghoensla kisse?",
+       "a": "Tinke, ghaas aur patton se."
+      },
+      {
+       "q": "Pakshiyon ko kya dena chahiye?",
+       "a": "Paani aur dana."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Hudhud ka varnan 5 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Prakriti se pyaar par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar ki chhat par ek pakshi ki kandh (bowl) rakho aur dekho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: pakshiyon ke naam aur unke khaane ka chart banao."
+  }
+ ]
+}

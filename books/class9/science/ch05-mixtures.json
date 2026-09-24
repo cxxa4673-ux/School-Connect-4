@@ -1,0 +1,334 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 5,
+  "chapterTitle": "Exploring Mixtures and their Separation",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Exploring Mixtures and their Separation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mixture aur shudh padarth - alag karne ke 6 tarike."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Shudh padarth (pure substance) ek hi prakar ka hota hai - element ya compound; ________ me do ya zyada alag-alag.",
+     "a": "mixture"
+    },
+    {
+     "q": "mixture kya hai? Apne shabdon me likho.",
+     "a": "Bhanjan (solution) ek saman mixture hota hai; nilanjan (suspension) me kan bade hote hain."
+    },
+    {
+     "q": "Table dekhkar batao: Filtration ka kis liye kya hai?",
+     "a": "thos-dravia"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shudh padarth (pure substance) ek hi prakar ka hota hai - element ya compound; mixture me do ya zyada alag-alag."
+  },
+  {
+   "type": "p",
+   "text": "Bhanjan (solution) ek saman mixture hota hai; nilanjan (suspension) me kan bade hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Alag karne ke tarike: vapnan (evaporation), avsheshan (filtration), utpadan (distillation), prinodhan (chromatography), magnat (magnetic separation), talpan (sedimentation) aur apkat (decantation)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Utpadan se do dravoin ko alag karte hain jab unke ________ alag hon - jaise paani aur alcohol.",
+     "a": "kvathankan"
+    },
+    {
+     "q": "Sahi ya galat batao: Rozana me: paani ka shodhan, doodh se makkhan, chai chhanna - sab separation hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Utpadan se do dravoin ko alag karte hain jab unke kvathankan alag hon - jaise paani aur alcohol."
+  },
+  {
+   "type": "p",
+   "text": "Chromatography se rang (dye) alag karte hain - kaagaz par inkn ka chadhna."
+  },
+  {
+   "type": "p",
+   "text": "Sankalan (distillation of air) se oxygen, nitrogen alag nikaalte hain."
+  },
+  {
+   "type": "p",
+   "text": "Rozana me: paani ka shodhan, doodh se makkhan, chai chhanna - sab separation hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Kis liye",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Filtration",
+     "thos-dravia",
+     "chai chhanna"
+    ],
+    [
+     "Evaporation",
+     "ghula thos",
+     "namak"
+    ],
+    [
+     "Distillation",
+     "do dravia",
+     "paani-alcohol"
+    ],
+    [
+     "Chromatography",
+     "rang",
+     "inkn ka rang"
+    ]
+   ],
+   "widths": [
+    150,
+    140,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Shudh padarth aur mixture me farak likho.",
+    "Distillation kahan kaam aata hai?",
+    "Chromatography se kya alag karte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ink chromatography",
+   "text": "Kagaz ki patti par ek boond kali inkn lagao aur paani me sira rakho. 10 minute baad kitne rang dikhe?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mixture",
+    "shudh padarth",
+    "utpadan",
+    "chromatography",
+    "suspension"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Namak-paani alag karne ka tarika?",
+       "options": [
+        "vapnan",
+        "filtration",
+        "distillation"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Do dravia alag karne ka tarika?",
+       "options": [
+        "utpadan",
+        "chhanna",
+        "magnat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mixture kya hai?",
+       "options": [
+        "do ya zyada padarth",
+        "ek element",
+        "ek compound"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chromatography kis liye?",
+       "options": [
+        "rang alag karna",
+        "paani saaf",
+        "namak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hawa kis prakar ka padarth hai?",
+       "options": [
+        "mixture",
+        "compound",
+        "element"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Shudh padarth (pure substance) ek hi prakar ka hota hai - element ya compound; mixture me do ya zyada alag-alag.\nKaaran (R): Rozana me: paani ka shodhan, doodh se makkhan, chai chhanna - sab separation hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rozana me: paani ka shodhan, doodh se makkhan, chai chhanna - sab separation hai.\nKaaran (R): Bhanjan (solution) ek saman mixture hota hai; nilanjan (suspension) me kan bade hote hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bhanjan (solution) ek saman mixture hota hai; nilanjan (suspension) me kan bade hote hain.\nKaaran (R): Utpadan se do dravoin ko alag karte hain jab unke kvathankan alag hon - jaise paani aur alcohol.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Filtration ke liye ek udaharan do.",
+       "a": "Chai chhanna ya rait-paani."
+      },
+      {
+       "q": "Kya mixture ke gun apne hisson jaise hote hain?",
+       "a": "Haan - mixture me gun waise hi rehte hain."
+      },
+      {
+       "q": "Sedimentation aur decantation me farak likho.",
+       "a": "Sedimentation: bhaari kan neeche baithte hain; decantation: upar ka saaf paani dhalna."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Utpadan aur vapnan me 4 farak likho.",
+       "a": "Utpadan me drav bhi wapas milta hai, do dravia ke liye; vapnan me thos bacha rehta hai."
+      },
+      {
+       "q": "Rozana ke 5 separation ke udaharan likho.",
+       "a": "Chai chhanna, namak banana, makkhan, paani ka filter, dhool hataana."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Namak, rait aur loha ka mixture kaise alag karoge - steps likho.",
+       "a": "Magnat se loha; paani daal kar filtration se rait; vapnan se namak."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Exploring Mixtures and their Separation",
+       "passage": "Shudh padarth (pure substance) ek hi prakar ka hota hai - element ya compound; mixture me do ya zyada alag-alag. Bhanjan (solution) ek saman mixture hota hai; nilanjan (suspension) me kan bade hote hain.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"mixture\" shabd ka arth apne shabdon me likho.",
+         "a": "Shudh padarth (pure substance) ek hi prakar ka hota hai - element ya compound; mixture me do ya zyada alag-alag."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Rozana me: paani ka shodhan, doodh se makkhan, chai chhanna - sab separation hai.",
+         "a": "Rozana me: paani ka shodhan, doodh se makkhan, chai chhanna - sab separation hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Filtration ke liye kya diya gaya hai?",
+         "a": "thos-dravia"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek kisan khet me namak wali mitti se meethe paani kaise nikaalega? 4 line likho.",
+       "a": "Paani daal kar gholna, filtration, phir vapnan (ya reverse osmosis)."
+      },
+      {
+       "q": "Kya doodh ek shudh padarth hai? Kaaran likho.",
+       "a": "Nahi - doodh ek mixture hai (paani, fat, protein, sugar)."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Mixture ko alag karna hi chemistry ka pehla kaam hai."
+  }
+ ]
+}

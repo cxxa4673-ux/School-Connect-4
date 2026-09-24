@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 8,
+  "chapterTitle": "Introduction to Programming",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Introduction to Programming",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Introduction to Programming (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Program - nirdeshon ka kram."
+  },
+  {
+   "type": "p",
+   "text": "Input - process - output ka model."
+  },
+  {
+   "type": "p",
+   "text": "Variable, constant aur data type."
+  },
+  {
+   "type": "p",
+   "text": "Condition (if-else) aur loop (for/while)."
+  },
+  {
+   "type": "p",
+   "text": "Debugging - galti dhoondh kar sudharna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Variable",
+     "badalne wali value"
+    ],
+    [
+     "Loop",
+     "repeat"
+    ],
+    [
+     "Debug",
+     "galti sudharna"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Input-process-output samjhao?",
+    "Debugging kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pseudo code",
+   "text": "Ek simple program ka pseudo code likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "program",
+    "input",
+    "loop",
+    "debugging"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Introduction to Programming ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Program - nirdeshon ka kram",
+        "Ye baat paath me nahi aati",
+        "Iska Introduction to Programming se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Introduction to Programming ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Input - process - output ka model",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Introduction to Programming ke bare me ek line likho.",
+       "a": "Program - nirdeshon ka kram"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: program"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Introduction to Programming par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

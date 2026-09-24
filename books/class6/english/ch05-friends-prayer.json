@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "A Friend's Prayer",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "A Friend's Prayer",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 2 - Friendship"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Keep my ________ safe, O Lord, I pray,\nIn every step along the way.\"",
+     "a": "friend"
+    },
+    {
+     "q": "Sahi ya galat batao: Aise hi bhav se apni dosti nibhao.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Kavita - dost ke liye prarthana."
+  },
+  {
+   "type": "p",
+   "text": "\"Keep my friend safe, O Lord, I pray,\nIn every step along the way.\""
+  },
+  {
+   "type": "p",
+   "text": "Kavita ka bachcha bhagwan se apne dost ke liye prarthana karta hai - safalta, himmat aur khushi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kavita ka bachcha bhagwan se apne dost ke liye ________ karta hai - safalta, himmat aur khushi.",
+     "a": "prarthana"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka saar: asli dosti doosre ke bhale ki ichha karti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Woh chahta hai ki uska dost kabhi akela na rahe aur mushkil me himmat kare."
+  },
+  {
+   "type": "p",
+   "text": "Dost ke liye prarthana karne ka matlab hai: bina swarth ke dua dena."
+  },
+  {
+   "type": "p",
+   "text": "Kavita ka saar: asli dosti doosre ke bhale ki ichha karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Aise hi bhav se apni dosti nibhao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavya shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "prayer",
+     "prarthana"
+    ],
+    [
+     "safe",
+     "surakshit"
+    ],
+    [
+     "guide",
+     "raste dikhana"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me bachcha kya maangta hai?",
+    "Dost ke liye prarthana kyun karta hai?",
+    "Sabak kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Blessing card",
+   "text": "Apne dost ke liye ek chhoti dua/card likho - 4 line, apne shabdon me."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "prayer",
+    "safe",
+    "friendship",
+    "selfless"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita ka vishay?",
+       "options": [
+        "dost ke liye prarthana",
+        "barish",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachcha kis se prarthana karta hai?",
+       "options": [
+        "bhagwan",
+        "dost",
+        "ma"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ka saar?",
+       "options": [
+        "nisswarth dosti",
+        "swarth",
+        "daulat"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Selfless\" ka matlab likho.",
+       "a": "Bina swarth ke."
+      },
+      {
+       "q": "Do line kavita me likho jo tumhe pasand aayi.",
+       "a": "Apne shabdon me likho: \"Keep my friend safe, O Lord, I pray,\nIn every step along the way.\" Kavita ka bachcha bhagwan se apne dost ke liye prarthana karta hai - safalta, himmat aur khushi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apni 4 line ki \"dost\" kavita likho.",
+       "a": "Apne shabdon me likho: \"Keep my friend safe, O Lord, I pray,\nIn every step along the way.\" Kavita ka bachcha bhagwan se apne dost ke liye prarthana karta hai - safalta, himmat aur khushi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Dost ke liye dua - sabse achhi dosti."
+  }
+ ]
+}

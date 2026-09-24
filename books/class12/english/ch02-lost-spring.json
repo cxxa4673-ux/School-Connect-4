@@ -1,0 +1,310 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "Lost Spring",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Lost Spring",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 2"
+  },
+  {
+   "type": "p",
+   "text": "Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Anees Jung ki rachna - gareeb ________ ki \"khoi hui basant (spring)\".",
+     "a": "bachchon"
+    },
+    {
+     "q": "Table dekhkar batao: Saheb ka sapna kya hai?",
+     "a": "school jaana"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"poverty aur child labour\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna."
+  },
+  {
+   "type": "p",
+   "text": "Mukesh - Firozabad me 20,000 bachche kaanch (glass) ki bhatti me."
+  },
+  {
+   "type": "p",
+   "text": "Kaanch ki bhatti me kaam se bachche andhe ho jaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Saheb - ________ ka kachra bazaar; joote (shoes) ka sapna.",
+     "a": "Seemapuri"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bachpan ki chori, gareebi ka chakra, aur samajik badlav ki zaroorat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bachpan aur padhai ka haq chhin jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Sapne aur majboori (compulsion) ka takraav."
+  },
+  {
+   "type": "p",
+   "text": "Lekhika bachchon ke jeene ki koshish ka varnan karti hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bachpan ki chori, gareebi ka chakra, aur samajik badlav ki zaroorat."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"poverty aur child labour\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Sapna"
+   ],
+   "rows": [
+    [
+     "Saheb",
+     "school jaana"
+    ],
+    [
+     "Mukesh",
+     "car mechanic banna"
+    ],
+    [
+     "Bachche",
+     "bachpan"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Saheb kahan rehta tha?",
+    "Mukesh ka sapna kya tha?",
+    "Kahani ka vishay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Recycle plan",
+   "text": "Ghar ka 3 kachra (paper, plastic, organic) alag karo - 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lost spring"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhika kaun?",
+       "options": [
+        "Anees Jung",
+        "Daudet",
+        "Tagore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Saheb kya dhoondhta tha?",
+       "options": [
+        "joote",
+        "kitab",
+        "khana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mukesh ka gaon?",
+       "options": [
+        "Firozabad",
+        "Seemapuri",
+        "Delhi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mukesh kya banna chahta tha?",
+       "options": [
+        "car mechanic",
+        "daktar",
+        "adhyaapak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "bachpan aur gareebi",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\".\nKaaran (R): Board me \"poverty aur child labour\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna.\nKaaran (R): Vishay: bachpan ki chori, gareebi ka chakra, aur samajik badlav ki zaroorat.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mukesh - Firozabad me 20,000 bachche kaanch (glass) ki bhatti me.\nKaaran (R): Kaanch ki bhatti me kaam se bachche andhe ho jaate hain.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Lost spring\" ka matlab likho.",
+       "a": "Khoi hui basant - bachpan ka khona."
+      },
+      {
+       "q": "Kaanch ki bhatti ke do nuksaan.",
+       "a": "Aankhon ka nash, saans ki bimari."
+      },
+      {
+       "q": "Seemapuri kaisa ilaaka?",
+       "a": "Gareeb basti, kachre ka dhanda."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Saheb aur Mukesh ki zindagi me farak likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Bachpan ki chori ke 3 kaaran likho.",
+       "a": "Gareebi, niraksharta, samaj."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Lost Spring",
+       "passage": "Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\". Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: bachpan ki chori, gareebi ka chakra, aur samajik badlav ki zaroorat.",
+         "a": "Vishay: bachpan ki chori, gareebi ka chakra, aur samajik badlav ki zaroorat."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Saheb ke liye kya diya gaya hai?",
+         "a": "school jaana"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek din apne ghar ka kachra alag karo - 4 line likho.",
+       "a": "Swachhata aur punahchakran."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Mukesh aur Saheb ka comparison - board me 5 mark ka sawaal."
+  }
+ ]
+}

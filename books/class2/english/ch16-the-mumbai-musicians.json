@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 16,
+  "chapterTitle": "The Mumbai Musicians",
+  "level": "primary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "The Mumbai Musicians",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chaar dost ghar se nikal pade - Mumbai me sangeet sunane!"
+  },
+  {
+   "type": "p",
+   "text": "There was a donkey, a dog, a cat and a cock."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: There was a ________, a dog, a cat and a cock.",
+     "a": "donkey"
+    },
+    {
+     "q": "Sahi ya galat batao: The four friends ate well and lived there happily - and never needed to go to Mumbai at all.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "They lived on a small farm and were not happy."
+  },
+  {
+   "type": "p",
+   "text": "They decided to go to Mumbai to sing there."
+  },
+  {
+   "type": "p",
+   "text": "On the way, they met at a dark house. Some men were inside with stolen money."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: They ________ to go to Mumbai to sing there.",
+     "a": "decided"
+    },
+    {
+     "q": "Sahi ya galat batao: the cat on the dog and the cock on the cat - they sang together!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The donkey put his legs on the window, the dog climbed on the donkey,"
+  },
+  {
+   "type": "p",
+   "text": "the cat on the dog and the cock on the cat - they sang together!"
+  },
+  {
+   "type": "p",
+   "text": "There was a big noise. The frightened men ran away."
+  },
+  {
+   "type": "p",
+   "text": "The four friends ate well and lived there happily - and never needed to go to Mumbai at all."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chaar dost kaun the?",
+    "Unhone Mumbai jane ka plan kyun banaya?",
+    "Daketon ko kaise bhagaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Friend troupe",
+   "text": "Chaar dost banao aur ek chhota natak karo - sab milkar ek saath bolenge to kaisa maza aata hai!"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "donkey (gadha)",
+    "cock (murgi/ murga)",
+    "friend",
+    "together",
+    "loud"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "How many friends were there?",
+       "options": [
+        "three",
+        "four",
+        "five"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "They wanted to go to ___",
+       "options": [
+        "Delhi",
+        "Mumbai",
+        "Kolkata"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The men in the house were ___",
+       "options": [
+        "thieves",
+        "singers",
+        "teachers"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "How did the friends frighten the thieves?",
+       "a": "They sang together and made a big noise."
+      },
+      {
+       "q": "Did they ever reach Mumbai?",
+       "a": "No, they were happy where they were."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write about one time when friends helped each other.",
+       "a": "Apne shabdon me likho: There was a donkey, a dog, a cat and a cock. They lived on a small farm and were not happy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Saath milkar bade kaam ho jaate hain - awaaz aur himmat dono badhte hain."
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "One Little Kitten",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "One Little Kitten",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek chhoti billi ke bachche ke paas saari cheezein ek-ek hain. Ginti karo!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One little ________, one little ball.",
+     "a": "kitten"
+    },
+    {
+     "q": "Sahi ya galat batao: Run, little mouse, run very fast!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "One little kitten, one little ball."
+  },
+  {
+   "type": "p",
+   "text": "Two little kittens, two little cots."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Two little ________, two little cots.",
+     "a": "kittens"
+    },
+    {
+     "q": "Sahi ya galat batao: Five little kittens, five little mice!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Three little kittens, three little caps."
+  },
+  {
+   "type": "p",
+   "text": "Four little kittens, four little mats."
+  },
+  {
+   "type": "p",
+   "text": "Five little kittens, five little mice!"
+  },
+  {
+   "type": "p",
+   "text": "Run, little mouse, run very fast!"
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paancch kittens ke paas kitne caps hain?",
+    "Kittens kaun si cheez chaahte hain?",
+    "Chuha kyun bhaaga?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "kitten",
+    "one, two, three, four, five",
+    "mat (chatai)",
+    "cup",
+    "mouse"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Counting time"
+  },
+  {
+   "type": "numberline",
+   "from": 1,
+   "to": 5,
+   "step": 1,
+   "caption": "Ek se paanch tak ginti - poem me har baar ek zyada ho raha hai."
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ginti ka khel",
+   "text": "Apne khilone gino aur bolo: one ball, two balls, three balls. Phir apne dost ke khilone gino."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "How many little cots are there?",
+       "options": [
+        "one",
+        "two",
+        "five"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The kittens want to catch the ___",
+       "options": [
+        "mouse",
+        "bird",
+        "fish"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "How many kittens are there in the last line?",
+       "options": [
+        "four",
+        "five",
+        "three"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Where does a kitten sit?",
+       "a": "On a mat."
+      },
+      {
+       "q": "What sound does a kitten make?",
+       "a": "Meow."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write numbers from 1 to 5 in words.",
+       "a": "one, two, three, four, five"
+      },
+      {
+       "q": "Write: The mouse ran ___",
+       "a": "The mouse ran fast."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "1 to 5 ginti shabdon me: one, two, three, four, five."
+  }
+ ]
+}

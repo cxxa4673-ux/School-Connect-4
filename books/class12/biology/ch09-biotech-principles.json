@@ -1,0 +1,414 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 9,
+  "chapterTitle": "Biotechnology: Principles and Processes",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Biotechnology: Principles and Processes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biotechnology: Principles and Processes - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Jaiv praudyogiki (biotechnology) - jeevon se upyogi cheez banana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Tool: ________ enzyme (kainchi) - DNA ko nishchit jagah kaatna.",
+     "a": "restriction"
+    },
+    {
+     "q": "Table dekhkar batao: Restriction enzyme ka kaam kya hai?",
+     "a": "DNA kaatna"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"steps of rDNA technology\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Do mukhya tarike: traditional (fermentation) aur modern (rDNA)."
+  },
+  {
+   "type": "p",
+   "text": "Tool: restriction enzyme (kainchi) - DNA ko nishchit jagah kaatna."
+  },
+  {
+   "type": "p",
+   "text": "Palindrome (ulam) sequence aur sticky ends."
+  },
+  {
+   "type": "p",
+   "text": "Vector (vahan) - plasmid, bacteriophage; gene ko cell me pahunchana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (ulam) sequence aur sticky ends.",
+     "a": "Palindrome"
+    },
+    {
+     "q": "Sahi ya galat batao: Bioreactor aur downstream processing - bade paymane par utpad.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Recombinant DNA (rDNA) - gene ko jodna."
+  },
+  {
+   "type": "p",
+   "text": "PCR (polymerase chain reaction) - DNA ki nakal; dna ka amplification."
+  },
+  {
+   "type": "p",
+   "text": "Gel electrophoresis - DNA ke tukdon ko alag karna."
+  },
+  {
+   "type": "p",
+   "text": "Bioreactor aur downstream processing - bade paymane par utpad."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"steps of rDNA technology\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Auzaar",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Restriction enzyme",
+     "DNA kaatna"
+    ],
+    [
+     "Vector",
+     "gene pahunchana"
+    ],
+    [
+     "PCR",
+     "DNA badhana"
+    ],
+    [
+     "Gel electrophoresis",
+     "DNA alag karna"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "rDNA technology ke 4 kadam likho.",
+    "PCR kya hai?",
+    "Restriction enzyme ka kaam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "DNA print",
+   "text": "Ek kaagaz par apna DNA sequence banao (A-T-G-C) palindromic banane ki koshish karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biotechnology: principles and processes"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Biotechnology kya hai",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Jeev ya uske bhagon ka upyog karke upyogi padarth banana; aadhunik biotechnology me rDNA (recombinant DNA) taknik - board ka mool topic.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Genetic engineering ke uzaar (tools)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Restriction enzyme (DNA ko kaatna - EcoRI), DNA ligase (jodna), vector (plasmid/bacteriophage), host aur gene gun; \"molecular scissors\" yaad rakho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "rDNA taknik ke kadam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "DNA nikalna, restriction enzyme se kaatna, vector me jodna, host me daalna, chunav (selection) karna, cloning aur product nikalna - kram banake likho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "PCR (polymerase chain reaction) aur uske upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Denaturation, annealing, extension - teen kadam; taq polymerase; isse DNA ki crore copies banti hain; rog ki jaanch me upyog.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jeev-khanda (bioreactor) aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Stirred tank aur sparger wala bioreactor; aseptic stithi me product (enzyme, antibiotic) banta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Insulin ka ek udaharan (human insulin)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Eli Lilly ne E. coli me do chain (A aur B) alag-alag banakar jodkar human insulin banaya - diabetes ke ilaaj me kranti.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gene chikitsa (gene therapy) aur ADA ki kami",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Adenosine deaminase (ADA) ki kami wale bachche me sahi gen daalna; pehli gene therapy ka udaharan - pariksha me aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Biosafety aur paryavaran ke mude",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Genetically modified jeev ke fayde aur khatre; GEAC (Genetic Engineering Approval Committee) aur Bharat ka niyam.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Biotechnology kya hai, Genetic engineering ke uzaar (tools), rDNA taknik ke kadam, PCR (polymerase chain reaction) aur uske upyog, Jeev-khanda (bioreactor) aur uske prakar, Insulin ka ek udaharan (human insulin) - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "DNA kaatne wala enzyme?",
+       "options": [
+        "restriction",
+        "ligase",
+        "polymerase"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "PCR me?",
+       "options": [
+        "DNA amplify",
+        "protein",
+        "sugar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vector ka udaharan?",
+       "options": [
+        "plasmid",
+        "gel",
+        "buffer"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sticky ends kise?",
+       "options": [
+        "restriction enzyme",
+        "gel",
+        "stain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gel electrophoresis kis liye?",
+       "options": [
+        "DNA alag",
+        "stain",
+        "heat"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Jaiv praudyogiki (biotechnology) - jeevon se upyogi cheez banana.\nKaaran (R): coli me do chain (A aur B) alag-alag banakar jodkar human insulin banaya - diabetes ke ilaaj me kranti.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Do mukhya tarike: traditional (fermentation) aur modern (rDNA).\nKaaran (R): Stirred tank aur sparger wala bioreactor; aseptic stithi me product (enzyme, antibiotic) banta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Tool: restriction enzyme (kainchi) - DNA ko nishchit jagah kaatna.\nKaaran (R): Palindrome (ulam) sequence aur sticky ends.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ligase ka kaam likho.",
+       "a": "DNA ke tukdon ko jodna."
+      },
+      {
+       "q": "Palindromic sequence kya hai?",
+       "a": "Dono taraf same padhne wala DNA."
+      },
+      {
+       "q": "Bioreactor kya hai?",
+       "a": "Bade paimane par culture ka bartan."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "rDNA technology ke 3 mukhya kadam likho.",
+       "a": "Isolation, insertion, transformation."
+      },
+      {
+       "q": "PCR ki 3 steps likho.",
+       "a": "Denaturation, annealing, extension."
+      },
+      {
+       "q": "Gel electrophoresis ki vidhi samjhao (5 line).",
+       "a": "DNA -ve charge se anode taraf."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Biotechnology: Principles and Processes",
+       "passage": "Jaiv praudyogiki (biotechnology) - jeevon se upyogi cheez banana. Do mukhya tarike: traditional (fermentation) aur modern (rDNA).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gel electrophoresis - DNA ke tukdon ko alag karna.",
+         "a": "Gel electrophoresis - DNA ke tukdon ko alag karna."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Restriction enzyme ke liye kya diya gaya hai?",
+         "a": "DNA kaatna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Insulin banane me biotech ka yogdan likho (5 line).",
+       "a": "Human insulin E. coli se."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: rDNA steps, PCR aur gel electrophoresis - likhne me aasaan marks."
+  }
+ ]
+}

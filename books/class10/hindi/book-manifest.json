@@ -1,0 +1,36 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "tagline": "Class 10 Hindi (Kshitij 2 + Kritika 2) - 20 paath, board exam style abhyas",
+  "level": "secondary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class10/hindi/ch01-surdas-pad.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch02-tulsidas-ram-lakshman.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch03-dev-savaiya.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch04-prasad-aatmkathya.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch05-nirala-utsah.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch06-nagarjun-danturit-muskan.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch07-mathur-chhaya-mat-chhuna.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch08-rituraj-kanyadaan.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch09-dabral-sangatkar.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch10-netaji-ka-chashma.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch11-balgobin-bhagat.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch12-yashpal-lakhnavi-andaz.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch13-manaviya-karuna.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch14-mannu-bhandari-ek-kahani.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch15-dwivedi-stri-shiksha.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch16-naubatkhane-me-ibadat.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch17-anand-kausalyayan-sanskriti.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch18-mata-ka-aanchal.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch19-george-pancham-ki-naak.json",
+  "/home/user/School-Connect-4/books/class10/hindi/ch20-saana-saana-haath-jodi.json",
+  "/home/user/School-Connect-4/books/class10/hindi/bx99-board-exam-special.json"
+ ],
+ "coverArt": "books/assets/hindi-middle-cover.jpg",
+ "howToUse": "Paath padho, kavi-lekhak aur ras ya bhasha yaad karo, phir board pattern me uttar likho."
+}

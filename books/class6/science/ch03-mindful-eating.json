@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Science",
+  "chapterNo": 3,
+  "chapterTitle": "Mindful Eating: A Path to a Healthy Body",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Mindful Eating: A Path to a Healthy Body",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kya khaate hain, kaise khaate hain - sehat ka raaz!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Swasth rehne ke liye ________ chahiye - anaj, dal, sabzi, phal, doodh aur paani.",
+     "a": "santulit aahar"
+    },
+    {
+     "q": "Table dekhkar batao: Carbohydrate ka kaam kya hai?",
+     "a": "oorja"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me POSHAN abhiyaan aur midday meal jaise program bachchon ki sehat ke liye chalte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Swasth rehne ke liye santulit aahar chahiye - anaj, dal, sabzi, phal, doodh aur paani."
+  },
+  {
+   "type": "p",
+   "text": "Khaane me milte hain: oorja dene wale (carbohydrate, fat), badan banane wale (protein), bachav karne wale (vitamin, mineral) aur fibre (pachan ke liye)."
+  },
+  {
+   "type": "p",
+   "text": "Vitamin aur mineral ki kami se bimariyan hoti hain - jaise vitamin C ki kami se sarkari, iron se khoon ki kami."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Khaane me milte hain: oorja dene wale (________, fat), badan banane wale (protein), bachav karne wale (vitamin, mineral) aur fibre (pachan ke liye).",
+     "a": "carbohydrate"
+    },
+    {
+     "q": "Sahi ya galat batao: Nashta skip karna galat hai - nashta din ka sabse zaroori khaana hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Mindful eating: dhyan se, aaram se, chaba kar khaana; TV/mobile dekh kar nahi."
+  },
+  {
+   "type": "p",
+   "text": "Din me kam se kam 8 glass paani piyo; junk food aur cold drink kam karo."
+  },
+  {
+   "type": "p",
+   "text": "Nashta skip karna galat hai - nashta din ka sabse zaroori khaana hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me POSHAN abhiyaan aur midday meal jaise program bachchon ki sehat ke liye chalte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nutrient",
+    "Kaam",
+    "Khaane me"
+   ],
+   "rows": [
+    [
+     "Carbohydrate",
+     "oorja",
+     "chawal, roti"
+    ],
+    [
+     "Protein",
+     "badan banana",
+     "dal, ande, doodh"
+    ],
+    [
+     "Vitamin C",
+     "bimari se bachav",
+     "amla, santra"
+    ],
+    [
+     "Iron",
+     "khoon",
+     "palak, gud"
+    ]
+   ],
+   "widths": [
+    160,
+    150,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Santulit aahar kya hai?",
+    "Vitamin C ki kami se kya hota hai?",
+    "Mindful eating ka matlab kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My food diary",
+   "text": "Ek din ka apna khaana likho. Kitna sabzi-phal tha? Kya sudhaar karoge? 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "santulit aahar",
+    "nutrient",
+    "deficiency",
+    "mindful eating"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Protein ka kaam?",
+       "options": [
+        "badan banana",
+        "oorja",
+        "paani"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amla kis vitamin ka srot?",
+       "options": [
+        "C",
+        "A",
+        "D"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nashta skip karne se?",
+       "options": [
+        "kamzori",
+        "taakat",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do protein wale khaane likho.",
+       "a": "Dal, ander."
+      },
+      {
+       "q": "Paani kitna peena chahiye?",
+       "a": "8-10 glass din me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne school ke midday meal ka menu likho aur batao kya achha hai aur kya sudhaarna chahiye.",
+       "a": "Apne shabdon me likho: Swasth rehne ke liye santulit aahar chahiye - anaj, dal, sabzi, phal, doodh aur paani. Khaane me milte hain: oorja dene wale (carbohydrate, fat), badan banane wale (protein), bachav karne wale (vitamin, mineral) aur fibre (pachan ke liye)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Dhyan se khao, achha khao - sehat apne aap aayegi."
+  }
+ ]
+}

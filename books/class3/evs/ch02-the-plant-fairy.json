@@ -1,0 +1,152 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 2,
+  "chapterTitle": "The Plant Fairy",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "The Plant Fairy",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paudhe ki pari aa gayi - patte, phool aur tana pehchaano!"
+  },
+  {
+   "type": "p",
+   "text": "Har paudhe ke patte alag hote hain. Kuch patte bade, kuch chhote, kuch gol, kuch lambi. Phool se paudhe ki pehchaan hoti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Paudha",
+    "Patta",
+    "Phool"
+   ],
+   "rows": [
+    [
+     "Tulsi",
+     "chhota, hare",
+     "chhota neela"
+    ],
+    [
+     "Gulab",
+     "kone wala",
+     "laal"
+    ],
+    [
+     "Nimbu",
+     "chhota, chamakdar",
+     "safed"
+    ],
+    [
+     "Aam",
+     "lamba",
+     "chhota peela"
+    ]
+   ],
+   "widths": [
+    140,
+    170,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare ghar me kaun se paudhe hain?",
+    "Sabse bada patta kiska dekha?",
+    "Phool ke bina paudha kaise pehchanoge?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Patta khazana",
+   "text": "Alag-alag paudhon ke 6 patte ikattha karo. Unko kagaz par chipkao aur unka shape likho (gol, lamba, kone wala)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paudha (plant)",
+    "patta (leaf)",
+    "tana (stem)",
+    "jadd (root)",
+    "phool (flower)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paudha paani kis hisse se leta hai?",
+       "options": [
+        "jadd",
+        "patta",
+        "phool"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tulsi ke patte kaise hote hain?",
+       "options": [
+        "chhote hare",
+        "bade laal",
+        "lambe peele"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Phool se kya banta hai?",
+       "options": [
+        "phal aur beej",
+        "patta",
+        "jadd"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Paudhe ke kitne bhaag hote hain? Naam likho.",
+       "a": "Patta, tana, jadd, phool, phal."
+      },
+      {
+       "q": "Ek paudha batao jo ghar me dawa banane me lagta hai.",
+       "a": "Tulsi (aur neem)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne school ka ek paudha choose karo aur likho: patte kaisi hain, phool kaisa hai, paani kaise milta hai.",
+       "a": "Apne shabdon me likho: Har paudhe ke patte alag hote hain. Kuch patte bade, kuch chhote, kuch gol, kuch lambi. Phool se paudhe ki pehchaan hoti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Paudhe humein oxygen aur khaana dete hain - unko paani do."
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 17,
+  "chapterTitle": "Story: The Fox and the Grapes",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Story: The Fox and the Grapes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Story: The Fox and the Grapes (Rhymes) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Ek lomdi (fox) ko angoor (grapes) dikhe."
+  },
+  {
+   "type": "p",
+   "text": "Lomdi ne uchhal-uchhal kar koshish ki."
+  },
+  {
+   "type": "p",
+   "text": "Angoor unche the - lomdi thak gayi."
+  },
+  {
+   "type": "p",
+   "text": "Lomdi ne kaha \"angoor khatte hain\"."
+  },
+  {
+   "type": "p",
+   "text": "Sandesh: na milne par bura kehna galat hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Lomdi",
+     "fox"
+    ],
+    [
+     "Angoor",
+     "grapes"
+    ],
+    [
+     "Khatta",
+     "sour"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lomdi kyun thak gayi?",
+    "Lomdi ne kya kaha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Grapes drawing",
+   "text": "Angoor ka guccha banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lomdi",
+    "angoor",
+    "khatta",
+    "koshish"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Story: The Fox and the Grapes ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Ek lomdi (fox) ko angoor (grapes) dikhe",
+        "Ye baat paath me nahi aati",
+        "Iska Story: The Fox and the Grapes se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Story: The Fox and the Grapes ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Lomdi ne uchhal-uchhal kar koshish ki",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Story: The Fox and the Grapes ke bare me ek line likho.",
+       "a": "Ek lomdi (fox) ko angoor (grapes) dikhe"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: lomdi"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Story: The Fox and the Grapes par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

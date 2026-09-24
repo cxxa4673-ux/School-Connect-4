@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 20,
+  "chapterTitle": "The Grasshopper and the Ant",
+  "level": "primary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "The Grasshopper and the Ant",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek tiddi gaa rahi thi, ek chinti kaam kar rahi thi. Barish aayi to kya hua?"
+  },
+  {
+   "type": "p",
+   "text": "It was summer. A grasshopper sang all day on a leaf."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A ________ sang all day on a leaf.",
+     "a": "grasshopper"
+    },
+    {
+     "q": "Sahi ya galat batao: From that day, the grasshopper worked every morning and sang every evening.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "An ant was busy carrying food to her home."
+  },
+  {
+   "type": "p",
+   "text": "\"Why do you work all day?\" asked the grasshopper. \"Sing with me!\""
+  },
+  {
+   "type": "p",
+   "text": "\"I am storing food for the rainy days,\" said the ant. \"You should do the same.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: An ant was busy ________ food to her home.",
+     "a": "carrying"
+    },
+    {
+     "q": "Sahi ya galat batao: The grasshopper had nothing to eat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The grasshopper laughed and went on singing."
+  },
+  {
+   "type": "p",
+   "text": "Then the rains came. The grasshopper had nothing to eat."
+  },
+  {
+   "type": "p",
+   "text": "She went to the ant’s home. The kind ant shared her food."
+  },
+  {
+   "type": "p",
+   "text": "From that day, the grasshopper worked every morning and sang every evening."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tiddi kya karti thi?",
+    "Chinti kya kar rahi thi?",
+    "Barish me tiddi ke paas khaana kyun nahi tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My little plan",
+   "text": "Ek hafte ka plan banao - padhai ka samay, khel ka samay aur kaam ka samay. Roz poora karo aur tick lagao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "grasshopper (tiddi)",
+    "ant (chinti)",
+    "store (jama karna)",
+    "share",
+    "work"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The grasshopper ___ all day.",
+       "options": [
+        "worked",
+        "sang",
+        "slept"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The ant stored food for the ___",
+       "options": [
+        "rainy days",
+        "party",
+        "market"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The ant was ___ to the grasshopper.",
+       "options": [
+        "unkind",
+        "kind",
+        "angry"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Why did the ant work in summer?",
+       "a": "To store food for the rainy season."
+      },
+      {
+       "q": "What did the grasshopper learn?",
+       "a": "To work first and then enjoy."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write why we should do our work on time.",
+       "a": "Because if we delay, we may have to suffer later (accept similar)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kaam pehle, maza baad me - yehi samajhdari hai."
+  }
+ ]
+}

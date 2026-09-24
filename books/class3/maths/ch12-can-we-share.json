@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Can We Share?",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Can We Share?",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Barabar baantne ko ________ (bhaag) kehte hain.",
+     "a": "division"
+    },
+    {
+     "q": "Table dekhkar batao: 13 toffee / 3 dost ka jawaab kya hai?",
+     "a": "4 toffee"
+    },
+    {
+     "q": "Sahi ya galat batao: Division multiplication ka ulta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "12 toffee 3 dost me barabar baanti - har ek ko kitni?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: 12 / 3 = 4 - har dost ko 4 toffee.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Barabar baantne ko division (bhaag) kehte hain. 12 / 3 = 4 - har dost ko 4 toffee. Division multiplication ka ulta hai."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "10 / 2 = 5 (2 x 5 = 10)",
+    "15 / 3 = 5 (3 x 5 = 15)",
+    "20 / 4 = 5 (4 x 5 = 20)",
+    "Bacha hua number = remainder (shesh)."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Baantna",
+    "Jawaab",
+    "Shesh (remainder)"
+   ],
+   "rows": [
+    [
+     "13 toffee / 3 dost",
+     "4 toffee",
+     "1 bachi"
+    ],
+    [
+     "17 pencil / 5 bacche",
+     "3 pencil",
+     "2 bache"
+    ],
+    [
+     "20 rupaye / 4 dost",
+     "5 rupaye",
+     "0"
+    ]
+   ],
+   "widths": [
+    200,
+    160,
+    123
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "8 / 2 kitna?",
+    "9 / 4 me remainder kya hoga?",
+    "24 ko 6 me baanto."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Baant ke dekho",
+   "text": "Apne 20 button ya daane 4 jhund me barabar baanto. Kitne aaye? Phir 5 jhund me baanto."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhaag (division)",
+    "/ ka chinh",
+    "remainder (shesh)",
+    "barabar (equal)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "12 / 4 = ?",
+       "options": [
+        "2",
+        "3",
+        "4"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "9 / 2 me remainder:",
+       "options": [
+        "0",
+        "1",
+        "2"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "20 / 5 = ?",
+       "options": [
+        "3",
+        "4",
+        "5"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "16 / 4 = ___",
+       "a": "4"
+      },
+      {
+       "q": "18 / 3 = ___",
+       "a": "6"
+      },
+      {
+       "q": "25 / 5 = ___",
+       "a": "5"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek kursi me 3 roz, 21 roz hain. Kitni kursi me lagengi?",
+       "a": "21 / 3 = 7 kursi."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Tumhari class ke 36 bachchon ko 6 group me baanto. Har group me kitne?",
+       "a": "36 / 6 = 6 bachche."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Barabar baantna = bhaag. Bacha hua = remainder."
+  }
+ ]
+}

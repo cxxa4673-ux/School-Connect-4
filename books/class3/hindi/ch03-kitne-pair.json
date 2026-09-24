@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 3,
+  "chapterTitle": "Kitne Pair? (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Kitne Pair? (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kitne Pair? (Kavita) - kavita | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Manushya ke 2 ________ (pair = 2), jaanvaron ke 4.",
+     "a": "pair"
+    },
+    {
+     "q": "Table dekhkar batao: Manushya ka pair kya hai?",
+     "a": "2 pair"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: ginti, ganit aur jaanvar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Kitne pair?\" - jaanvaron ke pairon ki ginti."
+  },
+  {
+   "type": "p",
+   "text": "Manushya ke 2 pair (pair = 2), jaanvaron ke 4."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pair (jodi) ka matlab - do ________ saath.",
+     "a": "cheezein"
+    },
+    {
+     "q": "Sahi ya galat batao: Ginti (counting) ka mazedaar abhyas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ginti (counting) ka mazedaar abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Pair (jodi) ka matlab - do cheezein saath."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: ginti, ganit aur jaanvar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jaanvar",
+    "Pair"
+   ],
+   "rows": [
+    [
+     "Manushya",
+     "2 pair"
+    ],
+    [
+     "Kutta",
+     "4 pair"
+    ],
+    [
+     "Makdi",
+     "8 pair"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Manushya ke kitne pair?",
+    "Makdi ke kitne pair?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Count pairs",
+   "text": "Ghar me 5 jodiyan likho aur ginti karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pair",
+    "ginti",
+    "janvar",
+    "manushya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kutte ke kitne pair?",
+       "options": [
+        "4",
+        "2",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Pair\" ka matlab?",
+       "options": [
+        "jodi",
+        "ek",
+        "teen"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kisi ek jaanvar ke pair likho.",
+       "a": "Apne shabdon me likho: \"Kitne pair?\" - jaanvaron ke pairon ki ginti. Manushya ke 2 pair (pair = 2), jaanvaron ke 4."
+      },
+      {
+       "q": "Pair shabd se ek vaakya banao.",
+       "a": "Apne shabdon me likho: \"Kitne pair?\" - jaanvaron ke pairon ki ginti. Manushya ke 2 pair (pair = 2), jaanvaron ke 4."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "5 jaanvar aur unke pair likho.",
+       "a": "Apne shabdon me likho: \"Kitne pair?\" - jaanvaron ke pairon ki ginti. Manushya ke 2 pair (pair = 2), jaanvaron ke 4."
+      },
+      {
+       "q": "Kavita ka saar 3 line me likho.",
+       "a": "Saar: \"Kitne pair?\" - jaanvaron ke pairon ki ginti. Manushya ke 2 pair (pair = 2), jaanvaron ke 4."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar ke saaman ki jodiyan likho (jootey, chappal).",
+       "a": "Apne shabdon me likho: \"Kitne pair?\" - jaanvaron ke pairon ki ginti. Manushya ke 2 pair (pair = 2), jaanvaron ke 4."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: ginti likh kar abhyas karo."
+  }
+ ]
+}

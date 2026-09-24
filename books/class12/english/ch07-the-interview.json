@@ -1,0 +1,306 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "The Interview",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "The Interview",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 7"
+  },
+  {
+   "type": "p",
+   "text": "Christopher Silvester ki rachna - interview ek kala (art) hai ya nagin jaisi cheez?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke sawaal ki kala aur interviewee ki sharm.",
+     "a": "Interviewer"
+    },
+    {
+     "q": "Table dekhkar batao: Art ka soch kya hai?",
+     "a": "baatcheet se samajh"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"viewpoint aur content\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kuch log interview ko akraman (invasion) maante hain - kuch isse prasiddhi (fame) samajhte hain."
+  },
+  {
+   "type": "p",
+   "text": "H.G. Wells, Rudyard Kipling aur Shaw ke vichaar."
+  },
+  {
+   "type": "p",
+   "text": "Umberto Eco ka interview - nausar ka daora aur Cambridge."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vishay: interview ka ________ svaroop aur sahity me uska sthaan.",
+     "a": "dvi-pakshiya"
+    },
+    {
+     "q": "Sahi ya galat batao: Eco ki pustakein aur unki diye jawaab - ek lambi baatcheet.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Eco ki pustakein aur unki diye jawaab - ek lambi baatcheet."
+  },
+  {
+   "type": "p",
+   "text": "Interviewer ke sawaal ki kala aur interviewee ki sharm."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: interview ka dvi-pakshiya svaroop aur sahity me uska sthaan."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"viewpoint aur content\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Roop",
+    "Soch"
+   ],
+   "rows": [
+    [
+     "Art",
+     "baatcheet se samajh"
+    ],
+    [
+     "Invasion",
+     "nijata me dakhal"
+    ],
+    [
+     "Fame",
+     "prasiddhi ka zariya"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Interview kyun vivadit hai?",
+    "Eco kaun the?",
+    "Interview ke dvi-paksh likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Interview practice",
+   "text": "Apne dost ka ek 5 sawaal ka interview lo aur likho - kya jaana?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the interview"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kaun interview se darte the?",
+       "options": [
+        "Umberto Eco aur kai writers",
+        "sab",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Eco ka pesha?",
+       "options": [
+        "lekhak",
+        "kheladi",
+        "kalakar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Interview ka roop?",
+       "options": [
+        "art aur invasion",
+        "sirf art",
+        "sirf khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Eco ke ek upnyas ka naam?",
+       "options": [
+        "The Name of the Rose",
+        "Mahabharata",
+        "Ramayana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rachna ka vishay?",
+       "options": [
+        "interview ki prakriti",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Wells, Rudyard Kipling aur Shaw ke vichaar.\nKaaran (R): Board me \"viewpoint aur content\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Interviewer ke sawaal ki kala aur interviewee ki sharm.\nKaaran (R): Wells, Rudyard Kipling aur Shaw ke vichaar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Umberto Eco ka interview - nausar ka daora aur Cambridge.\nKaaran (R): Eco ki pustakein aur unki diye jawaab - ek lambi baatcheet.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Interview se kya pata chal sakta hai?",
+       "a": "Vyakti ki soch aur jeevan."
+      },
+      {
+       "q": "Eco se kaun milne aaya tha?",
+       "a": "Ek interviewer (nausar)."
+      },
+      {
+       "q": "Kipling ne interview ko kya kaha?",
+       "a": "Himsa aur sharm ka mishran."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Interview ke fayde aur nuksaan likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Kala aur vyavsay ke roop me interview ka varnan likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Interview",
+       "passage": "Wells, Rudyard Kipling aur Shaw ke vichaar. Umberto Eco ka interview - nausar ka daora aur Cambridge.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"viewpoint aur content\" ka sawaal.",
+         "a": "Board me \"viewpoint aur content\" ka sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Art ke liye kya diya gaya hai?",
+         "a": "baatcheet se samajh"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne pasandida vyakti ka ek kalpit interview likho (6 line).",
+       "a": "Apne shabdon me likho: Christopher Silvester ki rachna - interview ek kala (art) hai ya nagin jaisi cheez? Kuch log interview ko akraman (invasion) maante hain - kuch isse prasiddhi (fame) samajhte hain."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: interview ke do roop aur Eco ke jawaab - 5 mark me."
+  }
+ ]
+}

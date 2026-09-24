@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 7,
+  "chapterTitle": "Manjulam Manjusha Sundara Surabhasha (Manjusha)",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Manjulam Manjusha Sundara Surabhasha (Manjusha)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Manjulam Manjusha Sundara Surabhasha (Manjusha) - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Manjulam ________\" - sundar manjusha (pitara) aur surbhasha.",
+     "a": "manjusha"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bhasha prem aur saundarya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Manjulam manjusha\" - sundar manjusha (pitara) aur surbhasha."
+  },
+  {
+   "type": "p",
+   "text": "Sundar bhasha mann ko bhaati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ bhasha mann ko bhaati hai.",
+     "a": "Sundar"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha se sanskriti jeevit rehti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shabd - manjusha (pitara), manjulam (sundar), surabhasha (sundar bhasha)."
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit bhasha madhur hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha se sanskriti jeevit rehti hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bhasha prem aur saundarya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "manjusha",
+     "pitara"
+    ],
+    [
+     "manjulam",
+     "sundar"
+    ],
+    [
+     "surabhasha",
+     "sundar bhasha"
+    ],
+    [
+     "sahityam",
+     "sahitya"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Manjusha\" ka arth?",
+    "Sanskrit bhasha kaisi hai?",
+    "Bhasha se kya jeevit rehta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Word pot",
+   "text": "Ek pitara banao aur 10 shabd likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "manjusha",
+    "surabhasha",
+    "sahityam",
+    "saundaryam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "manjusha ka matlab kya hai?",
+       "options": [
+        "manjusha - pitara",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Manjulam manjusha\" - sundar manjusha (pitara) aur surbhasha. Sundar bhasha mann ko bhaati hai."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Manjulam manjusha\" - sundar manjusha (pitara) aur surbhasha. Sundar bhasha mann ko bhaati hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: \"Manjulam manjusha\" - sundar manjusha (pitara) aur surbhasha. Sundar bhasha mann ko bhaati hai."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Manjulam manjusha\" - sundar manjusha (pitara) aur surbhasha. Sundar bhasha mann ko bhaati hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 5 naye Sanskrit shabd likho."
+  }
+ ]
+}

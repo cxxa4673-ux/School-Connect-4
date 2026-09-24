@@ -1,0 +1,25 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "tagline": "Class 11 Chemistry - NCERT base par apni writing, reaction tables, board tips aur answer key",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class11/chemistry/ch01-basic-concepts.json",
+  "/home/user/School-Connect-4/books/class11/chemistry/ch02-structure-atom.json",
+  "/home/user/School-Connect-4/books/class11/chemistry/ch03-periodicity.json",
+  "/home/user/School-Connect-4/books/class11/chemistry/ch04-chemical-bonding.json",
+  "/home/user/School-Connect-4/books/class11/chemistry/ch05-thermodynamics.json",
+  "/home/user/School-Connect-4/books/class11/chemistry/ch06-equilibrium.json",
+  "/home/user/School-Connect-4/books/class11/chemistry/ch07-redox.json",
+  "/home/user/School-Connect-4/books/class11/chemistry/ch08-organic-basics.json",
+  "/home/user/School-Connect-4/books/class11/chemistry/ch09-hydrocarbons.json",
+  "/home/user/School-Connect-4/books/class11/chemistry/bx99-board-exam-special.json"
+ ],
+ "coverArt": "books/assets/senior-science-lab.jpg",
+ "howToUse": "Har chapter me pehle concept padho, phir reactions ki table yaad karo, phir numerical/equation practice karo. Board tips wale box revision ke liye alag register me likho. Answer key chapter ke ant me hai."
+}

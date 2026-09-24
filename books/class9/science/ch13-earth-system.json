@@ -1,0 +1,334 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 13,
+  "chapterTitle": "Earth as a System: Energy, Matter, and Life",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Earth as a System: Energy, Matter, and Life",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Prithvi - ek poora system, jisme sab jude hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prithvi ke 4 bade bhaag: ________ (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere).",
+     "a": "vayumandal"
+    },
+    {
+     "q": "Table dekhkar batao: Vayumandal ka kya hai kya hai?",
+     "a": "hawa ki parat"
+    },
+    {
+     "q": "Sahi ya galat batao: Sanrakshan ke upay: 3R, safai, ped lagana, urja bachat, jal sanchay.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere)."
+  },
+  {
+   "type": "p",
+   "text": "Ye chaaron ek doosre se jude hain - paani bhaap banta hai, badal barasta hai, mitti banti hai, jeev badhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Oorja ka srot sooraj hai - photosynthesis se khana, hawa ka chalna, aur paani ka chakra sab sooraj se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Oorja ka srot sooraj hai - ________ se khana, hawa ka chalna, aur paani ka chakra sab sooraj se.",
+     "a": "photosynthesis"
+    },
+    {
+     "q": "Sahi ya galat batao: Manav ke kaam: jangal kaatna, pradushan, plastic, greenhouse gas - santulan bigadta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kaarbon chakra, nitrogen chakra aur jal chakra prithvi ko santulit rakhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Manav ke kaam: jangal kaatna, pradushan, plastic, greenhouse gas - santulan bigadta hai."
+  },
+  {
+   "type": "p",
+   "text": "Sanrakshan ke upay: 3R, safai, ped lagana, urja bachat, jal sanchay."
+  },
+  {
+   "type": "p",
+   "text": "Aur isi system ka mahatvapoorn hissa hamare paas bhi hai: hum bhi prithvi ke ek bhaag hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mandal",
+    "Kya hai",
+    "Hamare liye"
+   ],
+   "rows": [
+    [
+     "Vayumandal",
+     "hawa ki parat",
+     "saans lena"
+    ],
+    [
+     "Jalmandal",
+     "paani",
+     "peena, kheti"
+    ],
+    [
+     "Bhumandal",
+     "mitti-pathar",
+     "ghar, kheti"
+    ],
+    [
+     "Jeevmandal",
+     "jeev",
+     "khana, jeevan"
+    ]
+   ],
+   "widths": [
+    150,
+    140,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Prithvi ke 4 mandal likho.",
+    "Oorja ka mukhya srot kaun hai?",
+    "Sanrakshan ke 3 upay likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "System map",
+   "text": "Ek kaagaz par prithvi ke chaar mandal ka chitra banao aur unke aapas me judne wale 5 raste likho (jaise barish, photosynthesis)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vayumandal",
+    "jalmandal",
+    "bhumandal",
+    "jeevmandal",
+    "chakra"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paani kis mandal me?",
+       "options": [
+        "jalmandal",
+        "vayumandal",
+        "bhumandal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Oorja ka mukhya srot?",
+       "options": [
+        "sooraj",
+        "chaand",
+        "tare"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaarbon chakra kya dikhata hai?",
+       "options": [
+        "carbon ka safar",
+        "paani",
+        "hawa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "3R ka pehla R?",
+       "options": [
+        "Reduce",
+        "Reuse",
+        "Recycle"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jal chakra ka ek padav?",
+       "options": [
+        "vapnan (evaporation)",
+        "photosynthesis",
+        "shwasan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere).\nKaaran (R): Sanrakshan ke upay: 3R, safai, ped lagana, urja bachat, jal sanchay.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Manav ke kaam: jangal kaatna, pradushan, plastic, greenhouse gas - santulan bigadta hai.\nKaaran (R): Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Oorja ka srot sooraj hai - photosynthesis se khana, hawa ka chalna, aur paani ka chakra sab sooraj se.\nKaaran (R): Kaarbon chakra, nitrogen chakra aur jal chakra prithvi ko santulit rakhte hain.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Biosphere kya hai?",
+       "a": "Prithvi ka wo bhaag jahan jeev rehte hain."
+      },
+      {
+       "q": "Jal sanchay ka ek tarika.",
+       "a": "Chhat ka paani tanki me jama karna."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Greenhouse gas ke 2 naam likho.",
+       "a": "CO2 aur methane."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Jal chakra ke 5 padav likho.",
+       "a": "Vapnan, sandran (condensation), varsha, bahav, bhoomigat jal."
+      },
+      {
+       "q": "Prithvi ke 4 mandal aur unke aapas ka sambandh likho.",
+       "a": "Chaaron milkar jeevan chalate hain - paani, hawa, mitti, jeev."
+      },
+      {
+       "q": "Pradushan kam karne ke 5 upay likho.",
+       "a": "Public transport, plastic kam, bijli bachat, kachra alag, ped lagana."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Earth as a System: Energy, Matter, and Life",
+       "passage": "Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere). Oorja ka srot sooraj hai - photosynthesis se khana, hawa ka chalna, aur paani ka chakra sab sooraj se.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"vayumandal\" shabd ka arth apne shabdon me likho.",
+         "a": "Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sanrakshan ke upay: 3R, safai, ped lagana, urja bachat, jal sanchay.",
+         "a": "Sanrakshan ke upay: 3R, safai, ped lagana, urja bachat, jal sanchay."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vayumandal ke liye kya diya gaya hai?",
+         "a": "hawa ki parat"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Agar prithvi ka vayumandal na ho to kya hoga - 4 line likho.",
+       "a": "Dhoop-seekhna, meteor takraav, saans ki kami - jeevan sambhav nahi."
+      },
+      {
+       "q": "Tum aaj se prithvi ke liye kaun se 3 kaam karoge?",
+       "a": "Apne shabdon me likho: Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere). Ye chaaron ek doosre se jude hain - paani bhaap banta hai, badal barasta hai, mitti banti hai, jeev badhte hain."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Prithvi ek system hai - har kaam ka asar poore system par padta hai."
+  }
+ ]
+}

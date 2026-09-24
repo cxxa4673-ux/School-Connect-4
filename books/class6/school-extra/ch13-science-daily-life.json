@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 13,
+  "chapterTitle": "Science in Everyday Life",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Science in Everyday Life",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Science in Everyday Life (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Science hamare ghar me hai - bijli, mixer, pressure cooker."
+  },
+  {
+   "type": "p",
+   "text": "Balanced diet ka vigyan (science)."
+  },
+  {
+   "type": "p",
+   "text": "Safai aur bimari ka sambandh - sukshmjiv."
+  },
+  {
+   "type": "p",
+   "text": "Mausam ka anumaan aur satellite."
+  },
+  {
+   "type": "p",
+   "text": "Jigyasa rakho - sawaal poochho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Vigyan"
+   ],
+   "rows": [
+    [
+     "Cooker",
+     "pressure"
+    ],
+    [
+     "Fridge",
+     "thanda"
+    ],
+    [
+     "Diya",
+     "combustion"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Khoon ke 4 group?",
+    "Kachra alag kyun karte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Science diary",
+   "text": "Ghar ke 10 scientific upkaran likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "science",
+    "bijli",
+    "satellite",
+    "jigyasa"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Science in Everyday Life ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Science hamare ghar me hai - bijli, mixer, pressure cooker",
+        "Ye baat paath me nahi aati",
+        "Iska Science in Everyday Life se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Science in Everyday Life ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Balanced diet ka vigyan (science)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Science in Everyday Life ke bare me ek line likho.",
+       "a": "Science hamare ghar me hai - bijli, mixer, pressure cooker"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: science"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Science in Everyday Life par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

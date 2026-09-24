@@ -1,0 +1,270 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 9,
+  "chapterTitle": "Sakhiyan evam Sabad (Kabir)",
+  "level": "secondary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Sakhiyan evam Sabad (Kabir)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sakhiyan evam Sabad (Kabir) - pad | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kabir ki ________ (doha) aur sabad (pad) - nirgun bhakti.",
+     "a": "sakhiyan"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: niti, bhakti aur samajik sandesh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kabir ki sakhiyan (doha) aur sabad (pad) - nirgun bhakti."
+  },
+  {
+   "type": "p",
+   "text": "Sadguru, satsang aur mann ki shuddhi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ aur riti-riwaz ka virodh.",
+     "a": "Andhvishwas"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhakti me vinamrata (humility) zaroori.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Andhvishwas aur riti-riwaz ka virodh."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha: sadhukkadi - Braj, Avadhi, Rajasthani ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Bhakti me vinamrata (humility) zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: niti, bhakti aur samajik sandesh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sabad",
+     "shabd/pad"
+    ],
+    [
+     "Sakhi",
+     "doha"
+    ],
+    [
+     "Sadhukkadi",
+     "mixed Hindi"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sabad aur sakhi me farak?",
+    "Kabir ka sandesh?",
+    "Sadhukkadi kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kabir corner",
+   "text": "Ek sabad ya doha likh kar chipkao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kabir",
+    "sabad",
+    "sakhi",
+    "bhakti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Kabir ki sakhiyan (doha) aur sabad (pad) - nirgun bhakti",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Sadguru, satsang aur mann ki shuddhi",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Kabir ki sakhiyan (doha) aur sabad (pad) - nirgun bhakti.\nKaaran (R): Bhasha: sadhukkadi - Braj, Avadhi, Rajasthani ka mel.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sadguru, satsang aur mann ki shuddhi.\nKaaran (R): Vishay: niti, bhakti aur samajik sandesh.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bhasha: sadhukkadi - Braj, Avadhi, Rajasthani ka mel.\nKaaran (R): Bhakti me vinamrata (humility) zaroori.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Kabir ki sakhiyan (doha) aur sabad (pad) - nirgun bhakti. Sadguru, satsang aur mann ki shuddhi."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Kabir ki sakhiyan (doha) aur sabad (pad) - nirgun bhakti. Sadguru, satsang aur mann ki shuddhi."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Kabir ki sakhiyan (doha) aur sabad (pad) - nirgun bhakti. Sadguru, satsang aur mann ki shuddhi."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Sakhiyan evam Sabad (Kabir)",
+       "passage": "Kabir ki sakhiyan (doha) aur sabad (pad) - nirgun bhakti. Sadguru, satsang aur mann ki shuddhi.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"kabir\" shabd ka arth apne shabdon me likho.",
+         "a": "Kabir ki sakhiyan (doha) aur sabad (pad) - nirgun bhakti."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: niti, bhakti aur samajik sandesh.",
+         "a": "Vishay: niti, bhakti aur samajik sandesh."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Sabad ke liye kya diya gaya hai?",
+         "a": "shabd/pad"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: sabad ko lay me padho - bhav khulega."
+  }
+ ]
+}
