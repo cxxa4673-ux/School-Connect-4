@@ -436,6 +436,8 @@ export interface GeneratedFlashcard {
 
 export interface GeneratedMindNode {
   label: string;
+  /** Exact formula / one-line reason drawn as the chip's second line. */
+  note?: string;
   children?: GeneratedMindNode[];
 }
 
