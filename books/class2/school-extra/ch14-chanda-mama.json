@@ -19,22 +19,6 @@
    "text": "\"Chanda mama door ke, puye pakayen\" - rhyme."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
-   "items": [
-    "Rhyme: Chanda Mama (Rhymes) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chanda\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rhyme: Chanda Mama (Rhymes) - padho, samjho, karo.",
-    "\"Chanda mama door ke, puye pakayen\" - rhyme.",
-    "\"chanda\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Chaand raat me chamakta hai."
   },
@@ -43,38 +27,12 @@
    "text": "Chaand ka aakaar badalta hai - ghatta-badhta."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Chaand ka aakaar badalta hai - ghatta-badhta. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Chaand ka aakaar badalta hai - ghatta-badhta."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rhyme me khaane ka zikr hai."
   },
   {
    "type": "p",
    "text": "Raat me aakash dekho - taare aur chaand."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Raat me aakash dekho - taare aur chaand. - ise apne shabdon me samjhao.",
-    "\"taara\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Raat me aakash dekho - taare aur chaand.",
-    "\"taara\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Rhyme: Chanda Mama ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Rhyme: Chanda Mama par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

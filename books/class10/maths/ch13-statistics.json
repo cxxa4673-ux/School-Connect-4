@@ -15,24 +15,37 @@
    "text": "Data se nateeja - mean, median aur mode."
   },
   {
-   "type": "p",
-   "text": "Mean (ausat) = sabhi maan ka jod / kul sankhya (pratyaksh vidhi)."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Data se nateeja - mean, median aur mode. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mean\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Mean (ausat) = sabhi maan ka jod / kul sankhya (________ vidhi).",
+     "a": "pratyaksh"
+    },
+    {
+     "q": "Table dekhkar batao: Mean ka kab use karein kya hai?",
+     "a": "aam ausat"
+    },
+    {
+     "q": "Sahi ya galat batao: Board tip: mean-median-mode me formula likhna aur table banana - dono ke marks milte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Data se nateeja - mean, median aur mode.",
-    "Mean (ausat) = sabhi maan ka jod / kul sankhya (pratyaksh vidhi).",
-    "\"mean\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Mean (ausat) = sabhi maan ka jod / kul sankhya (pratyaksh vidhi)."
   },
   {
    "type": "p",
@@ -45,16 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Median: data ko kram me lagao; n visham to ((n+1)/2)va maan; n sam to beech ke do ka... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Mode: sabse zyada baar aane wala maan (ya ________ varg).",
+     "a": "badhati"
+    },
+    {
+     "q": "Sahi ya galat batao: Madhyak (median) varg wale data me: median = l + [(n/2 - cf)/f] x h.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Median: data ko kram me lagao; n visham to ((n+1)/2)va maan; n sam to beech ke do ka average.",
-    "Mode: sabse zyada baar aane wala maan (ya badhati varg)."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +78,6 @@
   {
    "type": "p",
    "text": "Bahulyak (modal class): sabse zyada aavritti wala varg; bahulyak = l + [(f1-f0)/(2f1-f0-f2)] x h."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Varg (class) wale data me: varg-chinh (class mark) = (nimn + uchch seema)/2; mean =... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mode\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Varg (class) wale data me: varg-chinh (class mark) = (nimn + uchch seema)/2; mean = Sum(fi xi)/Sumfi.",
-    "Bahulyak (modal class): sabse zyada aavritti wala varg; bahulyak = l + [(f1-f0)/(2f1-f0-f2)] x h.",
-    "\"mode\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -150,29 +149,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: statistics me table banane se 2 mark pakka milte hain."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: mean, median, mode, bahulyak varg, varg-chinh.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Data 1,2,2,3 ka mean?",
@@ -181,8 +163,7 @@
         "2.5",
         "1.5"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "8 maan me median?",
@@ -191,8 +172,7 @@
         "4th maan",
         "sabse bada"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Mode kya hai?",
@@ -201,8 +181,7 @@
         "ausat",
         "beech ka"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Bahulyak varg kis se pata?",
@@ -211,8 +190,7 @@
         "sabse kam",
         "pehla varg"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Class mark = ?",
@@ -221,219 +199,139 @@
         "nimn x uchch",
         "uchch - nimn"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Data se nateeja - mean, median aur mode\nKathan II: Mean (ausat) = sabhi maan ka jod / kul sankhya (pratyaksh vidhi)",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Mean (ausat) = sabhi maan ka jod / kul sankhya (pratyaksh vidhi).\nKaaran (R): Madhyak (median) varg wale data me: median = l + [(n/2 - cf)/f] x h.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Median: data ko kram me lagao; n visham to ((n+1)/2)va maan; n sam to beech ke do ka average.\nKaaran (R): Bahulyak (modal class): sabse zyada aavritti wala varg; bahulyak = l + [(f1-f0)/(2f1-f0-f2)] x h.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mode: sabse zyada baar aane wala maan (ya badhati varg).\nKaaran (R): Varg (class) wale data me: varg-chinh (class mark) = (nimn + uchch seema)/2; mean = Sum(fi xi)/Sumfi.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Data 5, 7, 9 ka mean?",
-       "a": "7.",
-       "marks": 2
+       "a": "7."
       },
       {
        "q": "Data 2, 3, 3, 5, 7 ka mode?",
-       "a": "3.",
-       "marks": 2
+       "a": "3."
       },
       {
        "q": "Median 4 maan wale data ka?",
-       "a": "Beech ke do (2nd aur 3rd) ka average.",
-       "marks": 2
+       "a": "Beech ke do (2nd aur 3rd) ka average."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Mean\" aur \"Median\" me do farak likho.",
-       "a": "Mean - aam ausat; Median - beech ka maan",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Data se nateeja - mean, median aur mode",
-       "a": "Data se nateeja - mean, median aur mode",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Mean (ausat) = sabhi maan ka jod / kul sankhya (pratyaksh vidhi)",
-       "a": "Mean (ausat) = sabhi maan ka jod / kul sankhya (pratyaksh vidhi)",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Median: data ko kram me lagao; n visham to ((n+1)/2)va maan; n sam to...",
-       "a": "Median: data ko kram me lagao; n visham to ((n+1)/2)va maan; n sam to beech ke do ka average",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Data 10, 20, 30, 40, 50 ka mean, median, mode nikaalo.",
-       "a": "Mean = 30; median = 30; mode nahi (sab ek baar).",
-       "marks": 5
+       "a": "Mean = 30; median = 30; mode nahi (sab ek baar)."
       },
       {
        "q": "Varg-chinh vidhi se mean nikaalo (varg 0-10, 10-20, 20-30; f = 2, 3, 5).",
-       "a": "x = 5, 15, 25; Sumfx = 180; Sumf = 10; mean = 18.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "x = 5, 15, 25; Sumfx = 180; Sumf = 10; mean = 18."
+      },
+      {
+       "q": "Neeche ke data se bahulyak varg nikaalo: 0-10 (2), 10-20 (8), 20-30 (4), 30-40 (1).",
+       "a": "Bahulyak varg = 10-20 (aavritti 8 sabse zyada)."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Data se nateeja - mean, median aur mode Mean (ausat) = sabhi maan ka jod / kul sankhya (pratyaksh vidhi). Median: data ko kram me lagao; n visham to ((n+1)/2)va maan; n sam to beech ke do ka average",
-       "sub": [
+       "q": "Aadhaar paath: Statistics",
+       "passage": "Mean (ausat) = sabhi maan ka jod / kul sankhya (pratyaksh vidhi). Median: data ko kram me lagao; n visham to ((n+1)/2)va maan; n sam to beech ke do ka average.",
+       "parts": [
         {
-         "q": "Passage ke anusaar mean ke baare me likha hai - do line me batao.",
-         "a": "Data se nateeja - mean, median aur mode",
-         "marks": 1
+         "q": "Passage me aaye \"mean\" shabd ka arth apne shabdon me likho.",
+         "a": "Mean (ausat) = sabhi maan ka jod / kul sankhya (pratyaksh vidhi)."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Mean (ausat) = sabhi maan ka jod / kul sankhya (pratyaksh vidhi)",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board tip: mean-median-mode me formula likhna aur table banana - dono ke marks milte hain.",
+         "a": "Board tip: mean-median-mode me formula likhna aur table banana - dono ke marks milte hain."
         },
         {
-         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
-         "a": "Median: data ko kram me lagao; n visham to ((n+1)/2)va maan; n sam to beech ke do ka average",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Mean ke liye kya diya gaya hai?",
+         "a": "aam ausat"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek dukaan ka roz ka bikri (7 din): 100, 120, 130, 120, 140, 120, 150. Mean, median, mode nikaalo aur batao dukaan ke liye kaun sa maan madadgar hai.",
+       "a": "Mean lagbhag 126; median = 120; mode = 120 - mode/median se pata chalta hai ki aam bikri 120 hai."
+      },
+      {
+       "q": "Kyun mean ko bahulyak se alag dekhna zaroori hai? 4 line likho.",
+       "a": "Bahulyak varg sabse zyada aane wale maan ko dikhata hai; mean sabhi maanon se prabhavit hota hai."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: statistics me table banane se 2 mark pakka milte hain."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Data 1,2,2,3 ka mean?",
-    "options": [
-     "2",
-     "2.5",
-     "1.5"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "8 maan me median?",
-    "options": [
-     "beech ke do ka average",
-     "4th maan",
-     "sabse bada"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Mode kya hai?",
-    "options": [
-     "sabse zyada aavritti",
-     "ausat",
-     "beech ka"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Bahulyak varg kis se pata?",
-    "options": [
-     "sabse zyada aavritti",
-     "sabse kam",
-     "pehla varg"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Class mark = ?",
-    "options": [
-     "(nimn+uchch)/2",
-     "nimn x uchch",
-     "uchch - nimn"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Data 5, 7, 9 ka mean?",
-    "a": "7."
-   },
-   {
-    "q": "Data 2, 3, 3, 5, 7 ka mode?",
-    "a": "3."
-   },
-   {
-    "q": "Median 4 maan wale data ka?",
-    "a": "Beech ke do (2nd aur 3rd) ka average."
-   }
-  ],
-  "long": [
-   {
-    "q": "Data 10, 20, 30, 40, 50 ka mean, median, mode nikaalo.",
-    "a": "Mean = 30; median = 30; mode nahi (sab ek baar)."
-   },
-   {
-    "q": "Varg-chinh vidhi se mean nikaalo (varg 0-10, 10-20, 20-30; f = 2, 3, 5).",
-    "a": "x = 5, 15, 25; Sumfx = 180; Sumf = 10; mean = 18."
-   },
-   {
-    "q": "Neeche ke data se bahulyak varg nikaalo: 0-10 (2), 10-20 (8), 20-30 (4), 30-40 (1).",
-    "a": "Bahulyak varg = 10-20 (aavritti 8 sabse zyada)."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek dukaan ka roz ka bikri (7 din): 100, 120, 130, 120, 140, 120, 150. Mean, median, mode nikaalo aur batao dukaan ke liye kaun sa maan madadgar hai.",
-    "a": "Mean lagbhag 126; median = 120; mode = 120 - mode/median se pata chalta hai ki aam bikri 120 hai."
-   },
-   {
-    "q": "Kyun mean ko bahulyak se alag dekhna zaroori hai? 4 line likho.",
-    "a": "Bahulyak varg sabse zyada aane wale maan ko dikhata hai; mean sabhi maanon se prabhavit hota hai."
-   }
-  ]
- }
+ ]
 }

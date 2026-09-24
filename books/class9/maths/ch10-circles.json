@@ -15,24 +15,33 @@
    "text": "Vritt (circle) aur uske bhag - jya, chhap aur kon."
   },
   {
-   "type": "p",
-   "text": "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Vritt (circle) aur uske bhag - jya, chhap aur kon. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"circle\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kendra (centre) se saman doori par ________ ka path - vritt; trijya (radius) r.",
+     "a": "binduon"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: pahiya, ghoomta fan, khel ka maidan, aur architecture ke dome.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Vritt (circle) aur uske bhag - jya, chhap aur kon.",
-    "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r.",
-    "\"circle\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r."
   },
   {
    "type": "p",
@@ -45,16 +54,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Jya (chord): vritt ke do binduon ko jodne wala ________; sabse badi jya = vyas (diameter) = 2r.",
+     "a": "rekhakhand"
+    },
+    {
+     "q": "Sahi ya galat batao: Cyclic quadrilateral ke sammukh konon ka jod 180 degree.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas (diameter) = 2r.",
-    "Kendra se jya par khincha lamb (perpendicular) jya ko samdvibhajit karta hai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +74,6 @@
   {
    "type": "p",
    "text": "Ardhvritt (semicircle) ka kon 90 degree hota hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "Ek hi chhap (arc) ke kon kendra par dugne hote hain (central angle = 2 x inscribed angle). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chord\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek hi chhap (arc) ke kon kendra par dugne hote hain (central angle = 2 x inscribed angle).",
-    "Ardhvritt (semicircle) ka kon 90 degree hota hai.",
-    "\"chord\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -154,29 +149,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Kendra se lamb jya ko aadha karta hai - yeh sabse zyada kaam aata hai."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: circle, radius, chord, arc, segment.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Sabse badi jya?",
@@ -185,8 +163,7 @@
         "trijya",
         "chhap"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Semicircle ka kon?",
@@ -195,8 +172,7 @@
         "180",
         "60"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kendra kon aur chhap kon me sambandh?",
@@ -205,205 +181,123 @@
         "barabar",
         "aadha"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Vritt (circle) aur uske bhag - jya, chhap aur kon\nKathan II: Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas...\nKathan II: Jya - vritt ka bhag",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Jya do binduon ko jodne wali rekha hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Ek hi chhap (arc) ke kon kendra par dugne hote hain (central angle = 2 x inscribed angle)\nKathan II: Ardhvritt (semicircle) ka kon 90 degree hota hai",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r.\nKaaran (R): Upyog: pahiya, ghoomta fan, khel ka maidan, aur architecture ke dome.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas (diameter) = 2r.\nKaaran (R): Cyclic quadrilateral ke sammukh konon ka jod 180 degree.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kendra se jya par khincha lamb (perpendicular) jya ko samdvibhajit karta hai.\nKaaran (R): Ek hi chhap (arc) ke kon kendra par dugne hote hain (central angle = 2 x inscribed angle).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Vyas aur trijya ka sambandh likho.",
-       "a": "d = 2r.",
-       "marks": 2
+       "a": "d = 2r."
       },
       {
        "q": "Cyclic quadrilateral ke sammukh kon?",
-       "a": "Jod 180 degree.",
-       "marks": 2
+       "a": "Jod 180 degree."
       }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Trijya\" aur \"Jya\" me do farak likho.",
-       "a": "Trijya - kendra se vritt tak; Jya - do binduon ko jodne wali rekha",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Vritt (circle) aur uske bhag - jya, chhap aur kon",
-       "a": "Vritt (circle) aur uske bhag - jya, chhap aur kon",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Kendra (centre) se saman doori par binduon ka path - vritt; trijya...",
-       "a": "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi...",
-       "a": "Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas (diameter) = 2r",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "Trijya 10 cm, kendra se jya ki doori 6 cm - jya nikaalo.",
-       "a": "Aadhi jya = 8 cm, jya = 16 cm.",
-       "marks": 5
-      },
-      {
-       "q": "Ek vritt me barabar jya barabar chhap katati hain - kaaran likho.",
-       "a": "Kendra se saman doori par jya barabar hoti hain.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Aadhi jya = 8 cm, jya = 16 cm."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Vritt (circle) aur uske bhag - jya, chhap aur kon Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r. Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas (diameter) = 2r",
-       "sub": [
+       "q": "Ek vritt me barabar jya barabar chhap katati hain - kaaran likho.",
+       "a": "Kendra se saman doori par jya barabar hoti hain."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Circles: Chords, Arcs and Angles",
+       "passage": "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r. Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas (diameter) = 2r.",
+       "parts": [
         {
-         "q": "Passage ke anusaar circle ke baare me likha hai - do line me batao.",
-         "a": "Vritt (circle) aur uske bhag - jya, chhap aur kon",
-         "marks": 1
+         "q": "Passage me aaye \"radius\" shabd ka arth apne shabdon me likho.",
+         "a": "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: pahiya, ghoomta fan, khel ka maidan, aur architecture ke dome.",
+         "a": "Upyog: pahiya, ghoomta fan, khel ka maidan, aur architecture ke dome."
         },
         {
-         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
-         "a": "Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas (diameter) = 2r",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Trijya ke liye kya diya gaya hai?",
+         "a": "kendra se vritt tak"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kendra se lamb jya ko aadha karta hai - yeh sabse zyada kaam aata hai."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Sabse badi jya?",
-    "options": [
-     "vyas",
-     "trijya",
-     "chhap"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Semicircle ka kon?",
-    "options": [
-     "90",
-     "180",
-     "60"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kendra kon aur chhap kon me sambandh?",
-    "options": [
-     "kendra dugna",
-     "barabar",
-     "aadha"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Vyas aur trijya ka sambandh likho.",
-    "a": "d = 2r."
-   },
-   {
-    "q": "Cyclic quadrilateral ke sammukh kon?",
-    "a": "Jod 180 degree."
-   }
-  ],
-  "long": [
-   {
-    "q": "Trijya 10 cm, kendra se jya ki doori 6 cm - jya nikaalo.",
-    "a": "Aadhi jya = 8 cm, jya = 16 cm."
-   },
-   {
-    "q": "Ek vritt me barabar jya barabar chhap katati hain - kaaran likho.",
-    "a": "Kendra se saman doori par jya barabar hoti hain."
-   }
-  ],
-  "hots": []
- }
+ ]
 }

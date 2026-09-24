@@ -27,18 +27,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek chhoti machhli thi jo bare samundar me kho gayi - phir usne kya kiya? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"fish\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: A little ________ lived in a big blue sea.",
+     "a": "fish"
+    },
+    {
+     "q": "Sahi ya galat batao: Minty promised never to swim away alone again.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek chhoti machhli thi jo bare samundar me kho gayi - phir usne kya kiya?",
-    "A little fish lived in a big blue sea.",
-    "\"fish\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -49,42 +49,28 @@
    "text": "The coral was lovely - red, pink and orange."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "One day she swam away from her mother to see a bright coral. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "One day she swam away from her mother to see a bright coral.",
-    "The coral was lovely - red, pink and orange."
-   ]
-  },
-  {
    "type": "p",
    "text": "When Minty turned back, her home was nowhere to be seen!"
   },
   {
-   "type": "p",
-   "text": "She was scared. Then she remembered what her mother taught her:"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "When Minty turned back, her home was nowhere to be seen! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"seaweed\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: One day she swam away from her mother to see a ________ coral.",
+     "a": "bright"
+    },
+    {
+     "q": "Sahi ya galat batao: Behind them was her mother - and her little hole in the rock.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "When Minty turned back, her home was nowhere to be seen!",
-    "Then she remembered what her mother taught her:",
-    "\"seaweed\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "She was scared. Then she remembered what her mother taught her:"
   },
   {
    "type": "p",
@@ -167,6 +153,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why was Minty scared?",
@@ -180,6 +167,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "What should you do if you get lost in a market?",

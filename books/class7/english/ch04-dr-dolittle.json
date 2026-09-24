@@ -15,10 +15,6 @@
    "text": "Doctor jo jaanwaron ki bhasha samajhta tha - kamaal ka doctor!"
   },
   {
-   "type": "p",
-   "text": "Dr Dolittle was a kind doctor in a small town. He kept many pets - a parrot, a duck, a dog and a cat."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/an-parrot-peacock.jpg",
    "caption": "Tota aur mor - rangeen pakshi.",
@@ -27,40 +23,46 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Doctor jo jaanwaron ki bhasha samajhta tha - kamaal ka doctor! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"veterinary\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Dr ________ was a kind doctor in a small town.",
+     "a": "Dolittle"
+    },
+    {
+     "q": "Sahi ya galat batao: Children loved him because he listened - to people and to animals.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Doctor jo jaanwaron ki bhasha samajhta tha - kamaal ka doctor!",
-    "Dr Dolittle was a kind doctor in a small town.",
-    "\"veterinary\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dr Dolittle was a kind doctor in a small town. He kept many pets - a parrot, a duck, a dog and a cat."
   },
   {
    "type": "p",
    "text": "His parrot Polynesia taught him the language of animals."
   },
   {
-   "type": "p",
-   "text": "Soon animals from everywhere came to him: a horse with a loose shoe, a cow with a cough, a squirrel with a hurt tail."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "His parrot Polynesia taught him the language of animals. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: He kept many pets - a ________, a duck, a dog and a cat.",
+     "a": "parrot"
+    },
+    {
+     "q": "Sahi ya galat batao: He travelled to far lands to help animals in trouble and had funny, wonderful adventures.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "His parrot Polynesia taught him the language of animals.",
-    "Soon animals from everywhere came to him: a horse with a loose shoe, a cow with a cough, a squirrel with a hurt tail."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Soon animals from everywhere came to him: a horse with a loose shoe, a cow with a cough, a squirrel with a hurt tail."
   },
   {
    "type": "p",
@@ -69,22 +71,6 @@
   {
    "type": "p",
    "text": "He travelled to far lands to help animals in trouble and had funny, wonderful adventures."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "People stopped coming because his house was full of animals. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kind\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "People stopped coming because his house was full of animals.",
-    "People stopped coming because his house was full of animals.",
-    "\"kind\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -154,6 +140,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did Polynesia teach the doctor?",
@@ -167,6 +154,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines about a pet or animal you would like to talk to.",

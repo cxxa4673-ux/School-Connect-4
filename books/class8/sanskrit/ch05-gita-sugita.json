@@ -15,46 +15,48 @@
    "text": "Gita Sugita Kartavya (Gita) - shabd-arth, subhashit aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Gita Sugita Kartavya (Gita) - shabd-arth, subhashit aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gita\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Shabd - ________, sugita (achhi tarah gai), kartavya (karna chahiye).",
+     "a": "gita"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: Gita, karm aur darshan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Gita Sugita Kartavya (Gita) - shabd-arth, subhashit aur abhyas.",
-    "\"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye.",
-    "\"gita\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye."
   },
   {
    "type": "p",
    "text": "Gita me karm (action) ka updesh - nishkam karm."
   },
   {
-   "type": "p",
-   "text": "Karm karo, phal ki chinta mat karo."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Gita me karm (action) ka updesh - nishkam karm. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Gita se dhairya aur ________ bodh milta hai.",
+     "a": "kartavya"
+    },
+    {
+     "q": "Sahi ya galat batao: Gita me karm (action) ka updesh - nishkam karm.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Gita me karm (action) ka updesh - nishkam karm.",
-    "Karm karo, phal ki chinta mat karo."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Karm karo, phal ki chinta mat karo."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Gita se dhairya aur kartavya bodh milta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Shabd - gita, sugita (achhi tarah gai), kartavya (karna chahiye). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kartavyam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shabd - gita, sugita (achhi tarah gai), kartavya (karna chahiye).",
-    "Gita se dhairya aur kartavya bodh milta hai.",
-    "\"kartavyam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -168,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -181,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6 line me likho.",
@@ -194,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

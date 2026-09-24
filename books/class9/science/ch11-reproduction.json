@@ -15,24 +15,37 @@
    "text": "Ek se do - jeevan ki nirantarta."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek se do - jeevan ki nirantarta. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"prajanan\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Asexual: binary fission (Amoeba), budding (yeast), ________, spore formation, vegetative propagation.",
+     "a": "fragmentation"
+    },
+    {
+     "q": "Table dekhkar batao: Binary fission ka udaharan kya hai?",
+     "a": "Amoeba"
+    },
+    {
+     "q": "Sahi ya galat batao: Board favourite: asexual ke prakar, flower ka diagram, aur pollination ke prakar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek se do - jeevan ki nirantarta.",
-    "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain.",
-    "\"prajanan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +56,28 @@
    "text": "Sexual: do gamete milte hain - sperm aur egg; fertilisation ke baad zygote banta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation,... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation.",
-    "Sexual: do gamete milte hain - sperm aur egg; fertilisation ke baad zygote banta hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Paudhon me: pushp (flower) prajanan ka ang hai - stamen (purush), pistil (stri), pollination, fertilisation, phal aur beej."
   },
   {
-   "type": "p",
-   "text": "Manav me: purush janan tantra (testis, vas deferens) aur stree janan tantra (ovary, fallopian tube, uterus)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Paudhon me: pushp (flower) prajanan ka ang hai - stamen (purush), pistil (stri),... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"fertilisation\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Sexual: do gamete milte hain - sperm aur egg; ________ ke baad zygote banta hai.",
+     "a": "fertilisation"
+    },
+    {
+     "q": "Sahi ya galat batao: Family planning aur reproductive health - jab chhota parivar ho to maa ki sehat bhi achhi rehti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Paudhon me: pushp (flower) prajanan ka ang hai - stamen (purush), pistil (stri), pollination, fertilisation, phal aur beej.",
-    "Manav me: purush janan tantra (testis, vas deferens) aur stree janan tantra (ovary, fallopian tube, uterus).",
-    "\"fertilisation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Manav me: purush janan tantra (testis, vas deferens) aur stree janan tantra (ovary, fallopian tube, uterus)."
   },
   {
    "type": "p",
@@ -154,29 +153,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Prajanan se prajati zinda rehti hai - aur variation se mazboot hoti hai."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: prajanan, pollination, fertilisation, zygote, puberty.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Amoeba me prajanan?",
@@ -185,8 +167,7 @@
         "budding",
         "spore"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Yeast me?",
@@ -195,8 +176,7 @@
         "fission",
         "sexual"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Beej se kya banta hai?",
@@ -205,8 +185,7 @@
         "phool",
         "phal"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Sperm aur egg ka milap?",
@@ -215,8 +194,7 @@
         "pollination",
         "budding"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Puberty me badlav kis se?",
@@ -225,219 +203,145 @@
         "hawa",
         "khana"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Ek se do - jeevan ki nirantarta\nKathan II: Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species)...",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Pollination ke 2 prakar likho.",
-       "a": "Sw-pollination aur cross-pollination.",
-       "marks": 2
+       "q": "Abhikathan (A): Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain.\nKaaran (R): Board favourite: asexual ke prakar, flower ka diagram, aur pollination ke prakar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
+       "q": "Abhikathan (A): Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation.\nKaaran (R): Family planning aur reproductive health - jab chhota parivar ho to maa ki sehat bhi achhi rehti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sexual: do gamete milte hain - sperm aur egg; fertilisation ke baad zygote banta hai.\nKaaran (R): Paudhon me: pushp (flower) prajanan ka ang hai - stamen (purush), pistil (stri), pollination, fertilisation, phal aur beej.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
        "q": "Vegetative propagation ka ek udaharan.",
-       "a": "Aalu ke kande se naya paudha.",
-       "marks": 2
+       "a": "Aalu ke kande se naya paudha."
       },
       {
        "q": "Zygote se kya banta hai?",
-       "a": "Embryo.",
-       "marks": 2
+       "a": "Embryo."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "\"Binary fission\" aur \"Budding\" me do farak likho.",
-       "a": "Binary fission - Amoeba; Budding - Yeast",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Ek se do - jeevan ki nirantarta",
-       "a": "Ek se do - jeevan ki nirantarta",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Prajanan (reproduction) se jeev apni santaan banate hain - isse...",
-       "a": "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Asexual: binary fission (Amoeba), budding (yeast), fragmentation,...",
-       "a": "Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation",
-       "marks": 3
+       "q": "Pollination ke 2 prakar likho.",
+       "a": "Sw-pollination aur cross-pollination."
       }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
+     ]
     },
     {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Phool ke 4 bhaag likho aur kaam batao.",
-       "a": "Sepals - raksha; petals - akarshan; stamen - pollen; pistil - egg.",
-       "marks": 5
+       "a": "Sepals - raksha; petals - akarshan; stamen - pollen; pistil - egg."
       },
       {
        "q": "Asexual ke 5 tarike udaharan ke saath likho.",
-       "a": "Fission (Amoeba), budding (yeast), fragmentation (Planaria), spore (Rhizopus), vegetative (aalu).",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Fission (Amoeba), budding (yeast), fragmentation (Planaria), spore (Rhizopus), vegetative (aalu)."
+      },
+      {
+       "q": "Reproductive health ke 4 niyam likho.",
+       "a": "Safai, santulit khaana, sahi jaankari, samman."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Ek se do - jeevan ki nirantarta Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain. Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation",
-       "sub": [
+       "q": "Aadhaar paath: Reproduction: How Life Continues",
+       "passage": "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain. Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation.",
+       "parts": [
         {
-         "q": "Passage ke anusaar prajanan ke baare me likha hai - do line me batao.",
-         "a": "Ek se do - jeevan ki nirantarta",
-         "marks": 1
+         "q": "Passage me aaye \"prajanan\" shabd ka arth apne shabdon me likho.",
+         "a": "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board favourite: asexual ke prakar, flower ka diagram, aur pollination ke prakar.",
+         "a": "Board favourite: asexual ke prakar, flower ka diagram, aur pollination ke prakar."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Binary fission ke liye kya diya gaya hai?",
+         "a": "Amoeba"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek kisan ek hi aalu ke kande se kaee paudhe ugaata hai. Kaun sa prajanan? 3 line likho.",
+       "a": "Vegetative propagation (asexual) - santaan maa jaise hi hoti hai."
+      },
+      {
+       "q": "Kyun beej se ugne wale paudhe zyada mazboot hote hain? 4 line likho.",
+       "a": "Sexual reproduction me do maa-baap ke gun milte hain - variation se rog se ladne ki shakti badhti hai."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Prajanan se prajati zinda rehti hai - aur variation se mazboot hoti hai."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Amoeba me prajanan?",
-    "options": [
-     "binary fission",
-     "budding",
-     "spore"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Yeast me?",
-    "options": [
-     "budding",
-     "fission",
-     "sexual"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Beej se kya banta hai?",
-    "options": [
-     "naya paudha",
-     "phool",
-     "phal"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Sperm aur egg ka milap?",
-    "options": [
-     "fertilisation",
-     "pollination",
-     "budding"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Puberty me badlav kis se?",
-    "options": [
-     "hormones",
-     "hawa",
-     "khana"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Pollination ke 2 prakar likho.",
-    "a": "Sw-pollination aur cross-pollination."
-   },
-   {
-    "q": "Vegetative propagation ka ek udaharan.",
-    "a": "Aalu ke kande se naya paudha."
-   },
-   {
-    "q": "Zygote se kya banta hai?",
-    "a": "Embryo."
-   }
-  ],
-  "long": [
-   {
-    "q": "Phool ke 4 bhaag likho aur kaam batao.",
-    "a": "Sepals - raksha; petals - akarshan; stamen - pollen; pistil - egg."
-   },
-   {
-    "q": "Asexual ke 5 tarike udaharan ke saath likho.",
-    "a": "Fission (Amoeba), budding (yeast), fragmentation (Planaria), spore (Rhizopus), vegetative (aalu)."
-   },
-   {
-    "q": "Reproductive health ke 4 niyam likho.",
-    "a": "Safai, santulit khaana, sahi jaankari, samman."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek kisan ek hi aalu ke kande se kaee paudhe ugaata hai. Kaun sa prajanan? 3 line likho.",
-    "a": "Vegetative propagation (asexual) - santaan maa jaise hi hoti hai."
-   },
-   {
-    "q": "Kyun beej se ugne wale paudhe zyada mazboot hote hain? 4 line likho.",
-    "a": "Sexual reproduction me do maa-baap ke gun milte hain - variation se rog se ladne ki shakti badhti hai."
-   }
-  ]
- }
+ ]
 }

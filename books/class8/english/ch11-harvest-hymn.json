@@ -21,16 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 4 - Environment Kavita - fasal ka tyohaar. - ise apne shabdon me samjhao.",
-    "\"harvest\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Golden fields are bending low,\n________ sing and home they go.\"",
+     "a": "Farmers"
+    },
+    {
+     "q": "Sahi ya galat batao: Hamara riwaaj: \"annadata sukhi bhava\" - ann dene wala sukh paaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 4 - Environment Kavita - fasal ka tyohaar.",
-    "\"harvest\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,40 +43,28 @@
    "text": "Gehoon ki baaliyan jhuk rahi hain, hawa me khusboo hai, kheton me hulchul hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "\"Golden fields are bending low,\nFarmers sing and home they go.\" Gehoon ki baaliyan jhuk... - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "\"Golden fields are bending low,\nFarmers sing and home they go.\" Gehoon ki baaliyan jhuk rahi hain, hawa me khusboo hai, kheton me hulchul hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bachche anaj ki baaliyan chunte hain, maa aangan me anaaj sokhne ke liye bichhati hai."
   },
   {
-   "type": "p",
-   "text": "Gaon me dhol baje, log gud-gud gaayen, sab ek doosre ko anaj baantte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bachche anaj ki baaliyan chunte hain, maa aangan me anaaj sokhne ke liye bichhati hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"annadata\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Gehoon ki ________ jhuk rahi hain, hawa me khusboo hai, kheton me hulchul hai.",
+     "a": "baaliyan"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me poos-parv, makar sankranti, bihu, onam - yeh sab fasal ke tyohaar hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bachche anaj ki baaliyan chunte hain, maa aangan me anaaj sokhne ke liye bichhati hai.",
-    "Gaon me dhol baje, log gud-gud gaayen, sab ek doosre ko anaj baantte hain.",
-    "\"annadata\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gaon me dhol baje, log gud-gud gaayen, sab ek doosre ko anaj baantte hain."
   },
   {
    "type": "p",
@@ -181,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kavita me kis cheez ki khushbu hai?",
@@ -194,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kisan ke jeevan ka 5 kaam likho (boai se katai tak).",

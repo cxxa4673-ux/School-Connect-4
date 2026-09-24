@@ -15,46 +15,52 @@
    "text": "Ghadi ka tik-tik aur gaadi ki chaal - samay aur gati!"
   },
   {
-   "type": "p",
-   "text": "Purane log samay naapne ke liye sooraj, chhaya, paani-ghadi (water clock) aur ret-ghadi ka istemaal karte the."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ghadi ka tik-tik aur gaadi ki chaal - samay aur gati! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"samay (time)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Purane log samay naapne ke liye sooraj, chhaya, ________ (water clock) aur ret-ghadi ka istemaal karte the.",
+     "a": "paani-ghadi"
+    },
+    {
+     "q": "Table dekhkar batao: Second ka sanket kya hai?",
+     "a": "s"
+    },
+    {
+     "q": "Sahi ya galat batao: Doori ke grap (distance-time graph) se chaal nikal sakte hain - tez gaadi ki grap tezi se upar jaati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ghadi ka tik-tik aur gaadi ki chaal - samay aur gati!",
-    "Purane log samay naapne ke liye sooraj, chhaya, paani-ghadi (water clock) aur ret-ghadi ka istemaal karte the.",
-    "\"samay (time)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Purane log samay naapne ke liye sooraj, chhaya, paani-ghadi (water clock) aur ret-ghadi ka istemaal karte the."
   },
   {
    "type": "p",
    "text": "Aaj pendulum clock, quartz clock aur atomic clock use hoti hain - atomic clock sabse sashakt (accurate) hai."
   },
   {
-   "type": "p",
-   "text": "Gati (motion) me doori aur samay ka rishta hota hai: chaal (speed) = doori / samay."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Aaj pendulum clock, quartz clock aur atomic clock use hoti hain - atomic clock sabse... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Uniform motion me chaal barabar rehti hai; ________ me badalti hai.",
+     "a": "non-uniform"
+    },
+    {
+     "q": "Sahi ya galat batao: Gati (motion) me doori aur samay ka rishta hota hai: chaal (speed) = doori / samay.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Aaj pendulum clock, quartz clock aur atomic clock use hoti hain - atomic clock sabse sashakt (accurate) hai.",
-    "Gati (motion) me doori aur samay ka rishta hota hai: chaal (speed) = doori / samay."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gati (motion) me doori aur samay ka rishta hota hai: chaal (speed) = doori / samay."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Doori ke grap (distance-time graph) se chaal nikal sakte hain - tez gaadi ki grap tezi se upar jaati hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Uniform motion me chaal barabar rehti hai; non-uniform me badalti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chaal (speed)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Uniform motion me chaal barabar rehti hai; non-uniform me badalti hai.",
-    "Doori ke grap (distance-time graph) se chaal nikal sakte hain - tez gaadi ki grap tezi se upar jaati hai.",
-    "\"chaal (speed)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -169,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek cycle 300 m 60 second me chalti hai. Chaal batao.",
@@ -182,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek gaadi 2 ghante me 90 km chalti hai. Uski chaal km/h me batao aur m/s me badlo.",

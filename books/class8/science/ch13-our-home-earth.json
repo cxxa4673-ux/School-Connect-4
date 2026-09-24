@@ -15,24 +15,28 @@
    "text": "Hamari prithvi - sirf yahan hi zindagi hai, kyun?"
   },
   {
-   "type": "p",
-   "text": "Prithvi suraj se teesre sthan par hai - na bahut garam, na bahut thandi (goldilocks zone)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Hamari prithvi - sirf yahan hi zindagi hai, kyun? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"atmosphere\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Prithvi suraj se teesre sthan par hai - na bahut garam, na bahut thandi (________ zone).",
+     "a": "goldilocks"
+    },
+    {
+     "q": "Table dekhkar batao: Troposphere ka khaas baat kya hai?",
+     "a": "yahan badal aur hawa"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachav: plastic kam karo, paani bachao, ped lagao, bijli bachao - hamari prithvi hamari zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hamari prithvi - sirf yahan hi zindagi hai, kyun?",
-    "Prithvi suraj se teesre sthan par hai - na bahut garam, na bahut thandi (goldilocks zone).",
-    "\"atmosphere\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prithvi suraj se teesre sthan par hai - na bahut garam, na bahut thandi (goldilocks zone)."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Vayumandal (atmosphere) ki parat: troposphere, stratosphere, mesosphere, thermosphere,... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Vayumandal (________) ki parat: troposphere, stratosphere, mesosphere, thermosphere, exosphere.",
+     "a": "atmosphere"
+    },
+    {
+     "q": "Sahi ya galat batao: Prithvi ka jhukkar (tilt) 23.5° hai - isi se mausam aur ritu badalte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Vayumandal (atmosphere) ki parat: troposphere, stratosphere, mesosphere, thermosphere, exosphere.",
-    "Vayumandal humein UV kirranon se bachaata hai (ozone parat) aur meteor se bachaata hai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Greenhouse gases (CO2, methane) prithvi ko garam rakhte hain - par zyada hone se global warming."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Paani hi jeevan ka aadhar hai - 71% prithvi par paani, par meetha paani sirf 3%. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"greenhouse effect\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Paani hi jeevan ka aadhar hai - 71% prithvi par paani, par meetha paani sirf 3%.",
-    "Greenhouse gases (CO2, methane) prithvi ko garam rakhte hain - par zyada hone se global warming.",
-    "\"greenhouse effect\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -182,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Meetha paani kitna pratishat hai?",
@@ -195,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Prithvi ko bachaane ke 5 kaam likho jo tu aaj se kar sakta hai.",

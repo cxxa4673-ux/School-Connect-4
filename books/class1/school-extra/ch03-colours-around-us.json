@@ -19,22 +19,6 @@
    "text": "Duniya me tarah-tarah ke rang (colours) hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Colours Around Us (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"laal\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Colours Around Us (GK) - padho, samjho, karo.",
-    "Duniya me tarah-tarah ke rang (colours) hain.",
-    "\"laal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Laal, peela, neela, hara, kaala, safed - mukhya rang."
   },
@@ -43,42 +27,12 @@
    "text": "Aakash neela, patta hara, suraj peela."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Laal, peela, neela, hara, kaala, safed - mukhya rang. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Laal, peela, neela, hara, kaala, safed - mukhya rang.",
-    "Aakash neela, patta hara, suraj peela."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rang se cheezein alag-alag pehchante hain."
   },
   {
    "type": "p",
    "text": "Rang milane (mix) se naye rang bante hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Rang se cheezein alag-alag pehchante hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"neela\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rang se cheezein alag-alag pehchante hain.",
-    "Rang milane (mix) se naye rang bante hain.",
-    "\"neela\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Colours Around Us ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Colours Around Us par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

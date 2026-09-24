@@ -15,46 +15,48 @@
    "text": "Nasruddin ki nishana dekh kar sab hairan!"
   },
   {
-   "type": "p",
-   "text": "Nasruddin Hodja was a clever and funny man."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Nasruddin ki nishana dekh kar sab hairan! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aim\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ Hodja was a clever and funny man.",
+     "a": "Nasruddin"
+    },
+    {
+     "q": "Sahi ya galat batao: Most people let the arrow go first.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Nasruddin ki nishana dekh kar sab hairan!",
-    "Nasruddin Hodja was a clever and funny man.",
-    "\"aim\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nasruddin Hodja was a clever and funny man."
   },
   {
    "type": "p",
    "text": "One day he went to a shooting match. Everybody had to hit a target with an arrow."
   },
   {
-   "type": "p",
-   "text": "Nasruddin took the bow, closed one eye, took a deep breath and shot - the arrow hit the middle!"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "One day he went to a shooting match. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: One day he went to a ________ match.",
+     "a": "shooting"
+    },
+    {
+     "q": "Sahi ya galat batao: Nasruddin took the bow, closed one eye, took a deep breath and shot - the arrow hit the middle!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "One day he went to a shooting match.",
-    "Everybody had to hit a target with an arrow."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nasruddin took the bow, closed one eye, took a deep breath and shot - the arrow hit the middle!"
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Nasruddin smiled. \"First I aim at the target. Most people let the arrow go first.\""
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "A boy asked, \"How did you aim so well?\" Nasruddin smiled. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"arrow\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "A boy asked, \"How did you aim so well?\" Nasruddin smiled.",
-    "Most people let the arrow go first.\"",
-    "\"arrow\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "qbox",
@@ -144,6 +130,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did the boy ask?",
@@ -157,6 +144,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write a short funny story about a clever person. 4 lines.",

@@ -19,22 +19,6 @@
    "text": "Sharir kai tantra (systems) se milkar bana hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Human Body Systems (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tantra\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Human Body Systems (GK) - padho, samjho, karo.",
-    "Sharir kai tantra (systems) se milkar bana hai.",
-    "\"tantra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Pachan tantra (digestive) - khana pachana."
   },
@@ -43,42 +27,12 @@
    "text": "Shwasan tantra (respiratory) - saans lena."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Pachan tantra (digestive) - khana pachana. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Pachan tantra (digestive) - khana pachana.",
-    "Shwasan tantra (respiratory) - saans lena."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rakt sanchar (circulatory) - khoon ka dauran."
   },
   {
    "type": "p",
    "text": "Asthi (skeleton) aur manspeshiyan (muscles) chalna."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Rakt sanchar (circulatory) - khoon ka dauran. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"shwasan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rakt sanchar (circulatory) - khoon ka dauran.",
-    "Asthi (skeleton) aur manspeshiyan (muscles) chalna.",
-    "\"shwasan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Human Body Systems ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Human Body Systems par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

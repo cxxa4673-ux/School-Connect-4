@@ -15,46 +15,48 @@
    "text": "Dost ki Madad (Kahani) - kahani | padho, samjho aur maza karo."
   },
   {
-   "type": "p",
-   "text": "Ek dost doosre ki madad karta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Dost ki Madad (Kahani) - kahani | padho, samjho aur maza karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dost\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ek ________ doosre ki madad karta hai.",
+     "a": "dost"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: dosti, sahyog aur vishwas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Dost ki Madad (Kahani) - kahani | padho, samjho aur maza karo.",
-    "Ek dost doosre ki madad karta hai.",
-    "\"dost\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek dost doosre ki madad karta hai."
   },
   {
    "type": "p",
    "text": "Mushkil samay me saath dena hi dosti."
   },
   {
-   "type": "p",
-   "text": "Chhote kaam bhi badi madad ban jaate hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Mushkil samay me saath dena hi dosti. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ samay me saath dena hi dosti.",
+     "a": "Mushkil"
+    },
+    {
+     "q": "Sahi ya galat batao: Chhote kaam bhi badi madad ban jaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Mushkil samay me saath dena hi dosti.",
-    "Chhote kaam bhi badi madad ban jaate hain."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chhote kaam bhi badi madad ban jaate hain."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Vishay: dosti, sahyog aur vishwas."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Vishay: dosti, sahyog aur vishwas. - ise apne shabdon me samjhao.",
-    "\"sahyog\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Vishay: dosti, sahyog aur vishwas.",
-    "\"sahyog\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sahyog ka matlab likho.",
@@ -170,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 4 line me likho.",
@@ -183,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aaj kisi dost ki ek madad karo aur likho.",

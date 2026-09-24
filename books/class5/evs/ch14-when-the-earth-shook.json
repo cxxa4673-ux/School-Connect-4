@@ -11,28 +11,48 @@
  "chapterTitle": "When the Earth Shook!",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ aane par zameen hil jaati hai.",
+     "a": "Bhukamp"
+    },
+    {
+     "q": "Table dekhkar batao: Mez ke neeche chhupo ka kyun kya hai?",
+     "a": "girne wali cheezon se bachao"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhukamp ke baad madad karna bhi zaroori hai - paani, khana, dawa aur tambu.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Bhukamp (earthquake) - zameen hil gayi!"
   },
   {
-   "type": "p",
-   "text": "Bhukamp aane par zameen hil jaati hai. Purane kachche ghar zyada hilte hain aur gir jaate hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bhukamp (earthquake) - zameen hil gayi! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bhukamp (earthquake)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Purane ________ ghar zyada hilte hain aur gir jaate hain.",
+     "a": "kachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Log jo pehle se taiyari karte hain wo bach jaate hain - jaise khol maidan me jaana, mez ke neeche chhupna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bhukamp (earthquake) - zameen hil gayi!",
-    "Bhukamp aane par zameen hil jaati hai.",
-    "\"bhukamp (earthquake)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bhukamp aane par zameen hil jaati hai. Purane kachche ghar zyada hilte hain aur gir jaate hain."
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Bhukamp ke baad madad karna bhi zaroori hai - paani, khana, dawa aur tambu."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Log jo pehle se taiyari karte hain wo bach jaate hain - jaise khol maidan me jaana, mez... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Log jo pehle se taiyari karte hain wo bach jaate hain - jaise khol maidan me jaana, mez ke neeche chhupna.",
-    "Bhukamp ke baad madad karna bhi zaroori hai - paani, khana, dawa aur tambu."
-   ]
   },
   {
    "type": "table",
@@ -92,20 +98,6 @@
     "Bhukamp me zameen kaisi lagti hai?",
     "Kachche ghar kyun girte hain?",
     "Bhukamp me kya karna chahiye?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "\"Khol maidan me jao\" kya hota hai?",
-    "\"taiyari (preparedness)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "deewar gir sakti hai",
-    "\"taiyari (preparedness)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -163,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bhukamp me lift kyun nahi use karna chahiye?",
@@ -176,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar ke liye ek bhukamp plan 4 line me likho.",

@@ -15,46 +15,52 @@
    "text": "Naksha, disha aur asthan - duniya me apni jagah pehchaanna!"
   },
   {
-   "type": "p",
-   "text": "Kisi jagah ko dhoondhne ke liye hum disha (uttar, dakshin, purva, pashchim) aur naksha (map) ka istemaal karte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Naksha, disha aur asthan - duniya me apni jagah pehchaanna! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"naksha (map)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kisi jagah ko ________ ke liye hum disha (uttar, dakshin, purva, pashchim) aur naksha (map) ka istemaal karte hain.",
+     "a": "dhoondhne"
+    },
+    {
+     "q": "Table dekhkar batao: Akshansh (latitude) ka kya batati hai kya hai?",
+     "a": "uttar-dakshin"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhartiya varsh 2026 me nayi NCERT kitaab me Surya-Siddhanta jaise prachin bharatiya yogdan bhi padhaaye jaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Naksha, disha aur asthan - duniya me apni jagah pehchaanna!",
-    "Kisi jagah ko dhoondhne ke liye hum disha (uttar, dakshin, purva, pashchim) aur naksha (map) ka istemaal karte hain.",
-    "\"naksha (map)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kisi jagah ko dhoondhne ke liye hum disha (uttar, dakshin, purva, pashchim) aur naksha (map) ka istemaal karte hain."
   },
   {
    "type": "p",
    "text": "Naksha par Uttar (North) upar hota hai. Compass ki madad se disha pata karte hain."
   },
   {
-   "type": "p",
-   "text": "Prithvi par asthan batane ke liye akshansh (latitude) aur deshantar (longitude) ki jaali ka istemaal hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Naksha par Uttar (North) upar hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ par Uttar (North) upar hota hai.",
+     "a": "Naksha"
+    },
+    {
+     "q": "Sahi ya galat batao: Akshansh vishuvat rekha (Equator) se uttar-dakshin naapte hain; deshantar prime meridian (Greenwich) se purva-pashchim.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Naksha par Uttar (North) upar hota hai.",
-    "Compass ki madad se disha pata karte hain."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prithvi par asthan batane ke liye akshansh (latitude) aur deshantar (longitude) ki jaali ka istemaal hota hai."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Bhartiya varsh 2026 me nayi NCERT kitaab me Surya-Siddhanta jaise prachin bharatiya yogdan bhi padhaaye jaate hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Akshansh vishuvat rekha (Equator) se uttar-dakshin naapte hain; deshantar prime meridian... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"deshantar (longitude)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Akshansh vishuvat rekha (Equator) se uttar-dakshin naapte hain; deshantar prime meridian (Greenwich) se purva-pashchim.",
-    "Bhartiya varsh 2026 me nayi NCERT kitaab me Surya-Siddhanta jaise prachin bharatiya yogdan bhi padhaaye jaate hain.",
-    "\"deshantar (longitude)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -169,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Compass kis kaam aata hai?",
@@ -182,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar se school tak ka naksha banao aur 4 jagah label karo.",

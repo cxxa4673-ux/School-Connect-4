@@ -19,22 +19,6 @@
    "text": "Paani nadi, talab, kuan, chashme aur baarish se milta hai. Hum paani peete hain, nahate hain, khana banate hain, kapde dhote hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Paani nadi, talab, kuan, chashme aur baarish se milta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"paani (water)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Paani nadi, talab, kuan, chashme aur baarish se milta hai.",
-    "Hum paani peete hain, nahate hain, khana banate hain, kapde dhote hain.",
-    "\"paani (water)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Paani kahan se",
@@ -74,18 +58,6 @@
     "Ghar me paani kahan se aata hai?",
     "Paani ke 5 kaam batao.",
     "Baarish ka paani kis kaam aata hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "\"Talab / jheel\" kya hota hai?"
-   ],
-   "answers": [
-    "rukka paani"
    ]
   },
   {
@@ -144,6 +116,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do jagah batao jahan paani milta hai.",
@@ -157,6 +130,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar ek din paani nahi mile to kya hoga? 3 line likho.",
@@ -164,22 +138,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Aaj poora din dhyaan do: kitni baar tap khula chhoda? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"talab (pond)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Aaj poora din dhyaan do: kitni baar tap khula chhoda?",
-    "Phir bade se bolo ki tap band rakhna chahiye.",
-    "\"talab (pond)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

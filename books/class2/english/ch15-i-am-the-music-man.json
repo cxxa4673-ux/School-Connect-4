@@ -21,16 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Dhol, bansi, manjira - chalo music man ke saath bajaate hain! - ise apne shabdon me samjhao.",
-    "\"music\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: I can play the ________ - dum, dum, dum!",
+     "a": "drum"
+    },
+    {
+     "q": "Table dekhkar batao: drum (dhol) ka sound kya hai?",
+     "a": "dum dum"
+    },
+    {
+     "q": "Sahi ya galat batao: I can play the jingles - ting, ting, ting!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Dhol, bansi, manjira - chalo music man ke saath bajaate hain!",
-    "\"music\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,40 +47,24 @@
    "text": "I can play the drum - dum, dum, dum!"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "I can play the drum - dum, dum, dum! - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "I can play the drum - dum, dum, dum!"
-   ]
-  },
-  {
    "type": "p",
    "text": "I can play the flute - tu, tu, tu!"
   },
   {
-   "type": "p",
-   "text": "I can play the jingles - ting, ting, ting!"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "I can play the flute - tu, tu, tu! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"flute (bansi)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: I can play the ________ - tu, tu, tu!",
+     "a": "flute"
+    }
    ],
-   "answers": [
-    "I can play the flute - tu, tu, tu!",
-    "I can play the jingles - ting, ting, ting!",
-    "\"flute (bansi)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "I can play the jingles - ting, ting, ting!"
   },
   {
    "type": "p",
@@ -182,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Name two musical instruments.",
@@ -195,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two lines about a song you like.",

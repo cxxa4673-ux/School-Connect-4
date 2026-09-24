@@ -15,22 +15,24 @@
    "text": "Unit 3 - Nurturing Nature"
   },
   {
-   "type": "p",
-   "text": "Gaon me ek purana neem ka ped tha - sab usse \"Neem Baba\" kehte the."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 3 - Nurturing Nature Gaon me ek purana neem ka ped tha - sab usse \"Neem Baba\" kehte... - ise apne shabdon me samjhao.",
-    "\"neem\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Gaon me ek purana ________ ka ped tha - sab usse \"Neem Baba\" kehte the.",
+     "a": "neem"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: ped sirf ped nahi - hamara parivar hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 3 - Nurturing Nature Gaon me ek purana neem ka ped tha - sab usse \"Neem Baba\" kehte the.",
-    "\"neem\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gaon me ek purana neem ka ped tha - sab usse \"Neem Baba\" kehte the."
   },
   {
    "type": "p",
@@ -43,14 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ek ladka Amrit roz uski chhaya me khelta aur usse baatein karta - \"Babaji, aap itne bade... - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Neem Baba kehte - \"Dhup, paani, mitti aur sabr - ________ se bada hota hoon.\"",
+     "a": "chaaron"
+    },
+    {
+     "q": "Sahi ya galat batao: Gaon ne neem ki raksha ki aur naye paudhe bhi lagaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek ladka Amrit roz uski chhaya me khelta aur usse baatein karta - \"Babaji, aap itne bade kaise hue?\" Neem Baba kehte - \"Dhup, paani, mitti aur sabr - chaaron se bada hota hoon.\""
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -59,22 +65,6 @@
   {
    "type": "p",
    "text": "Ek din log ped kaatne aaye. Amrit ne gaon walon ko jama kiya - \"Yeh humara baba hai, iski raksha karo.\""
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Uske patte kadwe hain, par dawa hai; chhaya thandi hai; aur uski jad zameen ko pakad... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"medicine\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Uske patte kadwe hain, par dawa hai; chhaya thandi hai; aur uski jad zameen ko pakad rakhti hai.",
-    "Amrit ne gaon walon ko jama kiya - \"Yeh humara baba hai, iski raksha karo.\"",
-    "\"medicine\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -177,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Neem ke 2 upyog likho.",
@@ -190,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ped hamare liye kyun zaroori hain - 5 line likho.",

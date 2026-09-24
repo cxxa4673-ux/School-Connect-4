@@ -11,28 +11,44 @@
  "chapterTitle": "Smart Charts",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (data) ko table me likhne se turant samajh aata hai.",
+     "a": "Aankde"
+    },
+    {
+     "q": "Table dekhkar batao: Aam ka bachche kya hai?",
+     "a": "12"
+    },
+    {
+     "q": "Sahi ya galat batao: Bar chart me lambai se compare karte hain - sabse lambi patti sabse zyada.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Chart se ek nazar me pata chalta hai - kaun aage hai!"
   },
   {
-   "type": "p",
-   "text": "Aankde (data) ko table me likhne se turant samajh aata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Chart se ek nazar me pata chalta hai - kaun aage hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aankde (data)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Tally marks se ginti aasan hoti hai: 4 seedhi ________, 5th tirchi (iiii/).",
+     "a": "lakeerein"
+    }
    ],
-   "answers": [
-    "Chart se ek nazar me pata chalta hai - kaun aage hai!",
-    "Aankde (data) ko table me likhne se turant samajh aata hai.",
-    "\"aankde (data)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aankde (data) ko table me likhne se turant samajh aata hai."
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Bar chart me lambai se compare karte hain - sabse lambi patti sabse zyada."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Tally marks se ginti aasan hoti hai: 4 seedhi lakeerein, 5th tirchi (iiii/). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Tally marks se ginti aasan hoti hai: 4 seedhi lakeerein, 5th tirchi (iiii/).",
-    "Bar chart me lambai se compare karte hain - sabse lambi patti sabse zyada."
-   ]
   },
   {
    "type": "table",
@@ -92,20 +94,6 @@
     "Kaun sa phal sabse zyada bachchon ko pasand hai?",
     "Tally marks se ginti kyun aasan hai?",
     "Chart ka faayda kya hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "\"Seb\" kya hota hai?",
-    "\"tally marks\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "6",
-    "\"tally marks\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -163,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Table aur chart me kya farak hai?",
@@ -176,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne 10 dost se unka pasandida khel poochho aur tally table banao.",

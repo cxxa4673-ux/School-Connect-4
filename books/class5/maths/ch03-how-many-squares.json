@@ -11,28 +11,48 @@
  "chapterTitle": "How Many Squares?",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kisi ________ ki jitni jagah wo ghere hue hai, use area kehte hain.",
+     "a": "cheez"
+    },
+    {
+     "q": "square kya hai? Apne shabdon me likho.",
+     "a": "Agar chhote square ki har bhuja 1 cm ho, to us square ka area 1 sq cm hota hai."
+    },
+    {
+     "q": "Table dekhkar batao: 2 cm x 3 cm ka area kya hai?",
+     "a": "6 sq cm"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kitne square bhare jaate hain - area ginne ka aasan tarika!"
   },
   {
-   "type": "p",
-   "text": "Kisi cheez ki jitni jagah wo ghere hue hai, use area kehte hain. Chaaron taraf ka ghera perimeter kehlata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kitne square bhare jaate hain - area ginne ka aasan tarika! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kshetrafal (area)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "square kya hai? Apne shabdon me likho.",
+     "a": "Rectangle me kitne 1-cm square fit hote hain, wahi us rectangle ka area hai."
+    },
+    {
+     "q": "Khaali sthaan bharo: Chaaron taraf ka ghera ________ kehlata hai.",
+     "a": "perimeter"
+    }
    ],
-   "answers": [
-    "Kitne square bhare jaate hain - area ginne ka aasan tarika!",
-    "Kisi cheez ki jitni jagah wo ghere hue hai, use area kehte hain.",
-    "\"kshetrafal (area)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kisi cheez ki jitni jagah wo ghere hue hai, use area kehte hain. Chaaron taraf ka ghera perimeter kehlata hai."
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Rectangle me kitne 1-cm square fit hote hain, wahi us rectangle ka area hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Agar chhote square ki har bhuja 1 cm ho, to us square ka area 1 sq cm hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Agar chhote square ki har bhuja 1 cm ho, to us square ka area 1 sq cm hota hai.",
-    "Rectangle me kitne 1-cm square fit hote hain, wahi us rectangle ka area hai."
-   ]
   },
   {
    "type": "table",
@@ -88,20 +94,6 @@
     "Rectangle ka area kaise nikalte hain?",
     "Square ka area kaise nikalte hain?",
     "Area aur perimeter me kya farak hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "\"5 cm x 2 cm\" kya hota hai?",
-    "\"square\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "10 sq cm",
-    "\"square\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -159,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "6 cm lamba aur 2 cm chauda rectangle ka area?",
@@ -172,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne kamre ke farsh ka area nikaalo - lambai aur chaurai naap kar.",

@@ -15,24 +15,28 @@
    "text": "Suraj, chaand aur tare - samay kaise naapte hain!"
   },
   {
-   "type": "p",
-   "text": "Pahle log suraj ki sthiti se samay jaanate the - subah, dopahar, shaam."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Suraj, chaand aur tare - samay kaise naapte hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"rotation\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Pahle log suraj ki sthiti se samay jaanate the - subah, ________, shaam.",
+     "a": "dopahar"
+    },
+    {
+     "q": "Table dekhkar batao: Din ka aadhar kya hai?",
+     "a": "prithvi ka ek rotation"
+    },
+    {
+     "q": "Sahi ya galat batao: Time zone: prithvi 24 zones me bati; Bharat ka IST (UTC + 5:30).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Suraj, chaand aur tare - samay kaise naapte hain!",
-    "Pahle log suraj ki sthiti se samay jaanate the - subah, dopahar, shaam.",
-    "\"rotation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pahle log suraj ki sthiti se samay jaanate the - subah, dopahar, shaam."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Day and night: prithvi apne aksh par 24 ghante me ghoomti hai (rotation). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Day and night: prithvi apne aksh par 24 ghante me ghoomti hai (________).",
+     "a": "rotation"
+    },
+    {
+     "q": "Sahi ya galat batao: Leap year: har 4 saal me ek din jodte hain (6 ghante x 4 = 24 ghante).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Day and night: prithvi apne aksh par 24 ghante me ghoomti hai (rotation).",
-    "Saal: prithvi suraj ke charon taraf 365 din 6 ghante me chakkar lagati hai (revolution)."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Sundial (soorya ghadi) ki chhaya se samay; aaj pendulum clock, quartz clock aur atomic clock."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Chaand ke phases: amavasya se purnima tak 29-30 din ka maheena - chaandramaas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"leap year\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chaand ke phases: amavasya se purnima tak 29-30 din ka maheena - chaandramaas.",
-    "Sundial (soorya ghadi) ki chhaya se samay; aaj pendulum clock, quartz clock aur atomic clock.",
-    "\"leap year\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -182,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Revolution kitne din me hoti hai?",
@@ -195,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Chaand ke phases ka 4 step likho (amavasya se purnima tak).",

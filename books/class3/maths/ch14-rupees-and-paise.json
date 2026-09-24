@@ -19,22 +19,6 @@
    "text": "1 rupaya = 100 paise. Bil banane ke liye daam jodo, aur paise dene par kitna bacha - ghatao."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
-   "items": [
-    "Dukan me rate dekho, paise gino, khul kar bacha lo - paisa sambhalna bhi ganit hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"rupaya (rupee)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Dukan me rate dekho, paise gino, khul kar bacha lo - paisa sambhalna bhi ganit hai!",
-    "Bil banane ke liye daam jodo, aur paise dene par kitna bacha - ghatao.",
-    "\"rupaya (rupee)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Cheez",
@@ -76,18 +60,6 @@
     "Rs 20 me kitne Rs 5 ke pencil?",
     "Rs 100 ka note diya, Rs 65 ka saman - kitna bachega?",
     "Rs 10.50 me kitne paise (50 paise) hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "\"Copy\" kya hota hai?"
-   ],
-   "answers": [
-    "Rs 20"
    ]
   },
   {
@@ -146,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "4 copy Rs 20 ki - kul kitna?",
@@ -159,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek bill banao: 2 pen (Rs 10), 1 copy (Rs 20), 1 bag (Rs 150). Total kya hoga?",
@@ -168,6 +142,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Agar tumhare paas Rs 500 hain aur total Rs 375 hai, to kitna bachega?",
@@ -175,22 +150,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Ghar ki 5 cheezein choose karo aur unke daam likho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bill\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ghar ki 5 cheezein choose karo aur unke daam likho.",
-    "Ek \"bill\" banao - total nikalo.",
-    "\"bill\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

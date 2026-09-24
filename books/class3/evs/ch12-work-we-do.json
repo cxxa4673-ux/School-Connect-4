@@ -19,22 +19,6 @@
    "text": "Har kaam ki apni ahmiyat hai. Badhai (carpenter) kursi banata hai, dhobi kapde dhota hai, mali paudhon ko paani deta hai, doctor bimaron ko theek karta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
-   "items": [
-    "Doctor, driver, dhobi, mali - sab kaam zaroori hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kaam (work)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Doctor, driver, dhobi, mali - sab kaam zaroori hai!",
-    "Badhai (carpenter) kursi banata hai, dhobi kapde dhota hai, mali paudhon ko paani deta hai, doctor bimaron ko theek karta hai.",
-    "\"kaam (work)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Kaam",
@@ -81,18 +65,6 @@
     "Tumhare ghar ke paas kaun-kaun kaam karte hain?",
     "Bina safai wale kya hoga?",
     "Tum badhkar kya banna chaahte ho?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "\"Makan banana\" kya hota hai?"
-   ],
-   "answers": [
-    "mistry"
    ]
   },
   {
@@ -150,6 +122,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do kaam batao jo tum ghar me karte ho.",
@@ -163,6 +136,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kisi ek kaam karne wale ki madad ke baare me 3 line likho.",
@@ -170,22 +144,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Class me batao ki tum ghar me kaun sa kaam karte ho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kaarigar (craftsman)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Class me batao ki tum ghar me kaun sa kaam karte ho.",
-    "Phir ek dost ka kaam likho aur uski taareef karo.",
-    "\"kaarigar (craftsman)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

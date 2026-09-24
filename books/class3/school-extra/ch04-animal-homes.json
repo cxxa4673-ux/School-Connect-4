@@ -19,22 +19,6 @@
    "text": "Har jaanvar ka apna ghar hota hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
-   "items": [
-    "Animal Homes (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ghoensla\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Animal Homes (GK) - padho, samjho, karo.",
-    "Har jaanvar ka apna ghar hota hai.",
-    "\"ghoensla\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Sher-kutte biraa (den) me, chidiya ghoensle me."
   },
@@ -43,40 +27,12 @@
    "text": "Machhli paani me, mendhak talab me."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Sher-kutte biraa (den) me, chidiya ghoensle me. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Sher-kutte biraa (den) me, chidiya ghoensle me.",
-    "Machhli paani me, mendhak talab me."
-   ]
-  },
-  {
    "type": "p",
    "text": "Chuha bil (hole) me rehta hai."
   },
   {
    "type": "p",
    "text": "Jaanvaron ke ghar ko kharab na karo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Jaanvaron ke ghar ko kharab na karo. - ise apne shabdon me samjhao.",
-    "\"bil\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Jaanvaron ke ghar ko kharab na karo.",
-    "\"bil\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -161,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Animal Homes ke bare me ek line likho.",
@@ -174,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Animal Homes par 5 line likho - kya, kaise aur kyun.",
@@ -187,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

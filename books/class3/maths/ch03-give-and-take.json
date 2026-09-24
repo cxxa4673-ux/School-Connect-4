@@ -19,22 +19,6 @@
    "text": "Jod aur ghatav me pehle ikai, phir dahai, phir sau jodo ya ghatao. Carry aur borrow dhyaan se likho."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Do sau padhne ke liye 100 + 100 - aao jodna aur ghatana karein! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"jod (addition)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Do sau padhne ke liye 100 + 100 - aao jodna aur ghatana karein!",
-    "Jod aur ghatav me pehle ikai, phir dahai, phir sau jodo ya ghatao.",
-    "\"jod (addition)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "bullets",
    "items": [
     "245 + 132 = 377 (2+1=3 sau, 4+3=7 dahai, 5+2=7 ikai)",
@@ -79,18 +63,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: 245 + 132 = 377 (2+1=3 sau, 4+3=7 dahai, 5+2=7 ikai)."
-   ],
-   "answers": [
-    "245 + 132 = 377 (2+1=3 sau, 4+3=7 dahai, 5+2=7 ikai)"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "456 + 234 kitna hoga?",
@@ -103,22 +75,6 @@
    "kind": "activity",
    "title": "Dukan hisaab",
    "text": "Ghar ke samaan ki list banao (chawal, tel, namak). Unke daam jodo. Phir 500 rupaye de kar kitna bachega, likho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Ghar ke samaan ki list banao (chawal, tel, namak). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"carry\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ghar ke samaan ki list banao (chawal, tel, namak).",
-    "Phir 500 rupaye de kar kitna bachega, likho.",
-    "\"carry\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -169,6 +125,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "450 + 275 = ___",
@@ -186,6 +143,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek dukan me 654 laddoo the. 289 bik gaye. Kitne bache?",
@@ -195,6 +153,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aise do number banao jinka jod 1000 ho.",

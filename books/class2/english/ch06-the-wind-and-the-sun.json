@@ -15,24 +15,24 @@
    "text": "Hawa aur sooraj me takkar - kaun jeeta? Ye kahani padho."
   },
   {
-   "type": "p",
-   "text": "The wind and the sun had an argument. \"I am stronger,\" said the wind."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Hawa aur sooraj me takkar - kaun jeeta? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"wind (hawa)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"I am ________,\" said the wind.",
+     "a": "stronger"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Kindness is stronger than force,\" said the sun.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hawa aur sooraj me takkar - kaun jeeta?",
-    "The wind and the sun had an argument.",
-    "\"wind (hawa)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The wind and the sun had an argument. \"I am stronger,\" said the wind."
   },
   {
    "type": "p",
@@ -45,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Whoever makes him take it off is stronger.\" The wind blew hard. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: The ________ held his coat tight.",
+     "a": "traveller"
+    },
+    {
+     "q": "Sahi ya galat batao: The traveller opened his coat, then took it off and sat under a tree.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Whoever makes him take it off is stronger.\" The wind blew hard.",
-    "The traveller held his coat tight."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Then the sun came out. It shone warm and bright."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "The traveller pulled his coat closer. - ise apne shabdon me samjhao.",
-    "\"coat\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "The traveller pulled his coat closer.",
-    "\"coat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -151,6 +139,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did the wind try to do?",
@@ -164,6 +153,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Have you ever seen the sun and the wind both on the same day? Tell about it.",

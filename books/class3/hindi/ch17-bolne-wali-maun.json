@@ -15,46 +15,52 @@
    "text": "Bolne Wali Maun (Kahani) - kahani | padho, samjho aur abhyas karo."
   },
   {
-   "type": "p",
-   "text": "\"Bolne wali maun (silence)\" - mazedaar aur gehri kahani."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bolne Wali Maun (Kahani) - kahani | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"maun\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Bolne wali ________ (silence)\" - mazedaar aur gehri kahani.",
+     "a": "maun"
+    },
+    {
+     "q": "bolna kya hai? Apne shabdon me likho.",
+     "a": "Kabhi chup rehna bhi bolna hota hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: samvaad, samajh aur kalpana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bolne Wali Maun (Kahani) - kahani | padho, samjho aur abhyas karo.",
-    "\"Bolne wali maun (silence)\" - mazedaar aur gehri kahani.",
-    "\"maun\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Bolne wali maun (silence)\" - mazedaar aur gehri kahani."
   },
   {
    "type": "p",
    "text": "Kabhi chup rehna bhi bolna hota hai."
   },
   {
-   "type": "p",
-   "text": "Samajh aur sabra se baat samajh aati hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kabhi chup rehna bhi bolna hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ aur sabra se baat samajh aati hai.",
+     "a": "Samajh"
+    },
+    {
+     "q": "Sahi ya galat batao: Kalpana (imagination) aur hasya ka mel.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kabhi chup rehna bhi bolna hota hai.",
-    "Samajh aur sabra se baat samajh aati hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samajh aur sabra se baat samajh aati hai."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Vishay: samvaad, samajh aur kalpana."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "Kalpana (imagination) aur hasya ka mel. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"samajh\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kalpana (imagination) aur hasya ka mel.",
-    "Vishay: samvaad, samajh aur kalpana.",
-    "\"samajh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +149,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Samvaad ka matlab likho.",
@@ -172,6 +163,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -185,6 +177,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "5 minute chup raho aur kya sunai diya likho.",

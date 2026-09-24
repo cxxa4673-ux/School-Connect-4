@@ -15,46 +15,48 @@
    "text": "Vande Bharatamataram (Kavita) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Vande Bharatamataram\" - Bharat ki stuti ka shlok."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Vande Bharatamataram (Kavita) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"vande\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Vande ________\" - Bharat ki stuti ka shlok.",
+     "a": "Bharatamataram"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: desh prem aur stuti kavya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Vande Bharatamataram (Kavita) - shabd-arth, vakya aur abhyas.",
-    "\"Vande Bharatamataram\" - Bharat ki stuti ka shlok.",
-    "\"vande\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Vande Bharatamataram\" - Bharat ki stuti ka shlok."
   },
   {
    "type": "p",
    "text": "Matribhumi ki vandana aur samman."
   },
   {
-   "type": "p",
-   "text": "Kavita me desh prem aur shraddha."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Matribhumi ki vandana aur samman. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ ki vandana aur samman.",
+     "a": "Matribhumi"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - vande (namaskar), mataram (maa ko).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Matribhumi ki vandana aur samman.",
-    "Kavita me desh prem aur shraddha."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavita me desh prem aur shraddha."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Shabd - vande (namaskar), mataram (maa ko)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Shabd - vande (namaskar), mataram (maa ko). - ise apne shabdon me samjhao.",
-    "\"bharatam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shabd - vande (namaskar), mataram (maa ko).",
-    "\"bharatam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -166,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -179,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -192,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

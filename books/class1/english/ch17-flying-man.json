@@ -19,18 +19,6 @@
    "text": "Flying man, flying man,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
-   "items": [
-    "\"flying\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"flying\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "up in the sky,"
   },
@@ -39,36 +27,12 @@
    "text": "where are you going"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "up in the sky, where are you going - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "up in the sky, where are you going"
-   ]
-  },
-  {
    "type": "p",
    "text": "to, and why?"
   },
   {
    "type": "p",
    "text": "\"Over the mountains,"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "\"mountain (pahad)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"mountain (pahad)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",

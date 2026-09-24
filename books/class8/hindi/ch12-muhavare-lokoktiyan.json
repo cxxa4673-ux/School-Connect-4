@@ -15,44 +15,44 @@
    "text": "Muhavare aur Lokoktiyan - vyakaran | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Muhavare - lakshanik arth wale vakyaansh."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Muhavare aur Lokoktiyan - vyakaran | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"muhavara\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ se bhasha sundar banti hai.",
+     "a": "Shabd-shakti"
+    },
+    {
+     "q": "Sahi ya galat batao: Lokoktiyan - anubhav se bani kahavatein.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Muhavare aur Lokoktiyan - vyakaran | bhav-arth, shabd aur abhyas.",
-    "Muhavare aur Lokoktiyan - vyakaran | bhav-arth, shabd aur abhyas.",
-    "\"muhavara\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Muhavare - lakshanik arth wale vakyaansh."
   },
   {
    "type": "p",
    "text": "Lokoktiyan - anubhav se bani kahavatein."
   },
   {
-   "type": "p",
-   "text": "Muhavare aur lokokti me farak."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Lokoktiyan - anubhav se bani kahavatein. - ise apne shabdon me samjhao."
+    {
+     "q": "Sahi ya galat batao: Muhavare - lakshanik arth wale vakyaansh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Lokoktiyan - anubhav se bani kahavatein."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Muhavare aur lokokti me farak."
   },
   {
    "type": "p",
@@ -61,22 +61,6 @@
   {
    "type": "p",
    "text": "Shabd-shakti se bhasha sundar banti hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Paryayvachi, vilom aur anekarthi shabd. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"paryayvachi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Paryayvachi, vilom aur anekarthi shabd.",
-    "Shabd-shakti se bhasha sundar banti hai.",
-    "\"paryayvachi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -162,6 +146,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -175,6 +160,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -188,6 +174,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

@@ -21,16 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek ladka jise koi dost nahi karta - kyun? - ise apne shabdon me samjhao.",
-    "\"share\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: but not a single ________ in sight.",
+     "a": "friend"
+    },
+    {
+     "q": "Sahi ya galat batao: a friend is made, not bought or tried!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek ladka jise koi dost nahi karta - kyun?",
-    "\"share\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +43,28 @@
    "text": "He kept the best ones to himself,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "but not a single friend in sight. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "but not a single friend in sight.",
-    "He kept the best ones to himself,"
-   ]
-  },
-  {
    "type": "p",
    "text": "and put his sweets on a high shelf."
   },
   {
-   "type": "p",
-   "text": "When others played, he stood apart,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "and put his sweets on a high shelf. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"friend\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: He kept the best ones to ________,",
+     "a": "himself"
+    },
+    {
+     "q": "Sahi ya galat batao: One day alone he sat and cried -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "and put his sweets on a high shelf.",
-    "When others played, he stood apart,",
-    "\"friend\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "When others played, he stood apart,"
   },
   {
    "type": "p",
@@ -163,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why was Tom alone?",
@@ -176,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines on how you can be a better friend.",

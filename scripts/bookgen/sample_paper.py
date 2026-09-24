@@ -47,7 +47,36 @@ PAPERS = {
 
 
 def _bank(ch, key):
-    return [i for i in (ch.get('bank', {}) or {}).get(key, []) if isinstance(i, dict)]
+    """Question items of one kind for a chapter.
+
+    Prefers the stashed ``ch['bank']`` (board_practice.py) and otherwise reads the
+    chapter's own exercise sections, so this tool works with either pipeline.
+    """
+    items = [i for i in (ch.get('bank', {}) or {}).get(key, []) if isinstance(i, dict)]
+    if items:
+        return items
+    out = []
+    for block in ch.get('blocks', []):
+        if block.get('type') != 'exercise':
+            continue
+        for sec in block.get('sections', []):
+            for it in sec.get('items', []):
+                if not isinstance(it, dict):
+                    continue
+                if it.get('options'):
+                    kind = 'mcq'
+                elif it.get('kind') == 'case':
+                    kind = 'case'
+                else:
+                    marks = it.get('marks') or sec.get('marks_each') or 2
+                    try:
+                        marks = int(marks)
+                    except (TypeError, ValueError):
+                        marks = 2
+                    kind = 'long' if marks >= 4 else 'short'
+                if kind == key and it.get('q'):
+                    out.append(it)
+    return out
 
 
 def subject_style(subject):
@@ -105,13 +134,15 @@ def build_paper(man_path, chapters):
                          'marks_each': each, 'total': len(items) * each,
                          'type': 'mcq' if letter == 'A' else ('case' if items and items[0].get('kind') == 'case' else '')})
         total += len(items) * each
-    board = {'type': 'exercise', 'title': 'Sample Question Paper (board pattern)', 'sections': sections,
+    title = ('Sample Question Paper (board pattern)' if total >= 60
+             else 'Practice Test (full book)')
+    board = {'type': 'exercise', 'title': title, 'sections': sections,
              'board': True, 'boardTotal': total}
     ch_out = {'book': chapters[0].get('book', {}), 'chapterNo': 90,
-              'chapterTitle': 'Sample Question Paper (board pattern)',
+              'chapterTitle': title,
               'slug': 'ch90-sample-paper',
               'blocks': [
-                  {'type': 'lead', 'text': ('Poori book par aadharit ek sample paper - board jaisa hi pattern, '
+                  {'type': 'lead', 'text': ('Poori book par aadharit ek abhyas test - jitne prashn is book me hain, unhi par, '
                                             'time 3 ghante, marks %d. Pehle bina dekhe likho, phir answer key se jaanch karo.' % total)},
                   {'type': 'box', 'kind': 'board', 'title': 'Board ki drishti se',
                    'items': ['Paper ka pattern wahi hai jo board me aata hai - sections A se %s tak.' % plan[-1][0],
@@ -169,6 +200,10 @@ def main(argv):
     apply_ = '--apply' in argv
     done, marks = 0, []
     for man in sorted(glob.glob(os.path.join(ROOT, 'books', 'class*', '*', 'book-manifest.json'))):
+        # the hand-authored "Board Exam Special" pack (board_pack.py) is a superset of
+        # ch90/ch91 - where it exists, these two generated files would only duplicate it.
+        if glob.glob(os.path.join(os.path.dirname(man), 'bx99-board-exam-special.json')):
+            continue
         m = re.search(r'class(\d+)', man)
         if not m or int(m.group(1)) not in BOARD or (only and only not in man):
             continue

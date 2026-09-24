@@ -11,28 +11,44 @@
  "chapterTitle": "Boxes and Sketches",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dabbe ko kaagaz se ________ ke liye uski \"jaal\" (net) banao - saare chehre ek hi kaagaz par.",
+     "a": "banane"
+    },
+    {
+     "q": "Table dekhkar batao: Cube ka chehre kya hai?",
+     "a": "6"
+    },
+    {
+     "q": "Sahi ya galat batao: Cube ke 6 chehre, 12 kinare aur 8 kone hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Dabba kholte hi pata chalta hai - 3D cheez ka naksha kaise banta hai!"
   },
   {
-   "type": "p",
-   "text": "Dabba 3D hota hai - uske chehre (faces), kinare (edges) aur kone (vertices) hote hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Dabba kholte hi pata chalta hai - 3D cheez ka naksha kaise banta hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dabba (box)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Sahi ya galat batao: Dabba 3D hota hai - uske chehre (faces), kinare (edges) aur kone (vertices) hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Dabba kholte hi pata chalta hai - 3D cheez ka naksha kaise banta hai!",
-    "Dabba 3D hota hai - uske chehre (faces), kinare (edges) aur kone (vertices) hote hain.",
-    "\"dabba (box)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dabba 3D hota hai - uske chehre (faces), kinare (edges) aur kone (vertices) hote hain."
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Cube ke 6 chehre, 12 kinare aur 8 kone hote hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Dabbe ko kaagaz se banane ke liye uski \"jaal\" (net) banao - saare chehre ek hi kaagaz par. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Dabbe ko kaagaz se banane ke liye uski \"jaal\" (net) banao - saare chehre ek hi kaagaz par.",
-    "Cube ke 6 chehre, 12 kinare aur 8 kone hote hain."
-   ]
   },
   {
    "type": "table",
@@ -104,20 +106,6 @@
     "Cube ke kitne chehre hote hain?",
     "Dabbe ka jaal (net) kya hota hai?",
     "Deep drawing kaise banate hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "\"Cylinder\" kya hota hai?",
-    "\"kinara (edge)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "3",
-    "\"kinara (edge)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -175,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Cuboid aur cube me kya farak hai?",
@@ -188,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek matchbox ka jaal banao aur likho usme kitne chehre hain.",

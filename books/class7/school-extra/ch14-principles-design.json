@@ -19,22 +19,6 @@
    "text": "Santulan (balance) - chitr me bhaar barabar."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
-   "items": [
-    "Principles of Design (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"balance\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Principles of Design (Art Education) - padho, samjho, karo.",
-    "Santulan (balance) - chitr me bhaar barabar.",
-    "\"balance\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Ekta (unity) - sab hisse milte hain."
   },
@@ -43,42 +27,12 @@
    "text": "Lay (rhythm) - doharave se gati."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Ekta (unity) - sab hisse milte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ekta (unity) - sab hisse milte hain.",
-    "Lay (rhythm) - doharave se gati."
-   ]
-  },
-  {
    "type": "p",
    "text": "Zor (emphasis) - ek bindu par dhyan."
   },
   {
    "type": "p",
    "text": "Vipreetata (contrast) - farak se sundarta."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Zor (emphasis) - ek bindu par dhyan. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"rhythm\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Zor (emphasis) - ek bindu par dhyan.",
-    "Vipreetata (contrast) - farak se sundarta.",
-    "\"rhythm\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Principles of Design ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Principles of Design par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

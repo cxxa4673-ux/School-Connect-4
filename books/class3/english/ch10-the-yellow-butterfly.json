@@ -27,18 +27,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek peeli titli udti aayi - phool se phool tak, rangon ki duniya! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"butterfly\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: A yellow ________ flew into Sonu’s garden.",
+     "a": "butterfly"
+    },
+    {
+     "q": "Table dekhkar batao: Egg ka what you see kya hai?",
+     "a": "chhota gol daana"
+    },
+    {
+     "q": "Sahi ya galat batao: Then one day Sonu saw three new yellow butterflies flying in his garden.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek peeli titli udti aayi - phool se phool tak, rangon ki duniya!",
-    "A yellow butterfly flew into Sonu’s garden.",
-    "\"butterfly\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -49,42 +53,28 @@
    "text": "\"Where do you live?\" asked Sonu."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
-   "items": [
-    "It sat on a marigold, then on a rose, then on a white jasmine. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "It sat on a marigold, then on a rose, then on a white jasmine.",
-    "\"Where do you live?\" asked Sonu."
-   ]
-  },
-  {
    "type": "p",
    "text": "The butterfly flew to a small green bush - and on it were tiny round eggs!"
   },
   {
-   "type": "p",
-   "text": "\"So this is your home,\" said Sonu."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "The butterfly flew to a small green bush - and on it were tiny round eggs! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"egg\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: The ________ flew to a small green bush - and on it were tiny round eggs!",
+     "a": "butterfly"
+    },
+    {
+     "q": "Sahi ya galat batao: After some days small green caterpillars came out.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "The butterfly flew to a small green bush - and on it were tiny round eggs!",
-    "\"So this is your home,\" said Sonu.",
-    "\"egg\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"So this is your home,\" said Sonu."
   },
   {
    "type": "p",
@@ -192,6 +182,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Name two flowers from the story.",
@@ -205,6 +196,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write the stages of a butterfly in order.",

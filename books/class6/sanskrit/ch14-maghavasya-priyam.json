@@ -15,46 +15,52 @@
    "text": "Maghavasya Priyam Angam (Sangya) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Sangya (noun) aur uska roop paath me."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Maghavasya Priyam Angam (Sangya) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sangya\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ (noun) aur uska roop paath me.",
+     "a": "Sangya"
+    },
+    {
+     "q": "vachan kya hai? Apne shabdon me likho.",
+     "a": "Ek vachan - ek vyakti; bahu vachan - anek."
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: vyakaran - sangya aur vachan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Maghavasya Priyam Angam (Sangya) - shabd-arth, vakya aur abhyas.",
-    "Sangya (noun) aur uska roop paath me.",
-    "\"sangya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sangya (noun) aur uska roop paath me."
   },
   {
    "type": "p",
    "text": "Maghava (Indra) ka priya ang - paath ka vishay."
   },
   {
-   "type": "p",
-   "text": "Sangya ke saath ling aur vachan."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Maghava (Indra) ka priya ang - paath ka vishay. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ (Indra) ka priya ang - paath ka vishay.",
+     "a": "Maghava"
+    },
+    {
+     "q": "Sahi ya galat batao: Sangya aur sarvanam ka farak samjho.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Maghava (Indra) ka priya ang - paath ka vishay.",
-    "Sangya ke saath ling aur vachan."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sangya ke saath ling aur vachan."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Sangya aur sarvanam ka farak samjho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Ek vachan - ek vyakti; bahu vachan - anek. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ling\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek vachan - ek vyakti; bahu vachan - anek.",
-    "Sangya aur sarvanam ka farak samjho.",
-    "\"ling\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -168,6 +158,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -181,6 +172,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5 line me likho.",
@@ -194,6 +186,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath ko zor se padho aur rikord karo.",

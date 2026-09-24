@@ -15,46 +15,52 @@
    "text": "Kheti, karkhane aur dukan - teen tarah ke kaam se desh chalta hai!"
   },
   {
-   "type": "p",
-   "text": "Arthik gatividhiyan wo kaam hain jinse paisa kamaya jaata hai. Ye 3 kshetron me baanti jaati hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Kheti, karkhane aur dukan - teen tarah ke kaam se desh chalta hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"arthik (economic)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Arthik ________ wo kaam hain jinse paisa kamaya jaata hai.",
+     "a": "gatividhiyan"
+    },
+    {
+     "q": "Table dekhkar batao: Prathamik ka kaam kya hai?",
+     "a": "prakriti se seedha"
+    },
+    {
+     "q": "Sahi ya galat batao: Gaon me zyada log prathamik kaam karte hain; shehar me tritiyak kaam zyada hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kheti, karkhane aur dukan - teen tarah ke kaam se desh chalta hai!",
-    "Arthik gatividhiyan wo kaam hain jinse paisa kamaya jaata hai.",
-    "\"arthik (economic)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Arthik gatividhiyan wo kaam hain jinse paisa kamaya jaata hai. Ye 3 kshetron me baanti jaati hain."
   },
   {
    "type": "p",
    "text": "Prathamik (primary): kheti, machhli-pakad, khanan, pashupalan - seedha prakriti se."
   },
   {
-   "type": "p",
-   "text": "Dvitiyak (secondary): karkhane me kapda, biscuit, gaadi banana - bani cheez banane wala."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Prathamik (primary): kheti, machhli-pakad, khanan, pashupalan - seedha prakriti se. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Prathamik (primary): kheti, ________, khanan, pashupalan - seedha prakriti se.",
+     "a": "machhli-pakad"
+    },
+    {
+     "q": "Sahi ya galat batao: Tritiyak (tertiary): dukan, bank, school, hospital, transport, IT - sewa dene wala.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Prathamik (primary): kheti, machhli-pakad, khanan, pashupalan - seedha prakriti se.",
-    "Dvitiyak (secondary): karkhane me kapda, biscuit, gaadi banana - bani cheez banane wala."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dvitiyak (secondary): karkhane me kapda, biscuit, gaadi banana - bani cheez banane wala."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Gaon me zyada log prathamik kaam karte hain; shehar me tritiyak kaam zyada hote hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Tritiyak (tertiary): dukan, bank, school, hospital, transport, IT - sewa dene wala. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kheti (farming)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Tritiyak (tertiary): dukan, bank, school, hospital, transport, IT - sewa dene wala.",
-    "Gaon me zyada log prathamik kaam karte hain; shehar me tritiyak kaam zyada hote hain.",
-    "\"kheti (farming)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -174,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do tritiyak kaam ke udaharan do.",
@@ -187,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ilaake ki arthik gatividhiyon ke baare me 5 line likho - kya kiya jaata hai aur kis kshetra me aata hai.",

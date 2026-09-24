@@ -19,22 +19,6 @@
    "text": "Internet duniya ka jaal hai - jaankari ka sagar."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Internet and Email (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"internet\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Internet and Email (Computer / IT) - padho, samjho, karo.",
-    "Internet duniya ka jaal hai - jaankari ka sagar.",
-    "\"internet\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Browser se website kholte hain."
   },
@@ -43,42 +27,12 @@
    "text": "URL - website ka pata (www.kahan.com)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Browser se website kholte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Browser se website kholte hain.",
-    "URL - website ka pata (www.kahan.com)."
-   ]
-  },
-  {
    "type": "p",
    "text": "Email se patra bhejte hain - To, Subject, Body."
   },
   {
    "type": "p",
    "text": "Netiquettes - online vyavhaar ke niyam."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Email se patra bhejte hain - To, Subject, Body. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"url\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Email se patra bhejte hain - To, Subject, Body.",
-    "Netiquettes - online vyavhaar ke niyam.",
-    "\"url\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Internet and Email ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Internet and Email par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

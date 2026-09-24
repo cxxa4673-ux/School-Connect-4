@@ -15,46 +15,48 @@
    "text": "Naye Mehman (Ekanki) - ekanki | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Ghar me naye mehman (guest) ka aana - ekanki."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Naye Mehman (Ekanki) - ekanki | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mehman\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ghar me naye ________ (guest) ka aana - ekanki.",
+     "a": "mehman"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: atithi satkar aur samajik jeevan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Naye Mehman (Ekanki) - ekanki | bhav-arth, shabd aur abhyas.",
-    "Ghar me naye mehman (guest) ka aana - ekanki.",
-    "\"mehman\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ghar me naye mehman (guest) ka aana - ekanki."
   },
   {
    "type": "p",
    "text": "Mehman ke saath vyavhaar aur seva."
   },
   {
-   "type": "p",
-   "text": "Bachchon ki khushi aur jigyasa."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Mehman ke saath vyavhaar aur seva. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Mehman ke saath ________ aur seva.",
+     "a": "vyavhaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Ekanki me samvad (dialogue) aur patra.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Mehman ke saath vyavhaar aur seva.",
-    "Bachchon ki khushi aur jigyasa."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ki khushi aur jigyasa."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Ekanki me samvad (dialogue) aur patra."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Mehman se nayi jaankari aur anubhav. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ekanki\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mehman se nayi jaankari aur anubhav.",
-    "Ekanki me samvad (dialogue) aur patra.",
-    "\"ekanki\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -164,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -177,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -190,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

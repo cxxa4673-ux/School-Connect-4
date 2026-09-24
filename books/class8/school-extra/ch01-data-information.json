@@ -19,22 +19,6 @@
    "text": "Data - kachcha tathya (raw facts); information - matlab wala roop."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
-   "items": [
-    "Computer Fundamentals: Data and Information (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"data\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Computer Fundamentals: Data and Information (Computer / IT) - padho, samjho, karo.",
-    "Data - kachcha tathya (raw facts); information - matlab wala roop.",
-    "\"data\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Data ke prakar - text, number, image, audio, video."
   },
@@ -43,42 +27,12 @@
    "text": "Data process karke information banti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "Data ke prakar - text, number, image, audio, video. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Data ke prakar - text, number, image, audio, video.",
-    "Data process karke information banti hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Database me data surakshit rakha jaata hai."
   },
   {
    "type": "p",
    "text": "Sahi information = sahi faisla."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Database me data surakshit rakha jaata hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"database\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Database me data surakshit rakha jaata hai.",
-    "Sahi information = sahi faisla.",
-    "\"database\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Computer Fundamentals: Data and Information ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Computer Fundamentals: Data and Information par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

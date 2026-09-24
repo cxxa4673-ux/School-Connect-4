@@ -15,24 +15,28 @@
    "text": "Prakriti ka khazana - sambhal kar istemaal karo!"
   },
   {
-   "type": "p",
-   "text": "Prakriti se milne wali cheezein jo hamare kaam aati hain - wo natural resources hain: mitti, paani, hawa, khanij, jungle."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Prakriti ka khazana - sambhal kar istemaal karo! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"natural resource\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Prakriti se milne wali cheezein jo hamare kaam aati hain - wo natural ________ hain: mitti, paani, hawa, khanij, jungle.",
+     "a": "resources"
+    },
+    {
+     "q": "Table dekhkar batao: Loha (iron) ka prakar kya hai?",
+     "a": "dhatvik"
+    },
+    {
+     "q": "Sahi ya galat batao: Soorya urja, pawan urja aur jal urja - saaf aur anant (unlimited) urja ke srot.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Prakriti ka khazana - sambhal kar istemaal karo!",
-    "Prakriti se milne wali cheezein jo hamare kaam aati hain - wo natural resources hain: mitti, paani, hawa, khanij, jungle.",
-    "\"natural resource\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prakriti se milne wali cheezein jo hamare kaam aati hain - wo natural resources hain: mitti, paani, hawa, khanij, jungle."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Prakar: navikarniya (renewable - dhoop, hawa, paani) aur anavikarniya (non-renewable -... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Prakar: navikarniya (renewable - dhoop, hawa, paani) aur anavikarniya (________ - koyal, petroleum, khanij).",
+     "a": "non-renewable"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me loha Odisha-Jharkhand, koyal Jharkhand-Bengal, petroleum Assam-Gujarat-Mumbai High me.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Prakar: navikarniya (renewable - dhoop, hawa, paani) aur anavikarniya (non-renewable - koyal, petroleum, khanij).",
-    "Khanij do tarah ke: dhatvik (loha, bauxite, taamba) aur adhatvik (abhrak, chuna)."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Bharat me loha Odisha-Jharkhand, koyal Jharkhand-Bengal, petroleum Assam-Gujarat-Mumbai High me."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Anavikarniya resources ek din khatam ho jayenge - isliye bachat zaroori hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"khanij\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Anavikarniya resources ek din khatam ho jayenge - isliye bachat zaroori hai.",
-    "Anavikarniya resources ek din khatam ho jayenge - isliye bachat zaroori hai.",
-    "\"khanij\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -187,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Adhatvik khanij ka ek naam likho.",
@@ -200,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar ke 5 kaam likho jinse bijli/paani bache.",

@@ -11,6 +11,26 @@
  "chapterTitle": "Playing with Constructions",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Geometry me aakar banane ko ________ kehte hain.",
+     "a": "construction"
+    },
+    {
+     "q": "compass kya hai? Apne shabdon me likho.",
+     "a": "Circle ka kendra (centre) wo bindu hota hai jahan compass ki sui gadi."
+    },
+    {
+     "q": "Sahi ya galat batao: Circle ke aar-paar kendra se jaane wali doori \"vyaas\" (diameter) hoti hai = 2 x trijya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Scale aur compass se aakar banana - construction ka kamaal!"
   },
@@ -21,18 +41,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Scale aur compass se aakar banana - construction ka kamaal! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"construction\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Iske auzaar: scale (ruler), compass, ________, pencil.",
+     "a": "protractor"
+    },
+    {
+     "q": "Sahi ya galat batao: Kendra se kinare tak ki doori \"trijya\" (radius) kehlati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Scale aur compass se aakar banana - construction ka kamaal!",
-    "Geometry me aakar banane ko construction kehte hain.",
-    "\"construction\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Circle ka kendra (centre) wo bindu hota hai jahan compass ki sui gadi. Kendra se kinare tak ki doori \"trijya\" (radius) kehlati hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Compass se hum barabar doori wale bindu banate hain aur circle kheenchte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Compass se hum barabar doori wale bindu banate hain aur circle kheenchte hain.",
-    "Circle ka kendra (centre) wo bindu hota hai jahan compass ki sui gadi."
-   ]
   },
   {
    "type": "p",
@@ -87,22 +93,6 @@
    "widths": [
     190,
     293
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Circle ke aar-paar kendra se jaane wali doori \"vyaas\" (diameter) hoti hai = 2 x trijya. - ise apne shabdon me samjhao.",
-    "\"Vyaas (diameter)\" kya hota hai?",
-    "\"trijya (radius)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Circle ke aar-paar kendra se jaane wali doori \"vyaas\" (diameter) hoti hai = 2 x trijya.",
-    "2 x trijya",
-    "\"trijya (radius)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -170,6 +160,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Vyaas 10 cm ho to trijya kitni?",
@@ -183,6 +174,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Compass se 6 cm trijya ka circle banao aur usme ek vyaas kheecho. Vyaas naap kar likho.",

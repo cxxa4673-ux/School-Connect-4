@@ -15,24 +15,37 @@
    "text": "Taar ke aas-paas magnet - motor se generator tak."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 4 - Effects of Current: 13 marks ka bhaag",
+   "marks": "1-2 sawaal: 1 MCQ + 2 ya 3-ank (right-hand thumb rule, AC/DC, fuse, electromagnetic induction) + case study",
+   "asked": "Magnetic field lines ke gun, right-hand thumb rule, Fleming ka left-hand rule, solenoid/electromagnet, AC aur DC ka farak, domestic circuit",
+   "tip": "Diagram ke saath rule ka naam likho - rule ke naam ke bina jawab adhoora hota hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract)."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Taar ke aas-paas magnet - motor se generator tak. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chumbkiya kshetra\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Chumbak ke gun: swatantra latkane par ________ me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract).",
+     "a": "north-south"
+    },
+    {
+     "q": "Table dekhkar batao: Motor ka niyam kya hai?",
+     "a": "Fleming ka left-hand"
+    },
+    {
+     "q": "Sahi ya galat batao: Vidyut chumbkiya preran hi generator, transformer aur induction stove ka aadhar hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Taar ke aas-paas magnet - motor se generator tak.",
-    "Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract).",
-    "\"chumbkiya kshetra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +56,28 @@
    "text": "Seedhe taar ka kshetra: samakendriya vrit (concentric circles); right-hand thumb rule se disha pata karo."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Oersted ki khoj: current wale taar ke paas compass sui mudti hai - current se chumbkiya... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Oersted ki khoj: current wale taar ke paas compass sui mudti hai - current se chumbkiya kshetra banta hai.",
-    "Seedhe taar ka kshetra: samakendriya vrit (concentric circles); right-hand thumb rule se disha pata karo."
-   ]
-  },
-  {
    "type": "p",
    "text": "Solenoid: bahut se turns - kshetra ek chumbak jaisa; electromagnet (narm loha core ke saath) - bell, crane, motor me use."
   },
   {
-   "type": "p",
-   "text": "Bal ki disha: Fleming ka left-hand rule (motor ke liye); vidyut chumbkiya preran (EM induction): chalne wala chumbak current paida karta hai - Fleming ka right-hand rule (generator)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Solenoid: bahut se turns - kshetra ek chumbak jaisa; electromagnet (narm loha core ke... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"Fleming ka niyam\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Oersted ki khoj: current wale taar ke paas compass sui mudti hai - current se ________ banta hai.",
+     "a": "chumbkiya kshetra"
+    },
+    {
+     "q": "Sahi ya galat batao: Suraksha: earthing, fuse/MCB, bijli ke kaam me bade ki madad, sookhe haath.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Solenoid: bahut se turns - kshetra ek chumbak jaisa; electromagnet (narm loha core ke saath) - bell, crane, motor me use.",
-    "Bal ki disha: Fleming ka left-hand rule (motor ke liye); vidyut chumbkiya preran (EM induction): chalne wala chumbak current paida karta hai - Fleming ka right-hand rule (generator).",
-    "\"Fleming ka niyam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bal ki disha: Fleming ka left-hand rule (motor ke liye); vidyut chumbkiya preran (EM induction): chalne wala chumbak current paida karta hai - Fleming ka right-hand rule (generator)."
   },
   {
    "type": "p",
@@ -154,29 +153,123 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: motor aur generator ke diagram + niyam - 5 mark ka pakka sawaal."
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Fleming ka left-hand rule (motor) aur right-hand rule (generator) ulta likh dena.",
+    "Magnetic field ka SI ikai tesla likhna bhool jaana, aur field lines ko seedhi lines batana.",
+    "AC aur DC ka farak: AC me dish badalti hai (50 Hz India me), DC ek hi disha.",
+    "Domestic circuit me fuse, live, neutral aur earth ka kaam mila dena.",
+    "Solenoid ke andar field ek jaisa (uniform) hota hai - ye point likhna bhool jaana."
+   ],
+   "tag": "board-extra"
   },
   {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
    "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: chumbkiya kshetra, solenoid, Fleming ka niyam, induced current, earthing.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
+    "Right-hand thumb rule: taar me current ki disha thumb, field lines ungliyon ki taraf",
+    "Fleming ka left-hand rule: motor me (thumb = force, forefinger = field, middle = current)",
+    "Fleming ka right-hand rule: generator me",
+    "Magnetic field (taar): B = mu0.I / (2.pi.r)",
+    "Solenoid ke andar: field uniform, chumbak jaisa",
+    "India me AC: 220 V, 50 Hz",
+    "Domestic circuit: live (laal), neutral (kaala), earth (hara)"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Magnet",
+     "freedom me uttar-dakshin rukh karta hai; dhruv (poles) alag nahi hote"
+    ],
+    [
+     "Field lines",
+     "closed loop, ghani lines = zyada field"
+    ],
+    [
+     "Taar me current",
+     "uske chaaron taraf magnetic field (Oersted)"
+    ],
+    [
+     "Right-hand thumb rule",
+     "current ki disha se field ki disha"
+    ],
+    [
+     "Solenoid",
+     "andar uniform field; bahar chumbak jaisa"
+    ],
+    [
+     "Electromagnet",
+     "soft iron + solenoid; current se magnet"
+    ],
+    [
+     "Force",
+     "current-carrying conductor par field me force (Fleming left-hand)"
+    ],
+    [
+     "Electric motor",
+     "bijli se gati (mechanical energy)"
+    ],
+    [
+     "Generator",
+     "gati se bijli (electromagnetic induction)"
+    ],
+    [
+     "AC",
+     "disha badalti hai - 50 Hz India"
+    ],
+    [
+     "DC",
+     "ek disha - battery, cell"
+    ],
+    [
+     "Domestic circuit",
+     "parallel; fuse live wire me; earth safety"
+    ],
+    [
+     "Short circuit",
+     "live aur neutral ka seedha mel - bahut zyada current"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Electric motor aur generator me 2 antar likho. (b) Har ek me kaun sa rule lagta hai?",
+     "a": "(a) Motor bijli se gati deta hai; generator gati se bijli banata hai. (b) Motor - Fleming ka left-hand rule; generator - right-hand rule.",
+     "marks": 3
+    },
+    {
+     "q": "Magnetic field lines ke do gun likho.",
+     "a": "1. Ye closed loop banati hain (bahar N se S). 2. Do field lines ek doosre ko nahi kaatti (zyada ghanatva = zyada field).",
+     "marks": 2
+    },
+    {
+     "q": "(a) Short circuit kya hai? (b) Iske do kaaran likho.",
+     "a": "(a) Live aur neutral ka seedha sampark - resistance kam hone se current bahut zyada. (b) Insulation toot na, paani ka sampark, purane taar.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Current wale taar ke paas compass sui?",
@@ -185,8 +278,7 @@
         "kuch nahi hota",
         "gir jaati hai"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Motor kis niyam par?",
@@ -195,8 +287,7 @@
         "right-hand rule",
         "Ohm"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Bharat me AC ki aavritti?",
@@ -205,8 +296,7 @@
         "60 Hz",
         "100 Hz"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Induced current kab banta hai?",
@@ -215,8 +305,7 @@
         "rokne par",
         "garmi par"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Fuse kis liye?",
@@ -225,219 +314,145 @@
         "garmi",
         "awaaz"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Taar ke aas-paas magnet - motor se generator tak\nKathan II: Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit...",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Chumbak ke 2 gun likho.",
-       "a": "North-south me rukna; dhruv ka niyam.",
-       "marks": 2
+       "q": "Abhikathan (A): Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract).\nKaaran (R): Vidyut chumbkiya preran hi generator, transformer aur induction stove ka aadhar hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
+       "q": "Abhikathan (A): Oersted ki khoj: current wale taar ke paas compass sui mudti hai - current se chumbkiya kshetra banta hai.\nKaaran (R): Suraksha: earthing, fuse/MCB, bijli ke kaam me bade ki madad, sookhe haath.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Solenoid: bahut se turns - kshetra ek chumbak jaisa; electromagnet (narm loha core ke saath) - bell, crane, motor me use.\nKaaran (R): AC aur DC: Bharat me AC ki aavritti 50 Hz; bijli ghar tak AC me aati hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
        "q": "Solenoid kya hai?",
-       "a": "Bahut se turns ka coil jo chumbak ki tarah kaam karta hai.",
-       "marks": 2
+       "a": "Bahut se turns ka coil jo chumbak ki tarah kaam karta hai."
       },
       {
        "q": "Fleming ka left-hand rule kis liye?",
-       "a": "Motor me bal ki disha ke liye.",
-       "marks": 2
+       "a": "Motor me bal ki disha ke liye."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "\"Motor\" aur \"Generator\" me do farak likho.",
-       "a": "Motor - Fleming ka left-hand; Generator - Fleming ka right-hand",
-       "marks": 3
+       "q": "Chumbak ke 2 gun likho.",
+       "a": "North-south me rukna; dhruv ka niyam."
       },
-      {
-       "q": "Udaharan ke saath samjhao: Taar ke aas-paas magnet - motor se generator tak",
-       "a": "Taar ke aas-paas magnet - motor se generator tak",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Chumbak ke gun: swatantra latkane par north-south me rukna; saman...",
-       "a": "Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract)",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Oersted ki khoj: current wale taar ke paas compass sui mudti hai -...",
-       "a": "Oersted ki khoj: current wale taar ke paas compass sui mudti hai - current se chumbkiya kshetra banta hai",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
-     "items": [
       {
        "q": "Vidyut motor kaise kaam karta hai - 5 line likho (energy badlav ke saath).",
-       "a": "Current + magnet -> bal -> coil ghoomti hai; electrical energy se mechanical energy.",
-       "marks": 5
+       "a": "Current + magnet -> bal -> coil ghoomti hai; electrical energy se mechanical energy."
       },
       {
-       "q": "EM induction kya hai? Fleming ke right-hand rule ko samjhao.",
-       "a": "Chumbak aur coil ke beech relative gati se current paida hota hai; rule se current ki disha pata karte hain.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "q": "Bijli se bachne ke 5 niyam likho.",
+       "a": "MCB/fuse, earthing, sookhe haath, kharab taar theek karna, bade se madad."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Taar ke aas-paas magnet - motor se generator tak Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract). Oersted ki khoj: current wale taar ke paas compass sui mudti hai - current se chumbkiya kshetra banta hai",
-       "sub": [
+       "q": "EM induction kya hai? Fleming ke right-hand rule ko samjhao.",
+       "a": "Chumbak aur coil ke beech relative gati se current paida hota hai; rule se current ki disha pata karte hain."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Magnetic Effects of Electric Current",
+       "passage": "Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract). Oersted ki khoj: current wale taar ke paas compass sui mudti hai - current se chumbkiya kshetra banta hai.",
+       "parts": [
         {
-         "q": "Passage ke anusaar chumbkiya kshetra ke baare me likha hai - do line me batao.",
-         "a": "Taar ke aas-paas magnet - motor se generator tak",
-         "marks": 1
+         "q": "Passage me aaye \"chumbkiya kshetra\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract)."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract)",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vidyut chumbkiya preran hi generator, transformer aur induction stove ka aadhar hai.",
+         "a": "Vidyut chumbkiya preran hi generator, transformer aur induction stove ka aadhar hai."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Oersted ki khoj: current wale taar ke paas compass sui mudti hai - current se chumbkiya kshetra banta hai",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Motor ke liye kya diya gaya hai?",
+         "a": "Fleming ka left-hand"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek generator ko tez ghumaya jaata hai - induced current par kya asar hoga? 3 line likho.",
+       "a": "Turns/ghoomne ki gati badhne se induced current badh jaayega (aur aavritti badhegi)."
+      },
+      {
+       "q": "Kyun gharelu wiring me earthing zaroori hai?",
+       "a": "Kharab insulation par current zameen me chala jaata hai, shock se bachav hota hai."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: motor aur generator ke diagram + niyam - 5 mark ka pakka sawaal."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Current wale taar ke paas compass sui?",
-    "options": [
-     "mudti hai",
-     "kuch nahi hota",
-     "gir jaati hai"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Motor kis niyam par?",
-    "options": [
-     "left-hand rule",
-     "right-hand rule",
-     "Ohm"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Bharat me AC ki aavritti?",
-    "options": [
-     "50 Hz",
-     "60 Hz",
-     "100 Hz"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Induced current kab banta hai?",
-    "options": [
-     "chumbkiya kshetra badalne par",
-     "rokne par",
-     "garmi par"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Fuse kis liye?",
-    "options": [
-     "suraksha",
-     "garmi",
-     "awaaz"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Chumbak ke 2 gun likho.",
-    "a": "North-south me rukna; dhruv ka niyam."
-   },
-   {
-    "q": "Solenoid kya hai?",
-    "a": "Bahut se turns ka coil jo chumbak ki tarah kaam karta hai."
-   },
-   {
-    "q": "Fleming ka left-hand rule kis liye?",
-    "a": "Motor me bal ki disha ke liye."
-   }
-  ],
-  "long": [
-   {
-    "q": "Vidyut motor kaise kaam karta hai - 5 line likho (energy badlav ke saath).",
-    "a": "Current + magnet -> bal -> coil ghoomti hai; electrical energy se mechanical energy."
-   },
-   {
-    "q": "EM induction kya hai? Fleming ke right-hand rule ko samjhao.",
-    "a": "Chumbak aur coil ke beech relative gati se current paida hota hai; rule se current ki disha pata karte hain."
-   },
-   {
-    "q": "Bijli se bachne ke 5 niyam likho.",
-    "a": "MCB/fuse, earthing, sookhe haath, kharab taar theek karna, bade se madad."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek generator ko tez ghumaya jaata hai - induced current par kya asar hoga? 3 line likho.",
-    "a": "Turns/ghoomne ki gati badhne se induced current badh jaayega (aur aavritti badhegi)."
-   },
-   {
-    "q": "Kyun gharelu wiring me earthing zaroori hai?",
-    "a": "Kharab insulation par current zameen me chala jaata hai, shock se bachav hota hai."
-   }
-  ]
- }
+ ]
 }

@@ -19,22 +19,6 @@
    "text": "Paryavaran ke 4 mandal - jal, vaayu, bhoomi, jeev."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
-   "items": [
-    "Environmental Conservation (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"paryavaran\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Environmental Conservation (GK) - padho, samjho, karo.",
-    "Paryavaran ke 4 mandal - jal, vaayu, bhoomi, jeev.",
-    "\"paryavaran\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Pradushan aur jalvayu parivartan (climate change)."
   },
@@ -43,42 +27,12 @@
    "text": "Van sanrakshan aur van mahotsav."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "Pradushan aur jalvayu parivartan (climate change). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Pradushan aur jalvayu parivartan (climate change).",
-    "Van sanrakshan aur van mahotsav."
-   ]
-  },
-  {
    "type": "p",
    "text": "Jal sanrakshan aur rainwater harvesting."
   },
   {
    "type": "p",
    "text": "Navikarniya urja - suraj, hawa, biogas."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Jal sanrakshan aur rainwater harvesting. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"navikarniya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Jal sanrakshan aur rainwater harvesting.",
-    "Navikarniya urja - suraj, hawa, biogas.",
-    "\"navikarniya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Environmental Conservation ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Environmental Conservation par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

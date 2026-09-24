@@ -15,46 +15,48 @@
    "text": "Chhota fir tree bada hona chahta tha - par khush rehna kab seekha?"
   },
   {
-   "type": "p",
-   "text": "A little fir tree grew in a forest. It wished to be as tall as the big trees."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Chhota fir tree bada hona chahta tha - par khush rehna kab seekha? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"fir tree\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: A little ________ grew in a forest.",
+     "a": "fir tree"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Small is beautiful too,\" said the little tree and smiled.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chhota fir tree bada hona chahta tha - par khush rehna kab seekha?",
-    "A little fir tree grew in a forest.",
-    "\"fir tree\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "A little fir tree grew in a forest. It wished to be as tall as the big trees."
   },
   {
    "type": "p",
    "text": "In winter, a family took the small tree home for the festival."
   },
   {
-   "type": "p",
-   "text": "They hung lights and paper stars on it. Children danced around it and sang."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "In winter, a family took the small tree home for the festival. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: They hung ________ and paper stars on it.",
+     "a": "lights"
+    },
+    {
+     "q": "Sahi ya galat batao: After the festival it was planted back in the forest.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "In winter, a family took the small tree home for the festival.",
-    "They hung lights and paper stars on it."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "They hung lights and paper stars on it. Children danced around it and sang."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "After the festival it was planted back in the forest."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "For three days the tree was the happiest thing in the house. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"festival\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "For three days the tree was the happiest thing in the house.",
-    "After the festival it was planted back in the forest.",
-    "\"festival\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -148,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Where did the fir tree live?",
@@ -161,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "What do you like most about yourself? Write 4 lines.",

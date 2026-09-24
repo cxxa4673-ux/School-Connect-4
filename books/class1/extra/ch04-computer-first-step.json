@@ -19,20 +19,6 @@
    "text": "Computer ke bhaag"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
-   "items": [
-    "Ek machine jo humari baat maanti hai - computer! - ise apne shabdon me samjhao.",
-    "\"computer\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek machine jo humari baat maanti hai - computer!",
-    "\"computer\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Bhaag",
@@ -70,18 +56,6 @@
    "text": "Computer kaise use karein"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "\"CPU\" kya hota hai?"
-   ],
-   "answers": [
-    "dimaag - saara kaam karta hai"
-   ]
-  },
-  {
    "type": "bullets",
    "items": [
     "Hamesha saaf haath se chhuo.",
@@ -93,20 +67,6 @@
   {
    "type": "h2",
    "text": "Mouse se practice"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Hamesha saaf haath se chhuo..",
-    "\"keyboard\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Hamesha saaf haath se chhuo.",
-    "\"keyboard\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -189,6 +149,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Computer ke 2 bhaag ke naam likho.",
@@ -202,6 +163,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Computer kis kaam aata hai - 3 line likho.",

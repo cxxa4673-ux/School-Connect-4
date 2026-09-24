@@ -15,46 +15,48 @@
    "text": "Aadmi ka Anupat (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Manav ke gun aur unka anupat (proportion)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Aadmi ka Anupat (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"manav\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Karm (action) se ________ bada hota hai.",
+     "a": "manushya"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: manav mulya aur jeevan darshan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Aadmi ka Anupat (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
-    "Manav ke gun aur unka anupat (proportion).",
-    "\"manav\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Manav ke gun aur unka anupat (proportion)."
   },
   {
    "type": "p",
    "text": "Buddhi aur hriday (heart) ka santulan."
   },
   {
-   "type": "p",
-   "text": "Karm (action) se manushya bada hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Buddhi aur hriday (heart) ka santulan. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Manav ke gun aur unka ________ (proportion).",
+     "a": "anupat"
+    },
+    {
+     "q": "Sahi ya galat batao: Samaj me manushya ka sthaan aur kartavya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Buddhi aur hriday (heart) ka santulan.",
-    "Karm (action) se manushya bada hota hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Karm (action) se manushya bada hota hai."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Aatma-samman aur vinamrata."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Samaj me manushya ka sthaan aur kartavya. - ise apne shabdon me samjhao.",
-    "\"karm\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Samaj me manushya ka sthaan aur kartavya.",
-    "\"karm\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -162,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -175,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -188,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

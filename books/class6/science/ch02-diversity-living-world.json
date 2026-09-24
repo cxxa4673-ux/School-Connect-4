@@ -15,24 +15,28 @@
    "text": "Duniya ke jeev - kitne rang, kitne prakar!"
   },
   {
-   "type": "p",
-   "text": "Is duniya me laakhon prakar ke jeev hain - chhote bacteria se lekar bade hathi tak."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Duniya ke jeev - kitne rang, kitne prakar! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"vividhta\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Is duniya me laakhon prakar ke jeev hain - chhote ________ se lekar bade hathi tak.",
+     "a": "bacteria"
+    },
+    {
+     "q": "Table dekhkar batao: Registan ka jeev kya hai?",
+     "a": "oont"
+    },
+    {
+     "q": "Sahi ya galat batao: Vividhta bachana zaroori hai - ek prakar gaya to santulan bigadta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Duniya ke jeev - kitne rang, kitne prakar!",
-    "Is duniya me laakhon prakar ke jeev hain - chhote bacteria se lekar bade hathi tak.",
-    "\"vividhta\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Is duniya me laakhon prakar ke jeev hain - chhote bacteria se lekar bade hathi tak."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Vividhta (diversity) ka matlab: alag-alag prakar ke jeev aur paudhe. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Paudhon ko pehchaan: jad, tana, patta, phool; jantu: ________, pakshi, machhli, keeday.",
+     "a": "jeev-jantu"
+    },
+    {
+     "q": "Sahi ya galat batao: Thanda, garam, barsaat, pahad, samundar - har jagah juda jeev jeevan bitaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Vividhta (diversity) ka matlab: alag-alag prakar ke jeev aur paudhe.",
-    "Paudhon ko pehchaan: jad, tana, patta, phool; jantu: jeev-jantu, pakshi, machhli, keeday."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Har jeev apne aas-paas ke mahaul (habitat) me rehne ke liye dhal jaata hai - jaise oont registan me, machhli paani me."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Jeevon ko do bade samooh me baantte hain: paudhe (plants) aur jantu (animals). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"jeev\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Jeevon ko do bade samooh me baantte hain: paudhe (plants) aur jantu (animals).",
-    "Har jeev apne aas-paas ke mahaul (habitat) me rehne ke liye dhal jaata hai - jaise oont registan me, machhli paani me.",
-    "\"jeev\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -186,6 +176,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Habitat ka matlab likho.",
@@ -199,6 +190,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek jeev chuno aur likho: uska habitat, khaana aur visheshata (5 line).",

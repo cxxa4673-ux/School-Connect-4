@@ -15,24 +15,37 @@
    "text": "Sarvalikaran (identities) - hisaab ka shortcut."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sarvalikaran (identities) - hisaab ka shortcut. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"identity\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ wo samikaran hai jo sab maanon ke liye sahi hota hai.",
+     "a": "Sarvalikaran"
+    },
+    {
+     "q": "Table dekhkar batao: (a + b)^2 ka vistar kya hai?",
+     "a": "a^2 + 2ab + b^2"
+    },
+    {
+     "q": "Sahi ya galat batao: Gunankhandan (factorisation) me yeh identities reversed use hoti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sarvalikaran (identities) - hisaab ka shortcut.",
-    "Sarvalikaran (identities) - hisaab ka shortcut.",
-    "\"identity\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,40 +56,28 @@
    "text": "(a + b)(a - b) = a^2 - b^2."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "(a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "(a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2."
-   ]
-  },
-  {
    "type": "p",
    "text": "(x + a)(x + b) = x^2 + (a + b)x + ab."
   },
   {
-   "type": "p",
-   "text": "(a + b)^3 = a^3 + b^3 + 3ab(a + b); (a - b)^3 = a^3 - b^3 - 3ab(a - b)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "(x + a)(x + b) = x^2 + (a + b)x + ab. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gunankhandan\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: (x + ________ + b) = x^2 + (a + b)x + ab.",
+     "a": "a)(x"
+    },
+    {
+     "q": "Sahi ya galat batao: a^3 + b^3 = (a + b)(a^2 - ab + b^2); a^3 - b^3 = (a - b)(a^2 + ab + b^2).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "(x + a)(x + b) = x^2 + (a + b)x + ab.",
-    "(a + b)^3 = a^3 + b^3 + 3ab(a + b); (a - b)^3 = a^3 - b^3 - 3ab(a - b).",
-    "\"gunankhandan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "(a + b)^3 = a^3 + b^3 + 3ab(a + b); (a - b)^3 = a^3 - b^3 - 3ab(a - b)."
   },
   {
    "type": "p",
@@ -155,29 +156,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Identities yaad rakho - ganit aadha aasan ho jaata hai."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: identity, vistar, gunankhandan, shortcut.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "(x + 5)^2?",
@@ -186,8 +170,7 @@
         "x^2 + 25",
         "x^2 + 5x + 25"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "a^2 - 16 ka factor?",
@@ -196,8 +179,7 @@
         "(a-16)^2",
         "(a+8)(a-2)"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "(2x + 3)^2 me middle term?",
@@ -206,8 +188,7 @@
         "6x",
         "9x"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "99^2?",
@@ -216,8 +197,7 @@
         "9901",
         "9999"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "x^3 + 8 ka factor?",
@@ -226,228 +206,139 @@
         "(x+2)^3",
         "(x-2)(x^2+2x+4)"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Sarvalikaran (identities) - hisaab ka shortcut\nKathan II: Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): a^3 + b^3 = (a + b)(a^2 - ab + b^2); a^3 - b^3 = (a - b)(a^2 + ab + b^2).\nKaaran (R): Gunankhandan (factorisation) me yeh identities reversed use hoti hain.",
+       "a": "a - Paath kehta hai: Gunankhandan (factorisation) me yeh identities reversed use hoti hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai.\nKaaran (R): a^3 + b^3 = (a + b)(a^2 - ab + b^2); a^3 - b^3 = (a - b)(a^2 + ab + b^2).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): (a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2.\nKaaran (R): (x + a)(x + b) = x^2 + (a + b)x + ab.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "(a + 4)^2 ka vistar likho.",
-       "a": "a^2 + 8a + 16.",
-       "marks": 2
+       "a": "a^2 + 8a + 16."
       },
       {
        "q": "x^2 - 25 ka gunankhand.",
-       "a": "(x + 5)(x - 5).",
-       "marks": 2
+       "a": "(x + 5)(x - 5)."
       },
       {
        "q": "102 x 98 nikaalo.",
-       "a": "9996.",
-       "marks": 2
+       "a": "9996."
       },
       {
        "q": "27a^3 + 8 ka factor (shortcut).",
-       "a": "(3a + 2)(9a^2 - 6a + 4).",
-       "marks": 2
+       "a": "(3a + 2)(9a^2 - 6a + 4)."
       }
-     ],
-     "marks_each": 2,
-     "total": 8,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"(a + b)^2\" aur \"(a - b)^2\" me do farak likho.",
-       "a": "(a + b)^2 - a^2 + 2ab + b^2; (a - b)^2 - a^2 - 2ab + b^2",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Sarvalikaran (identities) - hisaab ka shortcut",
-       "a": "Sarvalikaran (identities) - hisaab ka shortcut",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai",
-       "a": "Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Sarvalikaran (identities) - hisaab ka shortcut",
-       "a": "Sarvalikaran (identities) - hisaab ka shortcut",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Sidh karo (a + b)^2 - (a - b)^2 = 4ab.",
-       "a": "Vistar ghatane par 4ab.",
-       "marks": 5
+       "a": "Vistar ghatane par 4ab."
       },
       {
        "q": "x + 1/x = 5 ho to x^2 + 1/x^2 nikaalo.",
-       "a": "(x + 1/x)^2 = 25 -> x^2 + 1/x^2 = 23.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "(x + 1/x)^2 = 25 -> x^2 + 1/x^2 = 23."
+      },
+      {
+       "q": "Factorise: x^2 + 7x + 12.",
+       "a": "(x + 3)(x + 4)."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Sarvalikaran (identities) - hisaab ka shortcut Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai. (a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2",
-       "sub": [
+       "q": "Aadhaar paath: Exploring Algebraic Identities",
+       "passage": "Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai. (a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2.",
+       "parts": [
         {
-         "q": "Passage ke anusaar identity ke baare me likha hai - do line me batao.",
-         "a": "Sarvalikaran (identities) - hisaab ka shortcut",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gunankhandan (factorisation) me yeh identities reversed use hoti hain.",
+         "a": "Gunankhandan (factorisation) me yeh identities reversed use hoti hain."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: (a + b)^2 ke liye kya diya gaya hai?",
+         "a": "a^2 + 2ab + b^2"
         },
         {
-         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
-         "a": "(a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek square ka kshetrafal (x + 3)^2 hai. Uska parimap likho.",
+       "a": "Side = x + 3; parimap = 4(x + 3)."
+      },
+      {
+       "q": "Identity se 1.02^2 nikaalo.",
+       "a": "1.0404."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 40,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Identities yaad rakho - ganit aadha aasan ho jaata hai."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "(x + 5)^2?",
-    "options": [
-     "x^2 + 10x + 25",
-     "x^2 + 25",
-     "x^2 + 5x + 25"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "a^2 - 16 ka factor?",
-    "options": [
-     "(a+4)(a-4)",
-     "(a-16)^2",
-     "(a+8)(a-2)"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "(2x + 3)^2 me middle term?",
-    "options": [
-     "12x",
-     "6x",
-     "9x"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "99^2?",
-    "options": [
-     "9801",
-     "9901",
-     "9999"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "x^3 + 8 ka factor?",
-    "options": [
-     "(x+2)(x^2-2x+4)",
-     "(x+2)^3",
-     "(x-2)(x^2+2x+4)"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "(a + 4)^2 ka vistar likho.",
-    "a": "a^2 + 8a + 16."
-   },
-   {
-    "q": "x^2 - 25 ka gunankhand.",
-    "a": "(x + 5)(x - 5)."
-   },
-   {
-    "q": "102 x 98 nikaalo.",
-    "a": "9996."
-   },
-   {
-    "q": "27a^3 + 8 ka factor (shortcut).",
-    "a": "(3a + 2)(9a^2 - 6a + 4)."
-   }
-  ],
-  "long": [
-   {
-    "q": "Sidh karo (a + b)^2 - (a - b)^2 = 4ab.",
-    "a": "Vistar ghatane par 4ab."
-   },
-   {
-    "q": "x + 1/x = 5 ho to x^2 + 1/x^2 nikaalo.",
-    "a": "(x + 1/x)^2 = 25 -> x^2 + 1/x^2 = 23."
-   },
-   {
-    "q": "Factorise: x^2 + 7x + 12.",
-    "a": "(x + 3)(x + 4)."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek square ka kshetrafal (x + 3)^2 hai. Uska parimap likho.",
-    "a": "Side = x + 3; parimap = 4(x + 3)."
-   },
-   {
-    "q": "Identity se 1.02^2 nikaalo.",
-    "a": "1.0404."
-   }
-  ]
- }
+ ]
 }

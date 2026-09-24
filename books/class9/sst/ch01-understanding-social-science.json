@@ -15,24 +15,37 @@
    "text": "Samaj ko samajhne ka tareeka - social science kya hai?"
   },
   {
-   "type": "p",
-   "text": "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Samaj ko samajhne ka tareeka - social science kya hai? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"social science\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, ________ aur arthashastra milkar.",
+     "a": "rajnitishastra"
+    },
+    {
+     "q": "history kya hai? Apne shabdon me likho.",
+     "a": "Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai kaam-dhandha kaise chalta hai."
+    },
+    {
+     "q": "Table dekhkar batao: Itihaas ka kya padhta hai kya hai?",
+     "a": "beeti ghatnayein"
+    }
    ],
-   "answers": [
-    "Samaj ko samajhne ka tareeka - social science kya hai?",
-    "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar.",
-    "\"social science\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar."
   },
   {
    "type": "p",
@@ -45,16 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Social science ke moolya: ________, samanta, sabhi ke liye samman aur satat vikas.",
+     "a": "vividhta"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me social science ki soch purani hai - Kautilya ka Arthashastra, Charak, Aryabhatta aur Al-Biruni.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai...",
-    "Ye chaaron jude hain - jaise badalti nadi (bhoogol) se kheti (arthashastra) aur gaon ka jeevan (samaj) badalta hai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +78,6 @@
   {
    "type": "p",
    "text": "Sources: purane granth, abhilekh (inscriptions), sikke, bhawan, murtiyan, mausam ka data, aur logon ke anubhav."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Social science ke moolya: vividhta, samanta, sabhi ke liye samman aur satat vikas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"history\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Social science ke moolya: vividhta, samanta, sabhi ke liye samman aur satat vikas.",
-    "Sources: purane granth, abhilekh (inscriptions), sikke, bhawan, murtiyan, mausam ka data, aur logon ke anubhav.",
-    "\"history\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -150,29 +149,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Social science = insaan + samaj ka adhyayan."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: social science, source, history, geography, economics.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Samaj ka adhyayan?",
@@ -181,8 +163,7 @@
         "science",
         "maths"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kautilya ki pustak?",
@@ -191,8 +172,7 @@
         "Ramayan",
         "Geeta"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Bhoogol kis bare me?",
@@ -201,8 +181,7 @@
         "yuddh",
         "paisa"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Itihaas ka srot?",
@@ -211,201 +190,117 @@
         "mausam",
         "kitaab"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Samaj ko samajhne ka tareeka - social science kya hai?\nKathan II: Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur...",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan...\nKathan II: Bhoogol - shasan aur adhikar",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Bhoogol prithvi aur log hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar.\nKaaran (R): Tareeke: sawaal poochhna, srot (source) padhna, tulanatmak sochna, aur nateeja nikaalna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Tareeke: sawaal poochhna, srot (source) padhna, tulanatmak sochna, aur nateeja nikaalna.\nKaaran (R): Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Social science ke moolya: vividhta, samanta, sabhi ke liye samman aur satat vikas.\nKaaran (R): Sources: purane granth, abhilekh (inscriptions), sikke, bhawan, murtiyan, mausam ka data, aur logon ke anubhav.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Economics kya padhti hai?",
-       "a": "Kaam, paisa aur bazaar.",
-       "marks": 2
+       "a": "Kaam, paisa aur bazaar."
       },
       {
        "q": "Srot (source) kya hota hai?",
-       "a": "Purani cheez jo itihaas batati hai.",
-       "marks": 2
+       "a": "Purani cheez jo itihaas batati hai."
       }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Itihaas\" aur \"Bhoogol\" me do farak likho.",
-       "a": "Itihaas - beeti ghatnayein; Bhoogol - prithvi aur log",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Samaj ko samajhne ka tareeka - social science kya hai?",
-       "a": "Samaj ko samajhne ka tareeka - social science kya hai?",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol,...",
-       "a": "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography)...",
-       "a": "Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai...",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Social science ke 4 vishay aur unke sawaal likho.",
-       "a": "Apne shabdon me likho: Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar. Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai kaam-dhandha kaise chalta hai.",
-       "marks": 5
+       "a": "Apne shabdon me likho: Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar. Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai kaam-dhandha kaise chalta hai."
       },
       {
        "q": "Kyun social science padhna zaroori hai - 5 line.",
-       "a": "Samaj samajhne, sahi faisla lene, nagrik banne ke liye.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Samaj samajhne, sahi faisla lene, nagrik banne ke liye."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Samaj ko samajhne ka tareeka - social science kya hai? Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar. Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics)...",
-       "sub": [
+       "q": "Aadhaar paath: Understanding Social Science",
+       "passage": "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar. Social science ke moolya: vividhta, samanta, sabhi ke liye samman aur satat vikas.",
+       "parts": [
         {
-         "q": "Passage ke anusaar social science ke baare me likha hai - do line me batao.",
-         "a": "Samaj ko samajhne ka tareeka - social science kya hai?",
-         "marks": 1
+         "q": "Passage me aaye \"social science\" shabd ka arth apne shabdon me likho.",
+         "a": "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bharat me social science ki soch purani hai - Kautilya ka Arthashastra, Charak, Aryabhatta",
+         "a": "Bharat me social science ki soch purani hai - Kautilya ka Arthashastra, Charak, Aryabhatta aur Al-Biruni."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai...",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Itihaas ke liye kya diya gaya hai?",
+         "a": "beeti ghatnayein"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Social science = insaan + samaj ka adhyayan."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Samaj ka adhyayan?",
-    "options": [
-     "social science",
-     "science",
-     "maths"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kautilya ki pustak?",
-    "options": [
-     "Arthashastra",
-     "Ramayan",
-     "Geeta"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Bhoogol kis bare me?",
-    "options": [
-     "prithvi aur log",
-     "yuddh",
-     "paisa"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Itihaas ka srot?",
-    "options": [
-     "abhilekh, sikke",
-     "mausam",
-     "kitaab"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Economics kya padhti hai?",
-    "a": "Kaam, paisa aur bazaar."
-   },
-   {
-    "q": "Srot (source) kya hota hai?",
-    "a": "Purani cheez jo itihaas batati hai."
-   }
-  ],
-  "long": [
-   {
-    "q": "Social science ke 4 vishay aur unke sawaal likho.",
-    "a": "Apne shabdon me likho: Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar. Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai kaam-dhandha kaise chalta hai."
-   },
-   {
-    "q": "Kyun social science padhna zaroori hai - 5 line.",
-    "a": "Samaj samajhne, sahi faisla lene, nagrik banne ke liye."
-   }
-  ],
-  "hots": []
- }
+ ]
 }

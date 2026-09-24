@@ -19,22 +19,6 @@
    "text": "Upbhokta (consumer) ke adhikar samvidhan se."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
-   "items": [
-    "Consumer Rights and Awareness (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"upbhokta\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Consumer Rights and Awareness (GK) - padho, samjho, karo.",
-    "Upbhokta (consumer) ke adhikar samvidhan se.",
-    "\"upbhokta\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Suraksha, jaankari aur sunwai ka adhikar."
   },
@@ -43,42 +27,12 @@
    "text": "MRP, ISI mark, expiry date dekho."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Suraksha, jaankari aur sunwai ka adhikar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Suraksha, jaankari aur sunwai ka adhikar.",
-    "MRP, ISI mark, expiry date dekho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bill (rasid) lena aapka adhikar."
   },
   {
    "type": "p",
    "text": "Shikayat - consumer court aur helpline."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Bill (rasid) lena aapka adhikar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"expiry\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bill (rasid) lena aapka adhikar.",
-    "Shikayat - consumer court aur helpline.",
-    "\"expiry\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Consumer Rights and Awareness ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Consumer Rights and Awareness par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

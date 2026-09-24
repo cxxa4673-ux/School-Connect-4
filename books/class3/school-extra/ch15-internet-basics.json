@@ -19,22 +19,6 @@
    "text": "Internet se duniya bhar ki jaankari milti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
-   "items": [
-    "Internet Basics (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"internet\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Internet Basics (Computer) - padho, samjho, karo.",
-    "Internet se duniya bhar ki jaankari milti hai.",
-    "\"internet\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Browser se website kholte hain."
   },
@@ -43,42 +27,12 @@
    "text": "Search engine me sawaal likho - jawab milta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "Browser se website kholte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Browser se website kholte hain.",
-    "Search engine me sawaal likho - jawab milta hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Internet se padhai, map aur video dekhe ja sakte hain."
   },
   {
    "type": "p",
    "text": "Bado ki nigrani me internet chalao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Internet se padhai, map aur video dekhe ja sakte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"search\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Internet se padhai, map aur video dekhe ja sakte hain.",
-    "Bado ki nigrani me internet chalao.",
-    "\"search\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Internet Basics ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Internet Basics par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

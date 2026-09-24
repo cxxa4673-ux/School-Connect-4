@@ -21,18 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Mixture se saaf cheez - alag karne ke tarike! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"filtration\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ aur decantation: bhaari kan neeche baithte hain, upar ka saaf paani dhalta hai.",
+     "a": "Sedimentation"
+    },
+    {
+     "q": "distillation kya hai? Apne shabdon me likho.",
+     "a": "Condensation se paani wapas - distillation (jal-shodhan) me dono kaam hote hain."
+    },
+    {
+     "q": "Table dekhkar batao: Chhalni ka kab kya hai?",
+     "a": "alag aakar"
+    }
    ],
-   "answers": [
-    "Mixture se saaf cheez - alag karne ke tarike!",
-    "Rozana hum cheezein alag karte hain - chawal se kankar, chai se chaai-chhanni.",
-    "\"filtration\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +47,28 @@
    "text": "Sedimentation aur decantation: bhaari kan neeche baithte hain, upar ka saaf paani dhalta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Hatana (handpicking), chhalni (sieving), threshing, winnowing - anaj saaf karne ke tarike. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Hatana (handpicking), chhalni (sieving), threshing, winnowing - anaj saaf karne ke tarike.",
-    "Sedimentation aur decantation: bhaari kan neeche baithte hain, upar ka saaf paani dhalta hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Filtration: chhanni/kapde se thos alag - jaise chai chhanna."
   },
   {
-   "type": "p",
-   "text": "Evaporation: garam karke paani udao, namak bach jaata hai - namak banana."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Filtration: chhanni/kapde se thos alag - jaise chai chhanna. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"evaporation\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________: chhanni/kapde se thos alag - jaise chai chhanna.",
+     "a": "Filtration"
+    },
+    {
+     "q": "Sahi ya galat batao: Mixture ko alag karna chemistry ka pehla kaam hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Filtration: chhanni/kapde se thos alag - jaise chai chhanna.",
-    "Evaporation: garam karke paani udao, namak bach jaata hai - namak banana.",
-    "\"evaporation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Evaporation: garam karke paani udao, namak bach jaata hai - namak banana."
   },
   {
    "type": "p",
@@ -191,6 +181,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Winnowing kis liye?",
@@ -204,6 +195,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Namak-paani se namak nikaalne ka pura tarika 5 step me likho.",

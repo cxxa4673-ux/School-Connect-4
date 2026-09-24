@@ -15,46 +15,56 @@
    "text": "Roshni seedhi chalti hai - chhaya aur pratibimb bana deti hai!"
   },
   {
-   "type": "p",
-   "text": "Roshni seedhi rekha me chalti hai (rectilinear propagation) - isliye chhaya banti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Roshni seedhi chalti hai - chhaya aur pratibimb bana deti hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chhaya (shadow)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Chhaya ke prakar: ________ (umbra, bilkul kaali) aur upachhaya (penumbra, halki).",
+     "a": "sanku-chhaya"
+    },
+    {
+     "q": "aapatti kona kya hai? Apne shabdon me likho.",
+     "a": "Pratibimb (reflection) ke niyam: aapatti kona = paravartan kona; aapatti kiran, paravartan kiran aur abhilamb ek hi tal me hote hain."
+    },
+    {
+     "q": "Sahi ya galat batao: Safed roshni 7 rangon se banti hai - prism se alag dikhte hain; rainbow isi ka udaharan hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Roshni seedhi chalti hai - chhaya aur pratibimb bana deti hai!",
-    "Roshni seedhi rekha me chalti hai (rectilinear propagation) - isliye chhaya banti hai.",
-    "\"chhaya (shadow)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Roshni seedhi rekha me chalti hai (rectilinear propagation) - isliye chhaya banti hai."
   },
   {
    "type": "p",
    "text": "Chhaya ke prakar: sanku-chhaya (umbra, bilkul kaali) aur upachhaya (penumbra, halki)."
   },
   {
-   "type": "p",
-   "text": "Pratibimb (reflection) ke niyam: aapatti kona = paravartan kona; aapatti kiran, paravartan kiran aur abhilamb ek hi tal me hote hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Chhaya ke prakar: sanku-chhaya (umbra, bilkul kaali) aur upachhaya (penumbra, halki). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "lateral inversion kya hai? Apne shabdon me likho.",
+     "a": "Samtal darpan (plane mirror) me pratibimb seedha, barabar aur paschim-rasta (lateral inversion) hota hai."
+    },
+    {
+     "q": "Khaali sthaan bharo: Avatal darpan bada aur asli ________ bana sakta hai.",
+     "a": "pratibimb"
+    },
+    {
+     "q": "Sahi ya galat batao: Gol darpan: avatal (concave) - andar dhansaa hua; uttal (convex) - bahar ubhaa hua.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chhaya ke prakar: sanku-chhaya (umbra, bilkul kaali) aur upachhaya (penumbra, halki).",
-    "Pratibimb (reflection) ke niyam: aapatti kona = paravartan kona; aapatti kiran, paravartan kiran aur abhilamb ek hi tal me hote hain."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pratibimb (reflection) ke niyam: aapatti kona = paravartan kona; aapatti kiran, paravartan kiran aur abhilamb ek hi tal me hote hain."
   },
   {
    "type": "p",
@@ -63,22 +73,6 @@
   {
    "type": "p",
    "text": "Gol darpan: avatal (concave) - andar dhansaa hua; uttal (convex) - bahar ubhaa hua. Avatal darpan bada aur asli pratibimb bana sakta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Samtal darpan (plane mirror) me pratibimb seedha, barabar aur paschim-rasta (lateral... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aapatti kona\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Samtal darpan (plane mirror) me pratibimb seedha, barabar aur paschim-rasta (lateral inversion) hota hai.",
-    "Gol darpan: avatal (concave) - andar dhansaa hua; uttal (convex) - bahar ubhaa hua.",
-    "\"aapatti kona\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -153,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Umbra aur penumbra me farak batao.",
@@ -166,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek experiment likho jisme chhaya ki lambai badalti dikhe (torch aur pencil se). 5 line.",

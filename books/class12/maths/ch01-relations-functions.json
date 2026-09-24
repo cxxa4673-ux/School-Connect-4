@@ -15,24 +15,33 @@
    "text": "Relations and Functions - board pattern: formula + method + solved example."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Sambandh (relation) - do samuchay (sets) ke elements ke beech jodi."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Relations and Functions - board pattern: formula + method + solved example. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"relations and functions\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Tulyata sambandh (________ relation) - teenon gun ek saath.",
+     "a": "equivalence"
+    },
+    {
+     "q": "Sahi ya galat batao: Binary operation aur unke gun - kram-vinimay (commutative), sahayak (associative).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Relations and Functions - board pattern: formula + method + solved example.",
-    "Sambandh (relation) - do samuchay (sets) ke elements ke beech jodi.",
-    "\"relations and functions\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +52,28 @@
    "text": "Tulyata sambandh (equivalence relation) - teenon gun ek saath."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "Sambandh ke prakar: tatstha (reflexive), samasit (symmetric), sancharak (transitive). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Sambandh ke prakar: tatstha (reflexive), samasit (symmetric), sancharak (transitive).",
-    "Tulyata sambandh (equivalence relation) - teenon gun ek saath."
-   ]
-  },
-  {
    "type": "p",
    "text": "Falan (function) - har input ka ek hi output; domain, co-domain, range."
   },
   {
-   "type": "p",
-   "text": "Falan ke prakar: ek-aik (one-one), aachchhadak (onto), aik-aik aur aachchhadak."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Falan (function) - har input ka ek hi output; domain, co-domain, range. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"relations and functions\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Falan (function) - har input ka ek hi output; domain, ________, range.",
+     "a": "co-domain"
+    },
+    {
+     "q": "Sahi ya galat batao: Sanyojan ka sambandh inverse se - (fog)^-1 = g^-1 o f^-1.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Falan (function) - har input ka ek hi output; domain, co-domain, range.",
-    "Falan ke prakar: ek-aik (one-one), aachchhadak (onto), aik-aik aur aachchhadak.",
-    "\"relations and functions\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Falan ke prakar: ek-aik (one-one), aachchhadak (onto), aik-aik aur aachchhadak."
   },
   {
    "type": "p",
@@ -144,29 +139,84 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: equivalence relation aur inverse function ke sawaal - 2-3 mark me pakka."
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sambandh (relation) ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Reflexive, symmetric, transitive aur equivalence; board me \"siddh karo ki R ek equivalence sambandh hai\" sabse zyada aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sambandh ke prakar ka aankik prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "R = {(a, b) : a <= b} type ke prashn me teenon gun jaanch kar likhna; counter-example likhna mat bhoolo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Falan (function) ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "One-one (injective), onto (surjective) aur bijective; f(x1) = f(x2) likhkar x1 = x2 dikhana one-one ka tarika.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Falan ki rachna (composition)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "fog(x) = f(g(x)); fog ka domain aur range; gof aur fog aksar alag hote hain - board me poochha jaata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ulta falan (invertible function)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Falan ka ulta hoga agar f one-one aur onto ho; f^-1 nikalne ke liye y = f(x) likh kar x nikalo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Falan ke aankik prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "f: R -> R, f(x) = 2x + 3 ke liye f^-1 = (x - 3)/2; graph se bhi one-one/onto dikh sakta hai.",
+   "tag": "vistaar"
   },
   {
    "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: relations and functions.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Sambandh (relation) ke prakar, Sambandh ke prakar ka aankik prashn, Falan (function) ke prakar, Falan ki rachna (composition), Ulta falan (invertible function), Falan ke aankik prashn - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Equivalence relation me kitne gun?",
@@ -175,8 +225,7 @@
         "2",
         "1"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "f^-1 ke liye f kaisa ho?",
@@ -185,8 +234,7 @@
         "one-one",
         "onto"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "(fog)(x) = ?",
@@ -195,8 +243,7 @@
         "g(f(x))",
         "f(x)g(x)"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Binary operation ka gun?",
@@ -205,8 +252,7 @@
         "linear",
         "binary"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Range ka matlab?",
@@ -215,215 +261,137 @@
         "inputs",
         "subset"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Relations and Functions - board pattern: formula + method + solved example\nKathan II: Sambandh (relation) - do samuchay (sets) ke elements ke beech jodi",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sambandh (relation) - do samuchay (sets) ke elements ke beech jodi.\nKaaran (R): Falan ka ulta hoga agar f one-one aur onto ho; f^-1 nikalne ke liye y = f(x) likh kar x nikalo.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sambandh ke prakar: tatstha (reflexive), samasit (symmetric), sancharak (transitive).\nKaaran (R): fog(x) = f(g(x)); fog ka domain aur range; gof aur fog aksar alag hote hain - board me poochha jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Tulyata sambandh (equivalence relation) - teenon gun ek saath.\nKaaran (R): Falan (function) - har input ka ek hi output; domain, co-domain, range.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Reflexive ka matlab likho.",
-       "a": "Har element khud se juda ho.",
-       "marks": 2
+       "a": "Har element khud se juda ho."
       },
       {
        "q": "Aik-aik falan kya hai?",
-       "a": "One-one aur onto dono.",
-       "marks": 2
+       "a": "One-one aur onto dono."
       },
       {
        "q": "Domain aur range me farak.",
-       "a": "Input aur output ke samuchay.",
-       "marks": 2
+       "a": "Input aur output ke samuchay."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Reflexive\" aur \"Symmetric\" me do farak likho.",
-       "a": "Reflexive - (a,a) sabhi a ke liye; Symmetric - (a,b) to (b,a)",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Relations and Functions - board pattern: formula + method + solved...",
-       "a": "Relations and Functions - board pattern: formula + method + solved example",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Sambandh (relation) - do samuchay (sets) ke elements ke beech jodi",
-       "a": "Sambandh (relation) - do samuchay (sets) ke elements ke beech jodi",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Sambandh ke prakar: tatstha (reflexive), samasit (symmetric),...",
-       "a": "Sambandh ke prakar: tatstha (reflexive), samasit (symmetric), sancharak (transitive)",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "R = {(1,1),(2,2),(1,2),(2,1)} - kaunse gun hain?",
-       "a": "Reflexive, symmetric, transitive (equivalence).",
-       "marks": 5
+       "a": "Reflexive, symmetric, transitive (equivalence)."
       },
       {
        "q": "f(x) = 2x + 3 ka inverse nikaalo.",
-       "a": "f^-1(x) = (x - 3)/2.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "f^-1(x) = (x - 3)/2."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Relations and Functions - board pattern: formula + method + solved example Sambandh (relation) - do samuchay (sets) ke elements ke beech jodi. Sambandh ke prakar: tatstha (reflexive), samasit (symmetric), sancharak (transitive)",
-       "sub": [
+       "q": "Sanyojan ka udaharan do aur samjhao.",
+       "a": "fog aur gof dono."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Relations and Functions",
+       "passage": "Sambandh (relation) - do samuchay (sets) ke elements ke beech jodi. Sambandh ke prakar: tatstha (reflexive), samasit (symmetric), sancharak (transitive).",
+       "parts": [
         {
-         "q": "Passage ke anusaar relations and functions ke baare me likha hai - do line me batao.",
-         "a": "Relations and Functions - board pattern: formula + method + solved example",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sanyojan ka sambandh inverse se - (fog)^-1 = g^-1 o f^-1.",
+         "a": "Sanyojan ka sambandh inverse se - (fog)^-1 = g^-1 o f^-1."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Sambandh (relation) - do samuchay (sets) ke elements ke beech jodi",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: Reflexive ke liye kya diya gaya hai?",
+         "a": "(a,a) sabhi a ke liye"
         },
         {
-         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
-         "a": "Sambandh ke prakar: tatstha (reflexive), samasit (symmetric), sancharak (transitive)",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Roll number ke aadhar par ek sambandh banao - kya equivalence hai? 4 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: equivalence relation aur inverse function ke sawaal - 2-3 mark me pakka."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Equivalence relation me kitne gun?",
-    "options": [
-     "3",
-     "2",
-     "1"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "f^-1 ke liye f kaisa ho?",
-    "options": [
-     "one-one onto",
-     "one-one",
-     "onto"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "(fog)(x) = ?",
-    "options": [
-     "f(g(x))",
-     "g(f(x))",
-     "f(x)g(x)"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Binary operation ka gun?",
-    "options": [
-     "associative",
-     "linear",
-     "binary"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Range ka matlab?",
-    "options": [
-     "output values",
-     "inputs",
-     "subset"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Reflexive ka matlab likho.",
-    "a": "Har element khud se juda ho."
-   },
-   {
-    "q": "Aik-aik falan kya hai?",
-    "a": "One-one aur onto dono."
-   },
-   {
-    "q": "Domain aur range me farak.",
-    "a": "Input aur output ke samuchay."
-   }
-  ],
-  "long": [
-   {
-    "q": "R = {(1,1),(2,2),(1,2),(2,1)} - kaunse gun hain?",
-    "a": "Reflexive, symmetric, transitive (equivalence)."
-   },
-   {
-    "q": "f(x) = 2x + 3 ka inverse nikaalo.",
-    "a": "f^-1(x) = (x - 3)/2."
-   },
-   {
-    "q": "Sanyojan ka udaharan do aur samjhao.",
-    "a": "fog aur gof dono."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Roll number ke aadhar par ek sambandh banao - kya equivalence hai? 4 line.",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   }
-  ]
- }
+ ]
 }

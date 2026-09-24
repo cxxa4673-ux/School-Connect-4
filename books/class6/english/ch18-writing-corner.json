@@ -21,16 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Grammar and Writing Practice Likhna seekho - patra, diary aur kahani. - ise apne shabdon me samjhao.",
-    "\"letter\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Letter (patra) ke bhaag: sender ka address, date, ________ (Dear...), body, closing (Yours sincerely) aur naam.",
+     "a": "salutation"
+    },
+    {
+     "q": "Table dekhkar batao: Letter ka khaas baat kya hai?",
+     "a": "address, date, salutation, body, closing"
+    },
+    {
+     "q": "Sahi ya galat batao: Mistakes se darna nahi - dobara likhne se hi sudharta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Grammar and Writing Practice Likhna seekho - patra, diary aur kahani.",
-    "\"letter\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +47,28 @@
    "text": "Anopcharik patra (dost ko) aur aupcharik patra (principal/adhikari ko) me farak hota hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.2",
-   "items": [
-    "Letter (patra) ke bhaag: sender ka address, date, salutation (Dear...), body, closing... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Letter (patra) ke bhaag: sender ka address, date, salutation (Dear...), body, closing (Yours sincerely) aur naam.",
-    "Anopcharik patra (dost ko) aur aupcharik patra (principal/adhikari ko) me farak hota hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Diary writing: apne din ki baat, time aur bhav ke saath likhna - yeh aadat soch ko saaf karti hai."
   },
   {
-   "type": "p",
-   "text": "Story writing: shuruaat, ghatna, charam (climax) aur ant - inhe sahi kram me likho."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Diary writing: apne din ki baat, time aur bhav ke saath likhna - yeh aadat soch ko saaf... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"notice\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ patra (dost ko) aur aupcharik patra (principal/adhikari ko) me farak hota hai.",
+     "a": "Anopcharik"
+    },
+    {
+     "q": "Sahi ya galat batao: Achha likhne ka raaz: roz 5 line likho, naye shabd use karo, aur padh kar sudhaaro.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Diary writing: apne din ki baat, time aur bhav ke saath likhna - yeh aadat soch ko saaf karti hai.",
-    "Story writing: shuruaat, ghatna, charam (climax) aur ant - inhe sahi kram me likho.",
-    "\"notice\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Story writing: shuruaat, ghatna, charam (climax) aur ant - inhe sahi kram me likho."
   },
   {
    "type": "p",
@@ -188,6 +180,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Aupcharik patra kisko likhte hain?",
@@ -201,6 +194,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Principal ko patra likho - \"annual day me bhag lene ki anumati\" (8 line).",

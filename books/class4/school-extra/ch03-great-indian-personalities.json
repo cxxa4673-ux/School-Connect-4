@@ -19,22 +19,6 @@
    "text": "Mahatma Gandhi - ahimsa aur swatantrata."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Great Indian Personalities (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gandhi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Great Indian Personalities (GK) - padho, samjho, karo.",
-    "Mahatma Gandhi - ahimsa aur swatantrata.",
-    "\"gandhi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bhagat Singh - sahas aur balidan."
   },
@@ -43,40 +27,12 @@
    "text": "Dr. A.P.J. Abdul Kalam - missile man aur rashtrapati."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Bhagat Singh - sahas aur balidan. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Bhagat Singh - sahas aur balidan.",
-    "Abdul Kalam - missile man aur rashtrapati."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kalpana Chawla - astronaut."
   },
   {
    "type": "p",
    "text": "Unke jeevan se prerna (inspiration) lo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Unke jeevan se prerna (inspiration) lo. - ise apne shabdon me samjhao.",
-    "\"kalam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Unke jeevan se prerna (inspiration) lo.",
-    "\"kalam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -161,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Great Indian Personalities ke bare me ek line likho.",
@@ -174,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Great Indian Personalities par 5 line likho - kya, kaise aur kyun.",
@@ -187,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

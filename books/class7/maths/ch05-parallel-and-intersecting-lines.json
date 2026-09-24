@@ -11,6 +11,26 @@
  "chapterTitle": "Parallel and Intersecting Lines",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do lakeerein jab kabhi nahi milti to wo ________ hoti hain (jaise rail ki patriyan).",
+     "a": "parallel"
+    },
+    {
+     "q": "parallel kya hai? Apne shabdon me likho.",
+     "a": "Transversal ek lakeer hai jo do parallel lakeeron ko kaatti hai."
+    },
+    {
+     "q": "Table dekhkar batao: Sangat kone (corresponding) ka rishta kya hai?",
+     "a": "barabar"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Rekhaon ke rishte - parallel, intersecting aur transversal!"
   },
@@ -21,18 +41,14 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Rekhaon ke rishte - parallel, intersecting aur transversal! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"parallel\" ka arth likho aur ek udaharan do."
+    {
+     "q": "sangat kone kya hai? Apne shabdon me likho.",
+     "a": "Aise kone: sangat kone (corresponding angles - barabar), ekantarik (alternate - barabar), aur andar ke kone (co-interior) ka jod 180° hota hai."
+    }
    ],
-   "answers": [
-    "Rekhaon ke rishte - parallel, intersecting aur transversal!",
-    "Do lakeerein jab kabhi nahi milti to wo parallel hoti hain (jaise rail ki patriyan).",
-    "\"parallel\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,20 +59,6 @@
    "text": "Transversal ek lakeer hai jo do parallel lakeeron ko kaatti hai. Isse 8 kone bante hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Jab wo ek bindu par milti hain to intersecting hoti hain; 90° par milein to perpendicular. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Jab wo ek bindu par milti hain to intersecting hoti hain; 90° par milein to perpendicular.",
-    "Transversal ek lakeer hai jo do parallel lakeeron ko kaatti hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Aise kone: sangat kone (corresponding angles - barabar), ekantarik (alternate - barabar), aur andar ke kone (co-interior) ka jod 180° hota hai."
   },
@@ -64,20 +66,6 @@
    "type": "diagram",
    "name": "shapes_board",
    "caption": "Parallel lines, transversal aur unke kone."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Aise kone: sangat kone (corresponding angles - barabar), ekantarik (alternate - barabar),... - ise apne shabdon me samjhao.",
-    "\"transversal\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Aise kone: sangat kone (corresponding angles - barabar), ekantarik (alternate - barabar), aur andar ke kone (co-interior) ka jod 180° hota hai.",
-    "\"transversal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -168,6 +156,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Perpendicular lines me kona kitna hota hai?",
@@ -181,6 +170,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kagaz par parallel lines banao, transversal kheecho aur 4 barabar kone pairs ko rang do.",

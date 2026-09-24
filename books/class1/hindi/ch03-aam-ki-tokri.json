@@ -15,10 +15,6 @@
    "text": "Aam ki Tokri (Kahani) - kahani | padho, samjho aur khush ho jao."
   },
   {
-   "type": "p",
-   "text": "Tokri (basket) me aam bhare jaate hain."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/an-monkey.jpg",
    "caption": "Bandar aur gilhari - ped par mazedaar khel.",
@@ -27,22 +23,38 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Aam ki Tokri (Kahani) - kahani | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tokri\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Vishay: ginti, ________ aur khushi.",
+     "a": "baantna"
+    },
+    {
+     "q": "Sahi ya galat batao: Fal (fruit) baant kar khane me aanand.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Aam ki Tokri (Kahani) - kahani | padho, samjho aur khush ho jao.",
-    "Tokri (basket) me aam bhare jaate hain.",
-    "\"tokri\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Tokri (basket) me aam bhare jaate hain."
   },
   {
    "type": "p",
    "text": "Tokri me kitne aam? Ginti (counting) seekho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Tokri (basket) me aam bhare jaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -51,18 +63,6 @@
   {
    "type": "p",
    "text": "Fal (fruit) baant kar khane me aanand."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Fal (fruit) baant kar khane me aanand. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Fal (fruit) baant kar khane me aanand."
-   ]
   },
   {
    "type": "p",
@@ -91,22 +91,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Vishay: ginti, baantna aur khushi. - ise apne shabdon me samjhao.",
-    "\"Baantna\" kya hota hai?",
-    "\"ginti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Vishay: ginti, baantna aur khushi.",
-    "share",
-    "\"ginti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -163,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -176,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -189,6 +175,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

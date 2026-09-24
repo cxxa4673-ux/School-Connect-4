@@ -15,24 +15,28 @@
    "text": "Bishan ki Dileri (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Bishan ek sahasik (brave) ladka - dileri (courage) dikhata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bishan ki Dileri (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bishan\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kisi ki jaan ________ ke liye aage aata hai.",
+     "a": "bachane"
+    },
+    {
+     "q": "dileri kya hai? Apne shabdon me likho.",
+     "a": "Bishan ek sahasik (brave) ladka - dileri (courage) dikhata hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka bhav: dileri aur seva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bishan ki Dileri (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
-    "Bishan ek sahasik (brave) ladka - dileri (courage) dikhata hai.",
-    "\"bishan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bishan ek sahasik (brave) ladka - dileri (courage) dikhata hai."
   },
   {
    "type": "p",
@@ -45,14 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kisi ki jaan bachane ke liye aage aata hai. - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Bina soch na vichar ________ theek nahi - soch samajh kar.",
+     "a": "kood-padna"
+    },
+    {
+     "q": "Sahi ya galat batao: Aapda (disaster) me madad karna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kisi ki jaan bachane ke liye aage aata hai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,22 +69,6 @@
   {
    "type": "p",
    "text": "Sahasik kaam ka samman hota hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Bina soch na vichar kood-padna theek nahi - soch samajh kar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aapda\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bina soch na vichar kood-padna theek nahi - soch samajh kar.",
-    "Sahasik kaam ka samman hota hai.",
-    "\"aapda\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -176,6 +168,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sahasik kaam ka udaharan likho.",
@@ -189,6 +182,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bishan ki dileri ka varnan 5 line me likho.",
@@ -202,6 +196,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek din kisi ki madad ka mauka chuno aur likho.",

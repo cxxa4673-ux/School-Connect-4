@@ -11,28 +11,44 @@
  "chapterTitle": "Area and its Boundary",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kisi shape ke chaaron taraf ka ghera uski ________ kehlati hai.",
+     "a": "perimeter"
+    },
+    {
+     "q": "Table dekhkar batao: 5 m x 3 m ka area kya hai?",
+     "a": "15 sq m"
+    },
+    {
+     "q": "Sahi ya galat batao: Rectangle ki perimeter = 2 x (lambai + chaurai).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Khet ka ghera kitna lamba aur andar kitni jagah - dono alag sawaal!"
   },
   {
-   "type": "p",
-   "text": "Kisi shape ke chaaron taraf ka ghera uski perimeter kehlati hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Khet ka ghera kitna lamba aur andar kitni jagah - dono alag sawaal! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"perimeter\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Uske andar jitni jagah ghere hue hai, wo uski area ________ hai.",
+     "a": "kehlati"
+    }
    ],
-   "answers": [
-    "Khet ka ghera kitna lamba aur andar kitni jagah - dono alag sawaal!",
-    "Kisi shape ke chaaron taraf ka ghera uski perimeter kehlati hai.",
-    "\"perimeter\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kisi shape ke chaaron taraf ka ghera uski perimeter kehlati hai."
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Rectangle ki perimeter = 2 x (lambai + chaurai). Area = lambai x chaurai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Uske andar jitni jagah ghere hue hai, wo uski area kehlati hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Uske andar jitni jagah ghere hue hai, wo uski area kehlati hai.",
-    "Rectangle ki perimeter = 2 x (lambai + chaurai)."
-   ]
   },
   {
    "type": "table",
@@ -93,20 +95,6 @@
     "Perimeter aur area ka farak batao.",
     "5 m x 4 m khet ka area kitna?",
     "Ek hi area ke do alag rectangle ban sakte hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "\"10 m x 2 m\" kya hota hai?",
-    "\"ghera (boundary)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "20 sq m",
-    "\"ghera (boundary)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -164,6 +152,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "6 m x 6 m square ka area aur perimeter?",
@@ -177,6 +166,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek khet 20 m x 10 m hai. Chaaron taraf taar lagane me kitna metre lagega? Area bhi batao.",

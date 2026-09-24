@@ -27,18 +27,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Socho agar chidiya bol sake to kya kahegi? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"robin\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Think,\" said the ________, \"think,\" said the jay,",
+     "a": "robin"
+    },
+    {
+     "q": "Table dekhkar batao: robin ka sound kya hai?",
+     "a": "cheer-cheer"
+    },
+    {
+     "q": "Sahi ya galat batao: If I were a bird, I would sing all day",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Socho agar chidiya bol sake to kya kahegi?",
-    "\"Think,\" said the robin, \"think,\" said the jay,",
-    "\"robin\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -49,38 +53,28 @@
    "text": "\"How do you do? How do you do?\""
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "sitting in the garden and talking away. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "sitting in the garden and talking away."
-   ]
-  },
-  {
    "type": "p",
    "text": "\"Very well, thank you, and how are you?\""
   },
   {
-   "type": "p",
-   "text": "We people cry, we people fight -"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "\"Very well, thank you, and how are you?\" We people cry, we people fight - - ise apne shabdon me samjhao.",
-    "\"chirp\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ in the garden and talking away.",
+     "a": "sitting"
+    },
+    {
+     "q": "Sahi ya galat batao: but birds just chirp from morn to night.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "\"Very well, thank you, and how are you?\" We people cry, we people fight -",
-    "\"chirp\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "We people cry, we people fight -"
   },
   {
    "type": "p",
@@ -188,6 +182,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What do people do, according to the poem?",
@@ -201,6 +196,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two good things you can learn from birds.",

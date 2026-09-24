@@ -19,22 +19,6 @@
    "text": "Ghadi me chhoti sui ghanta aur lambi sui minute batati hai. 1 ghante me 60 minute, 1 minute me 60 second hote hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
-   "items": [
-    "Subah 7 baje uthte hain, raat 9 baje sote hain - poora din time ka hisaab! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ghanta (hour)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Subah 7 baje uthte hain, raat 9 baje sote hain - poora din time ka hisaab!",
-    "Ghadi me chhoti sui ghanta aur lambi sui minute batati hai.",
-    "\"ghanta (hour)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "clock",
    "time": "7:00",
    "caption": "Subah 7 baje - school ke liye taiyaar hone ka samay."
@@ -79,18 +63,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "\"School\" kya hota hai?"
-   ],
-   "answers": [
-    "8:00 se 2:00"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Tum kitne baje uthte ho?",
@@ -103,22 +75,6 @@
    "kind": "activity",
    "title": "Mera time table",
    "text": "Ek din ka time table banao - uthne se sone tak. Har kaam ke saamne samay likho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Ek din ka time table banao - uthne se sone tak. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"second\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek din ka time table banao - uthne se sone tak.",
-    "Har kaam ke saamne samay likho.",
-    "\"second\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -170,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "2 ghante me kitne minute honge?",
@@ -183,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar tum 8 baje school jaate ho aur 2 baje ghar aate ho, to school me kitne ghante rehte ho?",
@@ -192,6 +150,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek kaam me 45 minute lagte hain. Do kaam me kitne minute?",

@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Samundar ki lehron ki awaaz suno - jaise koi gaana ga raha ho! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"shell\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: I found a ________ on the sandy shore,",
+     "a": "shell"
+    },
+    {
+     "q": "Sahi ya galat batao: the sea is singing, soft and clear.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Samundar ki lehron ki awaaz suno - jaise koi gaana ga raha ho!",
-    "I found a shell on the sandy shore,",
-    "\"shell\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,40 +43,28 @@
    "text": "\"Come,\" said the shell, \"come and see"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "and heard the sea sing more and more. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "and heard the sea sing more and more.",
-    "\"Come,\" said the shell, \"come and see"
-   ]
-  },
-  {
    "type": "p",
    "text": "the boats that dance on the deep blue sea.\""
   },
   {
-   "type": "p",
-   "text": "The waves roll in, the waves roll out,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "the boats that dance on the deep blue sea.\" The waves roll in, the waves roll out, - ise apne shabdon me samjhao.",
-    "\"wave (leher)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: and ________ the sea sing more and more.",
+     "a": "heard"
+    },
+    {
+     "q": "Sahi ya galat batao: I put the shell close to my ear -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "the boats that dance on the deep blue sea.\" The waves roll in, the waves roll out,",
-    "\"wave (leher)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The waves roll in, the waves roll out,"
   },
   {
    "type": "p",
@@ -155,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What dances on the sea?",
@@ -168,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three things you can see at a sea beach.",

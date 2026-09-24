@@ -19,22 +19,6 @@
    "text": "Sahi mudra (posture) me baithe - kamar seedhi."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
-   "items": [
-    "Typing Practice (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"typing\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Typing Practice (Computer) - padho, samjho, karo.",
-    "Sahi mudra (posture) me baithe - kamar seedhi.",
-    "\"typing\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Dono haath home row par rakho."
   },
@@ -43,38 +27,12 @@
    "text": "Bina dekhe type karne ki koshish karo."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Bina dekhe type karne ki koshish karo. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Bina dekhe type karne ki koshish karo."
-   ]
-  },
-  {
    "type": "p",
    "text": "Roz 10 minute abhyas karo."
   },
   {
    "type": "p",
    "text": "Galti se darna nahi - dheere-dheere tez hoga."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Galti se darna nahi - dheere-dheere tez hoga. - ise apne shabdon me samjhao.",
-    "\"home row\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Galti se darna nahi - dheere-dheere tez hoga.",
-    "\"home row\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Typing Practice ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Typing Practice par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

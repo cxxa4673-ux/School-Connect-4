@@ -11,28 +11,48 @@
  "chapterTitle": "Arithmetic Expressions",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Arithmetic ________ me kaee sankriyayein (operations) hoti hain.",
+     "a": "expression"
+    },
+    {
+     "q": "Table dekhkar batao: 2 + 3 x 4 ka sahi jawaab kya hai?",
+     "a": "14"
+    },
+    {
+     "q": "Sahi ya galat batao: Bina kram ke jawaab galat aa jaata hai: 2 + 3 x 4 = 14, na ki 20.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Jod, ghatav, guna, bhaag - BODMAS ka niyam!"
   },
   {
-   "type": "p",
-   "text": "Arithmetic expression me kaee sankriyayein (operations) hoti hain. Unhe sahi kram me karna zaroori hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Jod, ghatav, guna, bhaag - BODMAS ka niyam! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"expression\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Unhe sahi kram me karna ________ hai.",
+     "a": "zaroori"
+    },
+    {
+     "q": "Sahi ya galat batao: BODMAS: Bracket, Of, Division, Multiplication, Addition, Subtraction.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Jod, ghatav, guna, bhaag - BODMAS ka niyam!",
-    "Arithmetic expression me kaee sankriyayein (operations) hoti hain.",
-    "\"expression\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Arithmetic expression me kaee sankriyayein (operations) hoti hain. Unhe sahi kram me karna zaroori hai."
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Bina kram ke jawaab galat aa jaata hai: 2 + 3 x 4 = 14, na ki 20."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "BODMAS: Bracket, Of, Division, Multiplication, Addition, Subtraction. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "BODMAS: Bracket, Of, Division, Multiplication, Addition, Subtraction.",
-    "Bina kram ke jawaab galat aa jaata hai: 2 + 3 x 4 = 14, na ki 20."
-   ]
   },
   {
    "type": "table",
@@ -93,20 +99,6 @@
     "BODMAS ka poora naam kya hai?",
     "Bracket ka kya kaam hai?",
     "10 - 2 x 3 kitna hoga?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "\"20 - 3 x 4\" kya hota hai?",
-    "\"bracket\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "8",
-    "\"bracket\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -164,6 +156,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "BODMAS ke saare kadam likho.",
@@ -177,6 +170,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne 3 expressions banao jinka jawaab 18 aaye - alag-alag sankriyayein use karo.",

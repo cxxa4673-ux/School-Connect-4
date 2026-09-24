@@ -21,16 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sainikon ke liye ek geet jaisa patra! - ise apne shabdon me samjhao.",
-    "\"soldier\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: who ________ the hills and hold the bay,",
+     "a": "guard"
+    },
+    {
+     "q": "Sahi ya galat batao: you bought that peace, you did not lease.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sainikon ke liye ek geet jaisa patra!",
-    "\"soldier\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,40 +43,28 @@
    "text": "the wind is cold, the night is long,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "who guard the hills and hold the bay, the wind is cold, the night is long, - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "who guard the hills and hold the bay, the wind is cold, the night is long,"
-   ]
-  },
-  {
    "type": "p",
    "text": "yet you stand steady, brave and strong."
   },
   {
-   "type": "p",
-   "text": "We sit at home and sleep in peace -"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "yet you stand steady, brave and strong. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gratitude\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: the wind is cold, the ________ is long,",
+     "a": "night"
+    },
+    {
+     "q": "Sahi ya galat batao: We sit at home and sleep in peace -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "yet you stand steady, brave and strong.",
-    "We sit at home and sleep in peace -",
-    "\"gratitude\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "We sit at home and sleep in peace -"
   },
   {
    "type": "p",
@@ -161,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Where do soldiers stand guard?",
@@ -174,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines about a soldier or officer you have met or read about.",

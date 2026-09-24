@@ -15,10 +15,6 @@
    "text": "Bandar Gaya Khet Me Bhaag (Kavita) - kavita | padho, samjho aur khush ho jao."
   },
   {
-   "type": "p",
-   "text": "Bandar khet (field) me bhaagta hai."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/an-monkey.jpg",
    "caption": "Bandar aur gilhari - ped par mazedaar khel.",
@@ -27,38 +23,42 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bandar Gaya Khet Me Bhaag (Kavita) - kavita | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"khet\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Bandar ________ (field) me bhaagta hai.",
+     "a": "khet"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: kheti, mehnat aur hasya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bandar Gaya Khet Me Bhaag (Kavita) - kavita | padho, samjho aur khush ho jao.",
-    "Bandar khet (field) me bhaagta hai.",
-    "\"khet\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bandar khet (field) me bhaagta hai."
   },
   {
    "type": "p",
    "text": "Khet me sabziyan aur fasal."
   },
   {
-   "type": "p",
-   "text": "Kisan (farmer) ka kaam aur mehnat."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kisan (farmer) ka kaam aur mehnat. - ise apne shabdon me samjhao."
+    {
+     "q": "Sahi ya galat batao: Bandar ki shararat (mischief) - hasya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kisan (farmer) ka kaam aur mehnat."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kisan (farmer) ka kaam aur mehnat."
   },
   {
    "type": "p",
@@ -67,22 +67,6 @@
   {
    "type": "p",
    "text": "Vishay: kheti, mehnat aur hasya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Bandar ki shararat (mischief) - hasya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kisan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bandar ki shararat (mischief) - hasya.",
-    "Vishay: kheti, mehnat aur hasya.",
-    "\"kisan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -176,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -189,6 +175,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

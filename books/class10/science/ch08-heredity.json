@@ -15,24 +15,37 @@
    "text": "Mendel ke matar se DNA tak - gun kaise milte hain."
   },
   {
-   "type": "p",
-   "text": "Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 2 - World of Living: 25 marks ka bhaag",
+   "marks": "1-2 sawaal: 1 MCQ/AR + ek 3-ank ka genetic cross ka sawaal",
+   "asked": "Mendel ke niyam, monohybrid/dihybrid cross ka Punnett square, dominant-recessive, sex determination, acquired vs inherited traits",
+   "tip": "Punnett square ke bina uttar adhoora maana jaata hai - hamesha table banao aur phenotypic ratio likho.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Mendel ke matar se DNA tak - gun kaise milte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"DNA\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through.",
+     "a": "Anuvanshikta"
+    },
+    {
+     "q": "gene kya hai? Apne shabdon me likho.",
+     "a": "DNA (deoxyribonucleic acid) gene banata hai; gene ek gun ka nirdesh deta hai."
+    },
+    {
+     "q": "Table dekhkar batao: Monohybrid (TT x tt) ka f1 kya hai?",
+     "a": "Sab Tt (lambe)"
+    }
    ],
-   "answers": [
-    "Mendel ke matar se DNA tak - gun kaise milte hain.",
-    "Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through.",
-    "\"DNA\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through."
   },
   {
    "type": "p",
@@ -45,16 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "DNA (deoxyribonucleic acid) gene banata hai; gene ek gun ka nirdesh deta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Mendel ne matar ke paudhe par kaam kiya - ________ (ek gun) aur dihybrid (do gun) prayog.",
+     "a": "monohybrid"
+    },
+    {
+     "q": "Sahi ya galat batao: Ling nirdharan (sex determination): manav me XX = ladki, XY = ladka; pita ka chromosome sanyog hi santaan ka ling banata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "DNA (deoxyribonucleic acid) gene banata hai; gene ek gun ka nirdesh deta hai.",
-    "Mendel ne matar ke paudhe par kaam kiya - monohybrid (ek gun) aur dihybrid (do gun) prayog."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +78,6 @@
   {
    "type": "p",
    "text": "Dihybrid cross me F2 ka anupat 9:3:3:1 hota hai - gun alag-alag milte hain (independent assortment)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Mendel ke niyam: prabhavita (dominant) gun pehli santaan (F1) me dikhta hai; pashchat... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dominant\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mendel ke niyam: prabhavita (dominant) gun pehli santaan (F1) me dikhta hai; pashchat (recessive) gun F2 me 3:1 me wapas aata hai.",
-    "Dihybrid cross me F2 ka anupat 9:3:3:1 hota hai - gun alag-alag milte hain (independent assortment).",
-    "\"dominant\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -145,29 +144,118 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: Punnett square banane ki aadat daalo - 3 mark yahin se aate hain."
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Gametes ki sankhya galat likhna - Tt se do gamete (T aur t) bante hain, aadhe-aadhe.",
+    "Monohybrid aur dihybrid ka ratio mila dena: mono 3:1 (phenotypic), dihybrid 9:3:3:1.",
+    "Galati: \"chhota paudha F1 me nahi dikha, isliye gaya ho gaya\" - recessive gun sirf chhupa hota hai.",
+    "Acquired trait ko inherited batana (jaise weight, warna - ye lifetime me badalte hain isliye santan me nahi jaate).",
+    "Sex determination me XX (female) aur XY (male) ulta likh dena; ladka/ladki ka faisla pita ke sperm (X ya Y) se hota hai."
+   ],
+   "tag": "board-extra"
   },
   {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
    "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: DNA, gene, dominant, recessive, phenotype.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
+    "Monohybrid: TT x tt -> F1 sab Tt; F2 = 3 lamba : 1 chhota (1 TT : 2 Tt : 1 tt)",
+    "Dihybrid: RRYY x rryy -> F1 sab RrYy; F2 = 9:3:3:1",
+    "Genotype vs phenotype: Tt = hetero (phenotype lamba), tt = homo recessive",
+    "Test cross: Tt x tt -> 1 lamba : 1 chhota (1:1)",
+    "Sex: mother XX, father XY -> 50% ladka, 50% ladki",
+    "Mendel ke niyam: dominance ka niyam, segregation ka niyam, independent assortment"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Variation",
+     "same prajati me antar - sexual reproduction se"
+    ],
+    [
+     "Acquired trait",
+     "lifetime me mila - santan me nahi (weight, khoon)"
+    ],
+    [
+     "Inherited trait",
+     "DNA me - santan me jaata hai (aankh ka rang)"
+    ],
+    [
+     "Dominant",
+     "jo dikhta hai - T (lamba)"
+    ],
+    [
+     "Recessive",
+     "jo chhup jaata hai - t (chhota)"
+    ],
+    [
+     "F1",
+     "pehli peedhi - sab hybrid (Tt)"
+    ],
+    [
+     "F2",
+     "F1 x F1 se - 3:1 (phenotypic), 1:2:1 (genotypic)"
+    ],
+    [
+     "Punnett square",
+     "gametes ko table me rakhna"
+    ],
+    [
+     "Mendel",
+     "matar ke paudhon par 7 saal ka prayog"
+    ],
+    [
+     "Dihybrid ratio",
+     "9:3:3:1 (free combinations)"
+    ],
+    [
+     "Sex determination",
+     "XX maa, XY pita; pita ka sperm ladka/ladki tay karta hai"
+    ],
+    [
+     "Genetic drift",
+     "chhoti aabadi me random badlav (selection se nahi)"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "TT (lamba) x tt (chhota) ka cross karo: (a) F1 ka genotype (b) F2 ka ratio",
+     "a": "(a) Sab Tt (lamba). (b) F2 me 3 lamba : 1 chhota, genotype 1 TT : 2 Tt : 1 tt.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Kya acquired trait santan me jaate hain? (b) Kaaran likho.",
+     "a": "(a) Nahi. (b) Ye sharir ki cells/vartav me hote hain, DNA me nahi - isliye gametes se aage nahi jaate (jaise jaise muscular body ya weight kam karna).",
+     "marks": 2
+    },
+    {
+     "q": "Punnett square banakar batao ki RrYy x RrYy se kaun se ratio milte hain.",
+     "a": "9 (round-yellow) : 3 (round-green) : 3 (wrinkled-yellow) : 1 (wrinkled-green).",
+     "marks": 3
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Mendel ne kis paudhe par kaam kiya?",
@@ -176,8 +264,7 @@
         "gehoon",
         "chawal"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Dihybrid ka F2 anupat?",
@@ -186,8 +273,7 @@
         "3:1",
         "1:1"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Ladke ka chromosome?",
@@ -196,8 +282,7 @@
         "XX",
         "YY"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Tt kya dikhata hai?",
@@ -206,8 +291,7 @@
         "homozygous",
         "gene nahi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "DNA ka pura naam?",
@@ -216,219 +300,145 @@
         "dinucleic acid",
         "ribonucleic acid"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Mendel ke matar se DNA tak - gun kaise milte hain\nKathan II: Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Monohybrid cross ka F1 anupat likho.",
-       "a": "Sab heterozygous (Tt).",
-       "marks": 2
+       "q": "Abhikathan (A): Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through.\nKaaran (R): Dihybrid cross me F2 ka anupat 9:3:3:1 hota hai - gun alag-alag milte hain (independent assortment).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
+       "q": "Abhikathan (A): Mendel ne matar ke paudhe par kaam kiya - monohybrid (ek gun) aur dihybrid (do gun) prayog.\nKaaran (R): Ling nirdharan (sex determination): manav me XX = ladki, XY = ladka; pita ka chromosome sanyog hi santaan ka ling banata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): DNA (deoxyribonucleic acid) gene banata hai; gene ek gun ka nirdesh deta hai.\nKaaran (R): Mendel ne matar ke paudhe par kaam kiya - monohybrid (ek gun) aur dihybrid (do gun) prayog.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
        "q": "Gene kya karta hai?",
-       "a": "Ek gun ka nirdesh deta hai.",
-       "marks": 2
+       "a": "Ek gun ka nirdesh deta hai."
       },
       {
        "q": "Phenotype aur genotype me farak likho.",
-       "a": "Phenotype dikhta hai; genotype akshar me likha jaata hai.",
-       "marks": 2
+       "a": "Phenotype dikhta hai; genotype akshar me likha jaata hai."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "\"Monohybrid (TT x tt)\" aur \"Dihybrid\" me do farak likho.",
-       "a": "Monohybrid (TT x tt) - Sab Tt (lambe); Dihybrid - Sab TtRr",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Mendel ke matar se DNA tak - gun kaise milte hain",
-       "a": "Mendel ke matar se DNA tak - gun kaise milte hain",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me...",
-       "a": "Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: DNA (deoxyribonucleic acid) gene banata hai; gene ek gun ka nirdesh...",
-       "a": "DNA (deoxyribonucleic acid) gene banata hai; gene ek gun ka nirdesh deta hai",
-       "marks": 3
+       "q": "Monohybrid cross ka F1 anupat likho.",
+       "a": "Sab heterozygous (Tt)."
       }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
+     ]
     },
     {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Monohybrid cross ka punnett square banao - TT x tt se F2 tak.",
-       "a": "F1 sab Tt; F1 x F1 me TT, Tt, Tt, tt -> 3 lambe : 1 chhota.",
-       "marks": 5
+       "a": "F1 sab Tt; F1 x F1 me TT, Tt, Tt, tt -> 3 lambe : 1 chhota."
       },
       {
        "q": "Mendel ke 2 niyam likho aur samjhao.",
-       "a": "Dominance (F1 me dominant dikhta hai) aur segregation (alleles alag hote hain).",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Dominance (F1 me dominant dikhta hai) aur segregation (alleles alag hote hain)."
+      },
+      {
+       "q": "Ling nirdharan kaise hota hai - 5 line likho.",
+       "a": "Maa XX, pita XY; pita ka X ya Y sperm hi santaan ka ling tay karta hai."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Mendel ke matar se DNA tak - gun kaise milte hain Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through. DNA (deoxyribonucleic acid) gene banata hai; gene ek gun ka nirdesh deta hai",
-       "sub": [
+       "q": "Aadhaar paath: Heredity",
+       "passage": "Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through. DNA (deoxyribonucleic acid) gene banata hai; gene ek gun ka nirdesh deta hai.",
+       "parts": [
         {
-         "q": "Passage ke anusaar DNA ke baare me likha hai - do line me batao.",
-         "a": "Mendel ke matar se DNA tak - gun kaise milte hain",
-         "marks": 1
+         "q": "Passage me aaye \"DNA\" shabd ka arth apne shabdon me likho.",
+         "a": "Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Ling nirdharan (sex determination): manav me XX = ladki, XY = ladka; pita ka chromosome sa",
+         "a": "Ling nirdharan (sex determination): manav me XX = ladki, XY = ladka; pita ka chromosome sanyog hi santaan ka ling banata hai."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "DNA (deoxyribonucleic acid) gene banata hai; gene ek gun ka nirdesh deta hai",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Monohybrid (TT x tt) ke liye kya diya gaya hai?",
+         "a": "Sab Tt (lambe)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek parivar me maa-baap dono ki aankhen kaali hain, par beta ki neeli. Kaise sambhav hai? 4 line likho.",
+       "a": "Dono maa-baap recessive allele ke carrier (kaale - neeli) ho sakte hain, isliye neeli aankh aa gayi."
+      },
+      {
+       "q": "Kyun Mendel ke matar ke results itne saaf the? 3 line likho.",
+       "a": "Matar me gun saaf-saaf alag dikhte hain aur self-pollination aasan hai."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Punnett square banane ki aadat daalo - 3 mark yahin se aate hain."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Mendel ne kis paudhe par kaam kiya?",
-    "options": [
-     "matar",
-     "gehoon",
-     "chawal"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Dihybrid ka F2 anupat?",
-    "options": [
-     "9:3:3:1",
-     "3:1",
-     "1:1"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Ladke ka chromosome?",
-    "options": [
-     "XY",
-     "XX",
-     "YY"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Tt kya dikhata hai?",
-    "options": [
-     "heterozygous",
-     "homozygous",
-     "gene nahi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "DNA ka pura naam?",
-    "options": [
-     "deoxyribonucleic acid",
-     "dinucleic acid",
-     "ribonucleic acid"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Monohybrid cross ka F1 anupat likho.",
-    "a": "Sab heterozygous (Tt)."
-   },
-   {
-    "q": "Gene kya karta hai?",
-    "a": "Ek gun ka nirdesh deta hai."
-   },
-   {
-    "q": "Phenotype aur genotype me farak likho.",
-    "a": "Phenotype dikhta hai; genotype akshar me likha jaata hai."
-   }
-  ],
-  "long": [
-   {
-    "q": "Monohybrid cross ka punnett square banao - TT x tt se F2 tak.",
-    "a": "F1 sab Tt; F1 x F1 me TT, Tt, Tt, tt -> 3 lambe : 1 chhota."
-   },
-   {
-    "q": "Mendel ke 2 niyam likho aur samjhao.",
-    "a": "Dominance (F1 me dominant dikhta hai) aur segregation (alleles alag hote hain)."
-   },
-   {
-    "q": "Ling nirdharan kaise hota hai - 5 line likho.",
-    "a": "Maa XX, pita XY; pita ka X ya Y sperm hi santaan ka ling tay karta hai."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek parivar me maa-baap dono ki aankhen kaali hain, par beta ki neeli. Kaise sambhav hai? 4 line likho.",
-    "a": "Dono maa-baap recessive allele ke carrier (kaale - neeli) ho sakte hain, isliye neeli aankh aa gayi."
-   },
-   {
-    "q": "Kyun Mendel ke matar ke results itne saaf the? 3 line likho.",
-    "a": "Matar me gun saaf-saaf alag dikhte hain aur self-pollination aasan hai."
-   }
-  ]
- }
+ ]
 }

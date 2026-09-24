@@ -15,24 +15,28 @@
    "text": "Sabzi ke chhilke phenkne ki cheez nahi - unse banta hai garam-agarum avial!"
   },
   {
-   "type": "p",
-   "text": "In a royal kitchen, the cook threw away peels of vegetables."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sabzi ke chhilke phenkne ki cheez nahi - unse banta hai garam-agarum avial! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"waste - barbaadi\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: The old ________ said, \"Do not throw them.",
+     "a": "grandmother"
+    },
+    {
+     "q": "Table dekhkar batao: Aalu ke chhilke ka kaam kya hai?",
+     "a": "tikki, sabzi"
+    },
+    {
+     "q": "Sahi ya galat batao: From that day the palace never threw away good vegetable peels again.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sabzi ke chhilke phenkne ki cheez nahi - unse banta hai garam-agarum avial!",
-    "In a royal kitchen, the cook threw away peels of vegetables.",
-    "\"waste - barbaadi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "In a royal kitchen, the cook threw away peels of vegetables."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "The old grandmother said, \"Do not throw them. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: She washed the peels, cut them fine and added ________, green chilli, curry leaves and a little oil.",
+     "a": "coconut"
+    },
+    {
+     "q": "Sahi ya galat batao: \"It is a waste, Maharaj,\" said the grandmother and smiled.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "The old grandmother said, \"Do not throw them.",
-    "Bring them to me.\" She washed the peels, cut them fine and added coconut, green chilli, curry leaves and a little oil."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "The king tasted it and asked, \"What is this wonderful dish?\""
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "She cooked the dish slowly and served it hot with rice. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"leftover - bacha hua\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "She cooked the dish slowly and served it hot with rice.",
-    "The king tasted it and asked, \"What is this wonderful dish?\"",
-    "\"leftover - bacha hua\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -181,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why should we not waste food?",
@@ -194,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines on how you can stop wasting food at home.",

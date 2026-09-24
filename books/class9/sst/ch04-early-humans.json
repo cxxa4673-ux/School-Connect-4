@@ -1,409 +1,325 @@
 {
- "book": {
-  "series": "School-Connect Books",
-  "classLabel": "Class 9",
-  "subject": "Social Science",
+  "book": {
+    "series": "School-Connect Books",
+    "classLabel": "Class 9",
+    "subject": "Social Science",
+    "chapterNo": 4,
+    "chapterTitle": "Early Humans and Beginning of Civilisation",
+    "level": "senior"
+  },
   "chapterNo": 4,
   "chapterTitle": "Early Humans and Beginning of Civilisation",
-  "level": "senior"
- },
- "chapterNo": 4,
- "chapterTitle": "Early Humans and Beginning of Civilisation",
- "blocks": [
-  {
-   "type": "lead",
-   "text": "Pathar ke auzaar se sheher tak - manav ki yatra!"
-  },
-  {
-   "type": "p",
-   "text": "Prachin pathar yug (Palaeolithic) me manav shikar karta tha aur gufaon me rehta tha - auzaar patthar ke."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
-   "items": [
-    "Pathar ke auzaar se sheher tak - manav ki yatra! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"Palaeolithic\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Pathar ke auzaar se sheher tak - manav ki yatra!",
-    "Prachin pathar yug (Palaeolithic) me manav shikar karta tha aur gufaon me rehta tha - auzaar patthar ke.",
-    "\"Palaeolithic\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Madhyam pathar yug (Mesolithic) me chhote auzaar aur dhanush-baan aaye."
-  },
-  {
-   "type": "p",
-   "text": "Naveen pathar yug (Neolithic) me kheti shuru hui - geehun, jau; jaanvar paale gaye; gaon base."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Madhyam pathar yug (Mesolithic) me chhote auzaar aur dhanush-baan aaye. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Madhyam pathar yug (Mesolithic) me chhote auzaar aur dhanush-baan aaye.",
-    "Naveen pathar yug (Neolithic) me kheti shuru hui - geehun, jau; jaanvar paale gaye; gaon base."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Is badlav ko \"Neolithic kraanti\" kehte hain - kyunki khana dhoondhna chhod kar ugaya jaane laga."
-  },
-  {
-   "type": "p",
-   "text": "Phir dhatu yug (tamba, kansa, loha) aaya - auzaar mazboot bane, vyapar badha."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Is badlav ko \"Neolithic kraanti\" kehte hain - kyunki khana dhoondhna chhod kar ugaya... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"Harappa\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Is badlav ko \"Neolithic kraanti\" kehte hain - kyunki khana dhoondhna chhod kar ugaya jaane laga.",
-    "Is badlav ko \"Neolithic kraanti\" kehte hain - kyunki khana dhoondhna chhod kar ugaya jaane laga.",
-    "\"Harappa\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Harappa aur Mohenjodaro (Sindh) ki sabhyata - pucca ghar, nali, snanagar, anaj ke kothar."
-  },
-  {
-   "type": "p",
-   "text": "Lothal (Gujarat) ek bandargah tha; Dholavira (Kutch) me paani bachane ki vyavastha."
-  },
-  {
-   "type": "p",
-   "text": "Sabhyata ke kaaran: nadi ka paani, upjaoo mitti, vyapar aur surakshit sthan."
-  },
-  {
-   "type": "table",
-   "head": [
-    "Yug",
-    "Auzaar/khaas",
-    "Jeevan"
-   ],
-   "rows": [
-    [
-     "Palaeolithic",
-     "bade patthar auzaar",
-     "shikar, gufa"
-    ],
-    [
-     "Neolithic",
-     "kheti, dhanush",
-     "gaon"
-    ],
-    [
-     "Dhatu yug",
-     "tamba, loha",
-     "vyapar, sheher"
-    ]
-   ],
-   "widths": [
-    150,
-    150,
-    173
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Neolithic kraanti kya thi?",
-    "Harappa ki 3 visheshata likho.",
-    "Lothal kis liye prasiddh hai?"
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "activity",
-   "title": "Timeline",
-   "text": "Pathar yug se dhatu yug tak ki 6 ghatnayein timeline par lagao aur unke 3 bade badlav likho."
-  },
-  {
-   "type": "keywords",
-   "title": "Naye shabd",
-   "items": [
-    "Palaeolithic",
-    "Neolithic",
-    "Harappa",
-    "sabhyata"
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Kheti ne manav ka jeevan badal diya - gaon se sheher tak."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: Palaeolithic, Neolithic, Harappa, sabhyata.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
-   "type": "exercise",
-   "title": "Abhyas (board pattern)",
-   "sections": [
+  "blocks": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
-     "items": [
-      {
-       "q": "Kheti kab shuru hui?",
-       "options": [
-        "Neolithic",
-        "Palaeolithic",
-        "dhatu yug"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Harappa kis nadi ke paas?",
-       "options": [
-        "Sindhu",
-        "Ganga",
-        "Yamuna"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Lothal kya tha?",
-       "options": [
-        "bandargah",
-        "kila",
-        "mandir"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Tamba kis yug me?",
-       "options": [
-        "dhatu yug",
-        "pathar yug",
-        "aaj"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Abhikathan (A): Is badlav ko \"Neolithic kraanti\" kehte hain - kyunki khana dhoondhna chhod kar ugaya...\nKaaran (R): Phir dhatu yug (tamba, kansa, loha) aaya - auzaar mazboot bane, vyapar badha",
-       "options": [
-        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
-        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
-        "A sahi hai, R galat hai",
-        "A galat hai, R sahi hai"
-       ],
-       "answer": 0,
-       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
-       "marks": 1,
-       "kind": "ar"
-      },
-      {
-       "q": "Kathan I: Is badlav ko \"Neolithic kraanti\" kehte hain - kyunki khana dhoondhna chhod kar ugaya...\nKathan II: Phir dhatu yug (tamba, kansa, loha) aaya - auzaar mazboot bane, vyapar badha",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+      "type": "lead",
+      "text": "Pathar ke auzaar se sheher tak - manav ki yatra!"
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
-     "items": [
-      {
-       "q": "Gufa chitra kya dikhate hain?",
-       "a": "Shikar aur jeevan ki jhalak.",
-       "marks": 2
-      },
-      {
-       "q": "Dholavira ki khaas baat likho.",
-       "a": "Paani sanchay ki vyavastha.",
-       "marks": 2
-      }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+      "type": "boardfocus",
+      "title": "Board ki nazar me ye adhyay",
+      "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+      "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+      "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+      "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+      "tag": "board-extra"
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Palaeolithic\" aur \"Neolithic\" me do farak likho.",
-       "a": "Palaeolithic - bade patthar auzaar; Neolithic - kheti, dhanush",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Is badlav ko \"Neolithic kraanti\" kehte hain - kyunki khana dhoondhna...",
-       "a": "Is badlav ko \"Neolithic kraanti\" kehte hain - kyunki khana dhoondhna chhod kar ugaya jaane laga",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Pathar ke auzaar se sheher tak - manav ki yatra!",
-       "a": "Pathar ke auzaar se sheher tak - manav ki yatra!",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Prachin pathar yug (Palaeolithic) me manav shikar karta tha aur...",
-       "a": "Prachin pathar yug (Palaeolithic) me manav shikar karta tha aur gufaon me rehta tha - auzaar patthar ke",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
+      "type": "p",
+      "text": "Prachin pathar yug (Palaeolithic) me manav shikar karta tha aur gufaon me rehta tha - auzaar patthar ke."
     },
     {
-     "name": "D. Deergh uttar (5-5 mark)",
-     "items": [
-      {
-       "q": "Nadi kinare sabhyatyaan kyun bani - 4 karan likho.",
-       "a": "Paani, upjau mitti, vyapar, surakshit jagah.",
-       "marks": 5
-      },
-      {
-       "q": "Harappan sabhyata ke 5 gun likho.",
-       "a": "Nali, snanagar, pucca ghar, kothar, muhar.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
-      }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
-    },
-    {
-     "name": "E. Case-based / source-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Pathar ke auzaar se sheher tak - manav ki yatra! Prachin pathar yug (Palaeolithic) me manav shikar karta tha aur gufaon me rehta tha - auzaar patthar ke. Madhyam pathar yug (Mesolithic) me chhote auzaar aur dhanush-baan aaye",
-       "sub": [
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Ruko aur socho",
+      "items": [
         {
-         "q": "Passage ke anusaar Palaeolithic ke baare me likha hai - do line me batao.",
-         "a": "Pathar ke auzaar se sheher tak - manav ki yatra!",
-         "marks": 1
+          "q": "Khaali sthaan bharo: Prachin pathar yug (________) me manav shikar karta tha aur gufaon me rehta tha - auzaar patthar ke.",
+          "a": "Palaeolithic"
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Prachin pathar yug (Palaeolithic) me manav shikar karta tha aur gufaon me rehta tha - auzaar patthar ke",
-         "marks": 1
+          "q": "Table dekhkar batao: Palaeolithic ka auzaar/khaas kya hai?",
+          "a": "bade patthar auzaar"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Madhyam pathar yug (Mesolithic) me chhote auzaar aur dhanush-baan aaye",
-         "marks": 2
+          "q": "Sahi ya galat batao: Sabhyata ke kaaran: nadi ka paani, upjaoo mitti, vyapar aur surakshit sthan.",
+          "a": "Sahi - ye baat paath me likhi hai."
         }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Madhyam pathar yug (Mesolithic) me chhote auzaar aur dhanush-baan aaye."
+    },
+    {
+      "type": "p",
+      "text": "Naveen pathar yug (Neolithic) me kheti shuru hui - geehun, jau; jaanvar paale gaye; gaon base."
+    },
+    {
+      "type": "p",
+      "text": "Is badlav ko \"Neolithic kraanti\" kehte hain - kyunki khana dhoondhna chhod kar ugaya jaane laga."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Paath ke beech ke prashn",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: Madhyam pathar yug (Mesolithic) me chhote auzaar aur ________ aaye.",
+          "a": "dhanush-baan"
+        },
+        {
+          "q": "Sahi ya galat batao: Lothal (Gujarat) ek bandargah tha; Dholavira (Kutch) me paani bachane ki vyavastha.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Phir dhatu yug (tamba, kansa, loha) aaya - auzaar mazboot bane, vyapar badha."
+    },
+    {
+      "type": "p",
+      "text": "Harappa aur Mohenjodaro (Sindh) ki sabhyata - pucca ghar, nali, snanagar, anaj ke kothar."
+    },
+    {
+      "type": "p",
+      "text": "Lothal (Gujarat) ek bandargah tha; Dholavira (Kutch) me paani bachane ki vyavastha."
+    },
+    {
+      "type": "p",
+      "text": "Sabhyata ke kaaran: nadi ka paani, upjaoo mitti, vyapar aur surakshit sthan."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Yug",
+        "Auzaar/khaas",
+        "Jeevan"
+      ],
+      "rows": [
+        [
+          "Palaeolithic",
+          "bade patthar auzaar",
+          "shikar, gufa"
+        ],
+        [
+          "Neolithic",
+          "kheti, dhanush",
+          "gaon"
+        ],
+        [
+          "Dhatu yug",
+          "tamba, loha",
+          "vyapar, sheher"
+        ]
+      ],
+      "widths": [
+        150,
+        150,
+        173
+      ]
+    },
+    {
+      "type": "qbox",
+      "title": "Socho aur batao",
+      "items": [
+        "Neolithic kraanti kya thi?",
+        "Harappa ki 3 visheshata likho.",
+        "Lothal kis liye prasiddh hai?"
+      ]
+    },
+    {
+      "type": "box",
+      "kind": "activity",
+      "title": "Timeline",
+      "text": "Pathar yug se dhatu yug tak ki 6 ghatnayein timeline par lagao aur unke 3 bade badlav likho."
+    },
+    {
+      "type": "keywords",
+      "title": "Naye shabd",
+      "items": [
+        "Palaeolithic",
+        "Neolithic",
+        "Harappa",
+        "sabhyata"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Abhyas",
+      "sections": [
+        {
+          "name": "A. Bahuvikalpiya prashn (1 ank)",
+          "type": "mcq",
+          "items": [
+            {
+              "q": "Kheti kab shuru hui?",
+              "options": [
+                "Neolithic",
+                "Palaeolithic",
+                "dhatu yug"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Harappa kis nadi ke paas?",
+              "options": [
+                "Sindhu",
+                "Ganga",
+                "Yamuna"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Lothal kya tha?",
+              "options": [
+                "bandargah",
+                "kila",
+                "mandir"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Tamba kis yug me?",
+              "options": [
+                "dhatu yug",
+                "pathar yug",
+                "aaj"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "B. Abhikathan aur kaaran (1 ank)",
+          "type": "ar",
+          "items": [
+            {
+              "q": "Abhikathan (A): Naveen pathar yug (Neolithic) me kheti shuru hui - geehun, jau; jaanvar paale gaye; gaon base.\nKaaran (R): Is badlav ko \"Neolithic kraanti\" kehte hain - kyunki khana dhoondhna chhod kar ugaya jaane laga.",
+              "a": "a - Paath kehta hai: Is badlav ko \"Neolithic kraanti\" kehte hain - kyunki khana dhoondhna chhod kar ugaya jaane laga.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 0,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Prachin pathar yug (Palaeolithic) me manav shikar karta tha aur gufaon me rehta tha - auzaar patthar ke.\nKaaran (R): Sabhyata ke kaaran: nadi ka paani, upjaoo mitti, vyapar aur surakshit sthan.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Madhyam pathar yug (Mesolithic) me chhote auzaar aur dhanush-baan aaye.\nKaaran (R): Naveen pathar yug (Neolithic) me kheti shuru hui - geehun, jau; jaanvar paale gaye; gaon base.",
+              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            }
+          ]
+        },
+        {
+          "name": "D. Laghu uttariya (2 ank)",
+          "type": "short",
+          "items": [
+            {
+              "q": "Gufa chitra kya dikhate hain?",
+              "a": "Shikar aur jeevan ki jhalak."
+            },
+            {
+              "q": "Dholavira ki khaas baat likho.",
+              "a": "Paani sanchay ki vyavastha."
+            }
+          ]
+        },
+        {
+          "name": "F. Deergh uttariya (5 ank)",
+          "type": "long",
+          "items": [
+            {
+              "q": "Nadi kinare sabhyatyaan kyun bani - 4 karan likho.",
+              "a": "Paani, upjau mitti, vyapar, surakshit jagah."
+            },
+            {
+              "q": "Harappan sabhyata ke 5 gun likho.",
+              "a": "Nali, snanagar, pucca ghar, kothar, muhar."
+            }
+          ]
+        },
+        {
+          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+          "type": "case",
+          "items": [
+            {
+              "q": "Aadhaar paath: Early Humans and Beginning of Civilisation",
+              "passage": "Prachin pathar yug (Palaeolithic) me manav shikar karta tha aur gufaon me rehta tha - auzaar patthar ke. Madhyam pathar yug (Mesolithic) me chhote auzaar aur dhanush-baan aaye.",
+              "parts": [
+                {
+                  "q": "Passage me aaye \"Palaeolithic\" shabd ka arth apne shabdon me likho.",
+                  "a": "Prachin pathar yug (Palaeolithic) me manav shikar karta tha aur gufaon me rehta tha - auzaar patthar ke."
+                },
+                {
+                  "q": "Passage / paath ke aadhaar par ek line me likho: Sabhyata ke kaaran: nadi ka paani, upjaoo mitti, vyapar aur surakshit sthan.",
+                  "a": "Sabhyata ke kaaran: nadi ka paani, upjaoo mitti, vyapar aur surakshit sthan."
+                },
+                {
+                  "q": "Table ke aadhaar par batao: Palaeolithic ke liye kya diya gaya hai?",
+                  "a": "bade patthar auzaar"
+                },
+                {
+                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
+                }
+              ],
+              "type": "case"
+            }
+          ]
+        },
+        {
+          "name": "H. Naksha kaam",
+          "type": "mapwork",
+          "items": [
+            {
+              "q": "Naksha kaam (vishva): (i) Mesopotamia sabhyata ki nadi; (ii) Egypt sabhyata ki nadi; (iii) Sindhu (Harappan) sabhyata ki nadi.",
+              "a": "(i) Tigris aur Euphrates (ii) Nile (iii) Sindhu (aur Raavi, Sutlej, Ghaggar)",
+              "marks": 3,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam: (i) sabse purani nagar-sabhyata (Mesopotamia) ka aaj ka desh; (ii) Harappa aaj kis desh me hai; (iii) Mohenjodaro aaj kis desh me hai.",
+              "a": "(i) Iraq (ii) Pakistan (Punjab) (iii) Pakistan (Sindh)",
+              "marks": 3,
+              "kind": "mapwork"
+            }
+          ],
+          "marks_each": 3,
+          "tag": "mapwork",
+          "total": 6
+        }
+      ],
+      "tag": "board-enriched"
+    },
+    {
+      "type": "box",
+      "kind": "remember",
+      "title": "Yaad rakho",
+      "text": "Kheti ne manav ka jeevan badal diya - gaon se sheher tak."
     }
-   ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
-  }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Kheti kab shuru hui?",
-    "options": [
-     "Neolithic",
-     "Palaeolithic",
-     "dhatu yug"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Harappa kis nadi ke paas?",
-    "options": [
-     "Sindhu",
-     "Ganga",
-     "Yamuna"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Lothal kya tha?",
-    "options": [
-     "bandargah",
-     "kila",
-     "mandir"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Tamba kis yug me?",
-    "options": [
-     "dhatu yug",
-     "pathar yug",
-     "aaj"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Gufa chitra kya dikhate hain?",
-    "a": "Shikar aur jeevan ki jhalak."
-   },
-   {
-    "q": "Dholavira ki khaas baat likho.",
-    "a": "Paani sanchay ki vyavastha."
-   }
-  ],
-  "long": [
-   {
-    "q": "Nadi kinare sabhyatyaan kyun bani - 4 karan likho.",
-    "a": "Paani, upjau mitti, vyapar, surakshit jagah."
-   },
-   {
-    "q": "Harappan sabhyata ke 5 gun likho.",
-    "a": "Nali, snanagar, pucca ghar, kothar, muhar."
-   }
-  ],
-  "hots": []
- }
+  ]
 }

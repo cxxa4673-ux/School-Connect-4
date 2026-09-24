@@ -15,24 +15,28 @@
    "text": "Farsh, khet aur deewar - kshetrafal nikaalna!"
   },
   {
-   "type": "p",
-   "text": "Area matlab kisi aakar ke andar ki jagah, square unit me naapte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Farsh, khet aur deewar - kshetrafal nikaalna! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kshetrafal (area)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Area ________ kisi aakar ke andar ki jagah, square unit me naapte hain.",
+     "a": "matlab"
+    },
+    {
+     "q": "Table dekhkar batao: Aayat ka area ka sutra kya hai?",
+     "a": "l x b"
+    },
+    {
+     "q": "Sahi ya galat batao: Area ka istemaal: farsh par tiles, deewar par paint, khet me beej.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Farsh, khet aur deewar - kshetrafal nikaalna!",
-    "Area matlab kisi aakar ke andar ki jagah, square unit me naapte hain.",
-    "\"kshetrafal (area)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Area matlab kisi aakar ke andar ki jagah, square unit me naapte hain."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Aayat (rectangle) ka area = lambai x chaurai; varg (square) ka = bhuja x bhuja. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ ka area = 1/2 x aadhaar x unchai.",
+     "a": "Triangle"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghan (cube) ka aayatan = bhuja^3; dhanakaar (cuboid) ka = l x b x h.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Aayat (rectangle) ka area = lambai x chaurai; varg (square) ka = bhuja x bhuja.",
-    "Triangle ka area = 1/2 x aadhaar x unchai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Vritt (circle) ka area = pi x r^2; paridhi (circumference) = 2pi r (pi lagbhag 3.14 ya 22/7)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Samantar chaturbhuj (parallelogram) ka area = aadhaar x unchai; trapejaaium ka = 1/2 x... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aayatan (volume)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Samantar chaturbhuj (parallelogram) ka area = aadhaar x unchai; trapejaaium ka = 1/2 x (a+b) x h.",
-    "Vritt (circle) ka area = pi x r^2; paridhi (circumference) = 2pi r (pi lagbhag 3.14 ya 22/7).",
-    "\"aayatan (volume)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -185,6 +175,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "5 cm bhuja ke varg ka area?",
@@ -198,6 +189,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek khet 30 m x 20 m hai. Usme 2 m x 2 m ki tiles lagani hai - kitni tiles chahiye?",

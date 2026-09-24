@@ -15,24 +15,28 @@
    "text": "Sawaal poochho, test karo, seekho - science ka asli tarika!"
   },
   {
-   "type": "p",
-   "text": "Science sirf kitaab ka gyaan nahi - ek tarika hai sochne ka: dekho, poochho, test karo."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sawaal poochho, test karo, seekho - science ka asli tarika! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"nirikshan (observation)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ wo aage ka andaaza hai jo test kiya ja sakta hai - \"paani garam karne se cheeni jaldi ghulti hai\".",
+     "a": "Anumaan"
+    },
+    {
+     "q": "variable kya hai? Apne shabdon me likho.",
+     "a": "Fair test me sirf ek cheez badalte hain (variable) aur baaki sab same rakhte hain."
+    },
+    {
+     "q": "Table dekhkar batao: Lambai ka si unit kya hai?",
+     "a": "meter (m)"
+    }
    ],
-   "answers": [
-    "Sawaal poochho, test karo, seekho - science ka asli tarika!",
-    "Science sirf kitaab ka gyaan nahi - ek tarika hai sochne ka: dekho, poochho, test karo.",
-    "\"nirikshan (observation)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Science sirf kitaab ka gyaan nahi - ek tarika hai sochne ka: dekho, poochho, test karo."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Scientific method ke step: nirikshan (observation) -> sawaal -> anumaan (hypothesis) ->... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ ke liye SI units: lambai meter, dravyaman kilogram, samay second, taapman kelvin.",
+     "a": "Measurement"
+    },
+    {
+     "q": "Sahi ya galat batao: Galat nateeje se ghabrana nahi - wo bhi gyaan dete hain; phir anumaan sudhaaro.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Scientific method ke step: nirikshan (observation) -> sawaal -> anumaan (hypothesis) -> prayog -> data -> nateeja.",
-    "Anumaan wo aage ka andaaza hai jo test kiya ja sakta hai - \"paani garam karne se cheeni jaldi ghulti hai\"."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Measurement ke liye SI units: lambai meter, dravyaman kilogram, samay second, taapman kelvin."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Fair test me sirf ek cheez badalte hain (variable) aur baaki sab same rakhte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"variable\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Fair test me sirf ek cheez badalte hain (variable) aur baaki sab same rakhte hain.",
-    "Measurement ke liye SI units: lambai meter, dravyaman kilogram, samay second, taapman kelvin.",
-    "\"variable\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -187,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Samay naapne ki SI unit likho.",
@@ -200,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek sawaal socho (jaise \"paudhe dhoop me tezi se badhte hain?\") aur uska fair test plan likho.",

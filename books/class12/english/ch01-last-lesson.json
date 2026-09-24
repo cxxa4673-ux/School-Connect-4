@@ -15,22 +15,37 @@
    "text": "Flamingo - Prose 1"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad Alsace-Lorraine par Germany ka kabza."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Flamingo - Prose 1 Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad... - ise apne shabdon me samjhao.",
-    "\"the last lesson\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad ________ par Germany ka kabza.",
+     "a": "Alsace-Lorraine"
+    },
+    {
+     "q": "Table dekhkar batao: Franz ka khaas baat kya hai?",
+     "a": "laparwahi se pachtava"
+    },
+    {
+     "q": "Sahi ya galat batao: Hamel ka charitran\" par sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Flamingo - Prose 1 Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad Alsace-Lorraine par Germany ka kabza.",
-    "\"the last lesson\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +56,28 @@
    "text": "School me ajeeb shanti - bachche shaant, gaon ke bade log peeche baithe hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "Franz school jaate hue darta hai - M. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Franz school jaate hue darta hai - M.",
-    "Hamel ne participle ke bare me poochha tha."
-   ]
-  },
-  {
    "type": "p",
    "text": "M. Hamel ne bataya - aaj French ki aakhri paath (last lesson) hai."
   },
   {
-   "type": "p",
-   "text": "Franz ko apni laparwahi (carelessness) par pachhtava hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Hamel ne bataya - aaj French ki aakhri paath (last lesson) hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"the last lesson\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Franz ________ jaate hue darta hai - M.",
+     "a": "school"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"Franz ka badlav aur M.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hamel ne bataya - aaj French ki aakhri paath (last lesson) hai.",
-    "Franz ko apni laparwahi (carelessness) par pachhtava hota hai.",
-    "\"the last lesson\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Franz ko apni laparwahi (carelessness) par pachhtava hota hai."
   },
   {
    "type": "p",
@@ -142,29 +143,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: Franz aur M. Hamel ka charitran - 5-6 mark me poochha jaata hai."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: the last lesson.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Kahani ke lekhak?",
@@ -173,8 +157,7 @@
         "Anees Jung",
         "Selma Lagerlof"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kaunsi bhasha ki paath?",
@@ -183,8 +166,7 @@
         "German",
         "English"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Alvida me M. Hamel ne likha?",
@@ -193,8 +175,7 @@
         "Au revoir",
         "Merci"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Franz ka bhaav?",
@@ -203,8 +184,7 @@
         "khushi",
         "gussa"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kahani ka vishay?",
@@ -213,211 +193,127 @@
         "khel",
         "vyapar"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad Alsace-Lorraine par Germany ka...\nKathan II: Franz school jaate hue darta hai - M",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad Alsace-Lorraine par Germany ka kabza.\nKaaran (R): Hamel ka charitran\" par sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Franz school jaate hue darta hai - M.\nKaaran (R): Kahani bhasha, rashtriyata aur pachhtaave ki bhaavna dikhati hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Hamel ne participle ke bare me poochha tha.\nKaaran (R): School me ajeeb shanti - bachche shaant, gaon ke bade log peeche baithe hain.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "M. Hamel kaisa adhyaapak tha?",
-       "a": "Sakht par samarpit (dedicated).",
-       "marks": 2
+       "a": "Sakht par samarpit (dedicated)."
       },
       {
        "q": "Franz ne discipline ke bare me kya seekha?",
-       "a": "Apni bhasha aur padhai ka mahatva.",
-       "marks": 2
+       "a": "Apni bhasha aur padhai ka mahatva."
       },
       {
        "q": "\"Bhasha azaadi ki kunji\" ka matlab?",
-       "a": "Bhasha bachao to pehchaan bachegi.",
-       "marks": 2
+       "a": "Bhasha bachao to pehchaan bachegi."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Franz\" aur \"M. Hamel\" me do farak likho.",
-       "a": "Franz - laparwahi se pachtava; M. Hamel - deshbhakt adhyaapak",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad...",
-       "a": "Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad Alsace-Lorraine par Germany ka kabza",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Franz school jaate hue darta hai - M",
-       "a": "Franz school jaate hue darta hai - M",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Hamel ne participle ke bare me poochha tha",
-       "a": "Hamel ne participle ke bare me poochha tha",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Franz ke pachtave ka varnan likho (100 shabd).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       },
       {
        "q": "M. Hamel ke aakhri paath ka sandesh likho.",
-       "a": "Bhasha aur desh se pyaar.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Bhasha aur desh se pyaar."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Flamingo - Prose 1 Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad Alsace-Lorraine par Germany ka kabza. Franz school jaate hue darta hai - M. Hamel ne participle ke bare me poochha tha",
-       "sub": [
+       "q": "Aadhaar paath: The Last Lesson",
+       "passage": "Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad Alsace-Lorraine par Germany ka kabza. Franz school jaate hue darta hai - M.",
+       "parts": [
         {
-         "q": "Passage ke anusaar the last lesson ke baare me likha hai - do line me batao.",
-         "a": "Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad Alsace-Lorraine par Germany ka kabza",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Hamel ne blackboard par likha: \"Vive La France!\"",
+         "a": "Hamel ne blackboard par likha: \"Vive La France!\""
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Franz school jaate hue darta hai - M",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: Franz ke liye kya diya gaya hai?",
+         "a": "laparwahi se pachtava"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Hamel ne participle ke bare me poochha tha",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni maatrubhasha me 3 kahavatein likho.",
+       "a": "Apne kshetra ka udaharan likho."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Franz aur M. Hamel ka charitran - 5-6 mark me poochha jaata hai."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Kahani ke lekhak?",
-    "options": [
-     "Alphonse Daudet",
-     "Anees Jung",
-     "Selma Lagerlof"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kaunsi bhasha ki paath?",
-    "options": [
-     "French",
-     "German",
-     "English"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Alvida me M. Hamel ne likha?",
-    "options": [
-     "Vive La France",
-     "Au revoir",
-     "Merci"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Franz ka bhaav?",
-    "options": [
-     "pachtava",
-     "khushi",
-     "gussa"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kahani ka vishay?",
-    "options": [
-     "bhasha aur rashtriyata",
-     "khel",
-     "vyapar"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "M. Hamel kaisa adhyaapak tha?",
-    "a": "Sakht par samarpit (dedicated)."
-   },
-   {
-    "q": "Franz ne discipline ke bare me kya seekha?",
-    "a": "Apni bhasha aur padhai ka mahatva."
-   },
-   {
-    "q": "\"Bhasha azaadi ki kunji\" ka matlab?",
-    "a": "Bhasha bachao to pehchaan bachegi."
-   }
-  ],
-  "long": [
-   {
-    "q": "Franz ke pachtave ka varnan likho (100 shabd).",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   },
-   {
-    "q": "M. Hamel ke aakhri paath ka sandesh likho.",
-    "a": "Bhasha aur desh se pyaar."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Apni maatrubhasha me 3 kahavatein likho.",
-    "a": "Apne kshetra ka udaharan likho."
-   }
-  ]
- }
+ ]
 }

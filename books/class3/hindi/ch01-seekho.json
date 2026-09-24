@@ -15,46 +15,48 @@
    "text": "Seekho (Kavita) - kavita | padho, samjho aur abhyas karo."
   },
   {
-   "type": "p",
-   "text": "\"Seekho\" - seekhne ki bhavna wali kavita."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Seekho (Kavita) - kavita | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"seekho\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Chhoti ________ se bhi seekh milti hai.",
+     "a": "cheezon"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: shiksha, jigyasa aur prerna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Seekho (Kavita) - kavita | padho, samjho aur abhyas karo.",
-    "\"Seekho\" - seekhne ki bhavna wali kavita.",
-    "\"seekho\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Seekho\" - seekhne ki bhavna wali kavita."
   },
   {
    "type": "p",
    "text": "Seekhna kabhi band nahi karna chahiye."
   },
   {
-   "type": "p",
-   "text": "Chhoti cheezon se bhi seekh milti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Seekhna kabhi band nahi karna chahiye. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Jigyasa (curiosity) se ________ badhta hai.",
+     "a": "gyaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Seekhna kabhi band nahi karna chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Seekhna kabhi band nahi karna chahiye.",
-    "Chhoti cheezon se bhi seekh milti hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chhoti cheezon se bhi seekh milti hai."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Vishay: shiksha, jigyasa aur prerna."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Jigyasa (curiosity) se gyaan badhta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gyaan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Jigyasa (curiosity) se gyaan badhta hai.",
-    "Vishay: shiksha, jigyasa aur prerna.",
-    "\"gyaan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek cheez likho jo tumne nayi seekhi.",
@@ -172,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 4 line me likho.",
@@ -185,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek naya shabd seekho aur uska arth likho.",

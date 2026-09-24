@@ -15,24 +15,37 @@
    "text": "Electromagnetic Waves - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Electromagnetic Waves - board pattern: concept + formula + numerical. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"electromagnetic waves\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat.",
+     "a": "Vidyut-chumbakiya"
+    },
+    {
+     "q": "Table dekhkar batao: Radio ka upyog kya hai?",
+     "a": "communication"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: radio/TV, mobile, microwave oven, remote, X-ray, aur cancer therapy.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Electromagnetic Waves - board pattern: concept + formula + numerical.",
-    "Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat.",
-    "\"electromagnetic waves\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +56,28 @@
    "text": "Chaal c = 1/sqrt(mu0 epsilon0) = 3 x 10^8 m/s (nirvaat me)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya.",
-    "Chaal c = 1/sqrt(mu0 epsilon0) = 3 x 10^8 m/s (nirvaat me)."
-   ]
-  },
-  {
    "type": "p",
    "text": "EM spectrum: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma."
   },
   {
-   "type": "p",
-   "text": "Tatkalamb (wavelength) aur aavritti ka kram - radio se gamma tak."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "EM spectrum: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"electromagnetic waves\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Maxwell ne ________ ki; Hertz ne pramaanit kiya.",
+     "a": "bhavishyavani"
+    },
+    {
+     "q": "Sahi ya galat batao: Urja ghanatva aur tivrata (intensity) - tarang urja lekar chalti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "EM spectrum: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.",
-    "Tatkalamb (wavelength) aur aavritti ka kram - radio se gamma tak.",
-    "\"electromagnetic waves\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Tatkalamb (wavelength) aur aavritti ka kram - radio se gamma tak."
   },
   {
    "type": "p",
@@ -152,30 +151,84 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: EM spectrum ka kram aur upyog - yaad rakho."
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vidyut-chumbakiya tarangein ke gun",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "E aur B dono lambvat aur tarang ki disha ke lambvat; E/B = c; energy flux S = E x B/mu0 (poynting vector).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Maxwell ka siddhant aur displacement current",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Badalta vidyut kshetra displacement current banata hai, jo chumbakiya kshetra paida karta hai - isi se vidyut-chumbakiya tarangein nikalteen hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vidyut-chumbakiya spectrum",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Radio > micro > infrared > drishya (400-700 nm) > parabeingani (UV) > X-ray > gamma - sabki chaal c = 3 x 10^8 m/s, sirf aavartti alag.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Tarang ke upyog aur nuksaan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Radio (communication), microwave (radar/oven), IR (remote), UV (sterilise - par skin ke liye hanikarak), X-ray (medical - par ionising).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Poynting vector aur urja prabah",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "S = (1/mu0) E x B; iski disha tarang ki disha - per unit area per unit time urja.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vidyut-chumbakiya tarangein ki vyutpatti",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Charge ka accelereted motion tarangein paida karta hai; antenna me electron aage-peeche dohlte hain - isliye signal milta hai.",
+   "tag": "vistaar"
   },
   {
    "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: electromagnetic waves.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
-    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
-   ]
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Vidyut-chumbakiya tarangein ke gun, Maxwell ka siddhant aur displacement current, Vidyut-chumbakiya spectrum, Tarang ke upyog aur nuksaan, Poynting vector aur urja prabah, Vidyut-chumbakiya tarangein ki vyutpatti - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "c = ?",
@@ -184,8 +237,7 @@
         "3 x 10^6",
         "9.8"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "E0/B0 = ?",
@@ -194,8 +246,7 @@
         "1/c",
         "c^2"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Remote me kaun si tarang?",
@@ -204,8 +255,7 @@
         "gamma",
         "radio"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "X-ray ka upyog?",
@@ -214,8 +264,7 @@
         "cooking",
         "calling"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "EM wave me E aur B?",
@@ -224,211 +273,127 @@
         "samantar",
         "same"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Electromagnetic Waves - board pattern: concept + formula + numerical\nKathan II: Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): S = (1/mu0) E x B; iski disha tarang ki disha - per unit area per unit time urja.\nKaaran (R): Charge ka accelereted motion tarangein paida karta hai; antenna me electron aage-peeche dohlte hain - isliye signal milta hai.",
+       "a": "a - Paath kehta hai: Charge ka accelereted motion tarangein paida karta hai; antenna me electron aage-peeche dohlte hain - isliye signal milta hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat.\nKaaran (R): Radio (communication), microwave (radar/oven), IR (remote), UV (sterilise - par skin ke liye hanikarak), X-ray (medical - par ionising).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya.\nKaaran (R): Chaal c = 1/sqrt(mu0 epsilon0) = 3 x 10^8 m/s (nirvaat me).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "EM wave kya hai?",
-       "a": "Vidyut aur chumbakiya kshetra ki tarang.",
-       "marks": 2
+       "a": "Vidyut aur chumbakiya kshetra ki tarang."
       },
       {
        "q": "Kaunsi tarang sabse kam wavelength?",
-       "a": "Gamma rays.",
-       "marks": 2
+       "a": "Gamma rays."
       },
       {
        "q": "Microwave oven kaise garam karta hai?",
-       "a": "Paani ke anuon me kampan se.",
-       "marks": 2
+       "a": "Paani ke anuon me kampan se."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Radio\" aur \"Microwave\" me do farak likho.",
-       "a": "Radio - communication; Microwave - oven, radar",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Electromagnetic Waves - board pattern: concept + formula + numerical",
-       "a": "Electromagnetic Waves - board pattern: concept + formula + numerical",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek...",
-       "a": "Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya",
-       "a": "Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Case-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Electromagnetic Waves - board pattern: concept + formula + numerical Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat. Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya",
-       "sub": [
-        {
-         "q": "Passage ke anusaar electromagnetic waves ke baare me likha hai - do line me batao.",
-         "a": "Electromagnetic Waves - board pattern: concept + formula + numerical",
-         "marks": 1
-        },
-        {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat",
-         "marks": 1
-        },
-        {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya",
-         "marks": 2
-        }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
-    },
-    {
-     "name": "E. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "EM spectrum ka chart banao (7 tarang, upyog ke saath).",
-       "a": "Apne shabdon me likho: Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat. Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya.",
-       "marks": 5
+       "a": "Apne shabdon me likho: Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat. Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya."
       },
       {
        "q": "EM waves ke gun likho (5 line).",
-       "a": "Transverse, charge ki zaroorat nahi, c par chalti hain.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Transverse, charge ki zaroorat nahi, c par chalti hain."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Electromagnetic Waves",
+       "passage": "Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat. Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: radio/TV, mobile, microwave oven, remote, X-ray, aur cancer therapy.",
+         "a": "Upyog: radio/TV, mobile, microwave oven, remote, X-ray, aur cancer therapy."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Radio ke liye kya diya gaya hai?",
+         "a": "communication"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mobile se kaunsi tarang nikalta hai - 3 line likho.",
+       "a": "Radio/microwave (RF)."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: EM spectrum ka kram aur upyog - yaad rakho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "c = ?",
-    "options": [
-     "3 x 10^8 m/s",
-     "3 x 10^6",
-     "9.8"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "E0/B0 = ?",
-    "options": [
-     "c",
-     "1/c",
-     "c^2"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Remote me kaun si tarang?",
-    "options": [
-     "infrared",
-     "gamma",
-     "radio"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "X-ray ka upyog?",
-    "options": [
-     "imaging",
-     "cooking",
-     "calling"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "EM wave me E aur B?",
-    "options": [
-     "lambavat",
-     "samantar",
-     "same"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "EM wave kya hai?",
-    "a": "Vidyut aur chumbakiya kshetra ki tarang."
-   },
-   {
-    "q": "Kaunsi tarang sabse kam wavelength?",
-    "a": "Gamma rays."
-   },
-   {
-    "q": "Microwave oven kaise garam karta hai?",
-    "a": "Paani ke anuon me kampan se."
-   }
-  ],
-  "long": [
-   {
-    "q": "EM spectrum ka chart banao (7 tarang, upyog ke saath).",
-    "a": "Apne shabdon me likho: Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat. Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya."
-   },
-   {
-    "q": "EM waves ke gun likho (5 line).",
-    "a": "Transverse, charge ki zaroorat nahi, c par chalti hain."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Mobile se kaunsi tarang nikalta hai - 3 line likho.",
-    "a": "Radio/microwave (RF)."
-   }
-  ]
- }
+ ]
 }

@@ -15,24 +15,37 @@
    "text": "Continuity and Differentiability - board pattern: formula + method + solved example."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a)."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Continuity and Differentiability - board pattern: formula + method + solved example. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"continuity and differentiability\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Har ________ function continuous hota hai, par ulta zaroori nahi.",
+     "a": "differentiable"
+    },
+    {
+     "q": "Table dekhkar batao: sin x ka derivative kya hai?",
+     "a": "cos x"
+    },
+    {
+     "q": "Sahi ya galat batao: Derivative ke upyog: rate of change, tangent, approximation.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Continuity and Differentiability - board pattern: formula + method + solved example.",
-    "Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a).",
-    "\"continuity and differentiability\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +54,6 @@
   {
    "type": "p",
    "text": "Har differentiable function continuous hota hai, par ulta zaroori nahi."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Vibhedyata (differentiability) - derivative ka hona. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Vibhedyata (differentiability) - derivative ka hona.",
-    "Har differentiable function continuous hota hai, par ulta zaroori nahi."
-   ]
   },
   {
    "type": "p",
@@ -67,18 +66,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Chain niyam (chain rule): dy/dx = dy/du x du/dx. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"continuity and differentiability\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ niyam (chain rule): dy/dx = dy/du x du/dx.",
+     "a": "Chain"
+    },
+    {
+     "q": "Sahi ya galat batao: Second order derivative aur uska matlab (acceleration, curvature).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chain niyam (chain rule): dy/dx = dy/du x du/dx.",
-    "Logarithmic differentiation - f(x)^g(x) ke liye.",
-    "\"continuity and differentiability\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -152,29 +151,84 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: chain rule, log differentiation aur MVT verify - board me zaroori."
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sattat (continuity) ka matlab",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "x = a par f satat hai agar left limit = right limit = f(a); graph me bina uthaye khinch sakte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Avkalan (differentiation) ki buniyaad",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "dy/dx = falan ke badlaav ki dar; yojna (chain) niyam, guna (product) niyam aur bhag (quotient) niyam - teen niyam yaad rakho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Deeksh (standard) avkalan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "d/dx (sin x) = cos x, d/dx (cos x) = -sin x, d/dx (tan x) = sec^2 x, d/dx (log x) = 1/x, d/dx (e^x) = e^x.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Asprasht (implicit) aur pratikram (inverse) falan ka avkalan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "xy = 1 jaise prashn me dono taraf avkalan karo; sin^-1 x ka avkalan 1/sqrt(1 - x^2) - board me poochha jaata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dviteey (second) koti ka avkalan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "d^2y/dx^2 se vakra (curve) ka golai (concavity); dheeraj (monotonicity) aur charam bindu (extremum) nikalne me use.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Logarithmic avkalan aur aankik prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Jab falan ghaat (power) me ho to log le kar avkalan karo; jaise x^x ka avkalan - shortcut yaad rakho.",
+   "tag": "vistaar"
   },
   {
    "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: continuity and differentiability.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Sattat (continuity) ka matlab, Avkalan (differentiation) ki buniyaad, Deeksh (standard) avkalan, Asprasht (implicit) aur pratikram (inverse) falan ka avkalan, Dviteey (second) koti ka avkalan, Logarithmic avkalan aur aankik prashn - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "sin^-1 x ka derivative?",
@@ -183,8 +237,7 @@
         "cos x",
         "-1/sqrt(1-x^2)"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Chain niyam?",
@@ -193,8 +246,7 @@
         "dy/dx + du/dx",
         "dy du"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Differentiable to?",
@@ -203,8 +255,7 @@
         "discontinuous",
         "kuch nahi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "ln x ka derivative?",
@@ -213,8 +264,7 @@
         "x",
         "e^x"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "MVT kis par?",
@@ -223,215 +273,137 @@
         "sirf continuous",
         "kuch nahi"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Continuity and Differentiability - board pattern: formula + method + solved example\nKathan II: Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a)",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Continuity ki 3 shartein likho.",
-       "a": "f(a) defined, limit exist, dono barabar.",
-       "marks": 2
+       "q": "Abhikathan (A): Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a).\nKaaran (R): d^2y/dx^2 se vakra (curve) ka golai (concavity); dheeraj (monotonicity) aur charam bindu (extremum) nikalne me use.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
+       "q": "Abhikathan (A): Vibhedyata (differentiability) - derivative ka hona.\nKaaran (R): xy = 1 jaise prashn me dono taraf avkalan karo; sin^-1 x ka avkalan 1/sqrt(1 - x^2) - board me poochha jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Har differentiable function continuous hota hai, par ulta zaroori nahi.\nKaaran (R): Chain niyam (chain rule): dy/dx = dy/du x du/dx.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
        "q": "Roll's theorem ki shart likho.",
-       "a": "f(a) = f(b) aur continuous + differentiable.",
-       "marks": 2
+       "a": "f(a) = f(b) aur continuous + differentiable."
       },
       {
        "q": "Logarithmic differentiation kab use karein?",
-       "a": "Jab base aur ghaat dono variable ho.",
-       "marks": 2
+       "a": "Jab base aur ghaat dono variable ho."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "\"sin x\" aur \"sin^-1 x\" me do farak likho.",
-       "a": "sin x - cos x; sin^-1 x - 1/sqrt(1-x^2)",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Continuity and Differentiability - board pattern: formula + method +...",
-       "a": "Continuity and Differentiability - board pattern: formula + method + solved example",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Sattatya (continuity) - graph me break na ho; left limit = right...",
-       "a": "Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a)",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Vibhedyata (differentiability) - derivative ka hona",
-       "a": "Vibhedyata (differentiability) - derivative ka hona",
-       "marks": 3
+       "q": "Continuity ki 3 shartein likho.",
+       "a": "f(a) defined, limit exist, dono barabar."
       }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
+     ]
     },
     {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "y = (x^2 + 1)^3 ka derivative nikaalo.",
-       "a": "dy/dx = 6x(x^2+1)^2.",
-       "marks": 5
+       "a": "dy/dx = 6x(x^2+1)^2."
       },
       {
        "q": "y = x^x ka derivative nikaalo.",
-       "a": "dy/dx = x^x (1 + ln x).",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "dy/dx = x^x (1 + ln x)."
+      },
+      {
+       "q": "Lagrange MVT ko f(x) = x^2 par [0,2] me verify karo.",
+       "a": "c = 1 milega."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Continuity and Differentiability - board pattern: formula + method + solved example Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a). Vibhedyata (differentiability) - derivative ka hona",
-       "sub": [
+       "q": "Aadhaar paath: Continuity and Differentiability",
+       "passage": "Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a). Vibhedyata (differentiability) - derivative ka hona.",
+       "parts": [
         {
-         "q": "Passage ke anusaar continuity and differentiability ke baare me likha hai - do line me batao.",
-         "a": "Continuity and Differentiability - board pattern: formula + method + solved example",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Second order derivative aur uska matlab (acceleration, curvature).",
+         "a": "Second order derivative aur uska matlab (acceleration, curvature)."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a)",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: sin x ke liye kya diya gaya hai?",
+         "a": "cos x"
         },
         {
-         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
-         "a": "Vibhedyata (differentiability) - derivative ka hona",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kisi sadak ki dhalan (slope) ko derivative se samjhao - 4 line.",
+       "a": "dy/dx = slope."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chain rule, log differentiation aur MVT verify - board me zaroori."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "sin^-1 x ka derivative?",
-    "options": [
-     "1/sqrt(1-x^2)",
-     "cos x",
-     "-1/sqrt(1-x^2)"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Chain niyam?",
-    "options": [
-     "dy/du x du/dx",
-     "dy/dx + du/dx",
-     "dy du"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Differentiable to?",
-    "options": [
-     "continuous",
-     "discontinuous",
-     "kuch nahi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "ln x ka derivative?",
-    "options": [
-     "1/x",
-     "x",
-     "e^x"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "MVT kis par?",
-    "options": [
-     "continuous + differentiable",
-     "sirf continuous",
-     "kuch nahi"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Continuity ki 3 shartein likho.",
-    "a": "f(a) defined, limit exist, dono barabar."
-   },
-   {
-    "q": "Roll's theorem ki shart likho.",
-    "a": "f(a) = f(b) aur continuous + differentiable."
-   },
-   {
-    "q": "Logarithmic differentiation kab use karein?",
-    "a": "Jab base aur ghaat dono variable ho."
-   }
-  ],
-  "long": [
-   {
-    "q": "y = (x^2 + 1)^3 ka derivative nikaalo.",
-    "a": "dy/dx = 6x(x^2+1)^2."
-   },
-   {
-    "q": "y = x^x ka derivative nikaalo.",
-    "a": "dy/dx = x^x (1 + ln x)."
-   },
-   {
-    "q": "Lagrange MVT ko f(x) = x^2 par [0,2] me verify karo.",
-    "a": "c = 1 milega."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Kisi sadak ki dhalan (slope) ko derivative se samjhao - 4 line.",
-    "a": "dy/dx = slope."
-   }
-  ]
- }
+ ]
 }

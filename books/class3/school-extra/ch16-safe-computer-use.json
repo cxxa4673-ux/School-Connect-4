@@ -19,22 +19,6 @@
    "text": "Apna password kisi ko na batao."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
-   "items": [
-    "Safe Computer Use (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"password\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Safe Computer Use (Computer) - padho, samjho, karo.",
-    "Apna password kisi ko na batao.",
-    "\"password\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Ajnabi (stranger) se online baat nahi."
   },
@@ -43,42 +27,12 @@
    "text": "Anjaan link par click mat karo."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
-   "items": [
-    "Ajnabi (stranger) se online baat nahi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ajnabi (stranger) se online baat nahi.",
-    "Anjaan link par click mat karo."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kuch galat lage to bado ko batao."
   },
   {
    "type": "p",
    "text": "Computer par apna samay seemit (limited) rakho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
-   "items": [
-    "Kuch galat lage to bado ko batao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"link\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kuch galat lage to bado ko batao.",
-    "Computer par apna samay seemit (limited) rakho.",
-    "\"link\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Safe Computer Use ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Safe Computer Use par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

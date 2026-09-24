@@ -15,10 +15,6 @@
    "text": "Bandar aur Gilahari (Kahani) - kahani | padho, samjho aur khush ho jao."
   },
   {
-   "type": "p",
-   "text": "Bandar (monkey) aur gilahari (squirrel) ki dosti."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/an-monkey.jpg",
    "caption": "Bandar aur gilhari - ped par mazedaar khel.",
@@ -27,40 +23,42 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bandar aur Gilahari (Kahani) - kahani | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bandar\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Chhota ________ bhi badi madad kar sakta hai.",
+     "a": "jaanvar"
+    },
+    {
+     "q": "Sahi ya galat batao: Dono mil kar kaam karte hain - ekta (unity).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bandar aur Gilahari (Kahani) - kahani | padho, samjho aur khush ho jao.",
-    "Bandar (monkey) aur gilahari (squirrel) ki dosti.",
-    "\"bandar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bandar (monkey) aur gilahari (squirrel) ki dosti."
   },
   {
    "type": "p",
    "text": "Dono mil kar kaam karte hain - ekta (unity)."
   },
   {
-   "type": "p",
-   "text": "Chhota jaanvar bhi badi madad kar sakta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Dono mil kar kaam karte hain - ekta (unity). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Bandar (monkey) aur ________ (squirrel) ki dosti.",
+     "a": "gilahari"
+    }
    ],
-   "answers": [
-    "Dono mil kar kaam karte hain - ekta (unity).",
-    "Chhota jaanvar bhi badi madad kar sakta hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chhota jaanvar bhi badi madad kar sakta hai."
   },
   {
    "type": "p",
@@ -69,18 +67,6 @@
   {
    "type": "p",
    "text": "Vishay: dosti, ekta aur madad."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "\"dosti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"dosti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -161,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -174,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -187,6 +175,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

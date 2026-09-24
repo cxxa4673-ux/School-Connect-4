@@ -19,22 +19,6 @@
    "text": "Manushya ka chitr proportion se banta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
-   "items": [
-    "Human Figure Drawing (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"figure\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Human Figure Drawing (Drawing) - padho, samjho, karo.",
-    "Manushya ka chitr proportion se banta hai.",
-    "\"figure\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Sir ke aakaar ko nap (measure) banaya jaata hai."
   },
@@ -43,42 +27,12 @@
    "text": "Chalne wala figure - ek pair aage."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
-   "items": [
-    "Sir ke aakaar ko nap (measure) banaya jaata hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Sir ke aakaar ko nap (measure) banaya jaata hai.",
-    "Chalne wala figure - ek pair aage."
-   ]
-  },
-  {
    "type": "p",
    "text": "Haath-pair ki rekha seedhi rakho."
   },
   {
    "type": "p",
    "text": "Chehre me aankh, naak, muh - halke se."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
-   "items": [
-    "Haath-pair ki rekha seedhi rakho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chehra\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Haath-pair ki rekha seedhi rakho.",
-    "Chehre me aankh, naak, muh - halke se.",
-    "\"chehra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Human Figure Drawing ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Human Figure Drawing par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

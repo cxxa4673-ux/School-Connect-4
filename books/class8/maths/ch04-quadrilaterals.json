@@ -15,46 +15,52 @@
    "text": "Chaar bhuja wale aakar - square se lekar rhombus tak!"
   },
   {
-   "type": "p",
-   "text": "Quadrilateral wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Chaar bhuja wale aakar - square se lekar rhombus tak! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chaturbhuj (quadrilateral)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain.",
+     "a": "Quadrilateral"
+    },
+    {
+     "q": "Table dekhkar batao: Samantar chaturbhuj ka khaas baat kya hai?",
+     "a": "aamne-saamne bhujaayein barabar"
+    },
+    {
+     "q": "Sahi ya galat batao: Rectangle ke saare kone 90°; square me saare kone 90° aur saari bhujaayein barabar; rhombus me saari bhujaayein barabar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chaar bhuja wale aakar - square se lekar rhombus tak!",
-    "Quadrilateral wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain.",
-    "\"chaturbhuj (quadrilateral)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Quadrilateral wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain."
   },
   {
    "type": "p",
    "text": "Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), samachaturbhuj (rhombus), trapejaaium, patang (kite)."
   },
   {
-   "type": "p",
-   "text": "Quadrilateral ke andar ke kono ka jod 360° hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square),... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ ke andar ke kono ka jod 360° hota hai.",
+     "a": "Quadrilateral"
+    },
+    {
+     "q": "Sahi ya galat batao: Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), samachaturbhuj (rhombus), trapejaaium, patang (kite).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), samachaturbhuj (rhombus), trapejaaium, patang (kite).",
-    "Quadrilateral ke andar ke kono ka jod 360° hota hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Quadrilateral ke andar ke kono ka jod 360° hota hai."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Rectangle ke saare kone 90°; square me saare kone 90° aur saari bhujaayein barabar; rhombus me saari bhujaayein barabar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Parallelogram me aamne-saamne ki bhujaayein barabar aur samantar hoti hain; aamne-saamne... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aayat (rectangle)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Parallelogram me aamne-saamne ki bhujaayein barabar aur samantar hoti hain; aamne-saamne ke kone barabar.",
-    "Rectangle ke saare kone 90°; square me saare kone 90° aur saari bhujaayein barabar; rhombus me saari bhujaayein barabar.",
-    "\"aayat (rectangle)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -177,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Square aur aayat me kya farak hai?",
@@ -190,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek parallelogram ka diagram banao aur uske 4 gun likho.",

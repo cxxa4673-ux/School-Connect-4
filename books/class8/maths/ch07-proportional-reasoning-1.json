@@ -15,46 +15,52 @@
    "text": "Anupat aur samanupat - cheezein milti hain kaise!"
   },
   {
-   "type": "p",
-   "text": "Anupat (ratio) do sankhyaon ka tulna hai: 3:4 matlab pehli teen, doosri chaar guna."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Anupat aur samanupat - cheezein milti hain kaise! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"anupat (ratio)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Anupat (ratio) do ________ ka tulna hai: 3:4 matlab pehli teen, doosri chaar guna.",
+     "a": "sankhyaon"
+    },
+    {
+     "q": "Table dekhkar batao: Direct proportion ka udaharan kya hai?",
+     "a": "zyada kilo - zyada daam"
+    },
+    {
+     "q": "Sahi ya galat batao: Percentage bhi ek anupat hai - \"pratishat\" matlab \"sau me se\".",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Anupat aur samanupat - cheezein milti hain kaise!",
-    "Anupat (ratio) do sankhyaon ka tulna hai: 3:4 matlab pehli teen, doosri chaar guna.",
-    "\"anupat (ratio)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Anupat (ratio) do sankhyaon ka tulna hai: 3:4 matlab pehli teen, doosri chaar guna."
   },
   {
    "type": "p",
    "text": "Samanupat (proportion) tab hoti hai jab do anupat barabar hon: 2:3 = 4:6."
   },
   {
-   "type": "p",
-   "text": "Unitary method: pehle 1 cheez ka maan nikaalo, phir jo chahiye uska."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Samanupat (proportion) tab hoti hai jab do anupat barabar hon: 2:3 = 4:6. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ method: pehle 1 cheez ka maan nikaalo, phir jo chahiye uska.",
+     "a": "Unitary"
+    },
+    {
+     "q": "Sahi ya galat batao: Speed, daam, nakshe ka paimana (scale) - sab samanupat par chalte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Samanupat (proportion) tab hoti hai jab do anupat barabar hon: 2:3 = 4:6.",
-    "Unitary method: pehle 1 cheez ka maan nikaalo, phir jo chahiye uska."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Unitary method: pehle 1 cheez ka maan nikaalo, phir jo chahiye uska."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Speed, daam, nakshe ka paimana (scale) - sab samanupat par chalte hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Seedha samanupat (direct proportion) me dono saath badhte hain; vyutkram (inverse) me ek... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"unitary method\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Seedha samanupat (direct proportion) me dono saath badhte hain; vyutkram (inverse) me ek badhe to doosra ghate.",
-    "Speed, daam, nakshe ka paimana (scale) - sab samanupat par chalte hain.",
-    "\"unitary method\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -173,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "5 kg cheeni 200 rupaye. 8 kg ka daam batao.",
@@ -186,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek car 4 ghante me 240 km chalti hai. Isi chaal se 7 ghante me kitna chalti hai?",

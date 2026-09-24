@@ -11,6 +11,26 @@
  "chapterTitle": "Connecting the Dots",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unka ________ mool-bindu (origin) hota hai.",
+     "a": "milan-bindu"
+    },
+    {
+     "q": "Table dekhkar batao: Mool-bindu O ka x kya hai?",
+     "a": "0"
+    },
+    {
+     "q": "Sahi ya galat batao: Do nirdeshankon ke beech doori nikaalne ke liye Pythagoras pramey lagta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Grap banana seekho - x aur y se kahani banti hai!"
   },
@@ -21,18 +41,14 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Grap banana seekho - x aur y se kahani banti hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"nirdeshank (coordinates)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Sahi ya galat batao: Ek bindu ko (x, y) se likhte hain - ise nirdeshank (coordinates) kehte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Grap banana seekho - x aur y se kahani banti hai!",
-    "Graph paper par do lakeerein kheenchte hain - x-aksh (horizontal) aur y-aksh (vertical).",
-    "\"nirdeshank (coordinates)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Do nirdeshankon ke beech doori nikaalne ke liye Pythagoras pramey lagta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "Ek bindu ko (x, y) se likhte hain - ise nirdeshank (coordinates) kehte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ek bindu ko (x, y) se likhte hain - ise nirdeshank (coordinates) kehte hain.",
-    "Do nirdeshankon ke beech doori nikaalne ke liye Pythagoras pramey lagta hai."
-   ]
   },
   {
    "type": "p",
@@ -88,22 +90,6 @@
     180,
     140,
     163
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Kuch aakar - jaise square, rectangle - ko grap par nirdeshankon se dikha sakte hain. - ise apne shabdon me samjhao.",
-    "\"B\" kya hota hai?",
-    "\"mool-bindu (origin)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kuch aakar - jaise square, rectangle - ko grap par nirdeshankon se dikha sakte hain.",
-    "3",
-    "\"mool-bindu (origin)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -170,6 +156,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Point (3, 0) kahan hota hai?",
@@ -183,6 +170,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Grap paper par (1,1), (5,1), (5,4), (1,4) plot karo - kaunsa aakar bana? Uska area batao.",

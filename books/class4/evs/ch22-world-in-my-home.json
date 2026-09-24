@@ -11,28 +11,44 @@
  "chapterTitle": "The World in my Home",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chai ki patti Assam se aati hai, cheeni Uttar Pradesh se, namak ________ se.",
+     "a": "Gujarat"
+    },
+    {
+     "q": "Table dekhkar batao: Chai patti ka kahan se (aam taur par) kya hai?",
+     "a": "Assam/Kerala"
+    },
+    {
+     "q": "Sahi ya galat batao: Kaee cheezein videshon se aati hain - jaise mobile, TV aur kuch khilone.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Ghar ki har cheez kahin se aayi hai - sabun, kapda, chai!"
   },
   {
-   "type": "p",
-   "text": "Chai ki patti Assam se aati hai, cheeni Uttar Pradesh se, namak Gujarat se."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 22.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ghar ki har cheez kahin se aayi hai - sabun, kapda, chai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"samaan (goods)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ghar ke samaan se pata chalta hai ki hum duniya ke kaee ________ se jude hain.",
+     "a": "ilaakon"
+    }
    ],
-   "answers": [
-    "Ghar ki har cheez kahin se aayi hai - sabun, kapda, chai!",
-    "Chai ki patti Assam se aati hai, cheeni Uttar Pradesh se, namak Gujarat se.",
-    "\"samaan (goods)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chai ki patti Assam se aati hai, cheeni Uttar Pradesh se, namak Gujarat se."
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Kaee cheezein videshon se aati hain - jaise mobile, TV aur kuch khilone."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 22.2",
-   "items": [
-    "Ghar ke samaan se pata chalta hai ki hum duniya ke kaee ilaakon se jude hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ghar ke samaan se pata chalta hai ki hum duniya ke kaee ilaakon se jude hain.",
-    "Kaee cheezein videshon se aati hain - jaise mobile, TV aur kuch khilone."
-   ]
   },
   {
    "type": "table",
@@ -92,20 +94,6 @@
     "Ghar me kaun si cheezein bahar se aati hain?",
     "Tumhare ilaake me kya banta hai?",
     "Videsh se kaun si cheezein aati hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 22.3",
-   "items": [
-    "\"Namak\" kya hota hai?",
-    "\"videsh (abroad)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Gujarat",
-    "\"videsh (abroad)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -163,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein batao jo videsh se aati hain.",
@@ -176,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar ke 5 samaan likho aur batao wo kahan se aaye hain.",

@@ -19,22 +19,6 @@
    "text": "\"Aaloo bola mujhko khaa lo\" - sabziyon ki rhyme."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.1",
-   "items": [
-    "Rhyme: Aaloo Bola (Rhymes) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aaloo\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rhyme: Aaloo Bola (Rhymes) - padho, samjho, karo.",
-    "\"Aaloo bola mujhko khaa lo\" - sabziyon ki rhyme.",
-    "\"aaloo\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Aaloo, tamatar, bhindi - sabziyon ke naam."
   },
@@ -43,40 +27,12 @@
    "text": "Sabzi khane se shakti milti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.2",
-   "items": [
-    "Aaloo, tamatar, bhindi - sabziyon ke naam. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Aaloo, tamatar, bhindi - sabziyon ke naam.",
-    "Sabzi khane se shakti milti hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rhyme me baat-cheet (dialogue) hoti hai."
   },
   {
    "type": "p",
    "text": "Rhyme gaakar yaad karo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.3",
-   "items": [
-    "Rhyme me baat-cheet (dialogue) hoti hai. - ise apne shabdon me samjhao.",
-    "\"tamatar\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rhyme me baat-cheet (dialogue) hoti hai.",
-    "\"tamatar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Rhyme: Aaloo Bola ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Rhyme: Aaloo Bola par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

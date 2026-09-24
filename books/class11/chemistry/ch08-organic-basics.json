@@ -15,44 +15,45 @@
    "text": "Organic Chemistry: Some Basic Principles and Techniques - concept, formula aur board pattern me sawaal."
   },
   {
-   "type": "p",
-   "text": "Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Numerical me ikai (unit) aur significant figures likhna mat bhoolo.",
+   "tag": "board-extra"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
-   "items": [
-    "Organic Chemistry: Some Basic Principles and Techniques - concept, formula aur board... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Organic Chemistry: Some Basic Principles and Techniques - concept, formula aur board pattern me sawaal.",
-    "Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai."
-   ]
+   "type": "p",
+   "text": "Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai."
   },
   {
    "type": "p",
    "text": "Karbon ka chatur-sanyojakta (tetravalency) aur katne (catenation) - lambi shrinkhala bana sakta hai."
   },
   {
-   "type": "p",
-   "text": "Vargeekaran (classification): khand (chain), shakha (branched), chakra (cyclic) aur sugandhi (aromatic)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Ruko aur socho",
    "items": [
-    "Karbon ka chatur-sanyojakta (tetravalency) aur katne (catenation) - lambi shrinkhala bana... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Karbon ka ________ (tetravalency) aur katne (catenation) - lambi shrinkhala bana sakta hai.",
+     "a": "chatur-sanyojakta"
+    },
+    {
+     "q": "Table dekhkar batao: -OH ka naam kya hai?",
+     "a": "alkohol"
+    },
+    {
+     "q": "Sahi ya galat batao: IUPAC naamkaran ke niyam - sabse lambi shrinkhala chuno aur number do.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Karbon ka chatur-sanyojakta (tetravalency) aur katne (catenation) - lambi shrinkhala bana sakta hai.",
-    "Vargeekaran (classification): khand (chain), shakha (branched), chakra (cyclic) aur sugandhi (aromatic)."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vargeekaran (classification): khand (chain), shakha (branched), chakra (cyclic) aur sugandhi (aromatic)."
   },
   {
    "type": "p",
@@ -63,22 +64,24 @@
    "text": "Samghat (isomerism): saman sutra par alag sanrachna - chain, position, functional aur stereo."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Samrudhh (functional) samooh: alkohol (-OH), aldehyde (-CHO), ketone (-CO-), tezaab... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Samrudhh (functional) samooh: alkohol (-OH), aldehyde (-CHO), ketone (-CO-), tezaab (-COOH), amine (-NH2).",
-    "Samghat (isomerism): saman sutra par alag sanrachna - chain, position, functional aur stereo."
-   ]
-  },
-  {
    "type": "p",
    "text": "Samrup (homologous) shreni: ek hi samooh, CH2 ka antar - gun milte-julte."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Samghat (isomerism): saman sutra par alag sanrachna - chain, position, ________ aur stereo.",
+     "a": "functional"
+    },
+    {
+     "q": "Sahi ya galat batao: Karbanik yogik ki pehchaan: qualitative (Lassaigne) aur quantitative (Kjeldahl) vishleshan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -162,29 +165,94 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: functional groups + IUPAC naam - organic ka aadhar."
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Karbon ka tetravalence aur catenation",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Karbon 4 aabandh banata hai aur lambi zanjeerein (catenation) - isliye crore lakh organic yogik (compounds) hote hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Chakra-bandhiya (homologous) shreni aur aachhadan (isomerism)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Same karma samooh, CH2 ka antar; isomerism: sanrachna saman nehi, gun alag (chain, position, functional).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Karma-samooh (functional group) aur unke naam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Alkane (-ane), alkene, alkyne, alcohol (-ol), aldehyde (-al), ketone (-one), acid (-oic acid), amine - naamkaran IUPAC ke niyam se.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Electron apasarpan (displacement) ke prabhav",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Inductive effect (-I), resonance (+R/-R) aur hyperconjugation - inhe dekhkar sthirtha aur reactivity tay hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Homolytic aur heterolytic tootne ka prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Homolytic se free radical (sam aavesh bantwara), heterolytic se carbocation aur carbanion; carbocation ka kram: 3 > 2 > 1 degree.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Abhikriyaon ke prakar aur mechanism",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan (addition - alkene), visthapan (substitution - alkane), viyojan aur punarvinyas; mechanism me teen kadam: initiation, propagation, termination.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aankik (quantitative) vishleshan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dumas vidhi (nitrogen), Kjeldahl vidhi (nitrogen), Carius vidhi (halogen/sulphur) - organic yogik me tattvon ka prashat nikalne ke liye.",
+   "tag": "vistaar"
   },
   {
    "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
-    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
-   ]
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Karbon ka tetravalence aur catenation, Chakra-bandhiya (homologous) shreni aur aachhadan (isomerism), Karma-samooh (functional group) aur unke naam, Electron apasarpan (displacement) ke prabhav, Homolytic aur heterolytic tootne ka prakar, Abhikriyaon ke prakar aur mechanism - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Functional group -COOH ka naam?",
@@ -193,8 +261,7 @@
         "alcohol",
         "amine"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Homologous me antar?",
@@ -203,8 +270,7 @@
         "O2",
         "H2O"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Chromatography kis liye?",
@@ -213,8 +279,7 @@
         "jodna",
         "jalana"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Addlition kriya kis me?",
@@ -223,8 +288,7 @@
         "alkane",
         "arene"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "C ka valency?",
@@ -233,215 +297,137 @@
         "2",
         "3"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Organic Chemistry: Some Basic Principles and Techniques - concept, formula aur board...\nKathan II: Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): IUPAC naamkaran ke niyam - sabse lambi shrinkhala chuno aur number do.\nKaaran (R): Karbon 4 aabandh banata hai aur lambi zanjeerein (catenation) - isliye crore lakh organic yogik (compounds) hote hain.",
+       "a": "a - Paath kehta hai: Karbon 4 aabandh banata hai aur lambi zanjeerein (catenation) - isliye crore lakh organic yogik (compounds) hote hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai.\nKaaran (R): Same karma samooh, CH2 ka antar; isomerism: sanrachna saman nehi, gun alag (chain, position, functional).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Karbon ka chatur-sanyojakta (tetravalency) aur katne (catenation) - lambi shrinkhala bana sakta hai.\nKaaran (R): Vargeekaran (classification): khand (chain), shakha (branched), chakra (cyclic) aur sugandhi (aromatic).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Heterolysis se kya banta hai?",
+       "a": "Carbocation aur carbanion."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "Samghat ke 2 prakar likho.",
-       "a": "Chain aur functional isomerism.",
-       "marks": 2
-      },
-      {
-       "q": "Heterolysis se kya banta hai?",
-       "a": "Carbocation aur carbanion.",
-       "marks": 2
+       "a": "Chain aur functional isomerism."
       },
       {
        "q": "IUPAC me sabse pehle kya dekhte hain?",
-       "a": "Sabse lambi chain.",
-       "marks": 2
-      }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
-    },
-    {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"-OH\" aur \"-CHO\" me do farak likho.",
-       "a": "-OH - alkohol; -CHO - aldehyde",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Vargeekaran (classification): khand (chain), shakha (branched),...",
-       "a": "Vargeekaran (classification): khand (chain), shakha (branched), chakra (cyclic) aur sugandhi (aromatic)",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Shudhikaran (purification): distillation, crystallisation,...",
-       "a": "Shudhikaran (purification): distillation, crystallisation, sublimation aur chromatography",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: IUPAC naamkaran ke niyam - sabse lambi shrinkhala chuno aur number do",
-       "a": "IUPAC naamkaran ke niyam - sabse lambi shrinkhala chuno aur number do",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Case-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Organic Chemistry: Some Basic Principles and Techniques - concept, formula aur board pattern me sawaal Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai. Karbon ka chatur-sanyojakta (tetravalency) aur katne (catenation) - lambi shrinkhala bana sakta hai",
-       "sub": [
-        {
-         "q": "Passage ke anusaar Organic Chemistry: Some Basic Principles and Techniques ke baare me likha hai - do line me batao.",
-         "a": "Organic Chemistry: Some Basic Principles and Techniques - concept, formula aur board pattern me sawaal",
-         "marks": 1
-        },
-        {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai",
-         "marks": 1
-        },
-        {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Karbon ka chatur-sanyojakta (tetravalency) aur katne (catenation) - lambi shrinkhala bana sakta hai",
-         "marks": 2
-        }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
-    },
-    {
-     "name": "E. Deergh uttar (5-5 mark)",
-     "items": [
-      {
-       "q": "Ethanol aur ethanoic acid ki sanrachna banao aur functional group batao.",
-       "a": "Ethanol - OH; acid - COOH.",
-       "marks": 5
+       "a": "Sabse lambi chain."
       },
       {
        "q": "Karbanik yogik ke shudhikaran ke 3 tarike likho.",
-       "a": "Distillation, crystallization, chromatography.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Distillation, crystallization, chromatography."
+      },
+      {
+       "q": "Samghat (isomerism) ke 3 prakar samjhao.",
+       "a": "Chain, position, functional."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ethanol aur ethanoic acid ki sanrachna banao aur functional group batao.",
+       "a": "Ethanol - OH; acid - COOH."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Organic Chemistry: Some Basic Principles and Techniques",
+       "passage": "Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai. Karbon ka chatur-sanyojakta (tetravalency) aur katne (catenation) - lambi shrinkhala bana sakta hai.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Toot-phoot (fission): homolysis (free radical) aur heterolysis (carbocation aur carbanion)",
+         "a": "Toot-phoot (fission): homolysis (free radical) aur heterolysis (carbocation aur carbanion)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: -OH ke liye kya diya gaya hai?",
+         "a": "alkohol"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me 5 karbanik padarth likho aur upyog batao.",
+       "a": "Cheeni, tel, sirka, kapda, plastic."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: functional groups + IUPAC naam - organic ka aadhar."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Functional group -COOH ka naam?",
-    "options": [
-     "carboxylic acid",
-     "alcohol",
-     "amine"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Homologous me antar?",
-    "options": [
-     "CH2",
-     "O2",
-     "H2O"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Chromatography kis liye?",
-    "options": [
-     "shudhikaran",
-     "jodna",
-     "jalana"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Addlition kriya kis me?",
-    "options": [
-     "alkene",
-     "alkane",
-     "arene"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "C ka valency?",
-    "options": [
-     "4",
-     "2",
-     "3"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Samghat ke 2 prakar likho.",
-    "a": "Chain aur functional isomerism."
-   },
-   {
-    "q": "Heterolysis se kya banta hai?",
-    "a": "Carbocation aur carbanion."
-   },
-   {
-    "q": "IUPAC me sabse pehle kya dekhte hain?",
-    "a": "Sabse lambi chain."
-   }
-  ],
-  "long": [
-   {
-    "q": "Ethanol aur ethanoic acid ki sanrachna banao aur functional group batao.",
-    "a": "Ethanol - OH; acid - COOH."
-   },
-   {
-    "q": "Karbanik yogik ke shudhikaran ke 3 tarike likho.",
-    "a": "Distillation, crystallization, chromatography."
-   },
-   {
-    "q": "Samghat (isomerism) ke 3 prakar samjhao.",
-    "a": "Chain, position, functional."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Apne ghar me 5 karbanik padarth likho aur upyog batao.",
-    "a": "Cheeni, tel, sirka, kapda, plastic."
-   }
-  ]
- }
+ ]
 }

@@ -11,6 +11,22 @@
  "chapterTitle": "Omana's Journey",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Omana apne maa-baap ke saath Kerala se ________ jaa rahi thi.",
+     "a": "Ahmedabad"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne seekha: ticket sambhal kar rakhna aur apne samaan ka dhyaan rakhna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Omana pehli baar train me baithi - station, ticket, berth, sab naya!"
   },
@@ -21,18 +37,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Omana pehli baar train me baithi - station, ticket, berth, sab naya! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"train\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Station par bahut bheed thi - ________, coolie, chart dekhne wale log.",
+     "a": "gaadiyan"
+    },
+    {
+     "q": "Sahi ya galat batao: Train me usne bistar bichhaya, khana khaaya aur khidki se bahar dekha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Omana pehli baar train me baithi - station, ticket, berth, sab naya!",
-    "Omana apne maa-baap ke saath Kerala se Ahmedabad jaa rahi thi.",
-    "\"train\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Train me usne bistar bichhaya, khana khaaya aur khidki se bahar dekha."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Station par bahut bheed thi - gaadiyan, coolie, chart dekhne wale log. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Station par bahut bheed thi - gaadiyan, coolie, chart dekhne wale log.",
-    "Train me usne bistar bichhaya, khana khaaya aur khidki se bahar dekha."
-   ]
   },
   {
    "type": "p",
@@ -67,20 +69,6 @@
     "Omana kahan jaa rahi thi?",
     "Station par usne kya-kya dekha?",
     "Train me safar ke liye kya zaroori hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Usne seekha: ticket sambhal kar rakhna aur apne samaan ka dhyaan rakhna. - ise apne shabdon me samjhao.",
-    "\"ticket\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Usne seekha: ticket sambhal kar rakhna aur apne samaan ka dhyaan rakhna.",
-    "\"ticket\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -138,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Station par kaam karne wale do logon ke naam likho.",
@@ -151,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne kisi safar ke baare me 4 line likho.",

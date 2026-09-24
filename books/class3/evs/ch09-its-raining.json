@@ -11,28 +11,44 @@
  "chapterTitle": "It’s Raining",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke baad mitti ki mehak aati hai.",
+     "a": "Baarish"
+    },
+    {
+     "q": "Table dekhkar batao: Mitti ka kya dikhta hai kya hai?",
+     "a": "mehak"
+    },
+    {
+     "q": "Sahi ya galat batao: Baarish se nadi-talab bharte hain aur zameen ke neeche paani jama hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Baarish aayi - mehak, keechad aur kagaz ki kashti!"
   },
   {
-   "type": "p",
-   "text": "Baarish ke baad mitti ki mehak aati hai. Kaee prakaar ke keede aur mendhak nikal aate hain. Paudhon ko paani milta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Baarish aayi - mehak, keechad aur kagaz ki kashti! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"baarish (rain)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kaee prakaar ke keede aur ________ nikal aate hain.",
+     "a": "mendhak"
+    }
    ],
-   "answers": [
-    "Baarish aayi - mehak, keechad aur kagaz ki kashti!",
-    "Baarish ke baad mitti ki mehak aati hai.",
-    "\"baarish (rain)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Baarish ke baad mitti ki mehak aati hai. Kaee prakaar ke keede aur mendhak nikal aate hain. Paudhon ko paani milta hai."
   },
   {
    "type": "p",
@@ -73,20 +89,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Baarish se nadi-talab bharte hain aur zameen ke neeche paani jama hota hai. - ise apne shabdon me samjhao.",
-    "\"Keechad (puddle)\" kya hota hai?"
-   ],
-   "answers": [
-    "Baarish se nadi-talab bharte hain aur zameen ke neeche paani jama hota hai.",
-    "paani ke gade"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Baarish ke baad mitti se kaisi smell aati hai?",
@@ -99,22 +101,6 @@
    "kind": "activity",
    "title": "Rain journal",
    "text": "Agli baarish par 10 minute baahar baitho (chhata le kar). Dekho, suno aur likho: kya-kya dikha, kaisi awaaz aayi."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Agli baarish par 10 minute baahar baitho (chhata le kar). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"keechad (puddle)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Agli baarish par 10 minute baahar baitho (chhata le kar).",
-    "Dekho, suno aur likho: kya-kya dikha, kaisi awaaz aayi.",
-    "\"keechad (puddle)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -165,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Baarish se kya-kya faayda hai?",
@@ -178,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Baarish ka ek din ka varnan 4 line me likho.",

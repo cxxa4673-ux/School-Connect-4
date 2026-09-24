@@ -19,22 +19,6 @@
    "text": "Lambai naapne ke liye kadam, haath ya scale use karte hain. Scale par centimetre (cm) aur metre (m) likha hota hai. 1 metre = 100 cm."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
-   "items": [
-    "Ek kadam, do kadam - kamre ki lambai naapo! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lambai (length)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek kadam, do kadam - kamre ki lambai naapo!",
-    "Lambai naapne ke liye kadam, haath ya scale use karte hain.",
-    "\"lambai (length)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Naapne ka tarika",
@@ -76,18 +60,6 @@
     "Ek kadam me kitne centimetre hote hain?",
     "Kitaab ki lambai kaise naapoge?",
     "1 metre me kitne cm hote hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "\"Haath ka span\" kya hota hai?"
-   ],
-   "answers": [
-    "mez, kitaab"
    ]
   },
   {
@@ -146,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein batao jo 1 metre se lambi hain.",
@@ -159,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Tumhare kadam se class ki lambai naapo aur likho.",
@@ -168,6 +142,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Bina scale, kaise pata karoge ki deewar 2 metre hai?",
@@ -175,20 +150,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Apne kamre ki lambai kadam se naapo. - ise apne shabdon me samjhao.",
-    "\"centimetre (cm)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Apne kamre ki lambai kadam se naapo.",
-    "\"centimetre (cm)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

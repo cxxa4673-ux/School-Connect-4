@@ -15,46 +15,48 @@
    "text": "Buddhih Sarvarthasadhika (Buddhi) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Buddhih Sarvarthasadhika (Buddhi) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"buddhih\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Buddhih ________\" - buddhi sab kaam sadh deti hai.",
+     "a": "sarvarthasadhika"
+    },
+    {
+     "q": "Sahi ya galat batao: Abhyas: subhashit aur kahani ka mel.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Buddhih Sarvarthasadhika (Buddhi) - shabd-arth, vakya aur abhyas.",
-    "\"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai.",
-    "\"buddhih\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai."
   },
   {
    "type": "p",
    "text": "Buddhi (wisdom) se badi samasya hal hoti hai."
   },
   {
-   "type": "p",
-   "text": "Bal (shakti) se badhkar buddhi kaam aati hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Buddhi (wisdom) se badi samasya hal hoti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Buddhi (wisdom) se badi ________ hal hoti hai.",
+     "a": "samasya"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani: chatur vyakti apni buddhi se bachta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Buddhi (wisdom) se badi samasya hal hoti hai.",
-    "Bal (shakti) se badhkar buddhi kaam aati hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bal (shakti) se badhkar buddhi kaam aati hai."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Abhyas: subhashit aur kahani ka mel."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Kahani: chatur vyakti apni buddhi se bachta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sadhika\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kahani: chatur vyakti apni buddhi se bachta hai.",
-    "Abhyas: subhashit aur kahani ka mel.",
-    "\"sadhika\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -168,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -181,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5 line me likho.",
@@ -194,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath ko zor se padho aur rikord karo.",

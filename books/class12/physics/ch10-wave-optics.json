@@ -15,24 +15,37 @@
    "text": "Wave Optics - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Wave Optics - board pattern: concept + formula + numerical. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"wave optics\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Yang ka ________ (double slit) pramey: fringe chaudai beta = lambda D / d.",
+     "a": "dvi-shirachhidra"
+    },
+    {
+     "q": "Table dekhkar batao: Fringe chaudai ka sutra kya hai?",
+     "a": "beta = lambda D / d"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: CD/DVD, anti-reflective coating aur holography.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Wave Optics - board pattern: concept + formula + numerical.",
-    "Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant.",
-    "\"wave optics\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +56,28 @@
    "text": "Yang ka dvi-shirachhidra (double slit) pramey: fringe chaudai beta = lambda D / d."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
-   "items": [
-    "Vyatikaran (interference) - tarang milne se chamak aur andhera; sagat (coherent) srot... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Vyatikaran (interference) - tarang milne se chamak aur andhera; sagat (coherent) srot chahiye.",
-    "Vyatikaran (interference) - tarang milne se chamak aur andhera; sagat (coherent) srot chahiye."
-   ]
-  },
-  {
    "type": "p",
    "text": "Vivartan (diffraction) - chhoti chhidra/kinare se tarang ka mudna."
   },
   {
-   "type": "p",
-   "text": "Vivartan me madhya adhiktam (central maximum) chauda hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Vivartan (diffraction) - chhoti chhidra/kinare se tarang ka mudna. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"wave optics\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ me madhya adhiktam (central maximum) chauda hota hai.",
+     "a": "Vivartan"
+    },
+    {
+     "q": "Sahi ya galat batao: Prakash ka rang wavelength par nirbhar; interference se rang dikhte hain (sabun ka bulbula).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Vivartan (diffraction) - chhoti chhidra/kinare se tarang ka mudna.",
-    "Vivartan me madhya adhiktam (central maximum) chauda hota hai.",
-    "\"wave optics\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vivartan me madhya adhiktam (central maximum) chauda hota hai."
   },
   {
    "type": "p",
@@ -144,30 +143,84 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: fringe chaudai ka numerical aur polarisation - dono aa sakte hain."
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Huygens ka siddhant",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Har bindu naya tarang-srot banta hai; aage ka tarang-satah (wavefront) in naye sroton ke sparsh-rekha se banta hai - isse paravartan/apvartan ke niyam nikalte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vyatikaran (interference) aur tarjme (fringe)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sanyojak (coherent) srot chahiye; path antar = n lambda par chamakdar (bright), (n + 1/2)lambda par andhera (dark); fringe width beta = D lambda/d.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Young ka dvishiro (double slit) prayog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Slit se do srot bante hain; beta = D lambda / d; isse tarang ki lambai (lambda) maapi jaati hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vivartan (diffraction)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ek slit se bhi tarang mudti hai; minima ke liye a sin theta = n lambda; slit jitni patli, vivartan utna faila hua.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Polarisation aur Brewster ka niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Anurpashthi (transverse) tarang hi polarise hoti hai; Brewster kone par paravartit kiran poori polarised hoti hai: tan i_p = n; Polaroid se light ko rok sakte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vibhedan shakti (resolving power) aur doorbee",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Doorbee ki vibhedan shakti 1.22 lambda/D par nirbhar; isi se microscope aur telescope ka design tay hota hai.",
+   "tag": "vistaar"
   },
   {
    "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: wave optics.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
-    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
-   ]
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Huygens ka siddhant, Vyatikaran (interference) aur tarjme (fringe), Young ka dvishiro (double slit) prayog, Vivartan (diffraction), Polarisation aur Brewster ka niyam, Vibhedan shakti (resolving power) aur doorbee - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Fringe chaudai?",
@@ -176,8 +229,7 @@
         "lambda d/D",
         "dD/lambda"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Polarisation kis tarang me?",
@@ -186,8 +238,7 @@
         "longitudinal",
         "dono"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Diffraction kya batati hai?",
@@ -196,8 +247,7 @@
         "kan prakriti",
         "kuch nahi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Malus niyam?",
@@ -206,8 +256,7 @@
         "I = I0 sin theta",
         "I = I0"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Sabun ke bulbule me rang kyun?",
@@ -216,215 +265,131 @@
         "diffraction",
         "reflection"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Wave Optics - board pattern: concept + formula + numerical\nKathan II: Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant.\nKaaran (R): Upyog: CD/DVD, anti-reflective coating aur holography.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vyatikaran (interference) - tarang milne se chamak aur andhera; sagat (coherent) srot chahiye.\nKaaran (R): Brewster ka niyam: tan theta_p = n.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Yang ka dvi-shirachhidra (double slit) pramey: fringe chaudai beta = lambda D / d.\nKaaran (R): Vivartan (diffraction) - chhoti chhidra/kinare se tarang ka mudna.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Sagat srot kya hai?",
-       "a": "Ek hi aavritti aur sthir kalaantar wale srot.",
-       "marks": 2
+       "a": "Ek hi aavritti aur sthir kalaantar wale srot."
       },
       {
        "q": "Vivartan ka udaharan.",
-       "a": "CD par rang, kinare par jhalak.",
-       "marks": 2
+       "a": "CD par rang, kinare par jhalak."
       },
       {
        "q": "Polaroid kya karta hai?",
-       "a": "Ek disha ki roshni rok deta hai.",
-       "marks": 2
+       "a": "Ek disha ki roshni rok deta hai."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Fringe chaudai\" aur \"Malus niyam\" me do farak likho.",
-       "a": "Fringe chaudai - beta = lambda D / d; Malus niyam - I = I0 cos^2 theta",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Vyatikaran (interference) - tarang milne se chamak aur andhera; sagat...",
-       "a": "Vyatikaran (interference) - tarang milne se chamak aur andhera; sagat (coherent) srot chahiye",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Wave Optics - board pattern: concept + formula + numerical",
-       "a": "Wave Optics - board pattern: concept + formula + numerical",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant",
-       "a": "Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Case-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Wave Optics - board pattern: concept + formula + numerical Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant. Vyatikaran (interference) - tarang milne se chamak aur andhera; sagat (coherent) srot chahiye",
-       "sub": [
-        {
-         "q": "Passage ke anusaar wave optics ke baare me likha hai - do line me batao.",
-         "a": "Wave Optics - board pattern: concept + formula + numerical",
-         "marks": 1
-        },
-        {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant",
-         "marks": 1
-        },
-        {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Vyatikaran (interference) - tarang milne se chamak aur andhera; sagat (coherent) srot chahiye",
-         "marks": 2
-        }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
-    },
-    {
-     "name": "E. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "600 nm ki roshni, D = 1 m, d = 0.5 mm - fringe chaudai nikaalo.",
-       "a": "beta = 600e-9 x 1 / 0.5e-3 = 1.2 mm.",
-       "marks": 5
+       "a": "beta = 600e-9 x 1 / 0.5e-3 = 1.2 mm."
       },
       {
        "q": "Interference aur diffraction me 4 farak likho.",
-       "a": "Srot, fringe ka aakar, chaudai.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Srot, fringe ka aakar, chaudai."
+      },
+      {
+       "q": "CD par rang kyun dikhte hain - 5 line likho.",
+       "a": "Diffraction grating ka kaam."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Wave Optics",
+       "passage": "Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant. Vyatikaran (interference) - tarang milne se chamak aur andhera; sagat (coherent) srot chahiye.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Prakash ka rang wavelength par nirbhar; interference se rang dikhte hain (sabun ka bulbula",
+         "a": "Prakash ka rang wavelength par nirbhar; interference se rang dikhte hain (sabun ka bulbula)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Fringe chaudai ke liye kya diya gaya hai?",
+         "a": "beta = lambda D / d"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Dhoop me chashme (polaroid) kis liye - 4 line.",
+       "a": "Chamak (glare) kam karta hai."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: fringe chaudai ka numerical aur polarisation - dono aa sakte hain."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Fringe chaudai?",
-    "options": [
-     "lambda D/d",
-     "lambda d/D",
-     "dD/lambda"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Polarisation kis tarang me?",
-    "options": [
-     "transverse",
-     "longitudinal",
-     "dono"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Diffraction kya batati hai?",
-    "options": [
-     "tarang prakriti",
-     "kan prakriti",
-     "kuch nahi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Malus niyam?",
-    "options": [
-     "I = I0 cos^2 theta",
-     "I = I0 sin theta",
-     "I = I0"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Sabun ke bulbule me rang kyun?",
-    "options": [
-     "interference",
-     "diffraction",
-     "reflection"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Sagat srot kya hai?",
-    "a": "Ek hi aavritti aur sthir kalaantar wale srot."
-   },
-   {
-    "q": "Vivartan ka udaharan.",
-    "a": "CD par rang, kinare par jhalak."
-   },
-   {
-    "q": "Polaroid kya karta hai?",
-    "a": "Ek disha ki roshni rok deta hai."
-   }
-  ],
-  "long": [
-   {
-    "q": "600 nm ki roshni, D = 1 m, d = 0.5 mm - fringe chaudai nikaalo.",
-    "a": "beta = 600e-9 x 1 / 0.5e-3 = 1.2 mm."
-   },
-   {
-    "q": "Interference aur diffraction me 4 farak likho.",
-    "a": "Srot, fringe ka aakar, chaudai."
-   },
-   {
-    "q": "CD par rang kyun dikhte hain - 5 line likho.",
-    "a": "Diffraction grating ka kaam."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Dhoop me chashme (polaroid) kis liye - 4 line.",
-    "a": "Chamak (glare) kam karta hai."
-   }
-  ]
- }
+ ]
 }

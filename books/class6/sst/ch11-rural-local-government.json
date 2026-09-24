@@ -15,46 +15,52 @@
    "text": "Gram Panchayat - gaon ki apni sarkar!"
   },
   {
-   "type": "p",
-   "text": "Gaon ki sarkar ko Gram Panchayat kehte hain. Iske pramukh Sarpanch (ya Gram Pradhan) hote hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Gram Panchayat - gaon ki apni sarkar! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gram panchayat\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Gaon ki sarkar ko Gram ________ kehte hain.",
+     "a": "Panchayat"
+    },
+    {
+     "q": "Table dekhkar batao: Sadak aur naali ka kaun kare kya hai?",
+     "a": "Panchayat"
+    },
+    {
+     "q": "Sahi ya galat batao: Panchayat ke chunav me 1/3 seat mahilaon ke liye aarakshit hoti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Gram Panchayat - gaon ki apni sarkar!",
-    "Gaon ki sarkar ko Gram Panchayat kehte hain.",
-    "\"gram panchayat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gaon ki sarkar ko Gram Panchayat kehte hain. Iske pramukh Sarpanch (ya Gram Pradhan) hote hain."
   },
   {
    "type": "p",
    "text": "Gram Panchayat ke kaam: sadak, naali, street light, paani, safai, school aur swasthya ki suvidha."
   },
   {
-   "type": "p",
-   "text": "Gram Sabha ke saare vayask gaon-wale milte hain aur faisle lete hain. Panchayat ke kharch ka hisaab Gram Sabha me rakha jaata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Gram Panchayat ke kaam: sadak, naali, street light, paani, safai, school aur swasthya ki... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Gram ________ ke kaam: sadak, naali, street light, paani, safai, school aur swasthya ki suvidha.",
+     "a": "Panchayat"
+    },
+    {
+     "q": "Sahi ya galat batao: Gram Panchayat ko sarkar se paisa milta hai aur gaon ke log bhi \"shramdaan\" karte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Gram Panchayat ke kaam: sadak, naali, street light, paani, safai, school aur swasthya ki suvidha.",
-    "Gram Sabha ke saare vayask gaon-wale milte hain aur faisle lete hain."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gram Sabha ke saare vayask gaon-wale milte hain aur faisle lete hain. Panchayat ke kharch ka hisaab Gram Sabha me rakha jaata hai."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Panchayat ke chunav me 1/3 seat mahilaon ke liye aarakshit hoti hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Gram Panchayat ko sarkar se paisa milta hai aur gaon ke log bhi \"shramdaan\" karte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gram sabha\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Gram Panchayat ko sarkar se paisa milta hai aur gaon ke log bhi \"shramdaan\" karte hain.",
-    "Panchayat ke chunav me 1/3 seat mahilaon ke liye aarakshit hoti hain.",
-    "\"gram sabha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -173,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Panchayat ke 3 kaam likho.",
@@ -186,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek gaon ki samasya chuno aur likho panchayat usko kaise theek kar sakti hai - 4 line.",

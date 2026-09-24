@@ -15,46 +15,56 @@
    "text": "Nimbu khatta, sabun chikna, paani neutral - acid, base aur neutral!"
   },
   {
-   "type": "p",
-   "text": "Jin padarthon ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Nimbu khatta, sabun chikna, paani neutral - acid, base aur neutral! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"amliya (acid)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Jin ________ ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka.",
+     "a": "padarthon"
+    },
+    {
+     "q": "litmus kya hai? Apne shabdon me likho.",
+     "a": "Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko neela karte hain, wo kshaariya (base) hote hain - sabun, chuna, baking soda."
+    },
+    {
+     "q": "Table dekhkar batao: Nimbu ka ras ka prakar kya hai?",
+     "a": "acid"
+    }
    ],
-   "answers": [
-    "Nimbu khatta, sabun chikna, paani neutral - acid, base aur neutral!",
-    "Jin padarthon ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka.",
-    "\"amliya (acid)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jin padarthon ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka."
   },
   {
    "type": "p",
    "text": "Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko neela karte hain, wo kshaariya (base) hote hain - sabun, chuna, baking soda."
   },
   {
-   "type": "p",
-   "text": "Jo na amliya na kshaariya hon, wo udasin (neutral) hain - paani, namak ka ghol."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "salt kya hai? Apne shabdon me likho.",
+     "a": "Acid aur base milne par lavan (salt) aur paani banta hai - ise udasinikaran kehte hain."
+    },
+    {
+     "q": "Khaali sthaan bharo: Jo na amliya na ________ hon, wo udasin (neutral) hain - paani, namak ka ghol.",
+     "a": "kshaariya"
+    },
+    {
+     "q": "Sahi ya galat batao: Natural indicators: haldi (base me laal), laal patta gobhi ka ras, gulab ki pankhudi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko neela karte hain, wo kshaariya (base) hote hain - sabun, chuna, baking soda.",
-    "Jo na amliya na kshaariya hon, wo udasin (neutral) hain - paani, namak ka ghol."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jo na amliya na kshaariya hon, wo udasin (neutral) hain - paani, namak ka ghol."
   },
   {
    "type": "p",
@@ -63,22 +73,6 @@
   {
    "type": "p",
    "text": "Natural indicators: haldi (base me laal), laal patta gobhi ka ras, gulab ki pankhudi."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Acid aur base milne par lavan (salt) aur paani banta hai - ise udasinikaran kehte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"udasin (neutral)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Acid aur base milne par lavan (salt) aur paani banta hai - ise udasinikaran kehte hain.",
-    "Acid aur base milne par lavan (salt) aur paani banta hai - ise udasinikaran kehte hain.",
-    "\"udasin (neutral)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -175,6 +169,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do natural indicators ke naam likho.",
@@ -188,6 +183,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ghar ke 5 padarth acid/base me baanto aur ek test likhkar batao.",

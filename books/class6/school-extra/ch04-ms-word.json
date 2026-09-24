@@ -19,22 +19,6 @@
    "text": "Word me patra, project aur report likhte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
-   "items": [
-    "Word Processing: MS Word (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"font\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Word Processing: MS Word (Computer / IT) - padho, samjho, karo.",
-    "Word me patra, project aur report likhte hain.",
-    "\"font\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Font, size, colour se likhai sundar banate hain."
   },
@@ -43,42 +27,12 @@
    "text": "Bold, Italic, Underline se akshar ubharte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Font, size, colour se likhai sundar banate hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Font, size, colour se likhai sundar banate hain.",
-    "Bold, Italic, Underline se akshar ubharte hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bullets, numbering aur table se sundar layout."
   },
   {
    "type": "p",
    "text": "Spell check se galti sudharti hai - F7."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Bullets, numbering aur table se sundar layout. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"table\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bullets, numbering aur table se sundar layout.",
-    "Spell check se galti sudharti hai - F7.",
-    "\"table\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Word Processing: MS Word ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Word Processing: MS Word par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

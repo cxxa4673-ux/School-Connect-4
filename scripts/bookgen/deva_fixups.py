@@ -340,7 +340,8 @@ FIX.update({'pe': 'शारीरिक शिक्षा', 'ikaiyan': 'इक
 
 
 FIX.update({'sections': 'खंड', 'section': 'खंड', 'sectionss': 'खंडों', 'nishaniyan': 'निशानियाँ',
-            'nazara': 'नज़ारा', 'bindu': 'बिंदु', 'mudde': 'मुख्य बिंदु', 'doohrao': 'दोहराओ', 'doohraao': 'दोहराओ', 'dohrao': 'दोहराओ', 'dohraao': 'दोहराओ', 'dohra': 'दोहरा', 'doohrdo': 'दोहराओ', 'vise': 'वार', 'wise': 'वार', 'paath-wise': 'पाठ-वार',
+            'nazara': 'नज़ारा', 'bindu': 'बिंदु', 'mudde': 'मुख्य बिंदु', 'doohrao': 'दोहराओ', 'doohraao': 'दोहराओ', 'dohrao': 'दोहराओ', 'dohraao': 'दोहराओ', 'dohra': 'दोहरा', 'doohrdo': 'दोहराओ', 'vise': 'वार', 'jitne': 'जितने', 'jitna': 'जितना', 'jitni': 'जितनी', 'unhi': 'उन्हीं', 'inhi': 'इन्हीं', 'yahan': 'यहाँ', 'yahaan': 'यहाँ', 'blueprint': 'ब्लूप्रिंट',
+            'scheme': 'योजना', 'marking': 'अंकन', 'banaawat': 'बनावट', 'banao': 'बनाओ', 'wise': 'वार', 'paath-wise': 'पाठ-वार',
             'doohraao': 'दोहराओ', 'dohrao': 'दोहराओ', 'dohraao': 'दोहराओ', 'dohra': 'दोहरा', 'jaanch': 'जाँच'})
 
 

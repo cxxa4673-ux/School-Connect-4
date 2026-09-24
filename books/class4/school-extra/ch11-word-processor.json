@@ -19,22 +19,6 @@
    "text": "Word processor me sudhri likhai hoti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
-   "items": [
-    "Word Processor Basics (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"word\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Word Processor Basics (Computer) - padho, samjho, karo.",
-    "Word processor me sudhri likhai hoti hai.",
-    "\"word\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Font - akshar ka aakaar aur roop."
   },
@@ -43,40 +27,12 @@
    "text": "Bold, Italic, Underline se akshar ubharte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Font - akshar ka aakaar aur roop. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Font - akshar ka aakaar aur roop.",
-    "Bold, Italic, Underline se akshar ubharte hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Alignment - left, centre, right."
   },
   {
    "type": "p",
    "text": "Print se kaagaz par chhapai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Alignment - left, centre, right. - ise apne shabdon me samjhao.",
-    "\"bold\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Alignment - left, centre, right.",
-    "\"bold\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Word Processor Basics ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Word Processor Basics par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

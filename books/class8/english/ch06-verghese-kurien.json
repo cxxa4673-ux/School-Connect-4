@@ -15,22 +15,24 @@
    "text": "Unit 2 - Values and Dispositions"
   },
   {
-   "type": "p",
-   "text": "Gujarat ke Anand gaon me ek aadmi ne sapna dekha - \"Doodh bechne wale kisan khud maalik banenge.\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 2 - Values and Dispositions Gujarat ke Anand gaon me ek aadmi ne sapna dekha -... - ise apne shabdon me samjhao.",
-    "\"sahakari\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Verghese Kurien (1921-2012) ne gaon ki ________ samiti ko joda - Amul brand bana, aur kisanon ko doodh ka poora daam mila.",
+     "a": "sahakari"
+    },
+    {
+     "q": "Sahi ya galat batao: Unka sapna tha - \"Main bhi ek sapna dekhta tha, par usse poora karne me kaam kaat (labour) laga.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 2 - Values and Dispositions Gujarat ke Anand gaon me ek aadmi ne sapna dekha - \"Doodh bechne wale kisan khud maalik banenge.\"",
-    "\"sahakari\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gujarat ke Anand gaon me ek aadmi ne sapna dekha - \"Doodh bechne wale kisan khud maalik banenge.\""
   },
   {
    "type": "p",
@@ -43,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Verghese Kurien (1921-2012) ne gaon ki sahakari samiti ko joda - Amul brand bana, aur... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Pehle ________ (middleman) daam kha jaate the.",
+     "a": "beecholiye"
+    },
+    {
+     "q": "Sahi ya galat batao: Kurien ki soch: ekta me shakti, aur technology gaon tak pahunchana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Verghese Kurien (1921-2012) ne gaon ki sahakari samiti ko joda - Amul brand bana, aur kisanon ko doodh ka poora daam mila.",
-    "Pehle beecholiye (middleman) daam kha jaate the."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,22 +65,6 @@
   {
    "type": "p",
    "text": "Bharat duniya ka sabse bada doodh utpadak desh ban gaya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Operation Flood (1970-1996) ne Bharat me doodh utpadan me kaanti (revolution) la di -... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"White Revolution\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Operation Flood (1970-1996) ne Bharat me doodh utpadan me kaanti (revolution) la di - \"White Revolution\".",
-    "Bharat duniya ka sabse bada doodh utpadak desh ban gaya.",
-    "\"White Revolution\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -179,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Beecholiye ka nuksaan kya tha?",
@@ -192,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Draught (kurien ke) soch ke 3 sabak likho.",

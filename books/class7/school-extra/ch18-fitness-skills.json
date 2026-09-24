@@ -19,22 +19,6 @@
    "text": "Fitness ke 5 component - shakti, gati, lachilapan, sahan-shakti, santulan."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.1",
-   "items": [
-    "Physical Fitness and Sports Skills (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"fitness\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Physical Fitness and Sports Skills (Health & PE) - padho, samjho, karo.",
-    "Fitness ke 5 component - shakti, gati, lachilapan, sahan-shakti, santulan.",
-    "\"fitness\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Warm-up se chot se bachav."
   },
@@ -45,18 +29,6 @@
   {
    "type": "p",
    "text": "Skill - daura, kood, phenk aur pakad."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.2",
-   "items": [
-    "Skill - daura, kood, phenk aur pakad. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Skill - daura, kood, phenk aur pakad."
-   ]
   },
   {
    "type": "p",
@@ -85,22 +57,6 @@
    "widths": [
     170,
     313
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.3",
-   "items": [
-    "Khel ka mahatva - team spirit aur anushasan. - ise apne shabdon me samjhao.",
-    "\"Flexibility\" kya hota hai?",
-    "\"skill\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Khel ka mahatva - team spirit aur anushasan.",
-    "sit and reach",
-    "\"skill\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Physical Fitness and Sports Skills ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Physical Fitness and Sports Skills par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

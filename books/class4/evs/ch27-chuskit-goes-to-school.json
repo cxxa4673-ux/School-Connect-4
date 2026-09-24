@@ -11,6 +11,26 @@
  "chapterTitle": "Chuskit Goes to School",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chhoti umar me ek ________ me uske pair chalne band ho gaye.",
+     "a": "durghatna"
+    },
+    {
+     "q": "ramp kya hai? Apne shabdon me likho.",
+     "a": "Gaon ke logon ne milkar uske liye ek ramp aur saaf raasta banaya."
+    },
+    {
+     "q": "Sahi ya galat batao: Ab Chuskit school jaati hai, dost banati hai aur apne sapne dekhti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Chuskit wheelchair par hai - par uske sapne bade hain!"
   },
@@ -21,18 +41,14 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 27.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Chuskit wheelchair par hai - par uske sapne bade hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"wheelchair\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Pehle wo school nahi ja paati thi kyunki raste me ________ aur patthar the.",
+     "a": "seerhiyan"
+    }
    ],
-   "answers": [
-    "Chuskit wheelchair par hai - par uske sapne bade hain!",
-    "Chhoti umar me ek durghatna me uske pair chalne band ho gaye.",
-    "\"wheelchair\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Gaon ke logon ne milkar uske liye ek ramp aur saaf raasta banaya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 27.2",
-   "items": [
-    "Pehle wo school nahi ja paati thi kyunki raste me seerhiyan aur patthar the. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Pehle wo school nahi ja paati thi kyunki raste me seerhiyan aur patthar the.",
-    "Pehle wo school nahi ja paati thi kyunki raste me seerhiyan aur patthar the."
-   ]
   },
   {
    "type": "p",
@@ -67,20 +69,6 @@
     "Chuskit school kyun nahi ja paati thi?",
     "Gaon walon ne kya kiya?",
     "Chuskit ab kya karti hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 27.3",
-   "items": [
-    "Ab Chuskit school jaati hai, dost banati hai aur apne sapne dekhti hai. - ise apne shabdon me samjhao.",
-    "\"ramp\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ab Chuskit school jaati hai, dost banati hai aur apne sapne dekhti hai.",
-    "\"ramp\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -138,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Chuskit ko pehle kis cheez se dikkat thi?",
@@ -151,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne school me ek divyang dost ki madad ke liye 3 kaam likho.",

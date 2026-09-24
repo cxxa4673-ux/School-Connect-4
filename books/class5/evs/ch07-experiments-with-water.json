@@ -19,42 +19,12 @@
    "text": "Kuch cheezein paani me tairti hain (plastic ki gend, lakdi) aur kuch doob jaati hain (patthar, loha)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
-   "items": [
-    "Paani me cheezein tairti hain ya doobti hain - chalo experiment karein! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tairna (float)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Paani me cheezein tairti hain ya doobti hain - chalo experiment karein!",
-    "Kuch cheezein paani me tairti hain (plastic ki gend, lakdi) aur kuch doob jaati hain (patthar, loha).",
-    "\"tairna (float)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Namak paani me ghul jaata hai. Ret nahi ghalti - wo neeche baith jaati hai."
   },
   {
    "type": "p",
    "text": "Tel paani par upar aa jaata hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "Ret nahi ghalti - wo neeche baith jaati hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ret nahi ghalti - wo neeche baith jaati hai.",
-    "Tel paani par upar aa jaata hai."
-   ]
   },
   {
    "type": "table",
@@ -96,20 +66,6 @@
     "Kaun si cheezein paani me tairti hain?",
     "Namak paani me kahan gaya?",
     "Tel paani me upar kyun aata hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "\"Namak\" kya hota hai?",
-    "\"ghalna (dissolve)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "ghalta hai",
-    "\"ghalna (dissolve)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -167,6 +123,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein likho jo paani me ghalti hain.",
@@ -180,6 +137,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek experiment likho: gande paani se saaf paani kaise banaoge?",

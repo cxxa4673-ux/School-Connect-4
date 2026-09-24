@@ -19,22 +19,6 @@
    "text": "Khet ke chaaron taraf ka ghera (fence) banane ke liye humein lambai chahiye - ise perimeter kehte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
-   "items": [
-    "Khet ka ghera kitna lamba - aur andar kitni jagah? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"perimeter\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Khet ka ghera kitna lamba - aur andar kitni jagah?",
-    "Khet ke chaaron taraf ka ghera (fence) banane ke liye humein lambai chahiye - ise perimeter kehte hain.",
-    "\"perimeter\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Khet ke andar ki jagah ko area kehte hain - lambai x chaurai."
   },
@@ -70,20 +54,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "Khet ke andar ki jagah ko area kehte hain - lambai x chaurai. - ise apne shabdon me samjhao.",
-    "\"8 m x 8 m\" kya hota hai?"
-   ],
-   "answers": [
-    "Khet ke andar ki jagah ko area kehte hain - lambai x chaurai.",
-    "32 m"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Perimeter ka matlab kya hai?",
@@ -96,20 +66,6 @@
    "kind": "activity",
    "title": "Fence maths",
    "text": "Apne kamre ki lambai aur chaurai naapo. Perimeter aur area nikaalo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Apne kamre ki lambai aur chaurai naapo. - ise apne shabdon me samjhao.",
-    "\"ghera (fence)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Apne kamre ki lambai aur chaurai naapo.",
-    "\"ghera (fence)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -160,6 +116,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "5 m x 3 m khet ka area batao.",
@@ -173,6 +130,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek kisan ke khet ki lambai 20 m aur chaurai 10 m hai. Uske chaaron taraf 2 chakkar taar lagana hai - kitna taar chahiye?",

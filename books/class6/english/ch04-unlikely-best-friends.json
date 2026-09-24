@@ -15,44 +15,52 @@
    "text": "Unit 2 - Friendship"
   },
   {
-   "type": "p",
-   "text": "Ek kutta aur ek billi ek hi chhat par rehte the - dono ko ek doosre se nafrat thi."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 2 - Friendship Ek kutta aur ek billi ek hi chhat par rehte the - dono ko ek doosre... - ise apne shabdon me samjhao.",
-    "\"unlikely\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ek kutta aur ek billi ek hi chhat par rehte the - dono ko ek ________ se nafrat thi.",
+     "a": "doosre"
+    },
+    {
+     "q": "shelter kya hai? Apne shabdon me likho.",
+     "a": "Ek raat bhaari baarish aayi; dono ek hi chhote chhajje (shelter) me sath aa gaye."
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: mushkil waqt mein banaye rishte sabse pakke hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 2 - Friendship Ek kutta aur ek billi ek hi chhat par rehte the - dono ko ek doosre se nafrat thi.",
-    "\"unlikely\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek kutta aur ek billi ek hi chhat par rehte the - dono ko ek doosre se nafrat thi."
   },
   {
    "type": "p",
    "text": "Ek raat bhaari baarish aayi; dono ek hi chhote chhajje (shelter) me sath aa gaye."
   },
   {
-   "type": "p",
-   "text": "Thand se bachne ke liye dono ek doosre ke paas baithe - aur baat karne lage."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ek raat bhaari baarish aayi; dono ek hi chhote chhajje (shelter) me sath aa gaye. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Thand se ________ ke liye dono ek doosre ke paas baithe - aur baat karne lage.",
+     "a": "bachne"
+    },
+    {
+     "q": "Sahi ya galat batao: Subah hone par dono doston me badal gaye - ek doosre ke saath khaana baantne lage.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek raat bhaari baarish aayi; dono ek hi chhote chhajje (shelter) me sath aa gaye.",
-    "Thand se bachne ke liye dono ek doosre ke paas baithe - aur baat karne lage."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Thand se bachne ke liye dono ek doosre ke paas baithe - aur baat karne lage."
   },
   {
    "type": "p",
@@ -61,22 +69,6 @@
   {
    "type": "p",
    "text": "Gaon walon ne dekha to hairan rah gaye - \"Ye dost kaise ban gaye?\""
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Subah hone par dono doston me badal gaye - ek doosre ke saath khaana baantne lage. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"companion\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Subah hone par dono doston me badal gaye - ek doosre ke saath khaana baantne lage.",
-    "Gaon walon ne dekha to hairan rah gaye - \"Ye dost kaise ban gaye?\"",
-    "\"companion\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -175,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Companion\" ka matlab likho.",
@@ -188,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Sachcha dost kaun hota hai\" - 5 line likho.",

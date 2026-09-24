@@ -15,46 +15,48 @@
    "text": "Yo Janati Sah Panditah (Pandit) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Yo Janati Sah Panditah (Pandit) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"panditah\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Yo janati sah ________\" - jo jaanta hai wahi pandit hai.",
+     "a": "panditah"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: gyaan, vidya aur kriya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Yo Janati Sah Panditah (Pandit) - shabd-arth, vakya aur abhyas.",
-    "\"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai.",
-    "\"panditah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai."
   },
   {
    "type": "p",
    "text": "Gyaan (knowledge) se pandit banta hai, dhan se nahi."
   },
   {
-   "type": "p",
-   "text": "Vidya (learning) ka samman sabse bada."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Gyaan (knowledge) se pandit banta hai, dhan se nahi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Janati (jaanta hai), pathati (padhta hai), ________ (likhta hai).",
+     "a": "likhati"
+    },
+    {
+     "q": "Sahi ya galat batao: Vidya (learning) ka samman sabse bada.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Gyaan (knowledge) se pandit banta hai, dhan se nahi.",
-    "Vidya (learning) ka samman sabse bada."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vidya (learning) ka samman sabse bada."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Vishay: gyaan, vidya aur kriya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Janati (jaanta hai), pathati (padhta hai), likhati (likhta hai). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"vidya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Janati (jaanta hai), pathati (padhta hai), likhati (likhta hai).",
-    "Vishay: gyaan, vidya aur kriya.",
-    "\"vidya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -164,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -177,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5 line me likho.",
@@ -190,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath ko zor se padho aur rikord karo.",

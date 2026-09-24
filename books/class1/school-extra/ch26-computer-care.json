@@ -19,22 +19,6 @@
    "text": "Computer ko dhool (dust) se bachao."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 26.1",
-   "items": [
-    "Computer Care (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dekhbhal\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Computer Care (Computer) - padho, samjho, karo.",
-    "Computer ko dhool (dust) se bachao.",
-    "\"dekhbhal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Khaana-peena computer ke paas nahi."
   },
@@ -43,38 +27,12 @@
    "text": "Screen ko ungli se mat chhuo."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 26.2",
-   "items": [
-    "Khaana-peena computer ke paas nahi. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Khaana-peena computer ke paas nahi."
-   ]
-  },
-  {
    "type": "p",
    "text": "Computer band (shut down) karke chhodo."
   },
   {
    "type": "p",
    "text": "Bijli ke taaro se door raho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 26.3",
-   "items": [
-    "Computer band (shut down) karke chhodo. - ise apne shabdon me samjhao.",
-    "\"shut down\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Computer band (shut down) karke chhodo.",
-    "\"shut down\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Computer Care ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Computer Care par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

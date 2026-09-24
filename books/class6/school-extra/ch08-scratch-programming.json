@@ -19,22 +19,6 @@
    "text": "Scratch me drag-drop se program banta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
-   "items": [
-    "Scratch: Block Programming (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"scratch\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Scratch: Block Programming (Computer / IT) - padho, samjho, karo.",
-    "Scratch me drag-drop se program banta hai.",
-    "\"scratch\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Sprite - patra jo screen par hota hai."
   },
@@ -43,42 +27,12 @@
    "text": "Block - jaise \"move 10 steps\", \"say Hello\"."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Sprite - patra jo screen par hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Sprite - patra jo screen par hota hai.",
-    "Block - jaise \"move 10 steps\", \"say Hello\"."
-   ]
-  },
-  {
    "type": "p",
    "text": "Event block \"when green flag clicked\" se shuru."
   },
   {
    "type": "p",
    "text": "Loop block se kaam baar-baar dohrata hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Event block \"when green flag clicked\" se shuru. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"block\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Event block \"when green flag clicked\" se shuru.",
-    "Loop block se kaam baar-baar dohrata hai.",
-    "\"block\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Scratch: Block Programming ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Scratch: Block Programming par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

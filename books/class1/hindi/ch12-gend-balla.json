@@ -15,10 +15,6 @@
    "text": "Gend-Balla (Khel) - khel | padho, samjho aur khush ho jao."
   },
   {
-   "type": "p",
-   "text": "Gend (ball) aur balla (bat) ka khel."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/kids-play.jpg",
    "caption": "Bacche maidan me khelte hue.",
@@ -27,40 +23,46 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Gend-Balla (Khel) - khel | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gend\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ dono - hansi ke saath.",
+     "a": "Haarna-jeetna"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: khel, niyam aur swasthya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Gend-Balla (Khel) - khel | padho, samjho aur khush ho jao.",
-    "Gend (ball) aur balla (bat) ka khel.",
-    "\"gend\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gend (ball) aur balla (bat) ka khel."
   },
   {
    "type": "p",
    "text": "Khel me niyam (rules) aur safai (fair play)."
   },
   {
-   "type": "p",
-   "text": "Haarna-jeetna dono - hansi ke saath."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Khel me niyam (rules) aur safai (fair play). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Khel se ________ strong hota hai.",
+     "a": "sharir"
+    },
+    {
+     "q": "Sahi ya galat batao: Khel me niyam (rules) aur safai (fair play).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Khel me niyam (rules) aur safai (fair play).",
-    "Haarna-jeetna dono - hansi ke saath."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Haarna-jeetna dono - hansi ke saath."
   },
   {
    "type": "p",
@@ -69,22 +71,6 @@
   {
    "type": "p",
    "text": "Vishay: khel, niyam aur swasthya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Khel se sharir strong hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"khel\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Khel se sharir strong hota hai.",
-    "Vishay: khel, niyam aur swasthya.",
-    "\"khel\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -165,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -178,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -191,6 +179,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

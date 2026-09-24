@@ -15,10 +15,6 @@
    "text": "Tez hawa, kaali ghata, ped jhukne lage. Baagiche me toofan aaya!"
   },
   {
-   "type": "p",
-   "text": "The wind grew strong. The clouds turned dark grey."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/scene-garden.jpg",
    "caption": "School ki bagiya me paudhe sinchna.",
@@ -27,16 +23,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Tez hawa, kaali ghata, ped jhukne lage. - ise apne shabdon me samjhao.",
-    "\"storm (toofan)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: The ________ plants shook with fear.",
+     "a": "little"
+    },
+    {
+     "q": "Sahi ya galat batao: The garden was safe - because the plants helped each other.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Tez hawa, kaali ghata, ped jhukne lage.",
-    "\"storm (toofan)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The wind grew strong. The clouds turned dark grey."
   },
   {
    "type": "p",
@@ -49,16 +51,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "The little plants shook with fear. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: A ________ said, \"Hold my hand, little grass!\"",
+     "a": "flower"
+    },
+    {
+     "q": "Sahi ya galat batao: The grass said, \"Hold my hand, little leaf!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "The little plants shook with fear.",
-    "A flower said, \"Hold my hand, little grass!\""
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -67,20 +71,6 @@
   {
    "type": "p",
    "text": "All the plants held together."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "The grass said, \"Hold my hand, little leaf!\" All the plants held together. - ise apne shabdon me samjhao.",
-    "\"bend (jhukna)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "The grass said, \"Hold my hand, little leaf!\" All the plants held together.",
-    "\"bend (jhukna)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -155,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What shook with fear?",
@@ -168,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write how you can help your friends in a difficult time.",

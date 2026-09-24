@@ -19,22 +19,6 @@
    "text": "Fal (fruits) mitha aur ras wala hota hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
-   "items": [
-    "Fruits and Vegetables (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Fruits and Vegetables (GK) - padho, samjho, karo.",
-    "Fal (fruits) mitha aur ras wala hota hai.",
-    "\"aam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Sabzi (vegetables) khane me pakayi jaati hai."
   },
@@ -43,40 +27,12 @@
    "text": "Fal aur sabzi se shakti aur swasthya milta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Sabzi (vegetables) khane me pakayi jaati hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Sabzi (vegetables) khane me pakayi jaati hai.",
-    "Fal aur sabzi se shakti aur swasthya milta hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Roz fal khana chahiye."
   },
   {
    "type": "p",
    "text": "Sabzi dhokar kaato - safai zaroori."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Sabzi dhokar kaato - safai zaroori. - ise apne shabdon me samjhao.",
-    "\"seb\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sabzi dhokar kaato - safai zaroori.",
-    "\"seb\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -162,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Fruits and Vegetables ke bare me ek line likho.",
@@ -175,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Fruits and Vegetables par 5 line likho - kya, kaise aur kyun.",
@@ -188,6 +146,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

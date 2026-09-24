@@ -15,24 +15,37 @@
    "text": "Atoms - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Atoms - board pattern: concept + formula + numerical. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"atoms\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Rutherford ka ________ pramey - kendra chhota aur dhanatmak.",
+     "a": "alpha-particle"
+    },
+    {
+     "q": "Table dekhkar batao: Lyman ka kshetra kya hai?",
+     "a": "ultraviolet"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: laser, atomic clock aur spectroscopy.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Atoms - board pattern: concept + formula + numerical.",
-    "Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak.",
-    "\"atoms\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,40 +56,28 @@
    "text": "Bohr ka model: sthir kakshaayein (stationary orbits); urja ka quantization."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum.",
-    "Bohr ka model: sthir kakshaayein (stationary orbits); urja ka quantization."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kakhya ki trijya r_n = n^2 x 0.53 angstrom (hydrogen)."
   },
   {
-   "type": "p",
-   "text": "Urja: E_n = -13.6/n^2 eV."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kakhya ki trijya r_n = n^2 x 0.53 angstrom (hydrogen). - ise apne shabdon me samjhao.",
-    "\"atoms\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Hydrogen spectrum ki ________: Lyman (UV), Balmer (visible), Paschen (IR).",
+     "a": "shreniyaan"
+    },
+    {
+     "q": "Sahi ya galat batao: De Broglie aur Bohr model ka mel - tarang aur kan dono.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kakhya ki trijya r_n = n^2 x 0.53 angstrom (hydrogen).",
-    "\"atoms\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Urja: E_n = -13.6/n^2 eV."
   },
   {
    "type": "p",
@@ -142,30 +143,84 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: E_n = -13.6/n^2 aur spectrum shreniyaan - bahut poochha jaata hai."
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Chhota kendra aur uski sanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Nucleus me proton + neutron; aakaar ~10^-15 m; atom ka 99.9% dravyaman kendra me; nuclear density lakshanik roop se sabhi nuclei me ek jaisi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dravyaman ka kami (mass defect) aur bandhan urja",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Nucleus ka dravyaman uske banne wale kankon se kam - yeh kami urja me badal jaati hai (E = mc^2); prati nucleon bandhan urja Fe-56 par adhiktam.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Radioactivity aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Alpha (He nucleus), beta (electron/positron), gamma (photon); kshaya niyam N = N0 e^(-lambda t); ardha-aayu T = 0.693/lambda.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Nuclear vikriya (fission aur fusion)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Vibhajan (fission): bhaari nucleus tut-ta hai, urja nikalti hai (reactor, bomb). Sangalan (fusion): halke nucleus jurte hain (sooraj ki urja).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Nuclear reactor ke ang",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Fuel (U-235), moderator (heavy water/graphite - neutron dheme karta hai), control rod (cadmium/boron - neutron sokhhta hai), shield (radiation rokta hai), coolant.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Shreni-baddh vikriya",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Fission me nikle neutron aur nuclei toda - isliye vikriya khud chalti rehti hai; kritik dravyaman (critical mass) se kam par chain band.",
+   "tag": "vistaar"
   },
   {
    "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: atoms.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
-    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
-   ]
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Chhota kendra aur uski sanrachna, Dravyaman ka kami (mass defect) aur bandhan urja, Radioactivity aur uske prakar, Nuclear vikriya (fission aur fusion), Nuclear reactor ke ang, Shreni-baddh vikriya - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Hydrogen ka E1?",
@@ -174,8 +229,7 @@
         "-3.4 eV",
         "13.6 eV"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Balmer shreni kis me?",
@@ -184,8 +238,7 @@
         "UV",
         "IR"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "n = 2 ki trijya (approx)?",
@@ -194,8 +247,7 @@
         "0.53",
         "5"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Rutherford ne kya dhoondha?",
@@ -204,8 +256,7 @@
         "electron",
         "photon"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Ionisation urja?",
@@ -214,215 +265,137 @@
         "3.4",
         "27.2"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Atoms - board pattern: concept + formula + numerical\nKathan II: Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak.\nKaaran (R): Sangalan (fusion): halke nucleus jurte hain (sooraj ki urja).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum.\nKaaran (R): Vibhajan (fission): bhaari nucleus tut-ta hai, urja nikalti hai (reactor, bomb).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bohr ka model: sthir kakshaayein (stationary orbits); urja ka quantization.\nKaaran (R): Kakhya ki trijya r_n = n^2 x 0.53 angstrom (hydrogen).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Spectrum kya dikhata hai?",
-       "a": "Atom ke urja sthar.",
-       "marks": 2
+       "a": "Atom ke urja sthar."
       },
       {
        "q": "Sthir kaksha kya hai?",
-       "a": "Jahan electron urja nahi nikalta (no radiation).",
-       "marks": 2
+       "a": "Jahan electron urja nahi nikalta (no radiation)."
       },
       {
        "q": "Lyman shreni ka kshetra likho.",
-       "a": "Ultraviolet.",
-       "marks": 2
+       "a": "Ultraviolet."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Lyman\" aur \"Balmer\" me do farak likho.",
-       "a": "Lyman - ultraviolet; Balmer - visible",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Atoms - board pattern: concept + formula + numerical",
-       "a": "Atoms - board pattern: concept + formula + numerical",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak",
-       "a": "Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Rutherford model ki kamiyan - electron gir jayega (instability) aur...",
-       "a": "Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Case-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Atoms - board pattern: concept + formula + numerical Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak. Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum",
-       "sub": [
-        {
-         "q": "Passage ke anusaar atoms ke baare me likha hai - do line me batao.",
-         "a": "Atoms - board pattern: concept + formula + numerical",
-         "marks": 1
-        },
-        {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak",
-         "marks": 1
-        },
-        {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum",
-         "marks": 2
-        }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
-    },
-    {
-     "name": "E. Deergh uttar (5-5 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "n = 1 se n = 3 jaane ke liye urja nikaalo.",
-       "a": "E = -1.51 - (-13.6) = 12.09 eV.",
-       "marks": 5
+       "a": "E = -1.51 - (-13.6) = 12.09 eV."
       },
       {
-       "q": "Bohr ke model se hydrogen ki pehli trijya nikaalo.",
-       "a": "r = 0.53 angstrom.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "q": "Balmer shreni ki pehli 3 rekhaon ka varnan likho.",
+       "a": "H-alpha, H-beta, H-gamma."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bohr ke model se hydrogen ki pehli trijya nikaalo.",
+       "a": "r = 0.53 angstrom."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Atoms",
+       "passage": "Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak. Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: laser, atomic clock aur spectroscopy.",
+         "a": "Upyog: laser, atomic clock aur spectroscopy."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Lyman ke liye kya diya gaya hai?",
+         "a": "ultraviolet"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Laser ke 2 upyog likho - 3 line.",
+       "a": "Surgery, bar code scanner."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: E_n = -13.6/n^2 aur spectrum shreniyaan - bahut poochha jaata hai."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Hydrogen ka E1?",
-    "options": [
-     "-13.6 eV",
-     "-3.4 eV",
-     "13.6 eV"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Balmer shreni kis me?",
-    "options": [
-     "visible",
-     "UV",
-     "IR"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "n = 2 ki trijya (approx)?",
-    "options": [
-     "2.12 angstrom",
-     "0.53",
-     "5"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Rutherford ne kya dhoondha?",
-    "options": [
-     "nucleus",
-     "electron",
-     "photon"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Ionisation urja?",
-    "options": [
-     "13.6 eV",
-     "3.4",
-     "27.2"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Spectrum kya dikhata hai?",
-    "a": "Atom ke urja sthar."
-   },
-   {
-    "q": "Sthir kaksha kya hai?",
-    "a": "Jahan electron urja nahi nikalta (no radiation)."
-   },
-   {
-    "q": "Lyman shreni ka kshetra likho.",
-    "a": "Ultraviolet."
-   }
-  ],
-  "long": [
-   {
-    "q": "n = 1 se n = 3 jaane ke liye urja nikaalo.",
-    "a": "E = -1.51 - (-13.6) = 12.09 eV."
-   },
-   {
-    "q": "Bohr ke model se hydrogen ki pehli trijya nikaalo.",
-    "a": "r = 0.53 angstrom."
-   },
-   {
-    "q": "Balmer shreni ki pehli 3 rekhaon ka varnan likho.",
-    "a": "H-alpha, H-beta, H-gamma."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Laser ke 2 upyog likho - 3 line.",
-    "a": "Surgery, bar code scanner."
-   }
-  ]
- }
+ ]
 }

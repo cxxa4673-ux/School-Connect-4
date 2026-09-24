@@ -19,22 +19,6 @@
    "text": "Paudhe hamare mitra hain - oxygen dete hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
-   "items": [
-    "Plants Around Us (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ped\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Plants Around Us (GK) - padho, samjho, karo.",
-    "Paudhe hamare mitra hain - oxygen dete hain.",
-    "\"ped\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Ped, jhaadi, bel aur ghass - paudhon ke prakar."
   },
@@ -43,40 +27,12 @@
    "text": "Paudhon ko paani, mitti aur suraj chahiye."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Ped, jhaadi, bel aur ghass - paudhon ke prakar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ped, jhaadi, bel aur ghass - paudhon ke prakar.",
-    "Paudhon ko paani, mitti aur suraj chahiye."
-   ]
-  },
-  {
    "type": "p",
    "text": "Phool, fal aur lakdi paudhon se milte hain."
   },
   {
    "type": "p",
    "text": "Paudhe lagao - dharti bachao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Phool, fal aur lakdi paudhon se milte hain. - ise apne shabdon me samjhao.",
-    "\"oxygen\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Phool, fal aur lakdi paudhon se milte hain.",
-    "\"oxygen\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Plants Around Us ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Plants Around Us par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

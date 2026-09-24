@@ -19,22 +19,6 @@
    "text": "Hardware - computer ke dikhne wale hisse (monitor, keyboard)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "Inside a Computer: Hardware and Software (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"hardware\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Inside a Computer: Hardware and Software (Computer) - padho, samjho, karo.",
-    "Hardware - computer ke dikhne wale hisse (monitor, keyboard).",
-    "\"hardware\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Software - chalane wale program (Paint, Word)."
   },
@@ -43,42 +27,12 @@
    "text": "Hardware ke bina software nahi chalta."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Software - chalane wale program (Paint, Word). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Software - chalane wale program (Paint, Word).",
-    "Hardware ke bina software nahi chalta."
-   ]
-  },
-  {
    "type": "p",
    "text": "Software ke bina hardware bekaar hai."
   },
   {
    "type": "p",
    "text": "Dono milkar computer banate hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Software ke bina hardware bekaar hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"monitor\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Software ke bina hardware bekaar hai.",
-    "Dono milkar computer banate hain.",
-    "\"monitor\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Inside a Computer: Hardware and Software ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Inside a Computer: Hardware and Software par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

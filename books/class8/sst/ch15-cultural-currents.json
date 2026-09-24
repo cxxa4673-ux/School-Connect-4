@@ -15,24 +15,28 @@
    "text": "Bhasha, kala aur bhakti - sab milkar bani saanjhi sanskriti!"
   },
   {
-   "type": "p",
-   "text": "13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, bhakti, sundar saahitya aur naye vichaar."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bhasha, kala aur bhakti - sab milkar bani saanjhi sanskriti! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bhakti\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: 13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, ________, sundar saahitya aur naye vichaar.",
+     "a": "bhakti"
+    },
+    {
+     "q": "Table dekhkar batao: Bhakti (nirguna) ka pramukh naam kya hai?",
+     "a": "Kabir"
+    },
+    {
+     "q": "Sahi ya galat batao: Saanjhi sanskriti: mandir-masjid ki kala, lok geet, tyohaar - sab ek doosre se milkar bani.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bhasha, kala aur bhakti - sab milkar bani saanjhi sanskriti!",
-    "13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, bhakti, sundar saahitya aur naye vichaar.",
-    "\"bhakti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, bhakti, sundar saahitya aur naye vichaar."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bhasha: Sanskrit se aage badhkar Hindi, Awadhi, Braj, Bengali, Marathi, Tamil, Telugu... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Bhasha: Sanskrit se aage badhkar Hindi, Awadhi, Braj, Bengali, Marathi, Tamil, Telugu jaise ________ ubhri.",
+     "a": "lok-bhashaayein"
+    },
+    {
+     "q": "Sahi ya galat batao: Kala-sangeet: Kathak, Odissi jaise nritya; Dhrupad, Khayal jaise sangeet; miniature painting; sanjhi bhasha ka vikas (Urdu).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bhasha: Sanskrit se aage badhkar Hindi, Awadhi, Braj, Bengali, Marathi, Tamil, Telugu jaise lok-bhashaayein ubhri.",
-    "Bhakti andolan: Kabir, Mirabai, Tulsidas, Surdas, Namdev, Guru Nanak - bhakti ko lok-bhasha me gaate."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Saahitya: Tulsidas ki Ramcharitmanas, Surdas ka Sur Sagar, Mirabai ke pad, Tukaram ke abhang."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Sufi anhdolan: Khwaja Moinuddin Chishti, Baba Farid, Amir Khusrau - prem aur insaniyat ki... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lok-bhasha\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sufi anhdolan: Khwaja Moinuddin Chishti, Baba Farid, Amir Khusrau - prem aur insaniyat ki baatein.",
-    "Saahitya: Tulsidas ki Ramcharitmanas, Surdas ka Sur Sagar, Mirabai ke pad, Tukaram ke abhang.",
-    "\"lok-bhasha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -187,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek nirguna bhakti kavi ka naam likho.",
@@ -200,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Bhakti andolan ne aam logon ko joda\" - 5 line me likho.",

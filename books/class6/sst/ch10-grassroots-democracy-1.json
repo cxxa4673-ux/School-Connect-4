@@ -15,46 +15,52 @@
    "text": "Loktantra ki neev - gaon aur mohalle se shuru!"
   },
   {
-   "type": "p",
-   "text": "Loktantra (democracy) ka matlab: logon ka raaj, logon ke liye raaj. Yahan log apne pratinidhi chunte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Loktantra ki neev - gaon aur mohalle se shuru! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"loktantra (democracy)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Yahan log apne ________ chunte hain.",
+     "a": "pratinidhi"
+    },
+    {
+     "q": "Table dekhkar batao: Kendra ka kaam kya hai?",
+     "a": "desh ke niyam, raksha, videsh"
+    },
+    {
+     "q": "Sahi ya galat batao: Chunav me har vayask nagrik ko ek vote ka adhikar hota hai - sabke vote barabar hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Loktantra ki neev - gaon aur mohalle se shuru!",
-    "Loktantra (democracy) ka matlab: logon ka raaj, logon ke liye raaj.",
-    "\"loktantra (democracy)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Loktantra (democracy) ka matlab: logon ka raaj, logon ke liye raaj. Yahan log apne pratinidhi chunte hain."
   },
   {
    "type": "p",
    "text": "Samvidhaan (Constitution) hamara sabse bada niyam-granth hai - isme adhikar aur kartavya likhe hain."
   },
   {
-   "type": "p",
-   "text": "Sarkar ke teen star hain: kendra (Union), rajya (State) aur sthanik (Local)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Samvidhaan (Constitution) hamara sabse bada niyam-granth hai - isme adhikar aur kartavya... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Sthanik star par gaon me Gram ________ aur shehar me Nagar Palika kaam karti hai.",
+     "a": "Panchayat"
+    },
+    {
+     "q": "Sahi ya galat batao: Sarkar ke teen star hain: kendra (Union), rajya (State) aur sthanik (Local).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Samvidhaan (Constitution) hamara sabse bada niyam-granth hai - isme adhikar aur kartavya likhe hain.",
-    "Sarkar ke teen star hain: kendra (Union), rajya (State) aur sthanik (Local)."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sarkar ke teen star hain: kendra (Union), rajya (State) aur sthanik (Local)."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Chunav me har vayask nagrik ko ek vote ka adhikar hota hai - sabke vote barabar hote hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "Sthanik star par gaon me Gram Panchayat aur shehar me Nagar Palika kaam karti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chunav (election)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sthanik star par gaon me Gram Panchayat aur shehar me Nagar Palika kaam karti hai.",
-    "Chunav me har vayask nagrik ko ek vote ka adhikar hota hai - sabke vote barabar hote hain.",
-    "\"chunav (election)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -169,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sarkar ke teen star likho.",
@@ -182,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Loktantra me mera pehla adhikar\" par 4 line likho.",

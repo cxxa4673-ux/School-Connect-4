@@ -27,16 +27,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek pyara puppy aur uska dost - yeh kavita padho. - ise apne shabdon me samjhao.",
-    "\"puppy\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: he ________ his tail and asked to play.",
+     "a": "wagged"
+    },
+    {
+     "q": "Sahi ya galat batao: he loves me, and I love him too.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek pyara puppy aur uska dost - yeh kavita padho.",
-    "\"puppy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -47,42 +49,28 @@
    "text": "We ran in the field, we rolled in the grass,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "he wagged his tail and asked to play. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "he wagged his tail and asked to play.",
-    "We ran in the field, we rolled in the grass,"
-   ]
-  },
-  {
    "type": "p",
    "text": "we chased a leaf as it fell to pass."
   },
   {
-   "type": "p",
-   "text": "He licked my hand, I gave him bread,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "we chased a leaf as it fell to pass. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chase\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: We ran in the field, we ________ in the grass,",
+     "a": "rolled"
+    },
+    {
+     "q": "Sahi ya galat batao: he put his warm head on my bed.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "we chased a leaf as it fell to pass.",
-    "He licked my hand, I gave him bread,",
-    "\"chase\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "He licked my hand, I gave him bread,"
   },
   {
    "type": "p",
@@ -161,6 +149,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did the child give the puppy?",
@@ -174,6 +163,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two things you should do for a pet.",

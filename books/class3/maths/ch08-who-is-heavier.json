@@ -19,22 +19,6 @@
    "text": "Aam taur par chawal, aata aur sabzi kilogram (kg) me naapte hain; chhoti cheezein gram (g) me. 1 kg = 1000 g."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
-   "items": [
-    "Ek kilo loki ya ek kilo bhindi - dono bhaari, par ek kilo hi! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bhaar (weight)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek kilo loki ya ek kilo bhindi - dono bhaari, par ek kilo hi!",
-    "Aam taur par chawal, aata aur sabzi kilogram (kg) me naapte hain; chhoti cheezein gram (g) me.",
-    "\"bhaar (weight)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Cheez",
@@ -74,18 +58,6 @@
     "Tumhara bag kitne kg ka hai? Bade se poochho.",
     "1 kg me kitne gram hote hain?",
     "Kya 1 kg rui aur 1 kg loha barabar bhaari hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "\"Kela\" kya hota hai?"
-   ],
-   "answers": [
-    "150 g"
    ]
   },
   {
@@ -143,6 +115,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Aadha kg me kitne gram?",
@@ -156,6 +129,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "2 kg 500 g ko gram me likho.",
@@ -165,6 +139,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek kilo loha aur ek kilo rui me kya barabar hai?",
@@ -172,22 +147,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Ek bag me ek kitaab daalo, doosre me do. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gram (g)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek bag me ek kitaab daalo, doosre me do.",
-    "Dono haath se uthao aur batao kaun bhaari hai.",
-    "\"gram (g)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

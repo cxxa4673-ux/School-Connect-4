@@ -19,22 +19,6 @@
    "text": "Manovigyan - mann aur vyavhaar ka vigyan; Class 12 me vyavharik paksh."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
-   "items": [
-    "Psychology (Manovigyan) - Class 12 board pattern: shabd, udaharan aur exam tip. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"psychology (manovigyan)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Psychology (Manovigyan) - Class 12 board pattern: shabd, udaharan aur exam tip.",
-    "Manovigyan - mann aur vyavhaar ka vigyan; Class 12 me vyavharik paksh.",
-    "\"psychology (manovigyan)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Vyaktitva (personality) - prakar aur mulyankan (tests)."
   },
@@ -43,42 +27,12 @@
    "text": "Buddhi aur uske prakar: linguistic, logical, musical, kinesthetic."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "Vyaktitva (personality) - prakar aur mulyankan (tests). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Vyaktitva (personality) - prakar aur mulyankan (tests).",
-    "Buddhi aur uske prakar: linguistic, logical, musical, kinesthetic."
-   ]
-  },
-  {
    "type": "p",
    "text": "Mansik samasyayein: mansik taanav (stress) aur usse nibhana."
   },
   {
    "type": "p",
    "text": "Mansik vikritiyan (disorders): anxiety, depression, schizophrenia."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Mansik samasyayein: mansik taanav (stress) aur usse nibhana. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"psychology (manovigyan)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mansik samasyayein: mansik taanav (stress) aur usse nibhana.",
-    "Mansik vikritiyan (disorders): anxiety, depression, schizophrenia.",
-    "\"psychology (manovigyan)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -148,29 +102,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: stress aur therapy ke sawaal me example ke saath likho - poore marks."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: psychology (manovigyan).",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Manovigyan kya padhta hai?",
@@ -179,8 +116,7 @@
         "paisa",
         "khel"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Stress se?",
@@ -189,8 +125,7 @@
         "khushi",
         "neend"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Depression kya hai?",
@@ -199,8 +134,7 @@
         "bimari nahi",
         "khel"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Therapy me?",
@@ -209,8 +143,7 @@
         "sirf dawa",
         "kuch nahi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Bhedbhav ka kaaran?",
@@ -219,215 +152,131 @@
         "padhai",
         "khel"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Psychology (Manovigyan) - Class 12 board pattern: shabd, udaharan aur exam tip\nKathan II: Manovigyan - mann aur vyavhaar ka vigyan; Class 12 me vyavharik paksh",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Manovigyan - mann aur vyavhaar ka vigyan; Class 12 me vyavharik paksh.\nKaaran (R): Mansik swasthya - neend, sambandh aur khushi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vyaktitva (personality) - prakar aur mulyankan (tests).\nKaaran (R): Manovigyan ka upyog: swasthya, shiksha aur vyavsay.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Buddhi aur uske prakar: linguistic, logical, musical, kinesthetic.\nKaaran (R): Mansik samasyayein: mansik taanav (stress) aur usse nibhana.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Mansik swasthya ka matlab likho.",
-       "a": "Mann ka santulan.",
-       "marks": 2
+       "a": "Mann ka santulan."
       },
       {
        "q": "Ek pro-social vyavhaar likho.",
-       "a": "Kisi ki madad karna.",
-       "marks": 2
+       "a": "Kisi ki madad karna."
       },
       {
        "q": "Counselling ka fayda likho.",
-       "a": "Baat karke samasya hal karna.",
-       "marks": 2
+       "a": "Baat karke samasya hal karna."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Stress\" aur \"Therapy\" me do farak likho.",
-       "a": "Stress - exam ka darr; Therapy - baatcheet se ilaaj",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Psychology (Manovigyan) - Class 12 board pattern: shabd, udaharan aur...",
-       "a": "Psychology (Manovigyan) - Class 12 board pattern: shabd, udaharan aur exam tip",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Manovigyan - mann aur vyavhaar ka vigyan; Class 12 me vyavharik paksh",
-       "a": "Manovigyan - mann aur vyavhaar ka vigyan; Class 12 me vyavharik paksh",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Vyaktitva (personality) - prakar aur mulyankan (tests)",
-       "a": "Vyaktitva (personality) - prakar aur mulyankan (tests)",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Stress se nibhne ke 4 tarike likho.",
-       "a": "Vyayam, neend, doston se baat, samay prabandhan.",
-       "marks": 5
+       "a": "Vyayam, neend, doston se baat, samay prabandhan."
       },
       {
        "q": "Mansik vikriti ke 3 udaharan likho.",
-       "a": "Anxiety, depression, schizophrenia.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Anxiety, depression, schizophrenia."
+      },
+      {
+       "q": "Mansik swasthya ke 5 niyam likho.",
+       "a": "Neend, aahaar, vyayam, sambandh, saans."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Psychology (Manovigyan) - Class 12 board pattern: shabd, udaharan aur exam tip Manovigyan - mann aur vyavhaar ka vigyan; Class 12 me vyavharik paksh. Vyaktitva (personality) - prakar aur mulyankan (tests)",
-       "sub": [
+       "q": "Aadhaar paath: Psychology (Manovigyan)",
+       "passage": "Manovigyan - mann aur vyavhaar ka vigyan; Class 12 me vyavharik paksh. Vyaktitva (personality) - prakar aur mulyankan (tests).",
+       "parts": [
         {
-         "q": "Passage ke anusaar psychology (manovigyan) ke baare me likha hai - do line me batao.",
-         "a": "Psychology (Manovigyan) - Class 12 board pattern: shabd, udaharan aur exam tip",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Prasamuh (pro-social) vyavhaar aur madad karna.",
+         "a": "Prasamuh (pro-social) vyavhaar aur madad karna."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Manovigyan - mann aur vyavhaar ka vigyan; Class 12 me vyavharik paksh",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: Stress ke liye kya diya gaya hai?",
+         "a": "exam ka darr"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Vyaktitva (personality) - prakar aur mulyankan (tests)",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apna ek stress likho aur usse ladne ka plan banao (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: stress aur therapy ke sawaal me example ke saath likho - poore marks."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Manovigyan kya padhta hai?",
-    "options": [
-     "mann aur vyavhaar",
-     "paisa",
-     "khel"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Stress se?",
-    "options": [
-     "ghabrahat",
-     "khushi",
-     "neend"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Depression kya hai?",
-    "options": [
-     "mansik vikriti",
-     "bimari nahi",
-     "khel"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Therapy me?",
-    "options": [
-     "baatcheet",
-     "sirf dawa",
-     "kuch nahi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Bhedbhav ka kaaran?",
-    "options": [
-     "poorvgarh (prejudice)",
-     "padhai",
-     "khel"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Mansik swasthya ka matlab likho.",
-    "a": "Mann ka santulan."
-   },
-   {
-    "q": "Ek pro-social vyavhaar likho.",
-    "a": "Kisi ki madad karna."
-   },
-   {
-    "q": "Counselling ka fayda likho.",
-    "a": "Baat karke samasya hal karna."
-   }
-  ],
-  "long": [
-   {
-    "q": "Stress se nibhne ke 4 tarike likho.",
-    "a": "Vyayam, neend, doston se baat, samay prabandhan."
-   },
-   {
-    "q": "Mansik vikriti ke 3 udaharan likho.",
-    "a": "Anxiety, depression, schizophrenia."
-   },
-   {
-    "q": "Mansik swasthya ke 5 niyam likho.",
-    "a": "Neend, aahaar, vyayam, sambandh, saans."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Apna ek stress likho aur usse ladne ka plan banao (5 line).",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

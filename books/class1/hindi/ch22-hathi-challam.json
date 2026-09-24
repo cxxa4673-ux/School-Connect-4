@@ -15,10 +15,6 @@
    "text": "Hathi Challam Challam (Kavita) - kavita | padho, samjho aur khush ho jao."
   },
   {
-   "type": "p",
-   "text": "Hathi (elephant) challam-challam chalte hue aata hai."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/an-elephant.jpg",
    "caption": "Hathi challam-challam chalte hue paani ke paas.",
@@ -27,40 +23,46 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 22.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Hathi Challam Challam (Kavita) - kavita | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"hathi\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Hathi (elephant) ________ chalte hue aata hai.",
+     "a": "challam-challam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: jaanvar varnan aur hasya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hathi Challam Challam (Kavita) - kavita | padho, samjho aur khush ho jao.",
-    "Hathi (elephant) challam-challam chalte hue aata hai.",
-    "\"hathi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hathi (elephant) challam-challam chalte hue aata hai."
   },
   {
    "type": "p",
    "text": "Hathi ka bada sharir aur chhote aankh."
   },
   {
-   "type": "p",
-   "text": "Hathi paani se khelta hai - soond (trunk) se paani."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 22.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Hathi ka bada sharir aur chhote aankh. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Hathi paani se ________ hai - soond (trunk) se paani.",
+     "a": "khelta"
+    },
+    {
+     "q": "Sahi ya galat batao: Hathi ka bhaari chaal (gait) aur mazedaar aawaz.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hathi ka bada sharir aur chhote aankh.",
-    "Hathi paani se khelta hai - soond (trunk) se paani."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hathi paani se khelta hai - soond (trunk) se paani."
   },
   {
    "type": "p",
@@ -69,22 +71,6 @@
   {
    "type": "p",
    "text": "Vishay: jaanvar varnan aur hasya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 22.3",
-   "items": [
-    "Hathi ka bhaari chaal (gait) aur mazedaar aawaz. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"paani\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Hathi ka bhaari chaal (gait) aur mazedaar aawaz.",
-    "Vishay: jaanvar varnan aur hasya.",
-    "\"paani\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -165,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -178,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -191,6 +179,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

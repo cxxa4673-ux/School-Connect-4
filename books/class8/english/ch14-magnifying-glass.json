@@ -15,22 +15,28 @@
    "text": "Unit 5 - Science and Curiosity"
   },
   {
-   "type": "p",
-   "text": "Aditi ko birthday par ek magnifying glass mila - tab se duniya usse badal gayi."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 5 - Science and Curiosity Aditi ko birthday par ek magnifying glass mila - tab se... - ise apne shabdon me samjhao.",
-    "\"magnify\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Aditi ko birthday par ek ________ glass mila - tab se duniya usse badal gayi.",
+     "a": "magnifying"
+    },
+    {
+     "q": "lens kya hai? Apne shabdon me likho.",
+     "a": "Madam ne samjhaya: lens prakash (light) ko ek bindu par jama karta hai - isse garmi badhti hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: chhote se dekho, bada seekho.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 5 - Science and Curiosity Aditi ko birthday par ek magnifying glass mila - tab se duniya usse badal gayi.",
-    "\"magnify\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aditi ko birthday par ek magnifying glass mila - tab se duniya usse badal gayi."
   },
   {
    "type": "p",
@@ -43,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Usne apni hatheli ki lakeerein dekhi, patte ki naas, titli ke pankh ke rang, aur chawal... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Usne apni hatheli ki ________ dekhi, patte ki naas, titli ke pankh ke rang, aur chawal ke daane ki shakal.",
+     "a": "lakeerein"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne ek \"Discovery Diary\" shuru ki - 30 cheezein zoom karke dekhna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Usne apni hatheli ki lakeerein dekhi, patte ki naas, titli ke pankh ke rang, aur chawal ke daane ki shakal.",
-    "Jab usne kaagaz par dhoop me magnifying glass rakha, kaagaz jalne laga - \"Prakash ek jagah jama hota hai.\""
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,22 +69,6 @@
   {
    "type": "p",
    "text": "Aditi ne apne bhai ki ghadi ke panne (gears) dekhe, phool ki pankhuri (pollen) dekhi - science use maza aane laga."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Madam ne samjhaya: lens prakash (light) ko ek bindu par jama karta hai - isse garmi... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"focus\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Madam ne samjhaya: lens prakash (light) ko ek bindu par jama karta hai - isse garmi badhti hai.",
-    "Aditi ne apne bhai ki ghadi ke panne (gears) dekhe, phool ki pankhuri (pollen) dekhi - science use maza aane laga.",
-    "\"focus\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -179,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Focus\" ka matlab likho.",
@@ -192,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Observation ke 4 fayde likho.",

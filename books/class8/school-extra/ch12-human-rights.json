@@ -19,22 +19,6 @@
    "text": "Manav adhikar - har vyakti ka janm-siddh adhikar."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
-   "items": [
-    "Human Rights and Duties (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"manav adhikar\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Human Rights and Duties (GK) - padho, samjho, karo.",
-    "Manav adhikar - har vyakti ka janm-siddh adhikar.",
-    "\"manav adhikar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "UN ne 1948 me manav adhikar ka elaan kiya."
   },
@@ -43,42 +27,12 @@
    "text": "Shiksha, swasthya aur samanata ke adhikar."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "UN ne 1948 me manav adhikar ka elaan kiya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "UN ne 1948 me manav adhikar ka elaan kiya.",
-    "Shiksha, swasthya aur samanata ke adhikar."
-   ]
-  },
-  {
    "type": "p",
    "text": "Adhikar ke saath kartavya - paryavaran, niyam, samman."
   },
   {
    "type": "p",
    "text": "Bal adhikar - shiksha, khel aur suraksha."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Adhikar ke saath kartavya - paryavaran, niyam, samman. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kartavya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Adhikar ke saath kartavya - paryavaran, niyam, samman.",
-    "Bal adhikar - shiksha, khel aur suraksha.",
-    "\"kartavya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Human Rights and Duties ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Human Rights and Duties par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

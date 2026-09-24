@@ -11,28 +11,44 @@
  "chapterTitle": "Counting in Tens",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 10 ka jhund ________ sabse aasan hai.",
+     "a": "banana"
+    },
+    {
+     "q": "jhund kya hai? Apne shabdon me likho.",
+     "a": "Das ungliyan, das daane, das bindi - ek jhund."
+    },
+    {
+     "q": "Table dekhkar batao: 1 jhund ka number kya hai?",
+     "a": "10"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Das ki das? Sau! Chalo 10 ke jhund banakar bade numbers tak ginte hain."
   },
   {
-   "type": "p",
-   "text": "10 ka jhund banana sabse aasan hai. Das ungliyan, das daane, das bindi - ek jhund. Aise 10 jhund milkar 100 banate hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Chalo 10 ke jhund banakar bade numbers tak ginte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dahai (tens)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Aise 10 jhund milkar 100 ________ hain.",
+     "a": "banate"
+    }
    ],
-   "answers": [
-    "Chalo 10 ke jhund banakar bade numbers tak ginte hain.",
-    "10 ka jhund banana sabse aasan hai.",
-    "\"dahai (tens)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "10 ka jhund banana sabse aasan hai. Das ungliyan, das daane, das bindi - ek jhund. Aise 10 jhund milkar 100 banate hain."
   },
   {
    "type": "objects",
@@ -86,18 +102,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "\"2 jhund\" kya hota hai?"
-   ],
-   "answers": [
-    "20"
-   ]
-  },
-  {
    "type": "numberline",
    "from": 0,
    "to": 100,
@@ -118,20 +122,6 @@
    "kind": "activity",
    "title": "Bindi ke jhund",
    "text": "Kagaz par 10 bindi ki ek line banao. Aise 5 lines banao. Gino: 10, 20, 30, 40, 50. Tumne 50 bindi lagi!"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Kagaz par 10 bindi ki ek line banao. - ise apne shabdon me samjhao.",
-    "\"sau (hundred)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kagaz par 10 bindi ki ek line banao.",
-    "\"sau (hundred)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -182,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "30, 40, 50, ___, ___ likho.",
@@ -195,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "50 = 10 + 10 + ___ likho.",
@@ -204,6 +196,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me 100 daane ya bindi jama karo aur 10-10 ke jhund banao.",

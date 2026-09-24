@@ -15,24 +15,28 @@
    "text": "Dhakka aur khinchav - force ke bina kuch nahi hilta!"
   },
   {
-   "type": "p",
-   "text": "Force matlab dhakka ya khinchav jo cheez ko hilata, rokta, modta ya aakar badalta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Dhakka aur khinchav - force ke bina kuch nahi hilta! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"force\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Force matlab dhakka ya ________ jo cheez ko hilata, rokta, modta ya aakar badalta hai.",
+     "a": "khinchav"
+    },
+    {
+     "q": "Table dekhkar batao: Muscular force ka contact? kya hai?",
+     "a": "haan"
+    },
+    {
+     "q": "Sahi ya galat batao: Force ki unit newton (N) hai - naam Galileo ke samakale scientist Isaac Newton ke naam par.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Dhakka aur khinchav - force ke bina kuch nahi hilta!",
-    "Force matlab dhakka ya khinchav jo cheez ko hilata, rokta, modta ya aakar badalta hai.",
-    "\"force\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Force matlab dhakka ya khinchav jo cheez ko hilata, rokta, modta ya aakar badalta hai."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Contact force: muscular, friction, normal - jab cheezein chhooti hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Contact ________: muscular, friction, normal - jab cheezein chhooti hain.",
+     "a": "force"
+    },
+    {
+     "q": "Sahi ya galat batao: Balanced force se cheez ruk jati hai ya chal rahi rehti hai; unbalanced force se speed ya direction badalti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Contact force: muscular, friction, normal - jab cheezein chhooti hain.",
-    "Non-contact force: gravitational, magnetic, electrostatic - door se bhi kaam karte hain."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Gravity hi hai jo seb neeche girti hai - iska maan 9.8 m/s^2 hota hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Friction hamesha gati ke viruddh lagti hai; tel aur grease se kam hoti hai, gareeb... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gravity\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Friction hamesha gati ke viruddh lagti hai; tel aur grease se kam hoti hai, gareeb (zameen) se badhti hai.",
-    "Gravity hi hai jo seb neeche girti hai - iska maan 9.8 m/s^2 hota hai.",
-    "\"gravity\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -188,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Friction kam karne ka ek tarika likho.",
@@ -201,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Roz school jaate waqt lagne wale 5 force likho aur batao wo contact hain ya non-contact.",

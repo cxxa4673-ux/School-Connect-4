@@ -15,46 +15,52 @@
    "text": "Padhne ke liye: Pushp ki Abhilasha aur Ek Daud Aisi Bhi - pathan samagri | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Pushp ki Abhilasha\" (Makhanlal Chaturvedi) - phool ki ichchha."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Padhne ke liye: Pushp ki Abhilasha aur Ek Daud Aisi Bhi - pathan samagri | bhav-arth,... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"pushp\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Phool veer ke mastak par ________ chahta hai, maala ban kar nahi.",
+     "a": "chadhna"
+    },
+    {
+     "q": "Table dekhkar batao: Pushp ki Abhilasha ka lekhak kya hai?",
+     "a": "Makhanlal Chaturvedi"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: tyag, desh prem aur sahyog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Padhne ke liye: Pushp ki Abhilasha aur Ek Daud Aisi Bhi - pathan samagri | bhav-arth, shabd aur abhyas.",
-    "\"Pushp ki Abhilasha\" (Makhanlal Chaturvedi) - phool ki ichchha.",
-    "\"pushp\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Pushp ki Abhilasha\" (Makhanlal Chaturvedi) - phool ki ichchha."
   },
   {
    "type": "p",
    "text": "Phool veer ke mastak par chadhna chahta hai, maala ban kar nahi."
   },
   {
-   "type": "p",
-   "text": "\"Ek Daud Aisi Bhi\" - aisi daud jisme sab saath chalte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Phool veer ke mastak par chadhna chahta hai, maala ban kar nahi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: \"Ek Daud Aisi Bhi\" - aisi daud jisme sab saath ________ hain.",
+     "a": "chalte"
+    },
+    {
+     "q": "Sahi ya galat batao: Anupras aur chitran ka saundarya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Phool veer ke mastak par chadhna chahta hai, maala ban kar nahi.",
-    "\"Ek Daud Aisi Bhi\" - aisi daud jisme sab saath chalte hain."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Ek Daud Aisi Bhi\" - aisi daud jisme sab saath chalte hain."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Anupras aur chitran ka saundarya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Kavita me tyag aur desh prem ka bhav. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tyag\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kavita me tyag aur desh prem ka bhav.",
-    "Anupras aur chitran ka saundarya.",
-    "\"tyag\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -160,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Abhilasha ka matlab likho.",
@@ -173,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Pushp ki Abhilasha\" ka bhav 5 line me likho.",
@@ -186,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek kavita likho tyag par (4 line).",

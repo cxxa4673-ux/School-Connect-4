@@ -21,18 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek shalgam itna bada ki koi akela nahi ukhaad paya - phir sab ne mil kar kya kiya? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"enormous (bahut bada)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: He ________ and pulled - but it did not come out.",
+     "a": "pulled"
+    },
+    {
+     "q": "Table dekhkar batao: old man ka in what order kya hai?",
+     "a": "1st"
+    },
+    {
+     "q": "Sahi ya galat batao: That night everyone had turnip soup - and everyone smiled.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek shalgam itna bada ki koi akela nahi ukhaad paya - phir sab ne mil kar kya kiya?",
-    "It grew and grew and became enormous.",
-    "\"enormous (bahut bada)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,38 +47,28 @@
    "text": "He called the old woman. She held him, he held the turnip - pull! Still nothing."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "He pulled and pulled - but it did not come out. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "He pulled and pulled - but it did not come out.",
-    "She held him, he held the turnip - pull!"
-   ]
-  },
-  {
    "type": "p",
    "text": "They called the boy. The boy held the old woman... still nothing."
   },
   {
-   "type": "p",
-   "text": "They called the girl. Then the dog. Then the cat. Then the little mouse."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "\"pull (khichna)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: She held him, he held the ________ - pull!",
+     "a": "turnip"
+    },
+    {
+     "q": "Sahi ya galat batao: And out came the enormous turnip!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "\"pull (khichna)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "They called the girl. Then the dog. Then the cat. Then the little mouse."
   },
   {
    "type": "p",
@@ -189,6 +183,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did they make with the turnip?",
@@ -202,6 +197,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "What does this story teach about teamwork?",

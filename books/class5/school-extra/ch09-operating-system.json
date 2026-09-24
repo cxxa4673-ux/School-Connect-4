@@ -19,22 +19,6 @@
    "text": "Operating system computer ko chalata hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "Computer: Operating System Basics (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"windows\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Computer: Operating System Basics (Computer) - padho, samjho, karo.",
-    "Operating system computer ko chalata hai.",
-    "\"windows\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Windows, Linux aur macOS aam OS hain."
   },
@@ -43,42 +27,12 @@
    "text": "Desktop par icons aur taskbar hote hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Windows, Linux aur macOS aam OS hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Windows, Linux aur macOS aam OS hain.",
-    "Desktop par icons aur taskbar hote hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "File aur folder OS se manage hote hain."
   },
   {
    "type": "p",
    "text": "OS ke bina computer kaam nahi karta."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "File aur folder OS se manage hote hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"icon\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "File aur folder OS se manage hote hain.",
-    "OS ke bina computer kaam nahi karta.",
-    "\"icon\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Computer: Operating System Basics ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Computer: Operating System Basics par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

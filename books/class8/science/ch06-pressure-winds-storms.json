@@ -15,24 +15,28 @@
    "text": "Hawa ka daba, toofan ka janm aur bachav ke niyam!"
   },
   {
-   "type": "p",
-   "text": "Pressure = bal / kshetrafal; kasai sandal (chappal) ka patla strap zyada pressure deta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Hawa ka daba, toofan ka janm aur bachav ke niyam! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"pressure\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Pressure = bal / kshetrafal; kasai sandal (chappal) ka patla strap zyada ________ deta hai.",
+     "a": "pressure"
+    },
+    {
+     "q": "Table dekhkar batao: Tez nok wali chhui ka pressure ka rishta kya hai?",
+     "a": "chhota area - zyada pressure"
+    },
+    {
+     "q": "Sahi ya galat batao: Warning: Doppler radar, satellite, INSAT; NDRF aur sarkar pehle se khabardar karti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hawa ka daba, toofan ka janm aur bachav ke niyam!",
-    "Pressure = bal / kshetrafal; kasai sandal (chappal) ka patla strap zyada pressure deta hai.",
-    "\"pressure\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pressure = bal / kshetrafal; kasai sandal (chappal) ka patla strap zyada pressure deta hai."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Hawa ka daba (atmospheric pressure) sab taraf se lagta hai - isi se straw se paani peete... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Hawa ka daba (atmospheric ________) sab taraf se lagta hai - isi se straw se paani peete hain.",
+     "a": "pressure"
+    },
+    {
+     "q": "Sahi ya galat batao: Kendra me shant \"aankh\" hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hawa ka daba (atmospheric pressure) sab taraf se lagta hai - isi se straw se paani peete hain.",
-    "Garam hawa halki hoti hai aur upar jaati hai - wahan kam daba banta hai; thandi hawa wahan daudti hai = hawa (wind)."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Cyclone: garam samudra ke upar bana kam daba ka kendra; hawa chakkar me ghoomti hai. Kendra me shant \"aankh\" hoti hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Monsoon: samundar ki hawa zameen ki taraf - barish laati hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"monsoon\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Monsoon: samundar ki hawa zameen ki taraf - barish laati hai.",
-    "Cyclone: garam samudra ke upar bana kam daba ka kendra; hawa chakkar me ghoomti hai.",
-    "\"monsoon\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -178,6 +168,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Wind kaise banta hai?",
@@ -191,6 +182,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Toofan ke waqt ghar me kya-kya karoge - 5 point likho.",

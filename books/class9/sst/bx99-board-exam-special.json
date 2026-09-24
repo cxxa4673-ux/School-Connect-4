@@ -1,0 +1,1165 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Social Science",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "tagline": "NCERT Understanding Society (Class 9, Part 1 + Part 2) ke 16 adhyayon par apni writing",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "A",
+    "Bahuvikalpiya prashn (MCQ)",
+    "20",
+    "1",
+    "20"
+   ],
+   "rows": [
+    [
+     "B",
+     "Laghu uttariya",
+     "6",
+     "2",
+     "12"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "E",
+     "Strotaadharit (case-based) prashn",
+     "3",
+     "4",
+     "12"
+    ],
+    [
+     "",
+     "Kul",
+     "39",
+     "",
+     "80"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 80 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sone ka rasta kis liye?",
+       "options": [
+        "vyapar",
+        "yuddh",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sundarban kaisa jungle?",
+       "options": [
+        "mangrove",
+        "desert",
+        "grassland"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Arthashastra kisne likhi?",
+       "options": [
+        "Kautilya",
+        "Ashoka",
+        "Kalidasa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachat ka matlab?",
+       "options": [
+        "paisa bachana",
+        "paisa kharch",
+        "udhaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prithvi ka kendra kaisa hai?",
+       "options": [
+        "garam",
+        "thanda",
+        "khali"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vijayanagar ka sheher kaunsa?",
+       "options": [
+        "Hampi",
+        "Surat",
+        "Agra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nitrogen kitna pratishat?",
+       "options": [
+        "78%",
+        "21%",
+        "50%"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse bada mahasagar?",
+       "options": [
+        "Pacific",
+        "Atlantic",
+        "Arctic"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kheti kab shuru hui?",
+       "options": [
+        "Neolithic",
+        "Palaeolithic",
+        "dhatu yug"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samvidhan se aane wali satta?",
+       "options": [
+        "kanooni",
+        "paramparik",
+        "charismatika"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samaj ka adhyayan?",
+       "options": [
+        "social science",
+        "science",
+        "maths"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Arthashastra ki jad?",
+       "options": [
+        "simit srot",
+        "paisa",
+        "kar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me loktantra kab shuru?",
+       "options": [
+        "1950",
+        "1947",
+        "1935"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Manga badhi to daam?",
+       "options": [
+        "badha",
+        "ghata",
+        "same"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Risk kaun leta hai?",
+       "options": [
+        "entrepreneur",
+        "grahak",
+        "sarkar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vote ki umar?",
+       "options": [
+        "18 saal",
+        "16",
+        "21"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Xuanzang kaun tha?",
+       "options": [
+        "payatri (Chinese)",
+        "shasak",
+        "vyapari"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shunya ki khoj?",
+       "options": [
+        "Bharat",
+        "Rome",
+        "China"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Muziris kaunsa?",
+       "options": [
+        "bandargah",
+        "kila",
+        "mandir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Biosphere reserve kya hai?",
+       "options": [
+        "sanrakshit chetra",
+        "bazaar",
+        "kila"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Seal kis sabhyata ke milte hain?",
+       "a": "Harappan sabhyata."
+      },
+      {
+       "q": "Ecotourism kya hai?",
+       "a": "Bina nuksaan ke jungle dekhna."
+      },
+      {
+       "q": "Ashoka ke stambh par kya likha hai?",
+       "a": "Shilalekh/dhamma ke sandesh."
+      },
+      {
+       "q": "Need aur want me farak likho.",
+       "a": "Zaroori (need) aur ichha (want)."
+      },
+      {
+       "q": "Weathering kya hai?",
+       "a": "Chattano ka tootna (wahi jagah, tanpaan ke bina)."
+      },
+      {
+       "q": "Mansabdari kya thi?",
+       "a": "Mughal sainya/prashasan vyavastha."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Buddhism Japan kaise pahuncha?",
+       "a": "Bharat se, samudri/sthal raste, bhikshuon dwara."
+      },
+      {
+       "q": "Vanvasiyon ko jungle se kya milta hai?",
+       "a": "Khaana, dawa, lakdi, rozgaar."
+      },
+      {
+       "q": "Rajaraja Chola ne kya banwaya?",
+       "a": "Brihadeeswarar mandir, Thanjavur."
+      },
+      {
+       "q": "SIP kya hai?",
+       "a": "Har mahine thoda nivesh (systematic investment plan)."
+      },
+      {
+       "q": "Delta kaise banta hai?",
+       "a": "Nadi ke kan samundar me jama hone se."
+      },
+      {
+       "q": "Gopuram kis mandir me?",
+       "a": "Dravida mandir (dakshin Bharat)."
+      },
+      {
+       "q": "Jalvayu ka matlab kya hai?",
+       "a": "Lambhe samay ka mausam ka average."
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bharat aur duniya ke vyapar ke 5 point likho.",
+       "a": "Masale, kapda, ratna, sona, bandargah."
+      },
+      {
+       "q": "Bharat ke 5 biome likho aur ek-ek jeev batao.",
+       "a": "Apne shabdon me likho: Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra. Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban)."
+      },
+      {
+       "q": "Maurya aur Gupta daur ke 4-4 yogdaan likho.",
+       "a": "Maurya ka arth: Chandragupta, Ashoka."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: India and the World-I (1900 BCE-1200 CE)",
+       "passage": "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se. Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha.",
+         "a": "Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vyapar ke liye kya diya gaya hai?",
+         "a": "masale, kapda, ratna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Life on Earth",
+       "passage": "Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra. Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"biome\" shabd ka arth apne shabdon me likho.",
+         "a": "Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai.",
+         "a": "Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Tropical forest ke liye kya diya gaya hai?",
+         "a": "hathi, bandar"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: State and Society up to 1000 CE",
+       "passage": "6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali. Maurya samrajya (321 BCE) - Chandragupta Maurya, Chanakya (Kautilya) aur Arthashastra; Ashoka ka dhamma.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"Maurya\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: 6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the.",
+         "a": "Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Maurya ke liye kya diya gaya hai?",
+         "a": "Chandragupta, Ashoka"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) vyapar   [1]",
+    "Q2. (a) mangrove   [1]",
+    "Q3. (a) Kautilya   [1]",
+    "Q4. (a) paisa bachana   [1]",
+    "Q5. (a) garam   [1]",
+    "Q6. (a) Hampi   [1]",
+    "Q7. (a) 78%   [1]",
+    "Q8. (a) Pacific   [1]",
+    "Q9. (a) Neolithic   [1]",
+    "Q10. (a) kanooni   [1]",
+    "Q11. (a) social science   [1]",
+    "Q12. (a) simit srot   [1]",
+    "Q13. (a) 1950   [1]",
+    "Q14. (a) badha   [1]",
+    "Q15. (a) entrepreneur   [1]",
+    "Q16. (a) 18 saal   [1]",
+    "Q17. (a) payatri (Chinese)   [1]",
+    "Q18. (a) Bharat   [1]",
+    "Q19. (a) bandargah   [1]",
+    "Q20. (a) sanrakshit chetra   [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q21. Harappan sabhyata.   [2]",
+    "Q22. Bina nuksaan ke jungle dekhna.   [2]",
+    "Q23. Shilalekh/dhamma ke sandesh.   [2]",
+    "Q24. Zaroori (need) aur ichha (want).   [2]",
+    "Q25. Chattano ka tootna (wahi jagah, tanpaan ke bina).   [2]",
+    "Q26. Mughal sainya/prashasan vyavastha.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q27. Bharat se, samudri/sthal raste, bhikshuon dwara.   [3]",
+    "Q28. Khaana, dawa, lakdi, rozgaar.   [3]",
+    "Q29. Brihadeeswarar mandir, Thanjavur.   [3]",
+    "Q30. Har mahine thoda nivesh (systematic investment plan).   [3]",
+    "Q31. Nadi ke kan samundar me jama hone se.   [3]",
+    "Q32. Dravida mandir (dakshin Bharat).   [3]",
+    "Q33. Lambhe samay ka mausam ka average.   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q34. Masale, kapda, ratna, sona, bandargah.   [5]",
+    "Q35. Apne shabdon me likho: Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest,   [5]",
+    "Q36. Maurya ka arth: Chandragupta, Ashoka.   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q37. Aadhaar paath: India and the World-I (1900 BCE-1200 CE)",
+    "    - Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha.  [1]",
+    "    - masale, kapda, ratna  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q38. Aadhaar paath: Life on Earth",
+    "    - Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tun  [1]",
+    "    - Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai.  [1]",
+    "    - hathi, bandar  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q39. Aadhaar paath: State and Society up to 1000 CE",
+    "    - Paath me likha hai: 6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali.  [1]",
+    "    - Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the.  [1]",
+    "    - Chandragupta, Ashoka  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Prithvi ka kendra kaisa hai?",
+       "options": [
+        "garam",
+        "thanda",
+        "khali"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me loktantra kab shuru?",
+       "options": [
+        "1950",
+        "1947",
+        "1935"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Arthashastra kisne likhi?",
+       "options": [
+        "Kautilya",
+        "Ashoka",
+        "Kalidasa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nitrogen kitna pratishat?",
+       "options": [
+        "78%",
+        "21%",
+        "50%"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Manga badhi to daam?",
+       "options": [
+        "badha",
+        "ghata",
+        "same"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samvidhan se aane wali satta?",
+       "options": [
+        "kanooni",
+        "paramparik",
+        "charismatika"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Risk kaun leta hai?",
+       "options": [
+        "entrepreneur",
+        "grahak",
+        "sarkar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse bada mahasagar?",
+       "options": [
+        "Pacific",
+        "Atlantic",
+        "Arctic"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samaj ka adhyayan?",
+       "options": [
+        "social science",
+        "science",
+        "maths"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachat ka matlab?",
+       "options": [
+        "paisa bachana",
+        "paisa kharch",
+        "udhaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vijayanagar ka sheher kaunsa?",
+       "options": [
+        "Hampi",
+        "Surat",
+        "Agra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kheti kab shuru hui?",
+       "options": [
+        "Neolithic",
+        "Palaeolithic",
+        "dhatu yug"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vote ki umar?",
+       "options": [
+        "18 saal",
+        "16",
+        "21"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Arthashastra ki jad?",
+       "options": [
+        "simit srot",
+        "paisa",
+        "kar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sundarban kaisa jungle?",
+       "options": [
+        "mangrove",
+        "desert",
+        "grassland"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sone ka rasta kis liye?",
+       "options": [
+        "vyapar",
+        "yuddh",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Himalaya kaise bana?",
+       "options": [
+        "plate takraav",
+        "nadi",
+        "hawa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Richter scale kis liye?",
+       "options": [
+        "bhukhamp",
+        "barish",
+        "taapman"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "U-ghati kis se?",
+       "options": [
+        "glaisher",
+        "nadi",
+        "hawa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Direct democracy ka udaharan?",
+       "options": [
+        "Switzerland",
+        "Bharat",
+        "China"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Weathering kya hai?",
+       "a": "Chattano ka tootna (wahi jagah, tanpaan ke bina)."
+      },
+      {
+       "q": "Election Commission ka kaam likho.",
+       "a": "Chunav karana aur unhe nishpaksh rakhna."
+      },
+      {
+       "q": "Ashoka ke stambh par kya likha hai?",
+       "a": "Shilalekh/dhamma ke sandesh."
+      },
+      {
+       "q": "Jalvayu ka matlab kya hai?",
+       "a": "Lambhe samay ka mausam ka average."
+      },
+      {
+       "q": "Supply ka matlab?",
+       "a": "Bazaar me kitna maal hai."
+      },
+      {
+       "q": "Zimmedari aur jawabdehi me farak likho.",
+       "a": "Kaam karna (zimmedari) aur uski jaanch (jawabdehi)."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Delta kaise banta hai?",
+       "a": "Nadi ke kan samundar me jama hone se."
+      },
+      {
+       "q": "Loktantra me jawabdehi kyun zaroori?",
+       "a": "Isse sarkar janta ke prati jawaabdeh rehti hai."
+      },
+      {
+       "q": "Rajaraja Chola ne kya banwaya?",
+       "a": "Brihadeeswarar mandir, Thanjavur."
+      },
+      {
+       "q": "Greenhouse gas ke 2 naam likho.",
+       "a": "CO2 aur methane."
+      },
+      {
+       "q": "Mausam daam par kaise asar dalta hai?",
+       "a": "Fasal kharab ho to purti kam, daam badhe."
+      },
+      {
+       "q": "Shukranitisara me kya likha hai?",
+       "a": "Naitik shasan aur praja ka kalyan."
+      },
+      {
+       "q": "UPI ne vyapar me kya badla?",
+       "a": "Digital payment aasan kiya."
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bhukhamp se bachav ke 5 upay likho.",
+       "a": "Pakka ghar, bharkam furniture, drill, emergency kit, kholi jagah."
+      },
+      {
+       "q": "Loktantra aur gair-loktantra me 5 farak likho.",
+       "a": "Apne shabdon me likho: Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain. Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi."
+      },
+      {
+       "q": "Maurya aur Gupta daur ke 4-4 yogdaan likho.",
+       "a": "Maurya ka arth: Chandragupta, Ashoka."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Shaping of the Earth's Surface",
+       "passage": "Prithvi ke andar ki garmi (antarjany bal) aur bahar ki shaktiyan (bahirjany) milkar satah ko badalti hain. Prithvi ki teen parat: crust (chhalka), mantle aur core (kendra).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Aapda: bhukhamp, bhuskhalan (landslide), avalanche, GLOF aur dhool-toofan - inke liye taiy",
+         "a": "Aapda: bhukhamp, bhuskhalan (landslide), avalanche, GLOF aur dhool-toofan - inke liye taiyari zaroori."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Antarjany ke liye kya diya gaya hai?",
+         "a": "plate ka hilna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Democracy",
+       "passage": "Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain. Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"loktantra\" shabd ka arth apne shabdon me likho.",
+         "a": "Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Loktantra sudharta hai jab nagrik jagne - vote, sawaal aur samman ke saath.",
+         "a": "Loktantra sudharta hai jab nagrik jagne - vote, sawaal aur samman ke saath."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Chunav ke liye kya diya gaya hai?",
+         "a": "pratinidhi chunna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: State and Society up to 1000 CE",
+       "passage": "6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali. Maurya samrajya (321 BCE) - Chandragupta Maurya, Chanakya (Kautilya) aur Arthashastra; Ashoka ka dhamma.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"Maurya\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: 6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the.",
+         "a": "Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Maurya ke liye kya diya gaya hai?",
+         "a": "Chandragupta, Ashoka"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) garam   [1]",
+    "Q2. (a) 1950   [1]",
+    "Q3. (a) Kautilya   [1]",
+    "Q4. (a) 78%   [1]",
+    "Q5. (a) badha   [1]",
+    "Q6. (a) kanooni   [1]",
+    "Q7. (a) entrepreneur   [1]",
+    "Q8. (a) Pacific   [1]",
+    "Q9. (a) social science   [1]",
+    "Q10. (a) paisa bachana   [1]",
+    "Q11. (a) Hampi   [1]",
+    "Q12. (a) Neolithic   [1]",
+    "Q13. (a) 18 saal   [1]",
+    "Q14. (a) simit srot   [1]",
+    "Q15. (a) mangrove   [1]",
+    "Q16. (a) vyapar   [1]",
+    "Q17. (a) plate takraav   [1]",
+    "Q18. (a) bhukhamp   [1]",
+    "Q19. (a) glaisher   [1]",
+    "Q20. (a) Switzerland   [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q21. Chattano ka tootna (wahi jagah, tanpaan ke bina).   [2]",
+    "Q22. Chunav karana aur unhe nishpaksh rakhna.   [2]",
+    "Q23. Shilalekh/dhamma ke sandesh.   [2]",
+    "Q24. Lambhe samay ka mausam ka average.   [2]",
+    "Q25. Bazaar me kitna maal hai.   [2]",
+    "Q26. Kaam karna (zimmedari) aur uski jaanch (jawabdehi).   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q27. Nadi ke kan samundar me jama hone se.   [3]",
+    "Q28. Isse sarkar janta ke prati jawaabdeh rehti hai.   [3]",
+    "Q29. Brihadeeswarar mandir, Thanjavur.   [3]",
+    "Q30. CO2 aur methane.   [3]",
+    "Q31. Fasal kharab ho to purti kam, daam badhe.   [3]",
+    "Q32. Naitik shasan aur praja ka kalyan.   [3]",
+    "Q33. Digital payment aasan kiya.   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q34. Pakka ghar, bharkam furniture, drill, emergency kit, kholi jagah.   [5]",
+    "Q35. Apne shabdon me likho: Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain. Khaas baatein: janata k   [5]",
+    "Q36. Maurya ka arth: Chandragupta, Ashoka.   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q37. Aadhaar paath: Shaping of the Earth's Surface",
+    "    - Aapda: bhukhamp, bhuskhalan (landslide), avalanche, GLOF aur dhool-toofan - inke liye taiyari zaroori.  [1]",
+    "    - plate ka hilna  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q38. Aadhaar paath: Democracy",
+    "    - Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain.  [1]",
+    "    - Loktantra sudharta hai jab nagrik jagne - vote, sawaal aur samman ke saath.  [1]",
+    "    - pratinidhi chunna  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q39. Aadhaar paath: State and Society up to 1000 CE",
+    "    - Paath me likha hai: 6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali.  [1]",
+    "    - Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the.  [1]",
+    "    - Chandragupta, Ashoka  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Understanding Social Science"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar.",
+    "Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota...",
+    "Social science ke moolya: vividhta, samanta, sabhi ke liye samman aur satat vikas.",
+    "Yaad rakho: social science, source, history, geography, economics"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Shaping of the Earth's Surface"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prithvi ki satah kaise bani - bhukhamp se pahad tak!",
+    "Prithvi ke andar ki garmi (antarjany bal) aur bahar ki shaktiyan (bahirjany) milkar satah ko badalti hain.",
+    "Prithvi ki teen parat: crust (chhalka), mantle aur core (kendra).",
+    "Yaad rakho: plate tectonics, bhukhamp, weathering, erosion, GLOF"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Atmosphere and Climate"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Hawa ka kambal - mausam se jalvayu tak!",
+    "Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise CO2.",
+    "Mausam (weather) roz badalta hai; jalvayu (climate) lambhe samay ka average - 30 saal.",
+    "Yaad rakho: vayumandal, mausam, jalvayu, monsoon, climate change"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Early Humans and Beginning of Civilisation"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Pathar ke auzaar se sheher tak - manav ki yatra!",
+    "Prachin pathar yug (Palaeolithic) me manav shikar karta tha aur gufaon me rehta tha - auzaar patthar ke.",
+    "Madhyam pathar yug (Mesolithic) me chhote auzaar aur dhanush-baan aaye.",
+    "Yaad rakho: Palaeolithic, Neolithic, Harappa, sabhyata"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: State and Society up to 1000 CE"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Rajya, dharm aur samaj - Janpada se Rajputon tak!",
+    "6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali.",
+    "Maurya samrajya (321 BCE) - Chandragupta Maurya, Chanakya (Kautilya) aur Arthashastra; Ashoka ka dhamma.",
+    "Yaad rakho: mahajanapada, Maurya, Gupta, Chola, dhamma"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Democracy"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Janata ka raj - loktantra ke arth aur adhaar!",
+    "Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain.",
+    "Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi.",
+    "Yaad rakho: loktantra, matadhikar, pratinidhi, samvidhan"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Elections"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Vote ka safar - chunav kaise hote hain!",
+    "Chunav wo tarika hai jisse janta apne pratinidhi chunti hai.",
+    "Bharat me Lok Sabha, Vidhan Sabha aur Panchayat chunav hote hain; Rajya Sabha aur Rashtrapati ka chunav apratyakch hota hai.",
+    "Yaad rakho: nirvachan aayog, EVM, VVPAT, NOTA, constituency"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Building Blocks in Economics: The Problem of Choice"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Zaroorat anant, srot simit - isliye chunna padta hai!",
+    "Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain.",
+    "Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti.",
+    "Yaad rakho: arthashastra, simit srot, avsar lagat, mishrit vyavastha"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Price Puzzle: What Drives the Market"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Daam kaise banta hai - manga aur purti ka khel!",
+    "Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai.",
+    "Manga badhne par daam badhta hai; purti badhne par daam ghatta hai.",
+    "Yaad rakho: manga, purti, santulan daam, mehngai, MSP"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Oceans and Life"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Samundar - duniya ka sabse bada jeevan kendra!",
+    "Prithvi ki 71% satah samundar hai; Panch mahasagar: Pacific (sabse bada), Atlantic, Indian, Arctic, Southern.",
+    "Samudra ki gehrai me alag-alag kshetra: shelf, slope, abyssal plain aur trench (sabse gehra).",
+    "Yaad rakho: mahasagar, currents, salinity, pradushan, sanrakshan"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Life on Earth"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Biomes aur jeev - prithvi ke bade parivesh!",
+    "Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra.",
+    "Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban).",
+    "Yaad rakho: biome, biodiversity, biosphere reserve, vanvasi, ecotourism"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Resistance and Resilience (1000 CE-1700 CE)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat!",
+    "Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar.",
+    "Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh.",
+    "Yaad rakho: Delhi Sultanat, Mughal, Vijayanagar, Bhakti, kila"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: India and the World-I (1900 BCE-1200 CE)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bharat ka duniya se jod - vyapar, vichaar aur safar!",
+    "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se.",
+    "Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut.",
+    "Yaad rakho: Silk Route, bandargah, Faxian, Xuanzang, shunya"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Authority"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Authority (adhikar/satta) ka matlab: kisi vyakti ya sanstha ka niyam banane aur lagu karne ka adhikar.",
+    "Authority ke prakar: paramparik (raja), kanooni (samvidhan se), aur charismatika (vyakti ke gun se).",
+    "Kautilya ke Arthashastra me \"danda\" (dand/dharm) aur \"nyaya\" par satta ka aadhar bataya gaya.",
+    "Yaad rakho: authority, danda, nyaya, checks and balances"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: From Ideas to Startups"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Vichaar se ustaad - startup kaise banta hai!",
+    "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai.",
+    "Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari.",
+    "Yaad rakho: startup, entrepreneur, business plan, MSME, Make in India"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Smart Ways to Manage Your Finances"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Paisa samajhdaari se - bachat, budget aur nivesh!",
+    "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai.",
+    "Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return.",
+    "Yaad rakho: aay, kharch, bachat, nivesh, budget"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

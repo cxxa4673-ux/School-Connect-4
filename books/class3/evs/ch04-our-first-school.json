@@ -20,22 +20,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
-   "items": [
-    "Pehla school ghar hai, pehle teacher maa-baap hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"parivaar (family)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Pehla school ghar hai, pehle teacher maa-baap hain!",
-    "Ghar me hum chalna, bolna, khana aur adab seekhte hain.",
-    "\"parivaar (family)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Ghar me tumne kya-kya seekha?",
@@ -48,20 +32,6 @@
    "kind": "activity",
    "title": "Parivaar ka chitra",
    "text": "Apne parivaar ka chitra banao aur har sadasya ka naam likho. Neeche likho: \"I learnt ___ from ___.\""
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Apne parivaar ka chitra banao aur har sadasya ka naam likho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Apne parivaar ka chitra banao aur har sadasya ka naam likho.",
-    "Neeche likho: \"I learnt ___ from ___.\""
-   ]
   },
   {
    "type": "keywords",
@@ -112,6 +82,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do kaam batao jo tum ghar me karte ho.",
@@ -125,6 +96,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek baat likho jo tumne apne parivaar se seekhi.",

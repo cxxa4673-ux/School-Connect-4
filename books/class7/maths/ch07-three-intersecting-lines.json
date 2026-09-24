@@ -15,46 +15,56 @@
    "text": "Teen lakeerein milkar triangle banati hain - aur uske jaadu!"
   },
   {
-   "type": "p",
-   "text": "Teen rekha-khands mil kar triangle banate hain. Triangle ke teen kone aur teen bhujaayein hoti hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Teen lakeerein milkar triangle banati hain - aur uske jaadu! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"triangle\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Teen rekha-khands mil kar ________ banate hain.",
+     "a": "triangle"
+    },
+    {
+     "q": "triangle kya hai? Apne shabdon me likho.",
+     "a": "Kono ka khaas niyam: triangle ke teenon andar ke kono ka jod 180° hota hai (angle sum property)."
+    },
+    {
+     "q": "Table dekhkar batao: Samabahu ka khaas baat kya hai?",
+     "a": "teenon bhuja barabar, har kona 60°"
+    }
    ],
-   "answers": [
-    "Teen lakeerein milkar triangle banati hain - aur uske jaadu!",
-    "Teen rekha-khands mil kar triangle banate hain.",
-    "\"triangle\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Teen rekha-khands mil kar triangle banate hain. Triangle ke teen kone aur teen bhujaayein hoti hain."
   },
   {
    "type": "p",
    "text": "Kono ka khaas niyam: triangle ke teenon andar ke kono ka jod 180° hota hai (angle sum property)."
   },
   {
-   "type": "p",
-   "text": "Bahari kone (exterior angle) ka niyam: bahari kona apne door ke do andar ke kono ke jod ke barabar hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kono ka khaas niyam: triangle ke teenon andar ke kono ka jod 180° hota hai (angle sum... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "triangle kya hai? Apne shabdon me likho.",
+     "a": "Triangle ki do bhujaon ka jod teesri bhuja se bada hota hai (triangle inequality)."
+    },
+    {
+     "q": "Khaali sthaan bharo: Triangle ke teen kone aur teen ________ hoti hain.",
+     "a": "bhujaayein"
+    },
+    {
+     "q": "Sahi ya galat batao: Triangle ke prakar: samabahu, samdvibahu, vishambahu; nyoonkon (acute), samkon (right), adhik kon (obtuse).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kono ka khaas niyam: triangle ke teenon andar ke kono ka jod 180° hota hai (angle sum property).",
-    "Bahari kone (exterior angle) ka niyam: bahari kona apne door ke do andar ke kono ke jod ke barabar hota hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bahari kone (exterior angle) ka niyam: bahari kona apne door ke do andar ke kono ke jod ke barabar hota hai."
   },
   {
    "type": "p",
@@ -63,22 +73,6 @@
   {
    "type": "p",
    "text": "Triangle ki do bhujaon ka jod teesri bhuja se bada hota hai (triangle inequality)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Triangle ke prakar: samabahu, samdvibahu, vishambahu; nyoonkon (acute), samkon (right),... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"exterior angle\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Triangle ke prakar: samabahu, samdvibahu, vishambahu; nyoonkon (acute), samkon (right), adhik kon (obtuse).",
-    "Triangle ki do bhujaon ka jod teesri bhuja se bada hota hai (triangle inequality).",
-    "\"exterior angle\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -173,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Triangle ki do bhujaayein 3 cm aur 5 cm hain. Teesri bhuja 9 cm ho sakti hai?",
@@ -186,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek triangle me do kone 45° aur 65° hain. Teesra kona aur bahari kona batao.",

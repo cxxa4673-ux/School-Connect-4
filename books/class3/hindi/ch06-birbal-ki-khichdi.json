@@ -15,46 +15,44 @@
    "text": "Birbal ki Khichdi (Kahani) - kahani | padho, samjho aur abhyas karo."
   },
   {
-   "type": "p",
-   "text": "Birbal ne khichdi (rice-lentil dish) bina aag ke kaise banayi?"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Birbal ki Khichdi (Kahani) - kahani | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"birbal\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________: buddhi, sabra aur hasya.",
+     "a": "Vishay"
+    },
+    {
+     "q": "Sahi ya galat batao: Raja ki shart aur Birbal ki upaay (trick).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Birbal ki Khichdi (Kahani) - kahani | padho, samjho aur abhyas karo.",
-    "Birbal ne khichdi (rice-lentil dish) bina aag ke kaise banayi?",
-    "\"birbal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Birbal ne khichdi (rice-lentil dish) bina aag ke kaise banayi?"
   },
   {
    "type": "p",
    "text": "Buddhi (cleverness) se mushkil kaam mumkin."
   },
   {
-   "type": "p",
-   "text": "Sabra (patience) ka mazedaar sabak."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Buddhi (cleverness) se mushkil kaam mumkin. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Sahi ya galat batao: Sabra (patience) ka mazedaar sabak.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Buddhi (cleverness) se mushkil kaam mumkin.",
-    "Sabra (patience) ka mazedaar sabak."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sabra (patience) ka mazedaar sabak."
   },
   {
    "type": "p",
@@ -63,22 +61,6 @@
   {
    "type": "p",
    "text": "Vishay: buddhi, sabra aur hasya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Raja ki shart aur Birbal ki upaay (trick). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"buddhi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Raja ki shart aur Birbal ki upaay (trick).",
-    "Vishay: buddhi, sabra aur hasya.",
-    "\"buddhi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +141,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Khichdi kis se banti hai?",
@@ -172,6 +155,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -185,6 +169,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek paheli banao aur dost se poochho.",

@@ -15,46 +15,48 @@
    "text": "Sah Eva Mahan Chitrakarah (Chitrakala) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Sah eva mahan chitrakarah\" - wahi bada chitrakar hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sah Eva Mahan Chitrakarah (Chitrakala) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chitrakarah\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Sah eva mahan ________\" - wahi bada chitrakar hai.",
+     "a": "chitrakarah"
+    },
+    {
+     "q": "Sahi ya galat batao: Kala ka sadhana aur sadhana ke shabd.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sah Eva Mahan Chitrakarah (Chitrakala) - shabd-arth, vakya aur abhyas.",
-    "\"Sah eva mahan chitrakarah\" - wahi bada chitrakar hai.",
-    "\"chitrakarah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Sah eva mahan chitrakarah\" - wahi bada chitrakar hai."
   },
   {
    "type": "p",
    "text": "Chitra (chitr), likhati (likhna), pashyati (dekhna)."
   },
   {
-   "type": "p",
-   "text": "Kala (art) ke gun - kalpana (imagination) aur sabra."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Chitra (chitr), likhati (likhna), pashyati (dekhna). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ chitr banana seekhte hain.",
+     "a": "Bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Kala (art) ke gun - kalpana (imagination) aur sabra.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chitra (chitr), likhati (likhna), pashyati (dekhna).",
-    "Kala (art) ke gun - kalpana (imagination) aur sabra."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kala (art) ke gun - kalpana (imagination) aur sabra."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Kala ka sadhana aur sadhana ke shabd."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Bachche chitr banana seekhte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"pashyati\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bachche chitr banana seekhte hain.",
-    "Kala ka sadhana aur sadhana ke shabd.",
-    "\"pashyati\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -168,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -181,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5 line me likho.",
@@ -194,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath ko zor se padho aur rikord karo.",

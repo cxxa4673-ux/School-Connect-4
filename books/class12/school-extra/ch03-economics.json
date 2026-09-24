@@ -19,22 +19,6 @@
    "text": "Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur mehngai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Economics (Arthashastra) - Class 12 board pattern: shabd, udaharan aur exam tip. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"economics (arthashastra)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Economics (Arthashastra) - Class 12 board pattern: shabd, udaharan aur exam tip.",
-    "Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur mehngai.",
-    "\"economics (arthashastra)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rashtriya aay (national income) - GDP, GNP, NNP aur per capita aay."
   },
@@ -43,42 +27,12 @@
    "text": "Paisa aur banking - Reserve Bank ke kaam, credit creation."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Rashtriya aay (national income) - GDP, GNP, NNP aur per capita aay. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Rashtriya aay (national income) - GDP, GNP, NNP aur per capita aay.",
-    "Paisa aur banking - Reserve Bank ke kaam, credit creation."
-   ]
-  },
-  {
    "type": "p",
    "text": "Aay nirdharan (income determination) - mangi aur nivesh ka guna-karak (multiplier)."
   },
   {
    "type": "p",
    "text": "Rajkiya budget - aay, vyay, ghaate (deficit) ke prakar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Aay nirdharan (income determination) - mangi aur nivesh ka guna-karak (multiplier). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"economics (arthashastra)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Aay nirdharan (income determination) - mangi aur nivesh ka guna-karak (multiplier).",
-    "Rajkiya budget - aay, vyay, ghaate (deficit) ke prakar.",
-    "\"economics (arthashastra)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -148,29 +102,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: GDP aur budget ke numerical - definition ke saath likho."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: economics (arthashastra).",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "GDP ka matlab?",
@@ -179,8 +116,7 @@
         "Great Development Plan",
         "Global Data"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "RBI kya karta hai?",
@@ -189,8 +125,7 @@
         "tax",
         "khel"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Budget ka matlab?",
@@ -199,8 +134,7 @@
         "vyapar",
         "karz"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Inflation ka matlab?",
@@ -209,8 +143,7 @@
         "sasta",
         "sthir"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "1991 me kya hua?",
@@ -219,215 +152,131 @@
         "aazaadi",
         "yuddh"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Economics (Arthashastra) - Class 12 board pattern: shabd, udaharan aur exam tip\nKathan II: Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur mehngai",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur mehngai.\nKaaran (R): Sthai vikas (sustainable development) aur paryavaran.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rashtriya aay (national income) - GDP, GNP, NNP aur per capita aay.\nKaaran (R): Bharat me krishi, udyog aur seva kshetra ka yogdan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Paisa aur banking - Reserve Bank ke kaam, credit creation.\nKaaran (R): Aay nirdharan (income determination) - mangi aur nivesh ka guna-karak (multiplier).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "National income ka matlab likho.",
-       "a": "Desh ki kul aay.",
-       "marks": 2
+       "a": "Desh ki kul aay."
       },
       {
        "q": "Fiscal deficit kya hai.",
-       "a": "Kul vyay minus kul aay (karz chhod kar).",
-       "marks": 2
+       "a": "Kul vyay minus kul aay (karz chhod kar)."
       },
       {
        "q": "Manav vikas ka ek sanket likho.",
-       "a": "HDI - shiksha, swasthya, aay.",
-       "marks": 2
+       "a": "HDI - shiksha, swasthya, aay."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"GDP\" aur \"Inflation\" me do farak likho.",
-       "a": "GDP - desh me utpadan; Inflation - mehngai",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Bharatiya arthik vikas - 1991 ka udarikaran (liberalisation)",
-       "a": "Bharatiya arthik vikas - 1991 ka udarikaran (liberalisation)",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Economics (Arthashastra) - Class 12 board pattern: shabd, udaharan...",
-       "a": "Economics (Arthashastra) - Class 12 board pattern: shabd, udaharan aur exam tip",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur...",
-       "a": "Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur mehngai",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "GDP, GNP aur NNP me farak likho.",
-       "a": "GDP ka arth: desh me utpadan.",
-       "marks": 5
+       "a": "GDP ka arth: desh me utpadan."
       },
       {
        "q": "RBI ke 4 kaam likho.",
-       "a": "Note issue, bank ka bank, credit control, videshi veem.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Note issue, bank ka bank, credit control, videshi veem."
+      },
+      {
+       "q": "Bharat ke vikas ki 3 chunautiyan likho.",
+       "a": "Gareebi, berozgari, pradushan."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Economics (Arthashastra) - Class 12 board pattern: shabd, udaharan aur exam tip Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur mehngai. Rashtriya aay (national income) - GDP, GNP, NNP aur per capita aay",
-       "sub": [
+       "q": "Aadhaar paath: Economics (Arthashastra)",
+       "passage": "Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur mehngai. Rashtriya aay (national income) - GDP, GNP, NNP aur per capita aay.",
+       "parts": [
         {
-         "q": "Passage ke anusaar economics (arthashastra) ke baare me likha hai - do line me batao.",
-         "a": "Economics (Arthashastra) - Class 12 board pattern: shabd, udaharan aur exam tip",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gareebi, rojgar aur manav vikas ke sanket (indicators).",
+         "a": "Gareebi, rojgar aur manav vikas ke sanket (indicators)."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur mehngai",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: GDP ke liye kya diya gaya hai?",
+         "a": "desh me utpadan"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Rashtriya aay (national income) - GDP, GNP, NNP aur per capita aay",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne parivar ki mahine ki aay-vyay likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: GDP aur budget ke numerical - definition ke saath likho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "GDP ka matlab?",
-    "options": [
-     "Gross Domestic Product",
-     "Great Development Plan",
-     "Global Data"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "RBI kya karta hai?",
-    "options": [
-     "central bank",
-     "tax",
-     "khel"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Budget ka matlab?",
-    "options": [
-     "sarkar ki aay-vyay",
-     "vyapar",
-     "karz"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Inflation ka matlab?",
-    "options": [
-     "mehngai",
-     "sasta",
-     "sthir"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "1991 me kya hua?",
-    "options": [
-     "udarikaran",
-     "aazaadi",
-     "yuddh"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "National income ka matlab likho.",
-    "a": "Desh ki kul aay."
-   },
-   {
-    "q": "Fiscal deficit kya hai.",
-    "a": "Kul vyay minus kul aay (karz chhod kar)."
-   },
-   {
-    "q": "Manav vikas ka ek sanket likho.",
-    "a": "HDI - shiksha, swasthya, aay."
-   }
-  ],
-  "long": [
-   {
-    "q": "GDP, GNP aur NNP me farak likho.",
-    "a": "GDP ka arth: desh me utpadan."
-   },
-   {
-    "q": "RBI ke 4 kaam likho.",
-    "a": "Note issue, bank ka bank, credit control, videshi veem."
-   },
-   {
-    "q": "Bharat ke vikas ki 3 chunautiyan likho.",
-    "a": "Gareebi, berozgari, pradushan."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Apne parivar ki mahine ki aay-vyay likho (5 line).",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

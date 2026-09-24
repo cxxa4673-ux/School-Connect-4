@@ -15,44 +15,44 @@
    "text": "Lalu aur Pilu (Kahani) - kahani | padho, samjho aur khush ho jao."
   },
   {
-   "type": "p",
-   "text": "Lalu aur Pilu - do mitra (friends)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Lalu aur Pilu (Kahani) - kahani | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lalu\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Dono mil kar khelte aur ________ hain.",
+     "a": "seekhte"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: dosti, madad aur vishwas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Lalu aur Pilu (Kahani) - kahani | padho, samjho aur khush ho jao.",
-    "Lalu aur Pilu - do mitra (friends).",
-    "\"lalu\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Lalu aur Pilu - do mitra (friends)."
   },
   {
    "type": "p",
    "text": "Dono mil kar khelte aur seekhte hain."
   },
   {
-   "type": "p",
-   "text": "Ek doosre ki madad karte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Dono mil kar khelte aur seekhte hain. - ise apne shabdon me samjhao."
+    {
+     "q": "Sahi ya galat batao: Lalu aur Pilu - do mitra (friends).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Dono mil kar khelte aur seekhte hain."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek doosre ki madad karte hain."
   },
   {
    "type": "p",
@@ -61,20 +61,6 @@
   {
    "type": "p",
    "text": "Vishay: dosti, madad aur vishwas."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
-   "items": [
-    "Vishay: dosti, madad aur vishwas. - ise apne shabdon me samjhao.",
-    "\"dosti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Vishay: dosti, madad aur vishwas.",
-    "\"dosti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +141,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -168,6 +155,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -181,6 +169,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

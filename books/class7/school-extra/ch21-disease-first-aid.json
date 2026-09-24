@@ -19,22 +19,6 @@
    "text": "Bimari do tarah - sankramak (infectious) aur asankramak."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.1",
-   "items": [
-    "Disease Prevention and First Aid (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sankramak\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Disease Prevention and First Aid (Health & PE) - padho, samjho, karo.",
-    "Bimari do tarah - sankramak (infectious) aur asankramak.",
-    "\"sankramak\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Sankramak bimari - virus, bacteria se."
   },
@@ -43,40 +27,12 @@
    "text": "Tika (vaccine) se bachav."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.2",
-   "items": [
-    "Sankramak bimari - virus, bacteria se. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Sankramak bimari - virus, bacteria se."
-   ]
-  },
-  {
    "type": "p",
    "text": "First aid box me - bandage, antiseptic, cotton."
   },
   {
    "type": "p",
    "text": "Badi chot par turant doctor ke paas."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.3",
-   "items": [
-    "First aid box me - bandage, antiseptic, cotton. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"first aid\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "First aid box me - bandage, antiseptic, cotton.",
-    "Badi chot par turant doctor ke paas.",
-    "\"first aid\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Disease Prevention and First Aid ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Disease Prevention and First Aid par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

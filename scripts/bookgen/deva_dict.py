@@ -1060,3 +1060,21 @@ PHRASES.update({
     'a se e tak': 'अ से ङ तक',
     'a se f tak': 'अ से फ़ तक',
 })
+
+PHRASES.update({
+    'board exam special': 'बोर्ड परीक्षा विशेष',
+    'board exam special - hindi': 'बोर्ड परीक्षा विशेष',
+    'marking scheme': 'अंक-योजना',
+    'aur marking scheme': 'और अंक-योजना',
+    'blueprint': 'ब्लूप्रिंट',
+    'prashn-patra ki banaawat': 'प्रश्न-पत्र की बनावट',
+    'prashn-patra ka pattern aur blueprint': 'प्रश्न-पत्र का पैटर्न और ब्लूप्रिंट',
+    'dhyan do': 'ध्यान दो',
+    'abhyas prashn-patra': 'अभ्यास प्रश्न-पत्र',
+    'board ki nazar me': 'बोर्ड की दृष्टि से',
+    'exam pack': 'परीक्षा पैक',
+    'sample paper': 'आदर्श प्रश्न-पत्र',
+    'case-based': 'प्रकरण-आधारित',
+    'source-based': 'स्रोत-आधारित',
+    'assertion-reason': 'अभिकथन-कारण',
+})

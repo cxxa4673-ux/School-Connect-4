@@ -11,6 +11,26 @@
  "chapterTitle": "Lines and Angles",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do binduon ko milane wali seedhi lakeer \"________ segment\" kehlati hai.",
+     "a": "line"
+    },
+    {
+     "q": "Table dekhkar batao: Acute (nyoon) ka naap kya hai?",
+     "a": "90° se kam"
+    },
+    {
+     "q": "Sahi ya galat batao: 90° se chhota kona acute, 90° se bada obtuse aur 180° se bada reflex kehlata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Lakeerein aur kone - geometry ki pehli seedhi!"
   },
@@ -21,18 +41,14 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Lakeerein aur kone - geometry ki pehli seedhi! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"line\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ek bindu se ________ wali lakeer \"ray\" hoti hai.",
+     "a": "nikalne"
+    }
    ],
-   "answers": [
-    "Lakeerein aur kone - geometry ki pehli seedhi!",
-    "Do binduon ko milane wali seedhi lakeer \"line segment\" kehlati hai.",
-    "\"line\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,20 +59,6 @@
    "text": "Right angle = 90°, straight angle = 180°, pura chakkar = 360°."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Jab do ray ek bindu par milti hain to kona (angle) banta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Jab do ray ek bindu par milti hain to kona (angle) banta hai.",
-    "Right angle = 90°, straight angle = 180°, pura chakkar = 360°."
-   ]
-  },
-  {
    "type": "p",
    "text": "90° se chhota kona acute, 90° se bada obtuse aur 180° se bada reflex kehlata hai."
   },
@@ -64,20 +66,6 @@
    "type": "diagram",
    "name": "shapes_board",
    "caption": "Rectangle, square, triangle aur circle - inke kone alag-alag hote hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "90° se chhota kona acute, 90° se bada obtuse aur 180° se bada reflex kehlata hai. - ise apne shabdon me samjhao.",
-    "\"kona (angle)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "90° se chhota kona acute, 90° se bada obtuse aur 180° se bada reflex kehlata hai.",
-    "\"kona (angle)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -173,6 +161,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do acute angles ka jod 90° hai. Ek 30° hai to doosra?",
@@ -186,6 +175,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne naam ke akshar me acute, right aur obtuse kone dhoondo - ek-ek likho.",

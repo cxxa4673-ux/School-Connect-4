@@ -1,413 +1,331 @@
 {
- "book": {
-  "series": "School-Connect Books",
-  "classLabel": "Class 10",
-  "subject": "Social Science",
+  "book": {
+    "series": "School-Connect Books",
+    "classLabel": "Class 10",
+    "subject": "Social Science",
+    "chapterNo": 10,
+    "chapterTitle": "Minerals and Energy Resources",
+    "level": "senior"
+  },
   "chapterNo": 10,
   "chapterTitle": "Minerals and Energy Resources",
-  "level": "senior"
- },
- "chapterNo": 10,
- "chapterTitle": "Minerals and Energy Resources",
- "blocks": [
-  {
-   "type": "lead",
-   "text": "Part B - Geography"
-  },
-  {
-   "type": "p",
-   "text": "Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba, bauxite) aur adhatvik (abhrak, chuna, koyal)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
-   "items": [
-    "Part B - Geography Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba,... - ise apne shabdon me samjhao.",
-    "\"khanij\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Part B - Geography Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba, bauxite) aur adhatvik (abhrak, chuna, koyal).",
-    "\"khanij\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal Jharkhand-Bengal me, bauxite Odisha me."
-  },
-  {
-   "type": "p",
-   "text": "Khanij ka nikalna: khula (open cast), surang (shaft) aur drilling - har tarika alag."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
-   "items": [
-    "Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal Jharkhand-Bengal me, bauxite... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal Jharkhand-Bengal me, bauxite Odisha me.",
-    "Khanij ka nikalna: khula (open cast), surang (shaft) aur drilling - har tarika alag."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur recycling zaroori."
-  },
-  {
-   "type": "p",
-   "text": "Urja ke srot: parmpragat (koyal, petroleum, gas - khatm hone wale) aur naye (sooraj, hawa, jal, biogas, geothermal)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur recycling zaroori. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"renewable\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur recycling zaroori.",
-    "Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur recycling zaroori.",
-    "\"renewable\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Bharat me urja ki maang badh rahi hai - bijli ke liye koyal par nirbharta samasya hai."
-  },
-  {
-   "type": "p",
-   "text": "Saaf urja: solar panel, wind mill, small hydro aur biogas - paryavaran bachaate hain."
-  },
-  {
-   "type": "p",
-   "text": "Urja bachat: LED, 5-star appliance, public transport aur solar water heater."
-  },
-  {
-   "type": "table",
-   "head": [
-    "Srot",
-    "Prakar",
-    "Udaharan"
-   ],
-   "rows": [
-    [
-     "Koyal",
-     "parmpragat",
-     "bijli, ispat"
-    ],
-    [
-     "Suraj",
-     "naya (renewable)",
-     "solar panel"
-    ],
-    [
-     "Hawa",
-     "naya",
-     "wind mill"
-    ],
-    [
-     "Petroleum",
-     "parmpragat",
-     "petrol, diesel"
-    ]
-   ],
-   "widths": [
-    150,
-    160,
-    173
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Dhatvik aur adhatvik khanij me farak likho.",
-    "Naye urja srot ke 3 naam likho.",
-    "Urja bachane ke 2 tarike likho."
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "activity",
-   "title": "Solar audit",
-   "text": "Apne ghar me roz kitni bijli lagti hai (bulb/fan) - list banao. Ek solar panel kahan laga sakte ho?"
-  },
-  {
-   "type": "keywords",
-   "title": "Naye shabd",
-   "items": [
-    "khanij",
-    "urja",
-    "renewable",
-    "solar",
-    "conservation"
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: khanij ke naam + urja ke srot - table banake yaad karo."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: khanij, urja, renewable, solar, conservation.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
-   "type": "exercise",
-   "title": "Abhyas (board pattern)",
-   "sections": [
+  "blocks": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
-     "items": [
-      {
-       "q": "Loha kahan milta hai?",
-       "options": [
-        "Jharkhand-Odisha",
-        "Kerala",
-        "Goa"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Solar kis tarah ka srot?",
-       "options": [
-        "renewable",
-        "non-renewable",
-        "khanij"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Koyal kis liye?",
-       "options": [
-        "bijli",
-        "paani",
-        "khana"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "LED kis liye?",
-       "options": [
-        "bijli bachat",
-        "roshni kam",
-        "rang"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Abhikathan (A): Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur recycling zaroori\nKaaran (R): Urja ke srot: parmpragat (koyal, petroleum, gas - khatm hone wale) aur naye (sooraj,...",
-       "options": [
-        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
-        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
-        "A sahi hai, R galat hai",
-        "A galat hai, R sahi hai"
-       ],
-       "answer": 0,
-       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
-       "marks": 1,
-       "kind": "ar"
-      },
-      {
-       "q": "Kathan I: Urja ke srot: parmpragat (koyal, petroleum, gas - khatm hone wale) aur naye (sooraj,...\nKathan II: Bharat me urja ki maang badh rahi hai - bijli ke liye koyal par nirbharta samasya hai",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+      "type": "lead",
+      "text": "Part B - Geography"
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
-     "items": [
-      {
-       "q": "Open cast mining kya hai?",
-       "a": "Upar ki mitti hata kar khanij nikalna.",
-       "marks": 2
-      },
-      {
-       "q": "Biogas kya hai?",
-       "a": "Gobar/kaachre se bani gas.",
-       "marks": 2
-      }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+      "type": "boardfocus",
+      "title": "Board ki nazar me ye adhyay",
+      "unit": "Board paper: 80 marks board paper + 20 internal",
+      "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+      "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+      "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+      "tag": "board-extra"
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Koyal\" aur \"Suraj\" me do farak likho.",
-       "a": "Koyal - parmpragat; Suraj - naya (renewable)",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur...",
-       "a": "Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur recycling zaroori",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba,...",
-       "a": "Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba, bauxite) aur adhatvik (abhrak, chuna, koyal)",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal...",
-       "a": "Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal Jharkhand-Bengal me, bauxite Odisha me",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
+      "type": "p",
+      "text": "Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba, bauxite) aur adhatvik (abhrak, chuna, koyal)."
     },
     {
-     "name": "D. Deergh uttar (5-5 mark)",
-     "items": [
-      {
-       "q": "Khanij bachane ke 5 tarike likho.",
-       "a": "Dobara use (recycle), bachat, alternative, kanoon, jaagrukta.",
-       "marks": 5
-      },
-      {
-       "q": "Naye urja srot kyun zaroori hain - 5 line.",
-       "a": "Parmpragat srot khatm hone wale aur pradushit hain.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
-      }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
-    },
-    {
-     "name": "E. Case-based / source-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Part B - Geography Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba, bauxite) aur adhatvik (abhrak, chuna, koyal). Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal Jharkhand-Bengal me, bauxite Odisha me. Khanij ka nikalna:...",
-       "sub": [
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Ruko aur socho",
+      "items": [
         {
-         "q": "Passage ke anusaar khanij ke baare me likha hai - do line me batao.",
-         "a": "Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba, bauxite) aur adhatvik (abhrak, chuna, koyal)",
-         "marks": 1
+          "q": "Khaali sthaan bharo: Bharat me loha ________ me, koyal Jharkhand-Bengal me, bauxite Odisha me.",
+          "a": "Jharkhand-Odisha-Chhattisgarh"
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal Jharkhand-Bengal me, bauxite Odisha me",
-         "marks": 1
+          "q": "Table dekhkar batao: Koyal ka prakar kya hai?",
+          "a": "parmpragat"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Khanij ka nikalna: khula (open cast), surang (shaft) aur drilling - har tarika alag",
-         "marks": 2
+          "q": "Sahi ya galat batao: Urja bachat: LED, 5-star appliance, public transport aur solar water heater.",
+          "a": "Sahi - ye baat paath me likhi hai."
         }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal Jharkhand-Bengal me, bauxite Odisha me."
+    },
+    {
+      "type": "p",
+      "text": "Khanij ka nikalna: khula (open cast), surang (shaft) aur drilling - har tarika alag."
+    },
+    {
+      "type": "p",
+      "text": "Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur recycling zaroori."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Paath ke beech ke prashn",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: Khanij ka nikalna: khula (open cast), surang (shaft) aur ________ - har tarika alag.",
+          "a": "drilling"
+        },
+        {
+          "q": "Sahi ya galat batao: Saaf urja: solar panel, wind mill, small hydro aur biogas - paryavaran bachaate hain.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Urja ke srot: parmpragat (koyal, petroleum, gas - khatm hone wale) aur naye (sooraj, hawa, jal, biogas, geothermal)."
+    },
+    {
+      "type": "p",
+      "text": "Bharat me urja ki maang badh rahi hai - bijli ke liye koyal par nirbharta samasya hai."
+    },
+    {
+      "type": "p",
+      "text": "Saaf urja: solar panel, wind mill, small hydro aur biogas - paryavaran bachaate hain."
+    },
+    {
+      "type": "p",
+      "text": "Urja bachat: LED, 5-star appliance, public transport aur solar water heater."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Srot",
+        "Prakar",
+        "Udaharan"
+      ],
+      "rows": [
+        [
+          "Koyal",
+          "parmpragat",
+          "bijli, ispat"
+        ],
+        [
+          "Suraj",
+          "naya (renewable)",
+          "solar panel"
+        ],
+        [
+          "Hawa",
+          "naya",
+          "wind mill"
+        ],
+        [
+          "Petroleum",
+          "parmpragat",
+          "petrol, diesel"
+        ]
+      ],
+      "widths": [
+        150,
+        160,
+        173
+      ]
+    },
+    {
+      "type": "qbox",
+      "title": "Socho aur batao",
+      "items": [
+        "Dhatvik aur adhatvik khanij me farak likho.",
+        "Naye urja srot ke 3 naam likho.",
+        "Urja bachane ke 2 tarike likho."
+      ]
+    },
+    {
+      "type": "box",
+      "kind": "activity",
+      "title": "Solar audit",
+      "text": "Apne ghar me roz kitni bijli lagti hai (bulb/fan) - list banao. Ek solar panel kahan laga sakte ho?"
+    },
+    {
+      "type": "keywords",
+      "title": "Naye shabd",
+      "items": [
+        "khanij",
+        "urja",
+        "renewable",
+        "solar",
+        "conservation"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Abhyas",
+      "sections": [
+        {
+          "name": "A. Bahuvikalpiya prashn (1 ank)",
+          "type": "mcq",
+          "items": [
+            {
+              "q": "Loha kahan milta hai?",
+              "options": [
+                "Jharkhand-Odisha",
+                "Kerala",
+                "Goa"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Solar kis tarah ka srot?",
+              "options": [
+                "renewable",
+                "non-renewable",
+                "khanij"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Koyal kis liye?",
+              "options": [
+                "bijli",
+                "paani",
+                "khana"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "LED kis liye?",
+              "options": [
+                "bijli bachat",
+                "roshni kam",
+                "rang"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "B. Abhikathan aur kaaran (1 ank)",
+          "type": "ar",
+          "items": [
+            {
+              "q": "Abhikathan (A): Khanij ka nikalna: khula (open cast), surang (shaft) aur drilling - har tarika alag.\nKaaran (R): Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur recycling zaroori.",
+              "a": "a - Paath kehta hai: Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur recycling zaroori.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 0,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba, bauxite) aur adhatvik (abhrak, chuna, koyal).\nKaaran (R): Urja bachat: LED, 5-star appliance, public transport aur solar water heater.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal Jharkhand-Bengal me, bauxite Odisha me.\nKaaran (R): Khanij ka nikalna: khula (open cast), surang (shaft) aur drilling - har tarika alag.",
+              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            }
+          ]
+        },
+        {
+          "name": "D. Laghu uttariya (2 ank)",
+          "type": "short",
+          "items": [
+            {
+              "q": "Open cast mining kya hai?",
+              "a": "Upar ki mitti hata kar khanij nikalna."
+            },
+            {
+              "q": "Biogas kya hai?",
+              "a": "Gobar/kaachre se bani gas."
+            }
+          ]
+        },
+        {
+          "name": "F. Deergh uttariya (5 ank)",
+          "type": "long",
+          "items": [
+            {
+              "q": "Khanij bachane ke 5 tarike likho.",
+              "a": "Dobara use (recycle), bachat, alternative, kanoon, jaagrukta."
+            },
+            {
+              "q": "Naye urja srot kyun zaroori hain - 5 line.",
+              "a": "Parmpragat srot khatm hone wale aur pradushit hain."
+            }
+          ]
+        },
+        {
+          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+          "type": "case",
+          "items": [
+            {
+              "q": "Aadhaar paath: Minerals and Energy Resources",
+              "passage": "Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba, bauxite) aur adhatvik (abhrak, chuna, koyal). Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal Jharkhand-Bengal me, bauxite Odisha me.",
+              "parts": [
+                {
+                  "q": "Passage me aaye \"khanij\" shabd ka arth apne shabdon me likho.",
+                  "a": "Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba, bauxite) aur adhatvik (abhrak, chuna, koyal)."
+                },
+                {
+                  "q": "Passage / paath ke aadhaar par ek line me likho: Urja bachat: LED, 5-star appliance, public transport aur solar water heater.",
+                  "a": "Urja bachat: LED, 5-star appliance, public transport aur solar water heater."
+                },
+                {
+                  "q": "Table ke aadhaar par batao: Koyal ke liye kya diya gaya hai?",
+                  "a": "parmpragat"
+                },
+                {
+                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
+                }
+              ],
+              "type": "case"
+            }
+          ]
+        },
+        {
+          "name": "H. Naksha kaam",
+          "type": "mapwork",
+          "items": [
+            {
+              "q": "Naksha kaam (Bharat): (i) loha (iron ore) ka sabse bada utpadak raajya; (ii) bauxite ka sabse bada utpadak raajya; (iii) abhrak (mica) ka bada utpadak raajya.",
+              "a": "(i) Odisha (ii) Odisha (iii) Jharkhand (aur Andhra Pradesh)",
+              "marks": 3,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam (Bharat): (i) Jharia aur Raniganj coal field ke raajya; (ii) Digboi tel kshetra ka raajya; (iii) Mumbai High tel kshetra.",
+              "a": "(i) Jharia - Jharkhand, Raniganj - West Bengal (ii) Assam (iii) Maharashtra ke samudra me (Mumbai se door)",
+              "marks": 3,
+              "kind": "mapwork"
+            }
+          ],
+          "marks_each": 3,
+          "tag": "mapwork",
+          "total": 6
+        }
+      ],
+      "tag": "board-enriched"
+    },
+    {
+      "type": "box",
+      "kind": "remember",
+      "title": "Yaad rakho",
+      "text": "Board tip: khanij ke naam + urja ke srot - table banake yaad karo."
     }
-   ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
-  }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Loha kahan milta hai?",
-    "options": [
-     "Jharkhand-Odisha",
-     "Kerala",
-     "Goa"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Solar kis tarah ka srot?",
-    "options": [
-     "renewable",
-     "non-renewable",
-     "khanij"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Koyal kis liye?",
-    "options": [
-     "bijli",
-     "paani",
-     "khana"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "LED kis liye?",
-    "options": [
-     "bijli bachat",
-     "roshni kam",
-     "rang"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Open cast mining kya hai?",
-    "a": "Upar ki mitti hata kar khanij nikalna."
-   },
-   {
-    "q": "Biogas kya hai?",
-    "a": "Gobar/kaachre se bani gas."
-   }
-  ],
-  "long": [
-   {
-    "q": "Khanij bachane ke 5 tarike likho.",
-    "a": "Dobara use (recycle), bachat, alternative, kanoon, jaagrukta."
-   },
-   {
-    "q": "Naye urja srot kyun zaroori hain - 5 line.",
-    "a": "Parmpragat srot khatm hone wale aur pradushit hain."
-   }
-  ],
-  "hots": []
- }
+  ]
 }

@@ -21,40 +21,28 @@
    "caption": "Lalu aur Peelu - do tota, ek laal ek peela."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Lalu hai laal rang ka, Peelu hai peela. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"parrot (tota)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Lalu hai laal rang ka, Peelu hai peela.",
-    "Dono bhai hamesha saath khelte hain.",
-    "\"parrot (tota)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Lalu and Peelu were two little parrots."
   },
   {
-   "type": "p",
-   "text": "Lalu was red. Peelu was yellow."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Ruko aur socho",
    "items": [
-    "Lalu and Peelu were two little parrots. - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: They lived in a big ________ tree.",
+     "a": "green"
+    },
+    {
+     "q": "Sahi ya galat batao: A rainbow smiled in the sky - red and yellow!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Lalu and Peelu were two little parrots."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Lalu was red. Peelu was yellow."
   },
   {
    "type": "p",
@@ -67,18 +55,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "They lived in a big green tree. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"yellow\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Every ________ they flew to the mango tree.",
+     "a": "morning"
+    },
+    {
+     "q": "Sahi ya galat batao: The rain stopped and the sun came out.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "They lived in a big green tree.",
-    "Every morning they flew to the mango tree.",
-    "\"yellow\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",

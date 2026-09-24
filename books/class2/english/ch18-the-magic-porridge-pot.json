@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek chhota katora jo khud khichdi banata hai - bas jaadu ka shabd bolna! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"magic\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: A kind girl met an old woman who gave her a ________ pot.",
+     "a": "magic"
+    },
+    {
+     "q": "Sahi ya galat batao: The girl learnt to teach others the magic words.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek chhota katora jo khud khichdi banata hai - bas jaadu ka shabd bolna!",
-    "A kind girl met an old woman who gave her a magic pot.",
-    "\"magic\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +43,28 @@
    "text": "The girl took the pot home. The family ate happily every day."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.2",
-   "items": [
-    "\"Say, 'Cook, little pot, cook!' and it will make porridge,\" she said. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "\"Say, 'Cook, little pot, cook!' and it will make porridge,\" she said.",
-    "The family ate happily every day."
-   ]
-  },
-  {
    "type": "p",
    "text": "One day the girl went out. Her mother said the magic words."
   },
   {
-   "type": "p",
-   "text": "The pot cooked and cooked, but the mother did not know how to stop it!"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Her mother said the magic words. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"cook\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Say, 'Cook, little pot, cook!' and it will make ________,\" she said.",
+     "a": "porridge"
+    },
+    {
+     "q": "Sahi ya galat batao: Everyone ate porridge and laughed.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Her mother said the magic words.",
-    "The pot cooked and cooked, but the mother did not know how to stop it!",
-    "\"cook\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The pot cooked and cooked, but the mother did not know how to stop it!"
   },
   {
    "type": "p",
@@ -157,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Who gave the girl the pot?",
@@ -170,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write the two magic sentences of the story.",

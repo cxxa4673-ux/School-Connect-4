@@ -359,6 +359,8 @@ EN_TITLE.update({'pad recite': 'पाठ सुनाओ', 'piggy bank': 'ग�
 EN_TITLE.update({
     'sample question paper (board pattern)': 'आदर्श प्रश्न-पत्र (बोर्ड पैटर्न)',
     'sample question paper': 'आदर्श प्रश्न-पत्र',
+    'practice test (full book)': 'अभ्यास परीक्षा (पूरी पुस्तक)',
+    'practice test': 'अभ्यास परीक्षा',
     'revision sheet aur exam tips': 'पुनरावृत्ति पत्रक और परीक्षा सुझाव',
     'revision sheet': 'पुनरावृत्ति पत्रक',
     'kya seekha - ek nazar me': 'क्या सीखा - एक नज़र में',

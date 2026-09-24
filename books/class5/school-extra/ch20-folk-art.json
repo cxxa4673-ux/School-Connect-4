@@ -19,22 +19,6 @@
    "text": "Bharat me anek lok-kala (folk art) hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.1",
-   "items": [
-    "Folk Art and Rangoli (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lok-kala\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Folk Art and Rangoli (Drawing) - padho, samjho, karo.",
-    "Bharat me anek lok-kala (folk art) hain.",
-    "\"lok-kala\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Madhubani (Bihar) - gehra rang aur pattern."
   },
@@ -43,42 +27,12 @@
    "text": "Warli (Maharashtra) - safed rekha, kaala background."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.2",
-   "items": [
-    "Madhubani (Bihar) - gehra rang aur pattern. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Madhubani (Bihar) - gehra rang aur pattern.",
-    "Warli (Maharashtra) - safed rekha, kaala background."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rangoli, alpana aur kolam zameen par bante hain."
   },
   {
    "type": "p",
    "text": "Lok-kala hamari sanskriti ki pehchaan hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.3",
-   "items": [
-    "Rangoli, alpana aur kolam zameen par bante hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"warli\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rangoli, alpana aur kolam zameen par bante hain.",
-    "Lok-kala hamari sanskriti ki pehchaan hai.",
-    "\"warli\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Folk Art and Rangoli ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Folk Art and Rangoli par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

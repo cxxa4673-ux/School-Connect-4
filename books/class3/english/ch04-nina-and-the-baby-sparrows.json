@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Nina ke ghar ki chhat par do chhoti gauraiyaan giri - ab kya karega Nina? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sparrow (gauraiya)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Two baby ________ fell from their nest on Nina’s roof.",
+     "a": "sparrows"
+    },
+    {
+     "q": "Sahi ya galat batao: Nina felt happier than she had ever felt.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Nina ke ghar ki chhat par do chhoti gauraiyaan giri - ab kya karega Nina?",
-    "Two baby sparrows fell from their nest on Nina’s roof.",
-    "\"sparrow (gauraiya)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +43,28 @@
    "text": "Nina picked them up gently and put them in a small basket with cotton."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Their wings were too small to fly. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Their wings were too small to fly.",
-    "Nina picked them up gently and put them in a small basket with cotton."
-   ]
-  },
-  {
    "type": "p",
    "text": "She gave them soaked gram and water in a tiny bowl."
   },
   {
-   "type": "p",
-   "text": "Every day she watched them try their wings."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "She gave them soaked gram and water in a tiny bowl. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"wing (pankh)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ wings were too small to fly.",
+     "a": "Their"
+    },
+    {
+     "q": "Sahi ya galat batao: They chirped as if to say, \"Thank you, Nina!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "She gave them soaked gram and water in a tiny bowl.",
-    "Every day she watched them try their wings.",
-    "\"wing (pankh)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Every day she watched them try their wings."
   },
   {
    "type": "p",
@@ -157,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why could the babies not fly?",
@@ -170,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three ways to help birds in summer.",

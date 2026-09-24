@@ -15,24 +15,28 @@
    "text": "Naapna aur chalna - meter se gati tak!"
   },
   {
-   "type": "p",
-   "text": "Lambai ki SI unit meter hai; chhoti lambai cm/mm me aur lambi km me naapte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Naapna aur chalna - meter se gati tak! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lambai\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Lambai ki SI unit meter hai; chhoti ________ cm/mm me aur lambi km me naapte hain.",
+     "a": "lambai"
+    },
+    {
+     "q": "gati kya hai? Apne shabdon me likho.",
+     "a": "Chaali ki SI unit m/s hai; gati ka graph samay-sthan ya samay-chaal hota hai."
+    },
+    {
+     "q": "Table dekhkar batao: Lambai ka unit kya hai?",
+     "a": "meter"
+    }
    ],
-   "answers": [
-    "Naapna aur chalna - meter se gati tak!",
-    "Lambai ki SI unit meter hai; chhoti lambai cm/mm me aur lambi km me naapte hain.",
-    "\"lambai\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Lambai ki SI unit meter hai; chhoti lambai cm/mm me aur lambi km me naapte hain."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sahi tareeka: scale ko vastu ke saath chipkao, aankh seedhi rakho, aur broken scale se... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Sahi tareeka: scale ko vastu ke saath ________, aankh seedhi rakho, aur broken scale se naapna galat hai.",
+     "a": "chipkao"
+    },
+    {
+     "q": "Sahi ya galat batao: Sahi naap se hi sahi ganit - isliye unit likhna zaroori hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sahi tareeka: scale ko vastu ke saath chipkao, aankh seedhi rakho, aur broken scale se naapna galat hai.",
-    "Gati (motion): ek jagah se doosri jagah jaana; sthir (rest) matlab jagah nahi badalna."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Distance aur displacement me farak: distance kul chal, displacement seedha antar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Gati ke prakar: saral rekha (straight line), vartul (circular), dohlan... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gati\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Gati ke prakar: saral rekha (straight line), vartul (circular), dohlan (oscillatory/back-forth).",
-    "Distance aur displacement me farak: distance kul chal, displacement seedha antar.",
-    "\"gati\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -183,6 +173,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "1 m = kitne cm?",
@@ -196,6 +187,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar se school tak ka samay aur doori likho; chaal nikaalo (approx).",

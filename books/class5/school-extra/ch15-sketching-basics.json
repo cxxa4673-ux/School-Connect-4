@@ -19,22 +19,6 @@
    "text": "Sketch halke se bante hain - phir gehra."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
-   "items": [
-    "Sketching Basics (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sketch\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sketching Basics (Drawing) - padho, samjho, karo.",
-    "Sketch halke se bante hain - phir gehra.",
-    "\"sketch\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "H, HB, 2B pencils alag kaam ke."
   },
@@ -43,42 +27,12 @@
    "text": "Basic aakaar me todo - gola, chaukor."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "H, HB, 2B pencils alag kaam ke. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "H, HB, 2B pencils alag kaam ke.",
-    "Basic aakaar me todo - gola, chaukor."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rekha saaf rakho, bar-bar mat likho."
   },
   {
    "type": "p",
    "text": "Anupat (proportion) dekho phir banao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Rekha saaf rakho, bar-bar mat likho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aakaar\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rekha saaf rakho, bar-bar mat likho.",
-    "Anupat (proportion) dekho phir banao.",
-    "\"aakaar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sketching Basics ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Sketching Basics par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

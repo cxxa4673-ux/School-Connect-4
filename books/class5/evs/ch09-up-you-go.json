@@ -11,28 +11,44 @@
  "chapterTitle": "Up You Go!",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pahad ________ wale team me chalte hain, ek dusre se rassi se bandhe hue.",
+     "a": "chadhne"
+    },
+    {
+     "q": "Sahi ya galat batao: Ek doosre ki madad se hi ye kaam hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Pahad par chadhna - rassi, helmet aur himmat ke saath!"
   },
   {
-   "type": "p",
-   "text": "Pahad chadhne wale team me chalte hain, ek dusre se rassi se bandhe hue."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Pahad par chadhna - rassi, helmet aur himmat ke saath! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"pahad (mountain)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Pahad par hawa patli hoti hai, isliye saans jaldi ________ hai.",
+     "a": "phoolti"
+    },
+    {
+     "q": "Sahi ya galat batao: Rope aur anchor ki madad se chadhai hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Pahad par chadhna - rassi, helmet aur himmat ke saath!",
-    "Pahad chadhne wale team me chalte hain, ek dusre se rassi se bandhe hue.",
-    "\"pahad (mountain)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pahad chadhne wale team me chalte hain, ek dusre se rassi se bandhe hue."
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Rope aur anchor ki madad se chadhai hoti hai. Ek doosre ki madad se hi ye kaam hota hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Wo helmet, mote jute aur garm kapde pehente hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Wo helmet, mote jute aur garm kapde pehente hain.",
-    "Pahad par hawa patli hoti hai, isliye saans jaldi phoolti hai."
-   ]
   },
   {
    "type": "qbox",
@@ -70,20 +72,6 @@
    "kind": "activity",
    "title": "Pack your bag",
    "text": "Pahad chadhne ke liye 8 cheezein ki list banao (kapde, khana, rassi, torch, dawa...). Chitra banao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Pahad chadhne ke liye 8 cheezein ki list banao (kapde, khana, rassi, torch, dawa...). - ise apne shabdon me samjhao.",
-    "\"helmet\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Pahad chadhne ke liye 8 cheezein ki list banao (kapde, khana, rassi, torch, dawa...).",
-    "\"helmet\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -134,6 +122,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Mountaineer kya-kya pehenta hai?",
@@ -147,6 +136,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Teamwork se pahad chadhna aasan kyun hota hai? 4 line likho.",

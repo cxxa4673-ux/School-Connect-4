@@ -15,24 +15,28 @@
    "text": "Kaam, zameen, paisa aur dimaag - utpadan ke chaar stambh!"
   },
   {
-   "type": "p",
-   "text": "Kisi bhi vastu ke utpadan ke liye chaar sadhan chahiye: zameen (land), shram (labour), punji (capital), ushmata (entrepreneurship)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Kaam, zameen, paisa aur dimaag - utpadan ke chaar stambh! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"utpadan\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kisi bhi vastu ke ________ ke liye chaar sadhan chahiye: zameen (land), shram (labour), punji (capital), ushmata (entrepreneurship).",
+     "a": "utpadan"
+    },
+    {
+     "q": "Table dekhkar batao: Zameen ka kya hai kya hai?",
+     "a": "mitti, paani, khanij"
+    },
+    {
+     "q": "Sahi ya galat batao: Uttpadan badhane ke tarike: achhi takneek, kaushal vikas, bijli-paani, sasti rinn (loan), bazaar ki jaankari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kaam, zameen, paisa aur dimaag - utpadan ke chaar stambh!",
-    "Kisi bhi vastu ke utpadan ke liye chaar sadhan chahiye: zameen (land), shram (labour), punji (capital), ushmata (entrepreneurship).",
-    "\"utpadan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kisi bhi vastu ke utpadan ke liye chaar sadhan chahiye: zameen (land), shram (labour), punji (capital), ushmata (entrepreneurship)."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Zameen me mitti, paani, khanij aur jungle sab aate hain - iske badle lagaan/kirya milti... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ me mitti, paani, khanij aur jungle sab aate hain - iske badle lagaan/kirya milti hai.",
+     "a": "Zameen"
+    },
+    {
+     "q": "Sahi ya galat batao: Utpadan ke kaarak ek doosre par nirbhar hain - ek kam ho to kaam nahi chalta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Zameen me mitti, paani, khanij aur jungle sab aate hain - iske badle lagaan/kirya milti hai.",
-    "Shram = mazdooron ka kaam; iske badle vetan/majduri milti hai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Ushmata (entrepreneur) wo hai jo sab jod kar kaam shuru karta hai aur jokhim uthaata hai; iske badle labh (profit) milta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Punji = mashin, auzaar, paisa, bhawan; iske badle byaaj/labh milta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"shram\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Punji = mashin, auzaar, paisa, bhawan; iske badle byaaj/labh milta hai.",
-    "Ushmata (entrepreneur) wo hai jo sab jod kar kaam shuru karta hai aur jokhim uthaata hai; iske badle labh (profit) milta hai.",
-    "\"shram\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -188,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Punji ka matlab kya hai?",
@@ -201,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek chhote dukaan ki kahani 5 line me likho - chaaron kaarak kaise kaam karte hain.",

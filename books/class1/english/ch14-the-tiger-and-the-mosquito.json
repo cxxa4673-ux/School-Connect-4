@@ -21,16 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "A big tiger was sleeping under a tree. - ise apne shabdon me samjhao.",
-    "\"tiger (sher)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: A big tiger was ________ under a tree.",
+     "a": "sleeping"
+    },
+    {
+     "q": "Sahi ya galat batao: The mosquito laughed and flew away.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "A big tiger was sleeping under a tree.",
-    "\"tiger (sher)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,38 +43,28 @@
    "text": "\"Go away!\" said the tiger."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "A little mosquito came buzzing near his ear. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "A little mosquito came buzzing near his ear."
-   ]
-  },
-  {
    "type": "p",
    "text": "\"No,\" said the mosquito. \"The forest is for me too.\""
   },
   {
-   "type": "p",
-   "text": "The tiger opened his mouth wide. Snap!"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "\"The forest is for me too.\" The tiger opened his mouth wide. - ise apne shabdon me samjhao.",
-    "\"buzz\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: A little ________ came buzzing near his ear.",
+     "a": "mosquito"
+    },
+    {
+     "q": "Sahi ya galat batao: The tiger hit his own nose with his paw.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "\"The forest is for me too.\" The tiger opened his mouth wide.",
-    "\"buzz\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The tiger opened his mouth wide. Snap!"
   },
   {
    "type": "p",

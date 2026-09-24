@@ -15,24 +15,28 @@
    "text": "Faslon ke Tyohar (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Fasal (crop) ke katne par manaye jaane wale tyohaar."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Faslon ke Tyohar (Nibandh) - nibandh | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"fasal\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ (Punjab), Pongal (Tamil Nadu), Bihu (Assam), Onam (Kerala).",
+     "a": "Baisakhi"
+    },
+    {
+     "q": "Table dekhkar batao: Baisakhi ka rajya kya hai?",
+     "a": "Punjab"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat ki vividhata (diversity) ke rang.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Faslon ke Tyohar (Nibandh) - nibandh | bhav-arth, shabd aur abhyas.",
-    "Fasal (crop) ke katne par manaye jaane wale tyohaar.",
-    "\"fasal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Fasal (crop) ke katne par manaye jaane wale tyohaar."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Baisakhi (Punjab), Pongal (Tamil Nadu), Bihu (Assam), Onam (Kerala). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ se ekta (unity) - poora desh milta hai.",
+     "a": "Tyohaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Anna (food) ka samman aur tyohaar ka mahatva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Baisakhi (Punjab), Pongal (Tamil Nadu), Bihu (Assam), Onam (Kerala).",
-    "Kisan (farmer) ka shram aur khushi."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Fasal ke saath mausam (weather) ka sambandh."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Tyohaar se ekta (unity) - poora desh milta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kisan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Tyohaar se ekta (unity) - poora desh milta hai.",
-    "Fasal ke saath mausam (weather) ka sambandh.",
-    "\"kisan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -182,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek fasal ka naam likho.",
@@ -195,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Faslon ke tyohaar par 5 line likho.",
@@ -208,6 +200,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne kshetra me manaye jaane wale fasal tyohaar ka naam likho.",

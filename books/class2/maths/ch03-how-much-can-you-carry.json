@@ -19,22 +19,6 @@
    "text": "Bhaar (weight) ka matlab hai cheez kitni bhaari hai. Halki cheez aasani se uthai jaati hai, bhaari nahi."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Haathi bhaari bojh utha leta hai, chuha nahi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bhaar (weight)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Haathi bhaari bojh utha leta hai, chuha nahi.",
-    "Chalo dekhein kaun kitna uthaa sakta hai.",
-    "\"bhaar (weight)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "objects",
    "shape": "mango",
    "count": 4,
@@ -82,18 +66,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "\"Bada bhai\" kya hota hai?"
-   ],
-   "answers": [
-    "do kitaabein, paani ki bottle"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Tum apna school bag uthaa sakte ho? Kitna bhaari lagta hai?",
@@ -106,20 +78,6 @@
    "kind": "activity",
    "title": "Bhaar ka andaaza",
    "text": "Apne bag ko ek haath se uthao. Phir dost ka bag uthao. Kaun bhaari hai? Bina taul, sirf haath se batao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Bina taul, sirf haath se batao. - ise apne shabdon me samjhao.",
-    "\"bhaari (heavy)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bina taul, sirf haath se batao.",
-    "\"bhaari (heavy)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -170,6 +128,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bhaari cheez uthane me kya lagta hai?",
@@ -183,6 +142,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kaun zyada utha sakta hai - bhai ya chhota baccha? Kyun?",
@@ -192,6 +152,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek halki aur ek bhaari cheez likho jo ek jaisi dikhti hain.",

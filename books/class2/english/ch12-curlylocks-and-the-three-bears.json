@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek chhoti ladki Jungle me ghar dhoondhne pahunchi - teen bhaalu ka ghar! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"curly\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ was a little girl with lovely curls.",
+     "a": "Curlylocks"
+    },
+    {
+     "q": "Sahi ya galat batao: She never went into a house without asking again.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek chhoti ladki Jungle me ghar dhoondhne pahunchi - teen bhaalu ka ghar!",
-    "Curlylocks was a little girl with lovely curls.",
-    "\"curly\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +43,28 @@
    "text": "The door was open. On the table were three bowls of porridge."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "One day she walked into the forest and found a house. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "One day she walked into the forest and found a house.",
-    "On the table were three bowls of porridge."
-   ]
-  },
-  {
    "type": "p",
    "text": "She tasted the big bowl - too hot! The middle bowl - too cold!"
   },
   {
-   "type": "p",
-   "text": "The little bowl was just right, so she ate it all."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "She tasted the big bowl - too hot! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"porridge\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: One day she walked into the ________ and found a house.",
+     "a": "forest"
+    },
+    {
+     "q": "Sahi ya galat batao: Curlylocks woke up, jumped out of the window and ran home.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "She tasted the big bowl - too hot!",
-    "The little bowl was just right, so she ate it all.",
-    "\"porridge\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The little bowl was just right, so she ate it all."
   },
   {
    "type": "p",
@@ -161,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did Curlylocks enter the house?",
@@ -174,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two rules for visiting a friend’s house.",

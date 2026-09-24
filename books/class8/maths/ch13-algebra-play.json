@@ -15,46 +15,52 @@
    "text": "Akshar, pad aur saralikaran - algebra ka khel!"
   },
   {
-   "type": "p",
-   "text": "Expression me pad (terms) hote hain: 5x + 3y - 7 me teen pad hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Akshar, pad aur saralikaran - algebra ka khel! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"expression\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ me pad (terms) hote hain: 5x + 3y - 7 me teen pad hain.",
+     "a": "Expression"
+    },
+    {
+     "q": "Table dekhkar batao: (a+b)^2 ka vistar kya hai?",
+     "a": "a^2 + 2ab + b^2"
+    },
+    {
+     "q": "Sahi ya galat batao: Algebra se geometry, bhautiki aur dhandha - sab me hisaab hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Akshar, pad aur saralikaran - algebra ka khel!",
-    "Akshar, pad aur saralikaran - algebra ka khel!",
-    "\"expression\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Expression me pad (terms) hote hain: 5x + 3y - 7 me teen pad hain."
   },
   {
    "type": "p",
    "text": "Samaan pad jodte hain: 4x + 7x = 11x. Alag akshar wale jod nahi sakte: 4x + 7y waise hi rehta hai."
   },
   {
-   "type": "p",
-   "text": "Guna: 2x x 3y = 6xy; (x + 2)(x + 3) = x^2 + 5x + 6."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Samaan pad jodte hain: 4x + 7x = 11x. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ pad jodte hain: 4x + 7x = 11x.",
+     "a": "Samaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Gunankhandan (factorisation) se expression todte hain: x^2 + 5x + 6 = (x+2)(x+3).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Samaan pad jodte hain: 4x + 7x = 11x.",
-    "Alag akshar wale jod nahi sakte: 4x + 7y waise hi rehta hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Guna: 2x x 3y = 6xy; (x + 2)(x + 3) = x^2 + 5x + 6."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Gunankhandan (factorisation) se expression todte hain: x^2 + 5x + 6 = (x+2)(x+3)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Sarvalikaran (identities) yaad rakho: (a+b)^2 = a^2 + 2ab + b^2; (a-b)^2 = a^2 - 2ab +... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"identity\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sarvalikaran (identities) yaad rakho: (a+b)^2 = a^2 + 2ab + b^2; (a-b)^2 = a^2 - 2ab + b^2; (a+b)(a-b) = a^2 - b^2.",
-    "Sarvalikaran (identities) yaad rakho: (a+b)^2 = a^2 + 2ab + b^2; (a-b)^2 = a^2 - 2ab + b^2; (a+b)(a-b) = a^2 - b^2.",
-    "\"identity\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -177,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "(3x + 2y) + (5x - y) ko saral karo.",
@@ -190,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "x^2 + 7x + 12 ka gunankhandan karo.",

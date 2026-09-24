@@ -15,46 +15,48 @@
    "text": "Alpanamapi Vastunam Sanhatih Karyasadhika (Sanhati) - shabd-arth, subhashit aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Alpanamapi vastunam sanhatih karyasadhika\" - thode bhi milkar kaam kar dete hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Alpanamapi Vastunam Sanhatih Karyasadhika (Sanhati) - shabd-arth, subhashit aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sanhatih\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Alpanamapi vastunam ________ karyasadhika\" - thode bhi milkar kaam kar dete hain.",
+     "a": "sanhatih"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sangathan, sahyog aur parishram.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Alpanamapi Vastunam Sanhatih Karyasadhika (Sanhati) - shabd-arth, subhashit aur abhyas.",
-    "\"Alpanamapi vastunam sanhatih karyasadhika\" - thode bhi milkar kaam kar dete hain.",
-    "\"sanhatih\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Alpanamapi vastunam sanhatih karyasadhika\" - thode bhi milkar kaam kar dete hain."
   },
   {
    "type": "p",
    "text": "Tinke milkar ghoensla banta hai."
   },
   {
-   "type": "p",
-   "text": "Chhoti-chhoti shaktiyan milkar badi shakti."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Tinke milkar ghoensla banta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Tinke milkar ________ banta hai.",
+     "a": "ghoensla"
+    },
+    {
+     "q": "Sahi ya galat batao: Sahyog se mushkil aasaan hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Tinke milkar ghoensla banta hai.",
-    "Chhoti-chhoti shaktiyan milkar badi shakti."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chhoti-chhoti shaktiyan milkar badi shakti."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Sahyog se mushkil aasaan hoti hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Shabd - sanhatih (sangathan), karyasadhika (kaam karne wali). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sahyogah\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shabd - sanhatih (sangathan), karyasadhika (kaam karne wali).",
-    "Sahyog se mushkil aasaan hoti hai.",
-    "\"sahyogah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -168,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -181,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6 line me likho.",
@@ -194,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

@@ -15,22 +15,37 @@
    "text": "Biotechnology and its Applications - board pattern: concept + diagram + short answer."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Biotechnology and its Applications - board pattern: concept + diagram + short answer. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Kheti me: GM (________ modified) fasal - Bt cotton, Bt brinjal.",
+     "a": "genetically"
+    },
+    {
+     "q": "Table dekhkar batao: GM fasal ka udaharan kya hai?",
+     "a": "Bt cotton"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me biotech - regulator aur kanoon (GEAC).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Biotechnology and its Applications - board pattern: concept + diagram + short answer.",
-    "Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,20 +54,6 @@
   {
    "type": "p",
    "text": "Pest-resistant aur rog-resistant fasal - kam keetnashak."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
-   "items": [
-    "Bt toxin - Bacillus thuringiensis se; keede ko maarta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Bt toxin - Bacillus thuringiensis se; keede ko maarta hai.",
-    "Pest-resistant aur rog-resistant fasal - kam keetnashak."
-   ]
   },
   {
    "type": "p",
@@ -65,16 +66,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Aahaar me sudhar: golden rice (vitamin A), tomato ki shelf life. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Bt toxin - Bacillus ________ se; keede ko maarta hai.",
+     "a": "thuringiensis"
+    },
+    {
+     "q": "Sahi ya galat batao: Biotech ke naitik (ethical) aur suraksha mudde.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Aahaar me sudhar: golden rice (vitamin A), tomato ki shelf life.",
-    "Dawa (medicine): insulin, human growth hormone, vaccine, aur gene therapy."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -148,30 +151,94 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: Bt cotton, gene therapy aur ELISA - teenon board me aate hain."
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Krishi me biotechnology",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Fasal ka sudhar: keet-pratirodhi (Bt cotton), rog-pratirodhi, tanaav-sahishnu (drought) aur poshan-yukt fasal.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "GM (genetically modified) fasal aur unke udaharan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bt brinjal, Bt cotton, golden rice (vitamin A); fayde (kam keetnashak) aur chinta (paryavaran, jaiv-vividhata).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jeev-kinash (biopesticide) aur RNA interference",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bt cotton me cry gen se keet marta hai; RNAi se nematode ka virodh; isse rasayanik keetnashak kam lagte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Chikitsa me biotechnology",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Human insulin, growth hormone, teeka (vaccine), antibiotic - jeev ke madhyam se safal dawa.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aankik (molecular) jaanch aur DNA fingerprinting",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Forensic (aparadh), pita-mata ka nirdharan, aur jaiv-vividhata sanrakshan me DNA fingerprinting.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Transgenik jaanvar aur unka upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chuha (mouse) me naya gen daalna; doodh me dawa banane wali bakri; khady padarth ke liye bhed-bakri ke gen - etik (ethical) sawal bhi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Biosafety aur samajik mudde",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "GM khaan-paan ki suraksha, lebal (label), jaiv-suraksha (biopiracy) aur Bharat ka kanoon - samanvay ke saath uttar likho.",
+   "tag": "vistaar"
   },
   {
    "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: biotechnology and its applications.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
-    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
-   ]
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Krishi me biotechnology, GM (genetically modified) fasal aur unke udaharan, Jeev-kinash (biopesticide) aur RNA interference, Chikitsa me biotechnology, Aankik (molecular) jaanch aur DNA fingerprinting, Transgenik jaanvar aur unka upyog - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Bt cotton me?",
@@ -180,8 +247,7 @@
         "vitamin",
         "hormone"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Gene therapy kis rog me pehle?",
@@ -190,8 +256,7 @@
         "cancer",
         "flu"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "ELISA kis liye?",
@@ -200,8 +265,7 @@
         "farming",
         "cooking"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Golden rice me?",
@@ -210,8 +274,7 @@
         "iron",
         "protein"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "GEAC kya hai?",
@@ -220,215 +283,137 @@
         "enzyme",
         "company"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Biotechnology and its Applications - board pattern: concept + diagram + short answer\nKathan II: Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal.\nKaaran (R): Human insulin, growth hormone, teeka (vaccine), antibiotic - jeev ke madhyam se safal dawa.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bt toxin - Bacillus thuringiensis se; keede ko maarta hai.\nKaaran (R): Bt cotton me cry gen se keet marta hai; RNAi se nematode ka virodh; isse rasayanik keetnashak kam lagte hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pest-resistant aur rog-resistant fasal - kam keetnashak.\nKaaran (R): Aahaar me sudhar: golden rice (vitamin A), tomato ki shelf life.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "GM fasal kya hai?",
-       "a": "Jisme gene badal kar gun sudhara gaya.",
-       "marks": 2
+       "a": "Jisme gene badal kar gun sudhara gaya."
       },
       {
        "q": "Transgenic jaanvar ka udaharan.",
-       "a": "Insulin banane wali cow/sheep.",
-       "marks": 2
+       "a": "Insulin banane wali cow/sheep."
       },
       {
        "q": "Molecular diagnosis ka fayda.",
-       "a": "Bimari jaldi pakdi jaati hai.",
-       "marks": 2
+       "a": "Bimari jaldi pakdi jaati hai."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"GM fasal\" aur \"Dawa\" me do farak likho.",
-       "a": "GM fasal - Bt cotton; Dawa - insulin",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Biotechnology and its Applications - board pattern: concept + diagram...",
-       "a": "Biotechnology and its Applications - board pattern: concept + diagram + short answer",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal",
-       "a": "Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Bt toxin - Bacillus thuringiensis se; keede ko maarta hai",
-       "a": "Bt toxin - Bacillus thuringiensis se; keede ko maarta hai",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Case-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Biotechnology and its Applications - board pattern: concept + diagram + short answer Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal. Bt toxin - Bacillus thuringiensis se; keede ko maarta hai",
-       "sub": [
-        {
-         "q": "Passage ke anusaar biotechnology and its applications ke baare me likha hai - do line me batao.",
-         "a": "Biotechnology and its Applications - board pattern: concept + diagram + short answer",
-         "marks": 1
-        },
-        {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal",
-         "marks": 1
-        },
-        {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Bt toxin - Bacillus thuringiensis se; keede ko maarta hai",
-         "marks": 2
-        }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
-    },
-    {
-     "name": "E. Deergh uttar (5-5 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "Bt cotton ka kaam samjhao (5 line).",
-       "a": "Toxin protein keede ko maarta hai.",
-       "marks": 5
+       "a": "Toxin protein keede ko maarta hai."
       },
       {
-       "q": "Gene therapy ki vidhi likho.",
-       "a": "Sahi gene patient ke cell me daalna.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "q": "Biotech ke 4 aahaar upyog likho.",
+       "a": "Apne shabdon me likho: Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal. Bt toxin - Bacillus thuringiensis se; keede ko maarta hai."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Gene therapy ki vidhi likho.",
+       "a": "Sahi gene patient ke cell me daalna."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Biotechnology and its Applications",
+       "passage": "Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal. Bt toxin - Bacillus thuringiensis se; keede ko maarta hai.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Transgenic jaanvar - dawa aur protein ke liye.",
+         "a": "Transgenic jaanvar - dawa aur protein ke liye."
+        },
+        {
+         "q": "Table ke aadhaar par batao: GM fasal ke liye kya diya gaya hai?",
+         "a": "Bt cotton"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "GM khaane ke bare me apni raay likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Bt cotton, gene therapy aur ELISA - teenon board me aate hain."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Bt cotton me?",
-    "options": [
-     "Bt toxin gene",
-     "vitamin",
-     "hormone"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Gene therapy kis rog me pehle?",
-    "options": [
-     "ADA deficiency",
-     "cancer",
-     "flu"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "ELISA kis liye?",
-    "options": [
-     "diagnosis",
-     "farming",
-     "cooking"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Golden rice me?",
-    "options": [
-     "vitamin A",
-     "iron",
-     "protein"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "GEAC kya hai?",
-    "options": [
-     "regulator",
-     "enzyme",
-     "company"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "GM fasal kya hai?",
-    "a": "Jisme gene badal kar gun sudhara gaya."
-   },
-   {
-    "q": "Transgenic jaanvar ka udaharan.",
-    "a": "Insulin banane wali cow/sheep."
-   },
-   {
-    "q": "Molecular diagnosis ka fayda.",
-    "a": "Bimari jaldi pakdi jaati hai."
-   }
-  ],
-  "long": [
-   {
-    "q": "Bt cotton ka kaam samjhao (5 line).",
-    "a": "Toxin protein keede ko maarta hai."
-   },
-   {
-    "q": "Gene therapy ki vidhi likho.",
-    "a": "Sahi gene patient ke cell me daalna."
-   },
-   {
-    "q": "Biotech ke 4 aahaar upyog likho.",
-    "a": "Apne shabdon me likho: Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal. Bt toxin - Bacillus thuringiensis se; keede ko maarta hai."
-   }
-  ],
-  "hots": [
-   {
-    "q": "GM khaane ke bare me apni raay likho (5 line).",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   }
-  ]
- }
+ ]
 }

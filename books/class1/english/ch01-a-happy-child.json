@@ -23,14 +23,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "\"happy\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: I eat my ________ and drink my milk.",
+     "a": "bread"
+    },
+    {
+     "q": "Sahi ya galat batao: At night I say, \"Good night, moon!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "\"happy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -47,14 +51,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "I wash my face and brush my teeth. - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Then I run to school with my ________ bag.",
+     "a": "little"
+    },
+    {
+     "q": "Sahi ya galat batao: After school I play in the park.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "I wash my face and brush my teeth."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +71,6 @@
   {
    "type": "p",
    "text": "Then I run to school with my little bag."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "I eat my bread and drink my milk. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"wake up\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "I eat my bread and drink my milk.",
-    "Then I run to school with my little bag.",
-    "\"wake up\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",

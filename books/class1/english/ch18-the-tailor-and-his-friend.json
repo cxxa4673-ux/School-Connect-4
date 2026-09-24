@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek darzi aur uske dost hatti ki kahani - dosti aur imaandaari ki seekh. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tailor (darzi)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: A ________ lived in a small town.",
+     "a": "tailor"
+    },
+    {
+     "q": "Sahi ya galat batao: So were the tailor and the elephant.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek darzi aur uske dost hatti ki kahani - dosti aur imaandaari ki seekh.",
-    "A tailor lived in a small town.",
-    "\"tailor (darzi)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +43,28 @@
    "text": "One day a rich man gave the tailor a golden button to sew on his coat."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.2",
-   "items": [
-    "The tailor sewed clothes all day. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "The tailor sewed clothes all day.",
-    "The elephant helped him carry the bundles."
-   ]
-  },
-  {
    "type": "p",
    "text": "The tailor put the button in his pocket and forgot about it."
   },
   {
-   "type": "p",
-   "text": "At night the elephant found the button on the floor and put it on the coat."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "The tailor put the button in his pocket and forgot about it. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"button\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: The tailor sewed ________ all day.",
+     "a": "clothes"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Thank you, my friend,\" he said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "The tailor put the button in his pocket and forgot about it.",
-    "At night the elephant found the button on the floor and put it on the coat.",
-    "\"button\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "At night the elephant found the button on the floor and put it on the coat."
   },
   {
    "type": "p",

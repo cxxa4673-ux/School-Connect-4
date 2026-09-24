@@ -21,18 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Anandi ne baadal ke baad indradhanush dekha. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"rainbow (indradhanush)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: One day the rain ________ and the sun came out.",
+     "a": "stopped"
+    },
+    {
+     "q": "Table dekhkar batao: Red ka where you can see it kya hai?",
+     "a": "tomato, rose"
+    },
+    {
+     "q": "Sahi ya galat batao: Now she sees a rainbow in her garden too.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Anandi ne baadal ke baad indradhanush dekha.",
-    "Anandi lived in a small green village.",
-    "\"rainbow (indradhanush)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,40 +47,28 @@
    "text": "Anandi ran out and looked up."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
-   "items": [
-    "One day the rain stopped and the sun came out. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "One day the rain stopped and the sun came out."
-   ]
-  },
-  {
    "type": "p",
    "text": "She saw seven colours in the sky!"
   },
   {
-   "type": "p",
-   "text": "\"It is a bow of colours,\" said her grandmother."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "She saw seven colours in the sky! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"village\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: She saw seven ________ in the sky!",
+     "a": "colours"
+    },
+    {
+     "q": "Sahi ya galat batao: \"You can find these colours everywhere,\" said her grandmother.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "She saw seven colours in the sky!",
-    "\"It is a bow of colours,\" said her grandmother.",
-    "\"village\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"It is a bow of colours,\" said her grandmother."
   },
   {
    "type": "p",

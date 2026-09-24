@@ -19,22 +19,6 @@
    "text": "Transport ke teen prakar - zameen, paani, hawaa."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "Means of Transport (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bus\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Means of Transport (GK) - padho, samjho, karo.",
-    "Transport ke teen prakar - zameen, paani, hawaa.",
-    "\"bus\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Zameen par bus, cycle, train chalti hai."
   },
@@ -43,42 +27,12 @@
    "text": "Paani me naav (boat) aur jahaaz."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Zameen par bus, cycle, train chalti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Zameen par bus, cycle, train chalti hai.",
-    "Paani me naav (boat) aur jahaaz."
-   ]
-  },
-  {
    "type": "p",
    "text": "Hawaa me hawai jahaz aur helicopter."
   },
   {
    "type": "p",
    "text": "Safar me suraksha ke niyam (helmet, seat belt)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Hawaa me hawai jahaz aur helicopter. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"naav\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Hawaa me hawai jahaz aur helicopter.",
-    "Safar me suraksha ke niyam (helmet, seat belt).",
-    "\"naav\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Means of Transport ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Means of Transport par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

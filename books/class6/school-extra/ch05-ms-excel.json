@@ -19,22 +19,6 @@
    "text": "Spreadsheet me data table me rakha jaata hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
-   "items": [
-    "Spreadsheet: MS Excel (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"cell\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Spreadsheet: MS Excel (Computer / IT) - padho, samjho, karo.",
-    "Spreadsheet me data table me rakha jaata hai.",
-    "\"cell\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Cell = row + column (A1, B2)."
   },
@@ -43,40 +27,12 @@
    "text": "Formula \"=\" se shuru hota hai - =SUM(A1:A5)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Formula \"=\" se shuru hota hai - =SUM(A1:A5). - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Formula \"=\" se shuru hota hai - =SUM(A1:A5)."
-   ]
-  },
-  {
    "type": "p",
    "text": "Average, Max, Min ke function hote hain."
   },
   {
    "type": "p",
    "text": "Chart se data ka chitr banta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Average, Max, Min ke function hote hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"column\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Average, Max, Min ke function hote hain.",
-    "Chart se data ka chitr banta hai.",
-    "\"column\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Spreadsheet: MS Excel ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Spreadsheet: MS Excel par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

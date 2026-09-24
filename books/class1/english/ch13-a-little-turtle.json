@@ -19,22 +19,6 @@
    "text": "A little turtle, slow and small,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
-   "items": [
-    "Dheere chalti hai par haar nahi maanti. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"turtle (kachhua)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Dheere chalti hai par haar nahi maanti.",
-    "A little turtle, slow and small,",
-    "\"turtle (kachhua)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "carries his house along."
   },
@@ -47,38 +31,12 @@
    "text": "and sings a little song."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "He goes for a walk and sings a little song. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "He goes for a walk and sings a little song."
-   ]
-  },
-  {
    "type": "p",
    "text": "Then he climbs a rock,"
   },
   {
    "type": "p",
    "text": "and slides down with a bump!"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Then he climbs a rock, and slides down with a bump! - ise apne shabdon me samjhao.",
-    "\"carry\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Then he climbs a rock, and slides down with a bump!",
-    "\"carry\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",

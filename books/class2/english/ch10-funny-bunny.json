@@ -21,16 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek khargosh hai jo har waqt chhalaang lagata hai - Funny Bunny! - ise apne shabdon me samjhao.",
-    "\"bunny (khargosh)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: hops in the ________ day and night.",
+     "a": "garden"
+    },
+    {
+     "q": "Sahi ya galat batao: he makes me laugh wherever we go!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek khargosh hai jo har waqt chhalaang lagata hai - Funny Bunny!",
-    "\"bunny (khargosh)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,40 +43,28 @@
    "text": "His ears are long, his tail is small,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
-   "items": [
-    "hops in the garden day and night. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "hops in the garden day and night.",
-    "His ears are long, his tail is small,"
-   ]
-  },
-  {
    "type": "p",
    "text": "he runs so fast he may not fall."
   },
   {
-   "type": "p",
-   "text": "He eats a carrot, then a leaf,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "he runs so fast he may not fall. - ise apne shabdon me samjhao.",
-    "\"carrot\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: His ears are long, his tail is ________,",
+     "a": "small"
+    },
+    {
+     "q": "Sahi ya galat batao: he hides behind the bushes brief.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "he runs so fast he may not fall.",
-    "\"carrot\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "He eats a carrot, then a leaf,"
   },
   {
    "type": "p",
@@ -153,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What colour is Funny Bunny?",
@@ -166,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write four lines about a pet or an animal you like.",

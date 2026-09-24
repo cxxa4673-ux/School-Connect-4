@@ -11,28 +11,40 @@
  "chapterTitle": "Changing Families",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kabhi ________ ka koi sadasya doosre shehar kaam ke liye chala jaata hai.",
+     "a": "parivaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Aise badlav har parivaar me hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kuch ghar chhote ho jaate hain, kuch me naye log aate hain - parivaar badalte hain!"
   },
   {
-   "type": "p",
-   "text": "Kuch parivaar me nana-nani rehte hain, kuch me mama-mami. Kabhi naya sadasya aata hai (chhota bhai-behen)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kuch ghar chhote ho jaate hain, kuch me naye log aate hain - parivaar badalte hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"parivaar (family)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Sahi ya galat batao: Kabhi naya sadasya aata hai (chhota bhai-behen).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kuch ghar chhote ho jaate hain, kuch me naye log aate hain - parivaar badalte hain!",
-    "Kuch parivaar me nana-nani rehte hain, kuch me mama-mami.",
-    "\"parivaar (family)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kuch parivaar me nana-nani rehte hain, kuch me mama-mami. Kabhi naya sadasya aata hai (chhota bhai-behen)."
   },
   {
    "type": "p",
@@ -45,20 +57,6 @@
     "Tumhare parivaar me kitne log hain?",
     "Kya tumhare parivaar me koi badlav hua?",
     "Naya bhai-bahen aane par kaisa lagta hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Kabhi parivaar ka koi sadasya doosre shehar kaam ke liye chala jaata hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Kabhi parivaar ka koi sadasya doosre shehar kaam ke liye chala jaata hai.",
-    "Aise badlav har parivaar me hote hain."
    ]
   },
   {
@@ -116,6 +114,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Parivaar me kaun sa badlav ho sakta hai?",
@@ -129,6 +128,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne parivaar ke sadasya ke baare me 4 line likho.",
@@ -136,22 +136,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Kagaz par apne parivaar ka chitra banao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sadasya (member)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kagaz par apne parivaar ka chitra banao.",
-    "Har sadasya ke aage likho: wo kya kaam karta hai aur tumhe kya sikhaata hai.",
-    "\"sadasya (member)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

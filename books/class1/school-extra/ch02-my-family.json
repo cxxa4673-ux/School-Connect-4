@@ -19,22 +19,6 @@
    "text": "Parivar (family) me dada, dadi, maa, papa hote hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "My Family (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"parivar\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "My Family (GK) - padho, samjho, karo.",
-    "Parivar (family) me dada, dadi, maa, papa hote hain.",
-    "\"parivar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Sab milkar rehte aur khate hain."
   },
@@ -43,42 +27,12 @@
    "text": "Bade ka samman (respect) karna chahiye."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Sab milkar rehte aur khate hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Sab milkar rehte aur khate hain.",
-    "Bade ka samman (respect) karna chahiye."
-   ]
-  },
-  {
    "type": "p",
    "text": "Chhote bhai-behan ki dekhbhal karo."
   },
   {
    "type": "p",
    "text": "Parivar se pyar aur suraksha milti hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Chhote bhai-behan ki dekhbhal karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"papa\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chhote bhai-behan ki dekhbhal karo.",
-    "Parivar se pyar aur suraksha milti hai.",
-    "\"papa\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -164,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "My Family ke bare me ek line likho.",
@@ -177,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "My Family par 5 line likho - kya, kaise aur kyun.",
@@ -190,6 +146,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

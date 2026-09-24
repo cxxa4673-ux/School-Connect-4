@@ -15,44 +15,52 @@
    "text": "Lambi kahani ko chhota karna ek kala hai - sirf zaroori baat likho."
   },
   {
-   "type": "p",
-   "text": "Aman wrote a long story about his day. It filled two pages."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Lambi kahani ko chhota karna ek kala hai - sirf zaroori baat likho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"short (chhota)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Aman wrote a long story ________ his day.",
+     "a": "about"
+    },
+    {
+     "q": "Table dekhkar batao: I got up from my bed in the morning at 6 o’clock. ka shorter way kya hai?",
+     "a": "I woke up at 6."
+    },
+    {
+     "q": "Sahi ya galat batao: Aman learnt that short and clear is often better than long and confusing.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Lambi kahani ko chhota karna ek kala hai - sirf zaroori baat likho.",
-    "Aman wrote a long story about his day.",
-    "\"short (chhota)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aman wrote a long story about his day. It filled two pages."
   },
   {
    "type": "p",
    "text": "His teacher said, \"Tell me your day in five lines.\""
   },
   {
-   "type": "p",
-   "text": "Aman thought hard. He wrote: \"I woke up. I went to school. I learnt about plants. I played cricket. I slept early.\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "His teacher said, \"Tell me your day in five lines.\" Aman thought hard. - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: His ________ said, \"Tell me your day in five lines.\"",
+     "a": "teacher"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Look, you kept everything important.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "His teacher said, \"Tell me your day in five lines.\" Aman thought hard."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aman thought hard. He wrote: \"I woke up. I went to school. I learnt about plants. I played cricket. I slept early.\""
   },
   {
    "type": "p",
@@ -61,20 +69,6 @@
   {
    "type": "p",
    "text": "Aman learnt that short and clear is often better than long and confusing."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "\"Look, you kept everything important.\" Aman learnt that short and clear is often better... - ise apne shabdon me samjhao.",
-    "\"clear (saaf)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"Look, you kept everything important.\" Aman learnt that short and clear is often better than long and confusing.",
-    "\"clear (saaf)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -161,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Write a short way: \"I went to the market with my mother.\"",
@@ -174,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write your day in three clear lines.",

@@ -19,22 +19,6 @@
    "text": "Santulit aahaar me sabhi poshak tatva hote hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.1",
-   "items": [
-    "Balanced Diet and Nutrition (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"poshak\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Balanced Diet and Nutrition (Health & PE) - padho, samjho, karo.",
-    "Santulit aahaar me sabhi poshak tatva hote hain.",
-    "\"poshak\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Energy - carbohydrate aur fat se."
   },
@@ -43,38 +27,12 @@
    "text": "Sharir banana - protein se."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.2",
-   "items": [
-    "Energy - carbohydrate aur fat se. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Energy - carbohydrate aur fat se."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rog se bachav - vitamin aur mineral se."
   },
   {
    "type": "p",
    "text": "Paani aur fibre ko na bhoolo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.3",
-   "items": [
-    "Rog se bachav - vitamin aur mineral se. - ise apne shabdon me samjhao.",
-    "\"vitamin\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rog se bachav - vitamin aur mineral se.",
-    "\"vitamin\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Balanced Diet and Nutrition ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Balanced Diet and Nutrition par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

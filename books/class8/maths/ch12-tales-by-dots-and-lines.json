@@ -15,24 +15,28 @@
    "text": "Data ki kahani - dot plot, mean aur graph!"
   },
   {
-   "type": "p",
-   "text": "Data ko samajhne ke tarike: dot plot, bar graph, line graph aur infographic."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Data ki kahani - dot plot, mean aur graph! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dot plot\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Data ko samajhne ke tarike: ________, bar graph, line graph aur infographic.",
+     "a": "dot plot"
+    },
+    {
+     "q": "Table dekhkar batao: 1 ka kitne pariwar kya hai?",
+     "a": "6"
+    },
+    {
+     "q": "Sahi ya galat batao: Data padhne me dhyan rakho - average ke saath range bhi dekho; warna galat nateeja nikalta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Data ki kahani - dot plot, mean aur graph!",
-    "Data ko samajhne ke tarike: dot plot, bar graph, line graph aur infographic.",
-    "\"dot plot\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Data ko samajhne ke tarike: dot plot, bar graph, line graph aur infographic."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Mean (ausat) saare aankdon ka jod / sankhya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Mode ________ zyada baar aane wala.",
+     "a": "sabse"
+    },
+    {
+     "q": "Sahi ya galat batao: Infographic me chitra aur numbers milkar kahani banate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Mean (ausat) saare aankdon ka jod / sankhya.",
-    "Mode sabse zyada baar aane wala."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Line graph samay ke saath badlav dikhaata hai - jaise taapman ya bikri."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Dot plot me har aankda ek bindu se dikhate hain - turant ginti dikh jaati hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"median\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Dot plot me har aankda ek bindu se dikhate hain - turant ginti dikh jaati hai.",
-    "Line graph samay ke saath badlav dikhaata hai - jaise taapman ya bikri.",
-    "\"median\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -182,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "3, 5, 5, 7, 10 ka median batao.",
@@ -195,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek hafte ka apna padhai ka samay likho aur uska mean, median aur range nikaalo.",

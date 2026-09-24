@@ -27,18 +27,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek bagicha jisme phool bolte hain? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"garden\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Once there was a ________ behind a school.",
+     "a": "garden"
+    },
+    {
+     "q": "Sahi ya galat batao: \"It is your love and work that made the magic.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek bagicha jisme phool bolte hain?",
-    "Nahi - bolti hai bacchon ki mehnat!",
-    "\"garden\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -49,40 +49,28 @@
    "text": "They dug the soil, pulled out weeds and planted seeds."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "The children said, \"Let us make it green!\" They dug the soil, pulled out weeds and... - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "The children said, \"Let us make it green!\" They dug the soil, pulled out weeds and planted seeds."
-   ]
-  },
-  {
    "type": "p",
    "text": "They watered the plants every morning and kept a fence."
   },
   {
-   "type": "p",
-   "text": "Slowly the garden turned green. Flowers bloomed - yellow, pink and red."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "They watered the plants every morning and kept a fence. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"seed\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: The ________ said, \"Let us make it green!\"",
+     "a": "children"
+    },
+    {
+     "q": "Sahi ya galat batao: \"This is a magic garden!\" said the children.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "They watered the plants every morning and kept a fence.",
-    "Slowly the garden turned green.",
-    "\"seed\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Slowly the garden turned green. Flowers bloomed - yellow, pink and red."
   },
   {
    "type": "p",
@@ -190,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What came to the garden after the flowers bloomed?",
@@ -203,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three steps to make a dry place green.",

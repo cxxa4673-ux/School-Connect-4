@@ -15,42 +15,52 @@
    "text": "Unit 2 - Friendship"
   },
   {
-   "type": "p",
-   "text": "Dada ji ki purani kursi toot gayi thi - pariwar ne nayi kursi kharidni chahi."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 2 - Friendship Dada ji ki purani kursi toot gayi thi - pariwar ne nayi kursi... - ise apne shabdon me samjhao.",
-    "\"sturdy\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Dada ji ki purani kursi toot gayi thi - pariwar ne nayi kursi ________ chahi.",
+     "a": "kharidni"
+    },
+    {
+     "q": "quality kya hai? Apne shabdon me likho.",
+     "a": "Agle saal kursi waise hi mazboot thi aur bachche ne seekha - quality mehngi nahi, samajhdari hoti hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Bachche ne achhi kursi chuni aur dada ji ne usme baith kar kaha - \"Ab yeh meri dost hai.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 2 - Friendship Dada ji ki purani kursi toot gayi thi - pariwar ne nayi kursi kharidni chahi.",
-    "\"sturdy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dada ji ki purani kursi toot gayi thi - pariwar ne nayi kursi kharidni chahi."
   },
   {
    "type": "p",
    "text": "Bachche ne kaha - \"Purani kursi phenk do.\" Dada ji ne kaha - \"Ek baar bajaar le chalo.\""
   },
   {
-   "type": "p",
-   "text": "Bajaar me sabse sasti kursi khareedi gayi - par woh tez hil-ti thi."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bachche ne kaha - \"Purani kursi phenk do.\" Dada ji ne kaha - \"Ek baar bajaar le chalo.\"... - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: ________ ne kaha - \"Purani kursi phenk do.\" Dada ji ne kaha - \"Ek baar bajaar le chalo.\"",
+     "a": "Bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Dada ji ne kaha - \"Yeh sasti hai par kamzor bhi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bachche ne kaha - \"Purani kursi phenk do.\" Dada ji ne kaha - \"Ek baar bajaar le chalo.\" Bajaar me sabse sasti kursi khareedi gayi - par woh tez hil-ti thi."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bajaar me sabse sasti kursi khareedi gayi - par woh tez hil-ti thi."
   },
   {
    "type": "p",
@@ -59,22 +69,6 @@
   {
    "type": "p",
    "text": "Bachche ne achhi kursi chuni aur dada ji ne usme baith kar kaha - \"Ab yeh meri dost hai.\""
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Dada ji ne kaha - \"Yeh sasti hai par kamzor bhi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"wisdom\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Dada ji ne kaha - \"Yeh sasti hai par kamzor bhi.",
-    "Zindagi me sabse sasti nahi, sabse tikau cheez chuno.\" Bachche ne achhi kursi chuni aur dada ji ne usme baith kar kaha - \"Ab yeh meri dost hai.\"",
-    "\"wisdom\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -173,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Sturdy\" ka matlab likho.",
@@ -186,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Sasta ro kar, mehnga so kar\" - is kahani ke aadhar par 5 line likho.",

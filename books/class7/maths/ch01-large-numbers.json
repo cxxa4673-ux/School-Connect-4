@@ -11,6 +11,26 @@
  "chapterTitle": "Large Numbers Around Us",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat ki ________ 140 crore se zyada hai.",
+     "a": "jansankhya"
+    },
+    {
+     "q": "Table dekhkar batao: 1 hazaar ka antarrashtriya kya hai?",
+     "a": "1 thousand"
+    },
+    {
+     "q": "Sahi ya galat batao: Bade numbers ko aasani se padhne ke liye 3-2-2 ke group me comma lagate hain: 34,56,78,910.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Crore, arab aur kharab - bade numbers ki duniya!"
   },
@@ -21,18 +41,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Crore, arab aur kharab - bade numbers ki duniya! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sthaan-man (place value)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Aise bade numbers ko padhne ke liye ________ (place value) samajhna zaroori hai.",
+     "a": "sthaan-man"
+    },
+    {
+     "q": "Sahi ya galat batao: Antarrashtriya paddhati: thousand, million, billion.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Crore, arab aur kharab - bade numbers ki duniya!",
-    "Bharat ki jansankhya 140 crore se zyada hai.",
-    "\"sthaan-man (place value)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "1 lakh = 1,00,000; 1 crore = 1,00,00,000; 1 arab = 100 crore."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "Bharatiya paddhati: hazaar, lakh, crore, arab, kharab. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Bharatiya paddhati: hazaar, lakh, crore, arab, kharab.",
-    "Antarrashtriya paddhati: thousand, million, billion."
-   ]
   },
   {
    "type": "p",
@@ -93,22 +99,6 @@
     150,
     170,
     173
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Bade numbers ko aasani se padhne ke liye 3-2-2 ke group me comma lagate hain:... - ise apne shabdon me samjhao.",
-    "\"1 crore\" kya hota hai?",
-    "\"crore\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bade numbers ko aasani se padhne ke liye 3-2-2 ke group me comma lagate hain: 34,56,78,910.",
-    "10 million",
-    "\"crore\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -175,6 +165,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "2 crore 30 lakh ko ankon me likho.",
@@ -188,6 +179,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek shehar ki jansankhya 12,45,678 hai. Ise shabdon me likho aur batao 10 saal me dugni hone par kitni hogi.",

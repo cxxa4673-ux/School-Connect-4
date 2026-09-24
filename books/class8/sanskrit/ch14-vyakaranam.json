@@ -15,46 +15,52 @@
    "text": "Vyakaranam: Sandhi aur Samas - shabd-arth, subhashit aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Vyakaranam: Sandhi aur Samas - shabd-arth, subhashit aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sandhih\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Vishay: ________ - sandhi aur samas.",
+     "a": "vyakaran"
+    },
+    {
+     "q": "vidyalayah kya hai? Apne shabdon me likho.",
+     "a": "Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah)."
+    },
+    {
+     "q": "Table dekhkar batao: Svar sandhi ka udaharan kya hai?",
+     "a": "vidya + alayah = vidyalayah"
+    }
    ],
-   "answers": [
-    "Vyakaranam: Sandhi aur Samas - shabd-arth, subhashit aur abhyas.",
-    "Vyakaranam: Sandhi aur Samas - shabd-arth, subhashit aur abhyas.",
-    "\"sandhih\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah)."
   },
   {
    "type": "p",
    "text": "Svar sandhi, vyanjan sandhi, visarg sandhi."
   },
   {
-   "type": "p",
-   "text": "Samas - do shabd se naya shabd (rajaputrah)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Svar sandhi, vyanjan sandhi, visarg sandhi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Samas - do shabd se naya shabd (________).",
+     "a": "rajaputrah"
+    },
+    {
+     "q": "Sahi ya galat batao: Samas ke prakar - tatpurush, dwandwa, bahuvrihi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Svar sandhi, vyanjan sandhi, visarg sandhi.",
-    "Samas - do shabd se naya shabd (rajaputrah)."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samas - do shabd se naya shabd (rajaputrah)."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Abhyas: 10 sandhi aur 5 samas likho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Samas ke prakar - tatpurush, dwandwa, bahuvrihi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"vidyalayah\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Samas ke prakar - tatpurush, dwandwa, bahuvrihi.",
-    "Abhyas: 10 sandhi aur 5 samas likho.",
-    "\"vidyalayah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -164,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -177,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6 line me likho.",
@@ -190,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

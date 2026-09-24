@@ -15,24 +15,24 @@
    "text": "Ek Maa ki Bebasi (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Kavita me ek maa ki majboori (helplessness) ka chitr."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek Maa ki Bebasi (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"maa\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ ka matlab - kuch kar na paana.",
+     "a": "Bebasi"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: maa ka pyaar aur samajik zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek Maa ki Bebasi (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
-    "Kavita me ek maa ki majboori (helplessness) ka chitr.",
-    "\"maa\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavita me ek maa ki majboori (helplessness) ka chitr."
   },
   {
    "type": "p",
@@ -45,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Maa ki mamta (affection) aur uski chinta. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Bachche ka ________ (future) - maa ki chintaa.",
+     "a": "bhavishya"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me karuna ras (compassion).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Maa ki mamta (affection) aur uski chinta.",
-    "Bebasi ka matlab - kuch kar na paana."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Bachche ka bhavishya (future) - maa ki chintaa."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Samaj ko maa ki madad karni chahiye. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mamta\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Samaj ko maa ki madad karni chahiye.",
-    "Bachche ka bhavishya (future) - maa ki chintaa.",
-    "\"mamta\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -178,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Mamta ka matlab likho.",
@@ -191,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 5 line me likho.",
@@ -204,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aaj maa ki ek madad karo aur likho kaisa laga.",

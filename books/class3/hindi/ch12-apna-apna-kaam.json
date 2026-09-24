@@ -15,44 +15,44 @@
    "text": "Apna-Apna Kaam (Nibandh) - nibandh | padho, samjho aur abhyas karo."
   },
   {
-   "type": "p",
-   "text": "Apna kaam khud karna - aatm-nirbharta (self-reliance)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Apna-Apna Kaam (Nibandh) - nibandh | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kaam\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Apna ________ khud karna - aatm-nirbharta (self-reliance).",
+     "a": "kaam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: aatm-nirbharta, shram aur zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Apna-Apna Kaam (Nibandh) - nibandh | padho, samjho aur abhyas karo.",
-    "Apna kaam khud karna - aatm-nirbharta (self-reliance).",
-    "\"kaam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Apna kaam khud karna - aatm-nirbharta (self-reliance)."
   },
   {
    "type": "p",
    "text": "Har vyakti ka apna kaam aur zimmedari."
   },
   {
-   "type": "p",
-   "text": "Kaam chhota-bada nahi hota."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Har vyakti ka apna kaam aur zimmedari. - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Har vyakti ka apna ________ aur zimmedari.",
+     "a": "kaam"
+    }
    ],
-   "answers": [
-    "Har vyakti ka apna kaam aur zimmedari."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kaam chhota-bada nahi hota."
   },
   {
    "type": "p",
@@ -61,20 +61,6 @@
   {
    "type": "p",
    "text": "Vishay: aatm-nirbharta, shram aur zimmedari."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Vishay: aatm-nirbharta, shram aur zimmedari. - ise apne shabdon me samjhao.",
-    "\"shram\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Vishay: aatm-nirbharta, shram aur zimmedari.",
-    "\"shram\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +141,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek kaam likho jo tum khud karte ho.",
@@ -168,6 +155,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne kaam khud karne par 5 line likho.",
@@ -181,6 +169,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek hafta apna kaam khud karo aur likho.",

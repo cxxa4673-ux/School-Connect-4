@@ -19,22 +19,6 @@
    "text": "Ek hi shape ko baar-baar jod kar poora farash bharna \"tiling\" kehta hai. Square, rectangle, triangle se tiling aasani se hoti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
-   "items": [
-    "Tiling, rangoli aur borders - shapes se design banate hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"design\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Tiling, rangoli aur borders - shapes se design banate hain!",
-    "Ek hi shape ko baar-baar jod kar poora farash bharna \"tiling\" kehta hai.",
-    "\"design\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "diagram",
    "name": "shapes_board",
    "caption": "Square aur triangle se tiling ka pattern banao - koi jagah khaali nahi bachegi."
@@ -45,18 +29,6 @@
     "Border design: ek jaisa shape dohrao - circle-square-circle-square.",
     "Rangoli: gol shape ke andar triangle aur star banao.",
     "Tiling ke liye square aur hexagon sabse achhe hain."
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Border design: ek jaisa shape dohrao - circle-square-circle-square.."
-   ],
-   "answers": [
-    "Border design: ek jaisa shape dohrao - circle-square-circle-square."
    ]
   },
   {
@@ -73,20 +45,6 @@
    "kind": "activity",
    "title": "Design banao",
    "text": "Kagaz ke tukde kat kar tiling karo - square aur triangle se poora page bharo, bina khaali jagah chhode."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Kagaz ke tukde kat kar tiling karo - square aur triangle se poora page bharo, bina khaali... - ise apne shabdon me samjhao.",
-    "\"border\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kagaz ke tukde kat kar tiling karo - square aur triangle se poora page bharo, bina khaali jagah chhode.",
-    "\"border\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -138,6 +96,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do shape batao jinse tiling ho sakti hai.",
@@ -151,6 +110,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne kamre ke farash ka pattern likho - kaun se shape hain aur kaun se rang.",
@@ -160,6 +120,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aisa design banao jisme sirf ek shape use ho.",

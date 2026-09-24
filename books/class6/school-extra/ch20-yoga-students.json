@@ -19,22 +19,6 @@
    "text": "Yoga se mansik shaanti aur dhyan badhta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.1",
-   "items": [
-    "Yoga for Students (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"yoga\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Yoga for Students (Health & PE) - padho, samjho, karo.",
-    "Yoga se mansik shaanti aur dhyan badhta hai.",
-    "\"yoga\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Surya Namaskar - 12 kriyaon ka son."
   },
@@ -43,42 +27,12 @@
    "text": "Tadasana - seedha khade hone ka abhyas."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.2",
-   "items": [
-    "Surya Namaskar - 12 kriyaon ka son. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Surya Namaskar - 12 kriyaon ka son.",
-    "Tadasana - seedha khade hone ka abhyas."
-   ]
-  },
-  {
    "type": "p",
    "text": "Anulom-vilom - saans ka abhyas."
   },
   {
    "type": "p",
    "text": "Khaali pet, saaf jagah me yoga karo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.3",
-   "items": [
-    "Anulom-vilom - saans ka abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dhyan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Anulom-vilom - saans ka abhyas.",
-    "Khaali pet, saaf jagah me yoga karo.",
-    "\"dhyan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Yoga for Students ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Yoga for Students par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

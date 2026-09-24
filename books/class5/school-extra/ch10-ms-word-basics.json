@@ -19,22 +19,6 @@
    "text": "Word me patra, kahani aur project likhte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
-   "items": [
-    "MS Word Basics (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"word\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "MS Word Basics (Computer) - padho, samjho, karo.",
-    "Word me patra, kahani aur project likhte hain.",
-    "\"word\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Title bar, ribbon aur page dikhta hai."
   },
@@ -43,42 +27,12 @@
    "text": "Bold, Italic, Underline se format."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
-   "items": [
-    "Title bar, ribbon aur page dikhta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Title bar, ribbon aur page dikhta hai.",
-    "Bold, Italic, Underline se format."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bullets aur numbering se list banti hai."
   },
   {
    "type": "p",
    "text": "Ctrl+S se save, Ctrl+P se print."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "Bullets aur numbering se list banti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bullet\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bullets aur numbering se list banti hai.",
-    "Ctrl+S se save, Ctrl+P se print.",
-    "\"bullet\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "MS Word Basics ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "MS Word Basics par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

@@ -19,22 +19,6 @@
    "text": "Perspective se chitr me gehrai (depth) aati hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
-   "items": [
-    "Perspective Drawing (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"perspective\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Perspective Drawing (Drawing) - padho, samjho, karo.",
-    "Perspective se chitr me gehrai (depth) aati hai.",
-    "\"perspective\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kshitij (horizon) par lupt bindu (vanishing point) hota hai."
   },
@@ -43,42 +27,12 @@
    "text": "Rekhaayein lupt bindu par milti dikhti hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
-   "items": [
-    "Kshitij (horizon) par lupt bindu (vanishing point) hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Kshitij (horizon) par lupt bindu (vanishing point) hota hai.",
-    "Rekhaayein lupt bindu par milti dikhti hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Sadak aur patari door chhoti dikhti hai."
   },
   {
    "type": "p",
    "text": "Ek-bindu aur do-bindu perspective aam hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
-   "items": [
-    "Sadak aur patari door chhoti dikhti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kshitij\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sadak aur patari door chhoti dikhti hai.",
-    "Ek-bindu aur do-bindu perspective aam hain.",
-    "\"kshitij\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Perspective Drawing ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Perspective Drawing par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

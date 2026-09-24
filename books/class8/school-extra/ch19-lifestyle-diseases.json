@@ -19,22 +19,6 @@
    "text": "Jeevan-shaili (lifestyle) se hone wali bimariyan."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.1",
-   "items": [
-    "Health: Lifestyle Diseases (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lifestyle\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Health: Lifestyle Diseases (Health & PE) - padho, samjho, karo.",
-    "Jeevan-shaili (lifestyle) se hone wali bimariyan.",
-    "\"lifestyle\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Motapa (obesity), diabetes aur hypertension."
   },
@@ -43,42 +27,12 @@
    "text": "Kaaran - junk food, kam vyayam, stress."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.2",
-   "items": [
-    "Motapa (obesity), diabetes aur hypertension. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Motapa (obesity), diabetes aur hypertension.",
-    "Kaaran - junk food, kam vyayam, stress."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bachav - santulit aahar, roz khel, acchi neend."
   },
   {
    "type": "p",
    "text": "Samay par jaanch (checkup) karwao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.3",
-   "items": [
-    "Bachav - santulit aahar, roz khel, acchi neend. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"obesity\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bachav - santulit aahar, roz khel, acchi neend.",
-    "Samay par jaanch (checkup) karwao.",
-    "\"obesity\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Health: Lifestyle Diseases ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Health: Lifestyle Diseases par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

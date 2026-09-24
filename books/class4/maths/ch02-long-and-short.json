@@ -19,22 +19,6 @@
    "text": "Chhoti cheezein cm me, kamre aur rasti metre me, door ke sheher kilometre me naapte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "Metre, centimetre aur kilometre - lambai naapne ke teen dost! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lambai (length)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Metre, centimetre aur kilometre - lambai naapne ke teen dost!",
-    "Chhoti cheezein cm me, kamre aur rasti metre me, door ke sheher kilometre me naapte hain.",
-    "\"lambai (length)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "1 metre = 100 cm. 1 kilometre = 1000 metre."
   },
@@ -68,18 +52,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "\"Kamre ki lambai\" kya hota hai?"
-   ],
-   "answers": [
-    "4 m"
-   ]
-  },
-  {
    "type": "numberline",
    "from": 0,
    "to": 100,
@@ -100,20 +72,6 @@
    "kind": "activity",
    "title": "Body ruler",
    "text": "Apni hatheli, baithe, aur kadam ki lambai naapo (cm me). Inse table ki lambai naapo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Apni hatheli, baithe, aur kadam ki lambai naapo (cm me). - ise apne shabdon me samjhao.",
-    "\"centimetre\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Apni hatheli, baithe, aur kadam ki lambai naapo (cm me).",
-    "\"centimetre\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -164,6 +122,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "250 cm ko metre me likho.",
@@ -177,6 +136,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar se school tak ka rasta 3 km hai. Tum ek din me kitne metre chalte ho (aana-jaana)?",

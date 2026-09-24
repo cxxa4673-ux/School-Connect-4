@@ -19,22 +19,6 @@
    "text": "Guna baar-baar jodne ka chhota tarika hai. 4 x 5 = 20 ka matlab 5 + 5 + 5 + 5."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "Guna se hisaab turant hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"guna (multiplication)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Guna se hisaab turant hota hai.",
-    "Guna baar-baar jodne ka chhota tarika hai.",
-    "\"guna (multiplication)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Table",
@@ -70,18 +54,6 @@
     "3 x 4 kitna hai?",
     "10 x 6 kitna?",
     "Kya 4 x 3 aur 3 x 4 same hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "\"3 ka\" kya hota hai?"
-   ],
-   "answers": [
-    "3, 6, 9, 12, 15, 18, 21, 24, 27, 30"
    ]
   },
   {
@@ -139,6 +111,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "8 x 3 = ___",
@@ -156,6 +129,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek class me 8 line hain aur har line me 6 bench. Kul kitni bench?",
@@ -165,6 +139,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Tumhare ghar me 5 kamre hain, har kamre me 2 darwaze. Kul kitne darwaze?",
@@ -172,20 +147,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Dost ke saath 2 ka table race karo - jo pehle 10 tak sahi bole, wo jeeta. - ise apne shabdon me samjhao.",
-    "\"x ka chinh\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Dost ke saath 2 ka table race karo - jo pehle 10 tak sahi bole, wo jeeta.",
-    "\"x ka chinh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

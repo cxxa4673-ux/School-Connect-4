@@ -15,10 +15,6 @@
    "text": "Kitaabein bhi dost hain - bolti nahi, par sab kuch sikhati hain!"
   },
   {
-   "type": "p",
-   "text": "Come, little friend, and sit with me,"
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/kids-reading.jpg",
    "caption": "Ped ke neeche baithkar padhna.",
@@ -27,38 +23,46 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Kitaabein bhi dost hain - bolti nahi, par sab kuch sikhati hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"book\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Come, little ________, and sit with me,",
+     "a": "friend"
+    },
+    {
+     "q": "Sahi ya galat batao: they keep the treasures in your mind.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kitaabein bhi dost hain - bolti nahi, par sab kuch sikhati hain!",
-    "Come, little friend, and sit with me,",
-    "\"book\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Come, little friend, and sit with me,"
   },
   {
    "type": "p",
    "text": "open a book and you will see"
   },
   {
-   "type": "p",
-   "text": "a ship, a forest, a mountain high,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "open a book and you will see a ship, a forest, a mountain high, - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: a ship, a forest, a ________ high,",
+     "a": "mountain"
+    },
+    {
+     "q": "Sahi ya galat batao: Books are quiet, books are kind,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "open a book and you will see a ship, a forest, a mountain high,"
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "a ship, a forest, a mountain high,"
   },
   {
    "type": "p",
@@ -67,20 +71,6 @@
   {
    "type": "p",
    "text": "Books are quiet, books are kind,"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "Books are quiet, books are kind, - ise apne shabdon me samjhao.",
-    "\"treasure\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Books are quiet, books are kind,",
-    "\"treasure\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -159,6 +149,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why are books called friends?",
@@ -172,6 +163,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Which book would you like to write one day? 4 lines.",

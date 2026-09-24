@@ -15,22 +15,37 @@
    "text": "Snapshots - 4"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Snapshots - 4 Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi... - ise apne shabdon me samjhao.",
-    "\"albert einstein at school\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Albert ________ ek rochak bachche the - school ke tarike unhe pasand nahi the.",
+     "a": "Einstein"
+    },
+    {
+     "q": "Table dekhkar batao: Albert ka gun ka vivaran kya hai?",
+     "a": "sochna, sawaal poochhna"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani batati hai - sabke liye ek hi tarika theek nahi hota.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Snapshots - 4 Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the.",
-    "\"albert einstein at school\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +56,28 @@
    "text": "Adhyaapak unhe \"bewakoof\" kehte the - par Albert ko vigyan (science) pasand tha."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the.",
-    "Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the."
-   ]
-  },
-  {
    "type": "p",
    "text": "Ek adhyaapak ne kaha - \"tum fail ho jaoge\" to shahar chhod do."
   },
   {
-   "type": "p",
-   "text": "Albert ne Germany chhodkar Italy jaane ka faisla kiya - par medical certificate chahiye tha."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ek adhyaapak ne kaha - \"tum fail ho jaoge\" to shahar chhod do. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"albert einstein at school\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Unhe yaad karne se zyada sochne me maza aata tha - ________ padhai me peeche lagte the.",
+     "a": "isliye"
+    },
+    {
+     "q": "Sahi ya galat batao: Aage chal kar wo duniya ke sabse bade vaigyanik bane.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek adhyaapak ne kaha - \"tum fail ho jaoge\" to shahar chhod do.",
-    "Albert ne Germany chhodkar Italy jaane ka faisla kiya - par medical certificate chahiye tha.",
-    "\"albert einstein at school\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Albert ne Germany chhodkar Italy jaane ka faisla kiya - par medical certificate chahiye tha."
   },
   {
    "type": "p",
@@ -138,29 +139,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: Einstein ki soch aur school ka farak - 5 mark."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: albert einstein at school.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Albert kis desh me tha?",
@@ -169,8 +153,7 @@
         "Italy",
         "France"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Albert ko kya pasand tha?",
@@ -179,8 +162,7 @@
         "khel",
         "sangeet"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Adhyaapak ne kya kaha?",
@@ -189,8 +171,7 @@
         "tum aage badhoge",
         "tum shant ho"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Albert ne kya kiya?",
@@ -199,8 +180,7 @@
         "padhai badhai",
         "sab yaad kiya"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Aage Albert kya bane?",
@@ -209,211 +189,127 @@
         "adhyaapak",
         "daktar"
        ],
-       "answer": 0,
-       "marks": 1
-      },
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
       {
-       "q": "Abhikathan (A): Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the\nKaaran (R): Adhyaapak unhe \"bewakoof\" kehte the - par Albert ko vigyan (science) pasand tha",
+       "q": "Abhikathan (A): Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the.\nKaaran (R): Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the.",
+       "a": "a - Paath kehta hai: Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the.",
        "options": [
-        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
-        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
        "answer": 0,
-       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
-       "marks": 1,
-       "kind": "ar"
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the.\nKaaran (R): Kahani batati hai - sabke liye ek hi tarika theek nahi hota.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Adhyaapak unhe \"bewakoof\" kehte the - par Albert ko vigyan (science) pasand tha.\nKaaran (R): Ek adhyaapak ne kaha - \"tum fail ho jaoge\" to shahar chhod do.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Albert ki soch kaisi thi?",
-       "a": "Sawaal poochhna aur samajhna.",
-       "marks": 2
+       "a": "Sawaal poochhna aur samajhna."
       },
       {
        "q": "School ka tareeka kaisa tha?",
-       "a": "Ratne (rote learning) par zor.",
-       "marks": 2
+       "a": "Ratne (rote learning) par zor."
       },
       {
        "q": "Albert ne Italy kyun jaana chaha?",
-       "a": "Bhai ke paas aur azaad mahaul.",
-       "marks": 2
+       "a": "Bhai ke paas aur azaad mahaul."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Albert ka gun\" aur \"School\" me do farak likho.",
-       "a": "Albert ka gun - sochna, sawaal poochhna; School - ratne par zor",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me...",
-       "a": "Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Albert Einstein ek rochak bachche the - school ke tarike unhe pasand...",
-       "a": "Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me...",
-       "a": "Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "\"Har bachche ka tarika alag hota hai\" - 100 shabdon me likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       },
       {
        "q": "Einstein ke jeevan se 4 seekh likho.",
-       "a": "Curiosity, sabra, sawaal, himmat.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Curiosity, sabra, sawaal, himmat."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Snapshots - 4 Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the. Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the. Adhyaapak unhe \"bewakoof\" kehte the - par Albert ko vigyan...",
-       "sub": [
+       "q": "Aadhaar paath: Albert Einstein at School",
+       "passage": "Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the. Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the.",
+       "parts": [
         {
-         "q": "Passage ke anusaar albert einstein at school ke baare me likha hai - do line me batao.",
-         "a": "Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kahani batati hai - sabke liye ek hi tarika theek nahi hota.",
+         "a": "Kahani batati hai - sabke liye ek hi tarika theek nahi hota."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: Albert ka gun ke liye kya diya gaya hai?",
+         "a": "sochna, sawaal poochhna"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Adhyaapak unhe \"bewakoof\" kehte the - par Albert ko vigyan (science) pasand tha",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kya tumhe ratne se ya samajhne se padhai achhi lagti hai - 5 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Einstein ki soch aur school ka farak - 5 mark."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Albert kis desh me tha?",
-    "options": [
-     "Germany",
-     "Italy",
-     "France"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Albert ko kya pasand tha?",
-    "options": [
-     "vigyan aur sochna",
-     "khel",
-     "sangeet"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Adhyaapak ne kya kaha?",
-    "options": [
-     "tum fail ho jaoge",
-     "tum aage badhoge",
-     "tum shant ho"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Albert ne kya kiya?",
-    "options": [
-     "school chhoda",
-     "padhai badhai",
-     "sab yaad kiya"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Aage Albert kya bane?",
-    "options": [
-     "vaigyanik",
-     "adhyaapak",
-     "daktar"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Albert ki soch kaisi thi?",
-    "a": "Sawaal poochhna aur samajhna."
-   },
-   {
-    "q": "School ka tareeka kaisa tha?",
-    "a": "Ratne (rote learning) par zor."
-   },
-   {
-    "q": "Albert ne Italy kyun jaana chaha?",
-    "a": "Bhai ke paas aur azaad mahaul."
-   }
-  ],
-  "long": [
-   {
-    "q": "\"Har bachche ka tarika alag hota hai\" - 100 shabdon me likho.",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   },
-   {
-    "q": "Einstein ke jeevan se 4 seekh likho.",
-    "a": "Curiosity, sabra, sawaal, himmat."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Kya tumhe ratne se ya samajhne se padhai achhi lagti hai - 5 line.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

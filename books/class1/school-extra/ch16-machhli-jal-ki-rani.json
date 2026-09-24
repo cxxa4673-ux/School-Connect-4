@@ -19,22 +19,6 @@
    "text": "\"Machhli jal ki rani hai\" - machhli ke bare me rhyme."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
-   "items": [
-    "Rhyme: Machhli Jal ki Rani (Rhymes) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"machhli\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rhyme: Machhli Jal ki Rani (Rhymes) - padho, samjho, karo.",
-    "\"Machhli jal ki rani hai\" - machhli ke bare me rhyme.",
-    "\"machhli\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Machhli paani me rehti hai."
   },
@@ -43,38 +27,12 @@
    "text": "Jeevan bina paani machhli nahi reh sakti."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
-   "items": [
-    "Jeevan bina paani machhli nahi reh sakti. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Jeevan bina paani machhli nahi reh sakti."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rhyme me ghumne-phirne ka zikr."
   },
   {
    "type": "p",
    "text": "Paani bachao - ye sandesh."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
-   "items": [
-    "Rhyme me ghumne-phirne ka zikr. - ise apne shabdon me samjhao.",
-    "\"raani\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rhyme me ghumne-phirne ka zikr.",
-    "\"raani\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Rhyme: Machhli Jal ki Rani ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Rhyme: Machhli Jal ki Rani par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

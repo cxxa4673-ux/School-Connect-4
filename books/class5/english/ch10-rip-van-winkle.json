@@ -15,46 +15,48 @@
    "text": "Ek aadmi 20 saal ki neend soya - aur jaag kar dekha duniya badal gayi!"
   },
   {
-   "type": "p",
-   "text": "Rip Van Winkle lived in a small village near the hills. He was kind but never worked at home."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek aadmi 20 saal ki neend soya - aur jaag kar dekha duniya badal gayi! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sleep - neend\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Rip Van Winkle lived in a small ________ near the hills.",
+     "a": "village"
+    },
+    {
+     "q": "Sahi ya galat batao: \"You have slept for twenty years!\" she said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek aadmi 20 saal ki neend soya - aur jaag kar dekha duniya badal gayi!",
-    "Rip Van Winkle lived in a small village near the hills.",
-    "\"sleep - neend\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rip Van Winkle lived in a small village near the hills. He was kind but never worked at home."
   },
   {
    "type": "p",
    "text": "One afternoon he walked into the hills with his dog and met strange old men playing nine-pins."
   },
   {
-   "type": "p",
-   "text": "They gave him a drink. Rip drank and fell fast asleep under a tree."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "One afternoon he walked into the hills with his dog and met strange old men playing... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: He was kind but never ________ at home.",
+     "a": "worked"
+    },
+    {
+     "q": "Sahi ya galat batao: The houses had changed and people wore different clothes.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "One afternoon he walked into the hills with his dog and met strange old men playing nine-pins.",
-    "Rip drank and fell fast asleep under a tree."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "They gave him a drink. Rip drank and fell fast asleep under a tree."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "He walked back to the village. The houses had changed and people wore different clothes."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "When he woke up, his beard had grown long and his dog was gone. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"grown - bada\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "When he woke up, his beard had grown long and his dog was gone.",
-    "The houses had changed and people wore different clothes.",
-    "\"grown - bada\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -148,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why was Rip a favourite in the village?",
@@ -161,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "If you slept for 20 years, what would you like to see changed for the better? 4 lines.",

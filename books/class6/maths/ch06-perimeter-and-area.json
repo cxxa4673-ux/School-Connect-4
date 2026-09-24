@@ -11,6 +11,26 @@
  "chapterTitle": "Perimeter and Area",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kisi aakar ke chaaron taraf ka ghera uski ________ (parimap) kehlata hai.",
+     "a": "perimeter"
+    },
+    {
+     "q": "Table dekhkar batao: Square (bhuja 5 cm) ka perimeter kya hai?",
+     "a": "20 cm"
+    },
+    {
+     "q": "Sahi ya galat batao: Square: perimeter = 4 x bhuja, area = bhuja x bhuja.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Ghera aur jagah - dono naapne ke tarike!"
   },
@@ -21,18 +41,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ghera aur jagah - dono naapne ke tarike! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"perimeter (parimap)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________: perimeter = 2 x (lambai + chaurai), area = lambai x chaurai.",
+     "a": "Rectangle"
+    },
+    {
+     "q": "Sahi ya galat batao: Andar ghere hue sthaan ko area (kshetrafal) kehte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ghera aur jagah - dono naapne ke tarike!",
-    "Kisi aakar ke chaaron taraf ka ghera uski perimeter (parimap) kehlata hai.",
-    "\"perimeter (parimap)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Rectangle: perimeter = 2 x (lambai + chaurai), area = lambai x chaurai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Andar ghere hue sthaan ko area (kshetrafal) kehte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Andar ghere hue sthaan ko area (kshetrafal) kehte hain.",
-    "Rectangle: perimeter = 2 x (lambai + chaurai), area = lambai x chaurai."
-   ]
   },
   {
    "type": "p",
@@ -88,22 +94,6 @@
     200,
     130,
     153
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Square: perimeter = 4 x bhuja, area = bhuja x bhuja. - ise apne shabdon me samjhao.",
-    "\"Rectangle 10 x 4 cm\" kya hota hai?",
-    "\"bhuja (side)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Square: perimeter = 4 x bhuja, area = bhuja x bhuja.",
-    "28 cm",
-    "\"bhuja (side)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -170,6 +160,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "7 m x 4 m khet ka area batao.",
@@ -183,6 +174,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek aayatakar bagiche ki lambai 15 m aur chaurai 10 m hai. Uske chaaron taraf 2 baar taar lagana hai - kitna taar chahiye? Area bhi likho.",

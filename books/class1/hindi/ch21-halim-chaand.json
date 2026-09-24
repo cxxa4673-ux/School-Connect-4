@@ -15,46 +15,48 @@
    "text": "Halim Chala Chaand Par (Kahani) - kahani | padho, samjho aur khush ho jao."
   },
   {
-   "type": "p",
-   "text": "Halim chaand (moon) par jaane ki sochta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Halim Chala Chaand Par (Kahani) - kahani | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"halim\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Halim ________ (moon) par jaane ki sochta hai.",
+     "a": "chaand"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sapna, vigyan aur mehnat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Halim Chala Chaand Par (Kahani) - kahani | padho, samjho aur khush ho jao.",
-    "Halim chaand (moon) par jaane ki sochta hai.",
-    "\"halim\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Halim chaand (moon) par jaane ki sochta hai."
   },
   {
    "type": "p",
    "text": "Sapne bade ho to rasta milta hai."
   },
   {
-   "type": "p",
-   "text": "Mehnat aur vidya (knowledge) se sapne poore."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sapne bade ho to rasta milta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ bade ho to rasta milta hai.",
+     "a": "Sapne"
+    },
+    {
+     "q": "Sahi ya galat batao: Chaand par pehla kadam - vigyan ka chamatkar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sapne bade ho to rasta milta hai.",
-    "Mehnat aur vidya (knowledge) se sapne poore."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Mehnat aur vidya (knowledge) se sapne poore."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Vishay: sapna, vigyan aur mehnat."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.3",
-   "items": [
-    "Chaand par pehla kadam - vigyan ka chamatkar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sapna\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chaand par pehla kadam - vigyan ka chamatkar.",
-    "Vishay: sapna, vigyan aur mehnat.",
-    "\"sapna\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -172,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -185,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

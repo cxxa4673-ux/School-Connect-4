@@ -11,28 +11,44 @@
  "chapterTitle": "A Day with Nandu",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Haathi subah uthta hai, soond se paani bharta hai aur geeli mitti apne ________ par lagata hai.",
+     "a": "shareer"
+    },
+    {
+     "q": "Table dekhkar batao: Subah ka nandu kya karta hai kya hai?",
+     "a": "uthna, paani peena, mitti lagana"
+    },
+    {
+     "q": "Sahi ya galat batao: Haathi paani me khel bhi karte hain - soond se paani uchhalte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Nandu haathi hai - uske din ka safar jaan lo!"
   },
   {
-   "type": "p",
-   "text": "Haathi subah uthta hai, soond se paani bharta hai aur geeli mitti apne shareer par lagata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Nandu haathi hai - uske din ka safar jaan lo! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"haathi (elephant)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Nandu ke ghar me dadi, maa aur ________ haathi sab saath rehte hain - haathi jhund me rehte hain.",
+     "a": "bachche"
+    }
    ],
-   "answers": [
-    "Nandu haathi hai - uske din ka safar jaan lo!",
-    "Haathi subah uthta hai, soond se paani bharta hai aur geeli mitti apne shareer par lagata hai.",
-    "\"haathi (elephant)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Haathi subah uthta hai, soond se paani bharta hai aur geeli mitti apne shareer par lagata hai."
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Haathi paani me khel bhi karte hain - soond se paani uchhalte hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Nandu ke ghar me dadi, maa aur bachche haathi sab saath rehte hain - haathi jhund me... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Nandu ke ghar me dadi, maa aur bachche haathi sab saath rehte hain - haathi jhund me rehte hain.",
-    "Haathi paani me khel bhi karte hain - soond se paani uchhalte hain."
-   ]
   },
   {
    "type": "table",
@@ -92,20 +94,6 @@
     "Nandu subah kya karta hai?",
     "Haathi mitti kyun lagate hain?",
     "Haathi akele rehte hain ya jhund me?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "\"Shaam\" kya hota hai?",
-    "\"soond (trunk)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "paani me khelna",
-    "\"soond (trunk)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -163,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Haathi kis cheez se khana uthate hain?",
@@ -176,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Haathi aur insaan ke din me 3 farak likho.",

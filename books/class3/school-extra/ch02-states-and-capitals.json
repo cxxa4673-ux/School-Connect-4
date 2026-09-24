@@ -19,22 +19,6 @@
    "text": "Har rajya ki apni rajdhani hoti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "States and Capitals (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"rajya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "States and Capitals (GK) - padho, samjho, karo.",
-    "Har rajya ki apni rajdhani hoti hai.",
-    "\"rajya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bihar ki rajdhani Patna."
   },
@@ -43,40 +27,12 @@
    "text": "Maharashtra - Mumbai, Tamil Nadu - Chennai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Maharashtra - Mumbai, Tamil Nadu - Chennai. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Maharashtra - Mumbai, Tamil Nadu - Chennai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Pashchim Bengal - Kolkata, Rajasthan - Jaipur."
   },
   {
    "type": "p",
    "text": "Rajya aur rajdhani yaad karo - GK me kaam aayega."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Pashchim Bengal - Kolkata, Rajasthan - Jaipur. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"patna\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Pashchim Bengal - Kolkata, Rajasthan - Jaipur.",
-    "Rajya aur rajdhani yaad karo - GK me kaam aayega.",
-    "\"patna\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -161,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "States and Capitals ke bare me ek line likho.",
@@ -174,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "States and Capitals par 5 line likho - kya, kaise aur kyun.",
@@ -187,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

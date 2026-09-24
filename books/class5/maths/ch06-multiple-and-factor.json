@@ -19,42 +19,12 @@
    "text": "Kisi number ko 1, 2, 3... se guna karo to jo aaye wo uske gune (multiples) hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "2, 4, 6, 8 - ye 2 ke gune hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gune (multiple)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "2, 4, 6, 8 - ye 2 ke gune hain.",
-    "Aur 1, 2, 4, 8 - ye 8 ke gunankhand!",
-    "\"gune (multiple)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Jo numbers kisi number ko poora-poora baant dein, wo uske gunankhand (factors) hain."
   },
   {
    "type": "p",
    "text": "Jaise 5 ke gune: 5, 10, 15, 20... Aur 20 ke gunankhand: 1, 2, 4, 5, 10, 20."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Jo numbers kisi number ko poora-poora baant dein, wo uske gunankhand (factors) hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Jo numbers kisi number ko poora-poora baant dein, wo uske gunankhand (factors) hain.",
-    "Jaise 5 ke gune: 5, 10, 15, 20..."
-   ]
   },
   {
    "type": "table",
@@ -91,20 +61,6 @@
     "1 har number ka gunankhand hota hai.",
     "Har number apna gunankhand hota hai.",
     "Sabse chhota gunankhand 1 aur sabse bada gunankhand khud number hota hai."
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "\"5\" kya hota hai?",
-    "\"joda (even)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "5, 10, 15, 20, 25",
-    "\"joda (even)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -171,6 +127,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "7 ke pehle 4 gune likho.",
@@ -184,6 +141,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "1 se 50 tak me wo numbers likho jo 3 aur 5 dono ke gune hain.",

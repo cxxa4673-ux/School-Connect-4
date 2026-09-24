@@ -19,22 +19,6 @@
    "text": "Wazan kilogram (kg) aur gram (g) me naapte hain. 1 kg = 1000 g."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
-   "items": [
-    "Kilo, gram aur tarazu - wazan ka khel! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"wazan (weight)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kilo, gram aur tarazu - wazan ka khel!",
-    "Wazan kilogram (kg) aur gram (g) me naapte hain.",
-    "\"wazan (weight)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Badi cheezein kg me (aata, chawal), chhoti cheezein g me (mirch, masala)."
   },
@@ -69,20 +53,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Badi cheezein kg me (aata, chawal), chhoti cheezein g me (mirch, masala). - ise apne shabdon me samjhao.",
-    "\"Cheeni (1 bowl)\" kya hota hai?"
-   ],
-   "answers": [
-    "Badi cheezein kg me (aata, chawal), chhoti cheezein g me (mirch, masala).",
-    "500 g"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "1 kg me kitne gram hote hain?",
@@ -95,22 +65,6 @@
    "kind": "activity",
    "title": "Weight guess",
    "text": "Ghar ki 6 cheezein uthao aur andaza lagao (kg/g me). Phir tarazu se check karo - kitne sahi nikale?"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Ghar ki 6 cheezein uthao aur andaza lagao (kg/g me). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gram\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ghar ki 6 cheezein uthao aur andaza lagao (kg/g me).",
-    "Phir tarazu se check karo - kitne sahi nikale?",
-    "\"gram\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -161,6 +115,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "3 kg me kitne gram hote hain?",
@@ -174,6 +129,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek bag me 2 kg 500 g aata aur 1 kg 500 g cheeni hai. Kul wazan kitna?",

@@ -15,46 +15,53 @@
    "text": "Mere Sang ki Auratein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Mridula Garg ka nibandh - stri ki sthiti aur samaj."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Mere Sang ki Auratein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aurat\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ Garg ka nibandh - stri ki sthiti aur samaj.",
+     "a": "Mridula"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: samaj, stri adhikar aur vichar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Mere Sang ki Auratein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas.",
-    "Mridula Garg ka nibandh - stri ki sthiti aur samaj.",
-    "\"aurat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Mridula Garg ka nibandh - stri ki sthiti aur samaj."
   },
   {
    "type": "p",
    "text": "Aurat ke anubhav aur sangharsh."
   },
   {
-   "type": "p",
-   "text": "Parivar aur samaj me aurat ki bhumika."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Aurat ke anubhav aur sangharsh. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ (feminist thought) ka parichay.",
+     "a": "Stri-vimarsh"
+    }
    ],
-   "answers": [
-    "Aurat ke anubhav aur sangharsh.",
-    "Parivar aur samaj me aurat ki bhumika."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Parivar aur samaj me aurat ki bhumika."
   },
   {
    "type": "p",
@@ -63,20 +70,6 @@
   {
    "type": "p",
    "text": "Bhasha me satya aur sahajata."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.3",
-   "items": [
-    "Stri-vimarsh (feminist thought) ka parichay. - ise apne shabdon me samjhao.",
-    "\"adhikar\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Stri-vimarsh (feminist thought) ka parichay.",
-    "\"adhikar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -133,29 +126,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Abhyas tip: samajik vishay par apne vichar bhi jodo."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: aurat, samaj, adhikar, vimarsh.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Is paath ka mool vishay?",
@@ -164,8 +140,7 @@
         "khel",
         "vyapar"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Lekhak/kavi ka sandesh?",
@@ -174,214 +149,103 @@
         "maza",
         "dhan"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Mere Sang ki Auratein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas\nKathan II: Mridula Garg ka nibandh - stri ki sthiti aur samaj",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Aurat ke anubhav aur sangharsh\nKathan II: Sahajata - role",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Sahajata simplicity hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Stri-vimarsh (feminist thought) ka parichay\nKathan II: Bhasha me satya aur sahajata",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Vishay: samaj, stri adhikar aur vichar\nKathan II: Vimarsh - simplicity",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Vimarsh discourse hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Stri-vimarsh (feminist thought) ka parichay.\nKaaran (R): Vishay: samaj, stri adhikar aur vichar.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Mridula Garg ka nibandh - stri ki sthiti aur samaj. Aurat ke anubhav aur sangharsh.",
-       "marks": 2
+       "a": "Apne shabdon me likho: Mridula Garg ka nibandh - stri ki sthiti aur samaj. Aurat ke anubhav aur sangharsh."
       },
       {
        "q": "Paath ka ek pramukh bindu likho.",
-       "a": "Apne shabdon me likho: Mridula Garg ka nibandh - stri ki sthiti aur samaj. Aurat ke anubhav aur sangharsh.",
-       "marks": 2
+       "a": "Apne shabdon me likho: Mridula Garg ka nibandh - stri ki sthiti aur samaj. Aurat ke anubhav aur sangharsh."
       }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Vimarsh\" aur \"Sahajata\" me do farak likho.",
-       "a": "Vimarsh - discourse; Sahajata - simplicity",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Mere Sang ki Auratein (Nibandh - Kritika) - nibandh | bhav-arth,...",
-       "a": "Mere Sang ki Auratein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Mridula Garg ka nibandh - stri ki sthiti aur samaj",
-       "a": "Mridula Garg ka nibandh - stri ki sthiti aur samaj",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Aurat ke anubhav aur sangharsh",
-       "a": "Aurat ke anubhav aur sangharsh",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
-       "a": "Saar: Mridula Garg ka nibandh - stri ki sthiti aur samaj. Aurat ke anubhav aur sangharsh.",
-       "marks": 5
+       "a": "Saar: Mridula Garg ka nibandh - stri ki sthiti aur samaj. Aurat ke anubhav aur sangharsh."
       },
       {
        "q": "Ise aaj ke samaj se jodo (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Mere Sang ki Auratein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas Mridula Garg ka nibandh - stri ki sthiti aur samaj. Aurat ke anubhav aur sangharsh",
-       "sub": [
+       "q": "Aadhaar paath: Mere Sang ki Auratein (Nibandh - Kritika)",
+       "passage": "Mridula Garg ka nibandh - stri ki sthiti aur samaj. Stri-vimarsh (feminist thought) ka parichay.",
+       "parts": [
         {
-         "q": "Passage ke anusaar aurat ke baare me likha hai - do line me batao.",
-         "a": "Mere Sang ki Auratein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas",
-         "marks": 1
+         "q": "Passage me aaye \"samaj\" shabd ka arth apne shabdon me likho.",
+         "a": "Mridula Garg ka nibandh - stri ki sthiti aur samaj."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Mridula Garg ka nibandh - stri ki sthiti aur samaj",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: samaj, stri adhikar aur vichar.",
+         "a": "Vishay: samaj, stri adhikar aur vichar."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Aurat ke anubhav aur sangharsh",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Vimarsh ke liye kya diya gaya hai?",
+         "a": "discourse"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: samajik vishay par apne vichar bhi jodo."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Is paath ka mool vishay?",
-    "options": [
-     "Mridula Garg ka nibandh - stri ki sthiti aur samaj",
-     "khel",
-     "vyapar"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Lekhak/kavi ka sandesh?",
-    "options": [
-     "Aurat ke anubhav aur sangharsh",
-     "maza",
-     "dhan"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Ek shabd ka arth likho.",
-    "a": "Apne shabdon me likho: Mridula Garg ka nibandh - stri ki sthiti aur samaj. Aurat ke anubhav aur sangharsh."
-   },
-   {
-    "q": "Paath ka ek pramukh bindu likho.",
-    "a": "Apne shabdon me likho: Mridula Garg ka nibandh - stri ki sthiti aur samaj. Aurat ke anubhav aur sangharsh."
-   }
-  ],
-  "long": [
-   {
-    "q": "Paath ka saar 6-8 line me likho.",
-    "a": "Saar: Mridula Garg ka nibandh - stri ki sthiti aur samaj. Aurat ke anubhav aur sangharsh."
-   },
-   {
-    "q": "Ise aaj ke samaj se jodo (5 line).",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Is vishay par apna anubhav ya vichaar likho.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

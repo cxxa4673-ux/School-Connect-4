@@ -15,46 +15,52 @@
    "text": "Sadak, rail, bijli aur internet - desh ka engine!"
   },
   {
-   "type": "p",
-   "text": "Adhara-rachana (infrastructure) matlab desh ki wo suvidhaayein jin par vikas khada hota hai - sadak, rail, bandargah, bijli, paani, internet aur school-hospital."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sadak, rail, bijli aur internet - desh ka engine! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"adhara-rachana (infrastructure)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Bharat me ________ duniya ka chautha sabse bada network hai - 1853 me pehli train Mumbai se Thane chali thi.",
+     "a": "railways"
+    },
+    {
+     "q": "Table dekhkar batao: Sadak ka udaharan kya hai?",
+     "a": "Rajmarg, gram sadak"
+    },
+    {
+     "q": "Sahi ya galat batao: Achhi adhara-rachana se rozgar badhta hai, vyapaar tez hota hai, aur zindagi aasan hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sadak, rail, bijli aur internet - desh ka engine!",
-    "Adhara-rachana (infrastructure) matlab desh ki wo suvidhaayein jin par vikas khada hota hai - sadak, rail, bandargah, bijli, paani, internet aur school-hospital.",
-    "\"adhara-rachana (infrastructure)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Adhara-rachana (infrastructure) matlab desh ki wo suvidhaayein jin par vikas khada hota hai - sadak, rail, bandargah, bijli, paani, internet aur school-hospital."
   },
   {
    "type": "p",
    "text": "Bharat me railways duniya ka chautha sabse bada network hai - 1853 me pehli train Mumbai se Thane chali thi."
   },
   {
-   "type": "p",
-   "text": "Sadkein: Swarnim Chaturbhuj (Golden Quadrilateral), Rajmarg (National Highways), Pradhan Mantri Gram Sadak Yojana."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bharat me railways duniya ka chautha sabse bada network hai - 1853 me pehli train Mumbai... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Aaj ________ me solar bijli tezi se badh rahi hai.",
+     "a": "Bharat"
+    },
+    {
+     "q": "Sahi ya galat batao: Digital India se internet aur UPI se bade badlav aaye - gaon me bhi online bhugtan hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bharat me railways duniya ka chautha sabse bada network hai - 1853 me pehli train Mumbai se Thane chali thi.",
-    "Sadkein: Swarnim Chaturbhuj (Golden Quadrilateral), Rajmarg (National Highways), Pradhan Mantri Gram Sadak Yojana."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sadkein: Swarnim Chaturbhuj (Golden Quadrilateral), Rajmarg (National Highways), Pradhan Mantri Gram Sadak Yojana."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Digital India se internet aur UPI se bade badlav aaye - gaon me bhi online bhugtan hota hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Bijli: therma, hydro, solar, wind aur nuclear. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"urja (energy)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bijli: therma, hydro, solar, wind aur nuclear.",
-    "Aaj Bharat me solar bijli tezi se badh rahi hai.",
-    "\"urja (energy)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -177,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Adhara-rachana ke 3 udaharan likho.",
@@ -190,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ilaake ki ek adhara-rachana samasya likho aur uska hal sujhaao - 5 line.",

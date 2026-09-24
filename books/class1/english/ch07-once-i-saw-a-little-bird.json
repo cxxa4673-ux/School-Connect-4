@@ -19,26 +19,6 @@
    "text": "Once I saw a little bird"
   },
   {
-   "type": "image",
-   "path": "books/assets/illus/an-parrot-peacock.jpg",
-   "caption": "Tota aur mor - rangeen pakshi.",
-   "frac": 0.86
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
-   "items": [
-    "Ek din ek chhoti chidiya dikhi. - ise apne shabdon me samjhao.",
-    "\"bird\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek din ek chhoti chidiya dikhi.",
-    "\"bird\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "come hop, hop, hop."
   },
@@ -51,18 +31,6 @@
    "text": "will you stop, stop, stop?\""
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "So I called out, \"Little bird, will you stop, stop, stop?\" - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "So I called out, \"Little bird, will you stop, stop, stop?\""
-   ]
-  },
-  {
    "type": "p",
    "text": "I was going to the window"
   },
@@ -71,26 +39,18 @@
    "text": "to say, \"How do you do?\""
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "I was going to the window to say, \"How do you do?\" - ise apne shabdon me samjhao.",
-    "\"stop\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "I was going to the window to say, \"How do you do?\"",
-    "\"stop\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "But the little bird shook his tail"
   },
   {
    "type": "p",
    "text": "and away he flew!"
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-parrot-peacock.jpg",
+   "caption": "Tota aur mor - rangeen pakshi.",
+   "frac": 0.86
   },
   {
    "type": "qbox",

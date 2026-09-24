@@ -15,46 +15,52 @@
    "text": "Prime numbers - jo sirf 1 aur khud se baant sakte hain!"
   },
   {
-   "type": "p",
-   "text": "Prime number wo hai jiske sirf 2 gunankhand hote hain - 1 aur khud. Jaise 2, 3, 5, 7, 11, 13..."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Prime numbers - jo sirf 1 aur khud se baant sakte hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"prime\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Prime number wo hai jiske sirf 2 ________ hote hain - 1 aur khud.",
+     "a": "gunankhand"
+    },
+    {
+     "q": "Table dekhkar batao: 7 ka gunankhand kya hai?",
+     "a": "1, 7"
+    },
+    {
+     "q": "Sahi ya galat batao: HCF sabse bada saanjha gunankhand hota hai; LCM sabse chhota saanjha gune hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Prime numbers - jo sirf 1 aur khud se baant sakte hain!",
-    "Prime number wo hai jiske sirf 2 gunankhand hote hain - 1 aur khud.",
-    "\"prime\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prime number wo hai jiske sirf 2 gunankhand hote hain - 1 aur khud. Jaise 2, 3, 5, 7, 11, 13..."
   },
   {
    "type": "p",
    "text": "Composite number ke 2 se zyada gunankhand hote hain - jaise 4, 6, 8, 9, 10."
   },
   {
-   "type": "p",
-   "text": "1 na prime hai na composite. 2 sabse chhota prime aur ekmatra jode (even) prime hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Composite number ke 2 se zyada gunankhand hote hain - jaise 4, 6, 8, 9, 10. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Composite number ke 2 se zyada ________ hote hain - jaise 4, 6, 8, 9, 10.",
+     "a": "gunankhand"
+    },
+    {
+     "q": "Sahi ya galat batao: Gunankhand (factor) nikalein: 24 = 1, 2, 3, 4, 6, 8, 12, 24.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Composite number ke 2 se zyada gunankhand hote hain - jaise 4, 6, 8, 9, 10.",
-    "2 sabse chhota prime aur ekmatra jode (even) prime hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "1 na prime hai na composite. 2 sabse chhota prime aur ekmatra jode (even) prime hai."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "HCF sabse bada saanjha gunankhand hota hai; LCM sabse chhota saanjha gune hota hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Gunankhand (factor) nikalein: 24 = 1, 2, 3, 4, 6, 8, 12, 24. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gunankhand (factor)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Gunankhand (factor) nikalein: 24 = 1, 2, 3, 4, 6, 8, 12, 24.",
-    "HCF sabse bada saanjha gunankhand hota hai; LCM sabse chhota saanjha gune hota hai.",
-    "\"gunankhand (factor)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -180,6 +170,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "1 prime kyun nahi hai?",
@@ -193,6 +184,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "24 aur 36 ka HCF aur LCM nikaalo.",

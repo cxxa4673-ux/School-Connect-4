@@ -15,24 +15,28 @@
    "text": "Bade hone ka samay - sharir aur mann dono badalte hain!"
   },
   {
-   "type": "p",
-   "text": "Adolescence wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bade hone ka samay - sharir aur mann dono badalte hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"adolescence\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal.",
+     "a": "Adolescence"
+    },
+    {
+     "q": "Table dekhkar batao: Awaaz ka ladki kya hai?",
+     "a": "patli ho jaati hai"
+    },
+    {
+     "q": "Sahi ya galat batao: Is samay hormones kaam karte hain - ye sharir ke control aur growth ke rasayanik sandesh hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bade hone ka samay - sharir aur mann dono badalte hain!",
-    "Adolescence wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal.",
-    "\"adolescence\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Adolescence wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is samay lambai tezi se badhti hai, awaaz badalti hai, aur sharir naye tarike se badalna... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Is samay lambai tezi se badhti hai, awaaz badalti hai, aur sharir naye tarike se ________ shuru karta hai.",
+     "a": "badalna"
+    },
+    {
+     "q": "Sahi ya galat batao: Nasha (tambaku, guthka, alcohol) sharir ko bahut nuksan pahunchata hai - isse door raho.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Is samay lambai tezi se badhti hai, awaaz badalti hai, aur sharir naye tarike se badalna shuru karta hai.",
-    "Ladkiyon me lagbhag 10-12 saal aur ladkon me 12-14 saal ki umar me ye badlav dikhne lagte hain - par har bachche ka samay alag hota hai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Mann bhi badalta hai - mood badalna, doston ka asar, nayi cheezein seekhne ka mann. Bade se baat karna chahiye."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Is samay poshan aur safai bahut zaroori hai: santulit khana, 8 ghante neend, roz nahi-na,... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"poshan (nutrition)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Is samay poshan aur safai bahut zaroori hai: santulit khana, 8 ghante neend, roz nahi-na, aur saaf sharir.",
-    "Mann bhi badalta hai - mood badalna, doston ka asar, nayi cheezein seekhne ka mann.",
-    "\"poshan (nutrition)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -182,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Adolescence me khaana kaisa hona chahiye?",
@@ -195,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne bade hone ke 4 badlav likho aur likho tum unhe kaise sambhaalo ge.",

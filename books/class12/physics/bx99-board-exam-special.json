@@ -1,0 +1,1026 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Physics",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "tagline": "Class 12 Physics - board pattern: NCERT base, formula tables, numericals aur answer key",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "A",
+    "Bahuvikalpiya prashn (MCQ)",
+    "12",
+    "1",
+    "12"
+   ],
+   "rows": [
+    [
+     "A",
+     "Abhikathan aur kaaran",
+     "4",
+     "1",
+     "4"
+    ],
+    [
+     "B",
+     "Ati laghu uttariya",
+     "5",
+     "2",
+     "10"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Strotaadharit (case-based) prashn",
+     "2",
+     "4",
+     "8"
+    ],
+    [
+     "E",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "",
+     "Kul",
+     "33",
+     "",
+     "70"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 70 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "Kul 33 prashn, 70 ank. Khand A me 12 MCQ aur 4 assertion-reason (1 ank), Khand B me 5 prashn (2 ank), Khand C me 7 prashn (3 ank), Khand D me 2 strotaadharit prashn (4 ank) aur Khand E me 3 deergh uttariya prashn (5 ank). Andar hi vikalp (internal choice) B ke 2, C ke 1 aur E ke teenon prashnon me milta hai. Calculator ki anumati nahi hoti."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Paper par diye jane wale sthirank",
+   "text": "CBSE paper ke pehle page par ye values milti hain: c = 3 x 10^8 m/s, e = 1.6 x 10^-19 C, me = 9.1 x 10^-31 kg, mp = 1.7 x 10^-27 kg, mu0 = 4 pi x 10^-7 T m/A, h = 6.63 x 10^-34 J s, epsilon0 = 8.854 x 10^-12 C^2/N m^2, Avogadro = 6.023 x 10^23. Inhe ratne ki zaroorat nahi - paper par mil jaate hain, par kahan lagana hai woh aana chahiye."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 70. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Photon ki urja?",
+       "options": [
+        "h nu",
+        "mv",
+        "qE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hydrogen ka E1?",
+       "options": [
+        "-13.6 eV",
+        "-3.4 eV",
+        "13.6 eV"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "I_rms = ?",
+       "options": [
+        "I0/sqrt2",
+        "I0 sqrt2",
+        "I0/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "N-type me bahul?",
+       "options": [
+        "electron",
+        "hole",
+        "proton"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ohm niyam?",
+       "options": [
+        "V = IR",
+        "V = I/R",
+        "I = VR"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "V ka sutra (bindu aavesh)?",
+       "options": [
+        "kq/r",
+        "kq/r^2",
+        "qE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lauha kis prakar?",
+       "options": [
+        "ferromagnetic",
+        "diamagnetic",
+        "paramagnetic"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nucleus me proton ke saath?",
+       "options": [
+        "neutron",
+        "electron",
+        "photon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "k ka maan?",
+       "options": [
+        "9 x 10^9",
+        "6.67 x 10^-11",
+        "3.14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "c = ?",
+       "options": [
+        "3 x 10^8 m/s",
+        "3 x 10^6",
+        "9.8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Faraday ka niyam?",
+       "options": [
+        "e = -d flux/dt",
+        "V = IR",
+        "F = ma"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Darpan sutra?",
+       "options": [
+        "1/v + 1/u = 1/f",
+        "1/v - 1/u = 1/f",
+        "v = u"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prakash-vidyut prabhav (photoelectric effect) - dhaatu par roshni se electron nikalna.\nKaaran (R): Alpha kank patli sone ki foil par - zyada kank seedha, kuch bade kone par vaapas: isse pata chala ki kendra chhota, ghan aur dhanatmak hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak.\nKaaran (R): Sangalan (fusion): halke nucleus jurte hain (sooraj ki urja).",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pravartti (alternating) dhaara ka maan aur disha samay ke saath badalti hai - I = I0 sin(omega t).\nKaaran (R): Prabhavi (step-up/down) transformer: V_s/V_p = N_s/N_p = I_p/I_s; ideal me 100% kshamta, aadhunik me kuch loss (core eddy + copper).",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator).\nKaaran (R): p-type: trivalent (B, Al) - hole (electron ki khaali jagah) bahut.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Work function kya hai?",
+       "a": "Electron nikalne ke liye chahiye nyuntam urja."
+      },
+      {
+       "q": "Spectrum kya dikhata hai?",
+       "a": "Atom ke urja sthar."
+      },
+      {
+       "q": "Transformer kis liye?",
+       "a": "Voltage badhna ya ghatana."
+      },
+      {
+       "q": "Intrinsic semiconductor ka udaharan.",
+       "a": "Shuddh silicon, germanium."
+      },
+      {
+       "q": "Drift veg kya hai?",
+       "a": "Electron ka ausat veg jisse dhaara banti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Photon ki chaal kitni?",
+       "a": "c = 3 x 10^8 m/s."
+      },
+      {
+       "q": "Sthir kaksha kya hai?",
+       "a": "Jahan electron urja nahi nikalta (no radiation)."
+      },
+      {
+       "q": "AC aur DC me farak likho.",
+       "a": "Disha badalna aur nahi badalna."
+      },
+      {
+       "q": "Solar cell kya banata hai?",
+       "a": "Roshni se bijli."
+      },
+      {
+       "q": "Fuse kyun lagta hai?",
+       "a": "Adhik dhaara par pighal kar circuit tod de."
+      },
+      {
+       "q": "Capacitance ka unit likho.",
+       "a": "Farad (F)."
+      },
+      {
+       "q": "Chumbakiya dvi-dhruv moment kya hai?",
+       "a": "m = pole strength x doori."
+      }
+     ]
+    },
+    {
+     "name": "D. Strotaadharit (case-based) prashn (2 x 4 = 8 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Dual Nature of Radiation and Matter",
+       "passage": "Prakash-vidyut prabhav (photoelectric effect) - dhaatu par roshni se electron nikalna. Dehli (threshold) aavritti aur nirvachan (work function) - kam aavritti par kuch nahi hota.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: solar cell, photodiode, aur electron microscope.",
+         "a": "Upyog: solar cell, photodiode, aur electron microscope."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Photon urja ke liye kya diya gaya hai?",
+         "a": "h nu"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Atoms",
+       "passage": "Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak. Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: laser, atomic clock aur spectroscopy.",
+         "a": "Upyog: laser, atomic clock aur spectroscopy."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Lyman ke liye kya diya gaya hai?",
+         "a": "ultraviolet"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "E. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Nirvachan 2 eV hai, aavritti 1.5 x 10^15 Hz - KE(max) nikaalo.",
+       "a": "nu0 = phi/h = 4.8 x 10^14 Hz; KE = h(nu - nu0) = lagbhag 4.3 eV."
+      },
+      {
+       "q": "Bohr ke model se hydrogen ki pehli trijya nikaalo.",
+       "a": "r = 0.53 angstrom."
+      },
+      {
+       "q": "Long distance transmission me high voltage kyun?",
+       "a": "Hani I^2 R kam hoti hai."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) h nu   [1]",
+    "Q2. (a) -13.6 eV   [1]",
+    "Q3. (a) I0/sqrt2   [1]",
+    "Q4. (a) electron   [1]",
+    "Q5. (a) V = IR   [1]",
+    "Q6. (a) kq/r   [1]",
+    "Q7. (a) ferromagnetic   [1]",
+    "Q8. (a) neutron   [1]",
+    "Q9. (a) 9 x 10^9   [1]",
+    "Q10. (a) 3 x 10^8 m/s   [1]",
+    "Q11. (a) e = -d flux/dt   [1]",
+    "Q12. (a) 1/v + 1/u = 1/f   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q17. Electron nikalne ke liye chahiye nyuntam urja.   [2]",
+    "Q18. Atom ke urja sthar.   [2]",
+    "Q19. Voltage badhna ya ghatana.   [2]",
+    "Q20. Shuddh silicon, germanium.   [2]",
+    "Q21. Electron ka ausat veg jisse dhaara banti hai.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q22. c = 3 x 10^8 m/s.   [3]",
+    "Q23. Jahan electron urja nahi nikalta (no radiation).   [3]",
+    "Q24. Disha badalna aur nahi badalna.   [3]",
+    "Q25. Roshni se bijli.   [3]",
+    "Q26. Adhik dhaara par pighal kar circuit tod de.   [3]",
+    "Q27. Farad (F).   [3]",
+    "Q28. m = pole strength x doori.   [3]",
+    "",
+    "D. Strotaadharit (case-based) prashn",
+    "Q29. Aadhaar paath: Dual Nature of Radiation and Matter",
+    "    - Upyog: solar cell, photodiode, aur electron microscope.  [1]",
+    "    - h nu  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q30. Aadhaar paath: Atoms",
+    "    - Upyog: laser, atomic clock aur spectroscopy.  [1]",
+    "    - ultraviolet  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "",
+    "E. Deergh uttariya",
+    "Q31. nu0 = phi/h = 4.8 x 10^14 Hz; KE = h(nu - nu0) = lagbhag 4.3 eV.   [5]",
+    "Q32. r = 0.53 angstrom.   [5]",
+    "Q33. Hani I^2 R kam hoti hai.   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 70. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lauha kis prakar?",
+       "options": [
+        "ferromagnetic",
+        "diamagnetic",
+        "paramagnetic"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ohm niyam?",
+       "options": [
+        "V = IR",
+        "V = I/R",
+        "I = VR"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "V ka sutra (bindu aavesh)?",
+       "options": [
+        "kq/r",
+        "kq/r^2",
+        "qE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fringe chaudai?",
+       "options": [
+        "lambda D/d",
+        "lambda d/D",
+        "dD/lambda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "k ka maan?",
+       "options": [
+        "9 x 10^9",
+        "6.67 x 10^-11",
+        "3.14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hydrogen ka E1?",
+       "options": [
+        "-13.6 eV",
+        "-3.4 eV",
+        "13.6 eV"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Faraday ka niyam?",
+       "options": [
+        "e = -d flux/dt",
+        "V = IR",
+        "F = ma"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Darpan sutra?",
+       "options": [
+        "1/v + 1/u = 1/f",
+        "1/v - 1/u = 1/f",
+        "v = u"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "B ka sutra lamba taar?",
+       "options": [
+        "mu0 I/2pi r",
+        "mu0 nI",
+        "BIL"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "N-type me bahul?",
+       "options": [
+        "electron",
+        "hole",
+        "proton"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "c = ?",
+       "options": [
+        "3 x 10^8 m/s",
+        "3 x 10^6",
+        "9.8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Photon ki urja?",
+       "options": [
+        "h nu",
+        "mv",
+        "qE"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Har chumbak me uttar-dakshin dhruv; chumbakiya dvitiya m = q_m x 2l; B ki rekhaayein bahar N se S ki or, andar S se N.\nKaaran (R): dA = 0 - chumbakiya ekdhruvi (monopole) nahi hote, isliye B ki rekhaayein band hoti hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta.\nKaaran (R): Santan stithi: P/Q = R/S; isi se unknown pratirodh naapa jata hai; metre bridge iska vyavhaarik roop hai - zero point se R nikala jata hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi.\nKaaran (R): Shreni me q samaan, C_eq ka ulta joda; samantar me V samaan, C jodte hain - urja U = (1/2)CV^2 = (1/2)Q^2/C.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant.\nKaaran (R): Upyog: CD/DVD, anti-reflective coating aur holography.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Chumbakiya dvi-dhruv moment kya hai?",
+       "a": "m = pole strength x doori."
+      },
+      {
+       "q": "Drift veg kya hai?",
+       "a": "Electron ka ausat veg jisse dhaara banti hai."
+      },
+      {
+       "q": "Capacitance ka unit likho.",
+       "a": "Farad (F)."
+      },
+      {
+       "q": "Sagat srot kya hai?",
+       "a": "Ek hi aavritti aur sthir kalaantar wale srot."
+      },
+      {
+       "q": "Aavesh ke gun likho.",
+       "a": "Sanrakshan, addition, quantization."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Diamagnetic padarth ka udaharan.",
+       "a": "Bismuth, taamba."
+      },
+      {
+       "q": "Fuse kyun lagta hai?",
+       "a": "Adhik dhaara par pighal kar circuit tod de."
+      },
+      {
+       "q": "Vibhav ka matlab likho.",
+       "a": "Ek unit dhanatmak aavesh ko lekar aane me kaam."
+      },
+      {
+       "q": "Vivartan ka udaharan.",
+       "a": "CD par rang, kinare par jhalak."
+      },
+      {
+       "q": "E aur V me sambandh likho.",
+       "a": "E = -dV/dr."
+      },
+      {
+       "q": "Spectrum kya dikhata hai?",
+       "a": "Atom ke urja sthar."
+      },
+      {
+       "q": "Flux ka matlab likho.",
+       "a": "Kshetra rekhaon ki sankhya jo kshetrafal se guzarti hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Strotaadharit (case-based) prashn (2 x 4 = 8 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Magnetism and Matter",
+       "passage": "Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet aakarshit. Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar magnet).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Chumbakiya padarth ke upyog: transformer core, hard disk, MRI, aur kompas.",
+         "a": "Chumbakiya padarth ke upyog: transformer core, hard disk, MRI, aur kompas."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Diamagnetic ke liye kya diya gaya hai?",
+         "a": "kamzor pratikarshan"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Current Electricity",
+       "passage": "Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta. Ohm ka niyam: V = IR (sthir taap par); R = rho L / A.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Taap prabhav (heating effect) aur upyog: heater, bulb, fuse.",
+         "a": "Taap prabhav (heating effect) aur upyog: heater, bulb, fuse."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ohm niyam ke liye kya diya gaya hai?",
+         "a": "V = I R"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "E. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Hysteresis chakra ka mahatva likho.",
+       "a": "Kam kshetra-hani wala padarth transformer ke liye chuno."
+      },
+      {
+       "q": "Wheatstone seet ka santulan ka niyam likho aur ek udaharan do.",
+       "a": "P/Q = R/S."
+      },
+      {
+       "q": "4 microF aur 6 microF shreni me ho to saman C nikaalo.",
+       "a": "1/C = 1/4 + 1/6 -> C = 2.4 microF."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) ferromagnetic   [1]",
+    "Q2. (a) V = IR   [1]",
+    "Q3. (a) kq/r   [1]",
+    "Q4. (a) lambda D/d   [1]",
+    "Q5. (a) 9 x 10^9   [1]",
+    "Q6. (a) -13.6 eV   [1]",
+    "Q7. (a) e = -d flux/dt   [1]",
+    "Q8. (a) 1/v + 1/u = 1/f   [1]",
+    "Q9. (a) mu0 I/2pi r   [1]",
+    "Q10. (a) electron   [1]",
+    "Q11. (a) 3 x 10^8 m/s   [1]",
+    "Q12. (a) h nu   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q17. m = pole strength x doori.   [2]",
+    "Q18. Electron ka ausat veg jisse dhaara banti hai.   [2]",
+    "Q19. Farad (F).   [2]",
+    "Q20. Ek hi aavritti aur sthir kalaantar wale srot.   [2]",
+    "Q21. Sanrakshan, addition, quantization.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q22. Bismuth, taamba.   [3]",
+    "Q23. Adhik dhaara par pighal kar circuit tod de.   [3]",
+    "Q24. Ek unit dhanatmak aavesh ko lekar aane me kaam.   [3]",
+    "Q25. CD par rang, kinare par jhalak.   [3]",
+    "Q26. E = -dV/dr.   [3]",
+    "Q27. Atom ke urja sthar.   [3]",
+    "Q28. Kshetra rekhaon ki sankhya jo kshetrafal se guzarti hai.   [3]",
+    "",
+    "D. Strotaadharit (case-based) prashn",
+    "Q29. Aadhaar paath: Magnetism and Matter",
+    "    - Chumbakiya padarth ke upyog: transformer core, hard disk, MRI, aur kompas.  [1]",
+    "    - kamzor pratikarshan  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q30. Aadhaar paath: Current Electricity",
+    "    - Taap prabhav (heating effect) aur upyog: heater, bulb, fuse.  [1]",
+    "    - V = I R  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "",
+    "E. Deergh uttariya",
+    "Q31. Kam kshetra-hani wala padarth transformer ke liye chuno.   [5]",
+    "Q32. P/Q = R/S.   [5]",
+    "Q33. 1/C = 1/4 + 1/6 -> C = 2.4 microF.   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Electric Charges and Fields"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Electric Charges and Fields - board pattern: concept + formula + numerical.",
+    "Do prakar ke aavesh (charges): dhanatmak aur rinatmak; samnaam (like) pratikarshit, vipreet aakarshit.",
+    "Coulomb ka niyam: F = k q1 q2 / r^2; k = 9 x 10^9 N m^2/C^2.",
+    "Yaad rakho: electric charges and fields"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Electrostatic Potential and Capacitance"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Electrostatic Potential and Capacitance - board pattern: concept + formula + numerical.",
+    "Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi.",
+    "Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1).",
+    "Yaad rakho: electrostatic potential and capacitance"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Current Electricity"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Current Electricity - board pattern: concept + formula + numerical.",
+    "Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta.",
+    "Ohm ka niyam: V = IR (sthir taap par); R = rho L / A.",
+    "Yaad rakho: current electricity"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Moving Charges and Magnetism"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Moving Charges and Magnetism - board pattern: concept + formula + numerical.",
+    "Chumbakiya kshetra B; dhaara lekar chalne wale taar ke aas-paas chumbakiya kshetra banta hai.",
+    "Biot-Savart ka niyam: dB = (mu0/4pi) I dl sin theta / r^2.",
+    "Yaad rakho: moving charges and magnetism"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Magnetism and Matter"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Magnetism and Matter - board pattern: concept + formula + numerical.",
+    "Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet aakarshit.",
+    "Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar magnet).",
+    "Yaad rakho: magnetism and matter"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Electromagnetic Induction"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Electromagnetic Induction - board pattern: concept + formula + numerical.",
+    "Vidyut-chumbakiya preran (induction): badalte chumbakiya flux se EMF paida hota hai.",
+    "Faraday ke niyam: e = -d(flux)/dt; Lenz ka niyam rit (opposing) disha batata hai.",
+    "Yaad rakho: electromagnetic induction"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Alternating Current"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Alternating Current - board pattern: concept + formula + numerical.",
+    "Pravartti (alternating) dhaara ka maan aur disha samay ke saath badalti hai - I = I0 sin(omega t).",
+    "Rms maan: I_rms = I0 / sqrt2; V_rms = V0 / sqrt2.",
+    "Yaad rakho: alternating current"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Electromagnetic Waves"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Electromagnetic Waves - board pattern: concept + formula + numerical.",
+    "Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat.",
+    "Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya.",
+    "Yaad rakho: electromagnetic waves"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Ray Optics and Optical Instruments"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ray Optics and Optical Instruments - board pattern: concept + formula + numerical.",
+    "Prakash (light) ka paravartan (reflection) - darpan ke niyam: i = r.",
+    "Gol darpan: avatal (concave) aur uttal (convex); f = R/2.",
+    "Yaad rakho: ray optics and optical instruments"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Wave Optics"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Wave Optics - board pattern: concept + formula + numerical.",
+    "Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant.",
+    "Vyatikaran (interference) - tarang milne se chamak aur andhera; sagat (coherent) srot chahiye.",
+    "Yaad rakho: wave optics"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Dual Nature of Radiation and Matter"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Dual Nature of Radiation and Matter - board pattern: concept + formula + numerical.",
+    "Prakash-vidyut prabhav (photoelectric effect) - dhaatu par roshni se electron nikalna.",
+    "Dehli (threshold) aavritti aur nirvachan (work function) - kam aavritti par kuch nahi hota.",
+    "Yaad rakho: dual nature of radiation and matter"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Atoms"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Atoms - board pattern: concept + formula + numerical.",
+    "Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak.",
+    "Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum.",
+    "Yaad rakho: atoms"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Nuclei"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Nuclei - board pattern: concept + formula + numerical.",
+    "Kendra (nucleus) = proton + neutron; tvaran kramank (atomic number) Z aur dravya sankhya (mass) A.",
+    "Kendra ki trijya R = R0 A^(1/3); R0 = 1.2 x 10^-15 m.",
+    "Yaad rakho: nuclei"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Semiconductor Electronics"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Semiconductor Electronics - board pattern: concept + formula + numerical.",
+    "Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator).",
+    "Intrinsic (shuddh) semiconductor: Si, Ge - khaali (holes) aur electron dono.",
+    "Yaad rakho: semiconductor electronics"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

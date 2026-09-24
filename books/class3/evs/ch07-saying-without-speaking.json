@@ -19,22 +19,6 @@
    "text": "Jab hum haste hain, gussa karte hain ya dar jaate hain, humara chehra bolta hai. Isse \"bina bole kehna\" kehte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
-   "items": [
-    "Bina bol kar bhi baat hoti hai - chehre se, haath se, aankhon se! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chehra (face)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bina bol kar bhi baat hoti hai - chehre se, haath se, aankhon se!",
-    "Jab hum haste hain, gussa karte hain ya dar jaate hain, humara chehra bolta hai.",
-    "\"chehra (face)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kuch log haath se ishaare karte hain (sign language) aur kuch aankhon se bhi baat kar lete hain."
   },
@@ -73,20 +57,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "Kuch log haath se ishaare karte hain (sign language) aur kuch aankhon se bhi baat kar... - ise apne shabdon me samjhao.",
-    "\"Aankhon me paani\" kya hota hai?"
-   ],
-   "answers": [
-    "Kuch log haath se ishaare karte hain (sign language) aur kuch aankhon se bhi baat kar lete hain.",
-    "udaasi ya dukh"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Kabhi tum bina bole kaise batate ho ki tum khush ho?",
@@ -99,20 +69,6 @@
    "kind": "activity",
    "title": "Mime khel",
    "text": "Bina bol kar class ko dikhao: khush, dukhi, thaka, bhookha. Dost pehchanein. Har baar 10 second."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Bina bol kar class ko dikhao: khush, dukhi, thaka, bhookha. - ise apne shabdon me samjhao.",
-    "\"bhav (expression)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bina bol kar class ko dikhao: khush, dukhi, thaka, bhookha.",
-    "\"bhav (expression)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -163,6 +119,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do ishaare batao jo tum roz karte ho.",
@@ -176,6 +133,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek aisi ghatna likho jab tumne kisi ke chehre se uski baat samajh li.",

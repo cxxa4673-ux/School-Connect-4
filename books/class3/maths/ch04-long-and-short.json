@@ -19,22 +19,6 @@
    "text": "Chhote naap ke liye centimetre (cm), bade ke liye metre (m) aur kilometre (km) use hota hai. 1 m = 100 cm, 1 km = 1000 m."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
-   "items": [
-    "Ek metre ka faata uthao - kamre se darwaze tak, sab naapo! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lambai (length)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek metre ka faata uthao - kamre se darwaze tak, sab naapo!",
-    "Chhote naap ke liye centimetre (cm), bade ke liye metre (m) aur kilometre (km) use hota hai.",
-    "\"lambai (length)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Cheez",
@@ -70,18 +54,6 @@
     "Tumhari height kitni hai? Poochho aur likho.",
     "1 metre me kitne cm hote hain?",
     "Sabse lamba naap kaun sa hai - km ya cm?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "\"Darwaza\" kya hota hai?"
-   ],
-   "answers": [
-    "2 m"
    ]
   },
   {
@@ -140,6 +112,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein batao jo 1 metre se lambi hain.",
@@ -153,6 +126,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek rassi 3 metre ki hai. Iski lambai cm me likho.",
@@ -162,6 +136,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar se school ki doori ka andaaza km me lagao.",
@@ -169,22 +144,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Kagaz ki patti par 30 cm ka faata banao (scale se nishaan lagao). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"metre\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kagaz ki patti par 30 cm ka faata banao (scale se nishaan lagao).",
-    "Isse apni kitaab, pen aur mez ki lambai naapo.",
-    "\"metre\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

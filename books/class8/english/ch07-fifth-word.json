@@ -15,22 +15,24 @@
    "text": "Unit 3 - Mystery and Magic"
   },
   {
-   "type": "p",
-   "text": "Ek chhoti si gaon me ek bada rahasya tha - ek purane kuven ke paas ek pathar par likhe the sirf chaar shabd."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 3 - Mystery and Magic Ek chhoti si gaon me ek bada rahasya tha - ek purane kuven ke... - ise apne shabdon me samjhao.",
-    "\"mystery\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ek chhoti si gaon me ek bada ________ tha - ek purane kuven ke paas ek pathar par likhe the sirf chaar shabd.",
+     "a": "rahasya"
+    },
+    {
+     "q": "Sahi ya galat batao: Rahasya ka jawaab: gyaan bantta hai, tabhi badhta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 3 - Mystery and Magic Ek chhoti si gaon me ek bada rahasya tha - ek purane kuven ke paas ek pathar par likhe the sirf chaar shabd.",
-    "\"mystery\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek chhoti si gaon me ek bada rahasya tha - ek purane kuven ke paas ek pathar par likhe the sirf chaar shabd."
   },
   {
    "type": "p",
@@ -43,14 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Gaon ke bachche \"char shabd (four words)\" ko padh kar wapas aa gaye - \"Paani lo, mut... - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: ________ ne socha, khoda, khoja - aur paanchva shabd mila, patthar ke neeche, mitthi me dabba: \"Aage badho (pass it on)\".",
+     "a": "Bachchon"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachchon ne gaon me ek jagriti abhiyaan chalaya - safai, paani, shiksha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Gaon ke bachche \"char shabd (four words)\" ko padh kar wapas aa gaye - \"Paani lo, mut karo, safai rakho, dhanyavaad.\" Lekin unke ek buzurg ne kaha - \"Yeh chhota pathar nahi, ek message hai - paanchwa..."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -59,22 +65,6 @@
   {
    "type": "p",
    "text": "Matlab - jo achhi baat mili, use aage badhao. Baat karne se hi paanchwa shabd jeevit rehta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Bachchon ne socha, khoda, khoja - aur paanchva shabd mila, patthar ke neeche, mitthi me... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"message\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bachchon ne socha, khoda, khoja - aur paanchva shabd mila, patthar ke neeche, mitthi me dabba: \"Aage badho (pass it on)\".",
-    "Matlab - jo achhi baat mili, use aage badhao.",
-    "\"message\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -177,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Mystery\" ka matlab likho.",
@@ -190,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Rahasya kahani ke 5 tadbhav (elements) likho.",

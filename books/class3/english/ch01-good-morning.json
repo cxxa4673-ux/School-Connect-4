@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Subah ki pehli kiran ke saath \"Good morning\" kehna kitna achha lagta hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"morning\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Good ________, sky, so blue and high,",
+     "a": "morning"
+    },
+    {
+     "q": "Sahi ya galat batao: can make a heavy day feel light.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Subah ki pehli kiran ke saath \"Good morning\" kehna kitna achha lagta hai!",
-    "Good morning, sky, so blue and high,",
-    "\"morning\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +43,28 @@
    "text": "Good morning, trees with leaves so green,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "good morning, sun, that climbs the sky. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "good morning, sun, that climbs the sky.",
-    "Good morning, trees with leaves so green,"
-   ]
-  },
-  {
    "type": "p",
    "text": "good morning, birds, the sweetest seen."
   },
   {
-   "type": "p",
-   "text": "Good morning, mother, father too,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "good morning, birds, the sweetest seen. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sun\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: good ________, sun, that climbs the sky.",
+     "a": "morning"
+    },
+    {
+     "q": "Sahi ya galat batao: A morning wish, so small and bright,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "good morning, birds, the sweetest seen.",
-    "Good morning, mother, father too,",
-    "\"sun\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Good morning, mother, father too,"
   },
   {
    "type": "p",
@@ -170,6 +156,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Who does the child wish after mother and father?",
@@ -183,6 +170,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write four lines of your own morning greeting.",

@@ -15,24 +15,37 @@
    "text": "Biological Classification - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Biological Classification - NCERT base, apni writing, board pattern me. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"biological classification\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar: ________ aur eubacteria.",
+     "a": "archaebacteria"
+    },
+    {
+     "q": "Table dekhkar batao: Monera ka khaas kya hai?",
+     "a": "prokaryote"
+    },
+    {
+     "q": "Sahi ya galat batao: Jagat Plantae aur Animalia ka parichay.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Biological Classification - NCERT base, apni writing, board pattern me.",
-    "Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia.",
-    "\"biological classification\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +56,28 @@
    "text": "Protista: ek-koshiki (unicellular) yukaryot - amoeba, paramecium, euglena."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar: archaebacteria aur... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar: archaebacteria aur eubacteria.",
-    "Protista: ek-koshiki (unicellular) yukaryot - amoeba, paramecium, euglena."
-   ]
-  },
-  {
    "type": "p",
    "text": "Fungi: saprophyte ya parasite; dhaage (hyphae) se bane - ascomycetes, basidiomycetes, deuteromycetes."
   },
   {
-   "type": "p",
-   "text": "Lichens (fungi + algae ka sahabhar) aur mycorrhiza (fungi + root)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Fungi: saprophyte ya parasite; dhaage (hyphae) se bane - ascomycetes, basidiomycetes,... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"biological classification\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Lichens (fungi + algae ka sahabhar) aur ________ (fungi + root).",
+     "a": "mycorrhiza"
+    },
+    {
+     "q": "Sahi ya galat batao: Viroids (sirf RNA) aur prions (protein) - rog ke kaaran.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Fungi: saprophyte ya parasite; dhaage (hyphae) se bane - ascomycetes, basidiomycetes, deuteromycetes.",
-    "Lichens (fungi + algae ka sahabhar) aur mycorrhiza (fungi + root).",
-    "\"biological classification\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Lichens (fungi + algae ka sahabhar) aur mycorrhiza (fungi + root)."
   },
   {
    "type": "p",
@@ -148,30 +147,94 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: 5 jagat aur virus/viroid/prion ka farak - dono likho."
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rajya Monera aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Archaebacteria (kathor jagah, methanogen), cyanobacteria (photosynthesis), aur bacteria ke aakaar: coccus, bacillus, spirillum.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Bacteria ki sanrachna aur poshan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bacteria me nuclear jhilli (membrane) nahi hoti; nutrition: swayamposhi (autotroph), parjiviya, aur saprophyte - kai decomposition me madad karte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Bacteria ka jeevan-chakra aur upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dvibhajan, aplilnga (spore) - curd, idli, antibiotics (streptomycin), nitrogen fixation (Rhizobium) me upyog.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rajya Protista: algae aur protozoa",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chrysophytes, dinoflagellates, euglenoids; protozoa (amoeba, paramoecium, plasmodium - malaria ka karan).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rajya Fungi aur uske varg",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Phycomycetes (bread mould), Ascomycetes (yeast, Penicillium), Basidiomycetes (mushroom), Deuteromycetes (fungi imperfecti).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Fungi ka poshan aur sahabhagita (symbiosis)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Saprophyte, parjiviya; lichen (fungi + algae) aur mycorrhiza (fungi + plant root) - sahabhagita ke udaharan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Virus, viroids aur prions",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Virus: nukleoproteinf (DNA/RNA + protein coat) - TMV, HIV; viroids: keval RNA (potato spindle tuber); prions: sankramanit protein (mad cow).",
+   "tag": "vistaar"
   },
   {
    "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: biological classification.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
-    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
-   ]
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Rajya Monera aur uske prakar, Bacteria ki sanrachna aur poshan, Bacteria ka jeevan-chakra aur upyog, Rajya Protista: algae aur protozoa, Rajya Fungi aur uske varg, Fungi ka poshan aur sahabhagita (symbiosis) - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Bacteria kis jagat me?",
@@ -180,8 +243,7 @@
         "Protista",
         "Fungi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Lichen me kaun-kaun?",
@@ -190,8 +252,7 @@
         "fungi + root",
         "algae + plant"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Virus me kya hota hai?",
@@ -200,8 +261,7 @@
         "nucleus",
         "cytoplasm"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kapasi (mushroom) kis me?",
@@ -210,8 +270,7 @@
         "Protista",
         "Monera"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Viroids me sirf?",
@@ -220,211 +279,127 @@
         "DNA",
         "protein"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Biological Classification - NCERT base, apni writing, board pattern me\nKathan II: Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Virus: jeev aur nirjeev ke beech - keval protein coat aur nucleic acid; HIV, TMV.\nKaaran (R): Viroids (sirf RNA) aur prions (protein) - rog ke kaaran.",
+       "a": "a - Paath kehta hai: Viroids (sirf RNA) aur prions (protein) - rog ke kaaran.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia.\nKaaran (R): Chrysophytes, dinoflagellates, euglenoids; protozoa (amoeba, paramoecium, plasmodium - malaria ka karan).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar: archaebacteria aur eubacteria.\nKaaran (R): Protista: ek-koshiki (unicellular) yukaryot - amoeba, paramecium, euglena.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Prokaryote aur eukaryote me farak likho.",
-       "a": "Nucleus ki maujoodgi.",
-       "marks": 2
+       "a": "Nucleus ki maujoodgi."
       },
       {
        "q": "Mycorrhiza ka fayda likho.",
-       "a": "Podhe ko khanij aur paani.",
-       "marks": 2
+       "a": "Podhe ko khanij aur paani."
       },
       {
        "q": "Prions kya hain?",
-       "a": "Sanakrmak protein - rog ke kaaran.",
-       "marks": 2
+       "a": "Sanakrmak protein - rog ke kaaran."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Monera\" aur \"Protista\" me do farak likho.",
-       "a": "Monera - prokaryote; Protista - unicellular eukaryote",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Biological Classification - NCERT base, apni writing, board pattern me",
-       "a": "Biological Classification - NCERT base, apni writing, board pattern me",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia",
-       "a": "Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar:...",
-       "a": "Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar: archaebacteria aur eubacteria",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Case-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Biological Classification - NCERT base, apni writing, board pattern me Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia. Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar: archaebacteria aur eubacteria",
-       "sub": [
-        {
-         "q": "Passage ke anusaar biological classification ke baare me likha hai - do line me batao.",
-         "a": "Biological Classification - NCERT base, apni writing, board pattern me",
-         "marks": 1
-        },
-        {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia",
-         "marks": 1
-        },
-        {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar: archaebacteria aur eubacteria",
-         "marks": 2
-        }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
-    },
-    {
-     "name": "E. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Paanch jagat ka vargikaran Whittaker ne kyun kiya - 6 line likho.",
-       "a": "Koshika prakar, poshan (nutrition) aur shareer ke aadhar par.",
-       "marks": 5
+       "a": "Koshika prakar, poshan (nutrition) aur shareer ke aadhar par."
       },
       {
        "q": "Fungi ke 3 varga likho aur ek-ek example do.",
-       "a": "Ascomycetes (yeast), Basidiomycetes (mushroom), Deuteromycetes (alternaria).",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Ascomycetes (yeast), Basidiomycetes (mushroom), Deuteromycetes (alternaria)."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Biological Classification",
+       "passage": "Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia. Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar: archaebacteria aur eubacteria.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Jagat Plantae aur Animalia ka parichay.",
+         "a": "Jagat Plantae aur Animalia ka parichay."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Monera ke liye kya diya gaya hai?",
+         "a": "prokaryote"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Rog failaane wale 3 suchkramu (microbes) ke naam likho.",
+       "a": "Virus (COVID/Flu), bacteria (TB), fungi (ringworm)."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: 5 jagat aur virus/viroid/prion ka farak - dono likho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Bacteria kis jagat me?",
-    "options": [
-     "Monera",
-     "Protista",
-     "Fungi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Lichen me kaun-kaun?",
-    "options": [
-     "fungi + algae",
-     "fungi + root",
-     "algae + plant"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Virus me kya hota hai?",
-    "options": [
-     "protein coat + nucleic acid",
-     "nucleus",
-     "cytoplasm"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kapasi (mushroom) kis me?",
-    "options": [
-     "Fungi",
-     "Protista",
-     "Monera"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Viroids me sirf?",
-    "options": [
-     "RNA",
-     "DNA",
-     "protein"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Prokaryote aur eukaryote me farak likho.",
-    "a": "Nucleus ki maujoodgi."
-   },
-   {
-    "q": "Mycorrhiza ka fayda likho.",
-    "a": "Podhe ko khanij aur paani."
-   },
-   {
-    "q": "Prions kya hain?",
-    "a": "Sanakrmak protein - rog ke kaaran."
-   }
-  ],
-  "long": [
-   {
-    "q": "Paanch jagat ka vargikaran Whittaker ne kyun kiya - 6 line likho.",
-    "a": "Koshika prakar, poshan (nutrition) aur shareer ke aadhar par."
-   },
-   {
-    "q": "Fungi ke 3 varga likho aur ek-ek example do.",
-    "a": "Ascomycetes (yeast), Basidiomycetes (mushroom), Deuteromycetes (alternaria)."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Rog failaane wale 3 suchkramu (microbes) ke naam likho.",
-    "a": "Virus (COVID/Flu), bacteria (TB), fungi (ringworm)."
-   }
-  ]
- }
+ ]
 }

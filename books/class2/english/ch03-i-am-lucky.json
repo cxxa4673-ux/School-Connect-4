@@ -21,16 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Main lucky hoon kyunki mere paas do aankhein, do kaan, do haath hain - aur ek pyaara... - ise apne shabdon me samjhao.",
-    "\"lucky\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: the sun, the moon, the tall ________ tree.",
+     "a": "green"
+    },
+    {
+     "q": "Table dekhkar batao: eyes ka to... kya hai?",
+     "a": "see"
+    },
+    {
+     "q": "Sahi ya galat batao: my home, my food, my loving family.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Main lucky hoon kyunki mere paas do aankhein, do kaan, do haath hain - aur ek pyaara parivaar!",
-    "\"lucky\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,38 +47,28 @@
    "text": "I am lucky, I can hear"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "the sun, the moon, the tall green tree. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "the sun, the moon, the tall green tree."
-   ]
-  },
-  {
    "type": "p",
    "text": "my mother’s voice so soft and clear."
   },
   {
-   "type": "p",
-   "text": "I am lucky, I can run"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "my mother’s voice so soft and clear. - ise apne shabdon me samjhao.",
-    "\"hear\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: and play with ________ in the sun.",
+     "a": "friends"
+    },
+    {
+     "q": "Sahi ya galat batao: Thank you, God, for all I have -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "my mother’s voice so soft and clear.",
-    "\"hear\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "I am lucky, I can run"
   },
   {
    "type": "p",
@@ -188,6 +184,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What can the child hear?",
@@ -201,6 +198,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three things you are lucky to have.",

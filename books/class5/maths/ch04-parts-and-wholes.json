@@ -19,42 +19,12 @@
    "text": "Jab ek cheez ko barabar hisson me baantte hain, to har hissa ek bhinn (fraction) kahlata hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
-   "items": [
-    "Ek roti 4 hisson me - tumhe kitna hissa mila? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bhinn (fraction)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek roti 4 hisson me - tumhe kitna hissa mila?",
-    "Jab ek cheez ko barabar hisson me baantte hain, to har hissa ek bhinn (fraction) kahlata hai.",
-    "\"bhinn (fraction)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Ek roti ke 4 barabar hisse - har hissa 1/4. Do hisse liye to 2/4 = 1/2."
   },
   {
    "type": "p",
    "text": "Bhinn ke oopar wala number ansh (numerator) aur neeche wala har (denominator) kehlata hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Ek roti ke 4 barabar hisse - har hissa 1/4. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ek roti ke 4 barabar hisse - har hissa 1/4.",
-    "Bhinn ke oopar wala number ansh (numerator) aur neeche wala har (denominator) kehlata hai."
-   ]
   },
   {
    "type": "table",
@@ -90,20 +60,6 @@
    "shape": "apple",
    "count": 4,
    "caption": "Ek seb ke 4 barabar tukde - har tukda 1/4 hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "\"3/4\" kya hota hai?",
-    "\"har (denominator)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "teen chauthai",
-    "\"har (denominator)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "qbox",
@@ -169,6 +125,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek chapati ke 6 barabar hisse - ek hissa kitna?",
@@ -182,6 +139,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek cake 8 hisson me baanta. Tumne 3 hisse khaye - kitna hissa khaya?",

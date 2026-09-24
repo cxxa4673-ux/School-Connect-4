@@ -15,28 +15,44 @@
    "text": "Meri Maa (Aatmkatha) - aatmkatha | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ apni maa ke sneha ka varnan karte hain.",
+     "a": "Lekhak"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: mamta aur kritagyata (gratitude).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Lekhak apni maa ke sneha ka varnan karte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Meri Maa (Aatmkatha) - aatmkatha | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"maa\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Meri Maa (Aatmkatha) - aatmkatha | bhav-arth, shabd aur abhyas.",
-    "Lekhak apni maa ke sneha ka varnan karte hain.",
-    "\"maa\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Maa ka tyag aur parishram."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ki bhasha - pratham purush me.",
+     "a": "Aatmkatha"
+    },
+    {
+     "q": "Sahi ya galat batao: Maa ke sapne aur bachche ki zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -47,40 +63,12 @@
    "text": "Aatmkatha ki bhasha - pratham purush me."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Aatmkatha ki bhasha - pratham purush me. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Aatmkatha ki bhasha - pratham purush me."
-   ]
-  },
-  {
    "type": "p",
    "text": "Maa ke sapne aur bachche ki zimmedari."
   },
   {
    "type": "p",
    "text": "Vishay: mamta aur kritagyata (gratitude)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Maa ke sapne aur bachche ki zimmedari. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tyag\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Maa ke sapne aur bachche ki zimmedari.",
-    "Vishay: mamta aur kritagyata (gratitude).",
-    "\"tyag\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -162,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sneha ka matlab likho.",
@@ -175,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni maa ke bare me 6 line likho.",
@@ -188,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Maa ko ek chitthi likho (5 line).",

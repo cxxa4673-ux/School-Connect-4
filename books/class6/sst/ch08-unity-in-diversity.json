@@ -11,6 +11,26 @@
  "chapterTitle": "Unity in Diversity, or 'Many in the One'",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat me 22 se zyada ________ aur sainkdon boliyan hain.",
+     "a": "bhashayein"
+    },
+    {
+     "q": "Table dekhkar batao: Bhasha ka alag-alag udaharan kya hai?",
+     "a": "Hindi, Tamil, Bangla, Marathi"
+    },
+    {
+     "q": "Sahi ya galat batao: Tyohaaron me sab milkar shaamil hote hain - Diwali, Eid, Christmas, Onam, Bihu, Pongal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Alag-alag bhasha, khana, kapde aur tyohaar - par ek rashtra!"
   },
@@ -21,18 +41,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Alag-alag bhasha, khana, kapde aur tyohaar - par ek rashtra! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"vividhta (diversity)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Har rajya ka khana, kapda aur ________ alag hai.",
+     "a": "tyohaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Ekta ke prateek: tiranga, rashtragaan, samvidhaan, chunav aur mela-bazaar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Alag-alag bhasha, khana, kapde aur tyohaar - par ek rashtra!",
-    "Bharat me 22 se zyada bhashayein aur sainkdon boliyan hain.",
-    "\"vividhta (diversity)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Ekta ke prateek: tiranga, rashtragaan, samvidhaan, chunav aur mela-bazaar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Phir bhi sab ek desh ke nagrik hain - yahi \"vividhta me ekta\" hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Phir bhi sab ek desh ke nagrik hain - yahi \"vividhta me ekta\" hai.",
-    "Ekta ke prateek: tiranga, rashtragaan, samvidhaan, chunav aur mela-bazaar."
-   ]
   },
   {
    "type": "p",
@@ -87,22 +93,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Tyohaaron me sab milkar shaamil hote hain - Diwali, Eid, Christmas, Onam, Bihu, Pongal. - ise apne shabdon me samjhao.",
-    "\"Tyohaar\" kya hota hai?",
-    "\"samvidhaan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Tyohaaron me sab milkar shaamil hote hain - Diwali, Eid, Christmas, Onam, Bihu, Pongal.",
-    "Diwali, Onam, Bihu, Pongal",
-    "\"samvidhaan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -169,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Vividhta me ekta ka matlab kya?",
@@ -182,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kisi doosre rajya ke tyohaar ke baare me 4 line likho.",

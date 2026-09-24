@@ -19,20 +19,6 @@
    "text": "If at first you do not win,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "Girne se bura kuch nahi - na uthna hi sabse bura hai! - ise apne shabdon me samjhao.",
-    "\"perseverance\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Girne se bura kuch nahi - na uthna hi sabse bura hai!",
-    "\"perseverance\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "take a breath and try again."
   },
@@ -45,38 +31,12 @@
    "text": "every stumble not a fall."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Every fall is not a wall, every stumble not a fall. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Every fall is not a wall, every stumble not a fall."
-   ]
-  },
-  {
    "type": "p",
    "text": "Little steps will take you far,"
   },
   {
    "type": "p",
    "text": "keep on trying - that is how you are."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Little steps will take you far, keep on trying - that is how you are. - ise apne shabdon me samjhao.",
-    "\"goal\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Little steps will take you far, keep on trying - that is how you are.",
-    "\"goal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "bullets",
@@ -151,6 +111,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What should we do if we do not win at first?",
@@ -164,6 +125,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines about a time you tried again and improved.",

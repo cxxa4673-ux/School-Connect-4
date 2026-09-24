@@ -19,22 +19,6 @@
    "text": "Paani bahut zaroori hai par bahut kam milta hai. Hum aise tarike apna sakte hain jinse paani bache - baalti se nahana, tap band rakhna, barsaat ka paani jama karna."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.1",
-   "items": [
-    "Boond-boond se sagar banta hai - aur boond-boond bachane se desh! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"paani (water)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Boond-boond se sagar banta hai - aur boond-boond bachane se desh!",
-    "Paani bahut zaroori hai par bahut kam milta hai.",
-    "\"paani (water)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Galat tarika",
@@ -70,18 +54,6 @@
     "Paani bachane ke 4 tarike batao.",
     "Baarish ka paani kaise jama karte hain?",
     "Paani kam ho jaye to kya hoga?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.2",
-   "items": [
-    "\"Booring (boring) ke paani se nahana\" kya hota hai?"
-   ],
-   "answers": [
-    "Baalti se naana"
    ]
   },
   {
@@ -139,6 +111,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Paani bachane ka ek tarika likho.",
@@ -152,6 +125,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar tumhare school me paani kam ho jaye to kya karoge? 3 line likho.",
@@ -159,20 +133,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.3",
-   "items": [
-    "Ek din tap band rakho aur note karo ki kitne litre paani bacha. - ise apne shabdon me samjhao.",
-    "\"barsaat (rain)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek din tap band rakho aur note karo ki kitne litre paani bacha.",
-    "\"barsaat (rain)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

@@ -11,28 +11,40 @@
  "chapterTitle": "Here Comes a Letter",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (letter) likhne ke baad postbox me daali jaati hai.",
+     "a": "Chitthi"
+    },
+    {
+     "q": "Sahi ya galat batao: Wahan postman use ghar tak pahunchata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Chitthi aayi! Postman ne diya - kaun-kaun se haath se guzri?"
   },
   {
-   "type": "p",
-   "text": "Chitthi (letter) likhne ke baad postbox me daali jaati hai. Post office me chhaant lagti hai, phir gaadi, train ya hawai jahaz se doosre sheher jaati hai. Wahan postman use ghar tak pahunchata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Postman ne diya - kaun-kaun se haath se guzri? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chitthi (letter)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Post office me ________ lagti hai, phir gaadi, train ya hawai jahaz se doosre sheher jaati hai.",
+     "a": "chhaant"
+    }
    ],
-   "answers": [
-    "Postman ne diya - kaun-kaun se haath se guzri?",
-    "Chitthi (letter) likhne ke baad postbox me daali jaati hai.",
-    "\"chitthi (letter)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chitthi (letter) likhne ke baad postbox me daali jaati hai. Post office me chhaant lagti hai, phir gaadi, train ya hawai jahaz se doosre sheher jaati hai. Wahan postman use ghar tak pahunchata hai."
   },
   {
    "type": "bullets",
@@ -48,18 +60,6 @@
     "Chitthi ka safar likho (4 kadam).",
     "Postman ka kya kaam hai?",
     "Aaj log chitthi ke bajaye kya bhejte hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Likho -> lifafa me daalo -> postbox -> post office -> chhaant."
-   ],
-   "answers": [
-    "Likho -> lifafa me daalo -> postbox -> post office -> chhaant"
    ]
   },
   {
@@ -118,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Chitthi ka ek kadam likho.",
@@ -131,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Chitthi ka poora safar likho.",
@@ -138,22 +140,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "Apne dost ya saparivaar ko chhota letter likho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"post office\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Apne dost ya saparivaar ko chhota letter likho.",
-    "Lifafa banao, pata likho aur class ke \"postbox\" me daalo.",
-    "\"post office\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

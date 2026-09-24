@@ -11,6 +11,26 @@
  "chapterTitle": "The Value of Work",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ghar ka kaam bina paise ke hota hai - par wo sabse ________ kaam hai.",
+     "a": "zaroori"
+    },
+    {
+     "q": "Table dekhkar batao: Safai karmachari ka kis tarah ka kya hai?",
+     "a": "shaareerik + samudayik"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachche padhai ke saath ghar ke kaam me madad karke samay aur zimmedari seekhte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kaam bada ya chhota nahi hota - har kaam samman ke yogya hai!"
   },
@@ -21,18 +41,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kaam bada ya chhota nahi hota - har kaam samman ke yogya hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"shram (labour)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Isiliye use \"________ ka kaam\" kehte hain.",
+     "a": "dekhbhal"
+    },
+    {
+     "q": "Sahi ya galat batao: Kaam ka samman (dignity of labour) ka matlab: kisi bhi kaam ko chhota na samajhna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kaam bada ya chhota nahi hota - har kaam samman ke yogya hai!",
-    "Kaam ke prakar: shaareerik (paidal, uthana-phirana), mansik (sochna, padhna), ghar ka kaam (khana, safai, dekhbhal) aur samudayik kaam (samaroh, madad).",
-    "\"shram (labour)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Kaam ka samman (dignity of labour) ka matlab: kisi bhi kaam ko chhota na samajhna."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "Ghar ka kaam bina paise ke hota hai - par wo sabse zaroori kaam hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ghar ka kaam bina paise ke hota hai - par wo sabse zaroori kaam hai.",
-    "Isiliye use \"dekhbhal ka kaam\" kehte hain."
-   ]
   },
   {
    "type": "p",
@@ -87,22 +93,6 @@
    "widths": [
     180,
     303
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Bachche padhai ke saath ghar ke kaam me madad karke samay aur zimmedari seekhte hain. - ise apne shabdon me samjhao.",
-    "\"Ghar ka kaam\" kya hota hai?",
-    "\"zimmedari (responsibility)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bachche padhai ke saath ghar ke kaam me madad karke samay aur zimmedari seekhte hain.",
-    "dekhbhal (bina paise)",
-    "\"zimmedari (responsibility)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -169,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kaam ke 3 prakar likho.",
@@ -182,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ghar me kisi ek vyakti ke kaam par 4 line likho - wo kya karta hai, kitna samay lagta hai, tum usse kya seekhte ho.",

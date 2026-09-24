@@ -19,22 +19,6 @@
    "text": "Mansik swasthya ka dhyan rakhna zaroori."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
-   "items": [
-    "Mental Health and Stress Management (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"stress\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mental Health and Stress Management (GK) - padho, samjho, karo.",
-    "Mansik swasthya ka dhyan rakhna zaroori.",
-    "\"stress\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Stress ke lakshan - ghabrahat, neend na aana."
   },
@@ -43,42 +27,12 @@
    "text": "Gehri saans (deep breathing) se shaanti."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "Stress ke lakshan - ghabrahat, neend na aana. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Stress ke lakshan - ghabrahat, neend na aana.",
-    "Gehri saans (deep breathing) se shaanti."
-   ]
-  },
-  {
    "type": "p",
    "text": "Baat karo - dost, parivar ya teacher se."
   },
   {
    "type": "p",
    "text": "Vyayam, dhyan aur acchi neend - teen hathiyar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Baat karo - dost, parivar ya teacher se. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dhyan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Baat karo - dost, parivar ya teacher se.",
-    "Vyayam, dhyan aur acchi neend - teen hathiyar.",
-    "\"dhyan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Mental Health and Stress Management ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Mental Health and Stress Management par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

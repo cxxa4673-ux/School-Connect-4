@@ -27,18 +27,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Doodh wale ki gaay school ke gate par ruk gayi - ab kaun nikalega? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"milkman\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Mohan the ________ had a big cow called Lakshmi.",
+     "a": "milkman"
+    },
+    {
+     "q": "Sahi ya galat batao: Mohan thanked the children and said sorry for the trouble.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Doodh wale ki gaay school ke gate par ruk gayi - ab kaun nikalega?",
-    "Mohan the milkman had a big cow called Lakshmi.",
-    "\"milkman\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -49,42 +49,28 @@
    "text": "Children shouted and waved sticks, but the cow did not move."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "One day Lakshmi walked into the school gate and stopped near the playground. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "One day Lakshmi walked into the school gate and stopped near the playground.",
-    "Children shouted and waved sticks, but the cow did not move."
-   ]
-  },
-  {
    "type": "p",
    "text": "The teacher said, \"Do not shout. Animals get scared.\""
   },
   {
-   "type": "p",
-   "text": "Rita went slowly to the cow with a green leaf and some water."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "The teacher said, \"Do not shout. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"thirsty\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ shouted and waved sticks, but the cow did not move.",
+     "a": "Children"
+    },
+    {
+     "q": "Sahi ya galat batao: \"She was only thirsty!\" said Rita.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "The teacher said, \"Do not shout.",
-    "Animals get scared.\" Rita went slowly to the cow with a green leaf and some water.",
-    "\"thirsty\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rita went slowly to the cow with a green leaf and some water."
   },
   {
    "type": "p",
@@ -162,6 +148,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the cow not move?",
@@ -175,6 +162,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines on how we should treat street animals.",

@@ -19,22 +19,6 @@
    "text": "Aag (fire), bijli aur gas se door raho."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
-   "items": [
-    "Safety Rules at Home (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aag\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Safety Rules at Home (GK) - padho, samjho, karo.",
-    "Aag (fire), bijli aur gas se door raho.",
-    "\"aag\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Tez dhaar wale saaman (knife) ko chhoona nahi."
   },
@@ -43,42 +27,12 @@
    "text": "Garam cheez (chai, tawe) ko sambhal kar."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "Tez dhaar wale saaman (knife) ko chhoona nahi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Tez dhaar wale saaman (knife) ko chhoona nahi.",
-    "Garam cheez (chai, tawe) ko sambhal kar."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kisi ajnabi (stranger) ke saath nahi jana."
   },
   {
    "type": "p",
    "text": "Bado ko batao jab kuch galat lage."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Kisi ajnabi (stranger) ke saath nahi jana. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gas\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kisi ajnabi (stranger) ke saath nahi jana.",
-    "Bado ko batao jab kuch galat lage.",
-    "\"gas\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Safety Rules at Home ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Safety Rules at Home par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

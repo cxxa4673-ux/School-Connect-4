@@ -19,20 +19,6 @@
    "text": "Sharirik shiksha - swasth sharir aur chetna ka vikas."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "Physical Education (Sharirik Shiksha) - Class 11 me kya padhta hai, board/exam me kaise... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Physical Education (Sharirik Shiksha) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai.",
-    "Sharirik shiksha - swasth sharir aur chetna ka vikas."
-   ]
-  },
-  {
    "type": "p",
    "text": "Badalte taur-tarike (changing trends) - khel aur fitness ka badhta mahatva."
   },
@@ -41,40 +27,12 @@
    "text": "Olympic khelon ka itihaas aur moto (Citius, Altius, Fortius)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Badalte taur-tarike (changing trends) - khel aur fitness ka badhta mahatva. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Badalte taur-tarike (changing trends) - khel aur fitness ka badhta mahatva.",
-    "Olympic khelon ka itihaas aur moto (Citius, Altius, Fortius)."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bharat ke rashtriya khel aur puraskar (Khel Ratna, Arjuna)."
   },
   {
    "type": "p",
    "text": "Yoga - ashtanga, aasan, pranayam aur labh."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Bharat ke rashtriya khel aur puraskar (Khel Ratna, Arjuna). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Bharat ke rashtriya khel aur puraskar (Khel Ratna, Arjuna).",
-    "Yoga - ashtanga, aasan, pranayam aur labh."
-   ]
   },
   {
    "type": "p",
@@ -144,29 +102,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Exam tip: aasan ka naam, labh aur vidhi - teenon likho."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: physical education (sharirik shiksha).",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Olympic moto?",
@@ -175,8 +116,7 @@
         "Fast High",
         "Run Jump"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Pranayam se?",
@@ -185,8 +125,7 @@
         "paisa",
         "kaam"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Aerobic vyayam?",
@@ -195,8 +134,7 @@
         "bhaar uthana",
         "sona"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Arjuna award kis liye?",
@@ -205,8 +143,7 @@
         "padhai",
         "bijli"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Bhujangasana ka labh?",
@@ -215,215 +152,131 @@
         "pachan",
         "neend"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Physical Education (Sharirik Shiksha) - Class 11 me kya padhta hai, board/exam me kaise...\nKathan II: Sharirik shiksha - swasth sharir aur chetna ka vikas",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sharirik shiksha - swasth sharir aur chetna ka vikas.\nKaaran (R): Vyayam ke prakar: aerobic, anaerobic, stretching.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Badalte taur-tarike (changing trends) - khel aur fitness ka badhta mahatva.\nKaaran (R): Aahar (diet) aur poshan - kheladi ke liye.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Olympic khelon ka itihaas aur moto (Citius, Altius, Fortius).\nKaaran (R): Bharat ke rashtriya khel aur puraskar (Khel Ratna, Arjuna).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Fitness ka matlab likho.",
-       "a": "Swasth sharir aur mann.",
-       "marks": 2
+       "a": "Swasth sharir aur mann."
       },
       {
        "q": "Vyayam se pehle warm-up kyun?",
-       "a": "Chot se bachav.",
-       "marks": 2
+       "a": "Chot se bachav."
       },
       {
        "q": "Kheladi ka aahar kaisa?",
-       "a": "Protein, carbohydrate, paani.",
-       "marks": 2
+       "a": "Protein, carbohydrate, paani."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Vajrasana\" aur \"Bhujangasana\" me do farak likho.",
-       "a": "Vajrasana - pachan; Bhujangasana - reer ki haddi",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Physical Education (Sharirik Shiksha) - Class 11 me kya padhta hai,...",
-       "a": "Physical Education (Sharirik Shiksha) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Sharirik shiksha - swasth sharir aur chetna ka vikas",
-       "a": "Sharirik shiksha - swasth sharir aur chetna ka vikas",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Badalte taur-tarike (changing trends) - khel aur fitness ka badhta...",
-       "a": "Badalte taur-tarike (changing trends) - khel aur fitness ka badhta mahatva",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Yoga ke 4 labh likho.",
-       "a": "Lachilapan, shaant, saans, ekagrata.",
-       "marks": 5
+       "a": "Lachilapan, shaant, saans, ekagrata."
       },
       {
        "q": "Olympic ke bare me 5 line likho.",
-       "a": "Praacheen Greece se aadhunik khel.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Praacheen Greece se aadhunik khel."
+      },
+      {
+       "q": "Swasth rehne ke 5 niyam likho.",
+       "a": "Vyayam, neend, paani, aahar, safai."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Physical Education (Sharirik Shiksha) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai Sharirik shiksha - swasth sharir aur chetna ka vikas. Badalte taur-tarike (changing trends) - khel aur fitness ka badhta mahatva",
-       "sub": [
+       "q": "Aadhaar paath: Physical Education (Sharirik Shiksha)",
+       "passage": "Sharirik shiksha - swasth sharir aur chetna ka vikas. Badalte taur-tarike (changing trends) - khel aur fitness ka badhta mahatva.",
+       "parts": [
         {
-         "q": "Passage ke anusaar physical education (sharirik shiksha) ke baare me likha hai - do line me batao.",
-         "a": "Physical Education (Sharirik Shiksha) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Aahar (diet) aur poshan - kheladi ke liye.",
+         "a": "Aahar (diet) aur poshan - kheladi ke liye."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Sharirik shiksha - swasth sharir aur chetna ka vikas",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: Vajrasana ke liye kya diya gaya hai?",
+         "a": "pachan"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Badalte taur-tarike (changing trends) - khel aur fitness ka badhta mahatva",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek hafte ka vyayam chart banao (10 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: aasan ka naam, labh aur vidhi - teenon likho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Olympic moto?",
-    "options": [
-     "Citius Altius Fortius",
-     "Fast High",
-     "Run Jump"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Pranayam se?",
-    "options": [
-     "saans aur mann",
-     "paisa",
-     "kaam"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Aerobic vyayam?",
-    "options": [
-     "tez chalan-daud",
-     "bhaar uthana",
-     "sona"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Arjuna award kis liye?",
-    "options": [
-     "khel",
-     "padhai",
-     "bijli"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Bhujangasana ka labh?",
-    "options": [
-     "reer ki haddi",
-     "pachan",
-     "neend"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Fitness ka matlab likho.",
-    "a": "Swasth sharir aur mann."
-   },
-   {
-    "q": "Vyayam se pehle warm-up kyun?",
-    "a": "Chot se bachav."
-   },
-   {
-    "q": "Kheladi ka aahar kaisa?",
-    "a": "Protein, carbohydrate, paani."
-   }
-  ],
-  "long": [
-   {
-    "q": "Yoga ke 4 labh likho.",
-    "a": "Lachilapan, shaant, saans, ekagrata."
-   },
-   {
-    "q": "Olympic ke bare me 5 line likho.",
-    "a": "Praacheen Greece se aadhunik khel."
-   },
-   {
-    "q": "Swasth rehne ke 5 niyam likho.",
-    "a": "Vyayam, neend, paani, aahar, safai."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek hafte ka vyayam chart banao (10 line).",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

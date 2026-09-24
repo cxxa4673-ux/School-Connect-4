@@ -13,7 +13,7 @@
  "blocks": [
   {
    "type": "lead",
-   "text": "Poori book par aadharit ek sample paper - board jaisa hi pattern, time 3 ghante, marks 80. Pehle bina dekhe likho, phir answer key se jaanch karo."
+   "text": "Poori book par aadharit ek abhyas test - jitne prashn is book me hain, unhi par, time 3 ghante, marks 65. Pehle bina dekhe likho, phir answer key se jaanch karo."
   },
   {
    "type": "box",
@@ -84,6 +84,45 @@
        "marks": 1
       },
       {
+       "q": "Abhikathan (A): Sajhedari (partnership) - do ya zyada sajhedar ka vyapar; Partnership Act 1932.\nKaaran (R): Computerised accounting - software se khaate rakhna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Sajhedar ke prakar: active, sleeping, secret, nominal.\nKaaran (R): Cash flow statement - operating, investing, financing.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Sajhedari ka punargathan (reconstitution): naya sajhedar, retirement, death.\nKaaran (R): Goodwill ka mulyankan - average profit, super profit aur capitalisation vidhi.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
        "q": "Management ka pehla kaam?",
        "options": [
         "planning",
@@ -134,6 +173,45 @@
        "marks": 1
       },
       {
+       "q": "Abhikathan (A): Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan.\nKaaran (R): Niyantran (controlling) - manak aur antar, sudhaarak kadam.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Management ke kaam: planning, organising, staffing, directing, controlling.\nKaaran (R): Vittiya prabandhan, marketing aur upbhokta sanrakshan (consumer protection).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Prabandhan ke siddhant - Fayol ke 14 siddhant aur Taylor ka scientific management.\nKaaran (R): Vyavsayik paryavaran aur vishvikaran (globalisation) ka prabhav.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
        "q": "GDP ka matlab?",
        "options": [
         "Gross Domestic Product",
@@ -172,66 +250,6 @@
        ],
        "answer": 0,
        "marks": 1
-      },
-      {
-       "q": "1991 me kya hua?",
-       "options": [
-        "udarikaran",
-        "aazaadi",
-        "yuddh"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Primary activity?",
-       "options": [
-        "kheti",
-        "factory",
-        "bank"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Push factor ka udaharan?",
-       "options": [
-        "gareebi",
-        "naukri",
-        "school"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Human development me?",
-       "options": [
-        "shiksha, swasthya, aay",
-        "sirf aay",
-        "sirf kheti"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Tertiary activity?",
-       "options": [
-        "seva",
-        "kheti",
-        "khanan"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Bharat me bhashayein?",
-       "options": [
-        "anek",
-        "ek",
-        "do"
-       ],
-       "answer": 0,
-       "marks": 1
       }
      ],
      "marks_each": 1,
@@ -257,18 +275,18 @@
        "marks": 2
       },
       {
-       "q": "Ek sajhedari vyapar ka example likho (5 line).",
-       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "q": "Partnership me profit sharing ka 3 tarika likho.",
+       "a": "Capital ke anupat, kharach ke anupat, baraabar.",
        "marks": 2
       },
       {
-       "q": "Management ko kala kyun kehte hain?",
-       "a": "Vyaktigat kaushal chahiye.",
+       "q": "Goodwill ke 3 mulyankan vidhi likho.",
+       "a": "Average, super profit, capitalisation.",
        "marks": 2
       },
       {
-       "q": "Delegation kya hai?",
-       "a": "Kaam aur adhikar dena.",
+       "q": "Debenture aur share me 4 farak likho.",
+       "a": "Karz vs poonji, byaaj vs laabhansh.",
        "marks": 2
       }
      ],
@@ -280,66 +298,43 @@
      "name": "C. Laghu uttar (3-3 mark)",
      "items": [
       {
-       "q": "Ek chhota vyapar ka management plan banao (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "q": "Ek sajhedari vyapar ka example likho (5 line).",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
        "marks": 3
       },
       {
-       "q": "National income ka matlab likho.",
-       "a": "Desh ki kul aay.",
+       "q": "Management ko kala kyun kehte hain?",
+       "a": "Vyaktigat kaushal chahiye.",
        "marks": 3
       },
       {
-       "q": "Fiscal deficit kya hai.",
-       "a": "Kul vyay minus kul aay (karz chhod kar).",
+       "q": "Delegation kya hai?",
+       "a": "Kaam aur adhikar dena.",
        "marks": 3
       },
       {
-       "q": "Manav vikas ka ek sanket likho.",
-       "a": "HDI - shiksha, swasthya, aay.",
+       "q": "Ek marketing mix ka hissa likho.",
+       "a": "Price / product / place / promotion.",
        "marks": 3
       },
       {
-       "q": "Apne parivar ki mahine ki aay-vyay likho (5 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "q": "Management ke 5 kaam likh kar samjhao.",
+       "a": "Apne shabdon me likho: Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan. Management ke kaam: planning, organising, staffing, directing, controlling.",
        "marks": 3
       },
       {
-       "q": "Population density ka matlab likho.",
-       "a": "Prati varg km me log.",
+       "q": "Taylor ke 4 siddhant likho.",
+       "a": "Science, harmony, cooperation, development.",
        "marks": 3
       },
       {
-       "q": "Migration ke 2 prakar.",
-       "a": "Antarrashtriya aur antarraajya.",
+       "q": "Consumer ke 4 adhikar likho.",
+       "a": "Suraksha, jaankari, chunav, sunwai.",
        "marks": 3
       }
      ],
      "marks_each": 3,
      "total": 21,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
-     "items": [
-      {
-       "q": "Partnership me profit sharing ka 3 tarika likho.",
-       "a": "Capital ke anupat, kharach ke anupat, baraabar.",
-       "marks": 5
-      },
-      {
-       "q": "Goodwill ke 3 mulyankan vidhi likho.",
-       "a": "Average, super profit, capitalisation.",
-       "marks": 5
-      },
-      {
-       "q": "Debenture aur share me 4 farak likho.",
-       "a": "Karz vs poonji, byaaj vs laabhansh.",
-       "marks": 5
-      }
-     ],
-     "marks_each": 5,
-     "total": 15,
      "type": ""
     },
     {
@@ -421,7 +416,7 @@
     }
    ],
    "board": true,
-   "boardTotal": 80
+   "boardTotal": 65
   }
  ]
 }

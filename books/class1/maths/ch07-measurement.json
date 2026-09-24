@@ -11,28 +11,44 @@
  "chapterTitle": "Measurement",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke liye haath ka span, kadam ya scale use karte hain.",
+     "a": "Lambai"
+    },
+    {
+     "q": "Table dekhkar batao: Scale ka lambi ya chhoti kya hai?",
+     "a": "lambi"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhaar ke liye taul (balance) kaam aata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Pencil chhoti hai, scale lambi. Haathi bhaari hai, chuha halka. Chalo maapna seekhein!"
   },
   {
-   "type": "p",
-   "text": "Hum lambai (length) aur bhaar (weight) dono maapte hain. Lambai ke liye haath ka span, kadam ya scale use karte hain. Bhaar ke liye taul (balance) kaam aata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Pencil chhoti hai, scale lambi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lambai (length)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Sahi ya galat batao: Hum lambai (length) aur bhaar (weight) dono maapte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Pencil chhoti hai, scale lambi.",
-    "Haathi bhaari hai, chuha halka.",
-    "\"lambai (length)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hum lambai (length) aur bhaar (weight) dono maapte hain. Lambai ke liye haath ka span, kadam ya scale use karte hain. Bhaar ke liye taul (balance) kaam aata hai."
   },
   {
    "type": "objects",
@@ -81,18 +97,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "\"Pencil\" kya hota hai?"
-   ],
-   "answers": [
-    "chhoti"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Tumhari kitaab aur notebook - kaun lambi hai?",
@@ -105,22 +109,6 @@
    "kind": "activity",
    "title": "Haath se naapo",
    "text": "Apne study table ko haath ke span se naapo. Kitne span hua? Ab dost ke span se naapo - kya jawaab wahi aaya?"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Apne study table ko haath ke span se naapo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"span\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Apne study table ko haath ke span se naapo.",
-    "Ab dost ke span se naapo - kya jawaab wahi aaya?",
-    "\"span\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",

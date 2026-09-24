@@ -19,22 +19,6 @@
    "text": "Mitti (clay) se aakaar banana aasan hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.1",
-   "items": [
-    "Clay Modelling (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mitti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Clay Modelling (Drawing) - padho, samjho, karo.",
-    "Mitti (clay) se aakaar banana aasan hai.",
-    "\"mitti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Gola (ball) banao, phir dabao - fulka."
   },
@@ -43,40 +27,12 @@
    "text": "Jodne ke liye paani lagao."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.2",
-   "items": [
-    "Gola (ball) banao, phir dabao - fulka. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Gola (ball) banao, phir dabao - fulka."
-   ]
-  },
-  {
    "type": "p",
    "text": "Tawa (board) par rakho - sookhne do."
   },
   {
    "type": "p",
    "text": "Mitti se diya, khilona aur murti banti hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.3",
-   "items": [
-    "Tawa (board) par rakho - sookhne do. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"murti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Tawa (board) par rakho - sookhne do.",
-    "Mitti se diya, khilona aur murti banti hai.",
-    "\"murti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Clay Modelling ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Clay Modelling par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

@@ -19,20 +19,6 @@
    "text": "Lines banate hain"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "Ek pencil, ek rubber, kuch rang - aur meri puri duniya taiyar! - ise apne shabdon me samjhao.",
-    "\"line\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek pencil, ek rubber, kuch rang - aur meri puri duniya taiyar!",
-    "\"line\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "bullets",
    "items": [
     "Seedhi line (straight) - |",
@@ -44,18 +30,6 @@
   {
    "type": "h2",
    "text": "Shape se banti hai tasveer"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Seedhi line (straight) - |."
-   ],
-   "answers": [
-    "Seedhi line (straight) - |"
-   ]
   },
   {
    "type": "bullets",
@@ -70,20 +44,6 @@
   {
    "type": "h2",
    "text": "Step by step: machhli banao"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Ghar = triangle (chhat) + square (deewar).",
-    "\"rang\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ghar = triangle (chhat) + square (deewar)",
-    "\"rang\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -181,6 +141,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do lines ke naam likho.",
@@ -194,6 +155,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni pasand ki kisi cheez ka chitra banao aur likho usme kaun se shape hain.",

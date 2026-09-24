@@ -19,42 +19,12 @@
    "text": "Integers me poorna sankhyayein, unke negative aur zero shaamil hain: ..., -3, -2, -1, 0, 1, 2, 3, ..."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
-   "items": [
-    "Plus aur minus ka khel - integers! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"integer\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Plus aur minus ka khel - integers!",
-    "Integers me poorna sankhyayein, unke negative aur zero shaamil hain: ..., -3, -2, -1, 0, 1, 2, 3, ...",
-    "\"integer\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Jod ke niyam: same sign wale jodo aur sign rakho; alag sign wale ghatavo aur bade ka sign rakho."
   },
   {
    "type": "p",
    "text": "Ghatav = ulta sankhya ka jod: 5 - (-3) = 5 + 3 = 8."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
-   "items": [
-    "Jod ke niyam: same sign wale jodo aur sign rakho; alag sign wale ghatavo aur bade ka sign... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Jod ke niyam: same sign wale jodo aur sign rakho; alag sign wale ghatavo aur bade ka sign rakho.",
-    "Ghatav = ulta sankhya ka jod: 5 - (-3) = 5 + 3 = 8."
-   ]
   },
   {
    "type": "p",
@@ -66,20 +36,6 @@
    "to": 8,
    "step": 4,
    "caption": "Number line par integer ka jod dekho - phisalna."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "Guna-bhaag ke niyam: (-) x (-) = (+), (-) x (+) = (-). - ise apne shabdon me samjhao.",
-    "\"jod (addition)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Guna-bhaag ke niyam: (-) x (-) = (+), (-) x (+) = (-).",
-    "\"jod (addition)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -180,6 +136,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "(-15) ÷ 3 = ?",
@@ -193,6 +150,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek lift 3 manzil neeche jaati hai, phir 5 manzil upar. Number line se jawaab nikaalo (0 se shuru).",

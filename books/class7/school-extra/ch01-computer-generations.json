@@ -19,22 +19,6 @@
    "text": "Pehli peedhi (generation) me vacuum tube the - bade aur garam."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
-   "items": [
-    "Computer Generations and Types (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"generation\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Computer Generations and Types (Computer / IT) - padho, samjho, karo.",
-    "Pehli peedhi (generation) me vacuum tube the - bade aur garam.",
-    "\"generation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Doosri - transistor, teesri - IC, chothi - microprocessor."
   },
@@ -43,42 +27,12 @@
    "text": "Paanchvi peedhi - AI aur parallel processing."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "Doosri - transistor, teesri - IC, chothi - microprocessor. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Doosri - transistor, teesri - IC, chothi - microprocessor.",
-    "Paanchvi peedhi - AI aur parallel processing."
-   ]
-  },
-  {
    "type": "p",
    "text": "Aakar ke hisaab se - micro, mini, mainframe, super."
   },
   {
    "type": "p",
    "text": "Super computer sabse tez - mausam aur space research."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Aakar ke hisaab se - micro, mini, mainframe, super. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"microprocessor\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Aakar ke hisaab se - micro, mini, mainframe, super.",
-    "Super computer sabse tez - mausam aur space research.",
-    "\"microprocessor\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Computer Generations and Types ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Computer Generations and Types par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

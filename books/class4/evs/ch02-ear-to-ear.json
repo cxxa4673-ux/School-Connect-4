@@ -19,22 +19,6 @@
    "text": "Janwar bina bole bhi kaee tarah ki awaaz nikalte hain - koi bhaunkta hai, koi tarraata hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "Kutta bhaunkta hai, gaay bolti hai, chuha cheekhta hai - kaun kaun si awaazein sunte hain? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"awaaz (sound)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kutta bhaunkta hai, gaay bolti hai, chuha cheekhta hai - kaun kaun si awaazein sunte hain?",
-    "Janwar bina bole bhi kaee tarah ki awaaz nikalte hain - koi bhaunkta hai, koi tarraata hai.",
-    "\"awaaz (sound)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kuch awaazein insaan sun nahi sakta, par janwar sun lete hain. Kaano ke alawa janwar soonghna aur chehre se pehchaan bhi karte hain."
   },
@@ -73,22 +57,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Kuch awaazein insaan sun nahi sakta, par janwar sun lete hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"Gaay\" kya hota hai?"
-   ],
-   "answers": [
-    "Kuch awaazein insaan sun nahi sakta, par janwar sun lete hain.",
-    "Kaano ke alawa janwar soonghna aur chehre se pehchaan bhi karte hain.",
-    "raptaa (moo)"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Kaun kaun se janwar tumhare ilaake me hain?",
@@ -101,22 +69,6 @@
    "kind": "activity",
    "title": "Awaaz pehchaano",
    "text": "Aankh band karo. Teacher ek janwar ki awaaz nikalega - tum pehchaano. 8 janwar ke naam likho jinki awaaz tum jaante ho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Teacher ek janwar ki awaaz nikalega - tum pehchaano. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ishaara (signal)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Teacher ek janwar ki awaaz nikalega - tum pehchaano.",
-    "8 janwar ke naam likho jinki awaaz tum jaante ho.",
-    "\"ishaara (signal)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -167,6 +119,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do janwar ke naam likho jo dahadte ya tarraate hain.",
@@ -180,6 +133,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne paas ke janwar ki 3 awaazein likho.",

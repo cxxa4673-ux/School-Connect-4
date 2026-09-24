@@ -15,20 +15,37 @@
    "text": "Hornbill - Poems"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "\"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Hornbill - Poems \"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko... - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: \"A ________\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain.",
+     "a": "Photograph"
+    },
+    {
+     "q": "Table dekhkar batao: A Photograph ka mool bhav kya hai?",
+     "a": "yaadein aur khalish"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"symbolism aur theme\" ke sawaal aate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hornbill - Poems \"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,40 +56,28 @@
    "text": "\"The Voice of the Rain\" (Walt Whitman): barish ki awaaz kavi ko batati hai - main sookhi dharti ki beti hoon."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "\"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai -... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "\"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket.",
-    "\"The Voice of the Rain\" (Walt Whitman): barish ki awaaz kavi ko batati hai - main sookhi dharti ki beti hoon."
-   ]
-  },
-  {
    "type": "p",
    "text": "\"Childhood\" (Markus Natten): bachpan kab gaya - kya 11 saal ya 12 saal par?"
   },
   {
-   "type": "p",
-   "text": "\"Father to Son\" (Elizabeth Jennings): pita aur putra ke beech doori aur samajhne ki koshish."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "\"Childhood\" (Markus Natten): bachpan kab gaya - kya 11 saal ya 12 saal par? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: \"Father to Son\" (________ Jennings): pita aur putra ke beech doori aur samajhne ki koshish.",
+     "a": "Elizabeth"
+    },
+    {
+     "q": "Sahi ya galat batao: Poem me rhyme, repetition aur metaphor ka istemal - poochha jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "\"Childhood\" (Markus Natten): bachpan kab gaya - kya 11 saal ya 12 saal par?",
-    "\"Father to Son\" (Elizabeth Jennings): pita aur putra ke beech doori aur samajhne ki koshish."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Father to Son\" (Elizabeth Jennings): pita aur putra ke beech doori aur samajhne ki koshish."
   },
   {
    "type": "p",
@@ -142,28 +147,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: paanch poems ke kavi aur mool bhav - table bana kar yaad karo."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "\"A Photograph\" ke kavi?",
@@ -172,8 +161,7 @@
         "Ted Hughes",
         "Whitman"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "\"The Laburnum Top\" me kaun sa pakshi?",
@@ -182,8 +170,7 @@
         "crow",
         "parrot"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Barish kis ki beti hai?",
@@ -192,8 +179,7 @@
         "aasman",
         "sagar"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "\"Childhood\" ka vishay?",
@@ -202,8 +188,7 @@
         "khel",
         "school"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "\"Father to Son\" ka vishay?",
@@ -212,211 +197,127 @@
         "yuddh",
         "vyapar"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: \"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain -...\nKathan II: \"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai -...",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): \"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain.\nKaaran (R): Poem me rhyme, repetition aur metaphor ka istemal - poochha jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): \"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket.\nKaaran (R): Board me \"symbolism aur theme\" ke sawaal aate hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): \"The Voice of the Rain\" (Walt Whitman): barish ki awaaz kavi ko batati hai - main sookhi dharti ki beti hoon.\nKaaran (R): \"Father to Son\" (Elizabeth Jennings): pita aur putra ke beech doori aur samajhne ki koshish.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "\"A Photograph\" me kavi kya yaad karti hain?",
-       "a": "Apni maa aur samudra-tat ki chhuttiyan.",
-       "marks": 2
+       "a": "Apni maa aur samudra-tat ki chhuttiyan."
       },
       {
        "q": "Goldfinch ka aana kis baat ka pratik?",
-       "a": "Jeevan aur khushi ka.",
-       "marks": 2
+       "a": "Jeevan aur khushi ka."
       },
       {
        "q": "Barish ka kaam kya hai?",
-       "a": "Dharti ko jeevan dena, aur punah aana.",
-       "marks": 2
+       "a": "Dharti ko jeevan dena, aur punah aana."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"A Photograph\" aur \"The Laburnum Top\" me do farak likho.",
-       "a": "A Photograph - yaadein aur khalish; The Laburnum Top - jeevan aur chah",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: \"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko...",
-       "a": "\"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: \"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns...",
-       "a": "\"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: \"The Voice of the Rain\" (Walt Whitman): barish ki awaaz kavi ko...",
-       "a": "\"The Voice of the Rain\" (Walt Whitman): barish ki awaaz kavi ko batati hai - main sookhi dharti ki beti hoon",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Kisi ek kavita ka saar 100 shabdon me likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu.",
-       "marks": 5
+       "a": "Vyavharik upay likho - 3-4 bindu."
       },
       {
        "q": "Kavitaon me pratik (symbol) ka mahatva likho.",
-       "a": "Chhote chinh me bade bhaav.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Chhote chinh me bade bhaav."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Hornbill - Poems \"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain. \"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket. \"The Voice of the...",
-       "sub": [
+       "q": "Aadhaar paath: Hornbill Poems: A Photograph, The Laburnum Top, The Voice of",
+       "passage": "\"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain. \"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket.",
+       "parts": [
         {
-         "q": "Passage ke anusaar Hornbill Poems: A Photograph, The Laburnum Top, The Voice of the Rain, Childhood, Father to Son ke baare me likha hai - do line me batao.",
-         "a": "\"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"symbolism aur theme\" ke sawaal aate hain.",
+         "a": "Board me \"symbolism aur theme\" ke sawaal aate hain."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "\"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: A Photograph ke liye kya diya gaya hai?",
+         "a": "yaadein aur khalish"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "\"The Voice of the Rain\" (Walt Whitman): barish ki awaaz kavi ko batati hai - main sookhi dharti ki beti hoon",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni ek 4-line kavita likho (bachpan ya pita par).",
+       "a": "Apne shabdon me likho: \"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain. \"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: paanch poems ke kavi aur mool bhav - table bana kar yaad karo."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "\"A Photograph\" ke kavi?",
-    "options": [
-     "Shirley Toulson",
-     "Ted Hughes",
-     "Whitman"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "\"The Laburnum Top\" me kaun sa pakshi?",
-    "options": [
-     "goldfinch",
-     "crow",
-     "parrot"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Barish kis ki beti hai?",
-    "options": [
-     "dharti",
-     "aasman",
-     "sagar"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "\"Childhood\" ka vishay?",
-    "options": [
-     "bachpan ki khoj",
-     "khel",
-     "school"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "\"Father to Son\" ka vishay?",
-    "options": [
-     "pita-putra ki doori",
-     "yuddh",
-     "vyapar"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "\"A Photograph\" me kavi kya yaad karti hain?",
-    "a": "Apni maa aur samudra-tat ki chhuttiyan."
-   },
-   {
-    "q": "Goldfinch ka aana kis baat ka pratik?",
-    "a": "Jeevan aur khushi ka."
-   },
-   {
-    "q": "Barish ka kaam kya hai?",
-    "a": "Dharti ko jeevan dena, aur punah aana."
-   }
-  ],
-  "long": [
-   {
-    "q": "Kisi ek kavita ka saar 100 shabdon me likho.",
-    "a": "Vyavharik upay likho - 3-4 bindu."
-   },
-   {
-    "q": "Kavitaon me pratik (symbol) ka mahatva likho.",
-    "a": "Chhote chinh me bade bhaav."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Apni ek 4-line kavita likho (bachpan ya pita par).",
-    "a": "Apne shabdon me likho: \"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain. \"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket."
-   }
-  ]
- }
+ ]
 }

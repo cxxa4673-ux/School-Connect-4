@@ -15,46 +15,52 @@
    "text": "Chatur Reech (Ekanki) - ekanki | padho, samjho aur abhyas karo."
   },
   {
-   "type": "p",
-   "text": "Reechh (bear) ki chaturai - ekanki (one-act play)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Chatur Reech (Ekanki) - ekanki | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"reechh\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Reechh (bear) ki ________ - ekanki (one-act play).",
+     "a": "chaturai"
+    },
+    {
+     "q": "samvad kya hai? Apne shabdon me likho.",
+     "a": "Ekanki me samvad (dialogue) hote hain."
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: buddhi, sangati aur samvad.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chatur Reech (Ekanki) - ekanki | padho, samjho aur abhyas karo.",
-    "Reechh (bear) ki chaturai - ekanki (one-act play).",
-    "\"reechh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Reechh (bear) ki chaturai - ekanki (one-act play)."
   },
   {
    "type": "p",
    "text": "Sangat (company) ka asar - achhi sangati."
   },
   {
-   "type": "p",
-   "text": "Do doston aur reechh ki kahani."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sangat (company) ka asar - achhi sangati. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Do doston aur ________ ki kahani.",
+     "a": "reechh"
+    },
+    {
+     "q": "Sahi ya galat batao: Mushkil me samajhdari dikhani chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sangat (company) ka asar - achhi sangati.",
-    "Do doston aur reechh ki kahani."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Do doston aur reechh ki kahani."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Ekanki me samvad (dialogue) hote hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Mushkil me samajhdari dikhani chahiye. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"samvad\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mushkil me samajhdari dikhani chahiye.",
-    "Ekanki me samvad (dialogue) hote hain.",
-    "\"samvad\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -163,6 +153,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ekanki ka matlab likho.",
@@ -176,6 +167,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ekanki ka saar 4 line me likho.",
@@ -189,6 +181,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Dost ke saath ek chhota natak karo aur likho.",

@@ -19,22 +19,6 @@
    "text": "Memory computer ka yaad rakhne wala hissa hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Memory and Storage (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ram\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Memory and Storage (Computer / IT) - padho, samjho, karo.",
-    "Memory computer ka yaad rakhne wala hissa hai.",
-    "\"ram\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "RAM - karyakari (temporary) memory, bijli jate hi khaali."
   },
@@ -43,42 +27,12 @@
    "text": "ROM - sthayi (permanent) memory, boot karne ke liye."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "RAM - karyakari (temporary) memory, bijli jate hi khaali. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "RAM - karyakari (temporary) memory, bijli jate hi khaali.",
-    "ROM - sthayi (permanent) memory, boot karne ke liye."
-   ]
-  },
-  {
    "type": "p",
    "text": "Storage - file rakha jaata hai (HDD, SSD, pen drive)."
   },
   {
    "type": "p",
    "text": "Naap - KB, MB, GB, TB (1 GB = 1024 MB)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Storage - file rakha jaata hai (HDD, SSD, pen drive). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"storage\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Storage - file rakha jaata hai (HDD, SSD, pen drive).",
-    "Naap - KB, MB, GB, TB (1 GB = 1024 MB).",
-    "\"storage\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Memory and Storage ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Memory and Storage par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

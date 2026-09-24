@@ -15,10 +15,6 @@
    "text": "Bagh Aaya Us Raat (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Raat me gaon me bagh (tiger) aata hai - darr ka mahaul."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/an-night-owl.jpg",
    "caption": "Ullu raat ko jaagta hai - chanda aur taaron ke beech.",
@@ -27,18 +23,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bagh Aaya Us Raat (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bagh\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Raat me gaon me ________ (tiger) aata hai - darr ka mahaul.",
+     "a": "bagh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sahas, ekta aur paryavaran.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bagh Aaya Us Raat (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
-    "Raat me gaon me bagh (tiger) aata hai - darr ka mahaul.",
-    "\"bagh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Raat me gaon me bagh (tiger) aata hai - darr ka mahaul."
   },
   {
    "type": "p",
@@ -51,16 +51,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kavita me darr (fear) aur sahas (courage) dono. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Log milkar ________ ko bhagate hain - ekta.",
+     "a": "bagh"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me raat ka varnan chitramay (vivid).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kavita me darr (fear) aur sahas (courage) dono.",
-    "Log milkar bagh ko bhagate hain - ekta."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -69,22 +71,6 @@
   {
    "type": "p",
    "text": "Jungle katne se jaanvar gaon me aate hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Vanya jeev (wild animals) aur unke ghar (jungle). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"darr\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Vanya jeev (wild animals) aur unke ghar (jungle).",
-    "Jungle katne se jaanvar gaon me aate hain.",
-    "\"darr\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -184,6 +170,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek vanya jeev ka naam likho.",
@@ -197,6 +184,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 5 line me likho.",
@@ -210,6 +198,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apni raat ka ek manzar likho (kya sunai deta hai).",

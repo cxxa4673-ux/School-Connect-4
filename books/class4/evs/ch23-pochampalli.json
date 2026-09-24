@@ -11,28 +11,48 @@
  "chapterTitle": "Pochampalli",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ Telangana ka ek gaon hai jahan log ek khaas kapda bunate hain - ikat pattern wala.",
+     "a": "Pochampalli"
+    },
+    {
+     "q": "pattern kya hai? Apne shabdon me likho.",
+     "a": "Phir bunai hoti hai aur pattern banta hai."
+    },
+    {
+     "q": "Table dekhkar batao: Dhaaga ka kaam kya hai?",
+     "a": "baandh kar rangna"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Pochampalli - Telangana ka kapda jise log haath se bunate hain!"
   },
   {
-   "type": "p",
-   "text": "Pochampalli Telangana ka ek gaon hai jahan log ek khaas kapda bunate hain - ikat pattern wala."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 23.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Pochampalli - Telangana ka kapda jise log haath se bunate hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kapda (cloth)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Pehle dhaage ko gaddi me ________ kar rangte hain.",
+     "a": "baandh"
+    },
+    {
+     "q": "Sahi ya galat batao: Is kaam me poora parivaar lagta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Pochampalli - Telangana ka kapda jise log haath se bunate hain!",
-    "Pochampalli Telangana ka ek gaon hai jahan log ek khaas kapda bunate hain - ikat pattern wala.",
-    "\"kapda (cloth)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pochampalli Telangana ka ek gaon hai jahan log ek khaas kapda bunate hain - ikat pattern wala."
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Phir bunai hoti hai aur pattern banta hai. Is kaam me poora parivaar lagta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 23.2",
-   "items": [
-    "Pehle dhaage ko gaddi me baandh kar rangte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Pehle dhaage ko gaddi me baandh kar rangte hain.",
-    "Jahan baandha hota hai wahan rang nahi chadhta."
-   ]
   },
   {
    "type": "table",
@@ -92,20 +98,6 @@
     "Pochampalli kis rajya me hai?",
     "Kapde me pattern kaise banta hai?",
     "Is kaam me kaun-kaun lagta hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 23.3",
-   "items": [
-    "\"Katna\" kya hota hai?",
-    "\"pattern\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "kapde katna",
-    "\"pattern\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -163,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Pochampalli ka kapda kyun mashhoor hai?",
@@ -176,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne rajya ke kisi haath se bane kapde/product ke baare me 4 line likho.",

@@ -19,20 +19,6 @@
    "text": "What’s in the mailbox,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
-   "items": [
-    "Mailbox kholte hi ek chitthi aur ek postcard - kis ne bheja? - ise apne shabdon me samjhao.",
-    "\"mailbox\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mailbox kholte hi ek chitthi aur ek postcard - kis ne bheja?",
-    "\"mailbox\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "letters for me!"
   },
@@ -45,38 +31,12 @@
    "text": "across the blue sea."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "One from my uncle, across the blue sea. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "One from my uncle, across the blue sea."
-   ]
-  },
-  {
    "type": "p",
    "text": "One from my cousin,"
   },
   {
    "type": "p",
    "text": "who lives in the hills -"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "One from my cousin, who lives in the hills - - ise apne shabdon me samjhao.",
-    "\"postcard\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "One from my cousin, who lives in the hills -",
-    "\"postcard\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -167,6 +127,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Who sends letters to the child?",
@@ -180,6 +141,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write a short letter to a friend and tell about your school.",

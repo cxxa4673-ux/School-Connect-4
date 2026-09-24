@@ -19,22 +19,6 @@
    "text": "Recycling - kachre ko naye roop me badalna."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
-   "items": [
-    "Craft: Recycling and Upcycling (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"recycling\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Craft: Recycling and Upcycling (Art Education) - padho, samjho, karo.",
-    "Recycling - kachre ko naye roop me badalna.",
-    "\"recycling\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Upcycling - purani cheez ko behtar banao."
   },
@@ -43,42 +27,12 @@
    "text": "Plastic bottle se self-watering pot."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
-   "items": [
-    "Upcycling - purani cheez ko behtar banao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Upcycling - purani cheez ko behtar banao.",
-    "Plastic bottle se self-watering pot."
-   ]
-  },
-  {
    "type": "p",
    "text": "Purane T-shirt se thaila (bag)."
   },
   {
    "type": "p",
    "text": "Kachra kam karna hi sabse bada kadam."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
-   "items": [
-    "Purane T-shirt se thaila (bag). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"craft\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Purane T-shirt se thaila (bag).",
-    "Kachra kam karna hi sabse bada kadam.",
-    "\"craft\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Craft: Recycling and Upcycling ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Craft: Recycling and Upcycling par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

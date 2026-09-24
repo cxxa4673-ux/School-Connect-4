@@ -19,20 +19,6 @@
    "text": "If I were an apple"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
-   "items": [
-    "Socho agar tum seb hote to kahan latakte? - ise apne shabdon me samjhao.",
-    "\"apple (seb)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Socho agar tum seb hote to kahan latakte?",
-    "\"apple (seb)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "and grew on a tree,"
   },
@@ -41,36 +27,12 @@
    "text": "I would not fall down"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "and grew on a tree, I would not fall down - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "and grew on a tree, I would not fall down"
-   ]
-  },
-  {
    "type": "p",
    "text": "for a boy to eat me."
   },
   {
    "type": "p",
    "text": "I would like to stay"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "\"fall down\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"fall down\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",

@@ -11,28 +11,44 @@
  "chapterTitle": "The Fish Tale",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ mandi me machhli kilo ke hisaab se bikti hai.",
+     "a": "Machhli"
+    },
+    {
+     "q": "Table dekhkar batao: Sardine ka lambai kya hai?",
+     "a": "10 cm"
+    },
+    {
+     "q": "Sahi ya galat batao: Machhliyan alag-alag aakaar ki hoti hain - chhoti sardine 10 cm, badi whale 30 metre tak!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Machhli wale bazaar me kitna bada hisaab chalta hai - wazan, keemat, raftaar!"
   },
   {
-   "type": "p",
-   "text": "Machhli mandi me machhli kilo ke hisaab se bikti hai. Ek kilo machhli ka daam 120 rupaye ho to 5 kg ke 600 rupaye."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Machhli wale bazaar me kitna bada hisaab chalta hai - wazan, keemat, raftaar! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"machhli (fish)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ek kilo ________ ka daam 120 rupaye ho to 5 kg ke 600 rupaye.",
+     "a": "machhli"
+    }
    ],
-   "answers": [
-    "Machhli wale bazaar me kitna bada hisaab chalta hai - wazan, keemat, raftaar!",
-    "Machhli mandi me machhli kilo ke hisaab se bikti hai.",
-    "\"machhli (fish)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Machhli mandi me machhli kilo ke hisaab se bikti hai. Ek kilo machhli ka daam 120 rupaye ho to 5 kg ke 600 rupaye."
   },
   {
    "type": "p",
@@ -68,20 +84,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "Machhliyan alag-alag aakaar ki hoti hain - chhoti sardine 10 cm, badi whale 30 metre tak! - ise apne shabdon me samjhao.",
-    "\"Rohu\" kya hota hai?"
-   ],
-   "answers": [
-    "Machhliyan alag-alag aakaar ki hoti hain - chhoti sardine 10 cm, badi whale 30 metre tak!",
-    "50 cm"
-   ]
-  },
-  {
    "type": "h2",
    "text": "Bade number likhna"
   },
@@ -93,20 +95,6 @@
     "1,00,000 = ek lakh",
     "10,00,000 = das lakh",
     "1,00,00,000 = ek crore"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: 1000 = ek hazaar.",
-    "\"daam (price)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "1000 = ek hazaar",
-    "\"daam (price)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -173,6 +161,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "10,00,000 ko kya kehte hain?",
@@ -186,6 +175,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Machhli wale ki subah ki bikri ki table banao - 5 entry: wazan aur daam.",

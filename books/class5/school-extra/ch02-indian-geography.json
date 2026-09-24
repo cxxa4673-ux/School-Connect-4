@@ -19,22 +19,6 @@
    "text": "Uttar me Himalaya - sabse uncha pahad."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "Indian Geography (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"himalaya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Indian Geography (GK) - padho, samjho, karo.",
-    "Uttar me Himalaya - sabse uncha pahad.",
-    "\"himalaya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Himalaya se nadiyan nikalta hain - Ganga, Yamuna."
   },
@@ -43,42 +27,12 @@
    "text": "Dakshin me plateau (pathar ka maidan)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Himalaya se nadiyan nikalta hain - Ganga, Yamuna. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Himalaya se nadiyan nikalta hain - Ganga, Yamuna.",
-    "Dakshin me plateau (pathar ka maidan)."
-   ]
-  },
-  {
    "type": "p",
    "text": "Pashchim me Thar registan, purv me Brahmaputra maidan."
   },
   {
    "type": "p",
    "text": "Bharat ki jeev-vividhata (biodiversity) anokhi."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Pashchim me Thar registan, purv me Brahmaputra maidan. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"registan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Pashchim me Thar registan, purv me Brahmaputra maidan.",
-    "Bharat ki jeev-vividhata (biodiversity) anokhi.",
-    "\"registan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Indian Geography ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Indian Geography par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

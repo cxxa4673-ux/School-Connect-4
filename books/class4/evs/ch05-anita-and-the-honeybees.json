@@ -11,28 +11,48 @@
  "chapterTitle": "Anita and the Honeybees",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Anita ________ class me padhti thi.",
+     "a": "aathvi"
+    },
+    {
+     "q": "Table dekhkar batao: Bee box rakhe ka faayda kya hai?",
+     "a": "shahad mila"
+    },
+    {
+     "q": "Sahi ya galat batao: Kabhi-kabhi dabbe ek jagah se doosri jagah le jaate hain - jahan phool zyada hon.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Anita ne 5 madhumakkhi ke dabbe se shuru kiya - aur shahad ka dhandha bana!"
   },
   {
-   "type": "p",
-   "text": "Anita aathvi class me padhti thi. Usne madhumakkhi palne ka kaam seekha."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Anita ne 5 madhumakkhi ke dabbe se shuru kiya - aur shahad ka dhandha bana! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"madhumakkhi (honeybee)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Usne ________ palne ka kaam seekha.",
+     "a": "madhumakkhi"
+    },
+    {
+     "q": "Sahi ya galat batao: Shahad bech kar usne paise kamaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Anita ne 5 madhumakkhi ke dabbe se shuru kiya - aur shahad ka dhandha bana!",
-    "Anita aathvi class me padhti thi.",
-    "\"madhumakkhi (honeybee)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Anita aathvi class me padhti thi. Usne madhumakkhi palne ka kaam seekha."
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Shahad bech kar usne paise kamaye. Kabhi-kabhi dabbe ek jagah se doosri jagah le jaate hain - jahan phool zyada hon."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Usne 5 madhumakkhi ke dabbe (bee boxes) se shuru kiya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Usne 5 madhumakkhi ke dabbe (bee boxes) se shuru kiya.",
-    "Madhumakkhiyan phoolon se ras leti hain aur shahad banati hain."
-   ]
   },
   {
    "type": "table",
@@ -88,20 +94,6 @@
     "Anita ne kitne bee boxes se shuru kiya?",
     "Shahad kaise banta hai?",
     "Madhumakkhiyan se humein kya milta hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "\"Phoolon ki dekhbhal\" kya hota hai?",
-    "\"phool (flower)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "shahad zyada",
-    "\"phool (flower)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -159,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Shahad ke do faayde batao.",
@@ -172,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Anita ki tarah tum apne gaon me kaun sa kaam shuru kar sakte ho? 3 line likho.",

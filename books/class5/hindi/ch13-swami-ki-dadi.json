@@ -15,10 +15,6 @@
    "text": "Swami ki Dadi (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Swami (ladka) aur uski dadi (grandmother) ka rishta."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/story-swing.jpg",
    "caption": "Jhule par jhoolti bacchi aur dadi.",
@@ -27,18 +23,26 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Swami ki Dadi (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"swami\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Bachche ________ se bahut seekhte hain.",
+     "a": "dadi-nani"
+    },
+    {
+     "q": "safar kya hai? Apne shabdon me likho.",
+     "a": "Dadi ke saath ek din ka safar aur ghatayein."
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka bhav: parivar aur prem.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Swami ki Dadi (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
-    "Swami (ladka) aur uski dadi (grandmother) ka rishta.",
-    "\"swami\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Swami (ladka) aur uski dadi (grandmother) ka rishta."
   },
   {
    "type": "p",
@@ -51,16 +55,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Dadi ke saath ek din ka safar aur ghatayein. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Swami (ladka) aur uski ________ (grandmother) ka rishta.",
+     "a": "dadi"
+    },
+    {
+     "q": "Sahi ya galat batao: Bado ki baat sunna aur unka samman.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Dadi ke saath ek din ka safar aur ghatayein.",
-    "Dadi ka anubhav (experience) aur samajhdari."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -69,22 +75,6 @@
   {
    "type": "p",
    "text": "Hasya (humour) ke saath samajik vyavhaar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Bachche dadi-nani se bahut seekhte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"anubhav\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bachche dadi-nani se bahut seekhte hain.",
-    "Hasya (humour) ke saath samajik vyavhaar.",
-    "\"anubhav\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -184,6 +174,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Dadi ka matlab likho.",
@@ -197,6 +188,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -210,6 +202,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apni dadi/nani se unki jawani ki kahani poochho aur likho.",

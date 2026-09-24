@@ -19,22 +19,6 @@
    "text": "Ek eent ka shape rectangle jaisa hota hai. Eenton ko do tarah se lagate hain - lambai me (stretcher) aur chaurai me (header)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
-   "items": [
-    "Eent se ghar banta hai - aur eent se patterns bhi! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"eent (brick)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Eent se ghar banta hai - aur eent se patterns bhi!",
-    "Ek eent ka shape rectangle jaisa hota hai.",
-    "\"eent (brick)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Deewar",
@@ -66,18 +50,6 @@
     "Ek eent ki kitni bhuja hoti hai?",
     "Eent se ghar ke alawa kya-kya banate hain?",
     "Deewar me eenton ka pattern kaise hota hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "\"2 m chaudi\" kya hota hai?"
-   ],
-   "answers": [
-    "1000 eent"
    ]
   },
   {
@@ -135,6 +107,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "2 m chaudi deewar ke liye kitni eent chahiye?",
@@ -148,6 +121,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek kamre ki 4 deewarein 10 m lambi hain. Har deewar 1 m chaudi hai. Kitni eent lagegi?",
@@ -155,20 +129,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Kagaz par eent jaisa rectangle kaat kar deewar banao - pehle saada, phir pattern wala. - ise apne shabdon me samjhao.",
-    "\"pattern\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kagaz par eent jaisa rectangle kaat kar deewar banao - pehle saada, phir pattern wala.",
-    "\"pattern\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

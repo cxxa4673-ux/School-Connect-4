@@ -15,22 +15,37 @@
    "text": "sin, cos, tan - kon ka ganit."
   },
   {
-   "type": "p",
-   "text": "Samkon triangle me: sin A = lamb/karn, cos A = aadhar/karn, tan A = lamb/aadhar."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Samkon triangle me: sin A = lamb/karn, cos A = aadhar/karn, tan A = lamb/aadhar. - ise apne shabdon me samjhao.",
-    "\"sin\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai.",
+     "a": "Vyutkram"
+    },
+    {
+     "q": "Table dekhkar batao: 0° ka sin kya hai?",
+     "a": "0"
+    },
+    {
+     "q": "Sahi ya galat batao: Board favourite: sarv-samikaein se proof, value nikaalna, aur \"kya barabar hai\" wale sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Samkon triangle me: sin A = lamb/karn, cos A = aadhar/karn, tan A = lamb/aadhar.",
-    "\"sin\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samkon triangle me: sin A = lamb/karn, cos A = aadhar/karn, tan A = lamb/aadhar."
   },
   {
    "type": "p",
@@ -43,16 +58,14 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Vyutkram: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Kone ke saath maan ka badlav: 0° se 90° tak sin ________ hai aur cos ghatta hai.",
+     "a": "badhta"
+    }
    ],
-   "answers": [
-    "Vyutkram: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai.",
-    "Sarv-samikaein: sin^2 A + cos^2 A = 1; 1 + tan^2 A = sec^2 A; 1 + cot^2 A = cosec^2 A."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,22 +74,6 @@
   {
    "type": "p",
    "text": "Kone ke saath maan ka badlav: 0° se 90° tak sin badhta hai aur cos ghatta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Mahtav ke kone: 0°, 30°, 45°, 60°, 90° - inke maan table me yaad rakho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mahtav ke kone: 0°, 30°, 45°, 60°, 90° - inke maan table me yaad rakho.",
-    "Kone ke saath maan ka badlav: 0° se 90° tak sin badhta hai aur cos ghatta hai.",
-    "\"tan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -160,29 +157,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: 0-30-45-60-90 ki table roz likho - 2 minute ka kaam, 3 mark ka faayda."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: sin, cos, tan, sarv-samika, kone.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "sin 30° = ?",
@@ -191,8 +171,7 @@
         "sqrt3/2",
         "1"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "cos 60° = ?",
@@ -201,8 +180,7 @@
         "sqrt3/2",
         "0"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "1 + tan^2 A = ?",
@@ -211,8 +189,7 @@
         "cosec^2 A",
         "1"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "tan 90° ?",
@@ -221,8 +198,7 @@
         "1",
         "0"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "sin 0° = ?",
@@ -231,228 +207,125 @@
         "1",
         "1/2"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: sin, cos, tan - kon ka ganit\nKathan II: Samkon triangle me: sin A = lamb/karn, cos A = aadhar/karn, tan A = lamb/aadhar",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Kone ke saath maan ka badlav: 0° se 90° tak sin badhta hai aur cos ghatta hai.\nKaaran (R): Board favourite: sarv-samikaein se proof, value nikaalna, aur \"kya barabar hai\" wale sawaal.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "sec A ko cos A se likho.",
+       "a": "sec A = 1/cos A."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "sin 45° ka maan likho.",
-       "a": "1/sqrt2.",
-       "marks": 2
+       "a": "1/sqrt2."
       },
       {
        "q": "cos 0° kitna hai?",
-       "a": "1.",
-       "marks": 2
+       "a": "1."
       },
       {
        "q": "Sidh karo sin^2 A + cos^2 A = 1 (ek line me).",
-       "a": "Pythagoras pramey se lamb^2 + aadhar^2 = karn^2.",
-       "marks": 2
-      },
-      {
-       "q": "sec A ko cos A se likho.",
-       "a": "sec A = 1/cos A.",
-       "marks": 2
+       "a": "Pythagoras pramey se lamb^2 + aadhar^2 = karn^2."
       }
-     ],
-     "marks_each": 2,
-     "total": 8,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"0°\" aur \"30°\" me do farak likho.",
-       "a": "0° - 0; 30° - 1/2",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: sin, cos, tan - kon ka ganit",
-       "a": "sin, cos, tan - kon ka ganit",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Samkon triangle me: sin A = lamb/karn, cos A = aadhar/karn, tan A =...",
-       "a": "Samkon triangle me: sin A = lamb/karn, cos A = aadhar/karn, tan A = lamb/aadhar",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Vyutkram: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai",
-       "a": "Vyutkram: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Sidh karo: (1 + tan^2 A) cos^2 A = 1.",
-       "a": "1 + tan^2 A = sec^2 A; sec^2 A x cos^2 A = 1.",
-       "marks": 5
+       "a": "1 + tan^2 A = sec^2 A; sec^2 A x cos^2 A = 1."
       },
       {
        "q": "Agar sin A = 3/5 to cos A aur tan A nikaalo.",
-       "a": "cos A = 4/5; tan A = 3/4.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "cos A = 4/5; tan A = 3/4."
+      },
+      {
+       "q": "30° aur 60° ke maan table se likho aur sin 30° + cos 60° nikaalo.",
+       "a": "sin 30° = 1/2, cos 60° = 1/2 -> 1."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "sin, cos, tan - kon ka ganit Samkon triangle me: sin A = lamb/karn, cos A = aadhar/karn, tan A = lamb/aadhar. Vyutkram: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai",
-       "sub": [
+       "q": "Aadhaar paath: Introduction to Trigonometry",
+       "passage": "Vyutkram: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai. Kone ke saath maan ka badlav: 0° se 90° tak sin badhta hai aur cos ghatta hai.",
+       "parts": [
         {
-         "q": "Passage ke anusaar sin ke baare me likha hai - do line me batao.",
-         "a": "sin, cos, tan - kon ka ganit",
-         "marks": 1
+         "q": "Passage me aaye \"sin\" shabd ka arth apne shabdon me likho.",
+         "a": "Vyutkram: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Samkon triangle me: sin A = lamb/karn, cos A = aadhar/karn, tan A = lamb/aadhar",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board favourite: sarv-samikaein se proof, value nikaalna, aur \"kya barabar hai\" wale sawaa",
+         "a": "Board favourite: sarv-samikaein se proof, value nikaalna, aur \"kya barabar hai\" wale sawaal."
         },
         {
-         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
-         "a": "Vyutkram: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: 0° ke liye kya diya gaya hai?",
+         "a": "0"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek 15 m lambi seedhi deewar se 60° ka kona banati hai. Deewar par seedhi kitni unchi hai?",
+       "a": "sin 60° = h/15 -> h = 15 x sqrt3/2 lagbhag 13 m."
+      },
+      {
+       "q": "Kya sin A + cos A kabhi 2 ho sakta hai? Kaaran likho.",
+       "a": "Nahi - sin^2 + cos^2 = 1 ke karan dono ek saath 1 nahi ho sakte."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 40,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: 0-30-45-60-90 ki table roz likho - 2 minute ka kaam, 3 mark ka faayda."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "sin 30° = ?",
-    "options": [
-     "1/2",
-     "sqrt3/2",
-     "1"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "cos 60° = ?",
-    "options": [
-     "1/2",
-     "sqrt3/2",
-     "0"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "1 + tan^2 A = ?",
-    "options": [
-     "sec^2 A",
-     "cosec^2 A",
-     "1"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "tan 90° ?",
-    "options": [
-     "paribhashit nahi",
-     "1",
-     "0"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "sin 0° = ?",
-    "options": [
-     "0",
-     "1",
-     "1/2"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "sin 45° ka maan likho.",
-    "a": "1/sqrt2."
-   },
-   {
-    "q": "cos 0° kitna hai?",
-    "a": "1."
-   },
-   {
-    "q": "Sidh karo sin^2 A + cos^2 A = 1 (ek line me).",
-    "a": "Pythagoras pramey se lamb^2 + aadhar^2 = karn^2."
-   },
-   {
-    "q": "sec A ko cos A se likho.",
-    "a": "sec A = 1/cos A."
-   }
-  ],
-  "long": [
-   {
-    "q": "Sidh karo: (1 + tan^2 A) cos^2 A = 1.",
-    "a": "1 + tan^2 A = sec^2 A; sec^2 A x cos^2 A = 1."
-   },
-   {
-    "q": "Agar sin A = 3/5 to cos A aur tan A nikaalo.",
-    "a": "cos A = 4/5; tan A = 3/4."
-   },
-   {
-    "q": "30° aur 60° ke maan table se likho aur sin 30° + cos 60° nikaalo.",
-    "a": "sin 30° = 1/2, cos 60° = 1/2 -> 1."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek 15 m lambi seedhi deewar se 60° ka kona banati hai. Deewar par seedhi kitni unchi hai?",
-    "a": "sin 60° = h/15 -> h = 15 x sqrt3/2 lagbhag 13 m."
-   },
-   {
-    "q": "Kya sin A + cos A kabhi 2 ho sakta hai? Kaaran likho.",
-    "a": "Nahi - sin^2 + cos^2 = 1 ke karan dono ek saath 1 nahi ho sakte."
-   }
-  ]
- }
+ ]
 }

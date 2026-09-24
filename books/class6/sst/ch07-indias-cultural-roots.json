@@ -11,6 +11,26 @@
  "chapterTitle": "India's Cultural Roots",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat ki ________ jadein bahut gehari hain.",
+     "a": "sanskritik"
+    },
+    {
+     "q": "Table dekhkar batao: Sahitya ka yogdan kya hai?",
+     "a": "Ved, Upanishad, Mahakavya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharatiya ganit me shunya, dashamlav paddhati aur Aryabhatta ka yogdan bada hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Bharat ki sanskritik jadein - Ved, Ramayan, Mahabharat aur jaati-vividhta!"
   },
@@ -21,18 +41,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bharat ki sanskritik jadein - Ved, Ramayan, Mahabharat aur jaati-vividhta! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sanskriti (culture)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Upanishad, Puran aur do mahakavya - Ramayan aur ________ - hamari parampara ke bade stambh hain.",
+     "a": "Mahabharat"
+    },
+    {
+     "q": "Sahi ya galat batao: Sangam sahitya Tamil ka puraana khand-kavya hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bharat ki sanskritik jadein - Ved, Ramayan, Mahabharat aur jaati-vividhta!",
-    "Bharat ki sanskritik jadein bahut gehari hain.",
-    "\"sanskriti (culture)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Bhasha ke kshetra me Sanskrit, Pali, Prakrit aur Tamil jaise puraane bhashaayein hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "Upanishad, Puran aur do mahakavya - Ramayan aur Mahabharat - hamari parampara ke bade... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Upanishad, Puran aur do mahakavya - Ramayan aur Mahabharat - hamari parampara ke bade stambh hain.",
-    "Bhasha ke kshetra me Sanskrit, Pali, Prakrit aur Tamil jaise puraane bhashaayein hain."
-   ]
   },
   {
    "type": "p",
@@ -87,22 +93,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Sangam sahitya Tamil ka puraana khand-kavya hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"Aayurveda\" kya hota hai?"
-   ],
-   "answers": [
-    "Sangam sahitya Tamil ka puraana khand-kavya hai.",
-    "Bharatiya ganit me shunya, dashamlav paddhati aur Aryabhatta ka yogdan bada hai.",
-    "charaka, sushruta"
    ]
   },
   {
@@ -169,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do mahakavya ke naam likho.",
@@ -182,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bharat ki sanskriti ki 3 baatein likho jispar tumhe garv hai.",

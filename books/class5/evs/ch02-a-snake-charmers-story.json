@@ -11,6 +11,22 @@
  "chapterTitle": "A Snake Charmer's Story",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ log saanp pakadte the, unhe palkar dikhate the aur been bajate the.",
+     "a": "Kalbeliya"
+    },
+    {
+     "q": "Sahi ya galat batao: Ab kanoon kehta hai ki jungle se saanp pakadna mana hai, isliye kalbeliya log doosre kaam karte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Been bajaa kar saanp naachta tha - par asli sach kya hai?"
   },
@@ -21,18 +37,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Been bajaa kar saanp naachta tha - par asli sach kya hai? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"saanp (snake)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ asli me been ki awaaz nahi sunta - uske paas bahar wale kaan nahi hote.",
+     "a": "Saanp"
+    },
+    {
+     "q": "Sahi ya galat batao: Saanp apni skin chhodkar badhta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Been bajaa kar saanp naachta tha - par asli sach kya hai?",
-    "Kalbeliya log saanp pakadte the, unhe palkar dikhate the aur been bajate the.",
-    "\"saanp (snake)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Wo been aur haath ki hilchal dekhkar hilta hai. Saanp apni skin chhodkar badhta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Saanp asli me been ki awaaz nahi sunta - uske paas bahar wale kaan nahi hote. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Saanp asli me been ki awaaz nahi sunta - uske paas bahar wale kaan nahi hote.",
-    "Wo been aur haath ki hilchal dekhkar hilta hai."
-   ]
   },
   {
    "type": "p",
@@ -67,20 +69,6 @@
     "Saanp been ki awaaz sunta hai?",
     "Kalbeliya log kya karte the?",
     "Saanp pakadna ab kyun rok diya gaya?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Ab kanoon kehta hai ki jungle se saanp pakadna mana hai, isliye kalbeliya log doosre kaam... - ise apne shabdon me samjhao.",
-    "\"jungle\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ab kanoon kehta hai ki jungle se saanp pakadna mana hai, isliye kalbeliya log doosre kaam karte hain.",
-    "\"jungle\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -138,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Saanp kis cheez se hilta hai?",
@@ -151,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Saanp ko dekh kar kya karna chahiye? 4 line likho.",

@@ -15,46 +15,48 @@
    "text": "Giridhar Kaviray ki Kundaliya (Kundaliya) - kundaliya | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Kundaliya chhand - Giridhar Kaviray ka khaas andaaz."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Giridhar Kaviray ki Kundaliya (Kundaliya) - kundaliya | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kundaliya\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ chhand - Giridhar Kaviray ka khaas andaaz.",
+     "a": "Kundaliya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha - Braj ki mithaas aur dohare shabd.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Giridhar Kaviray ki Kundaliya (Kundaliya) - kundaliya | bhav-arth, shabd aur abhyas.",
-    "Kundaliya chhand - Giridhar Kaviray ka khaas andaaz.",
-    "\"kundaliya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kundaliya chhand - Giridhar Kaviray ka khaas andaaz."
   },
   {
    "type": "p",
    "text": "Kundaliya kundal (ring) jaise ghoom kar bandh hoti hai - pehli aur aakhri line same."
   },
   {
-   "type": "p",
-   "text": "Niti (ethics) aur jeevan ki seekh."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kundaliya kundal (ring) jaise ghoom kar bandh hoti hai - pehli aur aakhri line same. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ kundal (ring) jaise ghoom kar bandh hoti hai - pehli aur aakhri line same.",
+     "a": "Kundaliya"
+    },
+    {
+     "q": "Sahi ya galat batao: Niti (ethics) aur jeevan ki seekh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kundaliya kundal (ring) jaise ghoom kar bandh hoti hai - pehli aur aakhri line same.",
-    "Niti (ethics) aur jeevan ki seekh."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Niti (ethics) aur jeevan ki seekh."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Kundaliya likhne ka niyam."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Bhasha - Braj ki mithaas aur dohare shabd. - ise apne shabdon me samjhao.",
-    "\"niti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bhasha - Braj ki mithaas aur dohare shabd.",
-    "\"niti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -162,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Niti ka matlab likho.",
@@ -175,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek kundaliya likho aur arth likho.",
@@ -188,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek niti wali chaupai likho.",

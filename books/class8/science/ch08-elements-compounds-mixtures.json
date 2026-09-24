@@ -15,24 +15,28 @@
    "text": "Shudh padarth aur mishran - alag karne ke tarike!"
   },
   {
-   "type": "p",
-   "text": "Element ek hi tarah ke parmaanu (atoms) se bana padarth - jaise loha, taamba, oxygen."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Shudh padarth aur mishran - alag karne ke tarike! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"element\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Element ek hi tarah ke ________ (atoms) se bana padarth - jaise loha, taamba, oxygen.",
+     "a": "parmaanu"
+    },
+    {
+     "q": "element kya hai? Apne shabdon me likho.",
+     "a": "Compound do ya zyada element ek nishchit anupat me milkar banta hai - paani H2O, namak NaCl, chuna CaCO3."
+    },
+    {
+     "q": "Table dekhkar batao: Namak + paani ka kya hai kya hai?",
+     "a": "mixture"
+    }
    ],
-   "answers": [
-    "Shudh padarth aur mishran - alag karne ke tarike!",
-    "Element ek hi tarah ke parmaanu (atoms) se bana padarth - jaise loha, taamba, oxygen.",
-    "\"element\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Element ek hi tarah ke parmaanu (atoms) se bana padarth - jaise loha, taamba, oxygen."
   },
   {
    "type": "p",
@@ -45,16 +49,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Element ke chinh (symbol): H (hydrogen), O (oxygen), Fe (loha), Cu (taamba), Au (sona). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "element kya hai? Apne shabdon me likho.",
+     "a": "Compound ke gun uske element se alag hote hain - hydrogen jalta hai aur oxygen jalaati hai, par paani aag bujhaata hai!"
+    },
+    {
+     "q": "Khaali sthaan bharo: Mixture me ________ kisi bhi anupat me mili hoti hain - hawa, samundar paani, chai.",
+     "a": "cheezein"
+    },
+    {
+     "q": "Sahi ya galat batao: Alloy (mishradhatu) bhi mixture hai - steel, brass, bronze.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Element ke chinh (symbol): H (hydrogen), O (oxygen), Fe (loha), Cu (taamba), Au (sona).",
-    "Compound do ya zyada element ek nishchit anupat me milkar banta hai - paani H2O, namak NaCl, chuna CaCO3."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +73,6 @@
   {
    "type": "p",
    "text": "Mixture ko alag karne ke tarike: chhaanta (filtration), evaporation, distillation, chromatography, magnet se."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Mixture me cheezein kisi bhi anupat me mili hoti hain - hawa, samundar paani, chai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mixture\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mixture me cheezein kisi bhi anupat me mili hoti hain - hawa, samundar paani, chai.",
-    "Mixture ko alag karne ke tarike: chhaanta (filtration), evaporation, distillation, chromatography, magnet se.",
-    "\"mixture\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -188,6 +182,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Compound ki ek pehchaan likho.",
@@ -201,6 +196,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Namak ke paani me se namak kaise nikaloge - steps likho.",

@@ -15,24 +15,28 @@
    "text": "Duniya ka chhota tour - mahadeep, mahasagar aur mausam!"
   },
   {
-   "type": "p",
-   "text": "Duniya me 7 mahadeep hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Duniya ka chhota tour - mahadeep, mahasagar aur mausam! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mahadeep\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Duniya me 7 ________ hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia.",
+     "a": "mahadeep"
+    },
+    {
+     "q": "Table dekhkar batao: Asia ka khaas baat kya hai?",
+     "a": "sabse bada, ghanabadi"
+    },
+    {
+     "q": "Sahi ya galat batao: Prakritik parivesh (landform): pahad, plateau (pathar), maidan, registan, sundarban jaise delta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Duniya ka chhota tour - mahadeep, mahasagar aur mausam!",
-    "Duniya me 7 mahadeep hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia.",
-    "\"mahadeep\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Duniya me 7 mahadeep hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "5 mahasagar: Pacific, Atlantic, Indian, Arctic, Southern. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Prithvi par grid: ________ (latitude) aur deshaantar (longitude) se jagah pata chalti hai.",
+     "a": "akhshaansh"
+    },
+    {
+     "q": "Sahi ya galat batao: Mausam aur jalvayu: tiksi (tropic) ke paas garam, dhruvon ke paas thanda; pahad aur samundar se jalvayu badalta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "5 mahasagar: Pacific, Atlantic, Indian, Arctic, Southern.",
-    "Prithvi par grid: akhshaansh (latitude) aur deshaantar (longitude) se jagah pata chalti hai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Bharat ke padosi: Pakistan, Afghanistan, Nepal, Bhutan, Bangladesh, Myanmar, China; samudri padosi Sri Lanka, Maldives."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Bharat ka vistar: 8°4' N se 37°6' N akhshaansh aur 68°7' E se 97°25' E deshaantar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"latitude\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bharat ka vistar: 8°4' N se 37°6' N akhshaansh aur 68°7' E se 97°25' E deshaantar.",
-    "Bharat ke padosi: Pakistan, Afghanistan, Nepal, Bhutan, Bangladesh, Myanmar, China; samudri padosi Sri Lanka, Maldives.",
-    "\"latitude\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -182,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bharat ke samudri padosi kaun hain?",
@@ -195,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne rajya ka ek chhota bhu-parichay likho (5 line).",

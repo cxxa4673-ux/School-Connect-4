@@ -19,22 +19,6 @@
    "text": "Strong password - akshar, number aur symbol."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
-   "items": [
-    "Cyber Safety (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"password\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Cyber Safety (Computer) - padho, samjho, karo.",
-    "Strong password - akshar, number aur symbol.",
-    "\"password\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Apni jaankari (naam, pata, school) online share na karo."
   },
@@ -43,40 +27,12 @@
    "text": "Anjaan link ya video se door raho."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Apni jaankari (naam, pata, school) online share na karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Apni jaankari (naam, pata, school) online share na karo.",
-    "Anjaan link ya video se door raho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kuch galat lage to turant bado ko batao."
   },
   {
    "type": "p",
    "text": "Screen time seemit rakho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Kuch galat lage to turant bado ko batao. - ise apne shabdon me samjhao.",
-    "\"link\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kuch galat lage to turant bado ko batao.",
-    "\"link\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Cyber Safety ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Cyber Safety par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

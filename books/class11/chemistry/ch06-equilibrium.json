@@ -15,46 +15,45 @@
    "text": "Equilibrium - concept, formula aur board pattern me sawaal."
   },
   {
-   "type": "p",
-   "text": "Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar barabar."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Numerical me ikai (unit) aur significant figures likhna mat bhoolo.",
+   "tag": "board-extra"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Equilibrium - concept, formula aur board pattern me sawaal. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"equilibrium\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Equilibrium - concept, formula aur board pattern me sawaal.",
-    "Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar barabar.",
-    "\"equilibrium\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "type": "p",
+   "text": "Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar barabar."
   },
   {
    "type": "p",
    "text": "Santulan-dhirak (equilibrium constant) K = [gune (products)] / [game (reactants)] - ghat (powers) ke saath."
   },
   {
-   "type": "p",
-   "text": "Homogeneous aur heterogeneous santulan; thos (solid) padarth K me nahi likhe jaate."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Ruko aur socho",
    "items": [
-    "Santulan-dhirak (equilibrium constant) K = [gune (products)] / [game (reactants)] - ghat... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Santulan-dhirak (________ constant) K = [gune (products)] / [game (reactants)] - ghat (powers) ke saath.",
+     "a": "equilibrium"
+    },
+    {
+     "q": "Table dekhkar batao: K ka sutra kya hai?",
+     "a": "[products]/[reactants]"
+    },
+    {
+     "q": "Sahi ya galat batao: Rozana: dudh ka dahi banna, danton ka ksaran, aur antacid ka kaam - sab santulan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Santulan-dhirak (equilibrium constant) K = [gune (products)] / [game (reactants)] - ghat (powers) ke saath.",
-    "Homogeneous aur heterogeneous santulan; thos (solid) padarth K me nahi likhe jaate."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Homogeneous aur heterogeneous santulan; thos (solid) padarth K me nahi likhe jaate."
   },
   {
    "type": "p",
@@ -65,24 +64,24 @@
    "text": "Le Chatelier ka siddhant: badlav ka virodh santulan badal kar karta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Kp aur Kc ka sambandh: Kp = Kc (RT) raised to delta n. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"equilibrium\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kp aur Kc ka sambandh: Kp = Kc (RT) raised to delta n.",
-    "Le Chatelier ka siddhant: badlav ka virodh santulan badal kar karta hai.",
-    "\"equilibrium\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Dabav badhne par kam aayatan wali taraf santulan jaata hai; taap badhne par bhathi-shosh taraf."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Homogeneous aur ________ santulan; thos (solid) padarth K me nahi likhe jaate.",
+     "a": "heterogeneous"
+    },
+    {
+     "q": "Sahi ya galat batao: Sulfutta (solubility) gunanpad (Ksp): kam ghulne wale lavan ka santulan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -160,30 +159,84 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: pH, Kp-Kc sambandh aur Le Chatelier - teenon numerical me aate hain."
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ulta (reversible) aur ek-dhruviya abhikriya",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ulta: dono disha me ek saath, santulan par pahunchti hai; ek-dhruviya: ek hi disha me poori - santulan ka aadhaar.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rasayanik santulan aur aam (law of mass action)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Santulan par agal aur palat (forward/reverse) ke veg barabar; K_c = [utpad]^x / [kriya-karak]^y - kewal taapman par nirbhar.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Le Chatelier ka siddhant",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Santulan ko chhedo to woh us chhed ka virodh karta hai: dabav badhao (kam aayatan wali or), taapman badhao (ushmashoshi or).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aayanik santulan aur K_sp",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kam ghulanshil lavan (salt) ke liye K_sp = santulan par aayan ka gunanphal; isse ghulanshilta tay hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Acid-base ke siddhant aur pH",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bronsted-Lowry: acid proton deta hai, base leta hai; pH = -log[H+]; pH 7 se kam amliya, zyada ksariya.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Buffer aur solubility product ke prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Buffer = kamzor acid + uski salt; Hendersen samikaran pH = pKa + log([salt]/[acid]); board me pH nikalne ke aankik prashn isi se.",
+   "tag": "vistaar"
   },
   {
    "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: equilibrium.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
-    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
-   ]
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Ulta (reversible) aur ek-dhruviya abhikriya, Rasayanik santulan aur aam (law of mass action), Le Chatelier ka siddhant, Aayanik santulan aur K_sp, Acid-base ke siddhant aur pH, Buffer aur solubility product ke prashn - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "pH 7 ka matlab?",
@@ -192,8 +245,7 @@
         "acid",
         "base"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kw ka maan?",
@@ -202,8 +254,7 @@
         "10^-7",
         "14"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Dabav badhne par santulan?",
@@ -212,8 +263,7 @@
         "zyada aayatan taraf",
         "kuch nahi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kp = Kc (RT)^?",
@@ -222,8 +272,7 @@
         "n",
         "T"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Buffer ka kaam?",
@@ -232,215 +281,141 @@
         "taap badalna",
         "gas banana"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Equilibrium - concept, formula aur board pattern me sawaal\nKathan II: Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar...",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar barabar.\nKaaran (R): Buffer (khaarav) ghol: pH nahi badalta - Ka/Kb ke jode se banta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Santulan-dhirak (equilibrium constant) K = [gune (products)] / [game (reactants)] - ghat (powers) ke saath.\nKaaran (R): pH = -log[H+]; pH 7 = neutral, <7 acid, >7 base.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Homogeneous aur heterogeneous santulan; thos (solid) padarth K me nahi likhe jaate.\nKaaran (R): Kp aur Kc ka sambandh: Kp = Kc (RT) raised to delta n.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ulta kriya kya hai?",
-       "a": "Jo dono dishaon me chalti hai.",
-       "marks": 2
+       "a": "Jo dono dishaon me chalti hai."
       },
       {
        "q": "Thos padarth K me kyun nahi?",
-       "a": "Uska sankendran (concentration) sthir hota hai.",
-       "marks": 2
+       "a": "Uska sankendran (concentration) sthir hota hai."
       },
       {
        "q": "Antacid pH par kaise asar?",
-       "a": "Acid ko neutralise karta hai.",
-       "marks": 2
+       "a": "Acid ko neutralise karta hai."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"K\" aur \"pH\" me do farak likho.",
-       "a": "K - [products]/[reactants]; pH - -log [H+]",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Equilibrium - concept, formula aur board pattern me sawaal",
-       "a": "Equilibrium - concept, formula aur board pattern me sawaal",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan...",
-       "a": "Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar barabar",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Santulan-dhirak (equilibrium constant) K = [gune (products)] / [game...",
-       "a": "Santulan-dhirak (equilibrium constant) K = [gune (products)] / [game (reactants)] - ghat (powers) ke saath",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Case-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Equilibrium - concept, formula aur board pattern me sawaal Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar barabar. Santulan-dhirak (equilibrium constant) K = [gune (products)] / [game (reactants)] - ghat (powers) ke saath",
-       "sub": [
-        {
-         "q": "Passage ke anusaar equilibrium ke baare me likha hai - do line me batao.",
-         "a": "Equilibrium - concept, formula aur board pattern me sawaal",
-         "marks": 1
-        },
-        {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar barabar",
-         "marks": 1
-        },
-        {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Santulan-dhirak (equilibrium constant) K = [gune (products)] / [game (reactants)] - ghat (powers) ke saath",
-         "marks": 2
-        }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
-    },
-    {
-     "name": "E. Deergh uttar (5-5 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "0.001 M HCl ka pH nikaalo.",
-       "a": "[H+] = 10^-3, pH = 3.",
-       "marks": 5
+       "a": "[H+] = 10^-3, pH = 3."
       },
       {
        "q": "Le Chatelier ke siddhant se samjhao ki N2 + 3H2 -> 2NH3 me dabav ka kya asar.",
-       "a": "Kam aayatan taraf - ammonia zyada banega.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Kam aayatan taraf - ammonia zyada banega."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ka aur Kb ka sambandh likho.",
+       "a": "Ka x Kb = Kw."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Equilibrium",
+       "passage": "Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar barabar. Santulan-dhirak (equilibrium constant) K = [gune (products)] / [game (reactants)] - ghat (powers) ke saath.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"equilibrium\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar barabar."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Ka aur Kb ka sambandh: Ka x Kb = Kw = 10^-14 (25°C).",
+         "a": "Ka aur Kb ka sambandh: Ka x Kb = Kw = 10^-14 (25°C)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: K ke liye kya diya gaya hai?",
+         "a": "[products]/[reactants]"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Cheeni paani me ghulne par bhi santulan hota hai - kyun? 4 line likho.",
+       "a": "Saturated ghol me ghulna aur jama hona."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pH, Kp-Kc sambandh aur Le Chatelier - teenon numerical me aate hain."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "pH 7 ka matlab?",
-    "options": [
-     "neutral",
-     "acid",
-     "base"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kw ka maan?",
-    "options": [
-     "10^-14",
-     "10^-7",
-     "14"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Dabav badhne par santulan?",
-    "options": [
-     "kam aayatan taraf",
-     "zyada aayatan taraf",
-     "kuch nahi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kp = Kc (RT)^?",
-    "options": [
-     "delta n",
-     "n",
-     "T"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Buffer ka kaam?",
-    "options": [
-     "pH sthir rakhna",
-     "taap badalna",
-     "gas banana"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Ulta kriya kya hai?",
-    "a": "Jo dono dishaon me chalti hai."
-   },
-   {
-    "q": "Thos padarth K me kyun nahi?",
-    "a": "Uska sankendran (concentration) sthir hota hai."
-   },
-   {
-    "q": "Antacid pH par kaise asar?",
-    "a": "Acid ko neutralise karta hai."
-   }
-  ],
-  "long": [
-   {
-    "q": "0.001 M HCl ka pH nikaalo.",
-    "a": "[H+] = 10^-3, pH = 3."
-   },
-   {
-    "q": "Le Chatelier ke siddhant se samjhao ki N2 + 3H2 -> 2NH3 me dabav ka kya asar.",
-    "a": "Kam aayatan taraf - ammonia zyada banega."
-   },
-   {
-    "q": "Ka aur Kb ka sambandh likho.",
-    "a": "Ka x Kb = Kw."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Cheeni paani me ghulne par bhi santulan hota hai - kyun? 4 line likho.",
-    "a": "Saturated ghol me ghulna aur jama hona."
-   }
-  ]
- }
+ ]
 }

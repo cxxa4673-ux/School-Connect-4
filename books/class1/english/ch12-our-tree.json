@@ -19,20 +19,6 @@
    "text": "A tree gives us shade,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
-   "items": [
-    "Ye kavita ped ki baat karti hai. - ise apne shabdon me samjhao.",
-    "\"tree (ped)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ye kavita ped ki baat karti hai.",
-    "\"tree (ped)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "a tree gives us fruit."
   },
@@ -45,38 +31,12 @@
    "text": "and a lovely cool seat."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "A tree gives us wood and a lovely cool seat. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "A tree gives us wood and a lovely cool seat."
-   ]
-  },
-  {
    "type": "p",
    "text": "Birds live in it,"
   },
   {
    "type": "p",
    "text": "squirrels too."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Birds live in it, squirrels too. - ise apne shabdon me samjhao.",
-    "\"fruit\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Birds live in it, squirrels too.",
-    "\"fruit\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",

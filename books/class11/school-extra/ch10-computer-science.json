@@ -19,20 +19,6 @@
    "text": "Computer system - CPU, memory, input, output."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
-   "items": [
-    "Computer Science / Informatics Practices - Class 11 me kya padhta hai, board/exam me... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Computer Science / Informatics Practices - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai.",
-    "Computer system - CPU, memory, input, output."
-   ]
-  },
-  {
    "type": "p",
    "text": "Software: system (OS) aur application (MS Word, browser)."
   },
@@ -41,40 +27,12 @@
    "text": "Python ke mul (basics): variable, data type, input/output."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
-   "items": [
-    "Software: system (OS) aur application (MS Word, browser). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Software: system (OS) aur application (MS Word, browser).",
-    "Python ke mul (basics): variable, data type, input/output."
-   ]
-  },
-  {
    "type": "p",
    "text": "Operators: arithmetic, relational, logical."
   },
   {
    "type": "p",
    "text": "Control: if-else, loop (for, while)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "Operators: arithmetic, relational, logical. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Operators: arithmetic, relational, logical.",
-    "Control: if-else, loop (for, while)."
-   ]
   },
   {
    "type": "p",
@@ -144,28 +102,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Exam tip: program likhne ke baad output bhi likho - warna marks kat te hain."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "CPU ka kaam?",
@@ -174,8 +116,7 @@
         "printing",
         "storage"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "RAM kaisi memory?",
@@ -184,8 +125,7 @@
         "sthaayi",
         "bahari"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Python me comment?",
@@ -194,8 +134,7 @@
         "//",
         "/*"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Loop kis liye?",
@@ -204,8 +143,7 @@
         "rokna",
         "chhapna"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Password kaisa ho?",
@@ -214,215 +152,131 @@
         "1234",
         "naam"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Computer Science / Informatics Practices - Class 11 me kya padhta hai, board/exam me...\nKathan II: Computer system - CPU, memory, input, output",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Computer system - CPU, memory, input, output.\nKaaran (R): Cyber suraksha - password, virus, phishing se bachav.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Software: system (OS) aur application (MS Word, browser).\nKaaran (R): Computer networks: LAN, WAN, internet aur suraksha.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Python ke mul (basics): variable, data type, input/output.\nKaaran (R): Operators: arithmetic, relational, logical.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Software ke do prakar likho.",
-       "a": "System aur application.",
-       "marks": 2
+       "a": "System aur application."
       },
       {
        "q": "Variable kya hai?",
-       "a": "Naam wali jagah (memory) jisme value rehti hai.",
-       "marks": 2
+       "a": "Naam wali jagah (memory) jisme value rehti hai."
       },
       {
        "q": "LAN aur WAN me farak.",
-       "a": "Chhota kshetra vs bada kshetra.",
-       "marks": 2
+       "a": "Chhota kshetra vs bada kshetra."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"CPU\" aur \"RAM\" me do farak likho.",
-       "a": "CPU - dimaag; RAM - asthayi yaad",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Computer Science / Informatics Practices - Class 11 me kya padhta...",
-       "a": "Computer Science / Informatics Practices - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Computer system - CPU, memory, input, output",
-       "a": "Computer system - CPU, memory, input, output",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Software: system (OS) aur application (MS Word, browser)",
-       "a": "Software: system (OS) aur application (MS Word, browser)",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Python me 1 se 10 tak ka sum nikaalne ka program likho.",
-       "a": "for/while loop se sum.",
-       "marks": 5
+       "a": "for/while loop se sum."
       },
       {
        "q": "Input aur output ka udaharan likho.",
-       "a": "input() aur print().",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "input() aur print()."
+      },
+      {
+       "q": "Cyber suraksha ke 4 upay likho.",
+       "a": "Strong password, antivirus, update, careful."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Computer Science / Informatics Practices - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai Computer system - CPU, memory, input, output. Software: system (OS) aur application (MS Word, browser)",
-       "sub": [
+       "q": "Aadhaar paath: Computer Science / Informatics Practices",
+       "passage": "Computer system - CPU, memory, input, output. Software: system (OS) aur application (MS Word, browser).",
+       "parts": [
         {
-         "q": "Passage ke anusaar Computer Science / Informatics Practices ke baare me likha hai - do line me batao.",
-         "a": "Computer Science / Informatics Practices - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Database basics: table, row, column, SQL ke simple command.",
+         "a": "Database basics: table, row, column, SQL ke simple command."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Computer system - CPU, memory, input, output",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: CPU ke liye kya diya gaya hai?",
+         "a": "dimaag"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Software: system (OS) aur application (MS Word, browser)",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne school ka ek computer lab ka layout likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: program likhne ke baad output bhi likho - warna marks kat te hain."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "CPU ka kaam?",
-    "options": [
-     "processing",
-     "printing",
-     "storage"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "RAM kaisi memory?",
-    "options": [
-     "asthayi",
-     "sthaayi",
-     "bahari"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Python me comment?",
-    "options": [
-     "#",
-     "//",
-     "/*"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Loop kis liye?",
-    "options": [
-     "dohrana",
-     "rokna",
-     "chhapna"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Password kaisa ho?",
-    "options": [
-     "mazboot aur khaas",
-     "1234",
-     "naam"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Software ke do prakar likho.",
-    "a": "System aur application."
-   },
-   {
-    "q": "Variable kya hai?",
-    "a": "Naam wali jagah (memory) jisme value rehti hai."
-   },
-   {
-    "q": "LAN aur WAN me farak.",
-    "a": "Chhota kshetra vs bada kshetra."
-   }
-  ],
-  "long": [
-   {
-    "q": "Python me 1 se 10 tak ka sum nikaalne ka program likho.",
-    "a": "for/while loop se sum."
-   },
-   {
-    "q": "Input aur output ka udaharan likho.",
-    "a": "input() aur print()."
-   },
-   {
-    "q": "Cyber suraksha ke 4 upay likho.",
-    "a": "Strong password, antivirus, update, careful."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Apne school ka ek computer lab ka layout likho (5 line).",
-    "a": "Apne aas-paas dekh kar likho."
-   }
-  ]
- }
+ ]
 }

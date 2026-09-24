@@ -19,40 +19,12 @@
    "text": "Kisi cheez ko do barabar hisson me baanto to har hissa aadha (1/2) hota hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "Aadha, chauthai, teen chauthai - baantne ka hisaab! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aadha (half)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Aadha, chauthai, teen chauthai - baantne ka hisaab!",
-    "Kisi cheez ko do barabar hisson me baanto to har hissa aadha (1/2) hota hai.",
-    "\"aadha (half)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Chaar barabar hisson me baanto to har hissa chauthai (1/4) hota hai."
   },
   {
    "type": "p",
    "text": "Aadhe se aadha = chauthai. Do chauthai = aadha."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Chaar barabar hisson me baanto to har hissa chauthai (1/4) hota hai. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Chaar barabar hisson me baanto to har hissa chauthai (1/4) hota hai."
-   ]
   },
   {
    "type": "objects",
@@ -83,20 +55,6 @@
    "widths": [
     180,
     303
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "\"3 hisse\" kya hota hai?",
-    "\"barabar (equal)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "1/3 (tihai)",
-    "\"barabar (equal)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -163,6 +121,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "12 ke aadhe kitne hote hain?",
@@ -176,6 +135,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek cake 8 hisson me kata. Tumne 2 hisse khaye. Kitna hissa khaya? Aadha hua ya chauthai?",

@@ -21,18 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Aakash ke aage - taare, grah aur antariksh! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"suraj\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Prithvi ________ ke charon taraf ghoomti hai - suraj ek tara (star) hai, prithvi grah (planet) hai.",
+     "a": "suraj"
+    },
+    {
+     "q": "Table dekhkar batao: Budh ka khaas baat kya hai?",
+     "a": "sabse chhota"
+    },
+    {
+     "q": "Sahi ya galat batao: Aage chalkar hum antariksh me vaspatti (colony) banane ka sapna dekhte hain - jaise ISRO ke plans.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Aakash ke aage - taare, grah aur antariksh!",
-    "Prithvi suraj ke charon taraf ghoomti hai - suraj ek tara (star) hai, prithvi grah (planet) hai.",
-    "\"suraj\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +47,28 @@
    "text": "Chand prithvi ka upgrah (satellite) hai; suraj ke charon taraf 7-8 grah aur unke upgrah hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Saur mandal ke 8 grah: Budh, Shukra, Prithvi, Mangal, Guru, Shani, Arun, Varun. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Saur mandal ke 8 grah: Budh, Shukra, Prithvi, Mangal, Guru, Shani, Arun, Varun.",
-    "Chand prithvi ka upgrah (satellite) hai; suraj ke charon taraf 7-8 grah aur unke upgrah hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Tara (stars) raat me chamakte hain - wo door ke suraj hain; nakshatra (constellation) binduon ki aakritiyan."
   },
   {
-   "type": "p",
-   "text": "Antariksh mejh (space) me astronauts jaate hain - ISS me research hoti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Tara (stars) raat me chamakte hain - wo door ke suraj hain; nakshatra (constellation)... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"upgrah\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Saur mandal ke 8 grah: Budh, Shukra, ________, Mangal, Guru, Shani, Arun, Varun.",
+     "a": "Prithvi"
+    },
+    {
+     "q": "Sahi ya galat batao: Sooraj se hamein praksh aur oorja milti hai; chaand se tides banti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Tara (stars) raat me chamakte hain - wo door ke suraj hain; nakshatra (constellation) binduon ki aakritiyan.",
-    "Antariksh mejh (space) me astronauts jaate hain - ISS me research hoti hai.",
-    "\"upgrah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Antariksh mejh (space) me astronauts jaate hain - ISS me research hoti hai."
   },
   {
    "type": "p",
@@ -186,6 +176,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bharat ka Chandra mission ka naam likho.",
@@ -199,6 +190,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Saur mandal ke 8 grah kram se likho.",

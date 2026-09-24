@@ -19,22 +19,6 @@
    "text": "Paint me aakaar (shapes) banane ka tool hota hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.1",
-   "items": [
-    "Paint Shapes and Colours (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"paint\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Paint Shapes and Colours (Computer) - padho, samjho, karo.",
-    "Paint me aakaar (shapes) banane ka tool hota hai.",
-    "\"paint\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rectangle, circle aur line chuno."
   },
@@ -43,36 +27,12 @@
    "text": "Fill tool se rang bharna."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.2",
-   "items": [
-    "Rectangle, circle aur line chuno. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Rectangle, circle aur line chuno."
-   ]
-  },
-  {
    "type": "p",
    "text": "Brush se moti-teli rekha."
   },
   {
    "type": "p",
    "text": "Save karke apna chitr rakho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.3",
-   "items": [
-    "\"fill\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"fill\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -153,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Paint Shapes and Colours ke bare me ek line likho.",
@@ -166,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paint Shapes and Colours par 5 line likho - kya, kaise aur kyun.",
@@ -179,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

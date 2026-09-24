@@ -21,18 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sher daudta hai, mendhak koodta hai, saanp rengta hai - har jeev apne tarike se chalta... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"stride\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: The lion walks with the proudest ________,",
+     "a": "stride"
+    },
+    {
+     "q": "Table dekhkar batao: lion ka how it moves kya hai?",
+     "a": "walks / strides"
+    },
+    {
+     "q": "Sahi ya galat batao: how many ways to move are found!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sher daudta hai, mendhak koodta hai, saanp rengta hai - har jeev apne tarike se chalta hai!",
-    "The lion walks with the proudest stride,",
-    "\"stride\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +47,28 @@
    "text": "The snake goes winding, round and round,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.2",
-   "items": [
-    "the frog goes hopping, hop and glide. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "the frog goes hopping, hop and glide.",
-    "The snake goes winding, round and round,"
-   ]
-  },
-  {
    "type": "p",
    "text": "the monkey swings without a sound."
   },
   {
-   "type": "p",
-   "text": "The fish goes swimming, swish and sway,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "the monkey swings without a sound. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"wind\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: the frog goes ________, hop and glide.",
+     "a": "hopping"
+    },
+    {
+     "q": "Sahi ya galat batao: The worm goes wriggling on the ground -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "the monkey swings without a sound.",
-    "The fish goes swimming, swish and sway,",
-    "\"wind\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The fish goes swimming, swish and sway,"
   },
   {
    "type": "p",
@@ -194,6 +184,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "How does a fish move?",
@@ -207,6 +198,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two creatures and how they move - words of your own.",

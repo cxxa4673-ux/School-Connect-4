@@ -15,24 +15,24 @@
    "text": "Jaisa Sawaal Waisa Jawaab (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Kahani me saadhu ke sawaal ka chatur jawaab diya jaata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Jaisa Sawaal Waisa Jawaab (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"saadhu\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kahani me ________ ke sawaal ka chatur jawaab diya jaata hai.",
+     "a": "saadhu"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka mool bhav: chatur (clever) se hi samasya hal hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Jaisa Sawaal Waisa Jawaab (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
-    "Kahani me saadhu ke sawaal ka chatur jawaab diya jaata hai.",
-    "\"saadhu\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kahani me saadhu ke sawaal ka chatur jawaab diya jaata hai."
   },
   {
    "type": "p",
@@ -45,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Har sawaal ka jawaab usi tarah dena chahiye - \"jaisa sawaal waisa jawaab\". - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Har sawaal ka jawaab usi tarah dena ________ - \"jaisa sawaal waisa jawaab\".",
+     "a": "chahiye"
+    },
+    {
+     "q": "Sahi ya galat batao: Sawaal sunne ke baad sochna - phir jawab dena.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Har sawaal ka jawaab usi tarah dena chahiye - \"jaisa sawaal waisa jawaab\".",
-    "Buddhi (wisdom) se bade se bada sawaal hal ho jaata hai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Chunauti (challenge) me bharna nahi, shant rehna."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Saadhu aur sainik (soldier) ke beech ki baatcheet. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"jawaab\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Saadhu aur sainik (soldier) ke beech ki baatcheet.",
-    "Chunauti (challenge) me bharna nahi, shant rehna.",
-    "\"jawaab\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -178,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Jaisa sawaal waisa jawaab\" ka matlab likho.",
@@ -191,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -204,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Dost se ek paheli ka sawaal poochho aur uska jawaab likho.",

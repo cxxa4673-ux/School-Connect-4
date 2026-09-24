@@ -15,44 +15,57 @@
    "text": "Chandra Gahna se Lautati Ber (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Chandra Gahna se Lautati Ber (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"shaam\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kedarnath Agrawal ki kavita - ________ (evening) ka varnan.",
+     "a": "shaam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: prakriti, shaam aur kalpana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chandra Gahna se Lautati Ber (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
-    "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan.",
-    "\"shaam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan."
   },
   {
    "type": "p",
    "text": "Shaam ke rang, chidiya aur gaon ka drishya."
   },
   {
-   "type": "p",
-   "text": "Kavi ki aasha aur chintaa."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Shaam ke rang, chidiya aur gaon ka drishya. - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Shaam ke rang, ________ aur gaon ka drishya.",
+     "a": "chidiya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha me srishan (creative imagery).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Shaam ke rang, chidiya aur gaon ka drishya."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavi ki aasha aur chintaa."
   },
   {
    "type": "p",
@@ -61,22 +74,6 @@
   {
    "type": "p",
    "text": "Vishay: prakriti, shaam aur kalpana."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Bhasha me srishan (creative imagery). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gaon\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bhasha me srishan (creative imagery).",
-    "Vishay: prakriti, shaam aur kalpana.",
-    "\"gaon\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -129,29 +126,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Abhyas tip: kavita ka samay (time) pehchan kar likho."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: shaam, chidiya, gaon, kalpana.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Is paath ka mool vishay?",
@@ -160,8 +140,7 @@
         "khel",
         "vyapar"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Lekhak/kavi ka sandesh?",
@@ -170,208 +149,115 @@
         "maza",
         "dhan"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Chandra Gahna se Lautati Ber (Kavita) - kavita | bhav-arth, shabd aur abhyas\nKathan II: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Shaam ke rang, chidiya aur gaon ka drishya\nKathan II: Ber - creation",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Ber berry/evening time hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Bhasha me srishan (creative imagery)\nKathan II: Vishay: prakriti, shaam aur kalpana",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Gahna - jewellery\nKathan II: Gahna - berry/evening time",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Gahna jewellery hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Is vishay par apna anubhav ya vichaar likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
-       "marks": 2
+       "q": "Abhikathan (A): Shaam ke rang, chidiya aur gaon ka drishya.\nKaaran (R): Bhasha me srishan (creative imagery).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bhasha me srishan (creative imagery).\nKaaran (R): Vishay: prakriti, shaam aur kalpana.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "marks_each": 2,
-     "total": 2,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Gahna\" aur \"Ber\" me do farak likho.",
-       "a": "Gahna - jewellery; Ber - berry/evening time",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Chandra Gahna se Lautati Ber (Kavita) - kavita | bhav-arth, shabd aur...",
-       "a": "Chandra Gahna se Lautati Ber (Kavita) - kavita | bhav-arth, shabd aur abhyas",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan",
-       "a": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Shaam ke rang, chidiya aur gaon ka drishya",
-       "a": "Shaam ke rang, chidiya aur gaon ka drishya",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya.",
-       "marks": 5
+       "a": "Apne shabdon me likho: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
       },
       {
        "q": "Paath ka ek pramukh bindu likho.",
-       "a": "Apne shabdon me likho: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Apne shabdon me likho: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Chandra Gahna se Lautati Ber (Kavita) - kavita | bhav-arth, shabd aur abhyas Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya",
-       "sub": [
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Chandra Gahna se Lautati Ber (Kavita)",
+       "passage": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya.",
+       "parts": [
         {
-         "q": "Passage ke anusaar shaam ke baare me likha hai - do line me batao.",
-         "a": "Chandra Gahna se Lautati Ber (Kavita) - kavita | bhav-arth, shabd aur abhyas",
-         "marks": 1
+         "q": "Passage me aaye \"shaam\" shabd ka arth apne shabdon me likho.",
+         "a": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: prakriti, shaam aur kalpana.",
+         "a": "Vishay: prakriti, shaam aur kalpana."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Shaam ke rang, chidiya aur gaon ka drishya",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Gahna ke liye kya diya gaya hai?",
+         "a": "jewellery"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 34,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka samay (time) pehchan kar likho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Is paath ka mool vishay?",
-    "options": [
-     "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan",
-     "khel",
-     "vyapar"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Lekhak/kavi ka sandesh?",
-    "options": [
-     "Shaam ke rang, chidiya aur gaon ka drishya",
-     "maza",
-     "dhan"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [],
-  "long": [
-   {
-    "q": "Ek shabd ka arth likho.",
-    "a": "Apne shabdon me likho: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
-   },
-   {
-    "q": "Paath ka ek pramukh bindu likho.",
-    "a": "Apne shabdon me likho: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
-   },
-   {
-    "q": "Paath ka saar 6-8 line me likho.",
-    "a": "Saar: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
-   },
-   {
-    "q": "Ise aaj ke samaj se jodo (5 line).",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Is vishay par apna anubhav ya vichaar likho.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

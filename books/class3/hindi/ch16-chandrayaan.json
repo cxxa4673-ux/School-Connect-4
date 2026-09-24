@@ -15,46 +15,48 @@
    "text": "Chandrayaan (Samvad) - samvad | padho, samjho aur abhyas karo."
   },
   {
-   "type": "p",
-   "text": "Chandrayaan - Bharat ka chaand (moon) mission."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Chandrayaan (Samvad) - samvad | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chandrayaan\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ - Bharat ka chaand (moon) mission.",
+     "a": "Chandrayaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: vigyan, shodh aur rashtra gaurav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chandrayaan (Samvad) - samvad | padho, samjho aur abhyas karo.",
-    "Chandrayaan - Bharat ka chaand (moon) mission.",
-    "\"chandrayaan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chandrayaan - Bharat ka chaand (moon) mission."
   },
   {
    "type": "p",
    "text": "Samvaad (dialogue) ke roop me jaankari."
   },
   {
-   "type": "p",
-   "text": "Vigyan (science) aur antariksh (space) ki jaankari."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Samvaad (dialogue) ke roop me jaankari. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Vigyan (science) aur ________ (space) ki jaankari.",
+     "a": "antariksh"
+    },
+    {
+     "q": "Sahi ya galat batao: ISRO ke vaigyanikon ka parishram.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Samvaad (dialogue) ke roop me jaankari.",
-    "Vigyan (science) aur antariksh (space) ki jaankari."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vigyan (science) aur antariksh (space) ki jaankari."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Vishay: vigyan, shodh aur rashtra gaurav."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
-   "items": [
-    "ISRO ke vaigyanikon ka parishram. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"isro\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "ISRO ke vaigyanikon ka parishram.",
-    "Vishay: vigyan, shodh aur rashtra gaurav.",
-    "\"isro\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Chaand ka doosra naam likho.",
@@ -172,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Chandrayaan par 5 line likho.",
@@ -185,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Raat ko chaand dekho aur uska aakaar likho.",

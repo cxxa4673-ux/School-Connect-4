@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ulta-pulta desh - jahan sab kuch ulta hota hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"topsy-turvy\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: The ________ walk upon their heads,",
+     "a": "people"
+    },
+    {
+     "q": "Sahi ya galat batao: and the teacher learns from you!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ulta-pulta desh - jahan sab kuch ulta hota hai!",
-    "The people walk upon their heads,",
-    "\"topsy-turvy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,38 +43,28 @@
    "text": "the sun comes up when the moon goes down"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "and sleep in beds on the wall, the sun comes up when the moon goes down - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "and sleep in beds on the wall, the sun comes up when the moon goes down"
-   ]
-  },
-  {
    "type": "p",
    "text": "in that funny land of all."
   },
   {
-   "type": "p",
-   "text": "There birds swim and fishes fly,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "There birds swim and fishes fly, - ise apne shabdon me samjhao.",
-    "\"upside down\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: the sun ________ up when the moon goes down",
+     "a": "comes"
+    },
+    {
+     "q": "Sahi ya galat batao: the children sit in the sky at night",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "There birds swim and fishes fly,",
-    "\"upside down\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "There birds swim and fishes fly,"
   },
   {
    "type": "p",
@@ -161,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What do the cows wear?",
@@ -174,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 funny lines about your own topsy-turvy land.",

@@ -15,46 +15,52 @@
    "text": "Bharat me sainkdon samuday, bhasha aur parampara - sabka ghar!"
   },
   {
-   "type": "p",
-   "text": "Bharat me 700 se zyada janjatiyan (tribes) aur sainkdon bhashaayein hain - jaise Gond, Bhil, Santhal, Toda, Jarawa."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bharat me sainkdon samuday, bhasha aur parampara - sabka ghar! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"janjati (tribe)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Bharat me 700 se zyada janjatiyan (tribes) aur sainkdon ________ hain - jaise Gond, Bhil, Santhal, Toda, Jarawa.",
+     "a": "bhashaayein"
+    },
+    {
+     "q": "Table dekhkar batao: Gond ka kshetra kya hai?",
+     "a": "Madhya Bharat"
+    },
+    {
+     "q": "Sahi ya galat batao: Alag hote hue bhi humein jodne wale cheez: lok kathayein, mela, tyohaar aur ek saajha itihaas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bharat me sainkdon samuday, bhasha aur parampara - sabka ghar!",
-    "Bharat me 700 se zyada janjatiyan (tribes) aur sainkdon bhashaayein hain - jaise Gond, Bhil, Santhal, Toda, Jarawa.",
-    "\"janjati (tribe)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 700 se zyada janjatiyan (tribes) aur sainkdon bhashaayein hain - jaise Gond, Bhil, Santhal, Toda, Jarawa."
   },
   {
    "type": "p",
    "text": "Adivasi samuday jungle, pahar aur tat ke paas rehte hain. Unki kala, nritya (Chhau, Gussadi), dharma aur bhasha alag hain."
   },
   {
-   "type": "p",
-   "text": "Bhasha ke prakar: Indo-Aryan (Hindi, Bangla), Dravid (Tamil, Telugu), Austro-Asiatic (Santhali), Tibeto-Burman."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Adivasi samuday jungle, pahar aur tat ke paas rehte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ samuday jungle, pahar aur tat ke paas rehte hain.",
+     "a": "Adivasi"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat ka samvidhaan sabhi bhasha, dharm aur sanskriti ka aadar karta hai (Article 29-30).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Adivasi samuday jungle, pahar aur tat ke paas rehte hain.",
-    "Unki kala, nritya (Chhau, Gussadi), dharma aur bhasha alag hain."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bhasha ke prakar: Indo-Aryan (Hindi, Bangla), Dravid (Tamil, Telugu), Austro-Asiatic (Santhali), Tibeto-Burman."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Alag hote hue bhi humein jodne wale cheez: lok kathayein, mela, tyohaar aur ek saajha itihaas."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Bharat ka samvidhaan sabhi bhasha, dharm aur sanskriti ka aadar karta hai (Article 29-30). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bhasha (language)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bharat ka samvidhaan sabhi bhasha, dharm aur sanskriti ka aadar karta hai (Article 29-30).",
-    "Alag hote hue bhi humein jodne wale cheez: lok kathayein, mela, tyohaar aur ek saajha itihaas.",
-    "\"bhasha (language)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -179,6 +169,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do janjati ke naam likho.",
@@ -192,6 +183,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ilaake ke kisi samuday/parampara ke baare me 5 line likho.",

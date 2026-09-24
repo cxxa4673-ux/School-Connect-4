@@ -19,22 +19,6 @@
    "text": "Paani, doodh aur tel litre (l) aur millilitre (ml) me naapte hain. 1 l = 1000 ml."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
-   "items": [
-    "Balti, mug, glass, bottle - kaun kitna paani rakhta hai? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"litre\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Balti, mug, glass, bottle - kaun kitna paani rakhta hai?",
-    "Paani, doodh aur tel litre (l) aur millilitre (ml) me naapte hain.",
-    "\"litre\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Bartan",
@@ -74,18 +58,6 @@
     "4 mug milkar kitna paani?",
     "2 litre me kitne ml?",
     "Kitne glass se 1 litre bharega (200 ml ke)?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "\"Chhota glass\" kya hota hai?"
-   ],
-   "answers": [
-    "200 ml"
    ]
   },
   {
@@ -143,6 +115,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "3 litre me kitne ml?",
@@ -156,6 +129,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek balti me 10 litre paani hai. 4 litre use ho gaya. Kitna bacha?",
@@ -165,6 +139,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek din me tum kitna paani peete ho? Litre me likho.",
@@ -172,22 +147,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Ek bottle me 1 litre paani bharo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kapasiti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek bottle me 1 litre paani bharo.",
-    "Chhote glass se naapo - kitne glass bhare?",
-    "\"kapasiti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

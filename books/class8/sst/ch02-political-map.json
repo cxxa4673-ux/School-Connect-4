@@ -15,24 +15,28 @@
    "text": "Raajvansh aaye, gaye - Bharat ka nakshe badalta gaya!"
   },
   {
-   "type": "p",
-   "text": "8ve se 18ve sadi tak Bharat me kaee rajvansh aaye - Rajput, Turk, Afghan, Mughal, Maratha."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Raajvansh aaye, gaye - Bharat ka nakshe badalta gaya! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"Delhi Sultanat\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Mahmud ________ (11ve sadi) ne 17 baar hamla kiya - loot aur mandir todna uska kaam tha.",
+     "a": "Ghazni"
+    },
+    {
+     "q": "Table dekhkar batao: Gulam vansh ka samay kya hai?",
+     "a": "1206-1290"
+    },
+    {
+     "q": "Sahi ya galat batao: Is daur me nakshe badle, par bhasha, kala aur kheti bhi mili-juli hui.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Raajvansh aaye, gaye - Bharat ka nakshe badalta gaya!",
-    "8ve se 18ve sadi tak Bharat me kaee rajvansh aaye - Rajput, Turk, Afghan, Mughal, Maratha.",
-    "\"Delhi Sultanat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "8ve se 18ve sadi tak Bharat me kaee rajvansh aaye - Rajput, Turk, Afghan, Mughal, Maratha."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Mahmud Ghazni (11ve sadi) ne 17 baar hamla kiya - loot aur mandir todna uska kaam tha. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Muhammad Ghori ne 1192 me Prithviraj Chauhan ko Tarain ke yudh me haraya - ________ shuru.",
+     "a": "Delhi Sultanat"
+    },
+    {
+     "q": "Sahi ya galat batao: Mughal: Babur (1526 Panipat) se Aurangzeb tak; Akbar ki neetiyan - sulh-i-kul, mansabdari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Mahmud Ghazni (11ve sadi) ne 17 baar hamla kiya - loot aur mandir todna uska kaam tha.",
-    "Muhammad Ghori ne 1192 me Prithviraj Chauhan ko Tarain ke yudh me haraya - Delhi Sultanat shuru."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Vijayanagar aur Bahmani - dakshin ke do bade raajya; Krishnadevaraya Vijayanagar ka prasiddh raja."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Delhi Sultanat: Gulam vansh (Qutbuddin Aibak, Qutab Minar), Khilji (Alauddin), Tughlaq... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"Mughal\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Delhi Sultanat: Gulam vansh (Qutbuddin Aibak, Qutab Minar), Khilji (Alauddin), Tughlaq (Muhammad bin Tughlaq), Sayyid, Lodi.",
-    "Vijayanagar aur Bahmani - dakshin ke do bade raajya; Krishnadevaraya Vijayanagar ka prasiddh raja.",
-    "\"Mughal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -187,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sulh-i-kul ka matlab kya hai?",
@@ -200,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ghori ki jeet ke baad Bharat me kya-kya badla - 5 point likho.",

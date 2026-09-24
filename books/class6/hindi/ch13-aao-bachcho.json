@@ -15,46 +15,52 @@
    "text": "Aao Bachcho Tumhe Dikhayen Jhaanki Hindustan Ki - kavita | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Kavita Bharat ke vividh roop dikhati hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Aao Bachcho Tumhe Dikhayen Jhaanki Hindustan Ki - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"hindustan\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kavita Bharat ke vividh roop ________ hai.",
+     "a": "dikhati"
+    },
+    {
+     "q": "Table dekhkar batao: Taj Mahal ka rajya kya hai?",
+     "a": "Uttar Pradesh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: rashtra prem, sanskriti aur ekta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Aao Bachcho Tumhe Dikhayen Jhaanki Hindustan Ki - kavita | bhav-arth, shabd aur abhyas.",
-    "Kavita Bharat ke vividh roop dikhati hai.",
-    "\"hindustan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavita Bharat ke vividh roop dikhati hai."
   },
   {
    "type": "p",
    "text": "Himalaya, Ganga, Taj Mahal, mandir-masjid - vividhata."
   },
   {
-   "type": "p",
-   "text": "Bharat ki ekta aur sanskriti ka gaurav."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Himalaya, Ganga, Taj Mahal, mandir-masjid - vividhata. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Himalaya, Ganga, Taj Mahal, ________ - vividhata.",
+     "a": "mandir-masjid"
+    },
+    {
+     "q": "Sahi ya galat batao: Yuvaon ka kartavya - desh ki seva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Himalaya, Ganga, Taj Mahal, mandir-masjid - vividhata.",
-    "Bharat ki ekta aur sanskriti ka gaurav."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki ekta aur sanskriti ka gaurav."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Yuvaon ka kartavya - desh ki seva."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Bachchon ko desh ke bare me jaanna chahiye. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sanskriti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bachchon ko desh ke bare me jaanna chahiye.",
-    "Yuvaon ka kartavya - desh ki seva.",
-    "\"sanskriti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -164,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek rashtra-prateek likho.",
@@ -177,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bharat ka gaurav 6 line me likho.",
@@ -190,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne kshetra ka ek darshniya sthal likho.",

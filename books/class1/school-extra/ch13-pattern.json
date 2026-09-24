@@ -19,22 +19,6 @@
    "text": "Pattern (design) baar-baar dohrane se banta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
-   "items": [
-    "Pattern and Decoration (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"pattern\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Pattern and Decoration (Drawing) - padho, samjho, karo.",
-    "Pattern (design) baar-baar dohrane se banta hai.",
-    "\"pattern\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bindu (dot), rekha aur aakaar se design banao."
   },
@@ -43,42 +27,12 @@
    "text": "Phool, patti aur pankh ke pattern aasan hote hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "Bindu (dot), rekha aur aakaar se design banao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Bindu (dot), rekha aur aakaar se design banao.",
-    "Phool, patti aur pankh ke pattern aasan hote hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kaagaz ko mod kar pattern banao."
   },
   {
    "type": "p",
    "text": "Savdhani: pattern saaf aur barabar ho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Kaagaz ko mod kar pattern banao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dot\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kaagaz ko mod kar pattern banao.",
-    "Savdhani: pattern saaf aur barabar ho.",
-    "\"dot\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Pattern and Decoration ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Pattern and Decoration par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

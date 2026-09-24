@@ -19,22 +19,6 @@
    "text": "Search engine me sahi shabd likho."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
-   "items": [
-    "Internet Search Skills (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"search\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Internet Search Skills (Computer) - padho, samjho, karo.",
-    "Search engine me sahi shabd likho.",
-    "\"search\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Chhote aur saaf sawaal se achha result milta hai."
   },
@@ -43,40 +27,12 @@
    "text": "Ek se zyada srot (source) dekho."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Chhote aur saaf sawaal se achha result milta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Chhote aur saaf sawaal se achha result milta hai.",
-    "Ek se zyada srot (source) dekho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Jaankari sahi hai ya nahi - check karo."
   },
   {
    "type": "p",
    "text": "Copy-paste se pehle samjho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Jaankari sahi hai ya nahi - check karo. - ise apne shabdon me samjhao.",
-    "\"result\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Jaankari sahi hai ya nahi - check karo.",
-    "\"result\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Internet Search Skills ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Internet Search Skills par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

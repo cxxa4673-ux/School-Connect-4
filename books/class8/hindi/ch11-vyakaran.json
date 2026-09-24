@@ -15,46 +15,52 @@
    "text": "Vyakaran: Sandhi, Samas, Kaal aur Vachya - vyakaran | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Sandhi - svar sandhi, vyanjan sandhi, visarg sandhi."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Vyakaran: Sandhi, Samas, Kaal aur Vachya - vyakaran | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sandhi\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Sandhi - svar ________, vyanjan sandhi, visarg sandhi.",
+     "a": "sandhi"
+    },
+    {
+     "q": "Table dekhkar batao: Sandhi ka udaharan kya hai?",
+     "a": "surya + uday = suryoday"
+    },
+    {
+     "q": "Sahi ya galat batao: Vachya - karta, karm aur bhav vachya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Vyakaran: Sandhi, Samas, Kaal aur Vachya - vyakaran | bhav-arth, shabd aur abhyas.",
-    "Vyakaran: Sandhi, Samas, Kaal aur Vachya - vyakaran | bhav-arth, shabd aur abhyas.",
-    "\"sandhi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sandhi - svar sandhi, vyanjan sandhi, visarg sandhi."
   },
   {
    "type": "p",
    "text": "Samas - tatpurush, dwandwa, bahuvrihi, dwigu."
   },
   {
-   "type": "p",
-   "text": "Kaal - vartaman, bhootkaal, bhavishy."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Samas - tatpurush, dwandwa, bahuvrihi, dwigu. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Samas - tatpurush, dwandwa, ________, dwigu.",
+     "a": "bahuvrihi"
+    },
+    {
+     "q": "Sahi ya galat batao: Kaal - vartaman, bhootkaal, bhavishy.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Samas - tatpurush, dwandwa, bahuvrihi, dwigu.",
-    "Kaal - vartaman, bhootkaal, bhavishy."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kaal - vartaman, bhootkaal, bhavishy."
   },
   {
    "type": "p",
@@ -63,20 +69,6 @@
   {
    "type": "p",
    "text": "Karak aur vibhakti ka prayog."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Vachya - karta, karm aur bhav vachya. - ise apne shabdon me samjhao.",
-    "\"kaal\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Vachya - karta, karm aur bhav vachya.",
-    "\"kaal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -162,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -175,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -188,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

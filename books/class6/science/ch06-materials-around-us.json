@@ -21,18 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Lakdi, loha, plastic, kapda - kis ka kya kaam? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"padarth\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Har samaan alag ________ (material) se banta hai - aur uska chunav kaam ke hisaab se hota hai.",
+     "a": "padarth"
+    },
+    {
+     "q": "Table dekhkar batao: Lakdi ka gun kya hai?",
+     "a": "halka, katne me aasan"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghar me plastic ki jagah mitti, jute aur steel ke bartan use karna paryavaran ke liye achha hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Lakdi, loha, plastic, kapda - kis ka kya kaam?",
-    "Har samaan alag padarth (material) se banta hai - aur uska chunav kaam ke hisaab se hota hai.",
-    "\"padarth\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +47,28 @@
    "text": "Lakdi halki aur aasani se kaati ja sakti hai - isliye furniture banta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Padarthon ke gun: kathorta (hardness), lachilapan (flexibility), chalak (transparent) aur... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Padarthon ke gun: kathorta (hardness), lachilapan (flexibility), chalak (transparent) aur kuchh (opaque), chhiddar (porous).",
-    "Lakdi halki aur aasani se kaati ja sakti hai - isliye furniture banta hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Loha mazboot hota hai - pula, chaku aur auzaar loha ke bante hain."
   },
   {
-   "type": "p",
-   "text": "Plastic paani se bachata hai, halka hai, par jalne par zeherila dhuan deta hai - isliye kam karna chahiye."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Loha mazboot hota hai - pula, chaku aur auzaar loha ke bante hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chalak\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Lakdi halki aur aasani se kaati ja sakti hai - isliye ________ banta hai.",
+     "a": "furniture"
+    },
+    {
+     "q": "Sahi ya galat batao: Kapda halka, malleable aur hawa aane deta hai - hum ise pehnte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Loha mazboot hota hai - pula, chaku aur auzaar loha ke bante hain.",
-    "Plastic paani se bachata hai, halka hai, par jalne par zeherila dhuan deta hai - isliye kam karna chahiye.",
-    "\"chalak\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Plastic paani se bachata hai, halka hai, par jalne par zeherila dhuan deta hai - isliye kam karna chahiye."
   },
   {
    "type": "p",
@@ -191,6 +181,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kaanch ka ek gun likho.",
@@ -204,6 +195,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Plastic se bacho\" - 5 line me likho ki hum plastic kam kaise karein.",

@@ -15,24 +15,24 @@
    "text": "Daan ka Hisaab (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Daan (donation) aur hisaab (accounts) ka kissa."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Daan ka Hisaab (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"daan\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Daan karne se bhi ________ (wisdom) chahiye.",
+     "a": "samajhdari"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka sandesh: soch samajh kar dein.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Daan ka Hisaab (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
-    "Daan (donation) aur hisaab (accounts) ka kissa.",
-    "\"daan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Daan (donation) aur hisaab (accounts) ka kissa."
   },
   {
    "type": "p",
@@ -45,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Daan karne se bhi samajhdari (wisdom) chahiye. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Sahi jagah aur sahi samay par dena hi ________.",
+     "a": "daan"
+    },
+    {
+     "q": "Sahi ya galat batao: Imaandaari (honesty) sabse bada gun.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Daan karne se bhi samajhdari (wisdom) chahiye.",
-    "Lalach (greed) aur sanyam (control) me farak."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Paise ka hisaab rakhna - ghar aur desh dono ke liye zaroori."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Sahi jagah aur sahi samay par dena hi daan. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"imaandaari\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sahi jagah aur sahi samay par dena hi daan.",
-    "Paise ka hisaab rakhna - ghar aur desh dono ke liye zaroori.",
-    "\"imaandaari\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -178,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sahi daan kaisa hota hai?",
@@ -191,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -204,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ek din ka kharch likho - hisaab banao.",

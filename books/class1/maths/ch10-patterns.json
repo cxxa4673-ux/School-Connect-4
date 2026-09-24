@@ -19,22 +19,6 @@
    "text": "Jab koi cheez ek hi tarah baar-baar dohrayi jaati hai, use pattern kehte hain. Pattern rang me, shape me aur numbers me bhi hota hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
-   "items": [
-    "Jab koi cheez ek hi tarah baar-baar dohrayi jaati hai, use pattern kehte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"pattern (dohrana)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Jab koi cheez ek hi tarah baar-baar dohrayi jaati hai, use pattern kehte hain.",
-    "Pattern rang me, shape me aur numbers me bhi hota hai.",
-    "\"pattern (dohrana)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "objects",
    "shape": "apple",
    "count": 4,
@@ -57,18 +41,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Numbers me pattern: 1, 3, 5, 7 (har baar 2 zyada)."
-   ],
-   "answers": [
-    "Numbers me pattern: 1, 3, 5, 7 (har baar 2 zyada)"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "2, 4, 6, ... agla number kya hoga?",
@@ -81,22 +53,6 @@
    "kind": "activity",
    "title": "Pattern banao",
    "text": "Rangin kagaz ke do rang lein. Ek lal, ek peela - ek ke baad ek chipkao. Apna pattern dost ko dikhao aur poocho: agla kya?"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "Ek lal, ek peela - ek ke baad ek chipkao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"number pattern\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek lal, ek peela - ek ke baad ek chipkao.",
-    "Apna pattern dost ko dikhao aur poocho: agla kya?",
-    "\"number pattern\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",

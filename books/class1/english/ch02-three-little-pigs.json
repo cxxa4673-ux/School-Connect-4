@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Purani kahani, naye shabdon me! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"pig\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Once there were three ________ pigs.",
+     "a": "little"
+    },
+    {
+     "q": "Sahi ya galat batao: The three pigs stayed safe inside and laughed at the wolf.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Purani kahani, naye shabdon me!",
-    "Teen chhote suar apna ghar banate hain.",
-    "\"pig\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,40 +43,28 @@
    "text": "The second pig made a house of sticks. It was strong."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "The first pig made a house of straw. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "The first pig made a house of straw.",
-    "The second pig made a house of sticks."
-   ]
-  },
-  {
    "type": "p",
    "text": "The third pig made a house of bricks. It took many days."
   },
   {
-   "type": "p",
-   "text": "One day a big wolf came. He huffed and he puffed."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "The third pig made a house of bricks. - ise apne shabdon me samjhao.",
-    "\"straw (bhusa)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: The first pig made a ________ of straw.",
+     "a": "house"
+    },
+    {
+     "q": "Sahi ya galat batao: But the brick house did not fall!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "The third pig made a house of bricks.",
-    "\"straw (bhusa)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "One day a big wolf came. He huffed and he puffed."
   },
   {
    "type": "p",

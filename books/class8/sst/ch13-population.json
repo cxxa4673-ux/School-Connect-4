@@ -15,24 +15,28 @@
    "text": "Jansankhya - ek taiyaar aur ek jokhim!"
   },
   {
-   "type": "p",
-   "text": "Jansankhya kisi kshetra me rahne wale logon ki kul sankhya hai - 2011 ki ganana ke anusaar Bharat ki jansankhya 121 crore thi."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Jansankhya - ek taiyaar aur ek jokhim! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"jansankhya\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Jansankhya kisi kshetra me rahne wale logon ki kul sankhya hai - 2011 ki ganana ke anusaar Bharat ki ________ 121 crore thi.",
+     "a": "jansankhya"
+    },
+    {
+     "q": "Table dekhkar batao: Kul jansankhya ka 2011 ka aankda kya hai?",
+     "a": "121 crore"
+    },
+    {
+     "q": "Sahi ya galat batao: Samadhan: shiksha, swayam-sahay samuh, parivar niyojan ki jaankari, kaushal vikas aur naye kaam.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Jansankhya - ek taiyaar aur ek jokhim!",
-    "Jansankhya kisi kshetra me rahne wale logon ki kul sankhya hai - 2011 ki ganana ke anusaar Bharat ki jansankhya 121 crore thi.",
-    "\"jansankhya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya kisi kshetra me rahne wale logon ki kul sankhya hai - 2011 ki ganana ke anusaar Bharat ki jansankhya 121 crore thi."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Jansankhya ke aadhar: janm dar, mrityu dar, palayan (migration). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Jansankhya ki sanrachna: umar, ________, saaksharta, kasba (city) aur gaon.",
+     "a": "ling-anupat"
+    },
+    {
+     "q": "Sahi ya galat batao: Jokhim: bijli-paani-ghar-school-parth ki kami, berajgari, pradushan, kheti par daba.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Jansankhya ke aadhar: janm dar, mrityu dar, palayan (migration).",
-    "Jansankhya ki sanrachna: umar, ling-anupat, saaksharta, kasba (city) aur gaon."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Achhi taraf: zyada yuva (demographic dividend) - kaam karne wali shakti, badhta bazaar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Saaksharta dar 2011 me 74% thi - purush 82%, mahila 65%. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ling anupat\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Saaksharta dar 2011 me 74% thi - purush 82%, mahila 65%.",
-    "Shiksha hi badlav ki chaabi hai.",
-    "\"ling anupat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -181,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ling anupat 943 ka matlab kya hai?",
@@ -194,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Jansankhya badhne se hone wali 3 samasyaein likho.",

@@ -19,22 +19,6 @@
    "text": "Kahani wale sawaal me pehle likho: kitne the, kitne aaye, kitne gaye. Phir jod ya ghatav karo."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Bade number wale sawaal, kahani ke saath - ganit mazedar lagta hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sawaal (problem)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bade number wale sawaal, kahani ke saath - ganit mazedar lagta hai!",
-    "Kahani wale sawaal me pehle likho: kitne the, kitne aaye, kitne gaye.",
-    "\"sawaal (problem)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "bullets",
    "items": [
     "Raju ke paas 320 rupaye the. Usne 145 ka khel khareeda -> 320 - 145 = 175 rupaye bache.",
@@ -49,18 +33,6 @@
     "Aapke paas 200 hai, 75 kharch hua - kitna bacha?",
     "125 + 275 ka jawaab batao.",
     "Missing number: 450 + ___ = 600"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Raju ke paas 320 rupaye the. Usne 145 ka khel khareeda -> 320 - 145 = ."
-   ],
-   "answers": [
-    "Raju ke paas 320 rupaye the. Usne 145 ka khel khareeda -> 320 - 145 = 175 rupaye bache."
    ]
   },
   {
@@ -118,6 +90,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "480 - 156 = ___",
@@ -135,6 +108,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek dukan me 550 pencil thi. 275 bik gayi, phir 100 aayi. Ab kitni hain?",
@@ -144,6 +118,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aisa sawaal banao jiska jawaab 150 ho.",
@@ -151,22 +126,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Ghar ki cheezein becho aur \"kharido\". - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"missing number\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ghar ki cheezein becho aur \"kharido\".",
-    "Har baar likho: kitna diya, kitna mila, kitna bacha.",
-    "\"missing number\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

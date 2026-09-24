@@ -19,22 +19,6 @@
    "text": "First aid - turant di gayi madad."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 23.1",
-   "items": [
-    "First Aid Basics (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"first aid\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "First Aid Basics (Health & PE) - padho, samjho, karo.",
-    "First aid - turant di gayi madad.",
-    "\"first aid\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Chot lage to saaf paani se dhokar patti bandho."
   },
@@ -43,42 +27,12 @@
    "text": "Jalne par thanda paani daalo - barf nahi."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 23.2",
-   "items": [
-    "Chot lage to saaf paani se dhokar patti bandho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Chot lage to saaf paani se dhokar patti bandho.",
-    "Jalne par thanda paani daalo - barf nahi."
-   ]
-  },
-  {
    "type": "p",
    "text": "Nakseer (nosebleed) me sir aage jhukao."
   },
   {
    "type": "p",
    "text": "Badi chot par turant bado/doctor ko bulao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 23.3",
-   "items": [
-    "Nakseer (nosebleed) me sir aage jhukao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"jalan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Nakseer (nosebleed) me sir aage jhukao.",
-    "Badi chot par turant bado/doctor ko bulao.",
-    "\"jalan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "First Aid Basics ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "First Aid Basics par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

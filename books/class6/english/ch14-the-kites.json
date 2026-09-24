@@ -21,16 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 5 - Culture and Tradition Kavita - patang aur aakash. - ise apne shabdon me samjhao.",
-    "\"kite\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Up in the sky so blue and wide,\nMy paper ________ begins to glide.\"",
+     "a": "kite"
+    },
+    {
+     "q": "Uttarayan kya hai? Apne shabdon me likho.",
+     "a": "Uttarayan (Makar Sankranti) me poore Bharat me patangbaazi hoti hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka saar: sapne jaise patang - dhaaga mehnat ka rakhna zaroori hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 5 - Culture and Tradition Kavita - patang aur aakash.",
-    "\"kite\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,40 +47,28 @@
    "text": "Patang hawa me udti hai - dhaage ke saath, par azaad si."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "\"Up in the sky so blue and wide,\nMy paper kite begins to glide.\" Patang hawa me udti hai... - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "\"Up in the sky so blue and wide,\nMy paper kite begins to glide.\" Patang hawa me udti hai - dhaage ke saath, par azaad si."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bachche chhat par khade hoke dhaaga kheenchte hain, patang upar jaati hai."
   },
   {
-   "type": "p",
-   "text": "Hawa tez ho to patang aur upar - dhaaga tootne par patang azaad."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bachche chhat par khade hoke dhaaga kheenchte hain, patang upar jaati hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"string\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ hawa me udti hai - dhaage ke saath, par azaad si.",
+     "a": "Patang"
+    },
+    {
+     "q": "Sahi ya galat batao: Hawa tez ho to patang aur upar - dhaaga tootne par patang azaad.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bachche chhat par khade hoke dhaaga kheenchte hain, patang upar jaati hai.",
-    "Hawa tez ho to patang aur upar - dhaaga tootne par patang azaad.",
-    "\"string\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hawa tez ho to patang aur upar - dhaaga tootne par patang azaad."
   },
   {
    "type": "p",
@@ -181,6 +175,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Patangbaazi ka tyohaar kaun sa?",
@@ -194,6 +189,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni 4 line ki \"patang\" kavita likho.",

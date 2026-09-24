@@ -19,22 +19,6 @@
    "text": "Strong password - bade-chhote akshar, number, symbol."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
-   "items": [
-    "Cyber Safety and Ethics (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"password\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Cyber Safety and Ethics (Computer / IT) - padho, samjho, karo.",
-    "Strong password - bade-chhote akshar, number, symbol.",
-    "\"password\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Personal jaankari online share nahi karni."
   },
@@ -43,42 +27,12 @@
    "text": "Cyberbullying - kisi ko online pareshan karna, ye galat hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "Personal jaankari online share nahi karni. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Personal jaankari online share nahi karni.",
-    "Cyberbullying - kisi ko online pareshan karna, ye galat hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Anjaan link/attachment khatarnak ho sakte hain."
   },
   {
    "type": "p",
    "text": "Galat cheez ho to bado ko batao aur report karo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Anjaan link/attachment khatarnak ho sakte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"privacy\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Anjaan link/attachment khatarnak ho sakte hain.",
-    "Galat cheez ho to bado ko batao aur report karo.",
-    "\"privacy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Cyber Safety and Ethics ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Cyber Safety and Ethics par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

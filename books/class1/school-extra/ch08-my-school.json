@@ -19,22 +19,6 @@
    "text": "School me padhai aur khel dono hote hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
-   "items": [
-    "My School (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"school\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "My School (GK) - padho, samjho, karo.",
-    "School me padhai aur khel dono hote hain.",
-    "\"school\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Teacher padhate hain, hum seekhte hain."
   },
@@ -43,40 +27,12 @@
    "text": "Class me shanti rakho - sunna zaroori."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Teacher padhate hain, hum seekhte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Teacher padhate hain, hum seekhte hain.",
-    "Class me shanti rakho - sunna zaroori."
-   ]
-  },
-  {
    "type": "p",
    "text": "School ke saaman ki dekhbhal karo."
   },
   {
    "type": "p",
    "text": "Dost banao aur milkar khelo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "School ke saaman ki dekhbhal karo. - ise apne shabdon me samjhao.",
-    "\"class\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "School ke saaman ki dekhbhal karo.",
-    "\"class\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -161,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "My School ke bare me ek line likho.",
@@ -174,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "My School par 5 line likho - kya, kaise aur kyun.",
@@ -187,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

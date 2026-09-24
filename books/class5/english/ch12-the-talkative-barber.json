@@ -15,44 +15,48 @@
    "text": "Barber ki hajaamat khatam nahi hoti - kyunki baatein khatam nahi hoti!"
   },
   {
-   "type": "p",
-   "text": "There was a barber in a small town who could not stop talking."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Barber ki hajaamat khatam nahi hoti - kyunki baatein khatam nahi hoti! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"barber - naai\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: The ________ said, \"Please hurry, I have work.\"",
+     "a": "traveller"
+    },
+    {
+     "q": "Sahi ya galat batao: The barber laughed and finished the shave in silence - and it was the best shave he had ever given.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Barber ki hajaamat khatam nahi hoti - kyunki baatein khatam nahi hoti!",
-    "Barber ki hajaamat khatam nahi hoti - kyunki baatein khatam nahi hoti!",
-    "\"barber - naai\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "There was a barber in a small town who could not stop talking."
   },
   {
    "type": "p",
    "text": "A traveller came for a shave. He sat on the chair. The barber began, \"Have you heard about the merchant's camel?\""
   },
   {
-   "type": "p",
-   "text": "The traveller said, \"Please hurry, I have work.\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "The barber began, \"Have you heard about the merchant's camel?\" The traveller said,... - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: I will tell you about work,\" said the ________ and talked about his uncle's shop.",
+     "a": "barber"
+    },
+    {
+     "q": "Sahi ya galat batao: At last the traveller stood up with soap on half his face and said, \"Bhaiya, baat bhi theek hai - par kaam pehle!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "The barber began, \"Have you heard about the merchant's camel?\" The traveller said, \"Please hurry, I have work.\""
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The traveller said, \"Please hurry, I have work.\""
   },
   {
    "type": "p",
@@ -61,22 +65,6 @@
   {
    "type": "p",
    "text": "At last the traveller stood up with soap on half his face and said, \"Bhaiya, baat bhi theek hai - par kaam pehle!\""
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "I will tell you about work,\" said the barber and talked about his uncle's shop. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"hurry - jaldi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "I will tell you about work,\" said the barber and talked about his uncle's shop.",
-    "At last the traveller stood up with soap on half his face and said, \"Bhaiya, baat bhi theek hai - par kaam pehle!\"",
-    "\"hurry - jaldi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -146,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the traveller stand up?",
@@ -159,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write a funny story of your own about a talkative friend. 5 lines.",

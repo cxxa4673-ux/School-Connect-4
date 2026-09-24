@@ -19,22 +19,6 @@
    "text": "Mughal chitrakala - darbar, shikar aur prakriti."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
-   "items": [
-    "Indian Art: Mughal and Rajput Miniature (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mughal\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Indian Art: Mughal and Rajput Miniature (Art Education) - padho, samjho, karo.",
-    "Mughal chitrakala - darbar, shikar aur prakriti.",
-    "\"mughal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rajput chitrakala - radha-krishna aur ritiyan."
   },
@@ -43,42 +27,12 @@
    "text": "Miniature chhote aakaar me badi detail."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
-   "items": [
-    "Rajput chitrakala - radha-krishna aur ritiyan. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Rajput chitrakala - radha-krishna aur ritiyan.",
-    "Miniature chhote aakaar me badi detail."
-   ]
-  },
-  {
    "type": "p",
    "text": "Pahad ki chitrakala - Basohli, Kangra."
   },
   {
    "type": "p",
    "text": "Sone ka rang aur minute detail unki pehchaan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
-   "items": [
-    "Pahad ki chitrakala - Basohli, Kangra. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"miniature\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Pahad ki chitrakala - Basohli, Kangra.",
-    "Sone ka rang aur minute detail unki pehchaan.",
-    "\"miniature\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Indian Art: Mughal and Rajput Miniature ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Indian Art: Mughal and Rajput Miniature par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

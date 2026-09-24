@@ -19,22 +19,6 @@
    "text": "Bharat me anek tyohaar manaye jaate hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Festivals of India (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"diwali\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Festivals of India (GK) - padho, samjho, karo.",
-    "Bharat me anek tyohaar manaye jaate hain.",
-    "\"diwali\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Diwali, Holi, Rakshabandhan - Hindu tyohaar."
   },
@@ -43,42 +27,12 @@
    "text": "Id, Christmas, Gurupurab - doosre tyohaar."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Diwali, Holi, Rakshabandhan - Hindu tyohaar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Diwali, Holi, Rakshabandhan - Hindu tyohaar.",
-    "Id, Christmas, Gurupurab - doosre tyohaar."
-   ]
-  },
-  {
    "type": "p",
    "text": "Holi me rang, Diwali me deepak."
   },
   {
    "type": "p",
    "text": "Tyohaar aapas me pyaar badhate hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Holi me rang, Diwali me deepak. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"christmas\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Holi me rang, Diwali me deepak.",
-    "Tyohaar aapas me pyaar badhate hain.",
-    "\"christmas\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Festivals of India ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Festivals of India par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

@@ -15,24 +15,28 @@
    "text": "Insaaf ka rakshak - adalat ka kaam!"
   },
   {
-   "type": "p",
-   "text": "Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-baldab ka asar nahi hona chahiye."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Insaaf ka rakshak - adalat ka kaam! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"nyaypalika\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi ________ ka asar nahi hona chahiye.",
+     "a": "dhan-baldab"
+    },
+    {
+     "q": "nyaypalika kya hai? Apne shabdon me likho.",
+     "a": "Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High Court, phir District aur nichli adalatein."
+    },
+    {
+     "q": "Table dekhkar batao: Supreme Court ka sthar kya hai?",
+     "a": "rashtriya"
+    }
    ],
-   "answers": [
-    "Insaaf ka rakshak - adalat ka kaam!",
-    "Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-baldab ka asar nahi hona chahiye.",
-    "\"nyaypalika\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-baldab ka asar nahi hona chahiye."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Mukhya nyayadhish (Chief Justice) Supreme Court ke pramukh hote hain; ________ ki niyukti rashtrapati karte hain.",
+     "a": "nyayadhishon"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabke liye insaaf: nishpakshata, nirbhikta aur bina pakshpaat - yahi adalat ki pehchaan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High Court, phir District aur nichli adalatein.",
-    "Mukhya nyayadhish (Chief Justice) Supreme Court ke pramukh hote hain; nyayadhishon ki niyukti rashtrapati karte hain."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Judicial review: koi kanoon samvidhan ke viruddh ho to adalat usse radh (cancel) kar sakti hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Adalat ke kaam: vivad suljhana, mool adhikaaron ki raksha, kanoon ko samvidhan ke anukul... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"PIL\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Adalat ke kaam: vivad suljhana, mool adhikaaron ki raksha, kanoon ko samvidhan ke anukul batana.",
-    "Judicial review: koi kanoon samvidhan ke viruddh ho to adalat usse radh (cancel) kar sakti hai.",
-    "\"PIL\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -187,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kanoon ki vyakhya kaun karta hai?",
@@ -200,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Adalat nishpaksh honi chahiye\" - 5 line me samjhao.",

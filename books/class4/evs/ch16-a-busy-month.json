@@ -19,42 +19,12 @@
    "text": "Kuch mahine ghar me bahut busy hote hain - safai, rangai, khana banane ki taiyari."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
-   "items": [
-    "Ek mahine me kitne kaam - tyohaar, mehmaan, safai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kaam (work)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek mahine me kitne kaam - tyohaar, mehmaan, safai!",
-    "Kuch mahine ghar me bahut busy hote hain - safai, rangai, khana banane ki taiyari.",
-    "\"kaam (work)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bachche safai me madad karte hain, mehmaan aane par swagat hota hai."
   },
   {
    "type": "p",
    "text": "Milkar kaam karne se kaam jaldi ho jaata hai aur maza aata hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
-   "items": [
-    "Bachche safai me madad karte hain, mehmaan aane par swagat hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Bachche safai me madad karte hain, mehmaan aane par swagat hota hai.",
-    "Milkar kaam karne se kaam jaldi ho jaata hai aur maza aata hai."
-   ]
   },
   {
    "type": "table",
@@ -92,20 +62,6 @@
     "Tumhare ghar me koi khaas mahina kaunsa hai?",
     "Tum ghar ke kaam me kaise madad karte ho?",
     "Tyohaar me ghar me kya banate hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
-   "items": [
-    "\"Khana banana\" kya hota hai?",
-    "\"mehmaan (guest)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "bade log aur bachche (madad)",
-    "\"mehmaan (guest)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -163,6 +119,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do kaam likho jo tum ghar me karte ho.",
@@ -176,6 +133,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek tyohaar ka varnan 4 line me likho.",

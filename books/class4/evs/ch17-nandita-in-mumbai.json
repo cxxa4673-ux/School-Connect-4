@@ -11,6 +11,22 @@
  "chapterTitle": "Nandita in Mumbai",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ apne mama ke yahan aayi.",
+     "a": "Nandita"
+    },
+    {
+     "q": "Sahi ya galat batao: Nandita ko school me naye dost mil gaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Nandita gaon se Mumbai aayi - bade shehar me naya ghar, naya school!"
   },
@@ -21,18 +37,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Nandita gaon se Mumbai aayi - bade shehar me naya ghar, naya school! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"shehar (city)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Unka ghar ________ tha par saaf tha.",
+     "a": "chhota"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne seekha: shehar me address yaad rakhna zaroori hai, aur signal par rukna chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Nandita gaon se Mumbai aayi - bade shehar me naya ghar, naya school!",
-    "Nandita apne mama ke yahan aayi.",
-    "\"shehar (city)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Usne seekha: shehar me address yaad rakhna zaroori hai, aur signal par rukna chahiye."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Mumbai me oonchi imaaratein hain aur gaadiyan tez chalti hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Mumbai me oonchi imaaratein hain aur gaadiyan tez chalti hain.",
-    "Usne seekha: shehar me address yaad rakhna zaroori hai, aur signal par rukna chahiye."
-   ]
   },
   {
    "type": "p",
@@ -67,20 +69,6 @@
     "Nandita kahan aayi?",
     "Shehar me kis cheez ka dhyaan rakhna chahiye?",
     "Nandita ko naye dost kaise mile?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "Nandita ko school me naye dost mil gaye. - ise apne shabdon me samjhao.",
-    "\"address\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Nandita ko school me naye dost mil gaye.",
-    "\"address\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -138,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Shehar me raste kaise hote hain?",
@@ -151,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Shehar aur gaon me 3 farak likho.",

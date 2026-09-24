@@ -19,22 +19,6 @@
    "text": "Jab cheezein bahut zyada hon, hum unko barabar jhund me baant kar ginte hain. Aise ginne se galti nahi hoti."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "Jhund me ginti tez hoti hai - 2-2, 5-5, 10-10 karke gino! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"jhund (group)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Jhund me ginti tez hoti hai - 2-2, 5-5, 10-10 karke gino!",
-    "Jab cheezein bahut zyada hon, hum unko barabar jhund me baant kar ginte hain.",
-    "\"jhund (group)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "objects",
    "shape": "apple",
    "count": 10,
@@ -89,18 +73,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "\"3-3\" kya hota hai?"
-   ],
-   "answers": [
-    "3, 6, 9, 12"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "10 pencil ko 2-2 ke jhund me baanto - kitne jhund bane?",
@@ -113,18 +85,6 @@
    "kind": "activity",
    "title": "Jhund banao",
    "text": "Apne 12 button lein. 3-3 ke jhund banao. Kitne jhund bane? Phir 4-4 ke jhund banao. Kitne bane?"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "\"2-2, 5-5 me ginti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"2-2, 5-5 me ginti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -174,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "3, 6, 9, ___, ___ - aage likho.",
@@ -187,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "4-4 ke jhund me 20 tak ginti likho.",
@@ -196,6 +158,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Tumhari class ke bachchon ko 5-5 ke jhund me baanto. Kitne jhund bane?",

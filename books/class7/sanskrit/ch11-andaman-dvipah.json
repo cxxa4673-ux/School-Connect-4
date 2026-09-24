@@ -15,46 +15,48 @@
    "text": "Dvipeshu Ramyah Dvipah Andamanah (Andaman) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Andaman-Nikobar dweep - sundar aur ramniya."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Dvipeshu Ramyah Dvipah Andamanah (Andaman) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dvipah\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ dweep - sundar aur ramniya.",
+     "a": "Andaman-Nikobar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bhoogol, prakriti aur yatra.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Dvipeshu Ramyah Dvipah Andamanah (Andaman) - shabd-arth, vakya aur abhyas.",
-    "Andaman-Nikobar dweep - sundar aur ramniya.",
-    "\"dvipah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Andaman-Nikobar dweep - sundar aur ramniya."
   },
   {
    "type": "p",
    "text": "Dweep par samudra, jangal aur jeev."
   },
   {
-   "type": "p",
-   "text": "Paryatan (tourism) se log aate hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Dweep par samudra, jangal aur jeev. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Dweep par ________, jangal aur jeev.",
+     "a": "samudra"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - dvipah (dweep), ramyah (sundar), samudrah (samudra).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Dweep par samudra, jangal aur jeev.",
-    "Paryatan (tourism) se log aate hain."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Paryatan (tourism) se log aate hain."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Shabd - dvipah (dweep), ramyah (sundar), samudrah (samudra)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Dweep ki raksha aur paryavaran. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ramyah\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Dweep ki raksha aur paryavaran.",
-    "Shabd - dvipah (dweep), ramyah (sundar), samudrah (samudra).",
-    "\"ramyah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -168,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -181,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -194,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

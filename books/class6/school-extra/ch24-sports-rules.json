@@ -19,22 +19,6 @@
    "text": "Kabaddi - 7 khiladi, 2 half, raider aur stopper."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 24.1",
-   "items": [
-    "Sports and Rules (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kabaddi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sports and Rules (Health & PE) - padho, samjho, karo.",
-    "Kabaddi - 7 khiladi, 2 half, raider aur stopper.",
-    "\"kabaddi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kho-kho - 9 khiladi, chase aur run."
   },
@@ -43,42 +27,12 @@
    "text": "Football - 11 khiladi, goal aur offside."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 24.2",
-   "items": [
-    "Kho-kho - 9 khiladi, chase aur run. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Kho-kho - 9 khiladi, chase aur run.",
-    "Football - 11 khiladi, goal aur offside."
-   ]
-  },
-  {
    "type": "p",
    "text": "Khel me niyam ka palan - safai (fair play)."
   },
   {
    "type": "p",
    "text": "Jeet me vinamrata, haar me sahas."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 24.3",
-   "items": [
-    "Khel me niyam ka palan - safai (fair play). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"football\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Khel me niyam ka palan - safai (fair play).",
-    "Jeet me vinamrata, haar me sahas.",
-    "\"football\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sports and Rules ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Sports and Rules par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

@@ -15,22 +15,37 @@
    "text": "Flamingo - Prose 2"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\"."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Flamingo - Prose 2 Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\". - ise apne shabdon me samjhao.",
-    "\"lost spring\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Anees Jung ki rachna - gareeb ________ ki \"khoi hui basant (spring)\".",
+     "a": "bachchon"
+    },
+    {
+     "q": "Table dekhkar batao: Saheb ka sapna kya hai?",
+     "a": "school jaana"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"poverty aur child labour\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Flamingo - Prose 2 Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\".",
-    "\"lost spring\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +56,28 @@
    "text": "Mukesh - Firozabad me 20,000 bachche kaanch (glass) ki bhatti me."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna.",
-    "Mukesh - Firozabad me 20,000 bachche kaanch (glass) ki bhatti me."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kaanch ki bhatti me kaam se bachche andhe ho jaate hain."
   },
   {
-   "type": "p",
-   "text": "Bachpan aur padhai ka haq chhin jaata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kaanch ki bhatti me kaam se bachche andhe ho jaate hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lost spring\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Saheb - ________ ka kachra bazaar; joote (shoes) ka sapna.",
+     "a": "Seemapuri"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bachpan ki chori, gareebi ka chakra, aur samajik badlav ki zaroorat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kaanch ki bhatti me kaam se bachche andhe ho jaate hain.",
-    "Bachpan aur padhai ka haq chhin jaata hai.",
-    "\"lost spring\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bachpan aur padhai ka haq chhin jaata hai."
   },
   {
    "type": "p",
@@ -142,29 +143,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: Mukesh aur Saheb ka comparison - board me 5 mark ka sawaal."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: lost spring.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Lekhika kaun?",
@@ -173,8 +157,7 @@
         "Daudet",
         "Tagore"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Saheb kya dhoondhta tha?",
@@ -183,8 +166,7 @@
         "kitab",
         "khana"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Mukesh ka gaon?",
@@ -193,8 +175,7 @@
         "Seemapuri",
         "Delhi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Mukesh kya banna chahta tha?",
@@ -203,8 +184,7 @@
         "daktar",
         "adhyaapak"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kahani ka vishay?",
@@ -213,211 +193,127 @@
         "vyapar",
         "khel"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\"\nKathan II: Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\".\nKaaran (R): Board me \"poverty aur child labour\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna.\nKaaran (R): Vishay: bachpan ki chori, gareebi ka chakra, aur samajik badlav ki zaroorat.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mukesh - Firozabad me 20,000 bachche kaanch (glass) ki bhatti me.\nKaaran (R): Kaanch ki bhatti me kaam se bachche andhe ho jaate hain.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "\"Lost spring\" ka matlab likho.",
-       "a": "Khoi hui basant - bachpan ka khona.",
-       "marks": 2
+       "a": "Khoi hui basant - bachpan ka khona."
       },
       {
        "q": "Kaanch ki bhatti ke do nuksaan.",
-       "a": "Aankhon ka nash, saans ki bimari.",
-       "marks": 2
+       "a": "Aankhon ka nash, saans ki bimari."
       },
       {
        "q": "Seemapuri kaisa ilaaka?",
-       "a": "Gareeb basti, kachre ka dhanda.",
-       "marks": 2
+       "a": "Gareeb basti, kachre ka dhanda."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Saheb\" aur \"Mukesh\" me do farak likho.",
-       "a": "Saheb - school jaana; Mukesh - car mechanic banna",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\"",
-       "a": "Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\"",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna",
-       "a": "Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Mukesh - Firozabad me 20,000 bachche kaanch (glass) ki bhatti me",
-       "a": "Mukesh - Firozabad me 20,000 bachche kaanch (glass) ki bhatti me",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Saheb aur Mukesh ki zindagi me farak likho (100 shabd).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       },
       {
        "q": "Bachpan ki chori ke 3 kaaran likho.",
-       "a": "Gareebi, niraksharta, samaj.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Gareebi, niraksharta, samaj."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Flamingo - Prose 2 Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\". Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna. Mukesh - Firozabad me 20,000 bachche kaanch (glass) ki bhatti me",
-       "sub": [
+       "q": "Aadhaar paath: Lost Spring",
+       "passage": "Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\". Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna.",
+       "parts": [
         {
-         "q": "Passage ke anusaar lost spring ke baare me likha hai - do line me batao.",
-         "a": "Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\"",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: bachpan ki chori, gareebi ka chakra, aur samajik badlav ki zaroorat.",
+         "a": "Vishay: bachpan ki chori, gareebi ka chakra, aur samajik badlav ki zaroorat."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: Saheb ke liye kya diya gaya hai?",
+         "a": "school jaana"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Mukesh - Firozabad me 20,000 bachche kaanch (glass) ki bhatti me",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek din apne ghar ka kachra alag karo - 4 line likho.",
+       "a": "Swachhata aur punahchakran."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Mukesh aur Saheb ka comparison - board me 5 mark ka sawaal."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Lekhika kaun?",
-    "options": [
-     "Anees Jung",
-     "Daudet",
-     "Tagore"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Saheb kya dhoondhta tha?",
-    "options": [
-     "joote",
-     "kitab",
-     "khana"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Mukesh ka gaon?",
-    "options": [
-     "Firozabad",
-     "Seemapuri",
-     "Delhi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Mukesh kya banna chahta tha?",
-    "options": [
-     "car mechanic",
-     "daktar",
-     "adhyaapak"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kahani ka vishay?",
-    "options": [
-     "bachpan aur gareebi",
-     "vyapar",
-     "khel"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "\"Lost spring\" ka matlab likho.",
-    "a": "Khoi hui basant - bachpan ka khona."
-   },
-   {
-    "q": "Kaanch ki bhatti ke do nuksaan.",
-    "a": "Aankhon ka nash, saans ki bimari."
-   },
-   {
-    "q": "Seemapuri kaisa ilaaka?",
-    "a": "Gareeb basti, kachre ka dhanda."
-   }
-  ],
-  "long": [
-   {
-    "q": "Saheb aur Mukesh ki zindagi me farak likho (100 shabd).",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   },
-   {
-    "q": "Bachpan ki chori ke 3 kaaran likho.",
-    "a": "Gareebi, niraksharta, samaj."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek din apne ghar ka kachra alag karo - 4 line likho.",
-    "a": "Swachhata aur punahchakran."
-   }
-  ]
- }
+ ]
 }

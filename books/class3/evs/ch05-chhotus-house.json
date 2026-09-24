@@ -11,6 +11,22 @@
  "chapterTitle": "Chhotu’s House",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ apne gaon se sheher aaya.",
+     "a": "Chhotu"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne usme ek chhota paudha rakha - ab wo usse ghar kehta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Chhotu ek chhota ladka hai jiske paas bada ghar nahi - par uska dil bada hai!"
   },
@@ -21,18 +37,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Chhotu ek chhota ladka hai jiske paas bada ghar nahi - par uska dil bada hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ghar (house)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Chhotu ne kaha: \"Jahan jagah mile, wahan.\" Usne sikha ki ghar sirf deewar nahi - ________ bhi hota hai.",
+     "a": "apnapan"
+    },
+    {
+     "q": "Sahi ya galat batao: Baad me Chhotu ne ek chhota kamra kirhaye par liya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chhotu ek chhota ladka hai jiske paas bada ghar nahi - par uska dil bada hai!",
-    "Chhotu apne gaon se sheher aaya.",
-    "\"ghar (house)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +57,6 @@
   {
    "type": "p",
    "text": "Chhotu ne kaha: \"Jahan jagah mile, wahan.\" Usne sikha ki ghar sirf deewar nahi - apnapan bhi hota hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Ek din ek bade karkhaane ke paas ek mazdoor ne usse poochha: \"Tum kahan rehte ho?\" Chhotu... - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Ek din ek bade karkhaane ke paas ek mazdoor ne usse poochha: \"Tum kahan rehte ho?\" Chhotu ne kaha: \"Jahan jagah mile, wahan.\" Usne sikha ki ghar sirf deewar nahi - apnapan bhi hota hai."
-   ]
   },
   {
    "type": "p",
@@ -65,22 +69,6 @@
     "Chhotu kahan rehta tha?",
     "Usne kya seekha?",
     "Ghar banane ke liye kya-kya chahiye?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Baad me Chhotu ne ek chhota kamra kirhaye par liya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"apnapan (belonging)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Baad me Chhotu ne ek chhota kamra kirhaye par liya.",
-    "Usne usme ek chhota paudha rakha - ab wo usse ghar kehta hai.",
-    "\"apnapan (belonging)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -138,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek ghar me aam taur par kya-kya hota hai?",
@@ -151,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar ki ek khaas baat likho.",

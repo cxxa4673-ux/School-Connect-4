@@ -15,24 +15,37 @@
    "text": "Bindu, doori aur vibhajan - nakshe par ganit."
   },
   {
-   "type": "p",
-   "text": "Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bindu, doori aur vibhajan - nakshe par ganit. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"nirdeshank\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Do ________ ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2].",
+     "a": "binduon"
+    },
+    {
+     "q": "Table dekhkar batao: Doori sutra ka prayog kya hai?",
+     "a": "do bindu ke beech lambai"
+    },
+    {
+     "q": "Sahi ya galat batao: Tip: calculation ke liye x1, y1, x2, y2 pehle likho - galti kam hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bindu, doori aur vibhajan - nakshe par ganit.",
-    "Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2].",
-    "\"nirdeshank\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]."
   },
   {
    "type": "p",
@@ -45,16 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Vibhajan sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2)). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2)).",
+     "a": "Vibhajan"
+    },
+    {
+     "q": "Sahi ya galat batao: Board favourite: doori nikaalo, kya teen bindu ek rekha me hain, aur trikon ka aakar batana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Vibhajan sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2)).",
-    "Madhya bindu (midpoint): ((x1+x2)/2, (y1+y2)/2)."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +78,6 @@
   {
    "type": "p",
    "text": "Khaas baatein: origin se doori sqrt(x^2 + y^2); x-aksh par y = 0, y-aksh par x = 0."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Trikon ka kshetrafal: 1/2 |x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2)|. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"vibhajan sutra\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Trikon ka kshetrafal: 1/2 |x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2)|.",
-    "Khaas baatein: origin se doori sqrt(x^2 + y^2); x-aksh par y = 0, y-aksh par x = 0.",
-    "\"vibhajan sutra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -153,29 +152,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: doori ka answer hamesha simplified karo (sqrt25 = 5)."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: nirdeshank, doori sutra, vibhajan sutra, kshetrafal.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "(0,0) se (3,4) ki doori?",
@@ -184,8 +166,7 @@
         "7",
         "1"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "(2,3) aur (4,3) ka madhya bindu?",
@@ -194,8 +175,7 @@
         "(2,3)",
         "(4,3)"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "x-aksh par bindu ka roop?",
@@ -204,8 +184,7 @@
         "(0, y)",
         "(x, y)"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Doori sutra me varg kaise?",
@@ -214,8 +193,7 @@
         "x*y",
         "x + y"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kshetrafal ka unit?",
@@ -224,219 +202,145 @@
         "ikai",
         "ghanaik"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Bindu, doori aur vibhajan - nakshe par ganit\nKathan II: Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2].\nKaaran (R): Tip: calculation ke liye x1, y1, x2, y2 pehle likho - galti kam hoti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vibhajan sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2)).\nKaaran (R): Board favourite: doori nikaalo, kya teen bindu ek rekha me hain, aur trikon ka aakar batana.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Madhya bindu (midpoint): ((x1+x2)/2, (y1+y2)/2).\nKaaran (R): Trikon ka kshetrafal: 1/2 |x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2)|.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "y-aksh par bindu ka roop kya hai?",
+       "a": "(0, y)."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "(1,1) aur (4,5) ki doori.",
-       "a": "5 units.",
-       "marks": 2
+       "a": "5 units."
       },
       {
        "q": "(-1, 2) aur (3, 6) ka madhya bindu.",
-       "a": "(1, 4).",
-       "marks": 2
-      },
-      {
-       "q": "y-aksh par bindu ka roop kya hai?",
-       "a": "(0, y).",
-       "marks": 2
+       "a": "(1, 4)."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Doori sutra\" aur \"Vibhajan sutra\" me do farak likho.",
-       "a": "Doori sutra - do bindu ke beech lambai; Vibhajan sutra - anupat me bindu",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Bindu, doori aur vibhajan - nakshe par ganit",
-       "a": "Bindu, doori aur vibhajan - nakshe par ganit",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]",
-       "a": "Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Vibhajan sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 +...",
-       "a": "Vibhajan sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2))",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Sidh karo ki A(1,7), B(4,2), C(-1,-1) se bana triangle samkon nahi hai.",
-       "a": "AB = sqrt34, BC = sqrt34, AC = sqrt68; AC^2 = AB^2 + BC^2 - samkon hai (waise hi)).",
-       "marks": 5
+       "a": "AB = sqrt34, BC = sqrt34, AC = sqrt68; AC^2 = AB^2 + BC^2 - samkon hai (waise hi))."
       },
       {
        "q": "Bindu P(2, -3) aur Q(10, y) ki doori 10 hai. y nikaalo.",
-       "a": "64 + (y+3)^2 = 100 -> (y+3)^2 = 36 -> y = 3 ya -9.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "64 + (y+3)^2 = 100 -> (y+3)^2 = 36 -> y = 3 ya -9."
+      },
+      {
+       "q": "A(2, 3), B(4, 1) ko 1:1 me milane wala bindu aur doori nikaalo.",
+       "a": "Madhya = (3, 2); AB = sqrt8 = 2sqrt2."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Bindu, doori aur vibhajan - nakshe par ganit Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]. Vibhajan sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2))",
-       "sub": [
+       "q": "Aadhaar paath: Coordinate Geometry",
+       "passage": "Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]. Vibhajan sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2)).",
+       "parts": [
         {
-         "q": "Passage ke anusaar nirdeshank ke baare me likha hai - do line me batao.",
-         "a": "Bindu, doori aur vibhajan - nakshe par ganit",
-         "marks": 1
+         "q": "Passage me aaye \"vibhajan sutra\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Tip: calculation ke liye x1, y1, x2, y2 pehle likho - galti kam hoti hai.",
+         "a": "Tip: calculation ke liye x1, y1, x2, y2 pehle likho - galti kam hoti hai."
         },
         {
-         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
-         "a": "Vibhajan sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2))",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Doori sutra ke liye kya diya gaya hai?",
+         "a": "do bindu ke beech lambai"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek virasat-sthal ke nakshe me mandir (1, 2), kuan (5, 6) aur bazaar (9, 10) hai. Kya tino ek hi rekha me hain?",
+       "a": "Haan - slopes saman (1) hain, isliye sath-rekhiya hain."
+      },
+      {
+       "q": "Ek chaurahe se school 3 km north, 4 km east par hai. Seedhi doori kitni?",
+       "a": "5 km."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: doori ka answer hamesha simplified karo (sqrt25 = 5)."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "(0,0) se (3,4) ki doori?",
-    "options": [
-     "5",
-     "7",
-     "1"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "(2,3) aur (4,3) ka madhya bindu?",
-    "options": [
-     "(3,3)",
-     "(2,3)",
-     "(4,3)"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "x-aksh par bindu ka roop?",
-    "options": [
-     "(x, 0)",
-     "(0, y)",
-     "(x, y)"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Doori sutra me varg kaise?",
-    "options": [
-     "x aur y ke antar ka varg",
-     "x*y",
-     "x + y"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kshetrafal ka unit?",
-    "options": [
-     "varg ikai",
-     "ikai",
-     "ghanaik"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "(1,1) aur (4,5) ki doori.",
-    "a": "5 units."
-   },
-   {
-    "q": "(-1, 2) aur (3, 6) ka madhya bindu.",
-    "a": "(1, 4)."
-   },
-   {
-    "q": "y-aksh par bindu ka roop kya hai?",
-    "a": "(0, y)."
-   }
-  ],
-  "long": [
-   {
-    "q": "Sidh karo ki A(1,7), B(4,2), C(-1,-1) se bana triangle samkon nahi hai.",
-    "a": "AB = sqrt34, BC = sqrt34, AC = sqrt68; AC^2 = AB^2 + BC^2 - samkon hai (waise hi))."
-   },
-   {
-    "q": "Bindu P(2, -3) aur Q(10, y) ki doori 10 hai. y nikaalo.",
-    "a": "64 + (y+3)^2 = 100 -> (y+3)^2 = 36 -> y = 3 ya -9."
-   },
-   {
-    "q": "A(2, 3), B(4, 1) ko 1:1 me milane wala bindu aur doori nikaalo.",
-    "a": "Madhya = (3, 2); AB = sqrt8 = 2sqrt2."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek virasat-sthal ke nakshe me mandir (1, 2), kuan (5, 6) aur bazaar (9, 10) hai. Kya tino ek hi rekha me hain?",
-    "a": "Haan - slopes saman (1) hain, isliye sath-rekhiya hain."
-   },
-   {
-    "q": "Ek chaurahe se school 3 km north, 4 km east par hai. Seedhi doori kitni?",
-    "a": "5 km."
-   }
-  ]
- }
+ ]
 }

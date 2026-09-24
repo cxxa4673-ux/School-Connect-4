@@ -19,22 +19,6 @@
    "text": "Khel ke prakar - invasion, net, striking, target."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
-   "items": [
-    "Physical Education: Team Games and Rules (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"invasion\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Physical Education: Team Games and Rules (Health & PE) - padho, samjho, karo.",
-    "Khel ke prakar - invasion, net, striking, target.",
-    "\"invasion\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Cricket, hockey, football ke main rules."
   },
@@ -43,40 +27,12 @@
    "text": "Volleyball aur basketball me rotation aur scoring."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Cricket, hockey, football ke main rules. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Cricket, hockey, football ke main rules.",
-    "Volleyball aur basketball me rotation aur scoring."
-   ]
-  },
-  {
    "type": "p",
    "text": "Fair play aur sportsmanship."
   },
   {
    "type": "p",
    "text": "Umpire/referee ka samman karna."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "Umpire/referee ka samman karna. - ise apne shabdon me samjhao.",
-    "\"sportsmanship\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Umpire/referee ka samman karna.",
-    "\"sportsmanship\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -128,29 +84,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: invasion, rotation, sportsmanship, scoring.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Physical Education: Team Games and Rules ke bare me kaun sa kathan sahi hai?",
@@ -159,8 +98,7 @@
         "Ye baat paath me nahi aati",
         "Iska Physical Education: Team Games and Rules se koi sambandh nahi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Physical Education: Team Games and Rules ke bare me kaun si baat yaad rakhni chahiye?",
@@ -169,218 +107,131 @@
         "Koi baat yaad rakhne layak nahi",
         "Sirf khelne ke liye padhna hai"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Physical Education: Team Games and Rules (Health & PE) - padho, samjho, karo\nKathan II: Khel ke prakar - invasion, net, striking, target",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Cricket, hockey, football ke main rules\nKathan II: Basketball - 6",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Basketball 5 hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Fair play aur sportsmanship\nKathan II: Umpire/referee ka samman karna",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Football - 11\nKathan II: Football - 5",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Football 11 hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Khel ke prakar - invasion, net, striking, target.\nKaaran (R): Umpire/referee ka samman karna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Umpire/referee ka samman karna.\nKaaran (R): Khel ke prakar - invasion, net, striking, target.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Cricket, hockey, football ke main rules.\nKaaran (R): Volleyball aur basketball me rotation aur scoring.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Physical Education: Team Games and Rules ke bare me ek line likho.",
-       "a": "Khel ke prakar - invasion, net, striking, target",
-       "marks": 2
+       "a": "Khel ke prakar - invasion, net, striking, target"
       },
       {
        "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-       "a": "Ek zaroori shabd: invasion",
-       "marks": 2
+       "a": "Ek zaroori shabd: invasion"
       }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Football\" aur \"Basketball\" me do farak likho.",
-       "a": "Football - 11; Basketball - 5",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Physical Education: Team Games and Rules (Health & PE) - padho,...",
-       "a": "Physical Education: Team Games and Rules (Health & PE) - padho, samjho, karo",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Khel ke prakar - invasion, net, striking, target",
-       "a": "Khel ke prakar - invasion, net, striking, target",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Cricket, hockey, football ke main rules",
-       "a": "Cricket, hockey, football ke main rules",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Physical Education: Team Games and Rules par 5 line likho - kya, kaise aur kyun.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       },
       {
        "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Vyavharik upay likho - 3-4 bindu."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Physical Education: Team Games and Rules (Health & PE) - padho, samjho, karo Khel ke prakar - invasion, net, striking, target. Cricket, hockey, football ke main rules",
-       "sub": [
+       "q": "Aadhaar paath: Physical Education: Team Games and Rules",
+       "passage": "Khel ke prakar - invasion, net, striking, target. Cricket, hockey, football ke main rules.",
+       "parts": [
         {
-         "q": "Passage ke anusaar invasion ke baare me likha hai - do line me batao.",
-         "a": "Physical Education: Team Games and Rules (Health & PE) - padho, samjho, karo",
-         "marks": 1
+         "q": "Passage me aaye \"invasion\" shabd ka arth apne shabdon me likho.",
+         "a": "Khel ke prakar - invasion, net, striking, target."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Khel ke prakar - invasion, net, striking, target",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Umpire/referee ka samman karna.",
+         "a": "Umpire/referee ka samman karna."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Cricket, hockey, football ke main rules",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Football ke liye kya diya gaya hai?",
+         "a": "11"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Physical Education: Team Games and Rules ke bare me kaun sa kathan sahi hai?",
-    "options": [
-     "Khel ke prakar - invasion, net, striking, target",
-     "Ye baat paath me nahi aati",
-     "Iska Physical Education: Team Games and Rules se koi sambandh nahi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Physical Education: Team Games and Rules ke bare me kaun si baat yaad rakhni chahiye?",
-    "options": [
-     "Cricket, hockey, football ke main rules",
-     "Koi baat yaad rakhne layak nahi",
-     "Sirf khelne ke liye padhna hai"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Physical Education: Team Games and Rules ke bare me ek line likho.",
-    "a": "Khel ke prakar - invasion, net, striking, target"
-   },
-   {
-    "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-    "a": "Ek zaroori shabd: invasion"
-   }
-  ],
-  "long": [
-   {
-    "q": "Physical Education: Team Games and Rules par 5 line likho - kya, kaise aur kyun.",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   },
-   {
-    "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-    "a": "Vyavharik upay likho - 3-4 bindu."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   },
-   {
-    "q": "Apne parivar ko is paath ki 2 baat batao.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

@@ -15,46 +15,52 @@
    "text": "Kitne Pair? (Kavita) - kavita | padho, samjho aur abhyas karo."
   },
   {
-   "type": "p",
-   "text": "\"Kitne pair?\" - jaanvaron ke pairon ki ginti."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "(Kavita) - kavita | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"pair\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Manushya ke 2 ________ (pair = 2), jaanvaron ke 4.",
+     "a": "pair"
+    },
+    {
+     "q": "Table dekhkar batao: Manushya ka pair kya hai?",
+     "a": "2 pair"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: ginti, ganit aur jaanvar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "(Kavita) - kavita | padho, samjho aur abhyas karo.",
-    "\"Kitne pair?\" - jaanvaron ke pairon ki ginti.",
-    "\"pair\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Kitne pair?\" - jaanvaron ke pairon ki ginti."
   },
   {
    "type": "p",
    "text": "Manushya ke 2 pair (pair = 2), jaanvaron ke 4."
   },
   {
-   "type": "p",
-   "text": "Ginti (counting) ka mazedaar abhyas."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Manushya ke 2 pair (pair = 2), jaanvaron ke 4. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Pair (jodi) ka matlab - do ________ saath.",
+     "a": "cheezein"
+    },
+    {
+     "q": "Sahi ya galat batao: Ginti (counting) ka mazedaar abhyas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Manushya ke 2 pair (pair = 2), jaanvaron ke 4.",
-    "Ginti (counting) ka mazedaar abhyas."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ginti (counting) ka mazedaar abhyas."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Vishay: ginti, ganit aur jaanvar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Pair (jodi) ka matlab - do cheezein saath. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"janvar\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Pair (jodi) ka matlab - do cheezein saath.",
-    "Vishay: ginti, ganit aur jaanvar.",
-    "\"janvar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +149,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kisi ek jaanvar ke pair likho.",
@@ -172,6 +163,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "5 jaanvar aur unke pair likho.",
@@ -185,6 +177,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar ke saaman ki jodiyan likho (jootey, chappal).",

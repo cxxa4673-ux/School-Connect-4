@@ -11,6 +11,26 @@
  "chapterTitle": "Whose Forests?",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jangal me ped, jaanwar, ________ aur insaan rehte hain.",
+     "a": "chidiya"
+    },
+    {
+     "q": "Table dekhkar batao: Lakdi ka kaun use karta hai kya hai?",
+     "a": "ghar/bhatti"
+    },
+    {
+     "q": "Sahi ya galat batao: Aaj jangal bachane ke liye kanoon hain, aur adivasi samuday bhi jangal ki raksha karte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Jangal kiska hai - sarkar ka, jaanwaron ka, ya sabka?"
   },
@@ -21,18 +41,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Jangal kiska hai - sarkar ka, jaanwaron ka, ya sabka? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"jangal (forest)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ log jangal me saikdon saal se rehte aaye hain.",
+     "a": "Adivasi"
+    },
+    {
+     "q": "Sahi ya galat batao: Isse jaanwar bina ghar ke reh jaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Jangal kiska hai - sarkar ka, jaanwaron ka, ya sabka?",
-    "Jangal me ped, jaanwar, chidiya aur insaan rehte hain.",
-    "\"jangal (forest)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Par bahut se jangal kaat kar sadak aur karkhane bane. Isse jaanwar bina ghar ke reh jaate hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.2",
-   "items": [
-    "Jangal se unhe khana, lakdi, jaddi-buti, madhu aur chhaya milti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Jangal se unhe khana, lakdi, jaddi-buti, madhu aur chhaya milti hai.",
-    "Par bahut se jangal kaat kar sadak aur karkhane bane."
-   ]
   },
   {
    "type": "p",
@@ -87,22 +93,6 @@
    "widths": [
     180,
     303
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.3",
-   "items": [
-    "Aaj jangal bachane ke liye kanoon hain, aur adivasi samuday bhi jangal ki raksha karte... - ise apne shabdon me samjhao.",
-    "\"Jaddi-buti\" kya hota hai?",
-    "\"raksha (protection)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Aaj jangal bachane ke liye kanoon hain, aur adivasi samuday bhi jangal ki raksha karte hain.",
-    "dawa",
-    "\"raksha (protection)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -169,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Jangal ke 3 faayde likho.",
@@ -182,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Ped lagao\" campaign ka plan 4 line me likho.",

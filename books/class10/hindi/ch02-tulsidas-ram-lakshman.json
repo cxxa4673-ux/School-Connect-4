@@ -15,46 +15,57 @@
    "text": "Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd aur board-style abhyas."
   },
   {
-   "type": "p",
-   "text": "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (14); Vyakaran (16); Pathya-pustak (30); Lekhan (20)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Rachna (lekhan) me sanket binduon ko kram me jodo - anuchhed ki ek hi disha rakhna.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd aur board-style... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tulsidas\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Tulsidas ke ________ se Ram-Lakshman aur Parshuram ka samvad.",
+     "a": "Ramcharitmanas"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: itihas, charitra aur bhakti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd aur board-style abhyas.",
-    "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad.",
-    "\"tulsidas\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad."
   },
   {
    "type": "p",
    "text": "Parshuram ka krodh aur Ram ka dhairya."
   },
   {
-   "type": "p",
-   "text": "Vinamrata (humility) aur veerta ka mel."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Parshuram ka krodh aur Ram ka dhairya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ (humility) aur veerta ka mel.",
+     "a": "Vinamrata"
+    },
+    {
+     "q": "Sahi ya galat batao: Ram ka charitra - maryada purushottam.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Parshuram ka krodh aur Ram ka dhairya.",
-    "Vinamrata (humility) aur veerta ka mel."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vinamrata (humility) aur veerta ka mel."
   },
   {
    "type": "p",
@@ -63,22 +74,6 @@
   {
    "type": "p",
    "text": "Ram ka charitra - maryada purushottam."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Awadhi bhasha aur doha-chaupai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"parshuram\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Awadhi bhasha aur doha-chaupai.",
-    "Ram ka charitra - maryada purushottam.",
-    "\"parshuram\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -135,29 +130,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: chhand (doha-chaupai) aur bhasha (Awadhi) likho."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: tulsidas, ram, parshuram, awadhi.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Is paath ka mool vishay?",
@@ -166,8 +144,7 @@
         "khel",
         "vyapar"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kavi/lekhak ka sandesh?",
@@ -176,208 +153,127 @@
         "maza",
         "dhan"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd aur board-style...\nKathan II: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Parshuram ka krodh aur Ram ka dhairya\nKathan II: Krodh - dignity",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Krodh anger hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Awadhi bhasha aur doha-chaupai\nKathan II: Ram ka charitra - maryada purushottam",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Vishay: itihas, charitra aur bhakti\nKathan II: Samvad - anger",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Samvad dialogue hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Is vishay par apna vichaar likho (4 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
-       "marks": 2
+       "q": "Abhikathan (A): Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad.\nKaaran (R): Vishay: itihas, charitra aur bhakti.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ram ka charitra - maryada purushottam.\nKaaran (R): Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vinamrata (humility) aur veerta ka mel.\nKaaran (R): Awadhi bhasha aur doha-chaupai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "marks_each": 2,
-     "total": 2,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Samvad\" aur \"Krodh\" me do farak likho.",
-       "a": "Samvad - dialogue; Krodh - anger",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd...",
-       "a": "Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd aur board-style abhyas",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad",
-       "a": "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Parshuram ka krodh aur Ram ka dhairya",
-       "a": "Parshuram ka krodh aur Ram ka dhairya",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya.",
-       "marks": 5
+       "a": "Apne shabdon me likho: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya."
       },
       {
        "q": "Patra/kavi ka naam likho.",
-       "a": "Apne shabdon me likho: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Apne shabdon me likho: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd aur board-style abhyas Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya",
-       "sub": [
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Tulsidas - Ram-Lakshman-Parshuram Samvad",
+       "passage": "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Vinamrata (humility) aur veerta ka mel.",
+       "parts": [
         {
-         "q": "Passage ke anusaar tulsidas ke baare me likha hai - do line me batao.",
-         "a": "Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd aur board-style abhyas",
-         "marks": 1
+         "q": "Passage me aaye \"tulsidas\" shabd ka arth apne shabdon me likho.",
+         "a": "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: itihas, charitra aur bhakti.",
+         "a": "Vishay: itihas, charitra aur bhakti."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Parshuram ka krodh aur Ram ka dhairya",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Samvad ke liye kya diya gaya hai?",
+         "a": "dialogue"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 34,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chhand (doha-chaupai) aur bhasha (Awadhi) likho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Is paath ka mool vishay?",
-    "options": [
-     "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka...",
-     "khel",
-     "vyapar"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kavi/lekhak ka sandesh?",
-    "options": [
-     "Parshuram ka krodh aur Ram ka dhairya",
-     "maza",
-     "dhan"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [],
-  "long": [
-   {
-    "q": "Ek shabd ka arth likho.",
-    "a": "Apne shabdon me likho: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya."
-   },
-   {
-    "q": "Patra/kavi ka naam likho.",
-    "a": "Apne shabdon me likho: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya."
-   },
-   {
-    "q": "Paath ka saar 6-8 line me likho.",
-    "a": "Saar: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya."
-   },
-   {
-    "q": "Ise aaj ke samaj se jodo (5 line).",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Is vishay par apna vichaar likho (4 line).",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

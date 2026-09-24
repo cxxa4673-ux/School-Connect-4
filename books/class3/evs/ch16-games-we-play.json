@@ -25,22 +25,6 @@
    "frac": 0.86
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
-   "items": [
-    "Kabaddi, cricket, khokho, sapaata - khel se sehat aur dost bante hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"khel (game)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kabaddi, cricket, khokho, sapaata - khel se sehat aur dost bante hain!",
-    "Kuch khel ghar ke andar khelte hain (chausar, ludo), kuch bahar (cricket, kabaddi).",
-    "\"khel (game)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Khel",
@@ -82,18 +66,6 @@
     "Tumhara favourite khel kaun sa hai?",
     "Khel ke niyam kyun zaroori hain?",
     "Kya ladkiyan bhi sab khel khel sakti hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
-   "items": [
-    "\"Cricket\" kya hota hai?"
-   ],
-   "answers": [
-    "11 + 11"
    ]
   },
   {
@@ -151,6 +123,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do bahar wale khel batao.",
@@ -164,6 +137,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne favourite khel ke 3 niyam likho.",
@@ -171,20 +145,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
-   "items": [
-    "Apne dost ke saath ek naya khel banao - 3 niyam likho aur 10 minute khelo. - ise apne shabdon me samjhao.",
-    "\"khiladi (player)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Apne dost ke saath ek naya khel banao - 3 niyam likho aur 10 minute khelo.",
-    "\"khiladi (player)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

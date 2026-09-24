@@ -19,22 +19,6 @@
    "text": "Gola, chaukor, tribhuj se chitr banta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
-   "items": [
-    "Shapes into Pictures (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gola\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shapes into Pictures (Drawing) - padho, samjho, karo.",
-    "Gola, chaukor, tribhuj se chitr banta hai.",
-    "\"gola\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Ghar - chaukor + tribhuj."
   },
@@ -49,18 +33,6 @@
   {
    "type": "p",
    "text": "Halka outline pehle, phir rang."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Halka outline pehle, phir rang. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Halka outline pehle, phir rang."
-   ]
   },
   {
    "type": "table",
@@ -93,20 +65,6 @@
    "items": [
     "Ped kaise banega?",
     "Gaadi me kitne gola?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "\"Gaadi\" kya hota hai?",
-    "\"tribhuj\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "chaukor + 2 gola",
-    "\"tribhuj\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Shapes into Pictures ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Shapes into Pictures par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

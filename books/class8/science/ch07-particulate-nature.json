@@ -15,24 +15,28 @@
    "text": "Cheezein chhote-chhote kanon se bani hain - dekho kaise!"
   },
   {
-   "type": "p",
-   "text": "Padarth kan (particles) se bana hai - bahut chhote, aankh se na dikhne wale."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Cheezein chhote-chhote kanon se bani hain - dekho kaise! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kan (particle)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kanon ke beech khali jagah (space) hoti hai; wahan aapse zyada khali jagah hai - ________ wo hilte rehte hain.",
+     "a": "kyunki"
+    },
+    {
+     "q": "Table dekhkar batao: Thos ka kanon ki sthiti kya hai?",
+     "a": "kas kar"
+    },
+    {
+     "q": "Sahi ya galat batao: Sublimation: kuch padarth seedha thos se gas bante hain - jaise camphor (kapoor), naphthalene ki goli.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Cheezein chhote-chhote kanon se bani hain - dekho kaise!",
-    "Padarth kan (particles) se bana hai - bahut chhote, aankh se na dikhne wale.",
-    "\"kan (particle)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Padarth kan (particles) se bana hai - bahut chhote, aankh se na dikhne wale."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kanon ke beech khali jagah (space) hoti hai; wahan aapse zyada khali jagah hai - kyunki... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Garam karne par kan tez chalte hain aur ________ chale jaate hain - isi se inkn (ink) paani me faileta hai.",
+     "a": "door-door"
+    },
+    {
+     "q": "Sahi ya galat batao: Avastha badalne par kan wahi rehte hain - sirf unka arrangement badalta hai (barf, paani, bhaapp).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kanon ke beech khali jagah (space) hoti hai; wahan aapse zyada khali jagah hai - kyunki wo hilte rehte hain.",
-    "Kanon ke beech khali jagah (space) hoti hai; wahan aapse zyada khali jagah hai - kyunki wo hilte rehte hain."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Teen avastha: thos (kan kas kar), dravia (kan chhote paas-paas), gas (kan door-door aur bahut tez)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Garam karne par kan tez chalte hain aur door-door chale jaate hain - isi se inkn (ink)... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sublimation\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Garam karne par kan tez chalte hain aur door-door chale jaate hain - isi se inkn (ink) paani me faileta hai.",
-    "Teen avastha: thos (kan kas kar), dravia (kan chhote paas-paas), gas (kan door-door aur bahut tez).",
-    "\"sublimation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -182,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Diffusion ka ek udaharan likho.",
@@ -195,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek glass paani me namak gholne ka pura process kan ke aadhar par samjhao (5 line).",

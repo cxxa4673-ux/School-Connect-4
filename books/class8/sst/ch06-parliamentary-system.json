@@ -15,24 +15,28 @@
    "text": "Sansad aur sarkar kaise kaam karte hain!"
   },
   {
-   "type": "p",
-   "text": "Loktantra me kanoon banane wali sanstha vidhayika (legislature) hai - Bharat me Sansad."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sansad aur sarkar kaise kaam karte hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"vidhayika\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Loktantra me kanoon banane wali sanstha ________ (legislature) hai - Bharat me Sansad.",
+     "a": "vidhayika"
+    },
+    {
+     "q": "vidhayika kya hai? Apne shabdon me likho.",
+     "a": "Bharat me sansadiya shasan hai - PM aur mantri Lok Sabha/Vidhan Sabha ke sadasy hote hain aur vidhayika ke prati jawabdeh hote hain."
+    },
+    {
+     "q": "Table dekhkar batao: Vidhayika (Legislature) ka kaam kya hai?",
+     "a": "kanoon banana"
+    }
    ],
-   "answers": [
-    "Sansad aur sarkar kaise kaam karte hain!",
-    "Loktantra me kanoon banane wali sanstha vidhayika (legislature) hai - Bharat me Sansad.",
-    "\"vidhayika\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Loktantra me kanoon banane wali sanstha vidhayika (legislature) hai - Bharat me Sansad."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sansad ke do sadan: Lok Sabha (lower house - janta se chune) aur Rajya Sabha (upper house... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Sansad ke do sadan: Lok Sabha (lower house - janta se chune) aur Rajya Sabha (upper house - state ________ se chune).",
+     "a": "vidhayakon"
+    },
+    {
+     "q": "Sahi ya galat batao: Sansad ke kaam: kanoon, budget, sawaal kaal (Question Hour), avishwas prastav, samitiyan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sansad ke do sadan: Lok Sabha (lower house - janta se chune) aur Rajya Sabha (upper house - state vidhayakon se chune).",
-    "Karyapalika (executive) kanoon lagu karti hai: rashtrapati, pradhanmantri aur mantriparishad."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Kanoon kaise banta hai: bill laya jaata hai -> dono sadan me charcha aur mat -> rashtrapati ki anumati -> adhiniyam."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Bharat me sansadiya shasan hai - PM aur mantri Lok Sabha/Vidhan Sabha ke sadasy hote hain... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bill\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bharat me sansadiya shasan hai - PM aur mantri Lok Sabha/Vidhan Sabha ke sadasy hote hain aur vidhayika ke prati jawabdeh hote hain.",
-    "Kanoon kaise banta hai: bill laya jaata hai -> dono sadan me charcha aur mat -> rashtrapati ki anumati -> adhiniyam.",
-    "\"bill\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -183,6 +173,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Rajya Sabha ke sadasy kaise chune jaate hain?",
@@ -196,6 +187,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Sansad ke 5 mukhya kaam likho.",

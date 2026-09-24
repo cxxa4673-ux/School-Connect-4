@@ -19,20 +19,6 @@
    "text": "White clouds in the sky"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
-   "items": [
-    "Badal aate hain, jaate hain, baarish laate hain. - ise apne shabdon me samjhao.",
-    "\"cloud (badal)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Badal aate hain, jaate hain, baarish laate hain.",
-    "\"cloud (badal)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "sailing soft and slow."
   },
@@ -41,36 +27,12 @@
    "text": "Grey clouds with a big loud drum"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "Grey clouds with a big loud drum - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Grey clouds with a big loud drum"
-   ]
-  },
-  {
    "type": "p",
    "text": "tell us rain will flow."
   },
   {
    "type": "p",
    "text": "Down comes the happy rain"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "\"grey\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"grey\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",

@@ -15,8 +15,13 @@
    "text": "Ek Kutta aur Ek Maina (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai.",
+   "tag": "board-extra"
   },
   {
    "type": "image",
@@ -27,40 +32,46 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek Kutta aur Ek Maina (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kutta\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kutta aur maina (myna) ke aapas ke ________ ka varnan.",
+     "a": "vyavhaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: jaanvar, bhaav aur vyang.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek Kutta aur Ek Maina (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
-    "Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan.",
-    "\"kutta\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan."
   },
   {
    "type": "p",
    "text": "Jaanvaron me bhi bhaav aur jealousi."
   },
   {
-   "type": "p",
-   "text": "Maanav aur pashu ke sambandh par vyang."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Jaanvaron me bhi bhaav aur jealousi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ me bhi bhaav aur jealousi.",
+     "a": "Jaanvaron"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me hasya (humour) aur karuna ka mel.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Jaanvaron me bhi bhaav aur jealousi.",
-    "Maanav aur pashu ke sambandh par vyang."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Maanav aur pashu ke sambandh par vyang."
   },
   {
    "type": "p",
@@ -69,22 +80,6 @@
   {
    "type": "p",
    "text": "Vishay: jaanvar, bhaav aur vyang."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Kavita me hasya (humour) aur karuna ka mel. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bhaav\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kavita me hasya (humour) aur karuna ka mel.",
-    "Vishay: jaanvar, bhaav aur vyang.",
-    "\"bhaav\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -137,29 +132,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Abhyas tip: kavita ke patra ka naqsh (sketch) likho."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: kutta, maina, bhaav, vyang.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Is paath ka mool vishay?",
@@ -168,8 +146,7 @@
         "khel",
         "vyapar"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Lekhak/kavi ka sandesh?",
@@ -178,208 +155,127 @@
         "maza",
         "dhan"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Ek Kutta aur Ek Maina (Kavita) - kavita | bhav-arth, shabd aur abhyas\nKathan II: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Jaanvaron me bhi bhaav aur jealousi\nKathan II: Vyang - emotion",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Vyang satire hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Kavita me hasya (humour) aur karuna ka mel\nKathan II: Vishay: jaanvar, bhaav aur vyang",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Maina - myna\nKathan II: Maina - satire",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Maina myna hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Is vishay par apna anubhav ya vichaar likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
-       "marks": 2
+       "q": "Abhikathan (A): Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan.\nKaaran (R): Vishay: jaanvar, bhaav aur vyang.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kavita me hasya (humour) aur karuna ka mel.\nKaaran (R): Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Jaanvaron me bhi bhaav aur jealousi.\nKaaran (R): Maanav aur pashu ke sambandh par vyang.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "marks_each": 2,
-     "total": 2,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Maina\" aur \"Vyang\" me do farak likho.",
-       "a": "Maina - myna; Vyang - satire",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Ek Kutta aur Ek Maina (Kavita) - kavita | bhav-arth, shabd aur abhyas",
-       "a": "Ek Kutta aur Ek Maina (Kavita) - kavita | bhav-arth, shabd aur abhyas",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan",
-       "a": "Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Jaanvaron me bhi bhaav aur jealousi",
-       "a": "Jaanvaron me bhi bhaav aur jealousi",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi.",
-       "marks": 5
+       "a": "Apne shabdon me likho: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi."
       },
       {
        "q": "Paath ka ek pramukh bindu likho.",
-       "a": "Apne shabdon me likho: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Apne shabdon me likho: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Ek Kutta aur Ek Maina (Kavita) - kavita | bhav-arth, shabd aur abhyas Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi",
-       "sub": [
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Ek Kutta aur Ek Maina (Kavita)",
+       "passage": "Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi.",
+       "parts": [
         {
-         "q": "Passage ke anusaar kutta ke baare me likha hai - do line me batao.",
-         "a": "Ek Kutta aur Ek Maina (Kavita) - kavita | bhav-arth, shabd aur abhyas",
-         "marks": 1
+         "q": "Passage me aaye \"kutta\" shabd ka arth apne shabdon me likho.",
+         "a": "Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: jaanvar, bhaav aur vyang.",
+         "a": "Vishay: jaanvar, bhaav aur vyang."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Jaanvaron me bhi bhaav aur jealousi",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Maina ke liye kya diya gaya hai?",
+         "a": "myna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 34,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ke patra ka naqsh (sketch) likho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Is paath ka mool vishay?",
-    "options": [
-     "Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan",
-     "khel",
-     "vyapar"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Lekhak/kavi ka sandesh?",
-    "options": [
-     "Jaanvaron me bhi bhaav aur jealousi",
-     "maza",
-     "dhan"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [],
-  "long": [
-   {
-    "q": "Ek shabd ka arth likho.",
-    "a": "Apne shabdon me likho: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi."
-   },
-   {
-    "q": "Paath ka ek pramukh bindu likho.",
-    "a": "Apne shabdon me likho: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi."
-   },
-   {
-    "q": "Paath ka saar 6-8 line me likho.",
-    "a": "Saar: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi."
-   },
-   {
-    "q": "Ise aaj ke samaj se jodo (5 line).",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Is vishay par apna anubhav ya vichaar likho.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

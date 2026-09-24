@@ -1,0 +1,961 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Chemistry",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "tagline": "Class 11 Chemistry - NCERT base par apni writing, reaction tables, board tips aur answer key",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "A",
+    "Bahuvikalpiya prashn (MCQ)",
+    "12",
+    "1",
+    "12"
+   ],
+   "rows": [
+    [
+     "A",
+     "Abhikathan aur kaaran",
+     "4",
+     "1",
+     "4"
+    ],
+    [
+     "B",
+     "Ati laghu uttariya",
+     "5",
+     "2",
+     "10"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Strotaadharit (case-based) prashn",
+     "2",
+     "4",
+     "8"
+    ],
+    [
+     "E",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "",
+     "Kul",
+     "33",
+     "",
+     "70"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 70 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "Kul 33 prashn, 70 ank. Khand A me 12 MCQ aur 4 assertion-reason (1 ank), Khand B me 5 prashn (2 ank), Khand C me 7 prashn (3 ank), Khand D me 2 strotaadharit prashn (4 ank) aur Khand E me 3 deergh uttariya prashn (5 ank). Andar hi vikalp (internal choice) B ke 2, C ke 1 aur E ke teenon prashnon me milta hai. Calculator ki anumati nahi hoti."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Paper par diye jane wale sthirank",
+   "text": "CBSE paper ke pehle page par ye values milti hain: c = 3 x 10^8 m/s, e = 1.6 x 10^-19 C, me = 9.1 x 10^-31 kg, mp = 1.7 x 10^-27 kg, mu0 = 4 pi x 10^-7 T m/A, h = 6.63 x 10^-34 J s, epsilon0 = 8.854 x 10^-12 C^2/N m^2, Avogadro = 6.023 x 10^23. Inhe ratne ki zaroorat nahi - paper par mil jaate hain, par kahan lagana hai woh aana chahiye."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 70. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Oksidran me electron?",
+       "options": [
+        "hatta hai",
+        "milta hai",
+        "same"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Functional group -COOH ka naam?",
+       "options": [
+        "carboxylic acid",
+        "alcohol",
+        "amine"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Modern table kis par?",
+       "options": [
+        "parmanu kramank",
+        "bhaar",
+        "rang"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neutron kisne khoja?",
+       "options": [
+        "Chadwick",
+        "Bohr",
+        "Dalton"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pehla niyam?",
+       "options": [
+        "delta U = q + w",
+        "delta S = q/T",
+        "P V = nRT"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Avogadro sankhya?",
+       "options": [
+        "6.022 x 10^23",
+        "3.14 x 10^23",
+        "9.8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Methane ka sutra?",
+       "options": [
+        "CH4",
+        "C2H6",
+        "C2H4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "pH 7 ka matlab?",
+       "options": [
+        "neutral",
+        "acid",
+        "base"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "NaCl me kaunsa bandh?",
+       "options": [
+        "ionic",
+        "covalent",
+        "H-bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Oxygen ki oksidran sankhya (normally)?",
+       "options": [
+        "-2",
+        "+2",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "KMnO4 ka rang?",
+       "options": [
+        "purple",
+        "orange",
+        "green"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Redox me dono kriyaayein?",
+       "options": [
+        "saath chalte hain",
+        "alag",
+        "rukti"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): KMnO4 aur K2Cr2O7 - do pramukh oksidran aabhaas (acidic medium me).\nKaaran (R): Jisme oxidation sankhya badalti hai; oxidation (electron nikalna) aur reduction (electron lena) dono saath - isliye \"redox\".",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): IUPAC naamkaran ke niyam - sabse lambi shrinkhala chuno aur number do.\nKaaran (R): Karbon 4 aabandh banata hai aur lambi zanjeerein (catenation) - isliye crore lakh organic yogik (compounds) hote hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha.\nKaaran (R): Ionisation enthalpy: pehla electron nikalne ki urja - daayein badhti, neeche ghatti.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Tel ki bundh par electron aavesh - isse electron ka aavesh (1.6 x 10^-19 C) tay hua; proton ka dravyaman electron se 1836 guna.\nKaaran (R): Kendra chhoti aur dhanatmak; par electron ke ghoomne se urja nikalna (radioactive kshaya) - isliye model tikaa nahi, aage Bohr aaya.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Loha ka un (rusting) ka samikaran likho.",
+       "a": "4Fe + 3O2 -> 2Fe2O3."
+      },
+      {
+       "q": "Heterolysis se kya banta hai?",
+       "a": "Carbocation aur carbanion."
+      },
+      {
+       "q": "Ayanan urja ka matlab likho.",
+       "a": "Electron nikalne ke liye chahiye urja."
+      },
+      {
+       "q": "Bohr ka pahla siddhant likho.",
+       "a": "Electron keval nishchit urja kach me chalte hain."
+      },
+      {
+       "q": "Nikaay aur parivesh kya hai?",
+       "a": "System = padarth ka bhaag; baaki sab surroundings."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Redox ka ek rozana udaharan do.",
+       "a": "Shvashan (respiration)."
+      },
+      {
+       "q": "Samghat ke 2 prakar likho.",
+       "a": "Chain aur functional isomerism."
+      },
+      {
+       "q": "Noble gas ka ek gun likho.",
+       "a": "Bahut kam rasayanik kriya."
+      },
+      {
+       "q": "Aufbau siddhant kya kehta hai?",
+       "a": "Kam urja wala orbital pehle bharta hai."
+      },
+      {
+       "q": "H = U + PV kyun likha jaata hai?",
+       "a": "Kyunki dabav-aayatan kaam alag karte hain."
+      },
+      {
+       "q": "Tatv aur yogik me farak likho.",
+       "a": "Tatv ek prakar ka paramanu; yogik do ya adhik tatv nishchit anupat me."
+      },
+      {
+       "q": "CNG ka mukhya gais kaun?",
+       "a": "Methane."
+      }
+     ]
+    },
+    {
+     "name": "D. Strotaadharit (case-based) prashn (2 x 4 = 8 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Redox Reactions",
+       "passage": "Redox = redukshan (reduction) + oksidran (oxidation) - dono saath chalte hain. Oksidran: electron ka hatna / oksidran sankhya badhna / hydrogen ghatna / oxygen badhna.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Redox aur vidyut-rasayan (electrochemistry) ka sambandh - galvanic cell me redox se bijli.",
+         "a": "Redox aur vidyut-rasayan (electrochemistry) ka sambandh - galvanic cell me redox se bijli."
+        },
+        {
+         "q": "Table ke aadhaar par batao: KMnO4 ke liye kya diya gaya hai?",
+         "a": "oksidran aabhaas (purple)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Organic Chemistry: Some Basic Principles and Techniques",
+       "passage": "Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai. Karbon ka chatur-sanyojakta (tetravalency) aur katne (catenation) - lambi shrinkhala bana sakta hai.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Toot-phoot (fission): homolysis (free radical) aur heterolysis (carbocation aur carbanion)",
+         "a": "Toot-phoot (fission): homolysis (free radical) aur heterolysis (carbocation aur carbanion)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: -OH ke liye kya diya gaya hai?",
+         "a": "alkohol"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "E. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Santarpan ka ek udaharan likho.",
+       "a": "2H2O2 -> 2H2O + O2."
+      },
+      {
+       "q": "Ethanol aur ethanoic acid ki sanrachna banao aur functional group batao.",
+       "a": "Ethanol - OH; acid - COOH."
+      },
+      {
+       "q": "Parmanu trijya ka trend kyun hota hai - samjhao.",
+       "a": "Nucleus ka charge badhne se electron paas khinchta hai."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) hatta hai   [1]",
+    "Q2. (a) carboxylic acid   [1]",
+    "Q3. (a) parmanu kramank   [1]",
+    "Q4. (a) Chadwick   [1]",
+    "Q5. (a) delta U = q + w   [1]",
+    "Q6. (a) 6.022 x 10^23   [1]",
+    "Q7. (a) CH4   [1]",
+    "Q8. (a) neutral   [1]",
+    "Q9. (a) ionic   [1]",
+    "Q10. (a) -2   [1]",
+    "Q11. (a) purple   [1]",
+    "Q12. (a) saath chalte hain   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q17. 4Fe + 3O2 -> 2Fe2O3.   [2]",
+    "Q18. Carbocation aur carbanion.   [2]",
+    "Q19. Electron nikalne ke liye chahiye urja.   [2]",
+    "Q20. Electron keval nishchit urja kach me chalte hain.   [2]",
+    "Q21. System = padarth ka bhaag; baaki sab surroundings.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q22. Shvashan (respiration).   [3]",
+    "Q23. Chain aur functional isomerism.   [3]",
+    "Q24. Bahut kam rasayanik kriya.   [3]",
+    "Q25. Kam urja wala orbital pehle bharta hai.   [3]",
+    "Q26. Kyunki dabav-aayatan kaam alag karte hain.   [3]",
+    "Q27. Tatv ek prakar ka paramanu; yogik do ya adhik tatv nishchit anupat me.   [3]",
+    "Q28. Methane.   [3]",
+    "",
+    "D. Strotaadharit (case-based) prashn",
+    "Q29. Aadhaar paath: Redox Reactions",
+    "    - Redox aur vidyut-rasayan (electrochemistry) ka sambandh - galvanic cell me redox se bijli.  [1]",
+    "    - oksidran aabhaas (purple)  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q30. Aadhaar paath: Organic Chemistry: Some Basic Principles and ",
+    "    - Toot-phoot (fission): homolysis (free radical) aur heterolysis (carbocation aur carbanion).  [1]",
+    "    - alkohol  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "",
+    "E. Deergh uttariya",
+    "Q31. 2H2O2 -> 2H2O + O2.   [5]",
+    "Q32. Ethanol - OH; acid - COOH.   [5]",
+    "Q33. Nucleus ka charge badhne se electron paas khinchta hai.   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 70. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Modern table kis par?",
+       "options": [
+        "parmanu kramank",
+        "bhaar",
+        "rang"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pehla niyam?",
+       "options": [
+        "delta U = q + w",
+        "delta S = q/T",
+        "P V = nRT"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Avogadro sankhya?",
+       "options": [
+        "6.022 x 10^23",
+        "3.14 x 10^23",
+        "9.8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Methane ka sutra?",
+       "options": [
+        "CH4",
+        "C2H6",
+        "C2H4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "pH 7 ka matlab?",
+       "options": [
+        "neutral",
+        "acid",
+        "base"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neutron kisne khoja?",
+       "options": [
+        "Chadwick",
+        "Bohr",
+        "Dalton"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "NaCl me kaunsa bandh?",
+       "options": [
+        "ionic",
+        "covalent",
+        "H-bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Functional group -COOH ka naam?",
+       "options": [
+        "carboxylic acid",
+        "alcohol",
+        "amine"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Oksidran me electron?",
+       "options": [
+        "hatta hai",
+        "milta hai",
+        "same"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse zyada vidyut-rinata?",
+       "options": [
+        "fluorine",
+        "oxygen",
+        "sodium"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Group 18 me kaun?",
+       "options": [
+        "noble gas",
+        "dhatu",
+        "adhatu"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parmanu trijya niche?",
+       "options": [
+        "badhti",
+        "ghatti",
+        "sthir"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha.\nKaaran (R): Ionisation enthalpy: pehla electron nikalne ki urja - daayein badhti, neeche ghatti.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Nikaay par ushma aa kar dhaatmik (q +), nikaay se jaaye to rinatmak (q -); nikaay par karya ho to + (w +).\nKaaran (R): Kul enthalpy parivartan rasta par nirbhar nahi, keval prarambhik aur antim stithi par - isliye palat (reverse) karne par chinh badalta hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rasayan vigyan (chemistry) padarth (matter) ke gun, banaavat aur badlav ka adhyayan hai.\nKaaran (R): Sarthak ankh (significant figures) aur rasayanik hisaab me unke niyam.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Hydrocarbon = karbon + hydrogen; prakar: alkane, alkene, alkyne aur arene.\nKaaran (R): Sanyukta (saturated): substitution abhikriya (halogenation) sunlight me; combustion se urja; free radical mechanism.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ayanan urja ka matlab likho.",
+       "a": "Electron nikalne ke liye chahiye urja."
+      },
+      {
+       "q": "Nikaay aur parivesh kya hai?",
+       "a": "System = padarth ka bhaag; baaki sab surroundings."
+      },
+      {
+       "q": "Tatv aur yogik me farak likho.",
+       "a": "Tatv ek prakar ka paramanu; yogik do ya adhik tatv nishchit anupat me."
+      },
+      {
+       "q": "CNG ka mukhya gais kaun?",
+       "a": "Methane."
+      },
+      {
+       "q": "Ulta kriya kya hai?",
+       "a": "Jo dono dishaon me chalti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Noble gas ka ek gun likho.",
+       "a": "Bahut kam rasayanik kriya."
+      },
+      {
+       "q": "H = U + PV kyun likha jaata hai?",
+       "a": "Kyunki dabav-aayatan kaam alag karte hain."
+      },
+      {
+       "q": "Empirical sutra kya hai?",
+       "a": "Sabse saral poorn sankhya anupat."
+      },
+      {
+       "q": "Cracking kya hai?",
+       "a": "Bade hydrocarbon ko todkar chhote banana."
+      },
+      {
+       "q": "Thos padarth K me kyun nahi?",
+       "a": "Uska sankendran (concentration) sthir hota hai."
+      },
+      {
+       "q": "Bohr ka pahla siddhant likho.",
+       "a": "Electron keval nishchit urja kach me chalte hain."
+      },
+      {
+       "q": "Bindu niyam likho.",
+       "a": "Atom 8 electron paana chahta hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Strotaadharit (case-based) prashn (2 x 4 = 8 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Classification of Elements and Periodicity in Properties",
+       "passage": "Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha. Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke kaam se.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Aavart pravrittiyaan: oksaid ki prakriti, hydride, aur hydroxide ki khasiyat.",
+         "a": "Aavart pravrittiyaan: oksaid ki prakriti, hydride, aur hydroxide ki khasiyat."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Parmanu trijya ke liye kya diya gaya hai?",
+         "a": "ghatti"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Thermodynamics (Chemistry)",
+       "passage": "Rasayanik ooshma-gati vigyan: urja ka badlav rasayanik kriyaon me. Nikaay (system) aur parivesh (surroundings); khula, band aur vigyat (isolated) nikaay.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bandh enthapi (bond enthalpy) se kriya ki delta H nikaalna.",
+         "a": "Bandh enthapi (bond enthalpy) se kriya ki delta H nikaalna."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Pehla niyam ke liye kya diya gaya hai?",
+         "a": "delta U = q + w"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "E. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Parmanu trijya ka trend kyun hota hai - samjhao.",
+       "a": "Nucleus ka charge badhne se electron paas khinchta hai."
+      },
+      {
+       "q": "Hess ke niyam ka ek udaharan likho.",
+       "a": "CO2 banne ka poora rasta - ek hi delta H."
+      },
+      {
+       "q": "18 g paani me kitne mol aur kitne anu hote hain?",
+       "a": "1 mol = 6.022 x 10^23 anu."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) parmanu kramank   [1]",
+    "Q2. (a) delta U = q + w   [1]",
+    "Q3. (a) 6.022 x 10^23   [1]",
+    "Q4. (a) CH4   [1]",
+    "Q5. (a) neutral   [1]",
+    "Q6. (a) Chadwick   [1]",
+    "Q7. (a) ionic   [1]",
+    "Q8. (a) carboxylic acid   [1]",
+    "Q9. (a) hatta hai   [1]",
+    "Q10. (a) fluorine   [1]",
+    "Q11. (a) noble gas   [1]",
+    "Q12. (a) badhti   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q17. Electron nikalne ke liye chahiye urja.   [2]",
+    "Q18. System = padarth ka bhaag; baaki sab surroundings.   [2]",
+    "Q19. Tatv ek prakar ka paramanu; yogik do ya adhik tatv nishchit anupat me.   [2]",
+    "Q20. Methane.   [2]",
+    "Q21. Jo dono dishaon me chalti hai.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q22. Bahut kam rasayanik kriya.   [3]",
+    "Q23. Kyunki dabav-aayatan kaam alag karte hain.   [3]",
+    "Q24. Sabse saral poorn sankhya anupat.   [3]",
+    "Q25. Bade hydrocarbon ko todkar chhote banana.   [3]",
+    "Q26. Uska sankendran (concentration) sthir hota hai.   [3]",
+    "Q27. Electron keval nishchit urja kach me chalte hain.   [3]",
+    "Q28. Atom 8 electron paana chahta hai.   [3]",
+    "",
+    "D. Strotaadharit (case-based) prashn",
+    "Q29. Aadhaar paath: Classification of Elements and Periodicity in",
+    "    - Aavart pravrittiyaan: oksaid ki prakriti, hydride, aur hydroxide ki khasiyat.  [1]",
+    "    - ghatti  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q30. Aadhaar paath: Thermodynamics (Chemistry)",
+    "    - Bandh enthapi (bond enthalpy) se kriya ki delta H nikaalna.  [1]",
+    "    - delta U = q + w  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "",
+    "E. Deergh uttariya",
+    "Q31. Nucleus ka charge badhne se electron paas khinchta hai.   [5]",
+    "Q32. CO2 banne ka poora rasta - ek hi delta H.   [5]",
+    "Q33. 1 mol = 6.022 x 10^23 anu.   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Some Basic Concepts of Chemistry"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Some Basic Concepts of Chemistry - concept, formula aur board pattern me sawaal.",
+    "Rasayan vigyan (chemistry) padarth (matter) ke gun, banaavat aur badlav ka adhyayan hai.",
+    "Padarth ke 3 avastha: thos, drav, gais; inhe bhaotik (physical) aur rasayanik (chemical) gun se pehchaan te hain.",
+    "Yaad rakho: some basic concepts of chemistry"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Structure of Atom"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Structure of Atom - concept, formula aur board pattern me sawaal.",
+    "Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui.",
+    "Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se charge 1.602 x 10^-19 C.",
+    "Yaad rakho: structure of atom"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Classification of Elements and Periodicity in Properties"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Classification of Elements and Periodicity in Properties - concept, formula aur board pattern me sawaal.",
+    "Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha.",
+    "Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke kaam se.",
+    "Yaad rakho: classification of elements and periodicity in properties"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Chemical Bonding and Molecular Structure"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chemical Bonding and Molecular Structure - concept, formula aur board pattern me sawaal.",
+    "Rasayanik bandh (bond) - do paramanu ke beech aakarshan jo sthir yogik banata hai.",
+    "Ayanik (ionic) bandh: electron ka pura hatna - dhatu se adhatu; jaise NaCl.",
+    "Yaad rakho: chemical bonding and molecular structure"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Thermodynamics (Chemistry)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Thermodynamics (Chemistry) - concept, formula aur board pattern me sawaal.",
+    "Rasayanik ooshma-gati vigyan: urja ka badlav rasayanik kriyaon me.",
+    "Nikaay (system) aur parivesh (surroundings); khula, band aur vigyat (isolated) nikaay.",
+    "Yaad rakho: thermodynamics (chemistry)"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Equilibrium"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Equilibrium - concept, formula aur board pattern me sawaal.",
+    "Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar barabar.",
+    "Santulan-dhirak (equilibrium constant) K = [gune (products)] / [game (reactants)] - ghat (powers) ke saath.",
+    "Yaad rakho: equilibrium"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Redox Reactions"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Redox Reactions - concept, formula aur board pattern me sawaal.",
+    "Redox = redukshan (reduction) + oksidran (oxidation) - dono saath chalte hain.",
+    "Oksidran: electron ka hatna / oksidran sankhya badhna / hydrogen ghatna / oxygen badhna.",
+    "Yaad rakho: redox reactions"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Organic Chemistry: Some Basic Principles and Techniques"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Organic Chemistry: Some Basic Principles and Techniques - concept, formula aur board pattern me sawaal.",
+    "Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai.",
+    "Karbon ka chatur-sanyojakta (tetravalency) aur katne (catenation) - lambi shrinkhala bana sakta hai.",
+    "Yaad rakho: organic chemistry: some basic principles and techniques"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Hydrocarbons"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Hydrocarbons - concept, formula aur board pattern me sawaal.",
+    "Hydrocarbon = karbon + hydrogen; prakar: alkane, alkene, alkyne aur arene.",
+    "Alkane (CnH2n+2): satu (saturated) - keval ek baandh; sp3; substitution kriya dete hain.",
+    "Yaad rakho: hydrocarbons"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

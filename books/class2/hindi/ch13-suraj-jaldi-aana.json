@@ -15,46 +15,48 @@
    "text": "Suraj Jaldi Aana Ji (Kavita) - kavita | padho, samjho aur maza karo."
   },
   {
-   "type": "p",
-   "text": "Subah suraj (sun) ko jaldi aane ka bulawa."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Suraj Jaldi Aana Ji (Kavita) - kavita | padho, samjho aur maza karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"suraj\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Subah ________ (sun) ko jaldi aane ka bulawa.",
+     "a": "suraj"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: subah, aasha aur prakriti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Suraj Jaldi Aana Ji (Kavita) - kavita | padho, samjho aur maza karo.",
-    "Subah suraj (sun) ko jaldi aane ka bulawa.",
-    "\"suraj\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Subah suraj (sun) ko jaldi aane ka bulawa."
   },
   {
    "type": "p",
    "text": "Andhera (darkness) aur roshni (light)."
   },
   {
-   "type": "p",
-   "text": "Suraj se din shuru hota hai - school aur kaam."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Andhera (darkness) aur roshni (light). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Suraj se din shuru hota hai - ________ aur kaam.",
+     "a": "school"
+    },
+    {
+     "q": "Sahi ya galat batao: Suraj ki garmi se sab kuch milta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Andhera (darkness) aur roshni (light).",
-    "Suraj se din shuru hota hai - school aur kaam."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Suraj se din shuru hota hai - school aur kaam."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Vishay: subah, aasha aur prakriti."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Suraj ki garmi se sab kuch milta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"roshni\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Suraj ki garmi se sab kuch milta hai.",
-    "Vishay: subah, aasha aur prakriti.",
-    "\"roshni\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Subah kaun saamne aata hai?",
@@ -172,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 3 line me likho.",
@@ -185,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Subah suraj ugte dekho aur likho.",

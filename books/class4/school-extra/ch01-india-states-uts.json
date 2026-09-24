@@ -19,22 +19,6 @@
    "text": "Bharat me 28 rajya aur 8 kendra shasit pradesh (UT) hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
-   "items": [
-    "India: States and Union Territories (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"rajya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "India: States and Union Territories (GK) - padho, samjho, karo.",
-    "Bharat me 28 rajya aur 8 kendra shasit pradesh (UT) hain.",
-    "\"rajya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Sabse bada rajya (kshetra) Rajasthan; sabse chhota Goa."
   },
@@ -43,40 +27,12 @@
    "text": "Sabse adhik aabadi wala rajya Uttar Pradesh."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "Sabse bada rajya (kshetra) Rajasthan; sabse chhota Goa. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Sabse bada rajya (kshetra) Rajasthan; sabse chhota Goa.",
-    "Sabse adhik aabadi wala rajya Uttar Pradesh."
-   ]
-  },
-  {
    "type": "p",
    "text": "Har rajya ki apni bhasha, khaan-paan aur parampara."
   },
   {
    "type": "p",
    "text": "Naksha par apna rajya dhoondo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Har rajya ki apni bhasha, khaan-paan aur parampara. - ise apne shabdon me samjhao.",
-    "\"aabadi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Har rajya ki apni bhasha, khaan-paan aur parampara.",
-    "\"aabadi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -161,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "India: States and Union Territories ke bare me ek line likho.",
@@ -174,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "India: States and Union Territories par 5 line likho - kya, kaise aur kyun.",
@@ -187,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

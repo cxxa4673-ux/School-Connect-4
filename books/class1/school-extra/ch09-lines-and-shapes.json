@@ -19,22 +19,6 @@
    "text": "Chitr (drawing) rekhaon (lines) se shuru hota hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "Lines and Shapes (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"rekha\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Lines and Shapes (Drawing) - padho, samjho, karo.",
-    "Chitr (drawing) rekhaon (lines) se shuru hota hai.",
-    "\"rekha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Seedhi, tedi aur ghoomti rekha - teen prakar."
   },
@@ -43,42 +27,12 @@
    "text": "Aakaar (shapes): gola (circle), chaukor (square), tribhuj (triangle)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Seedhi, tedi aur ghoomti rekha - teen prakar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Seedhi, tedi aur ghoomti rekha - teen prakar.",
-    "Aakaar (shapes): gola (circle), chaukor (square), tribhuj (triangle)."
-   ]
-  },
-  {
    "type": "p",
    "text": "Har cheez ko aakaar se banaya ja sakta hai."
   },
   {
    "type": "p",
    "text": "Pencil halke se chalao - phir gehra karo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Har cheez ko aakaar se banaya ja sakta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chaukor\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Har cheez ko aakaar se banaya ja sakta hai.",
-    "Pencil halke se chalao - phir gehra karo.",
-    "\"chaukor\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Lines and Shapes ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Lines and Shapes par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

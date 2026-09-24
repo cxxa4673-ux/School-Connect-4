@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Kagaz ki kashti - baarish ke paani me safar! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"boat\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: I fold a sheet and make a ________,",
+     "a": "boat"
+    },
+    {
+     "q": "Sahi ya galat batao: For every stream, for every dream,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kagaz ki kashti - baarish ke paani me safar!",
-    "I fold a sheet and make a boat,",
-    "\"boat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,38 +43,28 @@
    "text": "it sails through puddles, brave and small,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "and send it down the street; it sails through puddles, brave and small, - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "and send it down the street; it sails through puddles, brave and small,"
-   ]
-  },
-  {
    "type": "p",
    "text": "with paper flags so neat."
   },
   {
-   "type": "p",
-   "text": "Come rain, come wind - it may go down,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Come rain, come wind - it may go down, - ise apne shabdon me samjhao.",
-    "\"rain\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: it sails through ________, brave and small,",
+     "a": "puddles"
+    },
+    {
+     "q": "Sahi ya galat batao: Come rain, come wind - it may go down,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Come rain, come wind - it may go down,",
-    "\"rain\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Come rain, come wind - it may go down,"
   },
   {
    "type": "p",
@@ -161,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What does the child do with the paper boat?",
@@ -174,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines about something you make with paper.",

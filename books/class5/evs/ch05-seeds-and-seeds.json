@@ -11,28 +11,40 @@
  "chapterTitle": "Seeds and Seeds",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Table dekhkar batao: Hawa se ka udaharan kya hai?",
+     "a": "dandelion, aak"
+    },
+    {
+     "q": "Sahi ya galat batao: Beej ko ugne ke liye paani, hawa aur sahi taapman chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Ek chhote se beej me poora ped chhupa hota hai!"
   },
   {
-   "type": "p",
-   "text": "Har beej (seed) me ek chhota putla - bhroon - chhupa hota hai, uska khana aur ek chilka."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ek chhote se beej me poora ped chhupa hota hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"beej (seed)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Sahi ya galat batao: Har beej (seed) me ek chhota putla - bhroon - chhupa hota hai, uska khana aur ek chilka.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek chhote se beej me poora ped chhupa hota hai!",
-    "Har beej (seed) me ek chhota putla - bhroon - chhupa hota hai, uska khana aur ek chilka.",
-    "\"beej (seed)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Har beej (seed) me ek chhota putla - bhroon - chhupa hota hai, uska khana aur ek chilka."
   },
   {
    "type": "p",
@@ -41,20 +53,6 @@
   {
    "type": "p",
    "text": "Kuch beej hawa se, kuch paani se, kuch janwaron ke pairo se door-door pahunchte hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Beej ko ugne ke liye paani, hawa aur sahi taapman chahiye. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Beej ko ugne ke liye paani, hawa aur sahi taapman chahiye.",
-    "Kuch beej hawa se, kuch paani se, kuch janwaron ke pairo se door-door pahunchte hain."
-   ]
   },
   {
    "type": "table",
@@ -92,20 +90,6 @@
     "Beej me kya hota hai?",
     "Beej ugne ke liye kya-kya chahiye?",
     "Beej kitni door tak jaa sakte hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "\"Janwar se\" kya hota hai?",
-    "\"bhroon (embryo)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "aam",
-    "\"bhroon (embryo)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -163,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Beej failne ke 3 tarike likho.",
@@ -176,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Chana uga kar dekho aur 5 din ka observation table banao.",

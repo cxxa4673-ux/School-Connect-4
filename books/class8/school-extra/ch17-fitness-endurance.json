@@ -19,22 +19,6 @@
    "text": "Endurance - der tak kaam karne ki kshamta."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
-   "items": [
-    "Physical Fitness: Endurance and Strength (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"endurance\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Physical Fitness: Endurance and Strength (Health & PE) - padho, samjho, karo.",
-    "Endurance - der tak kaam karne ki kshamta.",
-    "\"endurance\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Strength - manspeshi (muscle) ki shakti."
   },
@@ -43,42 +27,12 @@
    "text": "Cardio - daura, cycling, swimming."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Strength - manspeshi (muscle) ki shakti. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Strength - manspeshi (muscle) ki shakti.",
-    "Cardio - daura, cycling, swimming."
-   ]
-  },
-  {
    "type": "p",
    "text": "Strength training - push-up, squat, plank."
   },
   {
    "type": "p",
    "text": "Aahar aur aaram ke bina lakshya nahi milta."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "Strength training - push-up, squat, plank. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"cardio\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Strength training - push-up, squat, plank.",
-    "Aahar aur aaram ke bina lakshya nahi milta.",
-    "\"cardio\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Physical Fitness: Endurance and Strength ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Physical Fitness: Endurance and Strength par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

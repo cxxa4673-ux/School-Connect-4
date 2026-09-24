@@ -19,22 +19,6 @@
    "text": "Muh se hawa nikaalne par wo garam hoti hai, par jeebh ke paas se jaldi nikalne par thandi."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
-   "items": [
-    "Haath par phoonk maaro - garam lagta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"garam (hot)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Haath par phoonk maaro - garam lagta hai.",
-    "Chhata se phoonk maaro - thanda!",
-    "\"garam (hot)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Paani bhaap (steam) ban kar uth jaata hai - isse thanda hone ka kaam hota hai, jaise matke me paani thanda rehta hai."
   },
@@ -45,18 +29,6 @@
     "Haath par phoonk kaisi lagti hai?",
     "Matke ka paani thanda kyun hota hai?",
     "Garam-thanda kis tarah mehsoos hota hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "Paani bhaap (steam) ban kar uth jaata hai - isse thanda hone ka kaam hota hai, jaise... - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Paani bhaap (steam) ban kar uth jaata hai - isse thanda hone ka kaam hota hai, jaise matke me paani thanda rehta hai."
    ]
   },
   {
@@ -114,6 +86,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Chhata se phoonk marne par kya mehsoos hota hai?",
@@ -127,6 +100,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Garmi me thanda rakhne ke 4 tarike likho (paani, ghar, kapde).",
@@ -134,20 +108,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Do baar apne haath par phoonk maaro - ek baar muh se, ek baar chote muh se dheere. - ise apne shabdon me samjhao.",
-    "\"bhaap (steam)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Do baar apne haath par phoonk maaro - ek baar muh se, ek baar chote muh se dheere.",
-    "\"bhaap (steam)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

@@ -19,22 +19,6 @@
    "text": "Kuch cheezein beech se baantne par dono taraf ek jaisi dikhti hain - jaise titli, chehra, kitab. Aise cheezon me symmetari hoti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
-   "items": [
-    "Aine ke saamne haath hilao - ulta dikhta hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"symmetry\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Aine ke saamne haath hilao - ulta dikhta hai!",
-    "Kuch cheezein beech se baantne par dono taraf ek jaisi dikhti hain - jaise titli, chehra, kitab.",
-    "\"symmetry\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kuch cheezein ghumane par bhi wahi dikhti hain - jaise fan ki pankh, pinwheel."
   },
@@ -42,18 +26,6 @@
    "type": "diagram",
    "name": "shape_hunt",
    "caption": "Ghar, ped aur kite - inme symmetry ki lakeer dhoondo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Kuch cheezein ghumane par bhi wahi dikhti hain - jaise fan ki pankh, pinwheel. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Kuch cheezein ghumane par bhi wahi dikhti hain - jaise fan ki pankh, pinwheel."
-   ]
   },
   {
    "type": "bullets",
@@ -70,20 +42,6 @@
     "Symmetry ki lakeer kya hoti hai?",
     "Tumhare naam ke kaun se akshar aine me same dikhte hain?",
     "Rangoli me symmetry kahan dikhti hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Aadha akshar likh kar aine me dekho - pura akshar ban jaata hai..",
-    "\"lakeer (line)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Aadha akshar likh kar aine me dekho - pura akshar ban jaata hai.",
-    "\"lakeer (line)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -141,6 +99,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein likho jinme symmetry hoti hai.",
@@ -154,6 +113,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kagaz par aadha phool banao, kaato aur kholo - kaisa bana? 3 line likho.",

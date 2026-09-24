@@ -15,46 +15,57 @@
    "text": "Savaiye (Raskhan) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Ras khan ke savaiye - Krishna bhakti ka shikhar."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Savaiye (Raskhan) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"raskhan\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Braj bhasha ki mithaas aur ________ pad.",
+     "a": "bhava-bhare"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bhakti, bhasha aur chhand.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Savaiye (Raskhan) - kavita | bhav-arth, shabd aur abhyas.",
-    "Ras khan ke savaiye - Krishna bhakti ka shikhar.",
-    "\"raskhan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ras khan ke savaiye - Krishna bhakti ka shikhar."
   },
   {
    "type": "p",
    "text": "Braj bhasha ki mithaas aur bhava-bhare pad."
   },
   {
-   "type": "p",
-   "text": "Krishna ke roop aur leela ka varnan."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Braj bhasha ki mithaas aur bhava-bhare pad. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ ke roop aur leela ka varnan.",
+     "a": "Krishna"
+    },
+    {
+     "q": "Sahi ya galat batao: Ras khan ke savaiye - Krishna bhakti ka shikhar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Braj bhasha ki mithaas aur bhava-bhare pad.",
-    "Krishna ke roop aur leela ka varnan."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Krishna ke roop aur leela ka varnan."
   },
   {
    "type": "p",
@@ -63,18 +74,6 @@
   {
    "type": "p",
    "text": "Bhakti me prem aur samarpan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "\"krishna\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"krishna\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -131,29 +130,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Abhyas tip: chhand ka naam yaad karo - board me aata hai."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: raskhan, savaiya, krishna, bhakti.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Is paath ka mool vishay?",
@@ -162,8 +144,7 @@
         "khel",
         "vyapar"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Lekhak/kavi ka sandesh?",
@@ -172,208 +153,115 @@
         "maza",
         "dhan"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Savaiye (Raskhan) - kavita | bhav-arth, shabd aur abhyas\nKathan II: Ras khan ke savaiye - Krishna bhakti ka shikhar",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Braj bhasha ki mithaas aur bhava-bhare pad\nKathan II: Leela - surrender",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Leela divine play hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Savaiya chhand ka parichay\nKathan II: Bhakti me prem aur samarpan",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Vishay: bhakti, bhasha aur chhand\nKathan II: Savaiya - divine play",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Savaiya a metre hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Is vishay par apna anubhav ya vichaar likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
-       "marks": 2
+       "q": "Abhikathan (A): Braj bhasha ki mithaas aur bhava-bhare pad.\nKaaran (R): Krishna ke roop aur leela ka varnan.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Krishna ke roop aur leela ka varnan.\nKaaran (R): Vishay: bhakti, bhasha aur chhand.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "marks_each": 2,
-     "total": 2,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Savaiya\" aur \"Leela\" me do farak likho.",
-       "a": "Savaiya - a metre; Leela - divine play",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Savaiye (Raskhan) - kavita | bhav-arth, shabd aur abhyas",
-       "a": "Savaiye (Raskhan) - kavita | bhav-arth, shabd aur abhyas",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Ras khan ke savaiye - Krishna bhakti ka shikhar",
-       "a": "Ras khan ke savaiye - Krishna bhakti ka shikhar",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Braj bhasha ki mithaas aur bhava-bhare pad",
-       "a": "Braj bhasha ki mithaas aur bhava-bhare pad",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad.",
-       "marks": 5
+       "a": "Apne shabdon me likho: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
       },
       {
        "q": "Paath ka ek pramukh bindu likho.",
-       "a": "Apne shabdon me likho: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Apne shabdon me likho: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Savaiye (Raskhan) - kavita | bhav-arth, shabd aur abhyas Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad",
-       "sub": [
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Savaiye (Raskhan)",
+       "passage": "Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad.",
+       "parts": [
         {
-         "q": "Passage ke anusaar raskhan ke baare me likha hai - do line me batao.",
-         "a": "Savaiye (Raskhan) - kavita | bhav-arth, shabd aur abhyas",
-         "marks": 1
+         "q": "Passage me aaye \"krishna\" shabd ka arth apne shabdon me likho.",
+         "a": "Ras khan ke savaiye - Krishna bhakti ka shikhar."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Ras khan ke savaiye - Krishna bhakti ka shikhar",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: bhakti, bhasha aur chhand.",
+         "a": "Vishay: bhakti, bhasha aur chhand."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Braj bhasha ki mithaas aur bhava-bhare pad",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Savaiya ke liye kya diya gaya hai?",
+         "a": "a metre"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 34,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: chhand ka naam yaad karo - board me aata hai."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Is paath ka mool vishay?",
-    "options": [
-     "Ras khan ke savaiye - Krishna bhakti ka shikhar",
-     "khel",
-     "vyapar"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Lekhak/kavi ka sandesh?",
-    "options": [
-     "Braj bhasha ki mithaas aur bhava-bhare pad",
-     "maza",
-     "dhan"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [],
-  "long": [
-   {
-    "q": "Ek shabd ka arth likho.",
-    "a": "Apne shabdon me likho: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
-   },
-   {
-    "q": "Paath ka ek pramukh bindu likho.",
-    "a": "Apne shabdon me likho: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
-   },
-   {
-    "q": "Paath ka saar 6-8 line me likho.",
-    "a": "Saar: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
-   },
-   {
-    "q": "Ise aaj ke samaj se jodo (5 line).",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Is vishay par apna anubhav ya vichaar likho.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

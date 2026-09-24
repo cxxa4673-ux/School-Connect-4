@@ -15,24 +15,28 @@
    "text": "Bijli se garmi bhi, magnet bhi - current ke do kaam!"
   },
   {
-   "type": "p",
-   "text": "Bijli ke taar me charge ka bahav (current) hota hai - ampere me naapte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bijli se garmi bhi, magnet bhi - current ke do kaam! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"current\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Bijli ke taar me charge ka bahav (________) hota hai - ampere me naapte hain.",
+     "a": "current"
+    },
+    {
+     "q": "Table dekhkar batao: Heater ka kaam kya hai?",
+     "a": "garmi"
+    },
+    {
+     "q": "Sahi ya galat batao: Bijli se bachav: sookhe haath, pura taar, MCB/fuse, bijli ke kaam me bade se madad.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bijli se garmi bhi, magnet bhi - current ke do kaam!",
-    "Bijli ke taar me charge ka bahav (current) hota hai - ampere me naapte hain.",
-    "\"current\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bijli ke taar me charge ka bahav (current) hota hai - ampere me naapte hain."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Heating effect: current taron se guzarte waqt garmi paida karta hai - heater, iron, bulb,... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Heating effect: ________ taron se guzarte waqt garmi paida karta hai - heater, iron, bulb, toaster.",
+     "a": "current"
+    },
+    {
+     "q": "Sahi ya galat batao: Electromagnet ke upyog: bell, crane (kabadi uthana), door lock, motor, speaker.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Heating effect: current taron se guzarte waqt garmi paida karta hai - heater, iron, bulb, toaster.",
-    "Fuse: patla taar jo zyada current par pighal kar circuit tod deta hai - ghar bachaata hai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Electromagnet: lohe ki keel par insulated taar lipto, current do - magnet ban gaya; current hatao - magnet khatam."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Magnetic effect: Oersted ne dekha ki current wale taar ke paas compass sui hilti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"magnetic effect\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Magnetic effect: Oersted ne dekha ki current wale taar ke paas compass sui hilti hai.",
-    "Electromagnet: lohe ki keel par insulated taar lipto, current do - magnet ban gaya; current hatao - magnet khatam.",
-    "\"magnetic effect\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -188,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Heating effect ke 2 udaharan likho.",
@@ -201,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bijli se bachne ke 5 niyam likho.",

@@ -19,22 +19,6 @@
    "text": "Kahani sun kar usme jod ya ghatav dhoondhna - yahi ganit ka asli maza hai. Pehle samjho: kitne the, kitne aaye, kitne gaye."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
-   "items": [
-    "Par ped par 8 chidiyaan thi, 3 ud gayi, 5 aayi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chidiya (bird)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Par ped par 8 chidiyaan thi, 3 ud gayi, 5 aayi.",
-    "Kahani sun kar usme jod ya ghatav dhoondhna - yahi ganit ka asli maza hai.",
-    "\"chidiya (bird)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "bullets",
    "items": [
     "Ped par 8 chidiyaan thi. 3 ud gayi -> 8 - 3 = 5.",
@@ -50,18 +34,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Ped par 8 chidiyaan thi. 3 ud gayi -> 8 - 3 = 5.."
-   ],
-   "answers": [
-    "Ped par 8 chidiyaan thi. 3 ud gayi -> 8 - 3 = 5."
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Agar 10 chidiyaan hain aur 4 ud jaayein to kitni bachein?",
@@ -74,22 +46,6 @@
    "kind": "activity",
    "title": "Chidiya ka khel",
    "text": "Kagaz par chidiyaan banao aur kat kar alag rakho. Dost kahani sunaye - tum chidiyaan udao ya lao. Phir ganit likho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Kagaz par chidiyaan banao aur kat kar alag rakho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kul (total)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kagaz par chidiyaan banao aur kat kar alag rakho.",
-    "Dost kahani sunaye - tum chidiyaan udao ya lao.",
-    "\"kul (total)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -140,6 +96,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "9 + 6 - 4 = ___",
@@ -153,6 +110,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Dukan me 20 toffee thi. 8 bik gayi aur 5 aayi. Ab kitni?",
@@ -162,6 +120,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne class ke bachchon me se 5 chhutti par gaye. Kitne bache?",

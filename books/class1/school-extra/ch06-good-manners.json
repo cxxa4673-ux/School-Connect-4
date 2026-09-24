@@ -19,22 +19,6 @@
    "text": "Good morning, thank you, please - jaise shabd."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Good Manners (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"namaste\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Good Manners (GK) - padho, samjho, karo.",
-    "Good morning, thank you, please - jaise shabd.",
-    "\"namaste\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bado ko namaste karna."
   },
@@ -43,40 +27,12 @@
    "text": "Kisi ki cheez bina poochhe nahi leni."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Kisi ki cheez bina poochhe nahi leni. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Kisi ki cheez bina poochhe nahi leni."
-   ]
-  },
-  {
    "type": "p",
    "text": "Safai rakho - kachra dustbin me daalo."
   },
   {
    "type": "p",
    "text": "Achhe vyavhaar se sab pyar karte hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Safai rakho - kachra dustbin me daalo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"please\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Safai rakho - kachra dustbin me daalo.",
-    "Achhe vyavhaar se sab pyar karte hain.",
-    "\"please\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -161,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Good Manners ke bare me ek line likho.",
@@ -174,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Good Manners par 5 line likho - kya, kaise aur kyun.",
@@ -187,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

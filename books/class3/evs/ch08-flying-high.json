@@ -19,22 +19,6 @@
    "text": "Pakshi ke pankh hote hain, patang ko hawa chahiye aur hawai jahaz ko itni taakat ki wo hawa me tair sake."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
-   "items": [
-    "Chidiya, titli, patang aur hawai jahaz - sab aasman me! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"udna (fly)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chidiya, titli, patang aur hawai jahaz - sab aasman me!",
-    "Pakshi ke pankh hote hain, patang ko hawa chahiye aur hawai jahaz ko itni taakat ki wo hawa me tair sake.",
-    "\"udna (fly)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Pakshi apne pankh fadfadaate hain; patang ko dori se niyantrit karte hain."
   },
@@ -73,20 +57,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Pakshi apne pankh fadfadaate hain; patang ko dori se niyantrit karte hain. - ise apne shabdon me samjhao.",
-    "\"Titli\" kya hota hai?"
-   ],
-   "answers": [
-    "Pakshi apne pankh fadfadaate hain; patang ko dori se niyantrit karte hain.",
-    "halke pankh se"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Patang ko kya chahiye udne ke liye?",
@@ -99,22 +69,6 @@
    "kind": "activity",
    "title": "Patang banao",
    "text": "Kagaz aur patli patti se chhoti patang banao. Dori lagao aur kholi jagah me udaakar dekho. Dori kis liye hai - likho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Kagaz aur patli patti se chhoti patang banao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"patang (kite)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kagaz aur patli patti se chhoti patang banao.",
-    "Dori lagao aur kholi jagah me udaakar dekho.",
-    "\"patang (kite)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -166,6 +120,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein batao jo hawa me udti hain par jeev nahi hain.",
@@ -179,6 +134,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar tumhe udna hota, to tum kaun sa zariya chunte aur kyun?",

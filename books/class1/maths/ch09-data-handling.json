@@ -19,22 +19,6 @@
    "text": "Jab hum jaankari ikattha karte hain aur ginte hain, use data kehte hain. Ginti ke baad sabse zyada aur sabse kam saaf dikh jaata hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "Kis fal ko sabse zyada bachche pasand karte hain? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"data\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kis fal ko sabse zyada bachche pasand karte hain?",
-    "Jab hum jaankari ikattha karte hain aur ginte hain, use data kehte hain.",
-    "\"data\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Fal (fruit)",
@@ -79,18 +63,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "\"Kela\" kya hota hai?"
-   ],
-   "answers": [
-    "3"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Class ka survey",
@@ -101,22 +73,6 @@
    "path": "books/assets/class1-maths-counting.jpg",
    "frac": 0.62,
    "caption": "Chitra me cheezein gino, phir table banao: kitni gend, kitne phool, kitne phool-patti?"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Apni class ke 10 dost se poocho: aam, kela ya seb? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sabse zyada\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Apni class ke 10 dost se poocho: aam, kela ya seb?",
-    "Har jawaab par ek nishaan lagao.",
-    "\"sabse zyada\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",

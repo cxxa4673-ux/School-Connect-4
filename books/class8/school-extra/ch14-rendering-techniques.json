@@ -19,22 +19,6 @@
    "text": "Rendering - chitr me 3D prabhav (effect)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
-   "items": [
-    "Drawing and Rendering Techniques (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"rendering\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Drawing and Rendering Techniques (Art Education) - padho, samjho, karo.",
-    "Rendering - chitr me 3D prabhav (effect).",
-    "\"rendering\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Light source decide karo - uske hisaab se shade."
   },
@@ -43,42 +27,12 @@
    "text": "Gehra-chhaya (shadow) se vastu ubharti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Light source decide karo - uske hisaab se shade. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Light source decide karo - uske hisaab se shade.",
-    "Gehra-chhaya (shadow) se vastu ubharti hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Blending se mulayam (smooth) roop."
   },
   {
    "type": "p",
    "text": "Ek chitr me 2-3 technique ka mel."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Blending se mulayam (smooth) roop. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"shadow\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Blending se mulayam (smooth) roop.",
-    "Ek chitr me 2-3 technique ka mel.",
-    "\"shadow\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Drawing and Rendering Techniques ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Drawing and Rendering Techniques par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

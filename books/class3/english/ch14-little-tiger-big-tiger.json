@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Chhota tiger aur bada tiger - dono ki apni duniya! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tiger\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: A little ________ lived in a big forest with his mother.",
+     "a": "tiger"
+    },
+    {
+     "q": "Sahi ya galat batao: The next morning, the little tiger taught his own little sister the same step.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chhota tiger aur bada tiger - dono ki apni duniya!",
-    "A little tiger lived in a big forest with his mother.",
-    "\"tiger\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,40 +43,28 @@
    "text": "\"Sound is your enemy,\" she said. \"Step like a leaf.\""
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Every evening his mother taught him to walk quietly. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Every evening his mother taught him to walk quietly.",
-    "\"Sound is your enemy,\" she said."
-   ]
-  },
-  {
    "type": "p",
    "text": "The little tiger practised. He stepped over twigs. He did not break one."
   },
   {
-   "type": "p",
-   "text": "One night he saw a deer drinking water."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "One night he saw a deer drinking water. - ise apne shabdon me samjhao.",
-    "\"quietly\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"________ is your enemy,\" she said.",
+     "a": "Sound"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Now you know the first rule of the forest,\" she said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "One night he saw a deer drinking water.",
-    "\"quietly\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "One night he saw a deer drinking water."
   },
   {
    "type": "p",
@@ -155,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did the mother say is the tiger’s enemy?",
@@ -168,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two things animals teach their babies.",

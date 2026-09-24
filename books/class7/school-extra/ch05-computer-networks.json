@@ -19,22 +19,6 @@
    "text": "Network - do ya adhik computer jude hue."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
-   "items": [
-    "Computer Networks (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"network\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Computer Networks (Computer / IT) - padho, samjho, karo.",
-    "Network - do ya adhik computer jude hue.",
-    "\"network\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "LAN - chhota area (school, ghar)."
   },
@@ -43,42 +27,12 @@
    "text": "WAN - bada area (desh, duniya) - Internet bhi."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "LAN - chhota area (school, ghar). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "LAN - chhota area (school, ghar).",
-    "WAN - bada area (desh, duniya) - Internet bhi."
-   ]
-  },
-  {
    "type": "p",
    "text": "Wireless network - Wi-Fi se bina taar."
   },
   {
    "type": "p",
    "text": "Network se file, printer aur internet share hote hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Wireless network - Wi-Fi se bina taar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"wan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Wireless network - Wi-Fi se bina taar.",
-    "Network se file, printer aur internet share hote hain.",
-    "\"wan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Computer Networks ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Computer Networks par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

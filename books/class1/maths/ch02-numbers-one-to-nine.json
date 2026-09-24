@@ -19,22 +19,6 @@
    "text": "Jab hum cheezein ginte hain to har cheez ke liye ek number likhte hain. Ginti hamesha 1 se shuru hoti hai. Dhyaan se dekho, phir bolo kitne?"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "Chalo chitron ko ginte hain aur numbers likhna seekhte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ginti (counting)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chalo chitron ko ginte hain aur numbers likhna seekhte hain.",
-    "Jab hum cheezein ginte hain to har cheez ke liye ek number likhte hain.",
-    "\"ginti (counting)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "objects",
    "shape": "apple",
    "count": 3,
@@ -73,20 +57,6 @@
    "kind": "activity",
    "title": "Ginti ka khel",
    "text": "Apne khilone ya pencil ke 9 dande lein. Ek-ek karke rakho aur zor se bolo: 1, 2, 3... 9."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Apne khilone ya pencil ke 9 dande lein. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Apne khilone ya pencil ke 9 dande lein.",
-    "Ek-ek karke rakho aur zor se bolo: 1, 2, 3..."
-   ]
   },
   {
    "type": "keywords",

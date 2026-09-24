@@ -11,6 +11,26 @@
  "chapterTitle": "Finding the Unknown",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me barabar chinh (=) ke dono taraf barabar maan hota hai: x + 5 = 12.",
+     "a": "Samikaran"
+    },
+    {
+     "q": "Table dekhkar batao: x + 5 = 12 ka hal kya hai?",
+     "a": "x = 7"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd-samasya ko samikaran me badlo: \"ek sankhya me 4 jodne par 15 aata hai\" -> x + 4 = 15 -> x = 11.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Samikaran (equation) - chhupi hui sankhya dhoondhna!"
   },
@@ -21,18 +41,14 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Samikaran (equation) - chhupi hui sankhya dhoondhna! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"samikaran (equation)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ hal karte samay dono taraf ek hi sankriya karo - tabhi barabari bani rehti hai.",
+     "a": "Samikaran"
+    }
    ],
-   "answers": [
-    "Samikaran (equation) - chhupi hui sankhya dhoondhna!",
-    "Samikaran (equation) - chhupi hui sankhya dhoondhna!",
-    "\"samikaran (equation)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +57,6 @@
   {
    "type": "p",
    "text": "x + 5 = 12 -> x = 12 - 5 = 7. 3x = 21 -> x = 21 ÷ 3 = 7."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "Samikaran hal karte samay dono taraf ek hi sankriya karo - tabhi barabari bani rehti hai. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Samikaran hal karte samay dono taraf ek hi sankriya karo - tabhi barabari bani rehti hai."
-   ]
   },
   {
    "type": "p",
@@ -91,22 +95,6 @@
     140,
     120,
     173
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Shabd-samasya ko samikaran me badlo: \"ek sankhya me 4 jodne par 15 aata hai\" -> x + 4 =... - ise apne shabdon me samjhao.",
-    "\"x/2 = 6\" kya hota hai?",
-    "\"hal (solve)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shabd-samasya ko samikaran me badlo: \"ek sankhya me 4 jodne par 15 aata hai\" -> x + 4 = 15 -> x = 11.",
-    "x = 12",
-    "\"hal (solve)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -173,6 +161,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "2x + 5 = 17 me x batao.",
@@ -186,6 +175,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek maa ki umar beti se 25 saal zyada hai. Beti 12 saal ki hai to maa ki umar samikaran se nikaalo.",

@@ -15,24 +15,28 @@
    "text": "Shivaji Maharaj - himmat aur soojh-boojh ki kahani!"
   },
   {
-   "type": "p",
-   "text": "17ve sadi me Maharashtra me Maratha shakti ubhri - Shivaji Maharaj ne 1674 me Chhatrapati ka raajya sthapit kiya."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Shivaji Maharaj - himmat aur soojh-boojh ki kahani! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"Maratha\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: 17ve sadi me Maharashtra me ________ shakti ubhri - Shivaji Maharaj ne 1674 me Chhatrapati ka raajya sthapit kiya.",
+     "a": "Maratha"
+    },
+    {
+     "q": "Table dekhkar batao: Raajya sthapna ka neta kya hai?",
+     "a": "Shivaji"
+    },
+    {
+     "q": "Sahi ya galat batao: 1761 me Panipat ke teesre yudh me Maratha haare, par unki rajkiya soch logon ke dil me rehti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Shivaji Maharaj - himmat aur soojh-boojh ki kahani!",
-    "17ve sadi me Maharashtra me Maratha shakti ubhri - Shivaji Maharaj ne 1674 me Chhatrapati ka raajya sthapit kiya.",
-    "\"Maratha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "17ve sadi me Maharashtra me Maratha shakti ubhri - Shivaji Maharaj ne 1674 me Chhatrapati ka raajya sthapit kiya."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Shivaji ke paas chhota par tez sainya, pahadi kile aur ganimi yuddh (guerrilla) ki... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Unke ________ (aath mantri) mandal me Peshwa, Amatya, Sachiv, Senapati shamil the.",
+     "a": "asht-pradhan"
+    },
+    {
+     "q": "Sahi ya galat batao: Maratha raajya Gujarat, Malwa, Bundelkhand, Odisha tak phaila.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Shivaji ke paas chhota par tez sainya, pahadi kile aur ganimi yuddh (guerrilla) ki takneek thi.",
-    "Unke asht-pradhan (aath mantri) mandal me Peshwa, Amatya, Sachiv, Senapati shamil the."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Shivaji ke baad Peshwaon ka daur aaya - Bajirao I ne 1720 se 1740 tak Maratha shakti phailai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Shivaji ki neetiyan: kisanon se insaaf, bhasha lok-bhasha (Marathi) me kaam, dharmik... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"asht-pradhan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shivaji ki neetiyan: kisanon se insaaf, bhasha lok-bhasha (Marathi) me kaam, dharmik sahanubhuti.",
-    "Shivaji ke baad Peshwaon ka daur aaya - Bajirao I ne 1720 se 1740 tak Maratha shakti phailai.",
-    "\"asht-pradhan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -182,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Maratha sainya ki 2 khaas baat likho.",
@@ -195,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Shivaji sirf raja nahi, achhe shasak bhi the\" - 5 line me sabit karo.",

@@ -15,44 +15,44 @@
    "text": "Ek Jadui Pitara (Kahani) - kahani | padho, samjho aur abhyas karo."
   },
   {
-   "type": "p",
-   "text": "Jadui (magical) pitara (box) - sapne aur kalpana."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek Jadui Pitara (Kahani) - kahani | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"jadui\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Vishay: kalpana, ________ aur daan.",
+     "a": "jigyasa"
+    },
+    {
+     "q": "Sahi ya galat batao: Kalpana (imagination) se nayi duniya banti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek Jadui Pitara (Kahani) - kahani | padho, samjho aur abhyas karo.",
-    "Jadui (magical) pitara (box) - sapne aur kalpana.",
-    "\"jadui\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jadui (magical) pitara (box) - sapne aur kalpana."
   },
   {
    "type": "p",
    "text": "Pitare me kya hai? Ye jaanne ki jigyasa."
   },
   {
-   "type": "p",
-   "text": "Kalpana (imagination) se nayi duniya banti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kalpana (imagination) se nayi duniya banti hai. - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Jadui (magical) ________ (box) - sapne aur kalpana.",
+     "a": "pitara"
+    }
    ],
-   "answers": [
-    "Kalpana (imagination) se nayi duniya banti hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kalpana (imagination) se nayi duniya banti hai."
   },
   {
    "type": "p",
@@ -61,20 +61,6 @@
   {
    "type": "p",
    "text": "Vishay: kalpana, jigyasa aur daan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Vishay: kalpana, jigyasa aur daan. - ise apne shabdon me samjhao.",
-    "\"kalpana\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Vishay: kalpana, jigyasa aur daan.",
-    "\"kalpana\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +141,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kalpana ka matlab likho.",
@@ -168,6 +155,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 4 line me likho.",
@@ -181,6 +169,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek dabba sajao aur usme 5 cheezein rakho.",

@@ -15,24 +15,28 @@
    "text": "Sankhya kab aur kaise bani - zero ki khoj!"
   },
   {
-   "type": "p",
-   "text": "Pehle log ginti ke liye ungliyan, lakdi ke tukde aur gatte (tally) use karte the."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sankhya kab aur kaise bani - zero ki khoj! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"shunya (zero)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Pehle log ginti ke liye ________, lakdi ke tukde aur gatte (tally) use karte the.",
+     "a": "ungliyan"
+    },
+    {
+     "q": "Table dekhkar batao: Prakritik (Natural) ka udaharan kya hai?",
+     "a": "1, 2, 3, 4..."
+    },
+    {
+     "q": "Sahi ya galat batao: Decimal, zero aur negative numbers - teenon ki jadein hamare desh me hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sankhya kab aur kaise bani - zero ki khoj!",
-    "Pehle log ginti ke liye ungliyan, lakdi ke tukde aur gatte (tally) use karte the.",
-    "\"shunya (zero)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pehle log ginti ke liye ungliyan, lakdi ke tukde aur gatte (tally) use karte the."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bharat me hi shunya (zero) ki khoj hui - Brahmagupta ne 628 AD me iske niyam likhe. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Bharat me hi shunya (zero) ki khoj hui - ________ ne 628 AD me iske niyam likhe.",
+     "a": "Brahmagupta"
+    },
+    {
+     "q": "Sahi ya galat batao: Sankhyaon ke prakar: prakritik (1, 2, 3...), poorn (0, 1, 2...), integer (..., -1, 0, 1...), parimey aur aparimey.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bharat me hi shunya (zero) ki khoj hui - Brahmagupta ne 628 AD me iske niyam likhe.",
-    "Bharatiya dashamlav paddhati (0-9 ke 10 ank) duniya bhar me pahunchi - Arab vyapariyon ke zariye."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Aaj computer bhi 0 aur 1 par chalta hai - binary system."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Aryabhatta, Brahmagupta, Bhaskaracharya aur Mahavira ne ganit ke kaee niyam likhe. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"parimey (rational)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Aryabhatta, Brahmagupta, Bhaskaracharya aur Mahavira ne ganit ke kaee niyam likhe.",
-    "Aaj computer bhi 0 aur 1 par chalta hai - binary system.",
-    "\"parimey (rational)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -181,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Prakritik aur poorn sankhyaon me kya farak hai?",
@@ -194,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Shunya ki khoj ne duniya badal di\" - 5 line likho.",

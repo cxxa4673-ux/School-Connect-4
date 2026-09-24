@@ -15,22 +15,37 @@
    "text": "Snapshots - 6"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "A.J. Cronin ki kahani - Dr. Andrew Manson ek naye daktar hain."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Andrew Manson ek naye daktar hain. - ise apne shabdon me samjhao.",
-    "\"birth\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ Manson ek naye daktar hain.",
+     "a": "Andrew"
+    },
+    {
+     "q": "Table dekhkar batao: Call ka bhaav kya hai?",
+     "a": "tension"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"doctor ki duty aur himmat\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Andrew Manson ek naye daktar hain.",
-    "\"birth\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +56,28 @@
    "text": "Bachcha mara pada (stillborn) tha - koi umeed nahi thi."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (birth) ho rahi thi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (birth) ho rahi thi.",
-    "Bachcha mara pada (stillborn) tha - koi umeed nahi thi."
-   ]
-  },
-  {
    "type": "p",
    "text": "Dr. Manson ne himmat nahi hari - CPR jaisi koshish ki (paani aur thand)."
   },
   {
-   "type": "p",
-   "text": "Kai minute ki koshish ke baad bachche ne saans li - jeevan laut aaya."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Manson ne himmat nahi hari - CPR jaisi koshish ki (paani aur thand). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"birth\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (________) ho rahi thi.",
+     "a": "birth"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani batati hai - himmat aur prayas se chamaatkar ho sakta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Manson ne himmat nahi hari - CPR jaisi koshish ki (paani aur thand).",
-    "Kai minute ki koshish ke baad bachche ne saans li - jeevan laut aaya.",
-    "\"birth\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kai minute ki koshish ke baad bachche ne saans li - jeevan laut aaya."
   },
   {
    "type": "p",
@@ -142,29 +143,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: Dr. Manson ki himmat aur ant ka chamatkar - 5 mark."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: birth.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Kahani ke lekhak?",
@@ -173,8 +157,7 @@
         "Saroyan",
         "Minco"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Dr. Manson ka pesha?",
@@ -183,8 +166,7 @@
         "adhyaapak",
         "kisan"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Bachcha paida hone par?",
@@ -193,8 +175,7 @@
         "rongta tha",
         "hans raha tha"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Doctor ne kya kiya?",
@@ -203,8 +184,7 @@
         "chala gaya",
         "injection"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kahani ka vishay?",
@@ -213,211 +193,131 @@
         "vyapar",
         "khel"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Andrew Manson ek naye daktar hain\nKathan II: Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (birth) ho rahi thi",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Andrew Manson ek naye daktar hain.\nKaaran (R): Board me \"doctor ki duty aur himmat\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (birth) ho rahi thi.\nKaaran (R): Kahani batati hai - himmat aur prayas se chamaatkar ho sakta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bachcha mara pada (stillborn) tha - koi umeed nahi thi.\nKaaran (R): Manson ne himmat nahi hari - CPR jaisi koshish ki (paani aur thand).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Stillborn ka matlab?",
-       "a": "Paida hone se pehle mara hua.",
-       "marks": 2
+       "a": "Paida hone se pehle mara hua."
       },
       {
        "q": "Doctor ne kaise bachaya?",
-       "a": "Thanda paani aur koshish se saans laayi.",
-       "marks": 2
+       "a": "Thanda paani aur koshish se saans laayi."
       },
       {
        "q": "Doctor ki duty kya hai?",
-       "a": "Hamesha prayas karna.",
-       "marks": 2
+       "a": "Hamesha prayas karna."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Call\" aur \"Mara bachcha\" me do farak likho.",
-       "a": "Call - tension; Mara bachcha - dukh",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Andrew Manson ek naye daktar hain",
-       "a": "Andrew Manson ek naye daktar hain",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (birth)...",
-       "a": "Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (birth) ho rahi thi",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Bachcha mara pada (stillborn) tha - koi umeed nahi thi",
-       "a": "Bachcha mara pada (stillborn) tha - koi umeed nahi thi",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Dr. Manson ka charitran 100 shabdon me likho.",
-       "a": "Mehnati, samvedanshil, himmat wala.",
-       "marks": 5
+       "a": "Mehnati, samvedanshil, himmat wala."
       },
       {
        "q": "\"Har jeevan anmol hai\" - 6 line likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Snapshots - 6 Andrew Manson ek naye daktar hain. Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (birth) ho rahi thi. Bachcha mara pada (stillborn) tha - koi umeed nahi thi",
-       "sub": [
+       "q": "Aadhaar paath: Birth",
+       "passage": "Andrew Manson ek naye daktar hain. Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (birth) ho rahi thi.",
+       "parts": [
         {
-         "q": "Passage ke anusaar birth ke baare me likha hai - do line me batao.",
-         "a": "Andrew Manson ek naye daktar hain",
-         "marks": 1
+         "q": "Passage me aaye \"birth\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Andrew Manson ek naye daktar hain."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (birth) ho rahi thi",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"doctor ki duty aur himmat\" ka sawaal.",
+         "a": "Board me \"doctor ki duty aur himmat\" ka sawaal."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Bachcha mara pada (stillborn) tha - koi umeed nahi thi",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Call ke liye kya diya gaya hai?",
+         "a": "tension"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kisi daktar ya nurse ki madad ka anubhav likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Dr. Manson ki himmat aur ant ka chamatkar - 5 mark."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Kahani ke lekhak?",
-    "options": [
-     "A.J. Cronin",
-     "Saroyan",
-     "Minco"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Dr. Manson ka pesha?",
-    "options": [
-     "daktar",
-     "adhyaapak",
-     "kisan"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Bachcha paida hone par?",
-    "options": [
-     "mara hua tha",
-     "rongta tha",
-     "hans raha tha"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Doctor ne kya kiya?",
-    "options": [
-     "himmat se koshish",
-     "chala gaya",
-     "injection"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kahani ka vishay?",
-    "options": [
-     "himmat aur jeevan",
-     "vyapar",
-     "khel"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Stillborn ka matlab?",
-    "a": "Paida hone se pehle mara hua."
-   },
-   {
-    "q": "Doctor ne kaise bachaya?",
-    "a": "Thanda paani aur koshish se saans laayi."
-   },
-   {
-    "q": "Doctor ki duty kya hai?",
-    "a": "Hamesha prayas karna."
-   }
-  ],
-  "long": [
-   {
-    "q": "Dr. Manson ka charitran 100 shabdon me likho.",
-    "a": "Mehnati, samvedanshil, himmat wala."
-   },
-   {
-    "q": "\"Har jeevan anmol hai\" - 6 line likho.",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Kisi daktar ya nurse ki madad ka anubhav likho (5 line).",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

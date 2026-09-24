@@ -19,22 +19,6 @@
    "text": "Dur ki cheezein chhoti, paas ki badi dikhti hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
-   "items": [
-    "Landscape with Depth (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"landscape\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Landscape with Depth (Drawing) - padho, samjho, karo.",
-    "Dur ki cheezein chhoti, paas ki badi dikhti hain.",
-    "\"landscape\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kshitij rekha se zameen aur aakash alag."
   },
@@ -43,42 +27,12 @@
    "text": "Paas ke rang gehre, door ke halke (aerial view)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Kshitij rekha se zameen aur aakash alag. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Kshitij rekha se zameen aur aakash alag.",
-    "Paas ke rang gehre, door ke halke (aerial view)."
-   ]
-  },
-  {
    "type": "p",
    "text": "Pehle background, phir middle, aant me foreground."
   },
   {
    "type": "p",
    "text": "Sabra rakho - layer par layer banao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "Pehle background, phir middle, aant me foreground. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kshitij\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Pehle background, phir middle, aant me foreground.",
-    "Sabra rakho - layer par layer banao.",
-    "\"kshitij\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Landscape with Depth ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Landscape with Depth par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

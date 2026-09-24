@@ -35,36 +35,67 @@ from bookgen import (ACCENT, CONTENT_W, INK, MARGIN_BOTTOM, MARGIN_TOP, MARGIN_X
 
 # extra box styles used by school books
 bookgen.BOX_STYLES.update({
+    'intext': {'fill': (1.0, 0.985, 0.94), 'stroke': (0.83, 0.62, 0.16), 'title': (0.60, 0.42, 0.05)},
+    'board': {'fill': (0.94, 0.96, 1.0), 'stroke': (0.20, 0.38, 0.72), 'title': (0.10, 0.24, 0.55)},
     'question': {'fill': (0.95, 0.94, 1.0), 'stroke': (0.42, 0.31, 0.78), 'title': (0.28, 0.19, 0.58)},
     'keywords': {'fill': (0.94, 0.97, 1.0), 'stroke': (0.20, 0.52, 0.72), 'title': (0.10, 0.33, 0.50)},
     'remember': {'fill': (0.96, 0.98, 0.93), 'stroke': (0.45, 0.62, 0.20), 'title': (0.28, 0.40, 0.10)},
     'fun': {'fill': (1.0, 0.95, 0.97), 'stroke': (0.85, 0.35, 0.55), 'title': (0.62, 0.18, 0.36)},
-    # board-exam furniture: calm colours, only an accent strip is coloured
-    'board': {'fill': (1.0, 0.98, 0.92), 'stroke': (0.79, 0.55, 0.09), 'title': (0.42, 0.29, 0.03)},
-    'intext': {'fill': (0.95, 0.97, 1.0), 'stroke': (0.24, 0.45, 0.74), 'title': (0.10, 0.25, 0.50)},
-    'case': {'fill': (0.97, 0.97, 0.99), 'stroke': (0.35, 0.38, 0.55), 'title': (0.20, 0.22, 0.38)},
-    'mcq': {'fill': (1.0, 1.0, 1.0), 'stroke': (0.55, 0.58, 0.66), 'title': (0.25, 0.28, 0.36)},
+    'note': {'fill': (0.97, 0.97, 0.94), 'stroke': (0.55, 0.55, 0.45), 'title': (0.36, 0.36, 0.28)},
+    'mistake': {'fill': (1.0, 0.95, 0.95), 'stroke': (0.78, 0.24, 0.22), 'title': (0.58, 0.13, 0.12)},
+    'formula': {'fill': (0.94, 0.98, 0.97), 'stroke': (0.10, 0.48, 0.44), 'title': (0.04, 0.30, 0.28)},
+    'revision': {'fill': (0.96, 0.98, 0.93), 'stroke': (0.42, 0.58, 0.18), 'title': (0.25, 0.36, 0.08)},
+    'pyq': {'fill': (1.0, 0.97, 0.90), 'stroke': (0.80, 0.52, 0.10), 'title': (0.52, 0.33, 0.02)},
 })
-
-MARK = (0.45, 0.20, 0.42)
-ROMAN = ('', 'i', 'ii', 'iii', 'iv', 'v')          # the little "(3)" marks label
-BOARD_RULE = (0.79, 0.55, 0.09)
-SECTION_INK = (0.09, 0.20, 0.42)
 
 SHAPES = ('ball', 'apple', 'star', 'flower', 'kite', 'leaf', 'pencil', 'mango')
 
 # --- UI strings (the bits that live in code, not in the chapter JSON) --------
 # The Devanagari driver fills this in so a Hindi book says "पाठ 3" and
 # "अभ्यास" instead of "Chapter 3" / "Abhyas".
-UI = {
-    'marks': 'marks',
-    'boardNote': ('Board pattern: har prashn ke aage uske marks diye hain; '
-                  'competency-based prashn bhi shaamil hain.'),
-}
+UI = {'Paath ke beech ke prashnon ke uttar': 'In-text questions - answers',
+      'Ruko aur socho': 'Stop and think', 'Paath ke beech ke prashn': 'Questions in the middle'}
 
 
 def t(s):
     return UI.get(s, s)
+
+
+def mark_words(n):
+    """(2 marks) / (1 mark) - a printed book spells it out."""
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        return str(n)
+    unit_word = t('marks')
+    if unit_word == 'marks':            # English UI
+        return '%d %s' % (n, 'mark' if n == 1 else 'marks')
+    return '%d %s' % (n, unit_word)
+
+
+MODERN_FONTS = ('DR', 'DB')          # Mukta: the friendly school-book face
+
+
+def use_modern_fonts():
+    """English-medium books get the same embedded modern font the Hindi books
+    use (Mukta), instead of the built-in Times.  Called by build() unless the
+    caller has already chosen fonts (the Devanagari driver does)."""
+    if bookgen.UNICODE_FONTS:
+        return
+    try:
+        import ttfpdf
+        here = os.path.dirname(os.path.abspath(__file__))
+        fonts = os.path.join(os.path.dirname(os.path.dirname(here)), 'books', 'assets', 'fonts')
+        reg = os.path.join(fonts, 'Mukta-Regular.ttf')
+        bold = os.path.join(fonts, 'Mukta-Bold.ttf')
+        if not (os.path.exists(reg) and os.path.exists(bold)):
+            return
+        ttfpdf.register('DR', reg)
+        ttfpdf.register('DB', bold)
+        bookgen.use_unicode_fonts({'T': 'DR', 'TB': 'DB', 'TI': 'DR', 'H': 'DB', 'HB': 'DB'},
+                                  {k: ttfpdf.get(k) for k in MODERN_FONTS})
+    except Exception:
+        pass                                              # built-in fonts still work
 
 
 class SchoolBook(Book):
@@ -72,27 +103,19 @@ class SchoolBook(Book):
 
     # ---------- extra blocks ----------
     def question_box(self, block):
-        kind = 'intext' if block.get('kind') == 'intext' else 'question'
-        title = block.get('title', 'Socho aur batao')
-        items = block.get('items')
-        if block.get('kind') == 'intext' and items:
-            items = ['Q%d. %s' % (i, str(s)) for i, s in enumerate(items, 1)]
-        self.box(kind, title, block.get('text', ''), items=items)
+        items = [str(i.get('q')) if isinstance(i, dict) else str(i) for i in (block.get('items') or [])]
+        style = 'intext' if block.get('kind') == 'intext' else 'question'
+        self.box(style, block.get('title', 'Socho aur batao'), block.get('text', ''), items=items)
 
     def word_bank(self, block):
         self.box('keywords', block.get('title', 'Naye shabd'), '', items=block.get('items'))
 
-    def mcq_block(self, items):
+    def mcq_block(self, items, start=1):
         size = self.body_size - 0.5
-        for i, item in enumerate(items, 1):
-            qtext = str(item.get('q', ''))
-            kathan = 'Kathan I:' in qtext or 'Abhikathan' in qtext
-            lines = wrap('Q%d. %s' % (i, qtext.replace('\n', '  ')), size, 'TB' if not kathan else 'T', CONTENT_W - 24)
-            for li, line in enumerate(lines):
+        for i, item in enumerate(items, start):
+            for line in wrap('Q%d. %s' % (i, item.get('q', '')), size, 'TB', CONTENT_W):
                 self.need(20)
-                self.pdf.text(MARGIN_X, self.y, size, 'TB' if (li == 0 and not kathan) else 'T', line, INK)
-                if li == 0:
-                    self._marks_label(item.get('marks', 1))
+                self.pdf.text(MARGIN_X, self.y, size, 'TB', line, INK)
                 self.y += size + 4.5
             opts = [str(o) for o in item.get('options', [])]
             col_w = (CONTENT_W - 18) / 2.0
@@ -119,106 +142,88 @@ class SchoolBook(Book):
             return str(item.get('q') or item.get('text') or '')
         return str(item)
 
-    def _marks_label(self, marks, x_right=None):
-        """A board book prints the weight of every question: 'Q3. .... (3)'."""
-        if not marks:
-            return
-        label = '(%s)' % marks
-        x = (x_right if x_right is not None else MARGIN_X + CONTENT_W) - text_width(label, 9.4, 'TB')
-        self.pdf.text(min(x, MARGIN_X + CONTENT_W - 6), self.y, 9.4, 'TB', label, MARK)
-
-    def case_unit(self, item, index):
-        """A source/case-based question: passage panel + sub-parts with marks."""
-        passage = str(item.get('passage', ''))
-        head = wrap('Q%d. %s' % (index, item.get('q', '')), self.body_size - 0.6, 'TB', CONTENT_W - 30)
-        self.need(len(head) * (self.body_size + 3) + 40)
-        for li, line in enumerate(head):
-            self.pdf.text(MARGIN_X + 2, self.y, self.body_size - 0.6, 'TB', line, INK)
-            if li == 0:
-                self._marks_label(item.get('marks', 4))
-            self.y += self.body_size + 4.6
-        if passage:
-            lines = wrap(passage, 10.0, 'T', CONTENT_W - 30)
-            h = 14 + len(lines) * 13.6
-            self.need(h + 8)
+    def case_block(self, items, start=1):
+        size = self.body_size - 1.0
+        for i, item in enumerate(items, start):
+            self.need(46)
+            self.pdf.text(MARGIN_X, self.y, size, 'TB', 'Q%d. %s' % (i, item.get('q', '')), INK)
+            self.y += size + 4
+            passage = str(item.get('passage', ''))
+            lines = wrap(passage, size - 0.4, 'TI', CONTENT_W - 24)
+            box_h = len(lines) * (size + 3.4) + 14
+            self.need(box_h + 12)
             top = self.y
-            self.pdf.round_rect(MARGIN_X + 12, top, CONTENT_W - 24, h, 6,
-                                fill=(0.97, 0.97, 0.99), stroke=(0.72, 0.74, 0.80), line=0.7)
-            self.pdf.rect(MARGIN_X + 12, top, 3.0, h, fill=(0.35, 0.38, 0.55))
-            yy = top + 11
+            self.pdf.round_rect(MARGIN_X + 8, top, CONTENT_W - 8, box_h, 5,
+                                fill=(0.985, 0.985, 0.975), stroke=(0.78, 0.80, 0.84), line=0.7)
+            yy = top + 10
             for line in lines:
-                self.pdf.text(MARGIN_X + 24, yy, 10.0, 'TI', line, (0.24, 0.26, 0.32))
-                yy += 13.6
-            self.y = top + h + 7
-        for si, sub in enumerate(item.get('sub', []), 1):
-            q = '(%s) %s' % (ROMAN[si] if si < len(ROMAN) else str(si), sub.get('q', ''))
-            for li, line in enumerate(wrap(q, self.body_size - 1.2, 'T', CONTENT_W - 46)):
-                self.need(self.body_size + 4)
-                self.pdf.text(MARGIN_X + 28, self.y, self.body_size - 1.2, 'T', line, INK)
-                if li == 0:
-                    self._marks_label(sub.get('marks', 1))
-                self.y += self.body_size + 3.8
-        self.y += 6
-
-    def question_line(self, text, marks=None, size=None, indent=14, bold=False):
-        size = size or (self.body_size - 1.0)
-        lines = wrap(text, size, 'T', CONTENT_W - 26)
-        for li, line in enumerate(lines):
-            self.need(size + 5)
-            self.pdf.text(MARGIN_X + indent, self.y, size, 'TB' if (li == 0 and bold) else 'T', line, INK)
-            if li == 0 and marks:
-                self._marks_label(marks)
-            self.y += size + 4.6
+                self.pdf.text(MARGIN_X + 18, yy, size - 0.4, 'TI', line, (0.24, 0.28, 0.34))
+                yy += size + 3.4
+            self.y = top + box_h + 6
+            for pi, part in enumerate(item.get('parts', []), 1):
+                for line in wrap('%d. %s' % (pi, self._qt(part)), size, 'T', CONTENT_W - 18):
+                    self.need(18)
+                    self.pdf.text(MARGIN_X + 16, self.y, size, 'T', line, INK)
+                    self.y += size + 4
+            self.y += 8
 
     def exercise(self, block):
-        title = block.get('title', 'Abhyas')
-        if block.get('boardTotal'):
-            title = '%s  -  %d %s' % (title, block['boardTotal'], t('marks'))
-        self.heading(title, 2)
-        if block.get('board'):
-            self.need(20)
-            self.pdf.text(MARGIN_X, self.y, 9.6, 'TI', t('boardNote'), MUTED)
-            self.y += 14
+        self.heading(block.get('title', 'Abhyas'), 2)
+        # flat exercise (one list of questions) — used by the older chapter format
         if block.get('items') and not block.get('sections'):
             self.bullets([self._qt(i) for i in block['items']], numbered=True, size=self.body_size - 1.0)
             return
         for section in block.get('sections', []):
-            items = [i for i in section.get('items', []) if i]
-            if not items:
+            if section.get('name'):
+                self.heading(section['name'], 3)
+            kind = section.get('type')
+            start = int(section.get('start') or 1)      # papers number Q1..Q38
+            if kind == 'mcq':
+                self.mcq_block(section.get('items', []), start=start)
+            elif kind == 'case':
+                self.case_block(section.get('items', []), start=start)
+            elif kind in ('ar', 'num', 'vsa', 'pyq', 'mapwork'):
+                self.qa_block(section.get('items', []), start=start)
+            else:
+                self.bullets([self._qt(i) for i in section.get('items', [])], numbered=True, size=self.body_size - 1.0)
+
+    def qa_block(self, items, show_options=True, start=1):
+        """Numbered question list; keeps line breaks inside a question and prints
+        the standard four options for assertion-reason items."""
+        size = self.body_size - 1.0
+        for i, item in enumerate(items, start):
+            text = self._qt(item)
+            first = True
+            for chunk in str(text).split('\n'):
+                for line in wrap(('Q%d. ' % i if first else '') + chunk, size, 'T', CONTENT_W):
+                    self.need(16)
+                    self.pdf.text(MARGIN_X, self.y, size, 'T', line, INK)
+                    self.y += size + 4
+                    first = False
+            opts = item.get('options') if isinstance(item, dict) and show_options else None
+            if opts:
+                for oi, opt in enumerate(opts):
+                    label = '(%s) %s' % ('abcd'[oi], opt)
+                    for line in wrap(label, size - 0.4, 'T', CONTENT_W - 18):
+                        self.need(15)
+                        self.pdf.text(MARGIN_X + 16, self.y, size - 0.4, 'T', line, (0.30, 0.33, 0.40))
+                        self.y += size + 3.6
+            self.y += 4
+
+    def collect_intext_answers(self, chapter):
+        out = []
+        for block in chapter.get('blocks', []):
+            if block.get('type') != 'qbox':
                 continue
-            name = section.get('name') or ''
-            if section.get('total'):
-                name = '%s   [%d x %s = %d]' % (name, len(items), section.get('marks_each', 1),
-                                                section.get('total', len(items)))
-            if name:
-                self.heading(name, 3)
-            if section.get('type') == 'mcq':
-                self.mcq_block(items)
-                continue
-            for ix, item in enumerate(items, 1):
-                if not isinstance(item, dict):
-                    self.question_line('Q%d. %s' % (ix, item), section.get('marks_each', 1))
-                    continue
-                if section.get('type') == 'case' or item.get('kind') == 'case':
-                    self.case_unit(item, ix)
-                    continue
-                self.question_line('Q%d. %s' % (ix, item.get('q', '')), item.get('marks', section.get('marks_each', 1)))
-                if item.get('or_text'):
-                    self.need(15)
-                    self.pdf.text(MARGIN_X + 14, self.y, 9.6, 'TB', 'YA', MARK)
-                    line = wrap(str(item['or_text']), 9.6, 'TI', CONTENT_W - 60)[0]
-                    self.pdf.text(MARGIN_X + 42, self.y, 9.6, 'TI', line, MUTED)
-                    self.y += 14
-                self.y += 2
+            for qi, item in enumerate(block.get('items') or [], 1):
+                if isinstance(item, dict) and item.get('a'):
+                    out.append('%d. %s' % (qi, str(item['a'])[:150]))
+        return out
+
     def collect_answers(self, chapter):
         """Every question that carries its own answer lands in the chapter answer key."""
         out = []
         for block in chapter.get('blocks', []):
-            if block.get('type') == 'qbox' and block.get('answers'):
-                title = block.get('title', 'Path-prashn')
-                for qi, (q, a) in enumerate(zip(block.get('items', []), block['answers']), 1):
-                    out.append('%s Q%d. %s' % (title, qi, str(a)[:110]))
-                continue
             if block.get('type') != 'exercise':
                 continue
             for si, section in enumerate(block.get('sections', []), 1):
@@ -232,14 +237,14 @@ class SchoolBook(Book):
                         opts = item.get('options', [])
                         if isinstance(idx, int) and 0 <= idx < len(opts):
                             out.append('%s%d. (%s) %s' % (letter, qi, 'abcd'[idx], str(opts[idx])[:70]))
-                        elif item.get('a'):
-                            out.append('%s%d. %s' % (letter, qi, str(item['a'])[:110]))
-                    elif section.get('type') == 'case' or item.get('kind') == 'case':
-                        lines = [str(item.get('a', ''))] if item.get('a') else []
-                        for si, sub in enumerate(item.get('sub', []), 1):
-                            lines.append('(%s) %s' % ('ivx'[si - 1] if si <= 3 else si,
-                                                      str(sub.get('a', ''))[:100]))
-                        out.append('%s%d. %s' % (letter, qi, ' '.join(l for l in lines if l)))
+                    elif item.get('type') == 'ar':
+                        idx = item.get('answer')
+                        out.append('%s%d. (%s) %s' % (letter, qi, 'abcd'[idx] if isinstance(idx, int) else '?',
+                                                      str(item.get('a', '')).replace('\n', ' - ')[:110]))
+                    elif item.get('type') == 'case':
+                        for pi, part in enumerate(item.get('parts', []), 1):
+                            if part.get('a'):
+                                out.append('%s%d(%d). %s' % (letter, qi, pi, str(part['a'])[:110]))
                     elif item.get('a'):
                         out.append('%s%d. %s' % (letter, qi, str(item['a'])))
         return out
@@ -361,9 +366,44 @@ class SchoolBook(Book):
                 self.y += self.body_size + 3
         self.y += 8
 
+    # ---------- board-layer blocks (classes 9-12) ----------
+    def board_focus(self, block):
+        """What the chapter is worth in the board paper, and how it is asked."""
+        rows = []
+        if block.get('unit'):
+            rows.append(('Unit', block['unit']))
+        if block.get('marks'):
+            rows.append(('Ank', block['marks']))
+        if block.get('asked'):
+            rows.append(('Paper me kaise', block['asked']))
+        if block.get('tip'):
+            rows.append(('Tip', block['tip']))
+        self.box('board', block.get('title', 'Board ki nazar me'), '',
+                 items=['%s: %s' % r for r in rows])
+
+    def pyq_block(self, block):
+        self.box('pyq', block.get('title', 'Board me aise poochha jaata hai'), '',
+                 items=['%s%s' % (it.get('q', ''), ' [%s]' % mark_words(it.get('marks', 1)))
+                        for it in block.get('items', [])])
+
+    def mistakes_block(self, block):
+        self.box('mistake', block.get('title', 'Yahan galti hoti hai'), '', items=block.get('items'))
+
+    def formula_block(self, block):
+        self.box('formula', block.get('title', 'Yaad rakhne wale sutra'), '', items=block.get('items'))
+
+    def revision_block(self, block):
+        """'Ek nazar me' - a compact revision table."""
+        self.heading(block.get('title', 'Ek nazar me'), 3)
+        rows = block.get('rows', [])
+        head = block.get('head') or ['Bindu', 'Yaad rakhne wali baat']
+        self.table(head, rows, block.get('widths'))
+
     # ---------- dispatch ----------
     EXTRA = {'qbox': 'question_box', 'keywords': 'word_bank', 'exercise': 'exercise',
-             'objects': 'objects', 'numberline': 'number_line', 'clock': 'clock'}
+             'objects': 'objects', 'numberline': 'number_line', 'clock': 'clock',
+             'boardfocus': 'board_focus', 'pyq': 'pyq_block', 'mistakes': 'mistakes_block',
+             'formula': 'formula_block', 'revision': 'revision_block'}
 
     def render_block(self, block):
         kind = block.get('type')
@@ -440,30 +480,30 @@ def how_to_page(b, text, meta):
         ['Abhyas', 'MCQ + chhote + lambe sawaal (board pattern)'],
         ['Answers', 'Chapter ke ant me har sawaal ka jawaab'],
     ]
-    b.table(['Naam', 'Kaam'], rows, widths=[150, 333], size=9.6)
+    b.table([t('Naam'), t('Kaam')], rows, widths=[150, 333], size=9.6)
     if meta.get('level') == 'primary':
-        b.box('fact', 'Bade logon ke liye', 'Chhote bachche padh kar nahi, sunkar aur karke seekhte hain. '
-              'Har chapter me pehle dekhna, phir ginti, phir likhna — isi kram me aage badhein. '
-              'Sawaal ka jawaab jaldi na dein; bachche ko ginein, phir dekhein.')
+        b.box('fact', t('Bade logon ke liye'), t('Chhote bachche padh kar nahi, sunkar aur karke seekhte hain. '
+              'Har chapter me pehle dekhna, phir ginti, phir likhna - isi kram me aage badhein. '
+              'Sawaal ka jawaab jaldi na dein; bachche ko ginein, phir dekhein.'))
 
 
 def end_page(b, meta, note=None):
     """Back matter: index of skills + a small 'what next' page."""
     b.new_page()
-    b.pdf.text(MARGIN_X, b.y, 20, 'HB', 'Kya seekha - ek nazar me', INK)
+    b.pdf.text(MARGIN_X, b.y, 20, 'HB', t('Kya seekha - ek nazar me'), INK)
     b.y += 18
     b.pdf.line(MARGIN_X, b.y, MARGIN_X + 54, b.y, ACCENT, 2.2)
     b.y += 24
-    b.para(meta.get('backNote', 'Har chapter me theory, sawaal aur jawab ek saath hain. '
-                  'Revision ke liye pehle "Yaad rakho" box padho, phir "Abhyas" ke sawaal khud se karo.'))
+    b.para(meta.get('backNote', t('Har chapter me theory, sawaal aur jawab ek saath hain. '
+                  'Revision ke liye pehle "Yaad rakho" box padho, phir "Abhyas" ke sawaal khud se karo.')))
     if note:
-        b.box('remember', 'Aage kya?', note)
+        b.box('remember', t('Aage kya?'), note)
     b.box('fact', t('%s - %s ke liye') % (meta.get('classLabel', ''), meta.get('subject', '')),
-          'Yeh book %s ke adhyayon ke hisaab se likhi gayi hai. Agli class ki book me inhi ideas '
-          'ko gehraai se khola jaayega - isliye abhi base mazboot karo.' % meta.get('classLabel', ''))
+          t('Yeh book %s ke adhyayon ke hisaab se likhi gayi hai. Agli class ki book me inhi ideas '
+            'ko gehraai se khola jaayega - isliye abhi base mazboot karo.') % meta.get('classLabel', ''))
     b.y += 4
-    for line in wrap('Likha gaya: School-Connect Book Studio \u2022 Sabhi chitra original \u2022 '
-                     'Bina kisi prakaashak ki anumati ke ise bechna mana hai.', 9, 'TI', CONTENT_W):
+    for line in wrap(t('Likha gaya: School-Connect Book Studio \u2022 Sabhi chitra original \u2022 '
+                       'Bina kisi prakaashak ki anumati ke ise bechna mana hai.'), 9, 'TI', CONTENT_W):
         b.pdf.text(MARGIN_X, b.y, 9, 'TI', line, MUTED)
         b.y += 13
 
@@ -518,6 +558,7 @@ def _build(manifest, out_path, page_map=None):
 
 
 def build(manifest, out_path):
+    use_modern_fonts()
     _, starts = _build(manifest, out_path)                       # pass 1: learn page numbers
     chapters = [json.load(open(p)) for p in json.load(open(manifest))['chapters']]
     rows = [(c.get('chapterTitle', ''), starts[i]) for i, c in enumerate(chapters)]

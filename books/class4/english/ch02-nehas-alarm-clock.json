@@ -15,46 +15,52 @@
    "text": "Neha ka alarm 6 baje bajta hai - aaj usne alarm ko chhupa diya!"
   },
   {
-   "type": "p",
-   "text": "Neha had a small clock. Every night she set it for six o'clock."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Neha ka alarm 6 baje bajta hai - aaj usne alarm ko chhupa diya! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"alarm\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: One ________ she was very sleepy.",
+     "a": "morning"
+    },
+    {
+     "q": "Table dekhkar batao: 6:00 ka neha kya karti hai kya hai?",
+     "a": "uthna"
+    },
+    {
+     "q": "Sahi ya galat batao: \"I will never hide you again,\" she said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Neha ka alarm 6 baje bajta hai - aaj usne alarm ko chhupa diya!",
-    "Every night she set it for six o'clock.",
-    "\"alarm\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Neha had a small clock. Every night she set it for six o'clock."
   },
   {
    "type": "p",
    "text": "One morning she was very sleepy. She put the clock under her pillow and slept on."
   },
   {
-   "type": "p",
-   "text": "When she opened her eyes, the sun was high. The clock showed half past eight!"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "One morning she was very sleepy. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: She put the clock under her ________ and slept on.",
+     "a": "pillow"
+    },
+    {
+     "q": "Sahi ya galat batao: That night Neha kept the clock on the table.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "One morning she was very sleepy.",
-    "She put the clock under her pillow and slept on."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "When she opened her eyes, the sun was high. The clock showed half past eight!"
   },
   {
    "type": "p",
@@ -63,20 +69,6 @@
   {
    "type": "p",
    "text": "\"Sorry,\" said the watchman. \"School starts at eight.\""
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "She ran to school without breakfast. - ise apne shabdon me samjhao.",
-    "\"punctual\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "She ran to school without breakfast.",
-    "\"punctual\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -175,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why was the school gate closed?",
@@ -188,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Why is being on time important? Write 4 lines.",

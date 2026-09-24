@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Dadi ke haath ka pyaar - kanghi se bhi mehsoos hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"granny (dadi)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________, Granny, please comb my hair -",
+     "a": "Granny"
+    },
+    {
+     "q": "Sahi ya galat batao: Thank you, Granny, for all you do -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Dadi ke haath ka pyaar - kanghi se bhi mehsoos hota hai.",
-    "Granny, Granny, please comb my hair -",
-    "\"granny (dadi)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,38 +43,28 @@
    "text": "You put me on a stool in front,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "You put me on a stool in front, - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "You put me on a stool in front,"
-   ]
-  },
-  {
    "type": "p",
    "text": "and comb my hair from back to front."
   },
   {
-   "type": "p",
-   "text": "You untangle every knot,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "and comb my hair from back to front. - ise apne shabdon me samjhao.",
-    "\"untangle\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: You put me on a stool in ________,",
+     "a": "front"
+    },
+    {
+     "q": "Sahi ya galat batao: you smile and say, \"You are my little tot.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "and comb my hair from back to front.",
-    "\"untangle\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "You untangle every knot,"
   },
   {
    "type": "p",
@@ -152,6 +142,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What does Granny do with the knots?",
@@ -165,6 +156,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write four lines about your grandparent or an elder at home.",

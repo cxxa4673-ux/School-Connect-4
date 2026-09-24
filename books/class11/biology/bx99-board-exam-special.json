@@ -1,0 +1,1096 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Biology",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "tagline": "Class 11 Biology - NCERT base par apni writing, tables, board tips aur answer key",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "A",
+    "Bahuvikalpiya prashn (MCQ)",
+    "12",
+    "1",
+    "12"
+   ],
+   "rows": [
+    [
+     "A",
+     "Abhikathan aur kaaran",
+     "4",
+     "1",
+     "4"
+    ],
+    [
+     "B",
+     "Ati laghu uttariya",
+     "5",
+     "2",
+     "10"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Strotaadharit (case-based) prashn",
+     "2",
+     "4",
+     "8"
+    ],
+    [
+     "E",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "",
+     "Kul",
+     "33",
+     "",
+     "70"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 70 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "Kul 33 prashn, 70 ank. Khand A me 12 MCQ aur 4 assertion-reason (1 ank), Khand B me 5 prashn (2 ank), Khand C me 7 prashn (3 ank), Khand D me 2 strotaadharit prashn (4 ank) aur Khand E me 3 deergh uttariya prashn (5 ank). Andar hi vikalp (internal choice) B ke 2, C ke 1 aur E ke teenon prashnon me milta hai. Calculator ki anumati nahi hoti."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Paper par diye jane wale sthirank",
+   "text": "CBSE paper ke pehle page par ye values milti hain: c = 3 x 10^8 m/s, e = 1.6 x 10^-19 C, me = 9.1 x 10^-31 kg, mp = 1.7 x 10^-27 kg, mu0 = 4 pi x 10^-7 T m/A, h = 6.63 x 10^-34 J s, epsilon0 = 8.854 x 10^-12 C^2/N m^2, Avogadro = 6.023 x 10^23. Inhe ratne ki zaroorat nahi - paper par mil jaate hain, par kahan lagana hai woh aana chahiye."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 70. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Patta murjhane wala hormon?",
+       "options": [
+        "ABA",
+        "auxin",
+        "ethylene"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Santulan ka kendra?",
+       "options": [
+        "cerebellum",
+        "cerebrum",
+        "medulla"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Manushya ka utsarjan urja?",
+       "options": [
+        "urea",
+        "ammonia",
+        "uric acid"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gas ka aadan-pradan kahan?",
+       "options": [
+        "alveoli",
+        "trachea",
+        "naak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fern kis samooh me?",
+       "options": [
+        "Pteridophyte",
+        "Bryophyte",
+        "Algae"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bacteria kis jagat me?",
+       "options": [
+        "Monera",
+        "Protista",
+        "Fungi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paani kis uttak se?",
+       "options": [
+        "xylem",
+        "phloem",
+        "cambium"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Koshika kisne dekhi?",
+       "options": [
+        "Robert Hooke",
+        "Leeuwenhoek",
+        "Pasteur"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaajar kya hai?",
+       "options": [
+        "jad",
+        "tana",
+        "patta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kuhni ka jood?",
+       "options": [
+        "hinge",
+        "pivot",
+        "ball and socket"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "DNA dublikaran kis me?",
+       "options": [
+        "S phase",
+        "G1",
+        "M"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kainchua kis sangh me?",
+       "options": [
+        "Annelida",
+        "Mollusca",
+        "Arthropoda"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra.\nKaaran (R): Cortex se pericycle (vyatkram) aur phir secondary xylem (punarvibhedan) - poudhon me plastistyabhi (plasticity) hoti hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Tantrika tantra (nervous system) - sandesh bhejna aur niyantran.\nKaaran (R): Achanak safed roshni me aankh band, garam chiz se haath hatta - spinal cord ka reflex arch brain se pehle jawab deta hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Glomerulus me chhan-na (filtration), PCT me punravshoshan (reabsorption), Henle loop me sadhan (concentration), DCT me sraav (secretion).\nKaaran (R): Loop of Henle counter-current se mootr ko concentrate karta hai; ADH hormone paani reabsorb karata hai - isliye garmi me mootr kam aur gadi hoti hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): O2 haemoglobin se, CO2 mostly bicarbonate (70%) aur kuch haemoglobin se; alveoli me partial pressure se gas badalti hai.\nKaaran (R): Medulla ka shwasan kendra; CO2/H+ ka badh-na sabse strong signaal; isliye vyayam me shwasan tez hota hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Vernalisation kya hai?",
+       "a": "Sardi ka phool aane par prabhav."
+      },
+      {
+       "q": "Neurotransmitter kya hai?",
+       "a": "Rasayan jo synapse par sandesh pahunchata hai."
+      },
+      {
+       "q": "Gurde ke kitne bhaag likho.",
+       "a": "Filtration, reabsorption, secretion."
+      },
+      {
+       "q": "Prabhav aur nichhvas me farak likho.",
+       "a": "Andar lena aur bahar chhodna."
+      },
+      {
+       "q": "Bryophyte ka ek udaharan likho.",
+       "a": "Moss (shaiv)."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Cytokinin ka kaam likho.",
+       "a": "Koshika vibhajan badhana."
+      },
+      {
+       "q": "Sympathetic aur parasympathetic me farak.",
+       "a": "Emergency aur aaram ke liye."
+      },
+      {
+       "q": "Pasina kis ang se?",
+       "a": "Tva (skin) se."
+      },
+      {
+       "q": "Vital capacity kya hai?",
+       "a": "Adhiktam hawa jo bahar nikaal sakte hain."
+      },
+      {
+       "q": "Algae ka arthik mahatva likho.",
+       "a": "Khaana, agar, dawa."
+      },
+      {
+       "q": "Prokaryote aur eukaryote me farak likho.",
+       "a": "Nucleus ki maujoodgi."
+      },
+      {
+       "q": "Uttak ki paribhasha likho.",
+       "a": "Saman koshikaon ka samooh jo vishesh kaam karta hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Strotaadharit (case-based) prashn (2 x 4 = 8 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Plant Growth and Development",
+       "passage": "Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra. Vriddhi ki dar: arithmetical aur geometrical.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Abscisic acid (ABA): vriddhi ko rokti hai - \"stress hormone\"; ethylene: pakna aur jhadna.",
+         "a": "Abscisic acid (ABA): vriddhi ko rokti hai - \"stress hormone\"; ethylene: pakna aur jhadna."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Auxin ke liye kya diya gaya hai?",
+         "a": "tana ki lambai"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Neural Control and Coordination",
+       "passage": "Tantrika tantra (nervous system) - sandesh bhejna aur niyantran. Neuron ki banaavat: koshika kaya, dendrite, axon, myelin sheath, synapse.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Snaayu (nerve) ke prakar: sensory, motor aur mixed - aur autonomic (sympathetic/parasympat",
+         "a": "Snaayu (nerve) ke prakar: sensory, motor aur mixed - aur autonomic (sympathetic/parasympathetic)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Cerebrum ke liye kya diya gaya hai?",
+         "a": "soch aur ichchha"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "E. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paanch paudh hormon aur unka kaam likho.",
+       "a": "Auxin, gibberellin, cytokinin, ABA, ethylene."
+      },
+      {
+       "q": "Reflex arc ka varnan karo.",
+       "a": "Receptor, sensory neuron, spinal cord, motor neuron, effector."
+      },
+      {
+       "q": "Mootra banne ki kriya 6 line me samjhao.",
+       "a": "Glomerulus se tubule tak."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) ABA   [1]",
+    "Q2. (a) cerebellum   [1]",
+    "Q3. (a) urea   [1]",
+    "Q4. (a) alveoli   [1]",
+    "Q5. (a) Pteridophyte   [1]",
+    "Q6. (a) Monera   [1]",
+    "Q7. (a) xylem   [1]",
+    "Q8. (a) Robert Hooke   [1]",
+    "Q9. (a) jad   [1]",
+    "Q10. (a) hinge   [1]",
+    "Q11. (a) S phase   [1]",
+    "Q12. (a) Annelida   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q17. Sardi ka phool aane par prabhav.   [2]",
+    "Q18. Rasayan jo synapse par sandesh pahunchata hai.   [2]",
+    "Q19. Filtration, reabsorption, secretion.   [2]",
+    "Q20. Andar lena aur bahar chhodna.   [2]",
+    "Q21. Moss (shaiv).   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q22. Koshika vibhajan badhana.   [3]",
+    "Q23. Emergency aur aaram ke liye.   [3]",
+    "Q24. Tva (skin) se.   [3]",
+    "Q25. Adhiktam hawa jo bahar nikaal sakte hain.   [3]",
+    "Q26. Khaana, agar, dawa.   [3]",
+    "Q27. Nucleus ki maujoodgi.   [3]",
+    "Q28. Saman koshikaon ka samooh jo vishesh kaam karta hai.   [3]",
+    "",
+    "D. Strotaadharit (case-based) prashn",
+    "Q29. Aadhaar paath: Plant Growth and Development",
+    "    - Abscisic acid (ABA): vriddhi ko rokti hai - \"stress hormone\"; ethylene: pakna aur jhadna.  [1]",
+    "    - tana ki lambai  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q30. Aadhaar paath: Neural Control and Coordination",
+    "    - Snaayu (nerve) ke prakar: sensory, motor aur mixed - aur autonomic (sympathetic/parasympathetic).  [1]",
+    "    - soch aur ichchha  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "",
+    "E. Deergh uttariya",
+    "Q31. Auxin, gibberellin, cytokinin, ABA, ethylene.   [5]",
+    "Q32. Receptor, sensory neuron, spinal cord, motor neuron, effector.   [5]",
+    "Q33. Glomerulus se tubule tak.   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 70. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paani kis uttak se?",
+       "options": [
+        "xylem",
+        "phloem",
+        "cambium"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Protein ka monomer?",
+       "options": [
+        "amino acid",
+        "glucose",
+        "nucleotide"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khun jamaav me kaun?",
+       "options": [
+        "platelets",
+        "RBC",
+        "WBC"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kuhni ka jood?",
+       "options": [
+        "hinge",
+        "pivot",
+        "ball and socket"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bacteria kis jagat me?",
+       "options": [
+        "Monera",
+        "Protista",
+        "Fungi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fern kis samooh me?",
+       "options": [
+        "Pteridophyte",
+        "Bryophyte",
+        "Algae"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaajar kya hai?",
+       "options": [
+        "jad",
+        "tana",
+        "patta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shaans ka mukhya utpad?",
+       "options": [
+        "ATP",
+        "glucose",
+        "CO2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "DNA dublikaran kis me?",
+       "options": [
+        "S phase",
+        "G1",
+        "M"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Koshika kisne dekhi?",
+       "options": [
+        "Robert Hooke",
+        "Leeuwenhoek",
+        "Pasteur"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Insulin kis granthi se?",
+       "options": [
+        "pancreas",
+        "thyroid",
+        "adrenal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Scientific naam ka pehla shabd?",
+       "options": [
+        "genus",
+        "species",
+        "family"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Uttak (tissue) kya hai - saman koshikaon ka samooh.\nKaaran (R): Upper epidermis, palisade (zyada chloroplast), spongy ootak (samanantar), xylem-phloem wali shira; stomata aur guard cell.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids.\nKaaran (R): Michaelis-Menten (Km) se samajh; competitive aur non-competitive inhibition - doctori dawaon me iska upyog.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets.\nKaaran (R): ECG me P, QRS, T lehar; aarogyata ke liye vyayam, kam namak aur bina tambaku; hypertension aur atherosclerosis ke khatre.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Maanav me asthi-pinjar (206 haddiyaan) aur putaniyan; jod (joint) ke prakar: ball-socket, hinge, pivot - gati ko sambhav banate hain.\nKaaran (R): Osteocyte, collagen, calcium salt - haddi kathor, upasthi lacchadar; isliye kaan ki nok aur naak lachakdar hoti hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Uttak ki paribhasha likho.",
+       "a": "Saman koshikaon ka samooh jo vishesh kaam karta hai."
+      },
+      {
+       "q": "Peptide bond kya hai?",
+       "a": "Do amino acid ke beech ka bandh."
+      },
+      {
+       "q": "Rakt ka pH kitna?",
+       "a": "lagbhag 7.4."
+      },
+      {
+       "q": "Tendon aur ligament me farak.",
+       "a": "Tendon - manspeshi se haddi; ligament - haddi se haddi."
+      },
+      {
+       "q": "Prokaryote aur eukaryote me farak likho.",
+       "a": "Nucleus ki maujoodgi."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Sclerenchyma ke gun likho.",
+       "a": "Sakht deewar, ghan (dead) koshikayein."
+      },
+      {
+       "q": "Enzyme kis se prabhavit hota hai?",
+       "a": "Temperature aur pH se."
+      },
+      {
+       "q": "Universal donor kaun?",
+       "a": "O negative (sabse surakshit)."
+      },
+      {
+       "q": "Smooth muscle kahan?",
+       "a": "Aant aur rakt-vahika me."
+      },
+      {
+       "q": "Mycorrhiza ka fayda likho.",
+       "a": "Podhe ko khanij aur paani."
+      },
+      {
+       "q": "Bryophyte ka ek udaharan likho.",
+       "a": "Moss (shaiv)."
+      },
+      {
+       "q": "Stambh jad ka udaharan do.",
+       "a": "Banyan (bargad) ki jad."
+      }
+     ]
+    },
+    {
+     "name": "D. Strotaadharit (case-based) prashn (2 x 4 = 8 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Anatomy of Flowering Plants",
+       "passage": "Uttak (tissue) kya hai - saman koshikaon ka samooh. Vibhajan (meristematic) uttak: shirsh (apical), visthapit (lateral, cambium), aur adhaar (intercalary).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kaasth (wood) ke chakra (annual rings) se umar ka andaza.",
+         "a": "Kaasth (wood) ke chakra (annual rings) se umar ka andaza."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Xylem ke liye kya diya gaya hai?",
+         "a": "paani aur khanij"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Biomolecules",
+       "passage": "Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids. Carbohydrate: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"biomolecules\" shabd ka arth apne shabdon me likho.",
+         "a": "Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Metabolizm: catabolism (todna) aur anabolism (banaana).",
+         "a": "Metabolizm: catabolism (todna) aur anabolism (banaana)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Carbohydrate ke liye kya diya gaya hai?",
+         "a": "monosaccharide"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "E. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Monocot aur dicot tana me 5 farak likho.",
+       "a": "Vascular bundles ka bichhav, cambium, pith, xylem ka aakar."
+      },
+      {
+       "q": "Enzyme ki kriya par temperature ka asar samjhao.",
+       "a": "Kam taap - dheemi; zyada taap - denature."
+      },
+      {
+       "q": "Manav hriday ka varnan likho (4 kaksh aur valve ke saath).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) xylem   [1]",
+    "Q2. (a) amino acid   [1]",
+    "Q3. (a) platelets   [1]",
+    "Q4. (a) hinge   [1]",
+    "Q5. (a) Monera   [1]",
+    "Q6. (a) Pteridophyte   [1]",
+    "Q7. (a) jad   [1]",
+    "Q8. (a) ATP   [1]",
+    "Q9. (a) S phase   [1]",
+    "Q10. (a) Robert Hooke   [1]",
+    "Q11. (a) pancreas   [1]",
+    "Q12. (a) genus   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q13. (?)    [1]",
+    "Q14. (?)    [1]",
+    "Q15. (?)    [1]",
+    "Q16. (?)    [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q17. Saman koshikaon ka samooh jo vishesh kaam karta hai.   [2]",
+    "Q18. Do amino acid ke beech ka bandh.   [2]",
+    "Q19. lagbhag 7.4.   [2]",
+    "Q20. Tendon - manspeshi se haddi; ligament - haddi se haddi.   [2]",
+    "Q21. Nucleus ki maujoodgi.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q22. Sakht deewar, ghan (dead) koshikayein.   [3]",
+    "Q23. Temperature aur pH se.   [3]",
+    "Q24. O negative (sabse surakshit).   [3]",
+    "Q25. Aant aur rakt-vahika me.   [3]",
+    "Q26. Podhe ko khanij aur paani.   [3]",
+    "Q27. Moss (shaiv).   [3]",
+    "Q28. Banyan (bargad) ki jad.   [3]",
+    "",
+    "D. Strotaadharit (case-based) prashn",
+    "Q29. Aadhaar paath: Anatomy of Flowering Plants",
+    "    - Kaasth (wood) ke chakra (annual rings) se umar ka andaza.  [1]",
+    "    - paani aur khanij  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q30. Aadhaar paath: Biomolecules",
+    "    - Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids.  [1]",
+    "    - Metabolizm: catabolism (todna) aur anabolism (banaana).  [1]",
+    "    - monosaccharide  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "",
+    "E. Deergh uttariya",
+    "Q31. Vascular bundles ka bichhav, cambium, pith, xylem ka aakar.   [5]",
+    "Q32. Kam taap - dheemi; zyada taap - denature.   [5]",
+    "Q33. Vyavharik upay likho - 3-4 bindu.   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Living World"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "The Living World - NCERT base, apni writing, board pattern me.",
+    "Jeev (living) aur nirjeev (non-living) me farak: vriddhi, janan, upachar, uttejya-anukriya.",
+    "Jeevon ka vargikaran (classification) - aakar, sanrachna aur vansh (evolution) ke aadhar par.",
+    "Yaad rakho: the living world"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Biological Classification"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Biological Classification - NCERT base, apni writing, board pattern me.",
+    "Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia.",
+    "Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar: archaebacteria aur eubacteria.",
+    "Yaad rakho: biological classification"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Plant Kingdom"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Plant Kingdom - NCERT base, apni writing, board pattern me.",
+    "Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae.",
+    "Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi.",
+    "Yaad rakho: plant kingdom"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Animal Kingdom"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Animal Kingdom - NCERT base, apni writing, board pattern me.",
+    "Animal vargikaran ka aadhar: koshika ki sankhya, koshika-sthariya (tissue), shaariy (coelom), bhaag.",
+    "Porifera (sponge) se lekar Chordata tak kram me vargikaran.",
+    "Yaad rakho: animal kingdom"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Morphology of Flowering Plants"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Morphology of Flowering Plants - NCERT base, apni writing, board pattern me.",
+    "Morphology ka matlab bahari aakar aur uske bhaag.",
+    "Jad (root): mool jad, apradhan (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad.",
+    "Yaad rakho: morphology of flowering plants"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Anatomy of Flowering Plants"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Anatomy of Flowering Plants - NCERT base, apni writing, board pattern me.",
+    "Uttak (tissue) kya hai - saman koshikaon ka samooh.",
+    "Vibhajan (meristematic) uttak: shirsh (apical), visthapit (lateral, cambium), aur adhaar (intercalary).",
+    "Yaad rakho: anatomy of flowering plants"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Structural Organisation in Animals"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Structural Organisation in Animals - NCERT base, apni writing, board pattern me.",
+    "Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi (muscular), tantrika (nervous).",
+    "Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan (absorption), sraav (secretion).",
+    "Yaad rakho: structural organisation in animals"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Cell: The Unit of Life"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Cell: The Unit of Life - NCERT base, apni writing, board pattern me.",
+    "Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi.",
+    "Koshika siddhant (Schleiden aur Schwann): sab jeev koshikaon se bane hain.",
+    "Yaad rakho: cell: the unit of life"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Biomolecules"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Biomolecules - NCERT base, apni writing, board pattern me.",
+    "Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids.",
+    "Carbohydrate: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose).",
+    "Yaad rakho: biomolecules"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Cell Cycle and Cell Division"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Cell Cycle and Cell Division - NCERT base, apni writing, board pattern me.",
+    "Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase.",
+    "S-phase me DNA ka dublikaran (replication) hota hai.",
+    "Yaad rakho: cell cycle and cell division"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Photosynthesis in Higher Plants"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Photosynthesis in Higher Plants - NCERT base, apni writing, board pattern me.",
+    "Prakash sanshleshan (photosynthesis): paani + CO2 + roshni -> glucose + O2.",
+    "Patta (leaf) iska mukhya sthal (site); chloroplast me hota hai.",
+    "Yaad rakho: photosynthesis in higher plants"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Respiration in Plants"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Respiration in Plants - NCERT base, apni writing, board pattern me.",
+    "Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana.",
+    "Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina).",
+    "Yaad rakho: respiration in plants"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Plant Growth and Development"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Plant Growth and Development - NCERT base, apni writing, board pattern me.",
+    "Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra.",
+    "Vriddhi ki dar: arithmetical aur geometrical.",
+    "Yaad rakho: plant growth and development"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Breathing and Exchange of Gases"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Breathing and Exchange of Gases - NCERT base, apni writing, board pattern me.",
+    "Shaans (breathing) me O2 lena aur CO2 chhodna - gas ka aadan-pradan.",
+    "Manav ke shaans ang: naak, gala (pharynx), swashnali (trachea), bronchi, phuphphus (lungs).",
+    "Yaad rakho: breathing and exchange of gases"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Body Fluids and Circulation"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Body Fluids and Circulation - NCERT base, apni writing, board pattern me.",
+    "Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets.",
+    "RBC me haemoglobin - O2 ka parivahan; WBC - raksha; platelets - khun ka jamaav (clotting).",
+    "Yaad rakho: body fluids and circulation"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Excretory Products and their Elimination"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Excretory Products and their Elimination - NCERT base, apni writing, board pattern me.",
+    "Utsarjan (excretion) - shareer se vaij (waste) nikalna.",
+    "Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga.",
+    "Yaad rakho: excretory products and their elimination"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Locomotion and Movement"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Locomotion and Movement - NCERT base, apni writing, board pattern me.",
+    "Gati (movement) - koshika, uttak aur ang ke sthar par; gaman (locomotion) - ek sthaan se doosre.",
+    "Ashi (skeleton) - asthi (bone), upastiy (cartilage), ligaament aur tendon.",
+    "Yaad rakho: locomotion and movement"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Neural Control and Coordination"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Neural Control and Coordination - NCERT base, apni writing, board pattern me.",
+    "Tantrika tantra (nervous system) - sandesh bhejna aur niyantran.",
+    "Neuron ki banaavat: koshika kaya, dendrite, axon, myelin sheath, synapse.",
+    "Yaad rakho: neural control and coordination"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Chemical Coordination and Integration"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chemical Coordination and Integration - NCERT base, apni writing, board pattern me.",
+    "Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain.",
+    "Hypothalamus aur pituitary (pradhan granthi) - baaki granthiyon ko niyantrit karti hai.",
+    "Yaad rakho: chemical coordination and integration"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

@@ -19,22 +19,6 @@
    "text": "\"Lakdi ki kathi, kathi pe ghoda\" - mazedaar rhyme."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
-   "items": [
-    "Rhyme: Lakdi ki Kathi (Rhymes) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lakdi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rhyme: Lakdi ki Kathi (Rhymes) - padho, samjho, karo.",
-    "\"Lakdi ki kathi, kathi pe ghoda\" - mazedaar rhyme.",
-    "\"lakdi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Ghoda (horse) ki sawari ka varnan."
   },
@@ -43,38 +27,12 @@
    "text": "Gaon ka drishya rhyme me dikhta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Ghoda (horse) ki sawari ka varnan. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ghoda (horse) ki sawari ka varnan.",
-    "Gaon ka drishya rhyme me dikhta hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rhyme me hasi aur maza."
   },
   {
    "type": "p",
    "text": "Rhyme ke saath bhaav dikhao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "\"ghoda\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"ghoda\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Rhyme: Lakdi ki Kathi ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Rhyme: Lakdi ki Kathi par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

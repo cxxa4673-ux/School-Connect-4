@@ -19,22 +19,6 @@
    "text": "Har fal ka apna mausam (season) hota hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Fruits and Their Seasons (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Fruits and Their Seasons (GK) - padho, samjho, karo.",
-    "Har fal ka apna mausam (season) hota hai.",
-    "\"aam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Garmi me aam, tarbooz, kharbooja."
   },
@@ -43,38 +27,12 @@
    "text": "Sardi me santara, seb, gajar."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Garmi me aam, tarbooz, kharbooja. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Garmi me aam, tarbooz, kharbooja."
-   ]
-  },
-  {
    "type": "p",
    "text": "Barish me jamun, anar."
   },
   {
    "type": "p",
    "text": "Mausami fal khana swasthya ke liye achha."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Mausami fal khana swasthya ke liye achha. - ise apne shabdon me samjhao.",
-    "\"santara\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mausami fal khana swasthya ke liye achha.",
-    "\"santara\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Fruits and Their Seasons ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Fruits and Their Seasons par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

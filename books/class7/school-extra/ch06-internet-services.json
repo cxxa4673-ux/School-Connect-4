@@ -19,20 +19,6 @@
    "text": "WWW - website ka sangrah."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Internet Services (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "\"www\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Internet Services (Computer / IT) - padho, samjho, karo.",
-    "\"www\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Email - patra bhejna."
   },
@@ -41,40 +27,12 @@
    "text": "Search engine - jaankari dhoondhna."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Search engine - jaankari dhoondhna. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Search engine - jaankari dhoondhna."
-   ]
-  },
-  {
    "type": "p",
    "text": "Cloud storage - file online rakhna."
   },
   {
    "type": "p",
    "text": "Video calling - door ke logon se baat."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Cloud storage - file online rakhna. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"cloud\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Cloud storage - file online rakhna.",
-    "Video calling - door ke logon se baat.",
-    "\"cloud\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Internet Services ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Internet Services par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

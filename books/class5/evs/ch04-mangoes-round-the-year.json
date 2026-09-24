@@ -11,28 +11,44 @@
  "chapterTitle": "Mangoes Round the Year",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Log unhe achar, ________ aur amchur bana kar rakhte hain.",
+     "a": "murabba"
+    },
+    {
+     "q": "Table dekhkar batao: Taaza aam ka kitne din chalta hai kya hai?",
+     "a": "3-5 din"
+    },
+    {
+     "q": "Sahi ya galat batao: Sookha kar rakha hua aam (amchur) saal bhar chalta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Aam garmi me aate hain - phir saal bhar kaise rehte hain?"
   },
   {
-   "type": "p",
-   "text": "Aam garmi ka phal hai. Log unhe achar, murabba aur amchur bana kar rakhte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Aam garmi me aate hain - phir saal bhar kaise rehte hain? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aam (mango)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Achar me tel, namak aur masala daalne se kharab hone wale ________ nahi lagte.",
+     "a": "bacteria"
+    }
    ],
-   "answers": [
-    "Aam garmi me aate hain - phir saal bhar kaise rehte hain?",
-    "Log unhe achar, murabba aur amchur bana kar rakhte hain.",
-    "\"aam (mango)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aam garmi ka phal hai. Log unhe achar, murabba aur amchur bana kar rakhte hain."
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Sookha kar rakha hua aam (amchur) saal bhar chalta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Achar me tel, namak aur masala daalne se kharab hone wale bacteria nahi lagte. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Achar me tel, namak aur masala daalne se kharab hone wale bacteria nahi lagte.",
-    "Sookha kar rakha hua aam (amchur) saal bhar chalta hai."
-   ]
   },
   {
    "type": "table",
@@ -92,20 +94,6 @@
     "Aam kis mausam me aate hain?",
     "Achar kyun kharab nahi hota?",
     "Ghar me kaun si cheezein sookhakar rakhi jaati hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "\"Murabba\" kya hota hai?",
-    "\"mausam (season)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "saalon tak",
-    "\"mausam (season)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -163,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Aam ko saal bhar rakhne ke 3 tarike likho.",
@@ -176,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar me bani ek cheez ka tarika 5 line me likho (jo saal bhar chalti hai).",

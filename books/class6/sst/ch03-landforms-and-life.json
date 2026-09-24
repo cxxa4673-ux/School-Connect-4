@@ -15,46 +15,52 @@
    "text": "Pahad, maidan, registan aur samudra-tat - har jagah ki zindagi alag!"
   },
   {
-   "type": "p",
-   "text": "Dharti ki satah par alag-alag bhoomi-aakar (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Pahad, maidan, registan aur samudra-tat - har jagah ki zindagi alag! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bhoomi-aakar (landform)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Dharti ki satah par alag-alag ________ (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley).",
+     "a": "bhoomi-aakar"
+    },
+    {
+     "q": "Table dekhkar batao: Pahad ka khaas baat kya hai?",
+     "a": "uncha, thanda"
+    },
+    {
+     "q": "Sahi ya galat batao: Samudra-tat par machhli-pakad, bandargah aur namak banaana hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Pahad, maidan, registan aur samudra-tat - har jagah ki zindagi alag!",
-    "Dharti ki satah par alag-alag bhoomi-aakar (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley).",
-    "\"bhoomi-aakar (landform)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dharti ki satah par alag-alag bhoomi-aakar (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley)."
   },
   {
    "type": "p",
    "text": "Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur phal-bagiche hote hain."
   },
   {
-   "type": "p",
-   "text": "Maidan samtal aur upjaau hote hain - isliye wahan zyada log rehte hain aur kheti hoti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur phal-bagiche hote... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur ________ hote hain.",
+     "a": "phal-bagiche"
+    },
+    {
+     "q": "Sahi ya galat batao: Marusthal me baal (sand) aur kam paani hota hai; wahan oont, cactus aur khaajur jaise jeev hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur phal-bagiche hote hain.",
-    "Maidan samtal aur upjaau hote hain - isliye wahan zyada log rehte hain aur kheti hoti hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Maidan samtal aur upjaau hote hain - isliye wahan zyada log rehte hain aur kheti hoti hai."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Samudra-tat par machhli-pakad, bandargah aur namak banaana hota hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Marusthal me baal (sand) aur kam paani hota hai; wahan oont, cactus aur khaajur jaise... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ghati (valley)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Marusthal me baal (sand) aur kam paani hota hai; wahan oont, cactus aur khaajur jaise jeev hain.",
-    "Samudra-tat par machhli-pakad, bandargah aur namak banaana hota hai.",
-    "\"ghati (valley)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -179,6 +169,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do bhoomi-aakar likho jo tumhare rajya me hain.",
@@ -192,6 +183,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ilaake ka bhoomi-aakar likho aur batao wahan log kya kaam karte hain - 4 line.",

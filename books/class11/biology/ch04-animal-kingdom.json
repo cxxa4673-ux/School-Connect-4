@@ -15,24 +15,37 @@
    "text": "Animal Kingdom - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Animal vargikaran ka aadhar: koshika ki sankhya, koshika-sthariya (tissue), shaariy (coelom), bhaag."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Animal Kingdom - NCERT base, apni writing, board pattern me. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"animal kingdom\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Animal vargikaran ka aadhar: koshika ki sankhya, ________ (tissue), shaariy (coelom), bhaag.",
+     "a": "koshika-sthariya"
+    },
+    {
+     "q": "Table dekhkar batao: Arthropoda ka udaharan kya hai?",
+     "a": "keede, makkhi, jhinga"
+    },
+    {
+     "q": "Sahi ya galat batao: Animal kingdom ka manav jeevan me mahatva (khaana, dawa, paryavaran).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Animal Kingdom - NCERT base, apni writing, board pattern me.",
-    "Animal vargikaran ka aadhar: koshika ki sankhya, koshika-sthariya (tissue), shaariy (coelom), bhaag.",
-    "\"animal kingdom\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +56,28 @@
    "text": "Coelenterata (jellyfish), Ctenophora, Platyhelminthes (flatworm), Aschelminthes (roundworm)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Porifera (sponge) se lekar Chordata tak kram me vargikaran. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Porifera (sponge) se lekar Chordata tak kram me vargikaran.",
-    "Porifera (sponge) se lekar Chordata tak kram me vargikaran."
-   ]
-  },
-  {
    "type": "p",
    "text": "Annelida (kainchua), Arthropoda (sabse bada sangh - keede, makkhi), Mollusca (snaayil), Echinodermata (starfish)."
   },
   {
-   "type": "p",
-   "text": "Hemichordata, Chordata: Protochordata, Vertebrata (machhli, mendhak, sarisrap, pakshi, stanapayi)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Annelida (kainchua), Arthropoda (sabse bada sangh - keede, makkhi), Mollusca (snaayil),... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"animal kingdom\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Coelenterata (jellyfish), Ctenophora, ________ (flatworm), Aschelminthes (roundworm).",
+     "a": "Platyhelminthes"
+    },
+    {
+     "q": "Sahi ya galat batao: Vertebrata ke 5 varga: Pisces, Amphibia, Reptilia, Aves, Mammalia.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Annelida (kainchua), Arthropoda (sabse bada sangh - keede, makkhi), Mollusca (snaayil), Echinodermata (starfish).",
-    "Hemichordata, Chordata: Protochordata, Vertebrata (machhli, mendhak, sarisrap, pakshi, stanapayi).",
-    "\"animal kingdom\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hemichordata, Chordata: Protochordata, Vertebrata (machhli, mendhak, sarisrap, pakshi, stanapayi)."
   },
   {
    "type": "p",
@@ -144,30 +143,94 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: Arthropods/Annelida/Mollusca/Chordata ke udaharan - yaad rakho."
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jaanvar vargikaran ka aadhaar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sanrachna (notochord, coelom), bhaurn (symmetry), janan-anga, aur vikas ka aadhaar lete hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Porifera aur Coelenterata",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Porifera: chanchal (sponges), ostia-spongocoel se jal; Coelenterata (cnidaria): nematocyst se dana (sting), jellyfish, coral.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Platyhelminthes, Aschelminthes, Annelida",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chapte (flat) krimi (tapeworm), belanakar krimi (roundworm), aur khoonkein wale (earthworm) - teenon me sanrachna ka antar.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Arthropoda, Mollusca, Echinodermata",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Arthropoda sabse bada sangh (keet, kekda, jhinga); Mollusca (soft body, khopdi - snail, squid); Echinodermata (samudri tara, spine wali twacha).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hemichordata, Chordata aur uske varg",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chordata: notochord, pith lehar (dorsal nerve cord), gill slits; varg: Pisces, Amphibia, Reptilia, Aves, Mammalia.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vargikaran ka vikaskram aur mahatva",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Simple se complex ki or; gill se lungs, doodh pilane wale (mammals) tak - board me comparaison table banake likhna sabse aasan hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Camouflage, poshan aur anukulan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron ke bhaurn me gati (locomotion), poshan ke prakar aur shwasan anga - yeh vargikaran me bhi madad karte hain.",
+   "tag": "vistaar"
   },
   {
    "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: animal kingdom.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
-    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
-   ]
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Jaanvar vargikaran ka aadhaar, Porifera aur Coelenterata, Platyhelminthes, Aschelminthes, Annelida, Arthropoda, Mollusca, Echinodermata, Hemichordata, Chordata aur uske varg, Vargikaran ka vikaskram aur mahatva - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Kainchua kis sangh me?",
@@ -176,8 +239,7 @@
         "Mollusca",
         "Arthropoda"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Starfish kis sangh me?",
@@ -186,8 +248,7 @@
         "Mollusca",
         "Annelida"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Sabse bada animal sangh?",
@@ -196,8 +257,7 @@
         "Mollusca",
         "Chordata"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Manushya kis varga me?",
@@ -206,8 +266,7 @@
         "Aves",
         "Reptilia"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Sponge kis sangh me?",
@@ -216,211 +275,133 @@
         "Coelenterata",
         "Annelida"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Animal Kingdom - NCERT base, apni writing, board pattern me\nKathan II: Animal vargikaran ka aadhar: koshika ki sankhya, koshika-sthariya (tissue), shaariy...",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Animal vargikaran ka aadhar: koshika ki sankhya, koshika-sthariya (tissue), shaariy (coelom), bhaag.\nKaaran (R): Simple se complex ki or; gill se lungs, doodh pilane wale (mammals) tak - board me comparaison table banake likhna sabse aasan hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Porifera (sponge) se lekar Chordata tak kram me vargikaran.\nKaaran (R): Chapte (flat) krimi (tapeworm), belanakar krimi (roundworm), aur khoonkein wale (earthworm) - teenon me sanrachna ka antar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Coelenterata (jellyfish), Ctenophora, Platyhelminthes (flatworm), Aschelminthes (roundworm).\nKaaran (R): Annelida (kainchua), Arthropoda (sabse bada sangh - keede, makkhi), Mollusca (snaayil), Echinodermata (starfish).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Coelom kya hai?",
+       "a": "Shareer ke andar ki khokhli jagah."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "Vertebrata ke 5 varga likho.",
-       "a": "Pisces, Amphibia, Reptilia, Aves, Mammalia.",
-       "marks": 2
-      },
-      {
-       "q": "Coelom kya hai?",
-       "a": "Shareer ke andar ki khokhli jagah.",
-       "marks": 2
+       "a": "Pisces, Amphibia, Reptilia, Aves, Mammalia."
       },
       {
        "q": "Arthropoda ke 2 gun likho.",
-       "a": "Jude hue pair (jointed legs), kitin kavach.",
-       "marks": 2
+       "a": "Jude hue pair (jointed legs), kitin kavach."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Arthropoda\" aur \"Annelida\" me do farak likho.",
-       "a": "Arthropoda - keede, makkhi, jhinga; Annelida - kainchua",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Animal vargikaran ka aadhar: koshika ki sankhya, koshika-sthariya...",
-       "a": "Animal vargikaran ka aadhar: koshika ki sankhya, koshika-sthariya (tissue), shaariy (coelom), bhaag",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Porifera (sponge) se lekar Chordata tak kram me vargikaran",
-       "a": "Porifera (sponge) se lekar Chordata tak kram me vargikaran",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Animal Kingdom - NCERT base, apni writing, board pattern me",
-       "a": "Animal Kingdom - NCERT base, apni writing, board pattern me",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Case-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Animal Kingdom - NCERT base, apni writing, board pattern me Animal vargikaran ka aadhar: koshika ki sankhya, koshika-sthariya (tissue), shaariy (coelom), bhaag. Porifera (sponge) se lekar Chordata tak kram me vargikaran",
-       "sub": [
-        {
-         "q": "Passage ke anusaar animal kingdom ke baare me likha hai - do line me batao.",
-         "a": "Animal Kingdom - NCERT base, apni writing, board pattern me",
-         "marks": 1
-        },
-        {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Animal vargikaran ka aadhar: koshika ki sankhya, koshika-sthariya (tissue), shaariy (coelom), bhaag",
-         "marks": 1
-        },
-        {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Porifera (sponge) se lekar Chordata tak kram me vargikaran",
-         "marks": 2
-        }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
-    },
-    {
-     "name": "E. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Animal kingdom ke vargikaran ka aadhar 5 bindu me likho.",
-       "a": "Koshika, tissue, coelom, symmetry, bhaag.",
-       "marks": 5
+       "a": "Koshika, tissue, coelom, symmetry, bhaag."
       },
       {
        "q": "Machhli, mendhak, sarisrap, pakshi aur stanapayi me 5 farak likho.",
-       "a": "Shaans, tva, ank (eggs), hriday kaksh, tanap.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Shaans, tva, ank (eggs), hriday kaksh, tanap."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Animal Kingdom",
+       "passage": "Animal vargikaran ka aadhar: koshika ki sankhya, koshika-sthariya (tissue), shaariy (coelom), bhaag. Porifera (sponge) se lekar Chordata tak kram me vargikaran.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sanrachna (notochord, coelom), bhaurn (symmetry), janan-anga, aur vikas ka aadhaar lete ha",
+         "a": "Sanrachna (notochord, coelom), bhaurn (symmetry), janan-anga, aur vikas ka aadhaar lete hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Arthropoda ke liye kya diya gaya hai?",
+         "a": "keede, makkhi, jhinga"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kshetra ke 5 jaanwar likho aur unka sangh batao.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Arthropods/Annelida/Mollusca/Chordata ke udaharan - yaad rakho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Kainchua kis sangh me?",
-    "options": [
-     "Annelida",
-     "Mollusca",
-     "Arthropoda"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Starfish kis sangh me?",
-    "options": [
-     "Echinodermata",
-     "Mollusca",
-     "Annelida"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Sabse bada animal sangh?",
-    "options": [
-     "Arthropoda",
-     "Mollusca",
-     "Chordata"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Manushya kis varga me?",
-    "options": [
-     "Mammalia",
-     "Aves",
-     "Reptilia"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Sponge kis sangh me?",
-    "options": [
-     "Porifera",
-     "Coelenterata",
-     "Annelida"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Vertebrata ke 5 varga likho.",
-    "a": "Pisces, Amphibia, Reptilia, Aves, Mammalia."
-   },
-   {
-    "q": "Coelom kya hai?",
-    "a": "Shareer ke andar ki khokhli jagah."
-   },
-   {
-    "q": "Arthropoda ke 2 gun likho.",
-    "a": "Jude hue pair (jointed legs), kitin kavach."
-   }
-  ],
-  "long": [
-   {
-    "q": "Animal kingdom ke vargikaran ka aadhar 5 bindu me likho.",
-    "a": "Koshika, tissue, coelom, symmetry, bhaag."
-   },
-   {
-    "q": "Machhli, mendhak, sarisrap, pakshi aur stanapayi me 5 farak likho.",
-    "a": "Shaans, tva, ank (eggs), hriday kaksh, tanap."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Apne kshetra ke 5 jaanwar likho aur unka sangh batao.",
-    "a": "Vyavharik upay likho - 3-4 bindu."
-   }
-  ]
- }
+ ]
 }

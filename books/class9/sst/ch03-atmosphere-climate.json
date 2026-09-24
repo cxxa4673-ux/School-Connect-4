@@ -1,409 +1,331 @@
 {
- "book": {
-  "series": "School-Connect Books",
-  "classLabel": "Class 9",
-  "subject": "Social Science",
+  "book": {
+    "series": "School-Connect Books",
+    "classLabel": "Class 9",
+    "subject": "Social Science",
+    "chapterNo": 3,
+    "chapterTitle": "Atmosphere and Climate",
+    "level": "senior"
+  },
   "chapterNo": 3,
   "chapterTitle": "Atmosphere and Climate",
-  "level": "senior"
- },
- "chapterNo": 3,
- "chapterTitle": "Atmosphere and Climate",
- "blocks": [
-  {
-   "type": "lead",
-   "text": "Hawa ka kambal - mausam se jalvayu tak!"
-  },
-  {
-   "type": "p",
-   "text": "Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise CO2."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Hawa ka kambal - mausam se jalvayu tak! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"vayumandal\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Hawa ka kambal - mausam se jalvayu tak!",
-    "Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise CO2.",
-    "\"vayumandal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Paratein: troposphere (mausam), stratosphere (ozone), mesosphere, thermosphere."
-  },
-  {
-   "type": "p",
-   "text": "Mausam (weather) roz badalta hai; jalvayu (climate) lambhe samay ka average - 30 saal."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Paratein: troposphere (mausam), stratosphere (ozone), mesosphere, thermosphere. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Paratein: troposphere (mausam), stratosphere (ozone), mesosphere, thermosphere.",
-    "Mausam (weather) roz badalta hai; jalvayu (climate) lambhe samay ka average - 30 saal."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Taapman ko kaarak: akhshaansh (latitude), unchai, samundar ki doori, hawa ke bahav aur badal."
-  },
-  {
-   "type": "p",
-   "text": "Bharat ka jalvayu: monsoon (dakshin-pashchim se barish), garmi, sardi aur barish ki rituyein."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Taapman ko kaarak: akhshaansh (latitude), unchai, samundar ki doori, hawa ke bahav aur... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"jalvayu\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Taapman ko kaarak: akhshaansh (latitude), unchai, samundar ki doori, hawa ke bahav aur badal.",
-    "Bharat ka jalvayu: monsoon (dakshin-pashchim se barish), garmi, sardi aur barish ki rituyein.",
-    "\"jalvayu\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Monsoon ki anishchitta (variability) se sukha aur baadh aati hai."
-  },
-  {
-   "type": "p",
-   "text": "Jalvayu parivartan (climate change): greenhouse gas badhne se garmi, glacier pighalna, samundar ka sthar badhna."
-  },
-  {
-   "type": "p",
-   "text": "Bachav: urja bachat, praakritik kheti, ped lagana, renewable urja."
-  },
-  {
-   "type": "table",
-   "head": [
-    "Kaarak",
-    "Asar"
-   ],
-   "rows": [
-    [
-     "Akhshaansh",
-     "equator garam, dhruv thanda"
-    ],
-    [
-     "Unchai",
-     "upar thanda"
-    ],
-    [
-     "Samundar",
-     "paas me sam (moderate) jalvayu"
-    ],
-    [
-     "Hawa",
-     "monsoon ki disha"
-    ]
-   ],
-   "widths": [
-    150,
-    333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Vayumandal me kis gas ki matra sabse zyada?",
-    "Mausam aur jalvayu me farak likho.",
-    "Bharat me barish kaun laata hai?"
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "activity",
-   "title": "Weather diary",
-   "text": "Ek hafte tak roz taapman, badal aur barish likho. Table banao aur ant me dekho - kya pattern mila?"
-  },
-  {
-   "type": "keywords",
-   "title": "Naye shabd",
-   "items": [
-    "vayumandal",
-    "mausam",
-    "jalvayu",
-    "monsoon",
-    "climate change"
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Jalvayu hamare jeevan ka kambal hai - ise bachao."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: vayumandal, mausam, jalvayu, monsoon, climate change.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
-   "type": "exercise",
-   "title": "Abhyas (board pattern)",
-   "sections": [
+  "blocks": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
-     "items": [
-      {
-       "q": "Nitrogen kitna pratishat?",
-       "options": [
-        "78%",
-        "21%",
-        "50%"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Mausam roz badalta hai?",
-       "options": [
-        "haan",
-        "nahi",
-        "mahine me ek baar"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Ozone parat kahan?",
-       "options": [
-        "stratosphere",
-        "troposphere",
-        "core"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Monsoon kis disha se?",
-       "options": [
-        "dakshin-pashchim",
-        "uttar",
-        "purab"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Hawa ka kambal - mausam se jalvayu tak!\nKathan II: Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise...",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Paratein: troposphere (mausam), stratosphere (ozone), mesosphere, thermosphere\nKathan II: Unchai - paas me sam (moderate) jalvayu",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Unchai upar thanda hai)",
-       "marks": 1,
-       "kind": "stmt"
-      }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+      "type": "lead",
+      "text": "Hawa ka kambal - mausam se jalvayu tak!"
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
-     "items": [
-      {
-       "q": "Jalvayu ka matlab kya hai?",
-       "a": "Lambhe samay ka mausam ka average.",
-       "marks": 2
-      },
-      {
-       "q": "Greenhouse gas ke 2 naam likho.",
-       "a": "CO2 aur methane.",
-       "marks": 2
-      }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+      "type": "boardfocus",
+      "title": "Board ki nazar me ye adhyay",
+      "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+      "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+      "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+      "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+      "tag": "board-extra"
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Akhshaansh\" aur \"Unchai\" me do farak likho.",
-       "a": "Akhshaansh - equator garam, dhruv thanda; Unchai - upar thanda",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Hawa ka kambal - mausam se jalvayu tak!",
-       "a": "Hawa ka kambal - mausam se jalvayu tak!",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%,...",
-       "a": "Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise CO2",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Paratein: troposphere (mausam), stratosphere (ozone), mesosphere,...",
-       "a": "Paratein: troposphere (mausam), stratosphere (ozone), mesosphere, thermosphere",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
+      "type": "p",
+      "text": "Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise CO2."
     },
     {
-     "name": "D. Deergh uttar (5-5 mark)",
-     "items": [
-      {
-       "q": "Jalvayu parivartan ke 4 asar likho.",
-       "a": "Garmi, glacier pighalna, samudra sthar, fasal par asar.",
-       "marks": 5
-      },
-      {
-       "q": "Bharat ke monsoon ka mahatva likho (5 line).",
-       "a": "Kheti, paani, nadiyaan, arthavyavastha - sab monsoon par.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
-      }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
-    },
-    {
-     "name": "E. Case-based / source-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Hawa ka kambal - mausam se jalvayu tak! Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise CO2. Paratein: troposphere (mausam), stratosphere (ozone), mesosphere, thermosphere",
-       "sub": [
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Ruko aur socho",
+      "items": [
         {
-         "q": "Passage ke anusaar vayumandal ke baare me likha hai - do line me batao.",
-         "a": "Hawa ka kambal - mausam se jalvayu tak!",
-         "marks": 1
+          "q": "Khaali sthaan bharo: Taapman ko kaarak: ________ (latitude), unchai, samundar ki doori, hawa ke bahav aur badal.",
+          "a": "akhshaansh"
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise CO2",
-         "marks": 1
+          "q": "Table dekhkar batao: Akhshaansh ka asar kya hai?",
+          "a": "equator garam, dhruv thanda"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Paratein: troposphere (mausam), stratosphere (ozone), mesosphere, thermosphere",
-         "marks": 2
+          "q": "Sahi ya galat batao: Bachav: urja bachat, praakritik kheti, ped lagana, renewable urja.",
+          "a": "Sahi - ye baat paath me likhi hai."
         }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Paratein: troposphere (mausam), stratosphere (ozone), mesosphere, thermosphere."
+    },
+    {
+      "type": "p",
+      "text": "Mausam (weather) roz badalta hai; jalvayu (climate) lambhe samay ka average - 30 saal."
+    },
+    {
+      "type": "p",
+      "text": "Taapman ko kaarak: akhshaansh (latitude), unchai, samundar ki doori, hawa ke bahav aur badal."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Paath ke beech ke prashn",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: Bharat ka jalvayu: monsoon (________ se barish), garmi, sardi aur barish ki rituyein.",
+          "a": "dakshin-pashchim"
+        },
+        {
+          "q": "Sahi ya galat batao: Jalvayu parivartan (climate change): greenhouse gas badhne se garmi, glacier pighalna, samundar ka sthar badhna.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Bharat ka jalvayu: monsoon (dakshin-pashchim se barish), garmi, sardi aur barish ki rituyein."
+    },
+    {
+      "type": "p",
+      "text": "Monsoon ki anishchitta (variability) se sukha aur baadh aati hai."
+    },
+    {
+      "type": "p",
+      "text": "Jalvayu parivartan (climate change): greenhouse gas badhne se garmi, glacier pighalna, samundar ka sthar badhna."
+    },
+    {
+      "type": "p",
+      "text": "Bachav: urja bachat, praakritik kheti, ped lagana, renewable urja."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Kaarak",
+        "Asar"
+      ],
+      "rows": [
+        [
+          "Akhshaansh",
+          "equator garam, dhruv thanda"
+        ],
+        [
+          "Unchai",
+          "upar thanda"
+        ],
+        [
+          "Samundar",
+          "paas me sam (moderate) jalvayu"
+        ],
+        [
+          "Hawa",
+          "monsoon ki disha"
+        ]
+      ],
+      "widths": [
+        150,
+        333
+      ]
+    },
+    {
+      "type": "qbox",
+      "title": "Socho aur batao",
+      "items": [
+        "Vayumandal me kis gas ki matra sabse zyada?",
+        "Mausam aur jalvayu me farak likho.",
+        "Bharat me barish kaun laata hai?"
+      ]
+    },
+    {
+      "type": "box",
+      "kind": "activity",
+      "title": "Weather diary",
+      "text": "Ek hafte tak roz taapman, badal aur barish likho. Table banao aur ant me dekho - kya pattern mila?"
+    },
+    {
+      "type": "keywords",
+      "title": "Naye shabd",
+      "items": [
+        "vayumandal",
+        "mausam",
+        "jalvayu",
+        "monsoon",
+        "climate change"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Abhyas",
+      "sections": [
+        {
+          "name": "A. Bahuvikalpiya prashn (1 ank)",
+          "type": "mcq",
+          "items": [
+            {
+              "q": "Nitrogen kitna pratishat?",
+              "options": [
+                "78%",
+                "21%",
+                "50%"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Mausam roz badalta hai?",
+              "options": [
+                "haan",
+                "nahi",
+                "mahine me ek baar"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Ozone parat kahan?",
+              "options": [
+                "stratosphere",
+                "troposphere",
+                "core"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Monsoon kis disha se?",
+              "options": [
+                "dakshin-pashchim",
+                "uttar",
+                "purab"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "B. Abhikathan aur kaaran (1 ank)",
+          "type": "ar",
+          "items": [
+            {
+              "q": "Abhikathan (A): Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise CO2.\nKaaran (R): Bachav: urja bachat, praakritik kheti, ped lagana, renewable urja.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Mausam (weather) roz badalta hai; jalvayu (climate) lambhe samay ka average - 30 saal.\nKaaran (R): Monsoon ki anishchitta (variability) se sukha aur baadh aati hai.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Taapman ko kaarak: akhshaansh (latitude), unchai, samundar ki doori, hawa ke bahav aur badal.\nKaaran (R): Bharat ka jalvayu: monsoon (dakshin-pashchim se barish), garmi, sardi aur barish ki rituyein.",
+              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            }
+          ]
+        },
+        {
+          "name": "D. Laghu uttariya (2 ank)",
+          "type": "short",
+          "items": [
+            {
+              "q": "Jalvayu ka matlab kya hai?",
+              "a": "Lambhe samay ka mausam ka average."
+            }
+          ]
+        },
+        {
+          "name": "E. Sankhyatmak prashn (2-3 ank)",
+          "type": "num",
+          "items": [
+            {
+              "q": "Greenhouse gas ke 2 naam likho.",
+              "a": "CO2 aur methane."
+            }
+          ]
+        },
+        {
+          "name": "F. Deergh uttariya (5 ank)",
+          "type": "long",
+          "items": [
+            {
+              "q": "Jalvayu parivartan ke 4 asar likho.",
+              "a": "Garmi, glacier pighalna, samudra sthar, fasal par asar."
+            },
+            {
+              "q": "Bharat ke monsoon ka mahatva likho (5 line).",
+              "a": "Kheti, paani, nadiyaan, arthavyavastha - sab monsoon par."
+            }
+          ]
+        },
+        {
+          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+          "type": "case",
+          "items": [
+            {
+              "q": "Aadhaar paath: Atmosphere and Climate",
+              "passage": "Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise CO2. Mausam (weather) roz badalta hai; jalvayu (climate) lambhe samay ka average - 30 saal.",
+              "parts": [
+                {
+                  "q": "Passage me aaye \"vayumandal\" shabd ka arth apne shabdon me likho.",
+                  "a": "Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise CO2."
+                },
+                {
+                  "q": "Passage / paath ke aadhaar par ek line me likho: Bachav: urja bachat, praakritik kheti, ped lagana, renewable urja.",
+                  "a": "Bachav: urja bachat, praakritik kheti, ped lagana, renewable urja."
+                },
+                {
+                  "q": "Table ke aadhaar par batao: Akhshaansh ke liye kya diya gaya hai?",
+                  "a": "equator garam, dhruv thanda"
+                },
+                {
+                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
+                }
+              ],
+              "type": "case"
+            }
+          ]
+        },
+        {
+          "name": "H. Naksha kaam",
+          "type": "mapwork",
+          "items": [
+            {
+              "q": "Naksha kaam (Bharat): (i) duniya ka sabse zyada baarish wala sthaan (Bharat me); (ii) Rajasthan ka mausam (kis prakar ka); (iii) Kark rekha (Tropic of Cancer) Bharat ke kin-pin raajyon se guzarti hai - naam likho.",
+              "a": "(i) Mawsynram / Cherrapunji, Meghalaya (ii) Marusthali (arid) (iii) Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura, Mizoram (aath raajya)",
+              "marks": 3,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam (Bharat): (i) paschimi vayu (south-west monsoon) sabse pehle kis raajya me pahunchti hai; (ii) Tamil Nadu me sardiyon me barish ka kaaran kshetra (Coromandel coast); (iii) wo raajya jahan sabse kam barish hoti hai.",
+              "a": "(i) Kerala (ii) Tamil Nadu ka Coromandel tat (north-east monsoon) (iii) Rajasthan (Thar kshetra) / Ladakh",
+              "marks": 3,
+              "kind": "mapwork"
+            }
+          ],
+          "marks_each": 3,
+          "tag": "mapwork",
+          "total": 6
+        }
+      ],
+      "tag": "board-enriched"
+    },
+    {
+      "type": "box",
+      "kind": "remember",
+      "title": "Yaad rakho",
+      "text": "Jalvayu hamare jeevan ka kambal hai - ise bachao."
     }
-   ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
-  }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Nitrogen kitna pratishat?",
-    "options": [
-     "78%",
-     "21%",
-     "50%"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Mausam roz badalta hai?",
-    "options": [
-     "haan",
-     "nahi",
-     "mahine me ek baar"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Ozone parat kahan?",
-    "options": [
-     "stratosphere",
-     "troposphere",
-     "core"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Monsoon kis disha se?",
-    "options": [
-     "dakshin-pashchim",
-     "uttar",
-     "purab"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Jalvayu ka matlab kya hai?",
-    "a": "Lambhe samay ka mausam ka average."
-   },
-   {
-    "q": "Greenhouse gas ke 2 naam likho.",
-    "a": "CO2 aur methane."
-   }
-  ],
-  "long": [
-   {
-    "q": "Jalvayu parivartan ke 4 asar likho.",
-    "a": "Garmi, glacier pighalna, samudra sthar, fasal par asar."
-   },
-   {
-    "q": "Bharat ke monsoon ka mahatva likho (5 line).",
-    "a": "Kheti, paani, nadiyaan, arthavyavastha - sab monsoon par."
-   }
-  ],
-  "hots": []
- }
+  ]
 }

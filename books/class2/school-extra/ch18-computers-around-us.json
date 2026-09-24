@@ -19,22 +19,6 @@
    "text": "Computer ghar, school, bank aur dukaan me hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.1",
-   "items": [
-    "Computers Around Us (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"computer\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Computers Around Us (Computer) - padho, samjho, karo.",
-    "Computer ghar, school, bank aur dukaan me hai.",
-    "\"computer\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "ATM machine bhi computer hai."
   },
@@ -43,40 +27,12 @@
    "text": "Mobile phone chhota computer hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.2",
-   "items": [
-    "Mobile phone chhota computer hai. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Mobile phone chhota computer hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Computer se kaam tez aur sahi hota hai."
   },
   {
    "type": "p",
    "text": "Computer ko savdhani se istemal karo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.3",
-   "items": [
-    "Computer se kaam tez aur sahi hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mobile\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Computer se kaam tez aur sahi hota hai.",
-    "Computer ko savdhani se istemal karo.",
-    "\"mobile\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -161,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Computers Around Us ke bare me ek line likho.",
@@ -174,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Computers Around Us par 5 line likho - kya, kaise aur kyun.",
@@ -187,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

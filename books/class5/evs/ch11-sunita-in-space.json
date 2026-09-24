@@ -11,6 +11,22 @@
  "chapterTitle": "Sunita in Space",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sunita Williams ek ________ astronaut hain.",
+     "a": "bharatiya-americani"
+    },
+    {
+     "q": "Sahi ya galat batao: Wahan se sheher nahi, sirf badal, samundar aur pahad dikhte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Sunita Williams ne space me 195 din bite - aur wahan paani gola ban jaata hai!"
   },
@@ -21,18 +37,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sunita Williams ne space me 195 din bite - aur wahan paani gola ban jaata hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"space\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Unhone ________ Space Station (ISS) par kaam kiya.",
+     "a": "International"
+    },
+    {
+     "q": "Sahi ya galat batao: Space station se dharti neeli aur sundar dikhti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sunita Williams ne space me 195 din bite - aur wahan paani gola ban jaata hai!",
-    "Sunita Williams ek bharatiya-americani astronaut hain.",
-    "\"space\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Space station se dharti neeli aur sundar dikhti hai. Wahan se sheher nahi, sirf badal, samundar aur pahad dikhte hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Space me wazan nahi hota - sab kuch tairta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Space me wazan nahi hota - sab kuch tairta hai.",
-    "Paani gola ban kar hawa me latakta hai."
-   ]
   },
   {
    "type": "p",
@@ -67,20 +69,6 @@
     "Sunita space me kitne din rahi?",
     "Space me paani kaisa dikhta hai?",
     "Dharti wahan se kaisi dikhti hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Sunita ne bachchon ko kaha: \"Padho, mehnat karo, aur bade sapne dekho.\" - ise apne shabdon me samjhao.",
-    "\"gravity\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sunita ne bachchon ko kaha: \"Padho, mehnat karo, aur bade sapne dekho.\"",
-    "\"gravity\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -138,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sunita ne bachchon ko kya salah di?",
@@ -151,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar tum space jaao to apne saath 4 cheezein kya le jaoge? Kyun?",

@@ -15,24 +15,37 @@
    "text": "Carbon - jeevan ka tatva, chaar bond ka jaadu."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 1 - Chemical Substances: 25 marks ka bhaag",
+   "marks": "Carbon ke yogik se 1 MCQ/AR + ek 3-ank ka sawaal + case study ka hissa",
+   "asked": "Catenation, homologous series, functional group, isomer, soaps aur detergents, ethanol aur ethanoic acid ke gun",
+   "tip": "Functional group ka table yaad kar lo - exam me sawaal isi ke aas-paas ghoomta hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4 single, 2 double, 1 triple ya 1 double + 2 single."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Carbon - jeevan ka tatva, chaar bond ka jaadu. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sanyojak bandh\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Carbon ki valence 4 hoti hai - isliye wo 4 bond ________ hai: 4 single, 2 double, 1 triple ya 1 double + 2 single.",
+     "a": "banaata"
+    },
+    {
+     "q": "samrupiy shreni kya hai? Apne shabdon me likho.",
+     "a": "Hydrocarbon: alkane (CnH2n+2), alkene (CnH2n), alkyne (CnH2n-2); samrupiy shreni (homologous series) me -CH2- ka antar hota hai."
+    },
+    {
+     "q": "Table dekhkar batao: Methane ka formula kya hai?",
+     "a": "CH4"
+    }
    ],
-   "answers": [
-    "Carbon - jeevan ka tatva, chaar bond ka jaadu.",
-    "Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4 single, 2 double, 1 triple ya 1 double + 2 single.",
-    "\"sanyojak bandh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +56,28 @@
    "text": "Sanyojakta (covalent bond) me electrons share hote hain - gala aur kvaathankan kam hone ke karan sanyojak yogik kamre ke taapman par gas/dravia ya narm thos hote hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Catenation: carbon apne hi parmaanu se lambi shreni (chain) aur chakra (ring) bana sakta... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Catenation: carbon apne hi parmaanu se lambi shreni (chain) aur chakra (ring) bana sakta hai.",
-    "Sanyojakta (covalent bond) me electrons share hote hain - gala aur kvaathankan kam hone ke karan sanyojak yogik kamre ke taapman par gas/dravia ya narm thos hote hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Hydrocarbon: alkane (CnH2n+2), alkene (CnH2n), alkyne (CnH2n-2); samrupiy shreni (homologous series) me -CH2- ka antar hota hai."
   },
   {
-   "type": "p",
-   "text": "Functional group: alcohol (-OH), aldehyde (-CHO), ketone (-CO-), carboxylic acid (-COOH), halo (-Cl, -Br)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Hydrocarbon: alkane (CnH2n+2), alkene (CnH2n), alkyne (CnH2n-2); samrupiy shreni... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"samrupiy shreni\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________: carbon apne hi parmaanu se lambi shreni (chain) aur chakra (ring) bana sakta hai.",
+     "a": "Catenation"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabun aur abhishkavak (detergent): sabun hard paani me jhaag kam deta hai; detergent ke saath jhaag zyada.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hydrocarbon: alkane (CnH2n+2), alkene (CnH2n), alkyne (CnH2n-2); samrupiy shreni (homologous series) me -CH2- ka antar hota hai.",
-    "Functional group: alcohol (-OH), aldehyde (-CHO), ketone (-CO-), carboxylic acid (-COOH), halo (-Cl, -Br).",
-    "\"samrupiy shreni\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Functional group: alcohol (-OH), aldehyde (-CHO), ketone (-CO-), carboxylic acid (-COOH), halo (-Cl, -Br)."
   },
   {
    "type": "p",
@@ -159,29 +158,111 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: functional group aur naamkaran - dono ka practice zaroori hai."
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Saturated aur unsaturated hydrocarbon me gaddi - saturated me sirf single bond (alkane), unsaturated me double/triple (alkene/alkyne).",
+    "Homologous series me sirf \"CH2 ka farak\" likhna; saath me \"same functional group aur samanya sutra\" likhna zaroori hai.",
+    "Ethanoic acid aur ethanol ke nirmaan ke samikaran aage-peeche likh dena.",
+    "Sabun aur detergent ka antar: sabun hard paani me jhaag nahi deta, detergent deta hai - yahi ek line sabse zyada poochhi jaati hai.",
+    "Micelle ka diagram banate waqt tail (hydrophobic) aur head (hydrophilic) ulta likh dena."
+   ],
+   "tag": "board-extra"
   },
   {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
    "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: sanyojak bandh, catenation, samrupiy shreni, functional group, sabun.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
+    "Alkane CnH2n+2: CH4, C2H6, C3H8  |  Alkene CnH2n: C2H4  |  Alkyne CnH2n-2: C2H2",
+    "Ethanol banana: C2H5OH (fermentation se glucose)",
+    "Ethanol ka oxidation: C2H5OH + O2 -> CH3COOH + H2O",
+    "Esterification: CH3COOH + C2H5OH + acid -> CH3COOC2H5 + H2O",
+    "Saponification: ester + NaOH -> alcohol + sodium salt (sabun)",
+    "CH3COOH + NaHCO3 -> CH3COONa + H2O + CO2",
+    "Sabun: sodium stearate (C17H35COONa)"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Carbon",
+     "tetravalent - 4 bond, catenation se lambi shrankhla"
+    ],
+    [
+     "Saturated",
+     "sirf single bond, alkane, kam kriyashil (butane)"
+    ],
+    [
+     "Unsaturated",
+     "double/triple bond, alkene/alkyne, jalti hai (bromine paani ka rang ud jaata hai)"
+    ],
+    [
+     "Homologous series",
+     "same functional group, CH2 ka farak, gunon me kram badlav"
+    ],
+    [
+     "Functional group",
+     "alcohol -OH, aldehyde -CHO, ketone -CO-, acid -COOH, halo -Cl/Br"
+    ],
+    [
+     "Isomer",
+     "same sutra, alag sanrachna (butane ke 2, pentane ke 3)"
+    ],
+    [
+     "Ethanol",
+     "C2H5OH - nasha, fuel, dawai me; 21+ ki umar se pehle nahi"
+    ],
+    [
+     "Ethanoic acid",
+     "CH3COOH - sirka (5-8%), neela litmus laal, esterification"
+    ],
+    [
+     "Sabun",
+     "tel/ghrit + NaOH; hard paani me kam jhaag"
+    ],
+    [
+     "Detergent",
+     "sulphonic acid ke sodium salt; hard paani me bhi jhaag deta hai"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Homologous series ke do gun likho. (b) CH4 se agla sadasya likho.",
+     "a": "(a) Same functional group, lagataar sadasyaon me CH2 (14 u) ka farak, gunon me kram-baddh badlav. (b) C2H6 (ethane).",
+     "marks": 2
+    },
+    {
+     "q": "Ethanol ko garam kupric oxide (CuO) ke upar se guzara jaata hai - kya banta hai? Samikaran likho aur abhikriya ka naam batao.",
+     "a": "Ethanal (aldehyde) + Cu + H2O: CH3CH2OH + CuO -> CH3CHO + Cu + H2O (oxidation).",
+     "marks": 3
+    },
+    {
+     "q": "Sabun aur detergent me 3 antar likho.",
+     "a": "Sabun: fatty acid ka sodium salt, hard paani me jhaag kam, biodegradable zyada. Detergent: sodium salt of sulphonic acid, hard paani me achha jhaag, biodegradable kam.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Carbon ki valence?",
@@ -190,8 +271,7 @@
         "2",
         "3"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Alkane ka general formula?",
@@ -200,8 +280,7 @@
         "CnH2n",
         "CnH2n-2"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "-COOH kis liye?",
@@ -210,8 +289,7 @@
         "alcohol",
         "aldehyde"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Sabun hard paani me jhaag kyun kam deta hai?",
@@ -220,8 +298,7 @@
         "paani garam",
         "sabun kam"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Ethanoic acid ka pH?",
@@ -230,228 +307,149 @@
         "7",
         "7 se zyada"
        ],
-       "answer": 0,
-       "marks": 1
-      },
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
       {
-       "q": "Abhikathan (A): Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4 single, 2 double, 1 triple...\nKaaran (R): Catenation: carbon apne hi parmaanu se lambi shreni (chain) aur chakra (ring) bana sakta...",
+       "q": "Abhikathan (A): Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4 single, 2 double, 1 triple ya 1 double + 2 single.\nKaaran (R): Sabun aur abhishkavak (detergent): sabun hard paani me jhaag kam deta hai; detergent ke saath jhaag zyada.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
-        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
-        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
-       "answer": 0,
-       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
-       "marks": 1,
-       "kind": "ar"
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Catenation: carbon apne hi parmaanu se lambi shreni (chain) aur chakra (ring) bana sakta hai.\nKaaran (R): Ethanol aur ethanoic acid ke upyog: sanitiser, sharaab, sirka; ester banna - gandh wale padarth (perfume).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Hydrocarbon: alkane (CnH2n+2), alkene (CnH2n), alkyne (CnH2n-2); samrupiy shreni (homologous series) me -CH2- ka antar hota hai.\nKaaran (R): Functional group: alcohol (-OH), aldehyde (-CHO), ketone (-CO-), carboxylic acid (-COOH), halo (-Cl, -Br).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ethene ka formula likho.",
-       "a": "C2H4.",
-       "marks": 2
+       "a": "C2H4."
       },
       {
        "q": "Ester kya hai aur kisi upyog likho.",
-       "a": "Ethanol + acid se banta hai; perfume/essence me use.",
-       "marks": 2
+       "a": "Ethanol + acid se banta hai; perfume/essence me use."
       },
       {
        "q": "Sabun kaise banate hain (ek line)?",
-       "a": "Tel/ghee + NaOH se - saponification.",
-       "marks": 2
-      },
-      {
-       "q": "Carbon ke allotrope ke 3 naam likho.",
-       "a": "Diamond, graphite, fullerene.",
-       "marks": 2
+       "a": "Tel/ghee + NaOH se - saponification."
       }
-     ],
-     "marks_each": 2,
-     "total": 8,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "\"Methane\" aur \"Ethene\" me do farak likho.",
-       "a": "Methane - CH4; Ethene - C2H4",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4...",
-       "a": "Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4 single, 2 double, 1 triple ya 1 double + 2 single",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Sanyojakta (covalent bond) me electrons share hote hain - gala aur...",
-       "a": "Sanyojakta (covalent bond) me electrons share hote hain - gala aur kvaathankan kam hone ke karan sanyojak yogik kamre ke taapman par gas/dravia ya narm thos hote hain",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Naamkaran: prefix + root + suffix (jaise propan-1-ol, ethanoic acid,...",
-       "a": "Naamkaran: prefix + root + suffix (jaise propan-1-ol, ethanoic acid, chloroethane)",
-       "marks": 3
+       "q": "Carbon ke allotrope ke 3 naam likho.",
+       "a": "Diamond, graphite, fullerene."
       }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
+     ]
     },
     {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Ethanol ke 4 upyog aur 2 harm likho.",
-       "a": "Upyog: sanitiser, fuel, medicine, sharaab. Harm: nasha, sharir par asar.",
-       "marks": 5
+       "a": "Upyog: sanitiser, fuel, medicine, sharaab. Harm: nasha, sharir par asar."
       },
       {
        "q": "Sanyojak aur aaynik yogik me 4 farak likho.",
-       "a": "Covalent: shared electrons, low melting point, non-conducting, gases/liquids. Ionic: transfer, high MP, conducting in molten.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Covalent: shared electrons, low melting point, non-conducting, gases/liquids. Ionic: transfer, high MP, conducting in molten."
+      },
+      {
+       "q": "Samrupiy shreni ke 3 gun likho aur ek udaharan do.",
+       "a": "Same functional group, -CH2- ka antar, gradual physical properties badalti hain - e.g. CH4, C2H6, C3H8."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Carbon - jeevan ka tatva, chaar bond ka jaadu Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4 single, 2 double, 1 triple ya 1 double + 2 single. Catenation: carbon apne hi parmaanu se lambi shreni (chain) aur chakra (ring) bana sakta hai",
-       "sub": [
+       "q": "Aadhaar paath: Carbon and its Compounds",
+       "passage": "Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4 single, 2 double, 1 triple ya 1 double + 2 single. Catenation: carbon apne hi parmaanu se lambi shreni (chain) aur chakra (ring) bana sakta hai.",
+       "parts": [
         {
-         "q": "Passage ke anusaar sanyojak bandh ke baare me likha hai - do line me batao.",
-         "a": "Carbon - jeevan ka tatva, chaar bond ka jaadu",
-         "marks": 1
+         "q": "Passage me aaye \"catenation\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4 single, 2 double, 1 triple ya 1 double + 2 single."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4 single, 2 double, 1 triple ya 1 double + 2 single",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sabun aur abhishkavak (detergent): sabun hard paani me jhaag kam deta hai; detergent ke sa",
+         "a": "Sabun aur abhishkavak (detergent): sabun hard paani me jhaag kam deta hai; detergent ke saath jhaag zyada."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Catenation: carbon apne hi parmaanu se lambi shreni (chain) aur chakra (ring) bana sakta hai",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Methane ke liye kya diya gaya hai?",
+         "a": "CH4"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek yogik ka formula C2H6O hai. Do sambhavit sanrachna likho aur naam batao.",
+       "a": "CH3-CH2-OH (ethanol) aur CH3-O-CH3 (dimethyl ether)."
+      },
+      {
+       "q": "Pathar me note likha tha: \"Soap se haath saaf karo, sanitiser se bhi.\" Kaise kaam karte hain - 5 line likho.",
+       "a": "Sabun gandagi ko paani me ghulane me madad karta hai; sanitiser (alcohol) keeda maarta hai."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 40,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: functional group aur naamkaran - dono ka practice zaroori hai."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Carbon ki valence?",
-    "options": [
-     "4",
-     "2",
-     "3"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Alkane ka general formula?",
-    "options": [
-     "CnH2n+2",
-     "CnH2n",
-     "CnH2n-2"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "-COOH kis liye?",
-    "options": [
-     "carboxylic acid",
-     "alcohol",
-     "aldehyde"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Sabun hard paani me jhaag kyun kam deta hai?",
-    "options": [
-     "Ca/Mg ke saath avashit (scum)",
-     "paani garam",
-     "sabun kam"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Ethanoic acid ka pH?",
-    "options": [
-     "7 se kam",
-     "7",
-     "7 se zyada"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Ethene ka formula likho.",
-    "a": "C2H4."
-   },
-   {
-    "q": "Ester kya hai aur kisi upyog likho.",
-    "a": "Ethanol + acid se banta hai; perfume/essence me use."
-   },
-   {
-    "q": "Sabun kaise banate hain (ek line)?",
-    "a": "Tel/ghee + NaOH se - saponification."
-   },
-   {
-    "q": "Carbon ke allotrope ke 3 naam likho.",
-    "a": "Diamond, graphite, fullerene."
-   }
-  ],
-  "long": [
-   {
-    "q": "Ethanol ke 4 upyog aur 2 harm likho.",
-    "a": "Upyog: sanitiser, fuel, medicine, sharaab. Harm: nasha, sharir par asar."
-   },
-   {
-    "q": "Sanyojak aur aaynik yogik me 4 farak likho.",
-    "a": "Covalent: shared electrons, low melting point, non-conducting, gases/liquids. Ionic: transfer, high MP, conducting in molten."
-   },
-   {
-    "q": "Samrupiy shreni ke 3 gun likho aur ek udaharan do.",
-    "a": "Same functional group, -CH2- ka antar, gradual physical properties badalti hain - e.g. CH4, C2H6, C3H8."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek yogik ka formula C2H6O hai. Do sambhavit sanrachna likho aur naam batao.",
-    "a": "CH3-CH2-OH (ethanol) aur CH3-O-CH3 (dimethyl ether)."
-   },
-   {
-    "q": "Pathar me note likha tha: \"Soap se haath saaf karo, sanitiser se bhi.\" Kaise kaam karte hain - 5 line likho.",
-    "a": "Sabun gandagi ko paani me ghulane me madad karta hai; sanitiser (alcohol) keeda maarta hai."
-   }
-  ]
- }
+ ]
 }

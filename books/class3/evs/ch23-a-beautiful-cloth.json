@@ -19,22 +19,6 @@
    "text": "Kapde rui, resham (silk), oon (wool) ya kachha tel (nylon) se bante hain. Pehle dhaga banta hai, phir bunakar (weaver) use bun kar kapda banata hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 23.1",
-   "items": [
-    "Rui se dhaga, dhage se kapda, phir rang! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kapda (cloth)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rui se dhaga, dhage se kapda, phir rang!",
-    "Kapde rui, resham (silk), oon (wool) ya kachha tel (nylon) se bante hain.",
-    "\"kapda (cloth)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "bullets",
    "items": [
     "Rui se dhaga - kaat-kaat kar.",
@@ -50,18 +34,6 @@
     "Kapda kis se banta hai?",
     "Bunkar kya karta hai?",
     "Tumhare kapde kaun banata hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 23.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Rui se dhaga - kaat-kaat kar.."
-   ],
-   "answers": [
-    "Rui se dhaga - kaat-kaat kar."
    ]
   },
   {
@@ -119,6 +91,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do kapdon ke naam likho jo oon se bante hain.",
@@ -132,6 +105,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kapde banne ka safar 4 kadam me likho.",
@@ -139,22 +113,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 23.3",
-   "items": [
-    "Kapde ki peeli pattiyan kat kar ek chhoti chatai bun kar banao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bunkar (weaver)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kapde ki peeli pattiyan kat kar ek chhoti chatai bun kar banao.",
-    "Dekho dhaga kaise kapda banta hai.",
-    "\"bunkar (weaver)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

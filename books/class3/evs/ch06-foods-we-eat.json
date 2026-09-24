@@ -19,22 +19,6 @@
    "text": "Bharat me har rajya ka khaana alag hai. Khaana hamare shareer ko urja (energy) deta hai, bada karta hai aur bimari se bachata hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Kisi ke ghar me idli, kisi ke ghar me roti, kisi ke ghar me chawal - sab ka khaana alag! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"khaana (food)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kisi ke ghar me idli, kisi ke ghar me roti, kisi ke ghar me chawal - sab ka khaana alag!",
-    "Bharat me har rajya ka khaana alag hai.",
-    "\"khaana (food)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Khaane ka prakaar",
@@ -81,18 +65,6 @@
     "Tumhara favourite khaana kya hai?",
     "Khaana kyun zaroori hai?",
     "Kaun sa khaana taakat deta hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "\"Dal (pulses)\" kya hota hai?"
-   ],
-   "answers": [
-    "moong, chana"
    ]
   },
   {
@@ -151,6 +123,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do anaj ke naam likho.",
@@ -164,6 +137,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne rajya ka ek mashhoor khaana likho aur batao wo kaise banta hai.",
@@ -171,22 +145,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Ek din ka khaana likho - subah, dopahar, shaam, raat. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dal\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek din ka khaana likho - subah, dopahar, shaam, raat.",
-    "Phir dekho kitne tarah ka khaana khaya (anaj, dal, sabzi, doodh, phal).",
-    "\"dal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

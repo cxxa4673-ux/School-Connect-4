@@ -289,6 +289,7 @@ EN_HI.update({
 # 2. tokens that stay in Latin even in a Hindi book (acronyms, brands)
 # ---------------------------------------------------------------------------
 EN_KEEP = {
+    'cbse', 'ncert', 'icse', 'sqp', 'hots', 'mcq', 'a-r',
     'cpu', 'gpu', 'ram', 'rom', 'usb', 'pdf', 'html', 'css', 'url', 'http', 'https',
     'www', 'os', 'pc', 'tv', 'ac', 'dc', 'cctv', 'atm', 'sms', 'gps', 'otp', 'qr',
     'wifi', 'wi-fi', 'lan', 'wan', 'sql', 'dbms', 'ms', 'ai', 'it', 'ict', 'gk',

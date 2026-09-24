@@ -19,22 +19,6 @@
    "text": "Jaanvar ke aakaar ko simple circles me todo."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
-   "items": [
-    "Draw an Animal (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"jaanvar\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Draw an Animal (Drawing) - padho, samjho, karo.",
-    "Jaanvar ke aakaar ko simple circles me todo.",
-    "\"jaanvar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Billi - gola sir, gola dhad, do kaan."
   },
@@ -43,42 +27,12 @@
    "text": "Kutta - lamba dhad, chaar pair, puchh."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Billi - gola sir, gola dhad, do kaan. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Billi - gola sir, gola dhad, do kaan.",
-    "Kutta - lamba dhad, chaar pair, puchh."
-   ]
-  },
-  {
    "type": "p",
    "text": "Pankh wale jaanvar me chonch aur pankh jodo."
   },
   {
    "type": "p",
    "text": "Aankh aur naak aant me banao - jaan aa jayegi."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Pankh wale jaanvar me chonch aur pankh jodo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"pair\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Pankh wale jaanvar me chonch aur pankh jodo.",
-    "Aankh aur naak aant me banao - jaan aa jayegi.",
-    "\"pair\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Draw an Animal ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Draw an Animal par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

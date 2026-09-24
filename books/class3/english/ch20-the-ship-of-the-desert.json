@@ -21,18 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Wo hai oont - jo bina paani door tak chalta hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"camel (oont)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: It can walk on hot sand for many days ________ water.",
+     "a": "without"
+    },
+    {
+     "q": "Table dekhkar batao: hump ka work kya hai?",
+     "a": "fat store - energy"
+    },
+    {
+     "q": "Sahi ya galat batao: The camel is slow but it is very strong and patient.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Wo hai oont - jo bina paani door tak chalta hai!",
-    "A camel is called the ship of the desert.",
-    "\"camel (oont)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +47,28 @@
    "text": "It stores fat in its hump - not water. From the fat, it gets energy."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.2",
-   "items": [
-    "It can walk on hot sand for many days without water. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "It can walk on hot sand for many days without water.",
-    "It stores fat in its hump - not water."
-   ]
-  },
-  {
    "type": "p",
    "text": "Its long eyelashes keep the sand out of its eyes."
   },
   {
-   "type": "p",
-   "text": "Its wide feet do not sink in the sand."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Its long eyelashes keep the sand out of its eyes. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"hump\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: It ________ fat in its hump - not water.",
+     "a": "stores"
+    },
+    {
+     "q": "Sahi ya galat batao: A camel can drink 100 litres of water in ten minutes!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Its long eyelashes keep the sand out of its eyes.",
-    "Its wide feet do not sink in the sand.",
-    "\"hump\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Its wide feet do not sink in the sand."
   },
   {
    "type": "p",
@@ -190,6 +180,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "How do a camel’s eyelashes help?",
@@ -203,6 +194,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write four lines about a camel - what it looks like and what it can do.",

@@ -15,46 +15,48 @@
    "text": "Ko aruk? (Ayurveda) - shabd-arth, subhashit aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Ko aruk?\" - kaun bimari se mukta hai? (Ayurveda ka prashn)"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "(Ayurveda) - shabd-arth, subhashit aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aruk\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ me pathya (hita wala aahar) ka mahatva.",
+     "a": "Ayurveda"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: swasthya, dincharya aur Ayurveda.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "(Ayurveda) - shabd-arth, subhashit aur abhyas.",
-    "\"Ko aruk?\" - kaun bimari se mukta hai?",
-    "\"aruk\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Ko aruk?\" - kaun bimari se mukta hai? (Ayurveda ka prashn)"
   },
   {
    "type": "p",
    "text": "Swasthya ke liye santulit aahar aur dincharya."
   },
   {
-   "type": "p",
-   "text": "Ayurveda me pathya (hita wala aahar) ka mahatva."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Swasthya ke liye santulit aahar aur dincharya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Shabd - ________ (rog-mukt), aushadham (dawa), pathyam (hita).",
+     "a": "aruk"
+    },
+    {
+     "q": "Sahi ya galat batao: Swasthya ke liye santulit aahar aur dincharya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Swasthya ke liye santulit aahar aur dincharya.",
-    "Ayurveda me pathya (hita wala aahar) ka mahatva."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ayurveda me pathya (hita wala aahar) ka mahatva."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Swasthya hi sabse bada dhan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Shabd - aruk (rog-mukt), aushadham (dawa), pathyam (hita). - ise apne shabdon me samjhao.",
-    "\"pathyam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shabd - aruk (rog-mukt), aushadham (dawa), pathyam (hita).",
-    "\"pathyam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -166,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -179,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6 line me likho.",
@@ -192,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

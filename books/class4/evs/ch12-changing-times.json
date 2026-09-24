@@ -11,28 +11,44 @@
  "chapterTitle": "Changing Times",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pehle chakki se aata peesta tha, ab ________ se.",
+     "a": "machine"
+    },
+    {
+     "q": "Table dekhkar batao: Aata peesna ka pehle kya hai?",
+     "a": "chakki"
+    },
+    {
+     "q": "Sahi ya galat batao: Pehle khat likhkar sandesh bhejte the, ab phone se.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Pehle log kya karte the aur ab kya karte hain - samay badla!"
   },
   {
-   "type": "p",
-   "text": "Pehle chakki se aata peesta tha, ab machine se. Pehle khana chulhe par banta tha, ab gas par."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Pehle log kya karte the aur ab kya karte hain - samay badla! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"badlav (change)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Pehle khana ________ par banta tha, ab gas par.",
+     "a": "chulhe"
+    }
    ],
-   "answers": [
-    "Pehle log kya karte the aur ab kya karte hain - samay badla!",
-    "Pehle chakki se aata peesta tha, ab machine se.",
-    "\"badlav (change)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pehle chakki se aata peesta tha, ab machine se. Pehle khana chulhe par banta tha, ab gas par."
   },
   {
    "type": "p",
@@ -75,22 +91,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Pehle khat likhkar sandesh bhejte the, ab phone se. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"Khana pakana\" kya hota hai?"
-   ],
-   "answers": [
-    "Pehle khat likhkar sandesh bhejte the, ab phone se.",
-    "Kuch badlav achhe hain, kuch se kachra badha.",
-    "chulha"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Tumhare ghar me pehle kya hota tha - bade se poochho.",
@@ -103,20 +103,6 @@
    "kind": "activity",
    "title": "Pehle vs ab",
    "text": "Bade se poochho ki unke zamane me school kaise jaate the. 5 farak likho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Bade se poochho ki unke zamane me school kaise jaate the. - ise apne shabdon me samjhao.",
-    "\"naya (new)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bade se poochho ki unke zamane me school kaise jaate the.",
-    "\"naya (new)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -167,6 +153,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein likho jo ab badal gayi hain.",
@@ -180,6 +167,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Tumhare dada-dadi ke zamane aur ab ke 4 farak likho.",

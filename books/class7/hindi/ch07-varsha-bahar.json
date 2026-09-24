@@ -15,44 +15,48 @@
    "text": "Varsha-Bahar (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Varsha ke aane par prakriti ka utsav."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Varsha-Bahar (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"varsha\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Varsha ke aane par ________ ka utsav.",
+     "a": "prakriti"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: ritu varnan aur prakriti prem.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Varsha-Bahar (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
-    "Varsha ke aane par prakriti ka utsav.",
-    "\"varsha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Varsha ke aane par prakriti ka utsav."
   },
   {
    "type": "p",
    "text": "Bahar aur hariyali ka varnan."
   },
   {
-   "type": "p",
-   "text": "Mor ka nritya aur papiha ka swar."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Mor ka nritya aur papiha ka swar. - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Mor ka ________ aur papiha ka swar.",
+     "a": "nritya"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavi ke chitr aur upma (simile) ka prayog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Mor ka nritya aur papiha ka swar."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Mor ka nritya aur papiha ka swar."
   },
   {
    "type": "p",
@@ -61,22 +65,6 @@
   {
    "type": "p",
    "text": "Kavi ke chitr aur upma (simile) ka prayog."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Barish ke baad ki surabhi (fragrance). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mor\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Barish ke baad ki surabhi (fragrance).",
-    "Kavi ke chitr aur upma (simile) ka prayog.",
-    "\"mor\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -162,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Upma ka matlab likho.",
@@ -175,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 6 line me likho.",
@@ -188,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek ritu par 4 line ki kavita likho.",

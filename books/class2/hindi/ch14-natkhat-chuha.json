@@ -15,10 +15,6 @@
    "text": "Natkhat Chuha (Kahani) - kahani | padho, samjho aur maza karo."
   },
   {
-   "type": "p",
-   "text": "Natkhat (naughty) chuhe ki shararat."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/an-lion-mouse.jpg",
    "caption": "Sher aur chhota chuha - dono achhe dost ban gaye.",
@@ -27,40 +23,46 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Natkhat Chuha (Kahani) - kahani | padho, samjho aur maza karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chuha\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Chuha khaana kha jaata hai - billi ko ________ deta hai.",
+     "a": "chakma"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: buddhi, shararat aur hasya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Natkhat Chuha (Kahani) - kahani | padho, samjho aur maza karo.",
-    "Natkhat (naughty) chuhe ki shararat.",
-    "\"chuha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Natkhat (naughty) chuhe ki shararat."
   },
   {
    "type": "p",
    "text": "Chuha khaana kha jaata hai - billi ko chakma deta hai."
   },
   {
-   "type": "p",
-   "text": "Buddhi (cleverness) se bachta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Chuha khaana kha jaata hai - billi ko chakma deta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Natkhat (naughty) chuhe ki ________.",
+     "a": "shararat"
+    },
+    {
+     "q": "Sahi ya galat batao: Buddhi (cleverness) se bachta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chuha khaana kha jaata hai - billi ko chakma deta hai.",
-    "Buddhi (cleverness) se bachta hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Buddhi (cleverness) se bachta hai."
   },
   {
    "type": "p",
@@ -69,20 +71,6 @@
   {
    "type": "p",
    "text": "Vishay: buddhi, shararat aur hasya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Vishay: buddhi, shararat aur hasya. - ise apne shabdon me samjhao.",
-    "\"billi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Vishay: buddhi, shararat aur hasya.",
-    "\"billi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Natkhat ka matlab likho.",
@@ -176,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 3 line me likho.",
@@ -189,6 +179,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek chuha ka chitr banao aur likho.",

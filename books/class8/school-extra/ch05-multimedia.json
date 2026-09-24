@@ -19,22 +19,6 @@
    "text": "Multimedia - text, image, audio, video ka mel."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
-   "items": [
-    "Multimedia and Presentation (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"multimedia\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Multimedia and Presentation (Computer / IT) - padho, samjho, karo.",
-    "Multimedia - text, image, audio, video ka mel.",
-    "\"multimedia\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Presentation software - PowerPoint."
   },
@@ -43,42 +27,12 @@
    "text": "Slide me heading, bullet aur chitr rakho."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Presentation software - PowerPoint. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Presentation software - PowerPoint.",
-    "Slide me heading, bullet aur chitr rakho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Animation aur transition se effect."
   },
   {
    "type": "p",
    "text": "Kam shabd, bada font - acid rule."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Animation aur transition se effect. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"animation\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Animation aur transition se effect.",
-    "Kam shabd, bada font - acid rule.",
-    "\"animation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Multimedia and Presentation ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Multimedia and Presentation par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

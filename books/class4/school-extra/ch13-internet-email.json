@@ -19,22 +19,6 @@
    "text": "Internet se jaankari, video aur map."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
-   "items": [
-    "Internet and Email (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"internet\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Internet and Email (Computer) - padho, samjho, karo.",
-    "Internet se jaankari, video aur map.",
-    "\"internet\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Email - internet par patra (letter)."
   },
@@ -43,42 +27,12 @@
    "text": "Email me To, Subject aur Message likhte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "Email - internet par patra (letter). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Email - internet par patra (letter).",
-    "Email me To, Subject aur Message likhte hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Attachment se file bhej sakte hain."
   },
   {
    "type": "p",
    "text": "Bado ki anumati se email banao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Attachment se file bhej sakte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"subject\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Attachment se file bhej sakte hain.",
-    "Bado ki anumati se email banao.",
-    "\"subject\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Internet and Email ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Internet and Email par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

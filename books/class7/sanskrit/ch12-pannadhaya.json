@@ -15,46 +15,48 @@
    "text": "Viramggana Pannadhaya (Veerangana) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Pannadhaya - veerangana ki kahani."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Viramggana Pannadhaya (Veerangana) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"viramggana\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ - veerangana ki kahani.",
+     "a": "Pannadhaya"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: itihas, sahas aur samarpan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Viramggana Pannadhaya (Veerangana) - shabd-arth, vakya aur abhyas.",
-    "Pannadhaya - veerangana ki kahani.",
-    "\"viramggana\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pannadhaya - veerangana ki kahani."
   },
   {
    "type": "p",
    "text": "Desh aur dharma ke liye balidan."
   },
   {
-   "type": "p",
-   "text": "Sahas aur atm-samman ka prateek."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Desh aur dharma ke liye balidan. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Sahas aur ________ ka prateek.",
+     "a": "atm-samman"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - viramggana (veerangana), balidanam (balidan).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Desh aur dharma ke liye balidan.",
-    "Sahas aur atm-samman ka prateek."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sahas aur atm-samman ka prateek."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Itihas se prerna lo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Shabd - viramggana (veerangana), balidanam (balidan). - ise apne shabdon me samjhao.",
-    "\"sahasam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shabd - viramggana (veerangana), balidanam (balidan).",
-    "\"sahasam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -166,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -179,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -192,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

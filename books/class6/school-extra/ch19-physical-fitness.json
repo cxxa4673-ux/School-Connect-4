@@ -19,22 +19,6 @@
    "text": "Fitness - sharir achhi tarah kaam kare."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.1",
-   "items": [
-    "Physical Fitness (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"fitness\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Physical Fitness (Health & PE) - padho, samjho, karo.",
-    "Fitness - sharir achhi tarah kaam kare.",
-    "\"fitness\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Roz 60 minute chhalang-kood zaroori."
   },
@@ -43,42 +27,12 @@
    "text": "Vyayam se shakti, lachilapan (flexibility)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.2",
-   "items": [
-    "Roz 60 minute chhalang-kood zaroori. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Roz 60 minute chhalang-kood zaroori.",
-    "Vyayam se shakti, lachilapan (flexibility)."
-   ]
-  },
-  {
    "type": "p",
    "text": "Warm-up pehle, cool-down baad me."
   },
   {
    "type": "p",
    "text": "Swasthya = saririk + mansik + samajik."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.3",
-   "items": [
-    "Warm-up pehle, cool-down baad me. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"warm-up\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Warm-up pehle, cool-down baad me.",
-    "Swasthya = saririk + mansik + samajik.",
-    "\"warm-up\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Physical Fitness ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Physical Fitness par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

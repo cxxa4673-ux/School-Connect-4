@@ -19,22 +19,6 @@
    "text": "Prakriti me anek rang hote hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
-   "items": [
-    "Colouring Nature (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"prakriti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Colouring Nature (Drawing) - padho, samjho, karo.",
-    "Prakriti me anek rang hote hain.",
-    "\"prakriti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Aakash neela, ghaas hari, mitti bhuri."
   },
@@ -43,40 +27,12 @@
    "text": "Door ke rang halke lagte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Aakash neela, ghaas hari, mitti bhuri. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Aakash neela, ghaas hari, mitti bhuri."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rang chunne se pehle socho - kahan kya rang?"
   },
   {
    "type": "p",
    "text": "Colour pencil se halka-halka bharna acha."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Rang chunne se pehle socho - kahan kya rang? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ghaas\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rang chunne se pehle socho - kahan kya rang?",
-    "Colour pencil se halka-halka bharna acha.",
-    "\"ghaas\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -161,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Colouring Nature ke bare me ek line likho.",
@@ -174,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Colouring Nature par 5 line likho - kya, kaise aur kyun.",
@@ -187,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

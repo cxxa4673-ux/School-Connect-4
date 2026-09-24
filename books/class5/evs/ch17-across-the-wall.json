@@ -11,26 +11,40 @@
  "chapterTitle": "Across the Wall",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ deewar ke us paar dekhte hain - doosre ilaake ka mahaul, bhasha aur khana alag hota hai.",
+     "a": "Bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Deewar sirf farsh nahi banati - soch ki deewar bhi banati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Deewar ke us paar kya hai? Chalo dekhte hain!"
   },
   {
-   "type": "p",
-   "text": "Bachche deewar ke us paar dekhte hain - doosre ilaake ka mahaul, bhasha aur khana alag hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bachche deewar ke us paar dekhte hain - doosre ilaake ka mahaul, bhasha aur khana alag... - ise apne shabdon me samjhao.",
-    "\"deewar (wall)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Deewar ke aar-paar logon me ________ zaroori hai - isi se dost bante hain aur jhagde kam hote hain.",
+     "a": "baat-cheet"
+    }
    ],
-   "answers": [
-    "Bachche deewar ke us paar dekhte hain - doosre ilaake ka mahaul, bhasha aur khana alag hota hai.",
-    "\"deewar (wall)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bachche deewar ke us paar dekhte hain - doosre ilaake ka mahaul, bhasha aur khana alag hota hai."
   },
   {
    "type": "p",
@@ -39,20 +53,6 @@
   {
    "type": "p",
    "text": "Deewar sirf farsh nahi banati - soch ki deewar bhi banati hai. Usse todna zaroori hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Deewar ke aar-paar logon me baat-cheet zaroori hai - isi se dost bante hain aur jhagde... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Deewar ke aar-paar logon me baat-cheet zaroori hai - isi se dost bante hain aur jhagde kam hote hain.",
-    "Deewar sirf farsh nahi banati - soch ki deewar bhi banati hai."
-   ]
   },
   {
    "type": "qbox",
@@ -68,22 +68,6 @@
    "kind": "activity",
    "title": "Two sides",
    "text": "Apne ilaake me boli jaane wali 2 bhasha likho. Unke 3 pasandida khane aur 3 tyohaar likho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "Apne ilaake me boli jaane wali 2 bhasha likho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dost (friend)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Apne ilaake me boli jaane wali 2 bhasha likho.",
-    "Unke 3 pasandida khane aur 3 tyohaar likho.",
-    "\"dost (friend)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -134,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Deewar ke paas rehne wale log kaise milte hain?",
@@ -147,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Deewar todna\" par 4 line likho.",

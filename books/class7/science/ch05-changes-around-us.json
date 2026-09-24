@@ -15,46 +15,52 @@
    "text": "Barf pighalna aur doodh khatta hona - dono change, par alag!"
   },
   {
-   "type": "p",
-   "text": "Bhautik parivartan (physical change) me padarth ka roop badalta hai, par uska banaavat nahi - barf pighalna, paani ubalna, kagaz phatna."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Barf pighalna aur doodh khatta hona - dono change, par alag! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bhautik (physical)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Bhautik ________ (physical change) me padarth ka roop badalta hai, par uska banaavat nahi - barf pighalna, paani ubalna, kagaz phatna.",
+     "a": "parivartan"
+    },
+    {
+     "q": "Table dekhkar batao: Bhautik ka palat sakta? kya hai?",
+     "a": "haan"
+    },
+    {
+     "q": "Sahi ya galat batao: Aam ka pakna, khana pachna, malaai se makkhan - sabhi changes ka apna mahatva hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Barf pighalna aur doodh khatta hona - dono change, par alag!",
-    "Bhautik parivartan (physical change) me padarth ka roop badalta hai, par uska banaavat nahi - barf pighalna, paani ubalna, kagaz phatna.",
-    "\"bhautik (physical)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bhautik parivartan (physical change) me padarth ka roop badalta hai, par uska banaavat nahi - barf pighalna, paani ubalna, kagaz phatna."
   },
   {
    "type": "p",
    "text": "Rasayanik parivartan (chemical change) me naya padarth banta hai - doodh khatta hona, loha jang lagna, kagaz jalna."
   },
   {
-   "type": "p",
-   "text": "Rasayanik parivartan ke sanket: roop, rang, gandh me badlav; gas nikalna; ushma/roshni milna."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Rasayanik parivartan (chemical change) me naya padarth banta hai - doodh khatta hona,... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Rasayanik ________ (chemical change) me naya padarth banta hai - doodh khatta hona, loha jang lagna, kagaz jalna.",
+     "a": "parivartan"
+    },
+    {
+     "q": "Sahi ya galat batao: Rasayanik parivartan aksar palat nahi sakta (irreversible); bhautik parivartan palat sakta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Rasayanik parivartan (chemical change) me naya padarth banta hai - doodh khatta hona, loha jang lagna, kagaz jalna.",
-    "Rasayanik parivartan ke sanket: roop, rang, gandh me badlav; gas nikalna; ushma/roshni milna."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik parivartan ke sanket: roop, rang, gandh me badlav; gas nikalna; ushma/roshni milna."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Aam ka pakna, khana pachna, malaai se makkhan - sabhi changes ka apna mahatva hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Rasayanik parivartan aksar palat nahi sakta (irreversible); bhautik parivartan palat... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"parivartan (change)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rasayanik parivartan aksar palat nahi sakta (irreversible); bhautik parivartan palat sakta hai.",
-    "Aam ka pakna, khana pachna, malaai se makkhan - sabhi changes ka apna mahatva hai.",
-    "\"parivartan (change)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -169,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do bhautik parivartan ke udaharan likho.",
@@ -182,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar me roz hone wale 4 rasayanik parivartan likho aur unke sanket batao.",

@@ -15,24 +15,28 @@
    "text": "Achhi sehat - sabse badi daulat!"
   },
   {
-   "type": "p",
-   "text": "Sehat ka matlab sirf bimari na hona nahi - sharir aur mann dono ka swasth hona."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Achhi sehat - sabse badi daulat! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"santulit aahar\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Sehat ka matlab sirf ________ na hona nahi - sharir aur mann dono ka swasth hona.",
+     "a": "bimari"
+    },
+    {
+     "q": "Table dekhkar batao: Vitamin A ka kami se bimari kya hai?",
+     "a": "raat me dhundhla dikhna"
+    },
+    {
+     "q": "Sahi ya galat batao: Tamaku, gutkha, nasha - in se door raho; ye sehat ki dushman hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Achhi sehat - sabse badi daulat!",
-    "Sehat ka matlab sirf bimari na hona nahi - sharir aur mann dono ka swasth hona.",
-    "\"santulit aahar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sehat ka matlab sirf bimari na hona nahi - sharir aur mann dono ka swasth hona."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Santulit aahar (balanced diet): anaj, dal, doodh, sabzi, phal - sab chahiye. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ aahar (balanced diet): anaj, dal, doodh, sabzi, phal - sab chahiye.",
+     "a": "Santulit"
+    },
+    {
+     "q": "Sahi ya galat batao: Healthy rehne ke liye: roz khelo, 8 ghante sowo, safai rakho, hare sabzi-phal khao.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Santulit aahar (balanced diet): anaj, dal, doodh, sabzi, phal - sab chahiye.",
-    "Nutrients: carbohydrate (oorja), protein (badhna), fat (bhandar), vitamins aur minerals (suraksha), paani aur fibre."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Healthy rehne ke liye: roz khelo, 8 ghante sowo, safai rakho, hare sabzi-phal khao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Defficiency bimariyan: vitamin A ki kami se raat me nahi dikhta, C se sarkari, D se haddi... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"swasthya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Defficiency bimariyan: vitamin A ki kami se raat me nahi dikhta, C se sarkari, D se haddi kamzor, iron se khoon ki kami, iodine se ghengha.",
-    "Healthy rehne ke liye: roz khelo, 8 ghante sowo, safai rakho, hare sabzi-phal khao.",
-    "\"swasthya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -187,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Defficiency bimari ka matlab kya hai?",
@@ -200,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apna ek din ka santulit aahar chart banao (nashta, dopahar, raat).",

@@ -19,22 +19,6 @@
    "text": "999 ke baad 1000 aata hai. Saikde me teen anka hote hain: sau, dahai aur ikai. Jaise 345 = 3 sau + 4 dahai + 5 ikai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "Bade numbers bhi mazedaar hote hain - 100 se 1000 tak ginte hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"saikda (hundred)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bade numbers bhi mazedaar hote hain - 100 se 1000 tak ginte hain!",
-    "Saikde me teen anka hote hain: sau, dahai aur ikai.",
-    "\"saikda (hundred)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "numberline",
    "from": 0,
    "to": 1000,
@@ -90,18 +74,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "\"340\" kya hota hai?"
-   ],
-   "answers": [
-    "3"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "786 me sau, dahai, ikai likho.",
@@ -114,22 +86,6 @@
    "kind": "activity",
    "title": "Number cards",
    "text": "Kagaz par 0-9 ke cards banao. Inse 3 anka ka sabse bada aur sabse chhota number banao. Jaise 8, 3, 5 se - 853 aur 358."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Inse 3 anka ka sabse bada aur sabse chhota number banao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ikai (ones)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Inse 3 anka ka sabse bada aur sabse chhota number banao.",
-    "Jaise 8, 3, 5 se - 853 aur 358.",
-    "\"ikai (ones)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -180,6 +136,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "450 ko shabdon me likho.",
@@ -193,6 +150,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "4, 7, 0 anko se bane sabse bada aur sabse chhota number likho.",
@@ -202,6 +160,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aisa number banao jisme 5 sau, 0 dahai aur 6 ikai ho.",

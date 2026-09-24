@@ -15,46 +15,48 @@
    "text": "Tesu Raja Beech Bazar (Kavita) - kavita | padho, samjho aur maza karo."
   },
   {
-   "type": "p",
-   "text": "Tesu (palash flower) raja bazaar me - rangon ka mel."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Tesu Raja Beech Bazar (Kavita) - kavita | padho, samjho aur maza karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tesu\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ me log khush hote hain.",
+     "a": "Tyohaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: tyohaar, rang aur sanskriti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Tesu Raja Beech Bazar (Kavita) - kavita | padho, samjho aur maza karo.",
-    "Tesu (palash flower) raja bazaar me - rangon ka mel.",
-    "\"tesu\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Tesu (palash flower) raja bazaar me - rangon ka mel."
   },
   {
    "type": "p",
    "text": "Tesu ke phool se rang (colour) banta hai - holi."
   },
   {
-   "type": "p",
-   "text": "Bazaar (market) ki bheed aur mithaai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Tesu ke phool se rang (colour) banta hai - holi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Tesu (palash flower) ________ bazaar me - rangon ka mel.",
+     "a": "raja"
+    },
+    {
+     "q": "Sahi ya galat batao: Bazaar (market) ki bheed aur mithaai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Tesu ke phool se rang (colour) banta hai - holi.",
-    "Bazaar (market) ki bheed aur mithaai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bazaar (market) ki bheed aur mithaai."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Vishay: tyohaar, rang aur sanskriti."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Tyohaar me log khush hote hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bazaar\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Tyohaar me log khush hote hain.",
-    "Vishay: tyohaar, rang aur sanskriti.",
-    "\"bazaar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Tyohaar ke naam likho.",
@@ -172,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 3 line me likho.",
@@ -185,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek tyohaar ka chitr banao aur likho.",

@@ -11,28 +11,44 @@
  "chapterTitle": "Tick-Tick-Tick",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 1 ________ me 60 minute, 1 minute me 60 second hote hain.",
+     "a": "ghante"
+    },
+    {
+     "q": "Table dekhkar batao: School ka samay kya hai?",
+     "a": "8:00 se 1:00"
+    },
+    {
+     "q": "Sahi ya galat batao: Din 24 ghante ka hota hai - isiliye \"aaj\", \"kal\" aur \"parso\" bante hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Ghadi ki sui ghoomti hai - samay ka hisaab chalta hai!"
   },
   {
-   "type": "p",
-   "text": "Ghadi me chhota kanta ghante batata hai aur bada kanta minute."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ghadi ki sui ghoomti hai - samay ka hisaab chalta hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"samay (time)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ghadi me chhota kanta ghante batata hai aur bada kanta ________.",
+     "a": "minute"
+    }
    ],
-   "answers": [
-    "Ghadi ki sui ghoomti hai - samay ka hisaab chalta hai!",
-    "Ghadi me chhota kanta ghante batata hai aur bada kanta minute.",
-    "\"samay (time)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ghadi me chhota kanta ghante batata hai aur bada kanta minute."
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Din 24 ghante ka hota hai - isiliye \"aaj\", \"kal\" aur \"parso\" bante hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "1 ghante me 60 minute, 1 minute me 60 second hote hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "1 ghante me 60 minute, 1 minute me 60 second hote hain.",
-    "Din 24 ghante ka hota hai - isiliye \"aaj\", \"kal\" aur \"parso\" bante hain."
-   ]
   },
   {
    "type": "clock",
@@ -88,20 +90,6 @@
    "widths": [
     200,
     283
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "\"Padhai\" kya hota hai?",
-    "\"minute\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "5:00 se 7:00",
-    "\"minute\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -168,6 +156,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "2 ghante me kitne minute hote hain?",
@@ -181,6 +170,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar school 8:00 par shuru hota hai aur tum 7:30 par pahunchte ho to kitne minute pehle pahunchoge?",

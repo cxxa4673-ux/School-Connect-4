@@ -19,22 +19,6 @@
    "text": "Mouse se arrow (pointer) chalta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 23.1",
-   "items": [
-    "Using the Mouse (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mouse\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Using the Mouse (Computer) - padho, samjho, karo.",
-    "Mouse se arrow (pointer) chalta hai.",
-    "\"mouse\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Left click - kuch chunna (select)."
   },
@@ -43,38 +27,12 @@
    "text": "Double click - kholna (open)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 23.2",
-   "items": [
-    "Left click - kuch chunna (select). - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Left click - kuch chunna (select)."
-   ]
-  },
-  {
    "type": "p",
    "text": "Right click - menu khulta."
   },
   {
    "type": "p",
    "text": "Mouse dheere chalao - control me rahega."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 23.3",
-   "items": [
-    "Mouse dheere chalao - control me rahega. - ise apne shabdon me samjhao.",
-    "\"pointer\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mouse dheere chalao - control me rahega.",
-    "\"pointer\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Using the Mouse ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Using the Mouse par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

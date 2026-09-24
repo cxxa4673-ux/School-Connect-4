@@ -15,46 +15,48 @@
    "text": "Pashyata Konamaishanyam Bharatam Manoharam (Ishanya Bharat) - shabd-arth, subhashit aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Pashyata konam aishanyam\" - ishanya (north-east) kon dekho."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Pashyata Konamaishanyam Bharatam Manoharam (Ishanya Bharat) - shabd-arth, subhashit aur... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aishanyam\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ishanya Bharat ki ________ - pahad, jharne aur jangal.",
+     "a": "sundarta"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bhoogol, sanskriti aur gaurav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Pashyata Konamaishanyam Bharatam Manoharam (Ishanya Bharat) - shabd-arth, subhashit aur abhyas.",
-    "\"Pashyata konam aishanyam\" - ishanya (north-east) kon dekho.",
-    "\"aishanyam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Pashyata konam aishanyam\" - ishanya (north-east) kon dekho."
   },
   {
    "type": "p",
    "text": "Ishanya Bharat ki sundarta - pahad, jharne aur jangal."
   },
   {
-   "type": "p",
-   "text": "Wahan ki sanskriti aur tyohaar."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ishanya Bharat ki sundarta - pahad, jharne aur jangal. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Wahan ki ________ aur tyohaar.",
+     "a": "sanskriti"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat ki vividhata hamari pehchaan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ishanya Bharat ki sundarta - pahad, jharne aur jangal.",
-    "Wahan ki sanskriti aur tyohaar."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Wahan ki sanskriti aur tyohaar."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Bharat ki vividhata hamari pehchaan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Shabd - konam (kon), aishanyam (ishanya), manoharam (manohar). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"manoharam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shabd - konam (kon), aishanyam (ishanya), manoharam (manohar).",
-    "Bharat ki vividhata hamari pehchaan.",
-    "\"manoharam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -168,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -181,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6 line me likho.",
@@ -194,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

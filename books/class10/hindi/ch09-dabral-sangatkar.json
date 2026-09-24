@@ -15,44 +15,57 @@
    "text": "Mangalesh Dabral - Sangatkar - kavita | bhav-arth, shabd aur board-style abhyas."
   },
   {
-   "type": "p",
-   "text": "Dabral ki kavita - sangatkar (accompanist) ki bhumika."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (14); Vyakaran (16); Pathya-pustak (30); Lekhan (20)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Rachna (lekhan) me sanket binduon ko kram me jodo - anuchhed ki ek hi disha rakhna.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Mangalesh Dabral - Sangatkar - kavita | bhav-arth, shabd aur board-style abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sangatkar\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Dabral ki kavita - ________ (accompanist) ki bhumika.",
+     "a": "sangatkar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sangh, samman aur samaj.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Mangalesh Dabral - Sangatkar - kavita | bhav-arth, shabd aur board-style abhyas.",
-    "Dabral ki kavita - sangatkar (accompanist) ki bhumika.",
-    "\"sangatkar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dabral ki kavita - sangatkar (accompanist) ki bhumika."
   },
   {
    "type": "p",
    "text": "Pramukh (main) ke saath chhote sah-yogi ka yogdan."
   },
   {
-   "type": "p",
-   "text": "Sangat ka mahatva aur samman."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Pramukh (main) ke saath chhote sah-yogi ka yogdan. - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Pramukh (main) ke saath chhote ________ ka yogdan.",
+     "a": "sah-yogi"
+    },
+    {
+     "q": "Sahi ya galat batao: Samaj me chhote vyakti ki bhumika.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Pramukh (main) ke saath chhote sah-yogi ka yogdan."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sangat ka mahatva aur samman."
   },
   {
    "type": "p",
@@ -61,20 +74,6 @@
   {
    "type": "p",
    "text": "Bhasha me saadgi aur pratik."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Samaj me chhote vyakti ki bhumika. - ise apne shabdon me samjhao.",
-    "\"samman\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Samaj me chhote vyakti ki bhumika.",
-    "\"samman\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -131,29 +130,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: sangatkar ka pratik likhna zaroori hai."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: sangatkar, sangh, samman, samaj.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Is paath ka mool vishay?",
@@ -162,8 +144,7 @@
         "khel",
         "vyapar"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kavi/lekhak ka sandesh?",
@@ -172,208 +153,127 @@
         "maza",
         "dhan"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Mangalesh Dabral - Sangatkar - kavita | bhav-arth, shabd aur board-style abhyas\nKathan II: Dabral ki kavita - sangatkar (accompanist) ki bhumika",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Pramukh (main) ke saath chhote sah-yogi ka yogdan\nKathan II: Bhumika - contribution",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Bhumika role hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Samaj me chhote vyakti ki bhumika\nKathan II: Bhasha me saadgi aur pratik",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Vishay: sangh, samman aur samaj\nKathan II: Sangatkar - role",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Sangatkar accompanist hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Is vishay par apna vichaar likho (4 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
-       "marks": 2
+       "q": "Abhikathan (A): Dabral ki kavita - sangatkar (accompanist) ki bhumika.\nKaaran (R): Vishay: sangh, samman aur samaj.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vishay: sangh, samman aur samaj.\nKaaran (R): Dabral ki kavita - sangatkar (accompanist) ki bhumika.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pramukh (main) ke saath chhote sah-yogi ka yogdan.\nKaaran (R): Samaj me chhote vyakti ki bhumika.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "marks_each": 2,
-     "total": 2,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Sangatkar\" aur \"Bhumika\" me do farak likho.",
-       "a": "Sangatkar - accompanist; Bhumika - role",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Mangalesh Dabral - Sangatkar - kavita | bhav-arth, shabd aur...",
-       "a": "Mangalesh Dabral - Sangatkar - kavita | bhav-arth, shabd aur board-style abhyas",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Dabral ki kavita - sangatkar (accompanist) ki bhumika",
-       "a": "Dabral ki kavita - sangatkar (accompanist) ki bhumika",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Pramukh (main) ke saath chhote sah-yogi ka yogdan",
-       "a": "Pramukh (main) ke saath chhote sah-yogi ka yogdan",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan.",
-       "marks": 5
+       "a": "Apne shabdon me likho: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan."
       },
       {
        "q": "Patra/kavi ka naam likho.",
-       "a": "Apne shabdon me likho: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Apne shabdon me likho: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Mangalesh Dabral - Sangatkar - kavita | bhav-arth, shabd aur board-style abhyas Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan",
-       "sub": [
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Mangalesh Dabral - Sangatkar",
+       "passage": "Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan.",
+       "parts": [
         {
-         "q": "Passage ke anusaar sangatkar ke baare me likha hai - do line me batao.",
-         "a": "Mangalesh Dabral - Sangatkar - kavita | bhav-arth, shabd aur board-style abhyas",
-         "marks": 1
+         "q": "Passage me aaye \"sangatkar\" shabd ka arth apne shabdon me likho.",
+         "a": "Dabral ki kavita - sangatkar (accompanist) ki bhumika."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Dabral ki kavita - sangatkar (accompanist) ki bhumika",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: sangh, samman aur samaj.",
+         "a": "Vishay: sangh, samman aur samaj."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Pramukh (main) ke saath chhote sah-yogi ka yogdan",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Sangatkar ke liye kya diya gaya hai?",
+         "a": "accompanist"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 34,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: sangatkar ka pratik likhna zaroori hai."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Is paath ka mool vishay?",
-    "options": [
-     "Dabral ki kavita - sangatkar (accompanist) ki bhumika",
-     "khel",
-     "vyapar"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kavi/lekhak ka sandesh?",
-    "options": [
-     "Pramukh (main) ke saath chhote sah-yogi ka yogdan",
-     "maza",
-     "dhan"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [],
-  "long": [
-   {
-    "q": "Ek shabd ka arth likho.",
-    "a": "Apne shabdon me likho: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan."
-   },
-   {
-    "q": "Patra/kavi ka naam likho.",
-    "a": "Apne shabdon me likho: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan."
-   },
-   {
-    "q": "Paath ka saar 6-8 line me likho.",
-    "a": "Saar: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan."
-   },
-   {
-    "q": "Ise aaj ke samaj se jodo (5 line).",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Is vishay par apna vichaar likho (4 line).",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

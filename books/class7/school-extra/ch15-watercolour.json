@@ -19,22 +19,6 @@
    "text": "Watercolour paani se pighalta hai - halka aur paardarshi."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
-   "items": [
-    "Watercolour and Poster Colour (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"watercolour\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Watercolour and Poster Colour (Art Education) - padho, samjho, karo.",
-    "Watercolour paani se pighalta hai - halka aur paardarshi.",
-    "\"watercolour\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Poster colour gehra aur opaque hota hai."
   },
@@ -43,42 +27,12 @@
    "text": "Brush saaf rakho - rang milte nahi."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "Poster colour gehra aur opaque hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Poster colour gehra aur opaque hota hai.",
-    "Brush saaf rakho - rang milte nahi."
-   ]
-  },
-  {
    "type": "p",
    "text": "Paani ki maatra se halka-gehra banta hai."
   },
   {
    "type": "p",
    "text": "Kaagaz soak na ho - halke stroke lagao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Paani ki maatra se halka-gehra banta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"opaque\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Paani ki maatra se halka-gehra banta hai.",
-    "Kaagaz soak na ho - halke stroke lagao.",
-    "\"opaque\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +109,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Watercolour and Poster Colour ke bare me ek line likho.",
@@ -168,6 +123,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Watercolour and Poster Colour par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +137,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

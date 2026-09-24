@@ -19,22 +19,6 @@
    "text": "Digital footprint - online chhoda nishan."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
-   "items": [
-    "Cyber Safety and Digital Footprint (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"digital footprint\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Cyber Safety and Digital Footprint (Computer / IT) - padho, samjho, karo.",
-    "Digital footprint - online chhoda nishan.",
-    "\"digital footprint\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Strong password aur 2-step verification."
   },
@@ -43,42 +27,12 @@
    "text": "Personal photo aur pata share na karo."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "Strong password aur 2-step verification. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Strong password aur 2-step verification.",
-    "Personal photo aur pata share na karo."
-   ]
-  },
-  {
    "type": "p",
    "text": "Url ke aage https aur lock dekho."
   },
   {
    "type": "p",
    "text": "Cyber crime ki report - cybercrime.gov.in."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Url ke aage https aur lock dekho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"password\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Url ke aage https aur lock dekho.",
-    "Cyber crime ki report - cybercrime.gov.in.",
-    "\"password\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Cyber Safety and Digital Footprint ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Cyber Safety and Digital Footprint par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

@@ -15,46 +15,48 @@
    "text": "Adhik Balwan Kaun? (Kahani) - kahani | padho, samjho aur maza karo."
   },
   {
-   "type": "p",
-   "text": "Kaun sabse balwan (strong) - ye sawaal kahani ka kendra."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "(Kahani) - kahani | padho, samjho aur maza karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"balwan\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kaun sabse ________ (strong) - ye sawaal kahani ka kendra.",
+     "a": "balwan"
+    },
+    {
+     "q": "Sahi ya galat batao: Chhota prani buddhi se bada ban sakta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "(Kahani) - kahani | padho, samjho aur maza karo.",
-    "Kaun sabse balwan (strong) - ye sawaal kahani ka kendra.",
-    "\"balwan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kaun sabse balwan (strong) - ye sawaal kahani ka kendra."
   },
   {
    "type": "p",
    "text": "Haathi, sher aur bijli ki baatein."
   },
   {
-   "type": "p",
-   "text": "Shakti (power) ke saath buddhi (wisdom) zaroori."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Haathi, sher aur bijli ki baatein. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Shakti (power) ke saath ________ (wisdom) zaroori.",
+     "a": "buddhi"
+    },
+    {
+     "q": "Sahi ya galat batao: Haathi, sher aur bijli ki baatein.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Haathi, sher aur bijli ki baatein.",
-    "Shakti (power) ke saath buddhi (wisdom) zaroori."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shakti (power) ke saath buddhi (wisdom) zaroori."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Vishay: bal aur buddhi ka mel."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Chhota prani buddhi se bada ban sakta hai. - ise apne shabdon me samjhao.",
-    "\"shakti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chhota prani buddhi se bada ban sakta hai.",
-    "\"shakti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Balwan ka matlab likho.",
@@ -170,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 4 line me likho.",
@@ -183,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek kaam batao jo buddhi se aasan ho jaata hai.",

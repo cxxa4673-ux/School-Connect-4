@@ -19,22 +19,6 @@
    "text": "Guna baar-baar jodne ka chhota tarika hai. 2 + 2 + 2 = 6 aur 2 x 3 = 6 - dono ka jawaab ek hi."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
-   "items": [
-    "Guna baar-baar jodne ka chhota tarika hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"guna (multiplication)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Guna baar-baar jodne ka chhota tarika hai.",
-    "2 + 2 + 2 = 6 aur 2 x 3 = 6 - dono ka jawaab ek hi.",
-    "\"guna (multiplication)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "objects",
    "shape": "ball",
    "count": 10,
@@ -82,18 +66,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "\"2 + 2\" kya hota hai?"
-   ],
-   "answers": [
-    "2 x 2"
-   ]
-  },
-  {
    "type": "h2",
    "text": "1. Table yaad karo"
   },
@@ -103,20 +75,6 @@
     "2 ka table: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20",
     "5 ka table: 5, 10, 15, 20, 25, 30",
     "10 ka table: 10, 20, 30, 40, 50"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: 2 ka table: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.",
-    "\"jhund\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "2 ka table: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20",
-    "\"jhund\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -183,6 +141,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "4 x 2 = ___",
@@ -200,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek table par 4 kursi hai. 6 table par kitni kursi?",
@@ -209,6 +169,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me 6 plate hain, har plate par 3 roti. Kul kitni roti?",

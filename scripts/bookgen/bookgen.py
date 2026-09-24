@@ -406,6 +406,28 @@ class PDF:
 # ----------------------------------------------------------------------------
 # Page furniture
 # ----------------------------------------------------------------------------
+def _layout_example_lines(pairs, inner_w):
+    """-> [(font, text, x_offset), ...] so a box can wrap long example lines."""
+    out = []
+    for pair in pairs:
+        if isinstance(pair, (list, tuple)) and len(pair) == 2:
+            label, value = str(pair[0]), str(pair[1])
+        else:
+            label, value = str(pair), ''
+        if not value:
+            out += [('T', ln, 0) for ln in wrap(label, 10.2, 'T', inner_w)]
+            continue
+        lw = text_width(label, 10.2, 'TB')
+        val_lines = wrap(value, 10.2, 'T', inner_w - lw - 5)
+        if len(val_lines) == 1:
+            out.append(('TB', label, 0))
+            out.append(('T', val_lines[0], lw + 5))
+        else:
+            out += [('TB', ln, 0) for ln in wrap(label, 10.2, 'TB', inner_w)]
+            out += [('T', ln, 0) for ln in wrap(value, 10.2, 'T', inner_w)]
+    return out
+
+
 class Book:
     """Flows chapter blocks onto pages, adding headers, footers and boxes."""
 
@@ -463,25 +485,31 @@ class Book:
         self.y += gap
 
     def heading(self, text, level=1):
+        """Headings wrap when they are long (end-matter titles can be a whole line)."""
         if level == 1:
             self.need(120)
             self.y += 8
-            self.pdf.text(MARGIN_X, self.y, 21, 'HB', text, INK)
-            self.y += 12
+            for line in wrap(text, 21, 'HB', CONTENT_W):
+                self.pdf.text(MARGIN_X, self.y, 21, 'HB', line, INK)
+                self.y += 25
+            self.y -= 13
             self.pdf.line(MARGIN_X, self.y, MARGIN_X + 64, self.y, ACCENT, 2.4)
             self.y += 20
         elif level == 2:
             self.need(80)
             self.y += 10
-            self.pdf.text(MARGIN_X, self.y, 14.5, 'HB', text, ACCENT)
-            self.y += 9
+            for line in wrap(text, 14.5, 'HB', CONTENT_W):
+                self.pdf.text(MARGIN_X, self.y, 14.5, 'HB', line, ACCENT)
+                self.y += 18
+            self.y -= 9
             self.pdf.line(MARGIN_X, self.y, MARGIN_X + 36, self.y, RULE, 1.6)
             self.y += 16
         else:
             self.need(60)
             self.y += 6
-            self.pdf.text(MARGIN_X, self.y, 11.5, 'HB', text, INK)
-            self.y += 15
+            for line in wrap(text, 11.5, 'HB', CONTENT_W):
+                self.pdf.text(MARGIN_X, self.y, 11.5, 'HB', line, INK)
+                self.y += 15
 
     def bullets(self, items, numbered=False, size=None):
         size = (self.body_size - 1.2) if size is None else size
@@ -506,13 +534,12 @@ class Book:
         item_lines = []
         for it in items or []:
             item_lines.append(wrap(it, 10.2, 'T', inner_w - 14))
-        ex_lines = example_lines or []
+        ex_lines = _layout_example_lines(example_lines or [], inner_w)
         height = pad + 15
         height += len(lines) * 14.2
         for chunk in item_lines:
             height += len(chunk) * 14.2 + 3
-        for pair in ex_lines:
-            height += 14.6
+        height += len(ex_lines) * 14.6
         height += pad - 2
         self.need(height + 8)
         top = self.y
@@ -521,12 +548,9 @@ class Book:
         self.y = top + pad + 10
         self.pdf.text(MARGIN_X + pad, self.y, 10.8, 'HB', title.upper(), style['title'])
         self.y += 15
-        for pair in ex_lines:
-            if isinstance(pair, (list, tuple)) and len(pair) == 2:
-                self.pdf.text(MARGIN_X + pad, self.y, 10.2, 'TB', str(pair[0]), style['title'])
-                self.pdf.text(MARGIN_X + pad + text_width(str(pair[0]), 10.2, 'TB') + 5, self.y, 10.2, 'T', str(pair[1]), INK)
-            else:
-                self.pdf.text(MARGIN_X + pad, self.y, 10.2, 'T', str(pair), INK)
+        for font, text_, x_off in ex_lines:
+            self.pdf.text(MARGIN_X + pad + x_off, self.y, 10.2, font, text_,
+                          style['title'] if font == 'TB' else INK)
             self.y += 14.6
         for line in lines:
             self.pdf.text(MARGIN_X + pad, self.y, 10.4, 'T', line, INK)

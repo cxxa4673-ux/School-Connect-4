@@ -15,22 +15,37 @@
    "text": "Part C - Democratic Politics"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (outcome) dekhna chahiye."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Part C - Democratic Politics Loktantra ka faisla logon par hota hai - isliye hum uska... - ise apne shabdon me samjhao.",
-    "\"outcome\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (________) dekhna chahiye.",
+     "a": "outcome"
+    },
+    {
+     "q": "Table dekhkar batao: Jawabdehi ka kamzori kya hai?",
+     "a": "der se faisla"
+    },
+    {
+     "q": "Sahi ya galat batao: Loktantra ek \"behtar sarkar ka tay\" nahi - wo ek bhavishya hai jise hum banate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Part C - Democratic Politics Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (outcome) dekhna chahiye.",
-    "\"outcome\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +56,28 @@
    "text": "Arthik vikas me loktantra gair-loktantra se peeche nahi - par garibi aur beth (inequality) ghatana zaroori hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Loktantra me sarkar jawabdeh hoti hai, faisle ki prakriya khuli hoti hai, aur nagrikon ko... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Loktantra me sarkar jawabdeh hoti hai, faisle ki prakriya khuli hoti hai, aur nagrikon ko samman milta hai.",
-    "Arthik vikas me loktantra gair-loktantra se peeche nahi - par garibi aur beth (inequality) ghatana zaroori hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Loktantra me samajik vividhta ka samman hota hai aur vivaad shanti se suljhate hain."
   },
   {
-   "type": "p",
-   "text": "Kamzori: der se faisla, bhuashtachar, aur vote bank ki rajneeti."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Loktantra me samajik vividhta ka samman hota hai aur vivaad shanti se suljhate hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"paardarshita\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ me sarkar jawabdeh hoti hai, faisle ki prakriya khuli hoti hai, aur nagrikon ko samman milta hai.",
+     "a": "Loktantra"
+    },
+    {
+     "q": "Sahi ya galat batao: Loktantra ki madad se hi bhedbhav kam hota hai - jaise adhikaron aur aarakshan ke zariye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Loktantra me samajik vividhta ka samman hota hai aur vivaad shanti se suljhate hain.",
-    "Kamzori: der se faisla, bhuashtachar, aur vote bank ki rajneeti.",
-    "\"paardarshita\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kamzori: der se faisla, bhuashtachar, aur vote bank ki rajneeti."
   },
   {
    "type": "p",
@@ -145,29 +146,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: \"outcomes of democracy\" me achhayi-kamzori ki tulna likho."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: outcome, jawabdehi, paardarshita, samajik nyay.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Loktantra me faisla kaise?",
@@ -176,8 +160,7 @@
         "raja se",
         "fauj se"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Loktantra ki kamzori?",
@@ -186,8 +169,7 @@
         "samanata",
         "samman"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Garibi ghatane ke liye?",
@@ -196,8 +178,7 @@
         "vote bank",
         "sena"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Loktantra ka aadhar?",
@@ -206,201 +187,117 @@
         "fauj",
         "raja"
        ],
-       "answer": 0,
-       "marks": 1
-      },
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
       {
-       "q": "Abhikathan (A): Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (outcome) dekhna chahiye\nKaaran (R): Loktantra me sarkar jawabdeh hoti hai, faisle ki prakriya khuli hoti hai, aur nagrikon ko...",
+       "q": "Abhikathan (A): Loktantra me samajik vividhta ka samman hota hai aur vivaad shanti se suljhate hain.\nKaaran (R): Kamzori: der se faisla, bhuashtachar, aur vote bank ki rajneeti.",
+       "a": "a - Paath kehta hai: Kamzori: der se faisla, bhuashtachar, aur vote bank ki rajneeti.",
        "options": [
-        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
-        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
        "answer": 0,
-       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
-       "marks": 1,
-       "kind": "ar"
+       "type": "ar"
       },
       {
-       "q": "Kathan I: Loktantra me samajik vividhta ka samman hota hai aur vivaad shanti se suljhate hain\nKathan II: Kamzori: der se faisla, bhuashtachar, aur vote bank ki rajneeti",
+       "q": "Abhikathan (A): Kamzori: der se faisla, bhuashtachar, aur vote bank ki rajneeti.\nKaaran (R): Loktantra ek \"behtar sarkar ka tay\" nahi - wo ek bhavishya hai jise hum banate hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Loktantra me sarkar jawabdeh hoti hai, faisle ki prakriya khuli hoti hai, aur nagrikon ko samman milta hai.\nKaaran (R): Arthik vikas me loktantra gair-loktantra se peeche nahi - par garibi aur beth (inequality) ghatana zaroori hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Jawabdehi ka matlab likho.",
-       "a": "Sarkar janta ke prati jawaabdeh.",
-       "marks": 2
+       "a": "Sarkar janta ke prati jawaabdeh."
       },
       {
        "q": "Samajik vividhta kya hai?",
-       "a": "Alag-alag samooh ka saath hona.",
-       "marks": 2
+       "a": "Alag-alag samooh ka saath hona."
       }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Jawabdehi\" aur \"Samman\" me do farak likho.",
-       "a": "Jawabdehi - der se faisla; Samman - bhuashtachar",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Loktantra ka faisla logon par hota hai - isliye hum uska nateeja...",
-       "a": "Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (outcome) dekhna chahiye",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Part C - Democratic Politics",
-       "a": "Part C - Democratic Politics",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Loktantra ka faisla logon par hota hai - isliye hum uska nateeja...",
-       "a": "Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (outcome) dekhna chahiye",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Loktantra ke 5 nateeje likho.",
-       "a": "Jawabdehi, samman, khula faisla, vivaad ka samadhan, samajik vividhta.",
-       "marks": 5
+       "a": "Jawabdehi, samman, khula faisla, vivaad ka samadhan, samajik vividhta."
       },
       {
        "q": "Loktantra ki kamzori aur samadhan - 6 line.",
-       "a": "Kanoon, jaankari, bhaagidari, shiksha.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Kanoon, jaankari, bhaagidari, shiksha."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Part C - Democratic Politics Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (outcome) dekhna chahiye. Loktantra me sarkar jawabdeh hoti hai, faisle ki prakriya khuli hoti hai, aur nagrikon ko samman milta hai",
-       "sub": [
+       "q": "Aadhaar paath: Outcomes of Democracy",
+       "passage": "Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (outcome) dekhna chahiye. Loktantra me sarkar jawabdeh hoti hai, faisle ki prakriya khuli hoti hai, aur nagrikon ko samman milta hai.",
+       "parts": [
         {
-         "q": "Passage ke anusaar outcome ke baare me likha hai - do line me batao.",
-         "a": "Part C - Democratic Politics",
-         "marks": 1
+         "q": "Passage me aaye \"outcome\" shabd ka arth apne shabdon me likho.",
+         "a": "Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (outcome) dekhna chahiye."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (outcome) dekhna chahiye",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Loktantra ek \"behtar sarkar ka tay\" nahi - wo ek bhavishya hai jise hum banate hain.",
+         "a": "Loktantra ek \"behtar sarkar ka tay\" nahi - wo ek bhavishya hai jise hum banate hain."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Loktantra me sarkar jawabdeh hoti hai, faisle ki prakriya khuli hoti hai, aur nagrikon ko samman milta hai",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Jawabdehi ke liye kya diya gaya hai?",
+         "a": "der se faisla"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: \"outcomes of democracy\" me achhayi-kamzori ki tulna likho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Loktantra me faisla kaise?",
-    "options": [
-     "khula aur bahas se",
-     "raja se",
-     "fauj se"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Loktantra ki kamzori?",
-    "options": [
-     "bhuashtachar",
-     "samanata",
-     "samman"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Garibi ghatane ke liye?",
-    "options": [
-     "niti aur yojana",
-     "vote bank",
-     "sena"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Loktantra ka aadhar?",
-    "options": [
-     "nagrik ki bhaagidari",
-     "fauj",
-     "raja"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Jawabdehi ka matlab likho.",
-    "a": "Sarkar janta ke prati jawaabdeh."
-   },
-   {
-    "q": "Samajik vividhta kya hai?",
-    "a": "Alag-alag samooh ka saath hona."
-   }
-  ],
-  "long": [
-   {
-    "q": "Loktantra ke 5 nateeje likho.",
-    "a": "Jawabdehi, samman, khula faisla, vivaad ka samadhan, samajik vividhta."
-   },
-   {
-    "q": "Loktantra ki kamzori aur samadhan - 6 line.",
-    "a": "Kanoon, jaankari, bhaagidari, shiksha."
-   }
-  ],
-  "hots": []
- }
+ ]
 }

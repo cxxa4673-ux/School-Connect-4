@@ -15,46 +15,52 @@
    "text": "Sattriya aur Bihu Nritya (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Sattriya nritya (Assam) ka parichay - Srimanta Sankardeva se juda."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sattriya aur Bihu Nritya (Nibandh) - nibandh | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sattriya\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Sattriya nritya (Assam) ka parichay - Srimanta ________ se juda.",
+     "a": "Sankardeva"
+    },
+    {
+     "q": "Table dekhkar batao: Sattriya ka rajya kya hai?",
+     "a": "Assam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sanskriti, kala aur ekta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sattriya aur Bihu Nritya (Nibandh) - nibandh | bhav-arth, shabd aur abhyas.",
-    "Sattriya nritya (Assam) ka parichay - Srimanta Sankardeva se juda.",
-    "\"sattriya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sattriya nritya (Assam) ka parichay - Srimanta Sankardeva se juda."
   },
   {
    "type": "p",
    "text": "Bihu nritya - Bihu tyohaar ka nritya, khushi aur ekta."
   },
   {
-   "type": "p",
-   "text": "Nritya me mudra, taal aur bhav."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bihu nritya - Bihu tyohaar ka nritya, khushi aur ekta. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Bihu nritya - Bihu ________ ka nritya, khushi aur ekta.",
+     "a": "tyohaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Kala ka sanrakshan aur yuvaon ka yogdan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bihu nritya - Bihu tyohaar ka nritya, khushi aur ekta.",
-    "Nritya me mudra, taal aur bhav."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nritya me mudra, taal aur bhav."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Kala ka sanrakshan aur yuvaon ka yogdan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Bharat ke anya nritya - Bharatanatyam, Kathak, Odissi, Manipuri. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"nritya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bharat ke anya nritya - Bharatanatyam, Kathak, Odissi, Manipuri.",
-    "Kala ka sanrakshan aur yuvaon ka yogdan.",
-    "\"nritya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -168,6 +158,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Mudra ka matlab likho.",
@@ -181,6 +172,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bihu nritya par 5 line likho.",
@@ -194,6 +186,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek classical nritya ka video dekho aur likho kaisa laga.",

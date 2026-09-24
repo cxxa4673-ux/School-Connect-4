@@ -15,26 +15,40 @@
    "text": "Eshah Kah? Esha Ka? Etat Kim? (Pronouns) - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me ling (gender) ke hisaab se shabd badalte hain.",
+     "a": "Sanskrit"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sarvanam (pronoun) aur ling.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"Eshah kah?\" - ye kaun? (pullng - masculine)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "(Pronouns) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "\"eshah\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "(Pronouns) - shabd-arth, vakya aur abhyas.",
-    "\"eshah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "\"Esha ka?\" - ye kaun? (stri-ling - feminine)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Udaharan: ________ balakah (ye ladka), esha balika (ye ladki).",
+     "a": "eshah"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -45,40 +59,12 @@
    "text": "Sanskrit me ling (gender) ke hisaab se shabd badalte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Sanskrit me ling (gender) ke hisaab se shabd badalte hain. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Sanskrit me ling (gender) ke hisaab se shabd badalte hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Udaharan: eshah balakah (ye ladka), esha balika (ye ladki)."
   },
   {
    "type": "p",
    "text": "Vishay: sarvanam (pronoun) aur ling."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Udaharan: eshah balakah (ye ladka), esha balika (ye ladki). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"etat\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Udaharan: eshah balakah (ye ladka), esha balika (ye ladki).",
-    "Vishay: sarvanam (pronoun) aur ling.",
-    "\"etat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -164,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -177,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5 line me likho.",
@@ -190,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath ko zor se padho aur rikord karo.",

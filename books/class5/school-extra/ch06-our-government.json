@@ -19,22 +19,6 @@
    "text": "Gaon me gram panchayat hoti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Our Government (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"panchayat\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Our Government (GK) - padho, samjho, karo.",
-    "Gaon me gram panchayat hoti hai.",
-    "\"panchayat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Panchayat sadak, paani aur safai ka kaam dekhti hai."
   },
@@ -43,42 +27,12 @@
    "text": "Shahar me nagar nigam (municipal corporation)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Panchayat sadak, paani aur safai ka kaam dekhti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Panchayat sadak, paani aur safai ka kaam dekhti hai.",
-    "Shahar me nagar nigam (municipal corporation)."
-   ]
-  },
-  {
    "type": "p",
    "text": "Mukhiya aur sadasya (ward member) chune jaate hain."
   },
   {
    "type": "p",
    "text": "Jawabdeh (accountable) sarkar hi achhi sarkar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Mukhiya aur sadasya (ward member) chune jaate hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"nigam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mukhiya aur sadasya (ward member) chune jaate hain.",
-    "Jawabdeh (accountable) sarkar hi achhi sarkar.",
-    "\"nigam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Our Government ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Our Government par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

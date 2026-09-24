@@ -19,22 +19,6 @@
    "text": "Fitness test - push-up, sit-up, shuttle run, sit and reach."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
-   "items": [
-    "Health & PE: Fitness Testing and Training Plan (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"fitt\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Health & PE: Fitness Testing and Training Plan (Health & PE) - padho, samjho, karo.",
-    "Fitness test - push-up, sit-up, shuttle run, sit and reach.",
-    "\"fitt\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Test se kamzori pata chalti hai."
   },
@@ -43,42 +27,12 @@
    "text": "Training plan - frequency, intensity, time, type (FITT)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Test se kamzori pata chalti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Test se kamzori pata chalti hai.",
-    "Training plan - frequency, intensity, time, type (FITT)."
-   ]
-  },
-  {
    "type": "p",
    "text": "Progressive overload aur recovery."
   },
   {
    "type": "p",
    "text": "Record rakho - sudhaar dikhega."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Progressive overload aur recovery. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"recovery\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Progressive overload aur recovery.",
-    "Record rakho - sudhaar dikhega.",
-    "\"recovery\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -130,29 +84,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: fitt, overload, recovery, shuttle run.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Health & PE: Fitness Testing and Training Plan ke bare me kaun sa kathan sahi hai?",
@@ -161,8 +98,7 @@
         "Ye baat paath me nahi aati",
         "Iska Health & PE: Fitness Testing and Training Plan se koi sambandh nahi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Health & PE: Fitness Testing and Training Plan ke bare me kaun si baat yaad rakhni chahiye?",
@@ -171,218 +107,131 @@
         "Koi baat yaad rakhne layak nahi",
         "Sirf khelne ke liye padhna hai"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Health & PE: Fitness Testing and Training Plan (Health & PE) - padho, samjho, karo\nKathan II: Fitness test - push-up, sit-up, shuttle run, sit and reach",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Test se kamzori pata chalti hai\nKathan II: Shuttle run - flexibility",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Shuttle run speed hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Progressive overload aur recovery\nKathan II: Record rakho - sudhaar dikhega",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Push-up - strength\nKathan II: Push-up - speed",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Push-up strength hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Fitness test - push-up, sit-up, shuttle run, sit and reach.\nKaaran (R): Progressive overload aur recovery.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Progressive overload aur recovery.\nKaaran (R): Fitness test - push-up, sit-up, shuttle run, sit and reach.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Test se kamzori pata chalti hai.\nKaaran (R): Training plan - frequency, intensity, time, type (FITT).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Health & PE: Fitness Testing and Training Plan ke bare me ek line likho.",
-       "a": "Fitness test - push-up, sit-up, shuttle run, sit and reach",
-       "marks": 2
+       "a": "Fitness test - push-up, sit-up, shuttle run, sit and reach"
       },
       {
        "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-       "a": "Ek zaroori shabd: fitt",
-       "marks": 2
+       "a": "Ek zaroori shabd: fitt"
       }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Push-up\" aur \"Shuttle run\" me do farak likho.",
-       "a": "Push-up - strength; Shuttle run - speed",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Health & PE: Fitness Testing and Training Plan (Health & PE) - padho,...",
-       "a": "Health & PE: Fitness Testing and Training Plan (Health & PE) - padho, samjho, karo",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Fitness test - push-up, sit-up, shuttle run, sit and reach",
-       "a": "Fitness test - push-up, sit-up, shuttle run, sit and reach",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Test se kamzori pata chalti hai",
-       "a": "Test se kamzori pata chalti hai",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Health & PE: Fitness Testing and Training Plan par 5 line likho - kya, kaise aur kyun.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       },
       {
        "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Vyavharik upay likho - 3-4 bindu."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Health & PE: Fitness Testing and Training Plan (Health & PE) - padho, samjho, karo Fitness test - push-up, sit-up, shuttle run, sit and reach. Test se kamzori pata chalti hai",
-       "sub": [
+       "q": "Aadhaar paath: Health & PE: Fitness Testing and Training Plan",
+       "passage": "Fitness test - push-up, sit-up, shuttle run, sit and reach. Test se kamzori pata chalti hai.",
+       "parts": [
         {
-         "q": "Passage ke anusaar fitt ke baare me likha hai - do line me batao.",
-         "a": "Health & PE: Fitness Testing and Training Plan (Health & PE) - padho, samjho, karo",
-         "marks": 1
+         "q": "Passage me aaye \"shuttle run\" shabd ka arth apne shabdon me likho.",
+         "a": "Fitness test - push-up, sit-up, shuttle run, sit and reach."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Fitness test - push-up, sit-up, shuttle run, sit and reach",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Progressive overload aur recovery.",
+         "a": "Progressive overload aur recovery."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Test se kamzori pata chalti hai",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Push-up ke liye kya diya gaya hai?",
+         "a": "strength"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Health & PE: Fitness Testing and Training Plan ke bare me kaun sa kathan sahi hai?",
-    "options": [
-     "Fitness test - push-up, sit-up, shuttle run, sit and reach",
-     "Ye baat paath me nahi aati",
-     "Iska Health & PE: Fitness Testing and Training Plan se koi sambandh nahi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Health & PE: Fitness Testing and Training Plan ke bare me kaun si baat yaad rakhni chahiye?",
-    "options": [
-     "Test se kamzori pata chalti hai",
-     "Koi baat yaad rakhne layak nahi",
-     "Sirf khelne ke liye padhna hai"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Health & PE: Fitness Testing and Training Plan ke bare me ek line likho.",
-    "a": "Fitness test - push-up, sit-up, shuttle run, sit and reach"
-   },
-   {
-    "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-    "a": "Ek zaroori shabd: fitt"
-   }
-  ],
-  "long": [
-   {
-    "q": "Health & PE: Fitness Testing and Training Plan par 5 line likho - kya, kaise aur kyun.",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   },
-   {
-    "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-    "a": "Vyavharik upay likho - 3-4 bindu."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   },
-   {
-    "q": "Apne parivar ko is paath ki 2 baat batao.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

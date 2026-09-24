@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Chalo uski din bhar ki kahani suno. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"road\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Early in the morning, the ________ was cool and quiet.",
+     "a": "road"
+    },
+    {
+     "q": "Sahi ya galat batao: At night, the street light shone alone.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chalo uski din bhar ki kahani suno.",
-    "Early in the morning, the road was cool and quiet.",
-    "\"road\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,40 +43,28 @@
    "text": "Children walked to school with bags and water bottles."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Then came the milkman on his cycle - tring tring! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Then came the milkman on his cycle - tring tring!",
-    "Children walked to school with bags and water bottles."
-   ]
-  },
-  {
    "type": "p",
    "text": "Buses, autos and cars came. The road became busy and hot."
   },
   {
-   "type": "p",
-   "text": "A street sweeper swept the corners clean."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "A street sweeper swept the corners clean. - ise apne shabdon me samjhao.",
-    "\"busy\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Then came the ________ on his cycle - tring tring!",
+     "a": "milkman"
+    },
+    {
+     "q": "Sahi ya galat batao: A street sweeper swept the corners clean.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "A street sweeper swept the corners clean.",
-    "\"busy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "A street sweeper swept the corners clean."
   },
   {
    "type": "p",
@@ -155,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "When was the road quiet?",
@@ -168,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three safety rules for walking on the road.",

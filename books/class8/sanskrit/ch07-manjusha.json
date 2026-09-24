@@ -15,46 +15,48 @@
    "text": "Manjulam Manjusha Sundara Surabhasha (Manjusha) - shabd-arth, subhashit aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Manjulam manjusha\" - sundar manjusha (pitara) aur surbhasha."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Manjulam Manjusha Sundara Surabhasha (Manjusha) - shabd-arth, subhashit aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"manjusha\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Manjulam ________\" - sundar manjusha (pitara) aur surbhasha.",
+     "a": "manjusha"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bhasha prem aur saundarya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Manjulam Manjusha Sundara Surabhasha (Manjusha) - shabd-arth, subhashit aur abhyas.",
-    "\"Manjulam manjusha\" - sundar manjusha (pitara) aur surbhasha.",
-    "\"manjusha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Manjulam manjusha\" - sundar manjusha (pitara) aur surbhasha."
   },
   {
    "type": "p",
    "text": "Sundar bhasha mann ko bhaati hai."
   },
   {
-   "type": "p",
-   "text": "Shabd - manjusha (pitara), manjulam (sundar), surabhasha (sundar bhasha)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sundar bhasha mann ko bhaati hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ bhasha mann ko bhaati hai.",
+     "a": "Sundar"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha se sanskriti jeevit rehti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sundar bhasha mann ko bhaati hai.",
-    "Shabd - manjusha (pitara), manjulam (sundar), surabhasha (sundar bhasha)."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shabd - manjusha (pitara), manjulam (sundar), surabhasha (sundar bhasha)."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Bhasha se sanskriti jeevit rehti hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Bhasha se sanskriti jeevit rehti hai. - ise apne shabdon me samjhao.",
-    "\"sahityam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bhasha se sanskriti jeevit rehti hai.",
-    "\"sahityam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -166,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -179,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6 line me likho.",
@@ -192,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

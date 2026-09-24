@@ -15,44 +15,57 @@
    "text": "Unit 4"
   },
   {
-   "type": "p",
-   "text": "Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 4 Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur... - ise apne shabdon me samjhao.",
-    "\"care\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ek ________ ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai.",
+     "a": "bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka saar: maa yaadon me hamesha zinda rehti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 4 Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai.",
-    "\"care\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai."
   },
   {
    "type": "p",
    "text": "Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
   },
   {
-   "type": "p",
-   "text": "Doctor ne kaha - \"Iske liye sabse zaroori dawa Vitamin-M hai - M for Mother.\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ek din bachcha bimaar pad gaya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Ek din ________ bimaar pad gaya.",
+     "a": "bachcha"
+    },
+    {
+     "q": "Sahi ya galat batao: POEM - \"I Cannot Remember My Mother\": Kabhi kabhi maa ki shakal yaad nahi rehti, par uski awaaz, uski khushbu aur uski mamta hamesha saath rehti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek din bachcha bimaar pad gaya.",
-    "Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Doctor ne kaha - \"Iske liye sabse zaroori dawa Vitamin-M hai - M for Mother.\""
   },
   {
    "type": "p",
@@ -61,22 +74,6 @@
   {
    "type": "p",
    "text": "POEM - \"I Cannot Remember My Mother\": Kabhi kabhi maa ki shakal yaad nahi rehti, par uski awaaz, uski khushbu aur uski mamta hamesha saath rehti hai. Kavita ka saar: maa yaadon me hamesha zinda rehti hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Bachcha samjha - maa ki dekh-rekh, pyaar aur samay hi asli tonic hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"memories\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bachcha samjha - maa ki dekh-rekh, pyaar aur samay hi asli tonic hai.",
-    "POEM - \"I Cannot Remember My Mother\": Kabhi kabhi maa ki shakal yaad nahi rehti, par uski awaaz, uski khushbu aur uski mamta hamesha saath rehti hai.",
-    "\"memories\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -133,29 +130,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Maa ka pyaar - sabse badi dawa."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: care, emotion, memories, poem.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Vitamin-M kis liye?",
@@ -164,8 +144,7 @@
         "sharir ki dawa",
         "khana"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Bachcha bimaar hua to?",
@@ -174,8 +153,7 @@
         "akela raha",
         "school gaya"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kavita me kya yaad rehti hai?",
@@ -184,205 +162,113 @@
         "sifaarish",
         "paisa"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko...\nKathan II: Ek din bachcha bimaar pad gaya",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan\nKathan II: care - yaadein",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (care dekh-rekh hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Bachcha samjha - maa ki dekh-rekh, pyaar aur samay hi asli tonic hai\nKathan II: POEM - \"I Cannot Remember My Mother\": Kabhi kabhi maa ki shakal yaad nahi rehti, par uski...",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai.\nKaaran (R): Kavita ka saar: maa yaadon me hamesha zinda rehti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Doctor ne kaha - \"Iske liye sabse zaroori dawa Vitamin-M hai - M for Mother.\"\nKaaran (R): Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ek din bachcha bimaar pad gaya.\nKaaran (R): Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "\"Care\" ka matlab likho.",
-       "a": "Dekh-rekh, parvarish.",
-       "marks": 2
+       "a": "Dekh-rekh, parvarish."
       },
       {
        "q": "Kavita ka mool bhav kya hai?",
-       "a": "Maa ki yaadein hamesha saath rehti hain.",
-       "marks": 2
+       "a": "Maa ki yaadein hamesha saath rehti hain."
       }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Vitamin-M\" aur \"care\" me do farak likho.",
-       "a": "Vitamin-M - maa ka pyaar (mother); care - dekh-rekh",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready...",
-       "a": "Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Ek din bachcha bimaar pad gaya",
-       "a": "Ek din bachcha bimaar pad gaya",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan",
-       "a": "Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Maa/pita ya dekh-rekh karne wale ke bare me 6 line likho.",
-       "a": "Apne shabdon me likho: Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan.",
-       "marks": 5
+       "a": "Apne shabdon me likho: Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
       },
       {
        "q": "Apni 6 line ki kavita \"Maa\" likho.",
-       "a": "Apne shabdon me likho: Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Apne shabdon me likho: Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Unit 4 Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan",
-       "sub": [
+       "q": "Aadhaar paath: Vitamin-M | I Cannot Remember My Mother",
+       "passage": "Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya.",
+       "parts": [
         {
-         "q": "Passage ke anusaar care ke baare me likha hai - do line me batao.",
-         "a": "Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kavita ka saar: maa yaadon me hamesha zinda rehti hai.",
+         "a": "Kavita ka saar: maa yaadon me hamesha zinda rehti hai."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Ek din bachcha bimaar pad gaya",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: Vitamin-M ke liye kya diya gaya hai?",
+         "a": "maa ka pyaar (mother)"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Maa ka pyaar - sabse badi dawa."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Vitamin-M kis liye?",
-    "options": [
-     "maa ka pyaar",
-     "sharir ki dawa",
-     "khana"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Bachcha bimaar hua to?",
-    "options": [
-     "maa ne dekh-rekh ki",
-     "akela raha",
-     "school gaya"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kavita me kya yaad rehti hai?",
-    "options": [
-     "awaaz aur mamta",
-     "sifaarish",
-     "paisa"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "\"Care\" ka matlab likho.",
-    "a": "Dekh-rekh, parvarish."
-   },
-   {
-    "q": "Kavita ka mool bhav kya hai?",
-    "a": "Maa ki yaadein hamesha saath rehti hain."
-   }
-  ],
-  "long": [
-   {
-    "q": "Maa/pita ya dekh-rekh karne wale ke bare me 6 line likho.",
-    "a": "Apne shabdon me likho: Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
-   },
-   {
-    "q": "Apni 6 line ki kavita \"Maa\" likho.",
-    "a": "Apne shabdon me likho: Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
-   }
-  ],
-  "hots": []
- }
+ ]
 }

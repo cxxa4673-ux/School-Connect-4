@@ -15,24 +15,37 @@
    "text": "Prakash ka niyam, darpan ka jadu aur lens ka hisaab."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 3 - Natural Phenomena: 12 marks ka bhaag",
+   "marks": "1 MCQ/AR + ek 3-ank ka numerical + aksar case study (lens/mirror formula)",
+   "asked": "Mirror aur lens formula ke numerical, magnification, sign convention, refractive index, power of lens, ray diagram",
+   "tip": "Sign convention (-u, +v, +f) likhna kabhi na bhoolo - numerical me aadhe ank isi ek line se milte hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Prakash seedhi line me chalta hai. Reflection ke niyam: aapattan kone = paravartan kone; kiran, normal aur paravartit kiran ek hi tal me."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Prakash ka niyam, darpan ka jadu aur lens ka hisaab. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"reflection\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ seedhi line me chalta hai.",
+     "a": "Prakash"
+    },
+    {
+     "q": "Table dekhkar batao: Avatal darpan ka f ka chinh kya hai?",
+     "a": "f negative"
+    },
+    {
+     "q": "Sahi ya galat batao: Chinh sanket (sign convention): doori darpan/lens ke pole se naapi jaati hai; aapatti kiran ki taraf ki doori negative.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Prakash ka niyam, darpan ka jadu aur lens ka hisaab.",
-    "Prakash seedhi line me chalta hai.",
-    "\"reflection\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +56,28 @@
    "text": "Vakrata trijya (R) = 2 x focus doori (f) - R = 2f."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Samtal darpan: pratibimb aabhasi (virtual), seedha, barabar; gol darpan avatal (concave)... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Samtal darpan: pratibimb aabhasi (virtual), seedha, barabar; gol darpan avatal (concave) aur uttal (convex) hote hain.",
-    "Vakrata trijya (R) = 2 x focus doori (f) - R = 2f."
-   ]
-  },
-  {
    "type": "p",
    "text": "Darpan sutra: 1/v + 1/u = 1/f ; aavardhan m = -v/u (h'/h)."
   },
   {
-   "type": "p",
-   "text": "Refraction ke niyam (Snell): sin i / sin r = n (apvartanank) - n = c/v."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Darpan sutra: 1/v + 1/u = 1/f ; aavardhan m = -v/u (h'/h). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"darpan sutra\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ ke niyam: aapattan kone = paravartan kone; kiran, normal aur paravartit kiran ek hi tal me.",
+     "a": "Reflection"
+    },
+    {
+     "q": "Sahi ya galat batao: Lens sutra: 1/v - 1/u = 1/f; lens ki kshamta P = 1/f (meter me) - unit dioptre (D).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Darpan sutra: 1/v + 1/u = 1/f ; aavardhan m = -v/u (h'/h).",
-    "Refraction ke niyam (Snell): sin i / sin r = n (apvartanank) - n = c/v.",
-    "\"darpan sutra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Refraction ke niyam (Snell): sin i / sin r = n (apvartanank) - n = c/v."
   },
   {
    "type": "p",
@@ -159,29 +158,115 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: numerical me sign (+/-) likhna mat bhoolo - warna poora answer galat."
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Sign convention galat lagana - u hamesha negative, aur concave ke liye f negative.",
+    "Magnification me chinh bhoolna: m negative ka matlab image ulti (inverted) hai.",
+    "Concave mirror aur convex mirror ka upyog ulta likh dena (concave: shaving/dentist; convex: rear-view/security mirror).",
+    "Power of lens ki ikai na likhna - dioptre (D), aur f metre me lena.",
+    "Ray diagram me sahi path na banana - pole se jaane wali ray wahi se reflect hoti hai, centre of curvature se jaane wali wapas usi path par."
+   ],
+   "tag": "board-extra"
   },
   {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
    "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: reflection, refraction, darpan sutra, lens sutra, dioptre.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
+    "Mirror formula: 1/v + 1/u = 1/f   (f = R/2)",
+    "Lens formula: 1/v - 1/u = 1/f",
+    "Magnification (mirror): m = -v/u  |  (lens): m = v/u",
+    "Power: P = 1/f (metre me), ikai dioptre (D)",
+    "Refractive index: n = c/v = sin i / sin r",
+    "Relative RI: n21 = n2/n1; 1/f = (n-1)(1/R1 - 1/R2)",
+    "Critical angle: sin C = 1/n"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Plane mirror",
+     "image virtual, seedhi, same size, lateral inversion"
+    ],
+    [
+     "Concave mirror",
+     "converging - use: shaving, dentist, headlight"
+    ],
+    [
+     "Convex mirror",
+     "diverging - use: rear-view, security; hamesha virtual-chhoti image"
+    ],
+    [
+     "Mirror formula",
+     "1/v + 1/u = 1/f"
+    ],
+    [
+     "Magnification",
+     "m = -v/u (mirror), m = v/u (lens)"
+    ],
+    [
+     "Refraction",
+     "light ka jhukna - ghanatva badalne par"
+    ],
+    [
+     "Refractive index",
+     "n = c/v; heera 2.42, kanch ~1.5, paani 1.33"
+    ],
+    [
+     "Convex lens",
+     "converging, P positive, camera/aankh me"
+    ],
+    [
+     "Concave lens",
+     "diverging, P negative, chashme me"
+    ],
+    [
+     "Lens formula",
+     "1/v - 1/u = 1/f; m = v/u"
+    ],
+    [
+     "Power",
+     "P = 1/f (D); contact lens ka power add hota hai (P1 + P2)"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Ek concave mirror ki focal length 15 cm hai. Object 30 cm dur rakha hai. Image ki sthiti aur prakriti batao.",
+     "a": "u = -30, f = -15: 1/v = 1/f - 1/u = -1/15 + 1/30 = -1/30 -> v = -30 cm. m = -v/u = -1 - image same size, ulti, real, 30 cm par.",
+     "marks": 3
+    },
+    {
+     "q": "Ek convex lens ki power +2.5 D hai. Iski focal length batao aur iska upyog likho.",
+     "a": "f = 1/P = 1/2.5 = 0.4 m = 40 cm (positive - converging). Use: chhota magnifier / reading lens.",
+     "marks": 2
+    },
+    {
+     "q": "Siraj me total internal reflection kyun hota hai?",
+     "a": "Heere ka RI 2.4 hai isliye critical angle bahut chhota (~24 degree) hai - zyada tar kirnen andar hi reflect hoti hain aur chamak dikhti hai.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "f = 10 cm to R?",
@@ -190,8 +275,7 @@
         "5 cm",
         "10 cm"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Lens ki kshamta ka unit?",
@@ -200,8 +284,7 @@
         "newton",
         "joule"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "n = c/v me n kya hai?",
@@ -210,8 +293,7 @@
         "vakrata",
         "aavardhan"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Samtal darpan ka pratibimb?",
@@ -220,8 +302,7 @@
         "real",
         "ulta"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Convex lens kis kaam aata hai?",
@@ -230,228 +311,149 @@
         "phailana",
         "rokna"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Prakash ka niyam, darpan ka jadu aur lens ka hisaab\nKathan II: Prakash seedhi line me chalta hai",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prakash seedhi line me chalta hai.\nKaaran (R): Chinh sanket (sign convention): doori darpan/lens ke pole se naapi jaati hai; aapatti kiran ki taraf ki doori negative.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Reflection ke niyam: aapattan kone = paravartan kone; kiran, normal aur paravartit kiran ek hi tal me.\nKaaran (R): Lens sutra: 1/v - 1/u = 1/f; lens ki kshamta P = 1/f (meter me) - unit dioptre (D).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Samtal darpan: pratibimb aabhasi (virtual), seedha, barabar; gol darpan avatal (concave) aur uttal (convex) hote hain.\nKaaran (R): Vakrata trijya (R) = 2 x focus doori (f) - R = 2f.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Darpan sutra likho.",
-       "a": "1/v + 1/u = 1/f.",
-       "marks": 2
-      },
-      {
-       "q": "Ek lens ki kshamta 2.5 D hai - f kitna?",
-       "a": "f = 1/2.5 = 0.4 m = 40 cm.",
-       "marks": 2
+       "a": "1/v + 1/u = 1/f."
       },
       {
        "q": "Aavardhan ka formula likho.",
-       "a": "m = h'/h = -v/u (darpan ke liye).",
-       "marks": 2
+       "a": "m = h'/h = -v/u (darpan ke liye)."
       },
       {
        "q": "Refraction kya hai?",
-       "a": "Prakash ka ek madhyam se doosre me jaate waqt mudna.",
-       "marks": 2
+       "a": "Prakash ka ek madhyam se doosre me jaate waqt mudna."
       }
-     ],
-     "marks_each": 2,
-     "total": 8,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "\"Avatal darpan\" aur \"Uttal darpan\" me do farak likho.",
-       "a": "Avatal darpan - f negative; Uttal darpan - f positive",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Prakash ka niyam, darpan ka jadu aur lens ka hisaab",
-       "a": "Prakash ka niyam, darpan ka jadu aur lens ka hisaab",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Prakash seedhi line me chalta hai",
-       "a": "Prakash seedhi line me chalta hai",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Reflection ke niyam: aapattan kone = paravartan kone; kiran, normal...",
-       "a": "Reflection ke niyam: aapattan kone = paravartan kone; kiran, normal aur paravartit kiran ek hi tal me",
-       "marks": 3
+       "q": "Ek lens ki kshamta 2.5 D hai - f kitna?",
+       "a": "f = 1/2.5 = 0.4 m = 40 cm."
       }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
+     ]
     },
     {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Ek vastu avatal darpan se 20 cm door hai, f = 15 cm. Pratibimb ki sthiti aur aavardhan nikaalo.",
-       "a": "1/v = 1/f - 1/u = 1/15 - 1/(-20) = 7/60 -> v = 60/7 lagbhag 8.6 cm; m = -v/u = -(8.6)/(-20) = 0.43 (chhota, seedha).",
-       "marks": 5
+       "a": "1/v = 1/f - 1/u = 1/15 - 1/(-20) = 7/60 -> v = 60/7 lagbhag 8.6 cm; m = -v/u = -(8.6)/(-20) = 0.43 (chhota, seedha)."
       },
       {
        "q": "Convex lens f = 20 cm, vastu 30 cm door - pratibimb kahan?",
-       "a": "1/v = 1/f + 1/u = 1/20 + 1/(-30) = 1/60 -> v = 60 cm (doosri taraf, real).",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "1/v = 1/f + 1/u = 1/20 + 1/(-30) = 1/60 -> v = 60 cm (doosri taraf, real)."
+      },
+      {
+       "q": "Uttal darpan ka use gaadi me kyun hota hai - 4 line likho.",
+       "a": "Chhota par chaude kshetra ka pratibimb dikhata hai, isliye peeche ka zyada hissa dikhta hai."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Prakash ka niyam, darpan ka jadu aur lens ka hisaab Prakash seedhi line me chalta hai. Reflection ke niyam: aapattan kone = paravartan kone; kiran, normal aur paravartit kiran ek hi tal me",
-       "sub": [
+       "q": "Aadhaar paath: Light - Reflection and Refraction",
+       "passage": "Prakash seedhi line me chalta hai. Reflection ke niyam: aapattan kone = paravartan kone; kiran, normal aur paravartit kiran ek hi tal me.",
+       "parts": [
         {
-         "q": "Passage ke anusaar reflection ke baare me likha hai - do line me batao.",
-         "a": "Prakash ka niyam, darpan ka jadu aur lens ka hisaab",
-         "marks": 1
+         "q": "Passage me aaye \"reflection\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Prakash seedhi line me chalta hai."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Prakash seedhi line me chalta hai",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Chinh sanket (sign convention): doori darpan/lens ke pole se naapi jaati hai; aapatti kira",
+         "a": "Chinh sanket (sign convention): doori darpan/lens ke pole se naapi jaati hai; aapatti kiran ki taraf ki doori negative."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Reflection ke niyam: aapattan kone = paravartan kone; kiran, normal aur paravartit kiran ek hi tal me",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Avatal darpan ke liye kya diya gaya hai?",
+         "a": "f negative"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek bachcha deewar par kaagaz par lens se dhoop jama karta hai. Kaagaz jal jaata hai - kaun sa lens aur kyun?",
+       "a": "Convex lens - praksh ek bindu par jama hota hai, garmi badhti hai."
+      },
+      {
+       "q": "Kyun paani me rakhi chhadi modi hui dikhti hai?",
+       "a": "Refraction - paani aur hawa ka apvartanank alag hai."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 40,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: numerical me sign (+/-) likhna mat bhoolo - warna poora answer galat."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "f = 10 cm to R?",
-    "options": [
-     "20 cm",
-     "5 cm",
-     "10 cm"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Lens ki kshamta ka unit?",
-    "options": [
-     "dioptre",
-     "newton",
-     "joule"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "n = c/v me n kya hai?",
-    "options": [
-     "apvartanank",
-     "vakrata",
-     "aavardhan"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Samtal darpan ka pratibimb?",
-    "options": [
-     "virtual aur seedha",
-     "real",
-     "ulta"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Convex lens kis kaam aata hai?",
-    "options": [
-     "praksh jama karna",
-     "phailana",
-     "rokna"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Darpan sutra likho.",
-    "a": "1/v + 1/u = 1/f."
-   },
-   {
-    "q": "Ek lens ki kshamta 2.5 D hai - f kitna?",
-    "a": "f = 1/2.5 = 0.4 m = 40 cm."
-   },
-   {
-    "q": "Aavardhan ka formula likho.",
-    "a": "m = h'/h = -v/u (darpan ke liye)."
-   },
-   {
-    "q": "Refraction kya hai?",
-    "a": "Prakash ka ek madhyam se doosre me jaate waqt mudna."
-   }
-  ],
-  "long": [
-   {
-    "q": "Ek vastu avatal darpan se 20 cm door hai, f = 15 cm. Pratibimb ki sthiti aur aavardhan nikaalo.",
-    "a": "1/v = 1/f - 1/u = 1/15 - 1/(-20) = 7/60 -> v = 60/7 lagbhag 8.6 cm; m = -v/u = -(8.6)/(-20) = 0.43 (chhota, seedha)."
-   },
-   {
-    "q": "Convex lens f = 20 cm, vastu 30 cm door - pratibimb kahan?",
-    "a": "1/v = 1/f + 1/u = 1/20 + 1/(-30) = 1/60 -> v = 60 cm (doosri taraf, real)."
-   },
-   {
-    "q": "Uttal darpan ka use gaadi me kyun hota hai - 4 line likho.",
-    "a": "Chhota par chaude kshetra ka pratibimb dikhata hai, isliye peeche ka zyada hissa dikhta hai."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek bachcha deewar par kaagaz par lens se dhoop jama karta hai. Kaagaz jal jaata hai - kaun sa lens aur kyun?",
-    "a": "Convex lens - praksh ek bindu par jama hota hai, garmi badhti hai."
-   },
-   {
-    "q": "Kyun paani me rakhi chhadi modi hui dikhti hai?",
-    "a": "Refraction - paani aur hawa ka apvartanank alag hai."
-   }
-  ]
- }
+ ]
 }

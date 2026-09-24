@@ -15,24 +15,28 @@
    "text": "Parchhai se aage - mirror aur lens ka kamaal!"
   },
   {
-   "type": "p",
-   "text": "Prakash seedhi line me chalta hai; kisi cheez se takra kar palat jaata hai - reflection."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Parchhai se aage - mirror aur lens ka kamaal! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"reflection\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Prakash seedhi line me chalta hai; kisi cheez se takra kar palat jaata hai - ________.",
+     "a": "reflection"
+    },
+    {
+     "q": "concave kya hai? Apne shabdon me likho.",
+     "a": "Lens: avatal lens (convex) prakashein ek jagah jama karta hai - aag lagane wala lens; avatal (concave) phailaata hai."
+    },
+    {
+     "q": "Table dekhkar batao: Samtal darpan ka kaisa pratibimb kya hai?",
+     "a": "seedha, barabar"
+    }
    ],
-   "answers": [
-    "Parchhai se aage - mirror aur lens ka kamaal!",
-    "Prakash seedhi line me chalta hai; kisi cheez se takra kar palat jaata hai - reflection.",
-    "\"reflection\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prakash seedhi line me chalta hai; kisi cheez se takra kar palat jaata hai - reflection."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Reflection ke 2 niyam: aapattan kone (i) = paravartan kone (r); aapatti kiran, paravartit... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ ke 2 niyam: aapattan kone (i) = paravartan kone (r); aapatti kiran, paravartit kiran aur normal ek hi tal me hote hain.",
+     "a": "Reflection"
+    },
+    {
+     "q": "Sahi ya galat batao: Aankh: lens ki tarah kaam karti hai; myopia (door nahi dikhta) aur hypermetropia (paas nahi dikhta) - chashme se theek.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Reflection ke 2 niyam: aapattan kone (i) = paravartan kone (r); aapatti kiran, paravartit kiran aur normal ek hi tal me hote hain.",
-    "Samtal darpan (plane mirror): seedha pratibimb, barabar aakar, par bayen-dahine palat jaate hain."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Lens: avatal lens (convex) prakashein ek jagah jama karta hai - aag lagane wala lens; avatal (concave) phailaata hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "Gol darpan: avatal (concave) andar dhansa - aakar bada dikhata hai (dentist ka mirror);... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"convex\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Gol darpan: avatal (concave) andar dhansa - aakar bada dikhata hai (dentist ka mirror); uttal (convex) bahar ubhra - chhota par zyada jagah dikhata hai (gadi ka side mirror).",
-    "Lens: avatal lens (convex) prakashein ek jagah jama karta hai - aag lagane wala lens; avatal (concave) phailaata hai.",
-    "\"convex\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -188,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Concave mirror ka ek upyog likho.",
@@ -201,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek samtal darpan me apna image dekh kar 4 baatein likho (aakar, seedha/ulta, doori, bayen-dahina).",

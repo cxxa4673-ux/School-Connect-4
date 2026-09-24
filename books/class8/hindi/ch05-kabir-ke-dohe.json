@@ -15,46 +15,52 @@
    "text": "Kabir ke Dohe - dohe | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Kabir ke dohe - nirgun bhakti aur samajik sandesh."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Kabir ke Dohe - dohe | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kabir\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________: \"bura jo dekhan main chala, bura na milya koye\".",
+     "a": "Udaharan"
+    },
+    {
+     "q": "Table dekhkar batao: Bura jo dekhan main chala ka seekh kya hai?",
+     "a": "apne andar dekho"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: niti, bhakti aur samajik drishti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kabir ke Dohe - dohe | bhav-arth, shabd aur abhyas.",
-    "Kabir ke dohe - nirgun bhakti aur samajik sandesh.",
-    "\"kabir\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kabir ke dohe - nirgun bhakti aur samajik sandesh."
   },
   {
    "type": "p",
    "text": "Sadguru, satsang aur mann ki shuddhi."
   },
   {
-   "type": "p",
-   "text": "Andhvishwas (superstition) ka virodh."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sadguru, satsang aur mann ki shuddhi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Sadguru, ________ aur mann ki shuddhi.",
+     "a": "satsang"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha - sadhukkadi (mix of Hindi dialects).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sadguru, satsang aur mann ki shuddhi.",
-    "Andhvishwas (superstition) ka virodh."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Andhvishwas (superstition) ka virodh."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Udaharan: \"bura jo dekhan main chala, bura na milya koye\"."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Bhasha - sadhukkadi (mix of Hindi dialects). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"satsang\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bhasha - sadhukkadi (mix of Hindi dialects).",
-    "Udaharan: \"bura jo dekhan main chala, bura na milya koye\".",
-    "\"satsang\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -160,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -173,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -186,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

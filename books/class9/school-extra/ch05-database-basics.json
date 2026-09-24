@@ -19,22 +19,6 @@
    "text": "Database - organised data ka sangrah."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
-   "items": [
-    "Database Basics and DBMS (Information Technology) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"database\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Database Basics and DBMS (Information Technology) - padho, samjho, karo.",
-    "Database - organised data ka sangrah.",
-    "\"database\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Table - row (record) aur column (field)."
   },
@@ -43,42 +27,12 @@
    "text": "Primary key - har record ki alag pehchaan."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Table - row (record) aur column (field). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Table - row (record) aur column (field).",
-    "Primary key - har record ki alag pehchaan."
-   ]
-  },
-  {
    "type": "p",
    "text": "Query se sawaal puchhte hain - SQL."
   },
   {
    "type": "p",
    "text": "DBMS ke fayde - suraksha, speed, sharing."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Query se sawaal puchhte hain - SQL. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"primary key\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Query se sawaal puchhte hain - SQL.",
-    "DBMS ke fayde - suraksha, speed, sharing.",
-    "\"primary key\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -130,29 +84,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: database, table, primary key, sql.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Database Basics and DBMS ke bare me kaun sa kathan sahi hai?",
@@ -161,8 +98,7 @@
         "Ye baat paath me nahi aati",
         "Iska Database Basics and DBMS se koi sambandh nahi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Database Basics and DBMS ke bare me kaun si baat yaad rakhni chahiye?",
@@ -171,218 +107,131 @@
         "Koi baat yaad rakhne layak nahi",
         "Sirf khelne ke liye padhna hai"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Database Basics and DBMS (Information Technology) - padho, samjho, karo\nKathan II: Database - organised data ka sangrah",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Table - row (record) aur column (field)\nKathan II: Field - sawaal",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Field ek column hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Query se sawaal puchhte hain - SQL\nKathan II: DBMS ke fayde - suraksha, speed, sharing",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Record - ek row\nKathan II: Record - ek column",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Record ek row hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Database - organised data ka sangrah.\nKaaran (R): DBMS ke fayde - suraksha, speed, sharing.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Query se sawaal puchhte hain - SQL.\nKaaran (R): Database - organised data ka sangrah.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Table - row (record) aur column (field).\nKaaran (R): Primary key - har record ki alag pehchaan.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Database Basics and DBMS ke bare me ek line likho.",
-       "a": "Database - organised data ka sangrah",
-       "marks": 2
+       "a": "Database - organised data ka sangrah"
       },
       {
        "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-       "a": "Ek zaroori shabd: database",
-       "marks": 2
+       "a": "Ek zaroori shabd: database"
       }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Record\" aur \"Field\" me do farak likho.",
-       "a": "Record - ek row; Field - ek column",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Database Basics and DBMS (Information Technology) - padho, samjho,...",
-       "a": "Database Basics and DBMS (Information Technology) - padho, samjho, karo",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Database - organised data ka sangrah",
-       "a": "Database - organised data ka sangrah",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Table - row (record) aur column (field)",
-       "a": "Table - row (record) aur column (field)",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Database Basics and DBMS par 5 line likho - kya, kaise aur kyun.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       },
       {
        "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Vyavharik upay likho - 3-4 bindu."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Database Basics and DBMS (Information Technology) - padho, samjho, karo Database - organised data ka sangrah. Table - row (record) aur column (field)",
-       "sub": [
+       "q": "Aadhaar paath: Database Basics and DBMS",
+       "passage": "Database - organised data ka sangrah. Table - row (record) aur column (field).",
+       "parts": [
         {
-         "q": "Passage ke anusaar database ke baare me likha hai - do line me batao.",
-         "a": "Database Basics and DBMS (Information Technology) - padho, samjho, karo",
-         "marks": 1
+         "q": "Passage me aaye \"database\" shabd ka arth apne shabdon me likho.",
+         "a": "Database - organised data ka sangrah."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Database - organised data ka sangrah",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: DBMS ke fayde - suraksha, speed, sharing.",
+         "a": "DBMS ke fayde - suraksha, speed, sharing."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Table - row (record) aur column (field)",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Record ke liye kya diya gaya hai?",
+         "a": "ek row"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Database Basics and DBMS ke bare me kaun sa kathan sahi hai?",
-    "options": [
-     "Database - organised data ka sangrah",
-     "Ye baat paath me nahi aati",
-     "Iska Database Basics and DBMS se koi sambandh nahi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Database Basics and DBMS ke bare me kaun si baat yaad rakhni chahiye?",
-    "options": [
-     "Table - row (record) aur column (field)",
-     "Koi baat yaad rakhne layak nahi",
-     "Sirf khelne ke liye padhna hai"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Database Basics and DBMS ke bare me ek line likho.",
-    "a": "Database - organised data ka sangrah"
-   },
-   {
-    "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-    "a": "Ek zaroori shabd: database"
-   }
-  ],
-  "long": [
-   {
-    "q": "Database Basics and DBMS par 5 line likho - kya, kaise aur kyun.",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   },
-   {
-    "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-    "a": "Vyavharik upay likho - 3-4 bindu."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   },
-   {
-    "q": "Apne parivar ko is paath ki 2 baat batao.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

@@ -11,28 +11,44 @@
  "chapterTitle": "From Market to Home",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ 4 baje kisan sabzi mandi laata hai.",
+     "a": "Subah"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghar pahunch kar sabzi dhokar pakayi jaati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Sabzi mandi se ghar tak - kitne haath lagte hain!"
   },
   {
-   "type": "p",
-   "text": "Subah 4 baje kisan sabzi mandi laata hai. Wahan aadhati daam tay karte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sabzi mandi se ghar tak - kitne haath lagte hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mandi (market)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Wahan ________ daam tay karte hain.",
+     "a": "aadhati"
+    },
+    {
+     "q": "Sahi ya galat batao: Phir hawker (feriwala) thela lekar gali-gali jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sabzi mandi se ghar tak - kitne haath lagte hain!",
-    "Subah 4 baje kisan sabzi mandi laata hai.",
-    "\"mandi (market)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Subah 4 baje kisan sabzi mandi laata hai. Wahan aadhati daam tay karte hain."
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Ghar pahunch kar sabzi dhokar pakayi jaati hai. Kuch sabzi fridge me rakhi jaati hai, kuch sookhai jaati hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "Phir hawker (feriwala) thela lekar gali-gali jaata hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Phir hawker (feriwala) thela lekar gali-gali jaata hai.",
-    "Kuch log khud mandi jaate hain."
-   ]
   },
   {
    "type": "bullets",
@@ -71,20 +73,6 @@
     "Tumhare ghar me sabzi kaun laata hai?",
     "Mandi me kaam kab shuru hota hai?",
     "Kaun si sabzi zyada din chalti hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Kisan -> mandi -> aadhati -> hawker -> ghar..",
-    "\"aadhati\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kisan -> mandi -> aadhati -> hawker -> ghar.",
-    "\"aadhati\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -142,6 +130,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sabzi ghar tak pahunchne ke kadam likho.",
@@ -155,6 +144,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Sabzi barbaad hone se bachane ke 3 tarike likho.",

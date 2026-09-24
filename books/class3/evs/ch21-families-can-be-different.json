@@ -19,22 +19,6 @@
    "text": "Kisi ghar me maa-papa aur ek bachcha, kisi me dadi-dada bhi, kisi me mama-mami, chacha-chachi. Har parivaar ka apna mel hota hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.1",
-   "items": [
-    "Kuch parivaar chhote, kuch bade - har parivaar khaas! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"parivaar (family)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kuch parivaar chhote, kuch bade - har parivaar khaas!",
-    "Kisi ghar me maa-papa aur ek bachcha, kisi me dadi-dada bhi, kisi me mama-mami, chacha-chachi.",
-    "\"parivaar (family)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "bullets",
    "items": [
     "Chhota parivaar: maa, papa, bachche.",
@@ -50,18 +34,6 @@
     "Tumhare parivaar me kaun-kaun hain?",
     "Bade parivaar ke do faayde batao.",
     "Ghar ke sab log milkar kya karte hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Chhota parivaar: maa, papa, bachche.."
-   ],
-   "answers": [
-    "Chhota parivaar: maa, papa, bachche."
    ]
   },
   {
@@ -119,6 +91,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Chhota parivaar kaun kaun se log?",
@@ -132,6 +105,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne parivaar ke kisi ek sadasya ke baare me 4 line likho.",
@@ -139,22 +113,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.3",
-   "items": [
-    "Kagaz par apna parivaar-vriksh banao (ped jaisa). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"pyar (love)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kagaz par apna parivaar-vriksh banao (ped jaisa).",
-    "Sabke naam likho aur har naam ke aage ek baat likho jo tumne unse seekhi.",
-    "\"pyar (love)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

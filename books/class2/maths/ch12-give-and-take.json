@@ -19,22 +19,6 @@
    "text": "Ghatav me ikai se ikai aur dahai se dahai nikaalte hain. Ikai chhoti ho to dahai se 10 udhaar lete hain (borrow)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
-   "items": [
-    "Kuch do, kuch lo - ghatane ka khel! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ghatav (subtraction)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kuch do, kuch lo - ghatane ka khel!",
-    "Chalo bade numbers ka ghatav karte hain.",
-    "\"ghatav (subtraction)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "bullets",
    "items": [
     "48 - 26: 8 - 6 = 2 (ikai), 4 - 2 = 2 (dahai) -> 22",
@@ -49,18 +33,6 @@
     "45 - 23 kitna hoga?",
     "Borrow kab karte hain?",
     "70 - 35 kitna hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: 48 - 26: 8 - 6 = 2 (ikai), 4 - 2 = 2 (dahai) -> 22."
-   ],
-   "answers": [
-    "48 - 26: 8 - 6 = 2 (ikai), 4 - 2 = 2 (dahai) -> 22"
    ]
   },
   {
@@ -118,6 +90,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "64 - 29 = ___",
@@ -135,6 +108,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek dukan me 90 laddoo the. 47 bik gaye. Kitne bache?",
@@ -144,6 +118,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aisa sawaal banao jiska jawaab 25 ho.",
@@ -151,20 +126,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "50 rupaye do, 28 rupaye ki cheez kharido. - ise apne shabdon me samjhao.",
-    "\"bacha (left)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "50 rupaye do, 28 rupaye ki cheez kharido.",
-    "\"bacha (left)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

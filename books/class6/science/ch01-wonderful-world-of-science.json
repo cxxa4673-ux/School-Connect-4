@@ -15,44 +15,52 @@
    "text": "Science kya hai? Sawaal poochhne ka tarika!"
   },
   {
-   "type": "p",
-   "text": "Science wo tarika hai jisme hum dekhte hain (observation), sawaal poochhte hain aur pariksha (experiment) karke jawaab dhoondhte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Science wo tarika hai jisme hum dekhte hain (observation), sawaal poochhte hain aur... - ise apne shabdon me samjhao.",
-    "\"science\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Hamare aas-paas sab kuch ________ hai - khana pakna, bijli jalna, baarish aana, aur humara saans lena.",
+     "a": "science"
+    },
+    {
+     "q": "Table dekhkar batao: Physics ka kya padhti hai kya hai?",
+     "a": "gati aur oorja"
+    },
+    {
+     "q": "Sahi ya galat batao: Science ka vaada: jigyaasa (curiosity) kabhi khatam nahi hoti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Science wo tarika hai jisme hum dekhte hain (observation), sawaal poochhte hain aur pariksha (experiment) karke jawaab dhoondhte hain.",
-    "\"science\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Science wo tarika hai jisme hum dekhte hain (observation), sawaal poochhte hain aur pariksha (experiment) karke jawaab dhoondhte hain."
   },
   {
    "type": "p",
    "text": "Hamare aas-paas sab kuch science hai - khana pakna, bijli jalna, baarish aana, aur humara saans lena."
   },
   {
-   "type": "p",
-   "text": "Scientific method: nirikshan -> sawaal -> hypothesis -> prayog -> nateeja."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Hamare aas-paas sab kuch science hai - khana pakna, bijli jalna, baarish aana, aur humara... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ method: nirikshan -> sawaal -> hypothesis -> prayog -> nateeja.",
+     "a": "Scientific"
+    },
+    {
+     "q": "Sahi ya galat batao: Science ki teen shakhaayein: Physics (gati, bal, oorja), Chemistry (padarth), Biology (jeev).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hamare aas-paas sab kuch science hai - khana pakna, bijli jalna, baarish aana, aur humara saans lena.",
-    "Scientific method: nirikshan -> sawaal -> hypothesis -> prayog -> nateeja."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Scientific method: nirikshan -> sawaal -> hypothesis -> prayog -> nateeja."
   },
   {
    "type": "p",
@@ -61,22 +69,6 @@
   {
    "type": "p",
    "text": "Kuch bade vaigyanik: Aryabhatta, C.V. Raman, Marie Curie, A.P.J. Abdul Kalam."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Science ki teen shakhaayein: Physics (gati, bal, oorja), Chemistry (padarth), Biology... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"experiment\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Science ki teen shakhaayein: Physics (gati, bal, oorja), Chemistry (padarth), Biology (jeev).",
-    "Kuch bade vaigyanik: Aryabhatta, C.V.",
-    "\"experiment\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -176,6 +168,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Experiment kyun karte hain?",
@@ -189,6 +182,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ek din ke 5 kaam likho jahan science kaam aati hai.",

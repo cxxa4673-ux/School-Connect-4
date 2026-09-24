@@ -15,24 +15,28 @@
    "text": "Chumbak (magnet) ka jadu - dhruv, aakarshan aur kshetra!"
   },
   {
-   "type": "p",
-   "text": "Chumbak lohe ko khinchta hai; do chumbak saman dhruv vikarshit (repel) aur viprit dhruv aakarshit (attract) karte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Chumbak (magnet) ka jadu - dhruv, aakarshan aur kshetra! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chumbak\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Chumbak lohe ko khinchta hai; do ________ saman dhruv vikarshit (repel) aur viprit dhruv aakarshit (attract) karte hain.",
+     "a": "chumbak"
+    },
+    {
+     "q": "chumbak kya hai? Apne shabdon me likho.",
+     "a": "Compass ek chhota chumbak hai jo disha batata hai - yatriyon aur jahaziyon ke liye zaroori."
+    },
+    {
+     "q": "Table dekhkar batao: Loha ka khinchega? kya hai?",
+     "a": "haan"
+    }
    ],
-   "answers": [
-    "Chumbak (magnet) ka jadu - dhruv, aakarshan aur kshetra!",
-    "Chumbak lohe ko khinchta hai; do chumbak saman dhruv vikarshit (repel) aur viprit dhruv aakarshit (attract) karte hain.",
-    "\"chumbak\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chumbak lohe ko khinchta hai; do chumbak saman dhruv vikarshit (repel) aur viprit dhruv aakarshit (attract) karte hain."
   },
   {
    "type": "p",
@@ -45,16 +49,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Chumbak ke do dhruv hote hain: uttar (N) aur dakshin (S). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "dhruv kya hai? Apne shabdon me likho.",
+     "a": "Chumbak ke do dhruv hote hain: uttar (N) aur dakshin (S)."
+    },
+    {
+     "q": "Khaali sthaan bharo: Swatantra latka ________ hamesha N-S me rukta hai.",
+     "a": "chumbak"
+    },
+    {
+     "q": "Sahi ya galat batao: Chumbak garam karne ya jhatka lagane se kamzor ho jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chumbak ke do dhruv hote hain: uttar (N) aur dakshin (S).",
-    "Swatantra latka chumbak hamesha N-S me rukta hai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +73,6 @@
   {
    "type": "p",
    "text": "Chumbak ke aas-paas ka kshetra - lohe ke burade se banaya ja sakta hai (kshetra ki lines)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Chumbak ko loha, cobalt, nickel khinchta hai; lakdi, plastic, kagaz nahi khinchte. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"compass\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chumbak ko loha, cobalt, nickel khinchta hai; lakdi, plastic, kagaz nahi khinchte.",
-    "Chumbak ke aas-paas ka kshetra - lohe ke burade se banaya ja sakta hai (kshetra ki lines).",
-    "\"compass\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -187,6 +181,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Saman dhruv kya karte hain?",
@@ -200,6 +195,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Chumbak ke kshetra ki lines ka chitra banao (lohe ke burade se) aur 4 line likho.",

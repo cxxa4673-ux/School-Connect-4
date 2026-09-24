@@ -19,22 +19,6 @@
    "text": "Din aur raat milkar ek din banate hain. Ghadi par hum dekhte hain ki kitna time hua. Ghadi me do sui hoti hain - chhoti sui ghanta batati hai, lambi sui minute batati hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Subah sooraj nikalta hai, raat me chaand. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ghadi (clock)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Subah sooraj nikalta hai, raat me chaand.",
-    "Chalo time ke baare me seekhein.",
-    "\"ghadi (clock)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "clock",
    "time": "7:00",
    "caption": "Subah 7 baje - school jaane ka time."
@@ -54,18 +38,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Ek din me 24 ghante hote hain.."
-   ],
-   "answers": [
-    "Ek din me 24 ghante hote hain."
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Tum kitne baje school jaate ho?",
@@ -78,20 +50,6 @@
    "kind": "activity",
    "title": "Din ka chart",
    "text": "Kagaz par apna din likho: subah 7 baje uthna, 8 baje nashta, 9 baje school. Bade ki madad se ghadi dekho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Kagaz par apna din likho: subah 7 baje uthna, 8 baje nashta, 9 baje school. - ise apne shabdon me samjhao.",
-    "\"minute\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kagaz par apna din likho: subah 7 baje uthna, 8 baje nashta, 9 baje school.",
-    "\"minute\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",

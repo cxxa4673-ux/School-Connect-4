@@ -15,24 +15,28 @@
    "text": "Har vayask ka vote - duniya ka sabse bada loktantra!"
   },
   {
-   "type": "p",
-   "text": "Universal adult franchise ka matlab: 18 saal ya usse badi umar ka har nagrik vote daal sakta hai - jati, dharm, ling, dhan ke bina."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Har vayask ka vote - duniya ka sabse bada loktantra! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"franchise\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Universal adult ________ ka matlab: 18 saal ya usse badi umar ka har nagrik vote daal sakta hai - jati, dharm, ling, dhan ke bina.",
+     "a": "franchise"
+    },
+    {
+     "q": "Table dekhkar batao: Lok Sabha ka kaun chunta hai kya hai?",
+     "a": "sab nagrik"
+    },
+    {
+     "q": "Sahi ya galat batao: Chunav achar sanhita (Model code of conduct) lagti hai - jhuthe vade, prachar, kharch par niyam.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Har vayask ka vote - duniya ka sabse bada loktantra!",
-    "Universal adult franchise ka matlab: 18 saal ya usse badi umar ka har nagrik vote daal sakta hai - jati, dharm, ling, dhan ke bina.",
-    "\"franchise\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Universal adult franchise ka matlab: 18 saal ya usse badi umar ka har nagrik vote daal sakta hai - jati, dharm, ling, dhan ke bina."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Vote ka adhikaar sadharan taur par 1893 ke New Zealand me pehli baar mila; Bharat me 1950... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Vote ka adhikaar sadharan taur par 1893 ke New Zealand me pehli baar mila; Bharat me 1950 me sarvajanik ________ mila.",
+     "a": "matadhikar"
+    },
+    {
+     "q": "Sahi ya galat batao: EVM aur VVPAT se vote daalte hain; NOTA ka option bhi hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Vote ka adhikaar sadharan taur par 1893 ke New Zealand me pehli baar mila; Bharat me 1950 me sarvajanik matadhikar mila.",
-    "Chunav ka sanchalan Election Commission of India karta hai - mukhya chunav aayukt ke netritva me."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "EVM aur VVPAT se vote daalte hain; NOTA ka option bhi hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Chunav ke prakar: Lok Sabha, Vidhan Sabha, Panchayat/Municipal aur Rajya Sabha... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"Election Commission\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chunav ke prakar: Lok Sabha, Vidhan Sabha, Panchayat/Municipal aur Rajya Sabha (vidhayakon dwara).",
-    "EVM aur VVPAT se vote daalte hain; NOTA ka option bhi hai.",
-    "\"Election Commission\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -187,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Model code of conduct kab lagti hai?",
@@ -200,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Chunav me vote daalna kyun zaroori hai - 5 line likho.",

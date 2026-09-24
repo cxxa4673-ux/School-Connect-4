@@ -15,10 +15,6 @@
    "text": "Aam ka Ped (Kahani) - kahani | padho, samjho aur abhyas karo."
   },
   {
-   "type": "p",
-   "text": "Aam (mango) ka ped - gaon ka sabse priya ped."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/story-mango.jpg",
    "caption": "Pakke aam aur bacche.",
@@ -27,40 +23,46 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Aam ka Ped (Kahani) - kahani | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aam\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ped par ________ (shade), fal aur panchi.",
+     "a": "chhaya"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: prakriti, chhaya aur paryavaran.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Aam ka Ped (Kahani) - kahani | padho, samjho aur abhyas karo.",
-    "Aam (mango) ka ped - gaon ka sabse priya ped.",
-    "\"aam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aam (mango) ka ped - gaon ka sabse priya ped."
   },
   {
    "type": "p",
    "text": "Ped par chhaya (shade), fal aur panchi."
   },
   {
-   "type": "p",
-   "text": "Ped ka bachpan (paudha) aur badhna."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ped par chhaya (shade), fal aur panchi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Ped ka ________ (paudha) aur badhna.",
+     "a": "bachpan"
+    },
+    {
+     "q": "Sahi ya galat batao: Aam (mango) ka ped - gaon ka sabse priya ped.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ped par chhaya (shade), fal aur panchi.",
-    "Ped ka bachpan (paudha) aur badhna."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ped ka bachpan (paudha) aur badhna."
   },
   {
    "type": "p",
@@ -69,20 +71,6 @@
   {
    "type": "p",
    "text": "Vishay: prakriti, chhaya aur paryavaran."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Vishay: prakriti, chhaya aur paryavaran. - ise apne shabdon me samjhao.",
-    "\"chhaya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Vishay: prakriti, chhaya aur paryavaran.",
-    "\"chhaya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek ped ka naam likho.",
@@ -176,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Aam ke ped par 4 line likho.",
@@ -189,6 +179,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek paudha lagao aur uska naam likho.",

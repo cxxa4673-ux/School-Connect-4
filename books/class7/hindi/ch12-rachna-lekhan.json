@@ -15,46 +15,48 @@
    "text": "Rachna: Patra, Anuchchhed aur Kahani Lekhan - rachna | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Patra likhne ka format - aupcharik aur anaupcharik."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Rachna: Patra, Anuchchhed aur Kahani Lekhan - rachna | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"patra\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kahani lekhan - ________, ghatna, ant aur seekh.",
+     "a": "patra"
+    },
+    {
+     "q": "Table dekhkar batao: Patra ka hissa kya hai?",
+     "a": "pata, sambodhan, vishay"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha shuddh aur vartani (spelling) sahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Rachna: Patra, Anuchchhed aur Kahani Lekhan - rachna | bhav-arth, shabd aur abhyas.",
-    "Patra likhne ka format - aupcharik aur anaupcharik.",
-    "\"patra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Patra likhne ka format - aupcharik aur anaupcharik."
   },
   {
    "type": "p",
    "text": "Anuchchhed - bhumika, vishay, upasanghar."
   },
   {
-   "type": "p",
-   "text": "Kahani lekhan - patra, ghatna, ant aur seekh."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Anuchchhed - bhumika, vishay, upasanghar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Sahi ya galat batao: Suchna (notice) aur nivedan (application).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Anuchchhed - bhumika, vishay, upasanghar.",
-    "Kahani lekhan - patra, ghatna, ant aur seekh."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kahani lekhan - patra, ghatna, ant aur seekh."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Bhasha shuddh aur vartani (spelling) sahi."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Suchna (notice) aur nivedan (application). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kahani\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Suchna (notice) aur nivedan (application).",
-    "Bhasha shuddh aur vartani (spelling) sahi.",
-    "\"kahani\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -164,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Aupcharik patra kya hai?",
@@ -177,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek patra likho (8 line).",
@@ -190,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek chhoti kahani likho (8 line).",

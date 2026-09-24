@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Chhuk-chhuk karti rail, pahad, nadi, khet - sab dekhte hue jaati hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"train\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Over the ________, over the plains,",
+     "a": "mountains"
+    },
+    {
+     "q": "Sahi ya galat batao: what a wonderful, wonderful sound!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chhuk-chhuk karti rail, pahad, nadi, khet - sab dekhte hue jaati hai!",
-    "Over the mountains, over the plains,",
-    "\"train\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +43,28 @@
    "text": "It crosses the river on a long steel bridge,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "the train moves on with a chuk-chuk-chuk. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "the train moves on with a chuk-chuk-chuk.",
-    "It crosses the river on a long steel bridge,"
-   ]
-  },
-  {
    "type": "p",
    "text": "it climbs up the hill with a huff and a puff."
   },
   {
-   "type": "p",
-   "text": "I see the fields, I see the cows,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "it climbs up the hill with a huff and a puff. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bridge\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: the ________ moves on with a chuk-chuk-chuk.",
+     "a": "train"
+    },
+    {
+     "q": "Sahi ya galat batao: All night long the wheels go round -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "it climbs up the hill with a huff and a puff.",
-    "I see the fields, I see the cows,",
-    "\"bridge\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "I see the fields, I see the cows,"
   },
   {
    "type": "p",
@@ -157,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Write two things the poet sees from the train.",
@@ -170,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about a train journey you have taken or wish to take.",

@@ -15,10 +15,6 @@
    "text": "Kridam Vayam Shlokantyaksharim (Khel) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Antyakshari (aakhri akshar se naya shlok) khel ka paath."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/kids-play.jpg",
    "caption": "Bacche maidan me khelte hue.",
@@ -27,40 +23,46 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Kridam Vayam Shlokantyaksharim (Khel) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"krida\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ (aakhri akshar se naya shlok) khel ka paath.",
+     "a": "Antyakshari"
+    },
+    {
+     "q": "Sahi ya galat batao: Sangathan (team) aur niyam ka palan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kridam Vayam Shlokantyaksharim (Khel) - shabd-arth, vakya aur abhyas.",
-    "Antyakshari (aakhri akshar se naya shlok) khel ka paath.",
-    "\"krida\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Antyakshari (aakhri akshar se naya shlok) khel ka paath."
   },
   {
    "type": "p",
    "text": "Khel se shlok yaad hote hain aur maza aata hai."
   },
   {
-   "type": "p",
-   "text": "Shabd - krida (khel), kridam (khelein), antyakshari."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Khel se shlok yaad hote hain aur maza aata hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Khel se ________ yaad hote hain aur maza aata hai.",
+     "a": "shlok"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - krida (khel), kridam (khelein), antyakshari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Khel se shlok yaad hote hain aur maza aata hai.",
-    "Shabd - krida (khel), kridam (khelein), antyakshari."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shabd - krida (khel), kridam (khelein), antyakshari."
   },
   {
    "type": "p",
@@ -69,20 +71,6 @@
   {
    "type": "p",
    "text": "Vishay: khel, abhyas aur sneh."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Sangathan (team) aur niyam ka palan. - ise apne shabdon me samjhao.",
-    "\"antyakshari\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sangathan (team) aur niyam ka palan.",
-    "\"antyakshari\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -168,6 +156,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -181,6 +170,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -194,6 +184,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

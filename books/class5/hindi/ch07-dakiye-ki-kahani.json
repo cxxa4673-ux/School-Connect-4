@@ -15,24 +15,28 @@
    "text": "Dakiye ki Kahani (Kanwarsinh ki Jubani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Ek dak-sevak (postman) ki zubani apni kahani."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Dakiye ki Kahani (Kanwarsinh ki Jubani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dakiya\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ek ________ (postman) ki zubani apni kahani.",
+     "a": "dak-sevak"
+    },
+    {
+     "q": "samman kya hai? Apne shabdon me likho.",
+     "a": "Chhota kaam bhi bada hota hai - samman ka haq."
+    },
+    {
+     "q": "Sahi ya galat batao: Imaandaari (honesty) aur nishtha (dedication).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Dakiye ki Kahani (Kanwarsinh ki Jubani) - kahani | bhav-arth, shabd aur abhyas.",
-    "Ek dak-sevak (postman) ki zubani apni kahani.",
-    "\"dakiya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek dak-sevak (postman) ki zubani apni kahani."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Roz gaon-gaon chitthi pahunchana - mehnat aur zimmedari. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Roz gaon-gaon chitthi ________ - mehnat aur zimmedari.",
+     "a": "pahunchana"
+    },
+    {
+     "q": "Sahi ya galat batao: Logon ki khushi dekhte hi thakan door.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Roz gaon-gaon chitthi pahunchana - mehnat aur zimmedari.",
-    "Barish, dhoop aur thand me bhi kaam."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Chhota kaam bhi bada hota hai - samman ka haq."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Logon ki khushi dekhte hi thakan door. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gaon\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Logon ki khushi dekhte hi thakan door.",
-    "Chhota kaam bhi bada hota hai - samman ka haq.",
-    "\"gaon\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -178,6 +168,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Dakiya kaun hota hai?",
@@ -191,6 +182,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Dakiye ki ek din ki kahani likho (5 line).",
@@ -204,6 +196,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne mohalle ke ek kaamkaji ki mehnat par 5 line likho.",

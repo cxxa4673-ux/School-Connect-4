@@ -15,46 +15,52 @@
    "text": "Samkon triangle ka sabse bada niyam - jiski khoj Bharat me hui!"
   },
   {
-   "type": "p",
-   "text": "Baudhayana Shulbasutra me samkon triangle ka niyam likha hua hai - Pythagoras se lagbhag 300 saal pehle."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Samkon triangle ka sabse bada niyam - jiski khoj Bharat me hui! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"Baudhayana\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ Shulbasutra me samkon triangle ka niyam likha hua hai - Pythagoras se lagbhag 300 saal pehle.",
+     "a": "Baudhayana"
+    },
+    {
+     "q": "Table dekhkar batao: 3 ka bhuja b kya hai?",
+     "a": "4"
+    },
+    {
+     "q": "Sahi ya galat batao: Is niyam se doori bhi nikaal sakte hain - nakshe par ya khule maidan me.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Samkon triangle ka sabse bada niyam - jiski khoj Bharat me hui!",
-    "Baudhayana Shulbasutra me samkon triangle ka niyam likha hua hai - Pythagoras se lagbhag 300 saal pehle.",
-    "\"Baudhayana\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Baudhayana Shulbasutra me samkon triangle ka niyam likha hua hai - Pythagoras se lagbhag 300 saal pehle."
   },
   {
    "type": "p",
    "text": "Niyam: samkon triangle me (karn)^2 = (aadhaar)^2 + (lamb)^2."
   },
   {
-   "type": "p",
-   "text": "Jaise 3, 4, 5 ka triangle samkon hota hai: 9 + 16 = 25."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Niyam: samkon triangle me (karn)^2 = (aadhaar)^2 + (lamb)^2. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ triplets: 3-4-5, 5-12-13, 8-15-17, 7-24-25.",
+     "a": "Pythagorean"
+    },
+    {
+     "q": "Sahi ya galat batao: Karn (hypotenuse) hamesha sabse badi bhuja hoti hai, samkon ke saamne.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Niyam: samkon triangle me (karn)^2 = (aadhaar)^2 + (lamb)^2.",
-    "Jaise 3, 4, 5 ka triangle samkon hota hai: 9 + 16 = 25."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jaise 3, 4, 5 ka triangle samkon hota hai: 9 + 16 = 25."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Pythagorean triplets: 3-4-5, 5-12-13, 8-15-17, 7-24-25."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Karn (hypotenuse) hamesha sabse badi bhuja hoti hai, samkon ke saamne. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"samkon (right angle)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Karn (hypotenuse) hamesha sabse badi bhuja hoti hai, samkon ke saamne.",
-    "Pythagorean triplets: 3-4-5, 5-12-13, 8-15-17, 7-24-25.",
-    "\"samkon (right angle)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -188,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "5, 12 ke saath kaun sa triplet banta hai?",
@@ -201,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek seedhi 13 m lambi hai aur deewar se 5 m door hai. Deewar ki unchai batao.",

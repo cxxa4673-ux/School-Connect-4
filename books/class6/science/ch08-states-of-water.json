@@ -21,18 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Paani ka safar - barf, paani aur bhaap! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"avastha\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Paani teen ________ me hota hai: thos (barf), dravia (paani) aur gas (bhaap).",
+     "a": "avastha"
+    },
+    {
+     "q": "Table dekhkar batao: Thos ka aakar kya hai?",
+     "a": "nishchit"
+    },
+    {
+     "q": "Sahi ya galat batao: Vaspeekaran garmi aur hawa se tez hota hai - isliye dhoop me kapde jaldi sookhte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Paani ka safar - barf, paani aur bhaap!",
-    "Paani teen avastha me hota hai: thos (barf), dravia (paani) aur gas (bhaap).",
-    "\"avastha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +47,28 @@
    "text": "Vashpeekaran (evaporation): dravia se gas - chhote kan hawa me ud jaate hain; kapde sukhna isi se."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Ghalna (melting): thos se dravia - barf 0 °C par pighalti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ghalna (melting): thos se dravia - barf 0 °C par pighalti hai.",
-    "Vashpeekaran (evaporation): dravia se gas - chhote kan hawa me ud jaate hain; kapde sukhna isi se."
-   ]
-  },
-  {
    "type": "p",
    "text": "Sandran (condensation): gas se dravia - thandi botal ke bahar paani ki boondein."
   },
   {
-   "type": "p",
-   "text": "Sankshepan (freezing): dravia se thos - freezer me paani barf ban jaata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sandran (condensation): gas se dravia - thandi botal ke bahar paani ki boondein. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sandran\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ (evaporation): dravia se gas - chhote kan hawa me ud jaate hain; kapde sukhna isi se.",
+     "a": "Vashpeekaran"
+    },
+    {
+     "q": "Sahi ya galat batao: Water cycle: samundar se bhaap, badal, barish, nadi, phir samundar - yehi chakra chalta rehta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sandran (condensation): gas se dravia - thandi botal ke bahar paani ki boondein.",
-    "Sankshepan (freezing): dravia se thos - freezer me paani barf ban jaata hai.",
-    "\"sandran\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sankshepan (freezing): dravia se thos - freezer me paani barf ban jaata hai."
   },
   {
    "type": "p",
@@ -191,6 +181,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Gas se dravia banane ka naam.",
@@ -204,6 +195,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Water cycle ka chitra banao aur 5 padav likho.",

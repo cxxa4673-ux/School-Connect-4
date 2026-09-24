@@ -15,46 +15,48 @@
    "text": "Vigyan rukta nahi - roz naye sawaal, naye jawaab!"
   },
   {
-   "type": "p",
-   "text": "Vigyan ek tarika hai sochne ka: dekho, sawaal karo, parkho aur seekho."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Vigyan rukta nahi - roz naye sawaal, naye jawaab! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"vigyan (science)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Purane ________ ne jo kaha, aaj ke vaigyanik use aage badhate hain - kabhi sudharate bhi hain.",
+     "a": "vaigyanikon"
+    },
+    {
+     "q": "Sahi ya galat batao: Raman (Raman effect), Homi Bhabha (nuclear), Janaki Ammal (botany) - sabne duniya ko badla.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Vigyan rukta nahi - roz naye sawaal, naye jawaab!",
-    "Vigyan ek tarika hai sochne ka: dekho, sawaal karo, parkho aur seekho.",
-    "\"vigyan (science)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vigyan ek tarika hai sochne ka: dekho, sawaal karo, parkho aur seekho."
   },
   {
    "type": "p",
    "text": "Purane vaigyanikon ne jo kaha, aaj ke vaigyanik use aage badhate hain - kabhi sudharate bhi hain."
   },
   {
-   "type": "p",
-   "text": "Scientific method ke kadam: prashna, parikalpana (hypothesis), prayog, data, nishkarsh."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Purane vaigyanikon ne jo kaha, aaj ke vaigyanik use aage badhate hain - kabhi sudharate... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Vigyan ke kaee kshetra hain: bhautiki, rasayan, ________, khagol aur paryavaran vigyan.",
+     "a": "jeev-vigyan"
+    },
+    {
+     "q": "Sahi ya galat batao: Scientific method ke kadam: prashna, parikalpana (hypothesis), prayog, data, nishkarsh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Purane vaigyanikon ne jo kaha, aaj ke vaigyanik use aage badhate hain - kabhi sudharate bhi hain.",
-    "Scientific method ke kadam: prashna, parikalpana (hypothesis), prayog, data, nishkarsh."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Scientific method ke kadam: prashna, parikalpana (hypothesis), prayog, data, nishkarsh."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Bharat ke vaigyanik - C.V. Raman (Raman effect), Homi Bhabha (nuclear), Janaki Ammal (botany) - sabne duniya ko badla."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Vigyan ke kaee kshetra hain: bhautiki, rasayan, jeev-vigyan, khagol aur paryavaran vigyan. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"prayog (experiment)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Vigyan ke kaee kshetra hain: bhautiki, rasayan, jeev-vigyan, khagol aur paryavaran vigyan.",
-    "Raman (Raman effect), Homi Bhabha (nuclear), Janaki Ammal (botany) - sabne duniya ko badla.",
-    "\"prayog (experiment)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "bullets",
@@ -154,6 +140,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Scientific method ka kram likho.",
@@ -167,6 +154,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek sawaal likho jo tum parkhna chahte ho aur uska poora plan likho. 5 line.",

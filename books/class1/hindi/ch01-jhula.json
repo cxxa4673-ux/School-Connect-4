@@ -15,10 +15,6 @@
    "text": "Jhula (Kavita) - kavita | padho, samjho aur khush ho jao."
   },
   {
-   "type": "p",
-   "text": "Bachche jhule (swing) par jhoolte hain."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/story-swing.jpg",
    "caption": "Jhule par jhoolti bacchi aur dadi.",
@@ -27,40 +23,42 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Jhula (Kavita) - kavita | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"jhula\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ jhule (swing) par jhoolte hain.",
+     "a": "Bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Jhule par baith kar bachche gaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Jhula (Kavita) - kavita | padho, samjho aur khush ho jao.",
-    "Bachche jhule (swing) par jhoolte hain.",
-    "\"jhula\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bachche jhule (swing) par jhoolte hain."
   },
   {
    "type": "p",
    "text": "Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
   },
   {
-   "type": "p",
-   "text": "Jhule par baith kar bachche gaate hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Jhula upar-neeche jaata hai - pavan (wind) ka sahara. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Jhula ________ jaata hai - pavan (wind) ka sahara.",
+     "a": "upar-neeche"
+    }
    ],
-   "answers": [
-    "Jhula upar-neeche jaata hai - pavan (wind) ka sahara.",
-    "Jhule par baith kar bachche gaate hain."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jhule par baith kar bachche gaate hain."
   },
   {
    "type": "p",
@@ -69,18 +67,6 @@
   {
    "type": "p",
    "text": "Vishay: khel aur khushi."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "\"khushi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"khushi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -170,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -183,6 +171,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

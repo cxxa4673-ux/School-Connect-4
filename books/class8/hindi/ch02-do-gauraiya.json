@@ -15,46 +15,48 @@
    "text": "Do Gauraiya (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Do gauraiya (sparrows) ki kahani - dosti aur swatantrata."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Do Gauraiya (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gauraiya\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Do ________ (sparrows) ki kahani - dosti aur swatantrata.",
+     "a": "gauraiya"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: azaadi, daya aur samajh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Do Gauraiya (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
-    "Do gauraiya (sparrows) ki kahani - dosti aur swatantrata.",
-    "\"gauraiya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Do gauraiya (sparrows) ki kahani - dosti aur swatantrata."
   },
   {
    "type": "p",
    "text": "Pinjre ki suvidha aur khule aakash ki azaadi."
   },
   {
-   "type": "p",
-   "text": "Jaanvaron ke bhi bhaav hote hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Pinjre ki suvidha aur khule aakash ki azaadi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ ke bhi bhaav hote hain.",
+     "a": "Jaanvaron"
+    },
+    {
+     "q": "Sahi ya galat batao: Manushya ka jaanvaron ke prati vyavhaar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Pinjre ki suvidha aur khule aakash ki azaadi.",
-    "Jaanvaron ke bhi bhaav hote hain."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron ke bhi bhaav hote hain."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Manushya ka jaanvaron ke prati vyavhaar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Manushya ka jaanvaron ke prati vyavhaar. - ise apne shabdon me samjhao.",
-    "\"azaadi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Manushya ka jaanvaron ke prati vyavhaar.",
-    "\"azaadi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -162,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -175,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -188,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

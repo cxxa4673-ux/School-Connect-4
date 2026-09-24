@@ -19,22 +19,6 @@
    "text": "1857 ka pehla swatantrata sangram."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
-   "items": [
-    "Freedom Fighters (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"swatantrata\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Freedom Fighters (GK) - padho, samjho, karo.",
-    "1857 ka pehla swatantrata sangram.",
-    "\"swatantrata\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Mahatma Gandhi - Dandi Yatra, ahimsa."
   },
@@ -43,40 +27,12 @@
    "text": "Subhash Chandra Bose - Azad Hind Fauj."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Mahatma Gandhi - Dandi Yatra, ahimsa. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Mahatma Gandhi - Dandi Yatra, ahimsa.",
-    "Subhash Chandra Bose - Azad Hind Fauj."
-   ]
-  },
-  {
    "type": "p",
    "text": "Chandrashekhar Azad, Bhagat Singh - kranti."
   },
   {
    "type": "p",
    "text": "15 August 1947 - azadi ka din."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Chandrashekhar Azad, Bhagat Singh - kranti. - ise apne shabdon me samjhao.",
-    "\"bose\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chandrashekhar Azad, Bhagat Singh - kranti.",
-    "\"bose\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Freedom Fighters ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Freedom Fighters par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

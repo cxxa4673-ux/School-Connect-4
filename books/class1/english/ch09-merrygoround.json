@@ -19,22 +19,6 @@
    "text": "Round and round the merry-go-round,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "Jhoola ghoomta hai, hum hasste hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"merry-go-round\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Jhoola ghoomta hai, hum hasste hain!",
-    "Round and round the merry-go-round,",
-    "\"merry-go-round\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "up and down we go."
   },
@@ -47,38 +31,12 @@
    "text": "I see a funny crow."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "I see a horse, I see a train, I see a funny crow. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "I see a horse, I see a train, I see a funny crow."
-   ]
-  },
-  {
    "type": "p",
    "text": "Fisherman and elephant,"
   },
   {
    "type": "p",
    "text": "a boat and a big red bus."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Fisherman and elephant, a boat and a big red bus. - ise apne shabdon me samjhao.",
-    "\"down\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Fisherman and elephant, a boat and a big red bus.",
-    "\"down\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",

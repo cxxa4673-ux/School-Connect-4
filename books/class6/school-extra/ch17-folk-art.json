@@ -19,22 +19,6 @@
    "text": "Madhubani (Bihar) - puraan aur prakriti ke chitr."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
-   "items": [
-    "Folk Art of India (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"madhubani\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Folk Art of India (Art Education) - padho, samjho, karo.",
-    "Madhubani (Bihar) - puraan aur prakriti ke chitr.",
-    "\"madhubani\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Warli (Maharashtra) - safed aur kaala."
   },
@@ -43,42 +27,12 @@
    "text": "Pattachitra (Odisha) - katha-chitr."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Warli (Maharashtra) - safed aur kaala. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Warli (Maharashtra) - safed aur kaala.",
-    "Pattachitra (Odisha) - katha-chitr."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kalamkari (Andhra) - kapde par chhapai."
   },
   {
    "type": "p",
    "text": "Lok-kala roj-marra ki zindagi se aati hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "Kalamkari (Andhra) - kapde par chhapai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"pattachitra\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kalamkari (Andhra) - kapde par chhapai.",
-    "Lok-kala roj-marra ki zindagi se aati hai.",
-    "\"pattachitra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Folk Art of India ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Folk Art of India par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

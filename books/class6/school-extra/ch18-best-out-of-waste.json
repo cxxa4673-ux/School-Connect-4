@@ -19,22 +19,6 @@
    "text": "Kachre se upyogi cheezein banao."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.1",
-   "items": [
-    "Craft: Best out of Waste (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"waste\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Craft: Best out of Waste (Art Education) - padho, samjho, karo.",
-    "Kachre se upyogi cheezein banao.",
-    "\"waste\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Plastic bottle se pot ya bird feeder."
   },
@@ -43,38 +27,12 @@
    "text": "Purane akhbaar se paper bag."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.2",
-   "items": [
-    "Plastic bottle se pot ya bird feeder. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Plastic bottle se pot ya bird feeder."
-   ]
-  },
-  {
    "type": "p",
    "text": "Purane kapde se thaila (bag)."
   },
   {
    "type": "p",
    "text": "Creativity + paryavaran raksha - dono fayde."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.3",
-   "items": [
-    "Creativity + paryavaran raksha - dono fayde. - ise apne shabdon me samjhao.",
-    "\"craft\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Creativity + paryavaran raksha - dono fayde.",
-    "\"craft\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Craft: Best out of Waste ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Craft: Best out of Waste par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

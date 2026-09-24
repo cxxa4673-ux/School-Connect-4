@@ -15,44 +15,48 @@
    "text": "Hitam Manohari Cha Durlabham Vachah (Vani) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Hitam manohari cha durlabham vachah\" - hit aur priya vani durlabh hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Hitam Manohari Cha Durlabham Vachah (Vani) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"hitam\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Hitam manohari cha ________ vachah\" - hit aur priya vani durlabh hai.",
+     "a": "durlabham"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: vani, satya aur vinamrata.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hitam Manohari Cha Durlabham Vachah (Vani) - shabd-arth, vakya aur abhyas.",
-    "\"Hitam manohari cha durlabham vachah\" - hit aur priya vani durlabh hai.",
-    "\"hitam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Hitam manohari cha durlabham vachah\" - hit aur priya vani durlabh hai."
   },
   {
    "type": "p",
    "text": "Sach bolna aur mitha bolna - dono kathin."
   },
   {
-   "type": "p",
-   "text": "Vani (speech) me sanyam rakho."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sach bolna aur mitha bolna - dono kathin. - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Shabd - ________ (hita wali), manohari (man ko harne wali).",
+     "a": "hitam"
+    },
+    {
+     "q": "Sahi ya galat batao: Katu (kadwi) vani se rishte toot jaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sach bolna aur mitha bolna - dono kathin."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vani (speech) me sanyam rakho."
   },
   {
    "type": "p",
@@ -61,22 +65,6 @@
   {
    "type": "p",
    "text": "Katu (kadwi) vani se rishte toot jaate hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Shabd - hitam (hita wali), manohari (man ko harne wali). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"vachah\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shabd - hitam (hita wali), manohari (man ko harne wali).",
-    "Katu (kadwi) vani se rishte toot jaate hain.",
-    "\"vachah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -166,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -179,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -192,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

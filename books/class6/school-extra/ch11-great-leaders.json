@@ -19,22 +19,6 @@
    "text": "Gautam Buddha - karuna aur ahimsa."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
-   "items": [
-    "Great Leaders and Thinkers (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"buddha\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Great Leaders and Thinkers (GK) - padho, samjho, karo.",
-    "Gautam Buddha - karuna aur ahimsa.",
-    "\"buddha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Mahavir Swami - satya aur aparigrah."
   },
@@ -43,42 +27,12 @@
    "text": "Swami Vivekananda - \"utho, jago\" ka sandesh."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Mahavir Swami - satya aur aparigrah. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Mahavir Swami - satya aur aparigrah.",
-    "Swami Vivekananda - \"utho, jago\" ka sandesh."
-   ]
-  },
-  {
    "type": "p",
    "text": "Mahatma Gandhi - satya aur ahimsa ke pujari."
   },
   {
    "type": "p",
    "text": "Dr. Ambedkar - samajik nyay aur samvidhan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Mahatma Gandhi - satya aur ahimsa ke pujari. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gandhi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mahatma Gandhi - satya aur ahimsa ke pujari.",
-    "Ambedkar - samajik nyay aur samvidhan.",
-    "\"gandhi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Great Leaders and Thinkers ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Great Leaders and Thinkers par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

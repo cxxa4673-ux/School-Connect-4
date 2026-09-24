@@ -15,46 +15,48 @@
    "text": "Shehar ki sarkar - Nagar Palika aur Mahanagar Nigam!"
   },
   {
-   "type": "p",
-   "text": "Shehar ki sarkar ko Nagar Palika (Municipality) aur bade shehron me Mahanagar Nigam (Municipal Corporation) kehte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Shehar ki sarkar - Nagar Palika aur Mahanagar Nigam! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"municipality\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Shehar ka pramukh Nagar Pramukh/Mayor hota hai aur prabandhan ke liye ________ (IAS) hota hai.",
+     "a": "Commissioner"
+    },
+    {
+     "q": "Table dekhkar batao: Kachra ka kaun dekh sakta hai kya hai?",
+     "a": "Nagar Nigam"
+    },
+    {
+     "q": "Sahi ya galat batao: Nagar Nigam ko property tax aur sarkar se paisa milta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Shehar ki sarkar - Nagar Palika aur Mahanagar Nigam!",
-    "Shehar ki sarkar ko Nagar Palika (Municipality) aur bade shehron me Mahanagar Nigam (Municipal Corporation) kehte hain.",
-    "\"municipality\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shehar ki sarkar ko Nagar Palika (Municipality) aur bade shehron me Mahanagar Nigam (Municipal Corporation) kehte hain."
   },
   {
    "type": "p",
    "text": "Iske kaam: safai, paani, sadak, naali, street light, park, market aur building ka permission."
   },
   {
-   "type": "p",
-   "text": "Shehar ka pramukh Nagar Pramukh/Mayor hota hai aur prabandhan ke liye Commissioner (IAS) hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Iske kaam: safai, paani, sadak, naali, street light, park, market aur building ka... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Sahi ya galat batao: Shehar me waste management ka kaam bada hota hai - \"sudh kachra\" aur \"gila kachra\" alag-alag.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Iske kaam: safai, paani, sadak, naali, street light, park, market aur building ka permission.",
-    "Shehar ka pramukh Nagar Pramukh/Mayor hota hai aur prabandhan ke liye Commissioner (IAS) hota hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shehar ka pramukh Nagar Pramukh/Mayor hota hai aur prabandhan ke liye Commissioner (IAS) hota hai."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Nagar Nigam ko property tax aur sarkar se paisa milta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Shehar me waste management ka kaam bada hota hai - \"sudh kachra\" aur \"gila kachra\"... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"commissioner\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shehar me waste management ka kaam bada hota hai - \"sudh kachra\" aur \"gila kachra\" alag-alag.",
-    "Nagar Nigam ko property tax aur sarkar se paisa milta hai.",
-    "\"commissioner\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -173,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nagar Nigam ke 3 kaam likho.",
@@ -186,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Mera shehar, meri zimmedari\" par 4 line likho.",

@@ -15,46 +15,52 @@
    "text": "Prithvi ka 71% hissa paani - 5 mahasagar aur 7 mahadesh!"
   },
   {
-   "type": "p",
-   "text": "Prithvi ki satah ke 3 hisse paani (mahasagar) aur 1 hissa zameen (mahadesh) hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Prithvi ka 71% hissa paani - 5 mahasagar aur 7 mahadesh! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mahasagar (ocean)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Saat mahadesh: Asia, Africa, North America, South America, ________, Europe, Australia.",
+     "a": "Antarctica"
+    },
+    {
+     "q": "Table dekhkar batao: Pacific ka khaas baat kya hai?",
+     "a": "sabse bada aur gehra"
+    },
+    {
+     "q": "Sahi ya galat batao: Samundar ka paani khara hota hai kyunki usme namak ghula hua hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Prithvi ka 71% hissa paani - 5 mahasagar aur 7 mahadesh!",
-    "Prithvi ki satah ke 3 hisse paani (mahasagar) aur 1 hissa zameen (mahadesh) hain.",
-    "\"mahasagar (ocean)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ki satah ke 3 hisse paani (mahasagar) aur 1 hissa zameen (mahadesh) hain."
   },
   {
    "type": "p",
    "text": "Saat mahadesh: Asia, Africa, North America, South America, Antarctica, Europe, Australia."
   },
   {
-   "type": "p",
-   "text": "Paanch mahasagar: Pacific, Atlantic, Indian, Southern (Antarctic), Arctic."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Saat mahadesh: Asia, Africa, North America, South America, Antarctica, Europe, Australia. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Pacific sabse bada aur gehla ________ hai.",
+     "a": "mahasagar"
+    },
+    {
+     "q": "Sahi ya galat batao: Marina Trench sabse gehri jagah hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Saat mahadesh: Asia, Africa, North America, South America, Antarctica, Europe, Australia.",
-    "Paanch mahasagar: Pacific, Atlantic, Indian, Southern (Antarctic), Arctic."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Paanch mahasagar: Pacific, Atlantic, Indian, Southern (Antarctic), Arctic."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Samundar ka paani khara hota hai kyunki usme namak ghula hua hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Pacific sabse bada aur gehla mahasagar hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"khara (salty)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Pacific sabse bada aur gehla mahasagar hai.",
-    "Samundar ka paani khara hota hai kyunki usme namak ghula hua hai.",
-    "\"khara (salty)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -173,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Saat mahadesh ke naam likho.",
@@ -186,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek mahasagar ke baare me 4 line likho - size, khaas baat, kis mahadesh ke paas.",

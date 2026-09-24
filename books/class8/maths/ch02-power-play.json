@@ -15,46 +15,52 @@
    "text": "Ghaat (power) - bade guna ka chhota roop!"
   },
   {
-   "type": "p",
-   "text": "Ghaat me adhaar (base) aur ghaatank (exponent) hote hain: 2^5 = 2 x 2 x 2 x 2 x 2 = 32."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ghaat (power) - bade guna ka chhota roop! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ghaat (power)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: a^0 = 1 (a ________ 0 na ho) aur a^(-n) = 1/a^n.",
+     "a": "kabhi"
+    },
+    {
+     "q": "Table dekhkar batao: a^m x a^n ka udaharan kya hai?",
+     "a": "2^3 x 2^4 = 2^7 = 128"
+    },
+    {
+     "q": "Sahi ya galat batao: Computer aur vigyan me ghaat ka istemaal bahut hota hai - jaise 1 GB = 2^30 byte.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ghaat (power) - bade guna ka chhota roop!",
-    "Ghaat me adhaar (base) aur ghaatank (exponent) hote hain: 2^5 = 2 x 2 x 2 x 2 x 2 = 32.",
-    "\"ghaat (power)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ghaat me adhaar (base) aur ghaatank (exponent) hote hain: 2^5 = 2 x 2 x 2 x 2 x 2 = 32."
   },
   {
    "type": "p",
    "text": "Ghaat ke niyam: a^m x a^n = a^(m+n); a^m ÷ a^n = a^(m-n); (a^m)^n = a^(m x n)."
   },
   {
-   "type": "p",
-   "text": "a^0 = 1 (a kabhi 0 na ho) aur a^(-n) = 1/a^n."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ghaat ke niyam: a^m x a^n = a^(m+n); a^m ÷ a^n = a^(m-n); (a^m)^n = a^(m x n). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Bade numbers ko ________ notation me likhte hain: 4,50,000 = 4.5 x 10^5.",
+     "a": "scientific"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghaat me adhaar (base) aur ghaatank (exponent) hote hain: 2^5 = 2 x 2 x 2 x 2 x 2 = 32.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ghaat ke niyam: a^m x a^n = a^(m+n); a^m ÷ a^n = a^(m-n); (a^m)^n = a^(m x n).",
-    "a^0 = 1 (a kabhi 0 na ho) aur a^(-n) = 1/a^n."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "a^0 = 1 (a kabhi 0 na ho) aur a^(-n) = 1/a^n."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Computer aur vigyan me ghaat ka istemaal bahut hota hai - jaise 1 GB = 2^30 byte."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Bade numbers ko scientific notation me likhte hain: 4,50,000 = 4.5 x 10^5. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ghaatank (exponent)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bade numbers ko scientific notation me likhte hain: 4,50,000 = 4.5 x 10^5.",
-    "Computer aur vigyan me ghaat ka istemaal bahut hota hai - jaise 1 GB = 2^30 byte.",
-    "\"ghaatank (exponent)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -173,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Simplify: (5^3)^2.",
@@ -186,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bharat ki jansankhya lagbhag 1.4 x 10^9 hai. Ise aam ankon me likho.",

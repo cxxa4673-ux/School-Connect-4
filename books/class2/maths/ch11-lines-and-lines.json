@@ -19,22 +19,6 @@
    "text": "Seedhi line (straight) sabse chhoti doori hoti hai. Gol aur tedhi lines mudi hui hoti hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
-   "items": [
-    "Seedhi line, tedhi line, gol line - har jagah lines hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"line\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Seedhi line, tedhi line, gol line - har jagah lines hain.",
-    "Seedhi line (straight) sabse chhoti doori hoti hai.",
-    "\"line\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "diagram",
    "name": "shapes_board",
    "caption": "Straight lines se shapes bante hain: triangle, square, rectangle."
@@ -45,18 +29,6 @@
     "Seedhi line - scale se banayi jaati hai.",
     "Khubsoorat line - free hand se, thodi tedhi.",
     "Gol line - circle banane me istemal hoti hai."
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Seedhi line - scale se banayi jaati hai.."
-   ],
-   "answers": [
-    "Seedhi line - scale se banayi jaati hai."
    ]
   },
   {
@@ -73,20 +45,6 @@
    "kind": "activity",
    "title": "Line dhoondo",
    "text": "Class me 5 seedhi lines aur 5 gol lines dhoondo (darwaza, ghadi, kitaab, balti...). Table bana kar likho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Class me 5 seedhi lines aur 5 gol lines dhoondo (darwaza, ghadi, kitaab, balti...). - ise apne shabdon me samjhao.",
-    "\"tedhi (curved)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Class me 5 seedhi lines aur 5 gol lines dhoondo (darwaza, ghadi, kitaab, balti...).",
-    "\"tedhi (curved)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -137,6 +95,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein jinki lines seedhi hain.",
@@ -150,6 +109,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kitaab, ghadi aur ball - kis me seedhi lines hain?",
@@ -159,6 +119,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Bina scale se ek square banao aur phir scale se banao. Kaun sa sahi laga?",

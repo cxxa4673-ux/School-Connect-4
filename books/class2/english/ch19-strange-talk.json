@@ -21,16 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.1",
+   "title": "Ruko aur socho",
    "items": [
-    "\"Quack!\" says the duck upon the pond, - ise apne shabdon me samjhao.",
-    "\"strange (anokha)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"________!\" says the duck upon the pond,",
+     "a": "Quack"
+    },
+    {
+     "q": "Table dekhkar batao: duck ka sound kya hai?",
+     "a": "quack"
+    },
+    {
+     "q": "Sahi ya galat batao: but each one has a meaning, you see!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "\"Quack!\" says the duck upon the pond,",
-    "\"strange (anokha)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,40 +47,28 @@
    "text": "\"Buzz!\" says the bee on the flower,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.2",
-   "items": [
-    "\"Moo!\" says the cow behind the barn, \"Buzz!\" says the bee on the flower, - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "\"Moo!\" says the cow behind the barn, \"Buzz!\" says the bee on the flower,"
-   ]
-  },
-  {
    "type": "p",
    "text": "\"Chirp!\" says the bird on the tree."
   },
   {
-   "type": "p",
-   "text": "\"Hiss!\" says the snake in the grass,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "\"Chirp!\" says the bird on the tree. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"quack\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"Moo!\" says the cow ________ the barn,",
+     "a": "behind"
+    },
+    {
+     "q": "Sahi ya galat batao: All these sounds are strange to me -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "\"Chirp!\" says the bird on the tree.",
-    "\"Hiss!\" says the snake in the grass,",
-    "\"quack\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Hiss!\" says the snake in the grass,"
   },
   {
    "type": "p",
@@ -192,6 +186,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Write two animals and their sounds.",
@@ -205,6 +200,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write a line about your favourite animal and its sound.",

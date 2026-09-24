@@ -15,46 +15,48 @@
    "text": "Samyagvarnaprayogena Brahmaloke Mahiyate (Uchcharan) - shabd-arth, subhashit aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Samyagvarnaprayogena\" - varnon ke sahi prayog se."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Samyagvarnaprayogena Brahmaloke Mahiyate (Uchcharan) - shabd-arth, subhashit aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"samyak\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"________\" - varnon ke sahi prayog se.",
+     "a": "Samyagvarnaprayogena"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: uchcharan aur bhasha shuddhi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Samyagvarnaprayogena Brahmaloke Mahiyate (Uchcharan) - shabd-arth, subhashit aur abhyas.",
-    "\"Samyagvarnaprayogena\" - varnon ke sahi prayog se.",
-    "\"samyak\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Samyagvarnaprayogena\" - varnon ke sahi prayog se."
   },
   {
    "type": "p",
    "text": "Sahi uchcharan se arth saaf hota hai."
   },
   {
-   "type": "p",
-   "text": "Galat uchcharan se arth badal jaata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sahi uchcharan se arth saaf hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Sahi ________ se arth saaf hota hai.",
+     "a": "uchcharan"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - samyak (sahi), varna (akshar), prayogah (prayog).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sahi uchcharan se arth saaf hota hai.",
-    "Galat uchcharan se arth badal jaata hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Galat uchcharan se arth badal jaata hai."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Uchcharan abhyas roz karo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Shabd - samyak (sahi), varna (akshar), prayogah (prayog). - ise apne shabdon me samjhao.",
-    "\"prayogah\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shabd - samyak (sahi), varna (akshar), prayogah (prayog).",
-    "\"prayogah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -166,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -179,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6 line me likho.",
@@ -192,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

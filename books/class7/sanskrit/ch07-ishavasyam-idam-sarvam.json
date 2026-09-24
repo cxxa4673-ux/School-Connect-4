@@ -15,46 +15,48 @@
    "text": "Ishavasyam Idam Sarvam (Upanishad) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Ishavasyam idam sarvam\" - sab jagah ishwar vyapt hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ishavasyam Idam Sarvam (Upanishad) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ishavasyam\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"________ idam sarvam\" - sab jagah ishwar vyapt hai.",
+     "a": "Ishavasyam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: darshan, sanyam aur dharm.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ishavasyam Idam Sarvam (Upanishad) - shabd-arth, vakya aur abhyas.",
-    "\"Ishavasyam idam sarvam\" - sab jagah ishwar vyapt hai.",
-    "\"ishavasyam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Ishavasyam idam sarvam\" - sab jagah ishwar vyapt hai."
   },
   {
    "type": "p",
    "text": "Ishavasyopanishad ka pratham mantra."
   },
   {
-   "type": "p",
-   "text": "Sanyam (renunciation) aur upbhog ka santulan."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ishavasyopanishad ka pratham mantra. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ ka pratham mantra.",
+     "a": "Ishavasyopanishad"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - isha (ishwar), sarvam (sab), vasya (vyapt).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ishavasyopanishad ka pratham mantra.",
-    "Sanyam (renunciation) aur upbhog ka santulan."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sanyam (renunciation) aur upbhog ka santulan."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Shabd - isha (ishwar), sarvam (sab), vasya (vyapt)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Dhan aur prakriti ka sahi upyog. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sanyam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Dhan aur prakriti ka sahi upyog.",
-    "Shabd - isha (ishwar), sarvam (sab), vasya (vyapt).",
-    "\"sanyam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -168,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -181,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -194,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

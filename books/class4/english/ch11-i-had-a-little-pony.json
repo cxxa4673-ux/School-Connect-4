@@ -19,20 +19,6 @@
    "text": "I had a little pony,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
-   "items": [
-    "Ek chhota pony - jo udhaar de kar pachhtana pada! - ise apne shabdon me samjhao.",
-    "\"pony\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek chhota pony - jo udhaar de kar pachhtana pada!",
-    "\"pony\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "his name was Dapple Grey;"
   },
@@ -41,38 +27,12 @@
    "text": "I lent him to a lady"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "his name was Dapple Grey; I lent him to a lady - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "his name was Dapple Grey; I lent him to a lady"
-   ]
-  },
-  {
    "type": "p",
    "text": "to ride a mile away."
   },
   {
    "type": "p",
    "text": "She whipped him, she lashed him,"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "She whipped him, she lashed him, - ise apne shabdon me samjhao.",
-    "\"care\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "She whipped him, she lashed him,",
-    "\"care\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -159,6 +119,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the child stop lending the pony?",
@@ -172,6 +133,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines about an animal you like.",

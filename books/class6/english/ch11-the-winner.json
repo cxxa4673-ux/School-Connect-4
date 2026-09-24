@@ -15,44 +15,48 @@
    "text": "Unit 4 - Sports and Wellness"
   },
   {
-   "type": "p",
-   "text": "Do bhai-behen - Asha aur Aman - daud (race) me bhaag liye."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 4 - Sports and Wellness Do bhai-behen - Asha aur Aman - daud (race) me bhaag liye. - ise apne shabdon me samjhao.",
-    "\"race\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Do bhai-behen - Asha aur Aman - daud (________) me bhaag liye.",
+     "a": "race"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: saath jeetne wali jeet sabse badi hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 4 - Sports and Wellness Do bhai-behen - Asha aur Aman - daud (race) me bhaag liye.",
-    "\"race\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Do bhai-behen - Asha aur Aman - daud (race) me bhaag liye."
   },
   {
    "type": "p",
    "text": "Asha tez daudi par race ke beech me usne dekha ki Aman gir gaya."
   },
   {
-   "type": "p",
-   "text": "Woh ruk gayi, bhai ko uthaya aur dono ne saath daud kar finish ki."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Asha tez daudi par race ke beech me usne dekha ki Aman gir gaya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Asha tez daudi par ________ ke beech me usne dekha ki Aman gir gaya.",
+     "a": "race"
+    },
+    {
+     "q": "Sahi ya galat batao: Referee ne Asha ko \"true winner\" ka medal diya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Asha tez daudi par race ke beech me usne dekha ki Aman gir gaya.",
-    "Woh ruk gayi, bhai ko uthaya aur dono ne saath daud kar finish ki."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Woh ruk gayi, bhai ko uthaya aur dono ne saath daud kar finish ki."
   },
   {
    "type": "p",
@@ -61,20 +65,6 @@
   {
    "type": "p",
    "text": "Referee ne Asha ko \"true winner\" ka medal diya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Log bole - \"Tum jeet sakti thi!\" Asha ne kaha - \"Haan, par saath jeetna achha lagta hai.\"... - ise apne shabdon me samjhao.",
-    "\"support\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Log bole - \"Tum jeet sakti thi!\" Asha ne kaha - \"Haan, par saath jeetna achha lagta hai.\" Referee ne Asha ko \"true winner\" ka medal diya.",
-    "\"support\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -173,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Asha ne kya kaha?",
@@ -186,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Team spirit\" ka matlab kya hai - 5 line likho.",

@@ -15,22 +15,37 @@
    "text": "Part C - Democratic Politics"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Federalism me satta do ya zyada sthar par bantii hai - kendra aur rajya."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Part C - Democratic Politics Federalism me satta do ya zyada sthar par bantii hai -... - ise apne shabdon me samjhao.",
-    "\"federalism\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ me satta do ya zyada sthar par bantii hai - kendra aur rajya.",
+     "a": "Federalism"
+    },
+    {
+     "q": "Table dekhkar batao: Union List ka udaharan kya hai?",
+     "a": "defence, currency"
+    },
+    {
+     "q": "Sahi ya galat batao: Federalism ka fayda: vividhta ko samman, aur vikas sab tak pahunche.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Part C - Democratic Politics Federalism me satta do ya zyada sthar par bantii hai - kendra aur rajya.",
-    "\"federalism\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +56,28 @@
    "text": "Agar vivaad ho to Supreme Court nirnay deta hai - yahi federal ka rakshak hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Bharat me teen list: Union List (defence, foreign), State List (police, kheti),... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Bharat me teen list: Union List (defence, foreign), State List (police, kheti), Concurrent List (shiksha, jangal).",
-    "Agar vivaad ho to Supreme Court nirnay deta hai - yahi federal ka rakshak hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bharat me bhashaon ke aadhar par rajya banane ke liye 1956 ka States Reorganisation Act aaya."
   },
   {
-   "type": "p",
-   "text": "Rajya Sabha rajyaon ke adhikar ki raksha karta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bharat me bhashaon ke aadhar par rajya banane ke liye 1956 ka States Reorganisation Act... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"state list\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Bharat me teen list: Union List (defence, foreign), State List (police, kheti), ________ List (shiksha, jangal).",
+     "a": "Concurrent"
+    },
+    {
+     "q": "Sahi ya galat batao: Decentralisation: panchayat aur nagar nigam tak satta pahunchti hai (73rd aur 74th amendment).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bharat me bhashaon ke aadhar par rajya banane ke liye 1956 ka States Reorganisation Act aaya.",
-    "Rajya Sabha rajyaon ke adhikar ki raksha karta hai.",
-    "\"state list\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rajya Sabha rajyaon ke adhikar ki raksha karta hai."
   },
   {
    "type": "p",
@@ -146,29 +147,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: teen list (Union/State/Concurrent) ki table yaad rakho."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: federalism, union list, state list, decentralisation.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Police kis list me?",
@@ -177,8 +161,7 @@
         "Union",
         "Concurrent"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Shiksha kis list me?",
@@ -187,8 +170,7 @@
         "Union",
         "State"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Rajya Sabha kis liye?",
@@ -197,8 +179,7 @@
         "kanoon",
         "nyay"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "73rd amendment?",
@@ -207,201 +188,123 @@
         "railway",
         "tax"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Part C - Democratic Politics\nKathan II: Federalism me satta do ya zyada sthar par bantii hai - kendra aur rajya",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Bharat me teen list: Union List (defence, foreign), State List (police, kheti),...\nKathan II: State List - shiksha, jangal",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (State List police, kheti hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Bharat me teen list: Union List (defence, foreign), State List (police, kheti), Concurrent List (shiksha, jangal).\nKaaran (R): Federalism ka fayda: vividhta ko samman, aur vikas sab tak pahunche.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Agar vivaad ho to Supreme Court nirnay deta hai - yahi federal ka rakshak hai.\nKaaran (R): Decentralisation: panchayat aur nagar nigam tak satta pahunchti hai (73rd aur 74th amendment).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat me bhashaon ke aadhar par rajya banane ke liye 1956 ka States Reorganisation Act aaya.\nKaaran (R): Rajya Sabha rajyaon ke adhikar ki raksha karta hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Union list ka ek vishay likho.",
-       "a": "Defence ya currency.",
-       "marks": 2
-      },
-      {
-       "q": "Kyun 1956 me rajya banaye gaye?",
-       "a": "Bhasha ke aadhar par.",
-       "marks": 2
+       "a": "Defence ya currency."
       }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "\"Union List\" aur \"State List\" me do farak likho.",
-       "a": "Union List - defence, currency; State List - police, kheti",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Part C - Democratic Politics",
-       "a": "Part C - Democratic Politics",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Federalism me satta do ya zyada sthar par bantii hai - kendra aur...",
-       "a": "Federalism me satta do ya zyada sthar par bantii hai - kendra aur rajya",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Bharat me teen list: Union List (defence, foreign), State List...",
-       "a": "Bharat me teen list: Union List (defence, foreign), State List (police, kheti), Concurrent List (shiksha, jangal)",
-       "marks": 3
+       "q": "Kyun 1956 me rajya banaye gaye?",
+       "a": "Bhasha ke aadhar par."
       }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
+     ]
     },
     {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Federalism ke 4 gun likho.",
-       "a": "Satta baantna, vividhta ko samman, vikas, ekta.",
-       "marks": 5
+       "a": "Satta baantna, vividhta ko samman, vikas, ekta."
       },
       {
        "q": "Panchayat raaj ke fayde 5 line me likho.",
-       "a": "Gaon ki zaroorat, local faisla, mahila bhaagidari, vikas.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Gaon ki zaroorat, local faisla, mahila bhaagidari, vikas."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Part C - Democratic Politics Federalism me satta do ya zyada sthar par bantii hai - kendra aur rajya. Bharat me teen list: Union List (defence, foreign), State List (police, kheti), Concurrent List (shiksha, jangal)",
-       "sub": [
+       "q": "Aadhaar paath: Federalism",
+       "passage": "Federalism me satta do ya zyada sthar par bantii hai - kendra aur rajya. Bharat me teen list: Union List (defence, foreign), State List (police, kheti), Concurrent List (shiksha, jangal).",
+       "parts": [
         {
-         "q": "Passage ke anusaar federalism ke baare me likha hai - do line me batao.",
-         "a": "Part C - Democratic Politics",
-         "marks": 1
+         "q": "Passage me aaye \"federalism\" shabd ka arth apne shabdon me likho.",
+         "a": "Federalism me satta do ya zyada sthar par bantii hai - kendra aur rajya."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Federalism me satta do ya zyada sthar par bantii hai - kendra aur rajya",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Federalism ka fayda: vividhta ko samman, aur vikas sab tak pahunche.",
+         "a": "Federalism ka fayda: vividhta ko samman, aur vikas sab tak pahunche."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Bharat me teen list: Union List (defence, foreign), State List (police, kheti), Concurrent List (shiksha, jangal)",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Union List ke liye kya diya gaya hai?",
+         "a": "defence, currency"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen list (Union/State/Concurrent) ki table yaad rakho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Police kis list me?",
-    "options": [
-     "State",
-     "Union",
-     "Concurrent"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Shiksha kis list me?",
-    "options": [
-     "Concurrent",
-     "Union",
-     "State"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Rajya Sabha kis liye?",
-    "options": [
-     "rajyaon ka pratinidhitva",
-     "kanoon",
-     "nyay"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "73rd amendment?",
-    "options": [
-     "panchayat",
-     "railway",
-     "tax"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Union list ka ek vishay likho.",
-    "a": "Defence ya currency."
-   },
-   {
-    "q": "Kyun 1956 me rajya banaye gaye?",
-    "a": "Bhasha ke aadhar par."
-   }
-  ],
-  "long": [
-   {
-    "q": "Federalism ke 4 gun likho.",
-    "a": "Satta baantna, vividhta ko samman, vikas, ekta."
-   },
-   {
-    "q": "Panchayat raaj ke fayde 5 line me likho.",
-    "a": "Gaon ki zaroorat, local faisla, mahila bhaagidari, vikas."
-   }
-  ],
-  "hots": []
- }
+ ]
 }

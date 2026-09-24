@@ -19,22 +19,6 @@
    "text": "Poster me bada sandesh aur kam shabd."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.1",
-   "items": [
-    "Poster: Save Environment (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"poster\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Poster: Save Environment (Drawing) - padho, samjho, karo.",
-    "Poster me bada sandesh aur kam shabd.",
-    "\"poster\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Save Environment ka zor dikhao."
   },
@@ -43,38 +27,12 @@
    "text": "3R ka chitr banao."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.2",
-   "items": [
-    "Save Environment ka zor dikhao. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Save Environment ka zor dikhao."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rangon ka contrast use karo."
   },
   {
    "type": "p",
    "text": "Poster se logon ko jagrit (aware) karo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.3",
-   "items": [
-    "Poster se logon ko jagrit (aware) karo. - ise apne shabdon me samjhao.",
-    "\"contrast\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Poster se logon ko jagrit (aware) karo.",
-    "\"contrast\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Poster: Save Environment ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Poster: Save Environment par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

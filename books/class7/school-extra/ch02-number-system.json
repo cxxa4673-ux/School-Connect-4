@@ -19,22 +19,6 @@
    "text": "Computer sirf 0 aur 1 samajhta hai - binary."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "Number System: Binary and Decimal (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"binary\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Number System: Binary and Decimal (Computer / IT) - padho, samjho, karo.",
-    "Computer sirf 0 aur 1 samajhta hai - binary.",
-    "\"binary\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Decimal me 0-9, binary me 0-1."
   },
@@ -45,18 +29,6 @@
   {
    "type": "p",
    "text": "1 byte = 8 bit; 1 KB = 1024 byte."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "1 byte = 8 bit; 1 KB = 1024 byte. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "1 byte = 8 bit; 1 KB = 1024 byte."
-   ]
   },
   {
    "type": "p",
@@ -89,22 +61,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "ASCII code akshar ka number hai - A = 65. - ise apne shabdon me samjhao.",
-    "\"5\" kya hota hai?",
-    "\"bit\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "ASCII code akshar ka number hai - A = 65.",
-    "101",
-    "\"bit\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -161,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Number System: Binary and Decimal ke bare me ek line likho.",
@@ -174,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Number System: Binary and Decimal par 5 line likho - kya, kaise aur kyun.",
@@ -187,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

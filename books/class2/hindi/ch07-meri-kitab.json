@@ -15,10 +15,6 @@
    "text": "Meri Kitab (Kavita) - kavita | padho, samjho aur maza karo."
   },
   {
-   "type": "p",
-   "text": "Kitab (book) - hamari dost aur gyaan ka srot."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/kids-reading.jpg",
    "caption": "Ped ke neeche baithkar padhna.",
@@ -27,40 +23,46 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Meri Kitab (Kavita) - kavita | padho, samjho aur maza karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kitab\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kitab (book) - ________ dost aur gyaan ka srot.",
+     "a": "hamari"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: gyaan, aadat aur samman.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Meri Kitab (Kavita) - kavita | padho, samjho aur maza karo.",
-    "Kitab (book) - hamari dost aur gyaan ka srot.",
-    "\"kitab\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kitab (book) - hamari dost aur gyaan ka srot."
   },
   {
    "type": "p",
    "text": "Kitab padhne se nayi baatein seekhte hain."
   },
   {
-   "type": "p",
-   "text": "Kitab ki dekhbhal (care) karni chahiye."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kitab padhne se nayi baatein seekhte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Kitab padhne se nayi ________ seekhte hain.",
+     "a": "baatein"
+    },
+    {
+     "q": "Sahi ya galat batao: Kitab ki dekhbhal (care) karni chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kitab padhne se nayi baatein seekhte hain.",
-    "Kitab ki dekhbhal (care) karni chahiye."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kitab ki dekhbhal (care) karni chahiye."
   },
   {
    "type": "p",
@@ -69,20 +71,6 @@
   {
    "type": "p",
    "text": "Vishay: gyaan, aadat aur samman."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Vishay: gyaan, aadat aur samman. - ise apne shabdon me samjhao.",
-    "\"padhna\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Vishay: gyaan, aadat aur samman.",
-    "\"padhna\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Padhne ki aadat kaise banti hai?",
@@ -176,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kitab par 4 line likho.",
@@ -189,6 +179,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apni pasandida kitab dikhao aur 2 line likho.",

@@ -15,46 +15,48 @@
    "text": "Mujhe ye chahiye, mujhe wo chahiye! Par kya sab maangna theek hai?"
   },
   {
-   "type": "p",
-   "text": "Ria wanted many things. She wanted a new doll, a new bag, a new bicycle."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Mujhe ye chahiye, mujhe wo chahiye! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"want (chaahna)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: She picked up her old doll and ________ it.",
+     "a": "hugged"
+    },
+    {
+     "q": "Sahi ya galat batao: Her mother smiled and gave her a ripe mango.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Mujhe ye chahiye, mujhe wo chahiye!",
-    "She wanted a new doll, a new bag, a new bicycle.",
-    "\"want (chaahna)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ria wanted many things. She wanted a new doll, a new bag, a new bicycle."
   },
   {
    "type": "p",
    "text": "Her mother said, \"You have a doll, a bag and a bicycle.\""
   },
   {
-   "type": "p",
-   "text": "Ria thought for a while. She picked up her old doll and hugged it."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Her mother said, \"You have a doll, a bag and a bicycle.\" Ria thought for a while. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: She put her ________ in the old bag.",
+     "a": "books"
+    },
+    {
+     "q": "Sahi ya galat batao: Then she said, \"I have so much!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Her mother said, \"You have a doll, a bag and a bicycle.\" Ria thought for a while.",
-    "She picked up her old doll and hugged it."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ria thought for a while. She picked up her old doll and hugged it."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Then she said, \"I have so much! I want nothing new today.\""
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "She put her books in the old bag. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"old\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "She put her books in the old bag.",
-    "She rode her old bicycle in the park.",
-    "\"old\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -149,6 +135,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did Ria do with her old bag?",
@@ -162,6 +149,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two things you have and never forget to be thankful for.",

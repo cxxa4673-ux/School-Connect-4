@@ -15,22 +15,33 @@
    "text": "Unit 12"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "lead",
    "text": "Toofan ke baad ki report - Harsh Mander."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 12 Toofan ke baad ki report - Harsh Mander. - ise apne shabdon me samjhao.",
-    "\"cyclone\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ersama me bhayankar toofan (super ________) aata hai aur sab kuch tabah ho jaata hai.",
+     "a": "cyclone"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: taiyari aur ekta se badi aapda ka saamna hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 12 Toofan ke baad ki report - Harsh Mander.",
-    "\"cyclone\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +52,28 @@
    "text": "Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai.",
-    "Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Wo gaon lauta kar dekhta hai - ghar toote, rakhein bikhri."
   },
   {
-   "type": "p",
-   "text": "Wo bachchon ke liye ashray (shelter) aur bhojan ka prabandh karta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Wo gaon lauta kar dekhta hai - ghar toote, rakhein bikhri. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"relief\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ek ladka apni jaan bachata hai aur apne ________ ke logon ki madad karta hai.",
+     "a": "aas-paas"
+    },
+    {
+     "q": "Sahi ya galat batao: Language focus: report writing, past tense narration, emergency vocabulary.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Wo gaon lauta kar dekhta hai - ghar toote, rakhein bikhri.",
-    "Wo bachchon ke liye ashray (shelter) aur bhojan ka prabandh karta hai.",
-    "\"relief\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Wo bachchon ke liye ashray (shelter) aur bhojan ka prabandh karta hai."
   },
   {
    "type": "p",
@@ -150,29 +147,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Aapda me ghabrana nahi - plan, sahyog aur sahas."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: cyclone, shelter, relief, courage, leadership.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Ersama me kya aaya?",
@@ -181,8 +161,7 @@
         "bhookamp",
         "baadh"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Ladke ne kya kiya?",
@@ -191,8 +170,7 @@
         "bhaag gaya",
         "so gaya"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Aapda me sabse zaroori?",
@@ -201,205 +179,117 @@
         "paise",
         "khel"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Toofan ke baad ki report - Harsh Mander\nKathan II: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai\nKathan II: storm - ashray",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (storm aandhi hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Wo bachchon ke liye ashray (shelter) aur bhojan ka prabandh karta hai\nKathan II: Mool bhav: aapda me sahas, sahyog aur netritva (leadership) sabse zaroori",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai.\nKaaran (R): Sabak: taiyari aur ekta se badi aapda ka saamna hota hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Language focus: report writing, past tense narration, emergency vocabulary.\nKaaran (R): Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai.\nKaaran (R): Mool bhav: aapda me sahas, sahyog aur netritva (leadership) sabse zaroori.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "\"Shelter\" ka matlab likho.",
-       "a": "Panaah, ashray.",
-       "marks": 2
+       "a": "Panaah, ashray."
       },
       {
        "q": "Relief camp kya hota hai?",
-       "a": "Aapda me madad aur rahne ka prabandh.",
-       "marks": 2
+       "a": "Aapda me madad aur rahne ka prabandh."
       }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"cyclone\" aur \"storm\" me do farak likho.",
-       "a": "cyclone - toofan; storm - aandhi",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Toofan ke baad ki report - Harsh Mander",
-       "a": "Toofan ke baad ki report - Harsh Mander",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch...",
-       "a": "Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad...",
-       "a": "Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Toofan ke baad ke drishya ka varnan 8 line me likho.",
-       "a": "Apne shabdon me likho: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai.",
-       "marks": 5
+       "a": "Apne shabdon me likho: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai."
       },
       {
        "q": "Aapda prabandhan ke 5 kadam likho.",
-       "a": "Apne shabdon me likho: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Apne shabdon me likho: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Unit 12 Toofan ke baad ki report - Harsh Mander. Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai",
-       "sub": [
+       "q": "Aadhaar paath: Weathering the Storm in Ersama | Courage in a Cyclone",
+       "passage": "Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai.",
+       "parts": [
         {
-         "q": "Passage ke anusaar cyclone ke baare me likha hai - do line me batao.",
-         "a": "Toofan ke baad ki report - Harsh Mander",
-         "marks": 1
+         "q": "Passage me aaye \"cyclone\" shabd ka arth apne shabdon me likho.",
+         "a": "Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sabak: taiyari aur ekta se badi aapda ka saamna hota hai.",
+         "a": "Sabak: taiyari aur ekta se badi aapda ka saamna hota hai."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: cyclone ke liye kya diya gaya hai?",
+         "a": "toofan"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Aapda me ghabrana nahi - plan, sahyog aur sahas."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Ersama me kya aaya?",
-    "options": [
-     "toofan",
-     "bhookamp",
-     "baadh"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Ladke ne kya kiya?",
-    "options": [
-     "madad",
-     "bhaag gaya",
-     "so gaya"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Aapda me sabse zaroori?",
-    "options": [
-     "sahas aur sahyog",
-     "paise",
-     "khel"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "\"Shelter\" ka matlab likho.",
-    "a": "Panaah, ashray."
-   },
-   {
-    "q": "Relief camp kya hota hai?",
-    "a": "Aapda me madad aur rahne ka prabandh."
-   }
-  ],
-  "long": [
-   {
-    "q": "Toofan ke baad ke drishya ka varnan 8 line me likho.",
-    "a": "Apne shabdon me likho: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai."
-   },
-   {
-    "q": "Aapda prabandhan ke 5 kadam likho.",
-    "a": "Apne shabdon me likho: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai."
-   }
-  ],
-  "hots": []
- }
+ ]
 }

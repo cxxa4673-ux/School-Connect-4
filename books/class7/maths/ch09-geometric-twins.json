@@ -11,6 +11,22 @@
  "chapterTitle": "Geometric Twins",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do aakar ________ hote hain jab unka aakar aur naap dono barabar ho (bilkul ek jaise).",
+     "a": "congruent"
+    },
+    {
+     "q": "Sahi ya galat batao: Similar triangles me sangat kono barabar hote hain aur bhujaon ka anupat (ratio) barabar hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Ek jaise aakar - congruent aur similar!"
   },
@@ -21,18 +37,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ek jaise aakar - congruent aur similar! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"congruent\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Similar aakar me aakar ek jaisa hota hai par naap alag - jaise bade aur chhote ________ ki shakal same.",
+     "a": "triangle"
+    },
+    {
+     "q": "Sahi ya galat batao: Congruence ke niyam: SSS, SAS, ASA, RHS.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek jaise aakar - congruent aur similar!",
-    "Do aakar congruent hote hain jab unka aakar aur naap dono barabar ho (bilkul ek jaise).",
-    "\"congruent\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Congruence ke niyam: SSS, SAS, ASA, RHS."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Similar aakar me aakar ek jaisa hota hai par naap alag - jaise bade aur chhote triangle... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Similar aakar me aakar ek jaisa hota hai par naap alag - jaise bade aur chhote triangle ki shakal same.",
-    "Congruence ke niyam: SSS, SAS, ASA, RHS."
-   ]
   },
   {
    "type": "p",
@@ -87,22 +89,6 @@
    "widths": [
     130,
     353
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Similar triangles me sangat kono barabar hote hain aur bhujaon ka anupat (ratio) barabar... - ise apne shabdon me samjhao.",
-    "\"ASA\" kya hota hai?",
-    "\"anupat (ratio)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Similar triangles me sangat kono barabar hote hain aur bhujaon ka anupat (ratio) barabar hota hai.",
-    "do kona aur beech ki bhuja",
-    "\"anupat (ratio)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -169,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "RHS niyam kab lagta hai?",
@@ -182,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ghar me 4 congruent cheezein aur 4 similar cheezein dhoondo aur likho.",

@@ -15,44 +15,48 @@
    "text": "Birbal Maharaj se Sakshatkar (Natak) - natak | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Birbal ke jeevan par aadharit sakshatkar (interview) natak."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Birbal Maharaj se Sakshatkar (Natak) - natak | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"birbal\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Akbar ke darbar me ________ - Birbal pramukh.",
+     "a": "nau-ratna"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: buddhi, hasya aur itihaas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Birbal Maharaj se Sakshatkar (Natak) - natak | bhav-arth, shabd aur abhyas.",
-    "Birbal ke jeevan par aadharit sakshatkar (interview) natak.",
-    "\"birbal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Birbal ke jeevan par aadharit sakshatkar (interview) natak."
   },
   {
    "type": "p",
    "text": "Birbal ki buddhi aur sahas."
   },
   {
-   "type": "p",
-   "text": "Akbar ke darbar me nau-ratna - Birbal pramukh."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Akbar ke darbar me nau-ratna - Birbal pramukh. - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Mazedaar ________ aur chaturai.",
+     "a": "sawaal-jawaab"
+    },
+    {
+     "q": "Sahi ya galat batao: Natak me patra aur samvad ka mahatva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Akbar ke darbar me nau-ratna - Birbal pramukh."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Akbar ke darbar me nau-ratna - Birbal pramukh."
   },
   {
    "type": "p",
@@ -61,22 +65,6 @@
   {
    "type": "p",
    "text": "Natak me patra aur samvad ka mahatva."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Mazedaar sawaal-jawaab aur chaturai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sakshatkar\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mazedaar sawaal-jawaab aur chaturai.",
-    "Natak me patra aur samvad ka mahatva.",
-    "\"sakshatkar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -162,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Natak ka matlab likho.",
@@ -175,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Birbal ki ek chaturai ka kissa likho (6 line).",
@@ -188,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek sawaal banao jiska jawaab chatur ho.",

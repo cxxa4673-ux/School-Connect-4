@@ -19,22 +19,6 @@
    "text": "Har baar 10 gin kar ek jhund bana lo. Teen jhund aur 4 alag ka matlab hai 34 - teen dahai aur chaar ikai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
-   "items": [
-    "Dahai banane se ginti aasan ho jaati hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dahai (tens)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Dahai banane se ginti aasan ho jaati hai.",
-    "Har baar 10 gin kar ek jhund bana lo.",
-    "\"dahai (tens)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "objects",
    "shape": "flower",
    "count": 10,
@@ -90,18 +74,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "\"37\" kya hota hai?"
-   ],
-   "answers": [
-    "3"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "29 ke baad kaun sa number aata hai?",
@@ -114,20 +86,6 @@
    "kind": "activity",
    "title": "Bindi jhund",
    "text": "Kagaz par 30 bindi lagao - 10 ki teen lines me. Phir 7 aur lagao. Bolo: 30 + 7 = 37."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Kagaz par 30 bindi lagao - 10 ki teen lines me. - ise apne shabdon me samjhao.",
-    "\"jhund (group)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kagaz par 30 bindi lagao - 10 ki teen lines me.",
-    "\"jhund (group)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",

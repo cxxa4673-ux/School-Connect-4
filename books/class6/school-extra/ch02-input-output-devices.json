@@ -19,22 +19,6 @@
    "text": "Input device - computer me jaankari daalte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
-   "items": [
-    "Input and Output Devices (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"input\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Input and Output Devices (Computer / IT) - padho, samjho, karo.",
-    "Input device - computer me jaankari daalte hain.",
-    "\"input\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Keyboard, mouse, scanner, mic, webcam - input."
   },
@@ -43,42 +27,12 @@
    "text": "Output device - computer se jaankari milti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
-   "items": [
-    "Keyboard, mouse, scanner, mic, webcam - input. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Keyboard, mouse, scanner, mic, webcam - input.",
-    "Output device - computer se jaankari milti hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Monitor, printer, speaker, projector - output."
   },
   {
    "type": "p",
    "text": "Kuch device dono kaam karte hain - touchscreen."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Monitor, printer, speaker, projector - output. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"scanner\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Monitor, printer, speaker, projector - output.",
-    "Kuch device dono kaam karte hain - touchscreen.",
-    "\"scanner\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Input and Output Devices ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Input and Output Devices par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

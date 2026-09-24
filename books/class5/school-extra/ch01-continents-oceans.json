@@ -19,22 +19,6 @@
    "text": "Duniya me 7 mahadeep (continents) hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
-   "items": [
-    "Continents and Oceans (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mahadeep\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Continents and Oceans (GK) - padho, samjho, karo.",
-    "Duniya me 7 mahadeep (continents) hain.",
-    "\"mahadeep\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Asia sabse bada, Australia sabse chhota."
   },
@@ -43,42 +27,12 @@
    "text": "5 mahasagar (oceans) - Prashant, Atlantic, Hind, Arctic, Dakshin."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "Asia sabse bada, Australia sabse chhota. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Asia sabse bada, Australia sabse chhota.",
-    "5 mahasagar (oceans) - Prashant, Atlantic, Hind, Arctic, Dakshin."
-   ]
-  },
-  {
    "type": "p",
    "text": "Prashant Mahasagar sabse bada aur gehra."
   },
   {
    "type": "p",
    "text": "Globe aur atlas se duniya dekho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Prashant Mahasagar sabse bada aur gehra. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"asia\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Prashant Mahasagar sabse bada aur gehra.",
-    "Globe aur atlas se duniya dekho.",
-    "\"asia\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Continents and Oceans ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Continents and Oceans par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

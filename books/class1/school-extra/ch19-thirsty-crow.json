@@ -19,22 +19,6 @@
    "text": "Ek pyaasa kauwa paani dhoondhta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.1",
-   "items": [
-    "Story: The Thirsty Crow (Rhymes) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kauwa\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Story: The Thirsty Crow (Rhymes) - padho, samjho, karo.",
-    "Ek pyaasa kauwa paani dhoondhta hai.",
-    "\"kauwa\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Ghade (pot) me paani kam tha."
   },
@@ -43,38 +27,12 @@
    "text": "Kauwe ne patthar daal kar paani upar laaya."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.2",
-   "items": [
-    "Kauwe ne patthar daal kar paani upar laaya. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Kauwe ne patthar daal kar paani upar laaya."
-   ]
-  },
-  {
    "type": "p",
    "text": "Buddhi (cleverness) se mushkil hal hoti hai."
   },
   {
    "type": "p",
    "text": "Sandesh: koshish karte raho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.3",
-   "items": [
-    "Buddhi (cleverness) se mushkil hal hoti hai. - ise apne shabdon me samjhao.",
-    "\"patthar\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Buddhi (cleverness) se mushkil hal hoti hai.",
-    "\"patthar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Story: The Thirsty Crow ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Story: The Thirsty Crow par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

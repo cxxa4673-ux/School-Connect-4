@@ -15,42 +15,48 @@
    "text": "Unit 1 - Fables and Folk Tales"
   },
   {
-   "type": "p",
-   "text": "Yeh kahani ek aalsi aadmi ki hai jo mehnat se bachna chahta tha."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 1 - Fables and Folk Tales Yeh kahani ek aalsi aadmi ki hai jo mehnat se bachna... - ise apne shabdon me samjhao.",
-    "\"dew\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Yeh kahani ek aalsi aadmi ki hai jo mehnat se ________ chahta tha.",
+     "a": "bachna"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka sabak: mehnat hi asli jadu hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 1 - Fables and Folk Tales Yeh kahani ek aalsi aadmi ki hai jo mehnat se bachna chahta tha.",
-    "\"dew\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Yeh kahani ek aalsi aadmi ki hai jo mehnat se bachna chahta tha."
   },
   {
    "type": "p",
    "text": "Ek jyotishi ne usse kaha - \"Ek botal os (dew) ki boondein jama karo; isse sona banega.\""
   },
   {
-   "type": "p",
-   "text": "Woh aadmi roz subah uth kar paudhon se boondein jama karta - aur uske saath khet ki dekh-bhal bhi karne laga."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ek jyotishi ne usse kaha - \"Ek botal os (dew) ki boondein jama karo; isse sona banega.\"... - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Ek jyotishi ne usse kaha - \"Ek botal os (dew) ki ________ jama karo; isse sona banega.\"",
+     "a": "boondein"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne samjha - jadu botel me nahi, mehnat me tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek jyotishi ne usse kaha - \"Ek botal os (dew) ki boondein jama karo; isse sona banega.\" Woh aadmi roz subah uth kar paudhon se boondein jama karta - aur uske saath khet ki dekh-bhal bhi karne laga."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Woh aadmi roz subah uth kar paudhon se boondein jama karta - aur uske saath khet ki dekh-bhal bhi karne laga."
   },
   {
    "type": "p",
@@ -59,22 +65,6 @@
   {
    "type": "p",
    "text": "Usne samjha - jadu botel me nahi, mehnat me tha."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Saal bhar me uske khet hare-bhare ho gaye aur fasal achhi hui. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"labour\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Saal bhar me uske khet hare-bhare ho gaye aur fasal achhi hui.",
-    "Botal khali thi, par uske paas anaaj tha.",
-    "\"labour\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -173,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Fable\" kya hai?",
@@ -186,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ko apne shabdon me 6 line me likho.",

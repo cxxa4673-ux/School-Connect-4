@@ -15,46 +15,48 @@
    "text": "Atithidevo Bhava (Atithi Satkar) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Atithidevo bhava\" - atithi bhagwan ke samaan."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Atithidevo Bhava (Atithi Satkar) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"atithih\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"________ bhava\" - atithi bhagwan ke samaan.",
+     "a": "Atithidevo"
+    },
+    {
+     "q": "Sahi ya galat batao: Mehman ke saath vinamrata (humility).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Atithidevo Bhava (Atithi Satkar) - shabd-arth, vakya aur abhyas.",
-    "\"Atithidevo bhava\" - atithi bhagwan ke samaan.",
-    "\"atithih\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Atithidevo bhava\" - atithi bhagwan ke samaan."
   },
   {
    "type": "p",
    "text": "Atithi ka samman aur seva hamari sanskriti."
   },
   {
-   "type": "p",
-   "text": "Atithi, satkar, swagat - shabd."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Atithi ka samman aur seva hamari sanskriti. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________, satkar, swagat - shabd.",
+     "a": "Atithi"
+    },
+    {
+     "q": "Sahi ya galat batao: Atithi ka samman aur seva hamari sanskriti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Atithi ka samman aur seva hamari sanskriti.",
-    "Atithi, satkar, swagat - shabd."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Atithi, satkar, swagat - shabd."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Sanskrit me aadar ke vakya banao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Mehman ke saath vinamrata (humility). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"satkarah\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mehman ke saath vinamrata (humility).",
-    "Sanskrit me aadar ke vakya banao.",
-    "\"satkarah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -168,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -181,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5 line me likho.",
@@ -194,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath ko zor se padho aur rikord karo.",

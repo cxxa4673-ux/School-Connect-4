@@ -15,46 +15,52 @@
    "text": "Sankhyaon ke puzzle, cryptarithm aur Fibonacci!"
   },
   {
-   "type": "p",
-   "text": "Cryptarithm me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sankhyaon ke puzzle, cryptarithm aur Fibonacci! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"cryptarithm\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan.",
+     "a": "Cryptarithm"
+    },
+    {
+     "q": "Table dekhkar batao: 3 ka kis liye kya hai?",
+     "a": "ankon ka jod 3 se"
+    },
+    {
+     "q": "Sahi ya galat batao: Puzzle hal karne ke liye tark (logic) aur system ka istemaal karo - seedha andaaza nahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sankhyaon ke puzzle, cryptarithm aur Fibonacci!",
-    "Cryptarithm me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan.",
-    "\"cryptarithm\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Cryptarithm me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan."
   },
   {
    "type": "p",
    "text": "Fibonacci anukram: 1, 1, 2, 3, 5, 8, 13... har number pehle do ka jod hota hai."
   },
   {
-   "type": "p",
-   "text": "Divisibility ke niyam: 2 (joda), 3 (ankon ka jod 3 se), 5 (ant me 0/5), 9 (ankon ka jod 9 se), 11 (ekantarit ankon ka farak)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Fibonacci anukram: 1, 1, 2, 3, 5, 8, 13... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ anukram: 1, 1, 2, 3, 5, 8, 13...",
+     "a": "Fibonacci"
+    },
+    {
+     "q": "Sahi ya galat batao: Sankhyaon ke jadu: kisi 2-ank wali sankhya ko ulta karke jodne par 9, 99 ya 1089 jaise jawaab aate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Fibonacci anukram: 1, 1, 2, 3, 5, 8, 13...",
-    "har number pehle do ka jod hota hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Divisibility ke niyam: 2 (joda), 3 (ankon ka jod 3 se), 5 (ant me 0/5), 9 (ankon ka jod 9 se), 11 (ekantarit ankon ka farak)."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Puzzle hal karne ke liye tark (logic) aur system ka istemaal karo - seedha andaaza nahi."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Sankhyaon ke jadu: kisi 2-ank wali sankhya ko ulta karke jodne par 9, 99 ya 1089 jaise... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"divisibility\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sankhyaon ke jadu: kisi 2-ank wali sankhya ko ulta karke jodne par 9, 99 ya 1089 jaise jawaab aate hain.",
-    "Puzzle hal karne ke liye tark (logic) aur system ka istemaal karo - seedha andaaza nahi.",
-    "\"divisibility\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -174,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "9 se vibhajya hone ka niyam likho.",
@@ -187,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apna ek number puzzle banao aur uska hal likho.",

@@ -15,46 +15,44 @@
    "text": "Subhashitarasam Pitva Jivanam Saphalm Kuru (Subhashit) - shabd-arth, subhashit aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Subhashitarasam Pitva Jivanam Saphalm Kuru (Subhashit) - shabd-arth, subhashit aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"subhashitam\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Achhi baatein jeevan ko ________ hain.",
+     "a": "sudhaarti"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: niti, subhashit aur jeevan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Subhashitarasam Pitva Jivanam Saphalm Kuru (Subhashit) - shabd-arth, subhashit aur abhyas.",
-    "\"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo.",
-    "\"subhashitam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo."
   },
   {
    "type": "p",
    "text": "Achhi baatein jeevan ko sudhaarti hain."
   },
   {
-   "type": "p",
-   "text": "Subhashit se niti aur buddhi milti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Achhi baatein jeevan ko sudhaarti hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ se niti aur buddhi milti hai.",
+     "a": "Subhashit"
+    }
    ],
-   "answers": [
-    "Achhi baatein jeevan ko sudhaarti hain.",
-    "Subhashit se niti aur buddhi milti hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Subhashit se niti aur buddhi milti hai."
   },
   {
    "type": "p",
@@ -63,20 +61,6 @@
   {
    "type": "p",
    "text": "Roz ek subhashit padho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Shabd - pitva (pi kar), saphalm (safal), kuru (karo). - ise apne shabdon me samjhao.",
-    "\"paphalam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shabd - pitva (pi kar), saphalm (safal), kuru (karo).",
-    "\"paphalam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -166,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -179,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6 line me likho.",
@@ -192,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

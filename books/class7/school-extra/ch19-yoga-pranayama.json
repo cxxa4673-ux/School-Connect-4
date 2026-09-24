@@ -19,22 +19,6 @@
    "text": "Yoga se sharir aur mann dono swasth."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.1",
-   "items": [
-    "Yoga and Pranayama (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"yoga\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Yoga and Pranayama (Health & PE) - padho, samjho, karo.",
-    "Yoga se sharir aur mann dono swasth.",
-    "\"yoga\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Surya Namaskar - 12 steps, poora vyayam."
   },
@@ -43,42 +27,12 @@
    "text": "Anulom-vilom aur Kapalbhati - saans ka abhyas."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.2",
-   "items": [
-    "Surya Namaskar - 12 steps, poora vyayam. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Surya Namaskar - 12 steps, poora vyayam.",
-    "Anulom-vilom aur Kapalbhati - saans ka abhyas."
-   ]
-  },
-  {
    "type": "p",
    "text": "Dhyan (meditation) se ekagrata (concentration)."
   },
   {
    "type": "p",
    "text": "Khaali pet, saaf jagah, saaf mat par yoga."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.3",
-   "items": [
-    "Dhyan (meditation) se ekagrata (concentration). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dhyan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Dhyan (meditation) se ekagrata (concentration).",
-    "Khaali pet, saaf jagah, saaf mat par yoga.",
-    "\"dhyan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Yoga and Pranayama ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Yoga and Pranayama par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

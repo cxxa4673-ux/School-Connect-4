@@ -19,22 +19,6 @@
    "text": "Athletics - daura, lambi kood, unchi kood, shot put."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.1",
-   "items": [
-    "Sports: Athletics and Team Games (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"athletics\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sports: Athletics and Team Games (Health & PE) - padho, samjho, karo.",
-    "Athletics - daura, lambi kood, unchi kood, shot put.",
-    "\"athletics\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Track aur field event ke prakar."
   },
@@ -43,40 +27,12 @@
    "text": "Team games - hockey, football, volleyball, basketball."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.2",
-   "items": [
-    "Track aur field event ke prakar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Track aur field event ke prakar.",
-    "Team games - hockey, football, volleyball, basketball."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rules aur referee ka mahatva."
   },
   {
    "type": "p",
    "text": "Khel me doping (nakli dawa) - sakht mana hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.3",
-   "items": [
-    "Khel me doping (nakli dawa) - sakht mana hai. - ise apne shabdon me samjhao.",
-    "\"field\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Khel me doping (nakli dawa) - sakht mana hai.",
-    "\"field\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sports: Athletics and Team Games ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Sports: Athletics and Team Games par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

@@ -15,24 +15,37 @@
    "text": "Ek hi antar, badhti shreni - AP ka hisaab."
   },
   {
-   "type": "p",
-   "text": "AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15..."
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek hi antar, badhti shreni - AP ka hisaab. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"samanantar shreni\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: AP me har agle pad aur ________ pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15...",
+     "a": "pichhle"
+    },
+    {
+     "q": "Table dekhkar batao: nth pad ka sutra kya hai?",
+     "a": "an = a + (n-1)d"
+    },
+    {
+     "q": "Sahi ya galat batao: Diagram tip: AP ka graaf binduon ki seedhi line banata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek hi antar, badhti shreni - AP ka hisaab.",
-    "AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15...",
-    "\"samanantar shreni\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15..."
   },
   {
    "type": "p",
@@ -45,14 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "n pado ka jod: Sn = n/2 [2a + (n - 1)d] = n/2 (a + l), jahan l = antim pad. - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Shabd samasyaein: bachat, seat ________, mazdoori ke din, aur seedhi ki seedhiyaan.",
+     "a": "arrangement"
+    },
+    {
+     "q": "Sahi ya galat batao: Padon ka jod aur antar: Sn - S(n-1) = an.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "n pado ka jod: Sn = n/2 [2a + (n - 1)d] = n/2 (a + l), jahan l = antim pad."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,22 +78,6 @@
   {
    "type": "p",
    "text": "Shabd samasyaein: bachat, seat arrangement, mazdoori ke din, aur seedhi ki seedhiyaan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Padon ka jod aur antar: Sn - S(n-1) = an. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"nth pad\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Padon ka jod aur antar: Sn - S(n-1) = an.",
-    "Shabd samasyaein: bachat, seat arrangement, mazdoori ke din, aur seedhi ki seedhiyaan.",
-    "\"nth pad\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -151,29 +152,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: AP me a aur d pehle likho - aadhe sawaal wahin hal ho jaate hain."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: samanantar shreni, saarv antar, nth pad, pado ka jod.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "AP 2, 5, 8 ka d?",
@@ -182,8 +166,7 @@
         "2",
         "5"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "a10 jab a = 1, d = 2?",
@@ -192,8 +175,7 @@
         "21",
         "20"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "1+2+...+10 ka jod?",
@@ -202,8 +184,7 @@
         "45",
         "100"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "AP ka graaf?",
@@ -212,8 +193,7 @@
         "parabola",
         "vritt"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Sn = ?",
@@ -222,228 +202,143 @@
         "n(a+d)",
         "an^2"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Ek hi antar, badhti shreni - AP ka hisaab\nKathan II: AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7,...",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15...\nKaaran (R): Diagram tip: AP ka graaf binduon ki seedhi line banata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Diagram tip: AP ka graaf binduon ki seedhi line banata hai.\nKaaran (R): AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15...",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Padon ka jod aur antar: Sn - S(n-1) = an.\nKaaran (R): Shabd samasyaein: bachat, seat arrangement, mazdoori ke din, aur seedhi ki seedhiyaan.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "AP ka 5th pad: a = 3, d = 4.",
-       "a": "19.",
-       "marks": 2
+       "a": "19."
       },
       {
        "q": "AP 7, 13, 19 me 10va pad?",
-       "a": "61.",
-       "marks": 2
+       "a": "61."
       },
       {
        "q": "Kya 2, 4, 8, 16 AP hai?",
-       "a": "Nahi - antar badal jaata hai.",
-       "marks": 2
+       "a": "Nahi - antar badal jaata hai."
       },
       {
        "q": "n pado ka jod 1 se 100 tak?",
-       "a": "5050.",
-       "marks": 2
+       "a": "5050."
       }
-     ],
-     "marks_each": 2,
-     "total": 8,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"nth pad\" aur \"Jod\" me do farak likho.",
-       "a": "nth pad - an = a + (n-1)d; Jod - Sn = n/2 [2a + (n-1)d]",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Ek hi antar, badhti shreni - AP ka hisaab",
-       "a": "Ek hi antar, badhti shreni - AP ka hisaab",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama...",
-       "a": "AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: nth pad: an = a + (n - 1)d",
-       "a": "nth pad: an = a + (n - 1)d",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "AP 10, 7, 4, ... ka 30va pad aur 30 pado ka jod nikaalo.",
-       "a": "a = 10, d = -3; a30 = 10 + 29(-3) = -77; S30 = 15(10 - 77) = -1005.",
-       "marks": 5
+       "a": "a = 10, d = -3; a30 = 10 + 29(-3) = -77; S30 = 15(10 - 77) = -1005."
       },
       {
        "q": "Kitne pado ka jod 3 + 6 + 9 + ... = 165 hoga?",
-       "a": "3n(n+1)/2 = 165 -> n(n+1) = 110 -> n = 10.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "3n(n+1)/2 = 165 -> n(n+1) = 110 -> n = 10."
+      },
+      {
+       "q": "Ek seedhi ki pehli seedhi 25 cm aur antim 45 cm; 11 seedhiyaan - kul lambai?",
+       "a": "AP: a = 25, d = 2, n = 11; S11 = 11/2 (25 + 45) = 385 cm."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Ek hi antar, badhti shreni - AP ka hisaab AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15... nth pad: an = a + (n - 1)d",
-       "sub": [
+       "q": "Aadhaar paath: Arithmetic Progressions",
+       "passage": "AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15... Padon ka jod aur antar: Sn - S(n-1) = an.",
+       "parts": [
         {
-         "q": "Passage ke anusaar samanantar shreni ke baare me likha hai - do line me batao.",
-         "a": "Ek hi antar, badhti shreni - AP ka hisaab",
-         "marks": 1
+         "q": "Passage me aaye \"saarv antar\" shabd ka arth apne shabdon me likho.",
+         "a": "AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15..."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Diagram tip: AP ka graaf binduon ki seedhi line banata hai.",
+         "a": "Diagram tip: AP ka graaf binduon ki seedhi line banata hai."
         },
         {
-         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
-         "a": "nth pad: an = a + (n - 1)d",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: nth pad ke liye kya diya gaya hai?",
+         "a": "an = a + (n-1)d"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek company pehle saal 5000 cycle banati hai aur har saal 200 badhati hai. 10 saal me kul kitni?",
+       "a": "a = 5000, d = 200, n = 10; S10 = 5(10000 + 1800) = 59000."
+      },
+      {
+       "q": "Rahim ne 100 rupaye se bachat shuru ki aur har mahine 50 badhaye. 24 mahine me kul?",
+       "a": "AP: a = 100, d = 50, n = 24; S24 = 12(200 + 1150) = 16200."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 40,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: AP me a aur d pehle likho - aadhe sawaal wahin hal ho jaate hain."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "AP 2, 5, 8 ka d?",
-    "options": [
-     "3",
-     "2",
-     "5"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "a10 jab a = 1, d = 2?",
-    "options": [
-     "19",
-     "21",
-     "20"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "1+2+...+10 ka jod?",
-    "options": [
-     "55",
-     "45",
-     "100"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "AP ka graaf?",
-    "options": [
-     "seedhi line ke bindu",
-     "parabola",
-     "vritt"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Sn = ?",
-    "options": [
-     "n/2[2a+(n-1)d]",
-     "n(a+d)",
-     "an^2"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "AP ka 5th pad: a = 3, d = 4.",
-    "a": "19."
-   },
-   {
-    "q": "AP 7, 13, 19 me 10va pad?",
-    "a": "61."
-   },
-   {
-    "q": "Kya 2, 4, 8, 16 AP hai?",
-    "a": "Nahi - antar badal jaata hai."
-   },
-   {
-    "q": "n pado ka jod 1 se 100 tak?",
-    "a": "5050."
-   }
-  ],
-  "long": [
-   {
-    "q": "AP 10, 7, 4, ... ka 30va pad aur 30 pado ka jod nikaalo.",
-    "a": "a = 10, d = -3; a30 = 10 + 29(-3) = -77; S30 = 15(10 - 77) = -1005."
-   },
-   {
-    "q": "Kitne pado ka jod 3 + 6 + 9 + ... = 165 hoga?",
-    "a": "3n(n+1)/2 = 165 -> n(n+1) = 110 -> n = 10."
-   },
-   {
-    "q": "Ek seedhi ki pehli seedhi 25 cm aur antim 45 cm; 11 seedhiyaan - kul lambai?",
-    "a": "AP: a = 25, d = 2, n = 11; S11 = 11/2 (25 + 45) = 385 cm."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek company pehle saal 5000 cycle banati hai aur har saal 200 badhati hai. 10 saal me kul kitni?",
-    "a": "a = 5000, d = 200, n = 10; S10 = 5(10000 + 1800) = 59000."
-   },
-   {
-    "q": "Rahim ne 100 rupaye se bachat shuru ki aur har mahine 50 badhaye. 24 mahine me kul?",
-    "a": "AP: a = 100, d = 50, n = 24; S24 = 12(200 + 1150) = 16200."
-   }
-  ]
- }
+ ]
 }

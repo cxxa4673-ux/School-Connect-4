@@ -19,22 +19,6 @@
    "text": "Sansadhan (resources) - prakriti ke uphaar."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
-   "items": [
-    "Resources and Their Conservation (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sansadhan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Resources and Their Conservation (GK) - padho, samjho, karo.",
-    "Sansadhan (resources) - prakriti ke uphaar.",
-    "\"sansadhan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Navikarniya (renewable) - suraj, hawa, paani."
   },
@@ -43,42 +27,12 @@
    "text": "Anavikarniya (non-renewable) - koyla, petroleum."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
-   "items": [
-    "Navikarniya (renewable) - suraj, hawa, paani. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Navikarniya (renewable) - suraj, hawa, paani.",
-    "Anavikarniya (non-renewable) - koyla, petroleum."
-   ]
-  },
-  {
    "type": "p",
    "text": "Anavikarniya khatam ho sakte hain - bachat zaroori."
   },
   {
    "type": "p",
    "text": "3R aur navikarniya urja ka istemal."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "Anavikarniya khatam ho sakte hain - bachat zaroori. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"koyla\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Anavikarniya khatam ho sakte hain - bachat zaroori.",
-    "3R aur navikarniya urja ka istemal.",
-    "\"koyla\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +109,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Resources and Their Conservation ke bare me ek line likho.",
@@ -168,6 +123,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Resources and Their Conservation par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +137,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

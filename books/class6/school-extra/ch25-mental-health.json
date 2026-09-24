@@ -19,22 +19,6 @@
    "text": "Mansik swasthya utna hi zaroori hai jitna saririk."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 25.1",
-   "items": [
-    "Mental Health and Wellbeing (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mansik\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mental Health and Wellbeing (Health & PE) - padho, samjho, karo.",
-    "Mansik swasthya utna hi zaroori hai jitna saririk.",
-    "\"mansik\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bhaavnaon (emotions) ko pehchano aur naam do."
   },
@@ -43,42 +27,12 @@
    "text": "Gehri saans (deep breathing) se ghabrahat kam hoti."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 25.2",
-   "items": [
-    "Bhaavnaon (emotions) ko pehchano aur naam do. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Bhaavnaon (emotions) ko pehchano aur naam do.",
-    "Gehri saans (deep breathing) se ghabrahat kam hoti."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kisi se baat karo - akela mat raho."
   },
   {
    "type": "p",
    "text": "Neend poore 8-9 ghante - dimaag aaram."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 25.3",
-   "items": [
-    "Kisi se baat karo - akela mat raho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"neend\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kisi se baat karo - akela mat raho.",
-    "Neend poore 8-9 ghante - dimaag aaram.",
-    "\"neend\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Mental Health and Wellbeing ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Mental Health and Wellbeing par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

@@ -15,10 +15,6 @@
    "text": "Ek mendhak jo din bhar sota rehta hai - kaam se bhagna!"
   },
   {
-   "type": "p",
-   "text": "There was a frog who lived in a green pond."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/an-fish-water.jpg",
    "caption": "Talab me machhli, kachhua aur mendhak.",
@@ -27,40 +23,46 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek mendhak jo din bhar sota rehta hai - kaam se bhagna! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lazy - aalsi\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ was a frog who lived in a green pond.",
+     "a": "There"
+    },
+    {
+     "q": "Sahi ya galat batao: He jumped and jumped till he reached the new pond - and he was never lazy again.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek mendhak jo din bhar sota rehta hai - kaam se bhagna!",
-    "There was a frog who lived in a green pond.",
-    "\"lazy - aalsi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "There was a frog who lived in a green pond."
   },
   {
    "type": "p",
    "text": "Other frogs caught flies, jumped on lotus leaves and sang all day."
   },
   {
-   "type": "p",
-   "text": "But this frog only slept. \"I will do it tomorrow,\" he said for every work."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Other frogs caught flies, jumped on lotus leaves and sang all day. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Other frogs ________ flies, jumped on lotus leaves and sang all day.",
+     "a": "caught"
+    },
+    {
+     "q": "Sahi ya galat batao: When he woke up, the pond was almost dry.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Other frogs caught flies, jumped on lotus leaves and sang all day.",
-    "\"I will do it tomorrow,\" he said for every work."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "But this frog only slept. \"I will do it tomorrow,\" he said for every work."
   },
   {
    "type": "p",
@@ -69,22 +71,6 @@
   {
    "type": "p",
    "text": "\"Come with us!\" they called. \"Tomorrow,\" said the lazy frog and turned over."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "All the frogs moved to a bigger pond. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tomorrow - kal\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "All the frogs moved to a bigger pond.",
-    "\"Tomorrow,\" said the lazy frog and turned over.",
-    "\"tomorrow - kal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -154,6 +140,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the other frogs leave?",
@@ -167,6 +154,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about a time you finished your work on time. 3 lines.",

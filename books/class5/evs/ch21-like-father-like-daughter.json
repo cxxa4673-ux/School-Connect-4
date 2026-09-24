@@ -11,6 +11,22 @@
  "chapterTitle": "Like Father, Like Daughter",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke ek gaon me Laxmi rehti thi.",
+     "a": "Rajasthan"
+    },
+    {
+     "q": "Sahi ya galat batao: Ek din camp me usne kaha, \"Main kheti kar sakti hoon.\" Ab wo khud fasal ugati hai aur doosri ladkiyon ko bhi sikhati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Papa ki tarah beti - aur ek din beti ne gaon ki soch badal di!"
   },
@@ -21,18 +37,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Papa ki tarah beti - aur ek din beti ne gaon ki soch badal di! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"beti (daughter)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Laxmi unke saath khet jaa kar paani deti aur pashu ________ le jaati.",
+     "a": "charane"
+    },
+    {
+     "q": "Sahi ya galat batao: Gaon me kaha jaata tha ki ladkiyan kheti nahi kar sakti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Papa ki tarah beti - aur ek din beti ne gaon ki soch badal di!",
-    "Rajasthan ke ek gaon me Laxmi rehti thi.",
-    "\"beti (daughter)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Gaon me kaha jaata tha ki ladkiyan kheti nahi kar sakti. Par Laxmi ne mushkil kaam seekh liya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.2",
-   "items": [
-    "Laxmi unke saath khet jaa kar paani deti aur pashu charane le jaati. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Laxmi unke saath khet jaa kar paani deti aur pashu charane le jaati.",
-    "Gaon me kaha jaata tha ki ladkiyan kheti nahi kar sakti."
-   ]
   },
   {
    "type": "p",
@@ -67,20 +69,6 @@
     "Laxmi ke papa kya kaam karte the?",
     "Laxmi ne kya-kya seekha?",
     "Gaon ki soch kaise badli?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 21.3",
-   "items": [
-    "Ek din camp me usne kaha, \"Main kheti kar sakti hoon.\" Ab wo khud fasal ugati hai aur... - ise apne shabdon me samjhao.",
-    "\"soch (thinking)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek din camp me usne kaha, \"Main kheti kar sakti hoon.\" Ab wo khud fasal ugati hai aur doosri ladkiyon ko bhi sikhati hai.",
-    "\"soch (thinking)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -138,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Laxmi kis rajya ki rehne wali hai?",
@@ -151,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kisi ek aisi mahila/behen ke baare me likho jisne kuch naya kiya. 4 line.",

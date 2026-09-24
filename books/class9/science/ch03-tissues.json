@@ -15,24 +15,37 @@
    "text": "Ek jaise cellon ka samooh - tissue aur unka kaam."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek jaise cellon ka samooh - tissue aur unka kaam. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tissue\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ ek jaise cellon ka samooh hai jo ek hi kaam karta hai.",
+     "a": "Tissue"
+    },
+    {
+     "q": "tissue kya hai? Apne shabdon me likho.",
+     "a": "Paudha tissue nirjiv material se madad paate hain, jantu tissue zyada active hote hain."
+    },
+    {
+     "q": "Table dekhkar batao: Epithelial ka kaam kya hai?",
+     "a": "dhakna/avshoshan"
+    }
    ],
-   "answers": [
-    "Ek jaise cellon ka samooh - tissue aur unka kaam.",
-    "Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai.",
-    "\"tissue\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +56,28 @@
    "text": "Jantu tissue ke 4 prakar: epithelial (dhakna), connective (jodna), muscular (hilana), nervous (signal)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Paudha tissue: meristem (badhne wala), parenchyma (bharne wala), collenchyma... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Paudha tissue: meristem (badhne wala), parenchyma (bharne wala), collenchyma (lacheelapan), sclerenchyma (mazboot), xylem (paani), phloem (khana).",
-    "Jantu tissue ke 4 prakar: epithelial (dhakna), connective (jodna), muscular (hilana), nervous (signal)."
-   ]
-  },
-  {
    "type": "p",
    "text": "Epithelial tissue sharir ko dhakta hai aur pachan me avshoshan karta hai."
   },
   {
-   "type": "p",
-   "text": "Connective tissue: blood, bone, cartilage, ligament, tendon."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Epithelial tissue sharir ko dhakta hai aur pachan me avshoshan karta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"phloem\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Paudha ________: meristem (badhne wala), parenchyma (bharne wala), collenchyma (lacheelapan), sclerenchyma (mazboot), xylem (paani), phloem (khana).",
+     "a": "tissue"
+    },
+    {
+     "q": "Sahi ya galat batao: Nervous tissue signal bhejta hai - neuron sabse chhota kaam karne wali ikai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Epithelial tissue sharir ko dhakta hai aur pachan me avshoshan karta hai.",
-    "Connective tissue: blood, bone, cartilage, ligament, tendon.",
-    "\"phloem\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Connective tissue: blood, bone, cartilage, ligament, tendon."
   },
   {
    "type": "p",
@@ -154,29 +153,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Tissue milkar ang banate hain - ang milkar jeev."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: tissue, xylem, phloem, epithelial, neuron.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Paani le jaane wala tissue?",
@@ -185,8 +167,7 @@
         "phloem",
         "parenchyma"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Blood kaun sa tissue?",
@@ -195,8 +176,7 @@
         "epithelial",
         "muscular"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Hriday ki muscle?",
@@ -205,8 +185,7 @@
         "streakit",
         "smooth"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Badhne wala paudha tissue?",
@@ -215,8 +194,7 @@
         "sclerenchyma",
         "phloem"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Nervous tissue ki ikai?",
@@ -225,219 +203,145 @@
         "nephron",
         "corpuscle"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Ek jaise cellon ka samooh - tissue aur unka kaam\nKathan II: Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Jantu tissue ke 4 prakar: epithelial (dhakna), connective (jodna), muscular (hilana), nervous (signal).\nKaaran (R): Epithelial tissue sharir ko dhakta hai aur pachan me avshoshan karta hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Epithelial tissue sharir ko dhakta hai aur pachan me avshoshan karta hai.\nKaaran (R): Connective tissue: blood, bone, cartilage, ligament, tendon.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Connective tissue: blood, bone, cartilage, ligament, tendon.\nKaaran (R): Muscular tissue: streakit (voluntary), smooth (involuntary), hriday (cardiac).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Sclerenchyma ka kya kaam hai?",
-       "a": "Paudhe ko mazbooti dena.",
-       "marks": 2
+       "a": "Paudhe ko mazbooti dena."
       },
       {
        "q": "Tendon aur ligament me farak likho.",
-       "a": "Tendon muscle-haddi jodta hai; ligament haddi-haddi.",
-       "marks": 2
+       "a": "Tendon muscle-haddi jodta hai; ligament haddi-haddi."
       },
       {
        "q": "Voluntary muscle kya hai?",
-       "a": "Jise hum apni marzi se hilate hain - jaise haath.",
-       "marks": 2
+       "a": "Jise hum apni marzi se hilate hain - jaise haath."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Epithelial\" aur \"Connective\" me do farak likho.",
-       "a": "Epithelial - dhakna/avshoshan; Connective - jodna/sahara",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Ek jaise cellon ka samooh - tissue aur unka kaam",
-       "a": "Ek jaise cellon ka samooh - tissue aur unka kaam",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai",
-       "a": "Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Paudha tissue: meristem (badhne wala), parenchyma (bharne wala),...",
-       "a": "Paudha tissue: meristem (badhne wala), parenchyma (bharne wala), collenchyma (lacheelapan), sclerenchyma (mazboot), xylem (paani), phloem (khana)",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "Paudha aur jantu tissue me 5 farak likho.",
-       "a": "Paudha me nirjiv material zyada; badhna jeevan bhar; xylem-phloem; jantu me khoon, muscle, nerve.",
-       "marks": 5
+       "a": "Paudha me nirjiv material zyada; badhna jeevan bhar; xylem-phloem; jantu me khoon, muscle, nerve."
       },
       {
        "q": "Jantu tissue ke 4 prakar aur unke kaam likho.",
-       "a": "Epithelial, connective, muscular, nervous - dhakna, jodna, hilana, signal.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Epithelial, connective, muscular, nervous - dhakna, jodna, hilana, signal."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Ek jaise cellon ka samooh - tissue aur unka kaam Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai. Paudha tissue: meristem (badhne wala), parenchyma (bharne wala), collenchyma (lacheelapan), sclerenchyma (mazboot), xylem (paani), phloem (khana)",
-       "sub": [
+       "q": "Ek paudhe ka tana (stem) mazboot kaise hota hai - tissue ke naam likho.",
+       "a": "Sclerenchyma aur collenchyma se."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Tissues in Action",
+       "passage": "Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai. Paudha tissue: meristem (badhne wala), parenchyma (bharne wala), collenchyma (lacheelapan), sclerenchyma (mazboot), xylem (paani), phloem (khana).",
+       "parts": [
         {
-         "q": "Passage ke anusaar tissue ke baare me likha hai - do line me batao.",
-         "a": "Ek jaise cellon ka samooh - tissue aur unka kaam",
-         "marks": 1
+         "q": "Passage me aaye \"tissue\" shabd ka arth apne shabdon me likho.",
+         "a": "Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Paudha tissue nirjiv material se madad paate hain, jantu tissue zyada active hote hain.",
+         "a": "Paudha tissue nirjiv material se madad paate hain, jantu tissue zyada active hote hain."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Paudha tissue: meristem (badhne wala), parenchyma (bharne wala), collenchyma (lacheelapan), sclerenchyma (mazboot), xylem (paani), phloem (khana)",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Epithelial ke liye kya diya gaya hai?",
+         "a": "dhakna/avshoshan"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek vyakti ki twacha jal gayi. Kaun sa tissue prabhavit hua?",
+       "a": "Epithelial tissue - skin."
+      },
+      {
+       "q": "Kyun paudhe zameen se khade reh sakte hain? 4 line likho.",
+       "a": "Sclerenchyma aur xylem ki mazbooti aur cell wall ke karan."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Tissue milkar ang banate hain - ang milkar jeev."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Paani le jaane wala tissue?",
-    "options": [
-     "xylem",
-     "phloem",
-     "parenchyma"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Blood kaun sa tissue?",
-    "options": [
-     "connective",
-     "epithelial",
-     "muscular"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Hriday ki muscle?",
-    "options": [
-     "cardiac",
-     "streakit",
-     "smooth"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Badhne wala paudha tissue?",
-    "options": [
-     "meristem",
-     "sclerenchyma",
-     "phloem"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Nervous tissue ki ikai?",
-    "options": [
-     "neuron",
-     "nephron",
-     "corpuscle"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Sclerenchyma ka kya kaam hai?",
-    "a": "Paudhe ko mazbooti dena."
-   },
-   {
-    "q": "Tendon aur ligament me farak likho.",
-    "a": "Tendon muscle-haddi jodta hai; ligament haddi-haddi."
-   },
-   {
-    "q": "Voluntary muscle kya hai?",
-    "a": "Jise hum apni marzi se hilate hain - jaise haath."
-   }
-  ],
-  "long": [
-   {
-    "q": "Paudha aur jantu tissue me 5 farak likho.",
-    "a": "Paudha me nirjiv material zyada; badhna jeevan bhar; xylem-phloem; jantu me khoon, muscle, nerve."
-   },
-   {
-    "q": "Jantu tissue ke 4 prakar aur unke kaam likho.",
-    "a": "Epithelial, connective, muscular, nervous - dhakna, jodna, hilana, signal."
-   },
-   {
-    "q": "Ek paudhe ka tana (stem) mazboot kaise hota hai - tissue ke naam likho.",
-    "a": "Sclerenchyma aur collenchyma se."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek vyakti ki twacha jal gayi. Kaun sa tissue prabhavit hua?",
-    "a": "Epithelial tissue - skin."
-   },
-   {
-    "q": "Kyun paudhe zameen se khade reh sakte hain? 4 line likho.",
-    "a": "Sclerenchyma aur xylem ki mazbooti aur cell wall ke karan."
-   }
-  ]
- }
+ ]
 }

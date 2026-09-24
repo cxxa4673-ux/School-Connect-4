@@ -15,22 +15,37 @@
    "text": "Flamingo - Prose 8"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "A.R. Barton ki kahani - Sophie ki sapno ki duniya."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Barton ki kahani - Sophie ki sapno ki duniya. - ise apne shabdon me samjhao.",
-    "\"going places\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Sophie ek ladki - Danny Casey (________ star) ke sapne dekhti hai.",
+     "a": "football"
+    },
+    {
+     "q": "Table dekhkar batao: Sophie ka khaas kya hai?",
+     "a": "sapno me rehti hai"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"character aur fantasy\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Barton ki kahani - Sophie ki sapno ki duniya.",
-    "\"going places\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +56,28 @@
    "text": "Sophie aur Jansie ka farak - sapna vs asliyata."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Sophie ek ladki - Danny Casey (football star) ke sapne dekhti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Sophie ek ladki - Danny Casey (football star) ke sapne dekhti hai.",
-    "Sophie aur Jansie ka farak - sapna vs asliyata."
-   ]
-  },
-  {
    "type": "p",
    "text": "Sophie apne parivar ke saamne Danny se milne ki kahani banati hai - jhoot."
   },
   {
-   "type": "p",
-   "text": "Geoff baahar kabhi nahi gaya - Sophie usse bhi jhoot bolti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sophie apne parivar ke saamne Danny se milne ki kahani banati hai - jhoot. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"going places\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Sophie apne ________ ke saamne Danny se milne ki kahani banati hai - jhoot.",
+     "a": "parivar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: kale jaadu, asliyata se bhagna, aur kishor (teenage) mann.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sophie apne parivar ke saamne Danny se milne ki kahani banati hai - jhoot.",
-    "Geoff baahar kabhi nahi gaya - Sophie usse bhi jhoot bolti hai.",
-    "\"going places\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Geoff baahar kabhi nahi gaya - Sophie usse bhi jhoot bolti hai."
   },
   {
    "type": "p",
@@ -142,29 +143,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: Sophie ka charitran aur fantasy ka vishleshan - 5 mark."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: going places.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Kahani ke lekhak?",
@@ -173,8 +157,7 @@
         "Umberto Eco",
         "Fischer"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Sophie kis se milna chahti thi?",
@@ -183,8 +166,7 @@
         "Geoff",
         "Jansie"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Danny ka khel?",
@@ -193,8 +175,7 @@
         "hockey",
         "tennis"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Sophie ka jhoot?",
@@ -203,8 +184,7 @@
         "school",
         "kaam"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Vishay?",
@@ -213,211 +193,127 @@
         "yuddh",
         "vyapar"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Barton ki kahani - Sophie ki sapno ki duniya\nKathan II: Sophie ek ladki - Danny Casey (football star) ke sapne dekhti hai",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Barton ki kahani - Sophie ki sapno ki duniya.\nKaaran (R): Board me \"character aur fantasy\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sophie ek ladki - Danny Casey (football star) ke sapne dekhti hai.\nKaaran (R): Vishay: kale jaadu, asliyata se bhagna, aur kishor (teenage) mann.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sophie aur Jansie ka farak - sapna vs asliyata.\nKaaran (R): Sophie apne parivar ke saamne Danny se milne ki kahani banati hai - jhoot.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Sophie ka sapna kya tha?",
-       "a": "Danny Casey se milna.",
-       "marks": 2
+       "a": "Danny Casey se milna."
       },
       {
        "q": "Jansie kaisi thi?",
-       "a": "Vyavharik aur asliyat pasand.",
-       "marks": 2
+       "a": "Vyavharik aur asliyat pasand."
       },
       {
        "q": "Geoff ki visheshata?",
-       "a": "Shaant, kam bolne wala.",
-       "marks": 2
+       "a": "Shaant, kam bolne wala."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Sophie\" aur \"Jansie\" me do farak likho.",
-       "a": "Sophie - sapno me rehti hai; Jansie - vyavharik",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Barton ki kahani - Sophie ki sapno ki duniya",
-       "a": "Barton ki kahani - Sophie ki sapno ki duniya",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Sophie ek ladki - Danny Casey (football star) ke sapne dekhti hai",
-       "a": "Sophie ek ladki - Danny Casey (football star) ke sapne dekhti hai",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Sophie aur Jansie ka farak - sapna vs asliyata",
-       "a": "Sophie aur Jansie ka farak - sapna vs asliyata",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Sophie ka charitran likho (100 shabd).",
-       "a": "Sapno me rehne wali, kalpna shil.",
-       "marks": 5
+       "a": "Sapno me rehne wali, kalpna shil."
       },
       {
        "q": "Sapne aur asliyat ka takraav samjhao.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Flamingo - Prose 8 Barton ki kahani - Sophie ki sapno ki duniya. Sophie ek ladki - Danny Casey (football star) ke sapne dekhti hai. Sophie aur Jansie ka farak - sapna vs asliyata",
-       "sub": [
+       "q": "Aadhaar paath: Going Places",
+       "passage": "Barton ki kahani - Sophie ki sapno ki duniya. Sophie ek ladki - Danny Casey (football star) ke sapne dekhti hai.",
+       "parts": [
         {
-         "q": "Passage ke anusaar going places ke baare me likha hai - do line me batao.",
-         "a": "Barton ki kahani - Sophie ki sapno ki duniya",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: kale jaadu, asliyata se bhagna, aur kishor (teenage) mann.",
+         "a": "Vishay: kale jaadu, asliyata se bhagna, aur kishor (teenage) mann."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Sophie ek ladki - Danny Casey (football star) ke sapne dekhti hai",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: Sophie ke liye kya diya gaya hai?",
+         "a": "sapno me rehti hai"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Sophie aur Jansie ka farak - sapna vs asliyata",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apna ek bada sapna likho - usse kaise paoge? 5 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Sophie ka charitran aur fantasy ka vishleshan - 5 mark."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Kahani ke lekhak?",
-    "options": [
-     "A.R. Barton",
-     "Umberto Eco",
-     "Fischer"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Sophie kis se milna chahti thi?",
-    "options": [
-     "Danny Casey",
-     "Geoff",
-     "Jansie"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Danny ka khel?",
-    "options": [
-     "football",
-     "hockey",
-     "tennis"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Sophie ka jhoot?",
-    "options": [
-     "Danny se milna",
-     "school",
-     "kaam"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Vishay?",
-    "options": [
-     "sapna aur asliyat",
-     "yuddh",
-     "vyapar"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Sophie ka sapna kya tha?",
-    "a": "Danny Casey se milna."
-   },
-   {
-    "q": "Jansie kaisi thi?",
-    "a": "Vyavharik aur asliyat pasand."
-   },
-   {
-    "q": "Geoff ki visheshata?",
-    "a": "Shaant, kam bolne wala."
-   }
-  ],
-  "long": [
-   {
-    "q": "Sophie ka charitran likho (100 shabd).",
-    "a": "Sapno me rehne wali, kalpna shil."
-   },
-   {
-    "q": "Sapne aur asliyat ka takraav samjhao.",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Apna ek bada sapna likho - usse kaise paoge? 5 line.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

@@ -15,24 +15,24 @@
    "text": "Ek ladki jo dekh aur sun nahi sakti thi - phir bhi duniya ko sikha gayi!"
   },
   {
-   "type": "p",
-   "text": "Helen Keller was born in America in 1880. She was a healthy baby."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ek ladki jo dekh aur sun nahi sakti thi - phir bhi duniya ko sikha gayi! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"deaf\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Helen Keller was born in ________ in 1880.",
+     "a": "America"
+    },
+    {
+     "q": "Sahi ya galat batao: She went to college and wrote books.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek ladki jo dekh aur sun nahi sakti thi - phir bhi duniya ko sikha gayi!",
-    "Helen Keller was born in America in 1880.",
-    "\"deaf\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Helen Keller was born in America in 1880. She was a healthy baby."
   },
   {
    "type": "p",
@@ -45,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "When she was two, she fell very ill. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ she was two, she fell very ill.",
+     "a": "When"
+    },
+    {
+     "q": "Sahi ya galat batao: She learnt to read with her fingers, to write and even to speak.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "When she was two, she fell very ill.",
-    "After that she could not see or hear."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "One day Miss Sullivan put Helen's hand under a cool stream and spelled W-A-T-E-R on her palm."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "When Helen was seven, a teacher named Anne Sullivan came to her house. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"teacher\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "When Helen was seven, a teacher named Anne Sullivan came to her house.",
-    "One day Miss Sullivan put Helen's hand under a cool stream and spelled W-A-T-E-R on her palm.",
-    "\"teacher\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -152,6 +138,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why could Helen not see or hear?",
@@ -165,6 +152,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "What can we learn from Helen Keller? Write 4 lines.",

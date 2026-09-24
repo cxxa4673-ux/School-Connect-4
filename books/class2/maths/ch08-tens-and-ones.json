@@ -19,22 +19,6 @@
    "text": "Dahai ka matlab 10 ka jhund, ikai ka matlab ek-ek cheez. Isi se bade numbers samajh me aate hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
-   "items": [
-    "Har number me dahai aur ikai hoti hai - jaise 34 me 3 dahai aur 4 ikai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dahai (tens)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Har number me dahai aur ikai hoti hai - jaise 34 me 3 dahai aur 4 ikai.",
-    "Dahai ka matlab 10 ka jhund, ikai ka matlab ek-ek cheez.",
-    "\"dahai (tens)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "objects",
    "shape": "flower",
    "count": 10,
@@ -83,18 +67,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "\"25\" kya hota hai?"
-   ],
-   "answers": [
-    "2"
-   ]
-  },
-  {
    "type": "numberline",
    "from": 0,
    "to": 100,
@@ -115,22 +87,6 @@
    "kind": "activity",
    "title": "Dahai-ikai khel",
    "text": "Ice-cream sticks ya matchstick lein. 10 ki gaddi banao (rubber band se). 3 gaddi + 5 alag = 35. Bolo aur likho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Ice-cream sticks ya matchstick lein. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gaddi (bundle)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ice-cream sticks ya matchstick lein.",
-    "10 ki gaddi banao (rubber band se).",
-    "\"gaddi (bundle)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -181,6 +137,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "56 ko dahai-ikai me todo.",
@@ -194,6 +151,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "75 me dahai aur ikai likho, phir jod kar dikhao.",
@@ -203,6 +161,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apni umar ko dahai-ikai me likho.",

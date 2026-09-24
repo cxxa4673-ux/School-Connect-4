@@ -15,22 +15,28 @@
    "text": "Unit 3 - Nurturing Nature"
   },
   {
-   "type": "p",
-   "text": "Bharat masalon ka desh hai - haldi, adrak, lahsun, kali mirch, dalchini aur elaichi."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 3 - Nurturing Nature Bharat masalon ka desh hai - haldi, adrak, lahsun, kali mirch,... - ise apne shabdon me samjhao.",
-    "\"masala\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Bharat masalon ka desh hai - haldi, adrak, lahsun, kali mirch, ________ aur elaichi.",
+     "a": "dalchini"
+    },
+    {
+     "q": "Table dekhkar batao: Haldi ka kaam kya hai?",
+     "a": "zakhm, sujan"
+    },
+    {
+     "q": "Sahi ya galat batao: Inka rojana istemaal khane ko swaad aur sehat dono deta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 3 - Nurturing Nature Bharat masalon ka desh hai - haldi, adrak, lahsun, kali mirch, dalchini aur elaichi.",
-    "\"masala\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharat masalon ka desh hai - haldi, adrak, lahsun, kali mirch, dalchini aur elaichi."
   },
   {
    "type": "p",
@@ -43,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Haldi (turmeric) me curcumin hota hai - zakhm (wound) jaldi bharta hai aur sharir me... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Lahsuna (garlic) khoon saaf karta hai; kali mirch pachan ________ hai.",
+     "a": "sudharti"
+    },
+    {
+     "q": "Sahi ya galat batao: Tulsi, pudina aur neem - ghar ke chhote doctor.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Haldi (turmeric) me curcumin hota hai - zakhm (wound) jaldi bharta hai aur sharir me sujan kam hoti hai.",
-    "Adrak (ginger) khaansi aur gale ke dard me aaram deta hai; chai me dalne se thand se bachav."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,22 +69,6 @@
   {
    "type": "p",
    "text": "Tulsi, pudina aur neem - ghar ke chhote doctor."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Lahsuna (garlic) khoon saaf karta hai; kali mirch pachan sudharti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"adrak\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Lahsuna (garlic) khoon saaf karta hai; kali mirch pachan sudharti hai.",
-    "Tulsi, pudina aur neem - ghar ke chhote doctor.",
-    "\"adrak\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -179,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kali mirch ka ek fayda likho.",
@@ -192,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar me use hone wale 5 masale aur unke fayde likho.",

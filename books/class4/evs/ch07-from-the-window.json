@@ -19,22 +19,6 @@
    "text": "Khidki se kaee tarah ke drishya dikhte hain - engine ka dhuaan, kheton me kaam karte log, nadi par patla pul."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
-   "items": [
-    "Train ki khidki se dekho - gaadi, khet, pul, mandir, ghar! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"khidki (window)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Train ki khidki se dekho - gaadi, khet, pul, mandir, ghar!",
-    "Khidki se kaee tarah ke drishya dikhte hain - engine ka dhuaan, kheton me kaam karte log, nadi par patla pul.",
-    "\"khidki (window)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kuch jagah pahad, kuch jagah karkhane aur kuch jagah chhote station dikhte hain."
   },
@@ -46,20 +30,6 @@
     "Karkhane se dhuaan nikalta hai.",
     "Chhote station par chai-biscuit milte hain.",
     "Bachche train ko dekh kar haath hilate hain."
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "Kuch jagah pahad, kuch jagah karkhane aur kuch jagah chhote station dikhte hain. - ise apne shabdon me samjhao.",
-    "Yeh bindu apne shabdon me samjhao: Khet me kisan hal chalate hain.."
-   ],
-   "answers": [
-    "Kuch jagah pahad, kuch jagah karkhane aur kuch jagah chhote station dikhte hain.",
-    "Khet me kisan hal chalate hain."
    ]
   },
   {
@@ -76,20 +46,6 @@
    "kind": "activity",
    "title": "Window diary",
    "text": "Bus ya train ki khidki se 10 cheezein likho aur unme se 3 ka chitra banao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Bus ya train ki khidki se 10 cheezein likho aur unme se 3 ka chitra banao. - ise apne shabdon me samjhao.",
-    "\"khet (field)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bus ya train ki khidki se 10 cheezein likho aur unme se 3 ka chitra banao.",
-    "\"khet (field)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -140,6 +96,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do drishya likho jo train se dikhte hain.",
@@ -153,6 +110,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar ki khidki se dikhne wala drishya 4 line me likho.",

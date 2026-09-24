@@ -15,20 +15,37 @@
    "text": "Hornbill - Prose 4"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Hornbill - Prose 4 Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah... - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: Lekhak Nani ________ prithvi (earth) ko ek beemar (ailing) grah batate hain.",
+     "a": "Palkhivala"
+    },
+    {
+     "q": "Table dekhkar batao: Jangal katai ka kaaran kya hai?",
+     "a": "kapas/kheti aur nirmaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hornbill - Prose 4 Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,40 +56,28 @@
    "text": "Paryavaran ka \"hastaantar (transfer)\" - ek peedhi se doosri tak."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm.",
-    "Paryavaran ka \"hastaantar (transfer)\" - ek peedhi se doosri tak."
-   ]
-  },
-  {
    "type": "p",
    "text": "Paryavaran ka vikalp nahi - yeh vishwa virasat (world heritage) hai."
   },
   {
-   "type": "p",
-   "text": "Paryavaran ke saath vikas - sustainable development ki zaroorat."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Paryavaran ka vikalp nahi - yeh vishwa virasat (world heritage) hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Manav ne ________ ko kitna nuksaan kiya - jangal katai, kilk (species) khatm.",
+     "a": "paryavaran"
+    },
+    {
+     "q": "Sahi ya galat batao: Jansankhya (population) badhne se paryavaran par dabav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Paryavaran ka vikalp nahi - yeh vishwa virasat (world heritage) hai.",
-    "Paryavaran ke saath vikas - sustainable development ki zaroorat."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran ke saath vikas - sustainable development ki zaroorat."
   },
   {
    "type": "p",
@@ -138,28 +143,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: sustainable development aur green movement - dono likho."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Lekhak kaun?",
@@ -168,8 +157,7 @@
         "Khushwant Singh",
         "Gordon Cook"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Prithvi ko kya kaha?",
@@ -178,8 +166,7 @@
         "sundar",
         "khali"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Sustainable development ka matlab?",
@@ -188,8 +175,7 @@
         "sab kharch karna",
         "vriddhi rokna"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Green movement kis liye?",
@@ -198,8 +184,7 @@
         "vyapar",
         "khel"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Jansankhya badhne se?",
@@ -208,211 +193,127 @@
         "faayda",
         "kuch nahi"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain\nKathan II: Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain.\nKaaran (R): Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat me paryavaran adalat, forest conservation act jaise kadam.\nKaaran (R): Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm.\nKaaran (R): Green movement (paryavaran andolan) ka yogdan - kanoon aur jaagrukta.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Bharat me 2 paryavaran kanoon likho.",
-       "a": "Environment Protection Act 1986; Forest Conservation Act 1980.",
-       "marks": 2
+       "a": "Environment Protection Act 1986; Forest Conservation Act 1980."
       },
       {
        "q": "Paryavaran andolan ka ek udaharan do.",
-       "a": "Chipko andolan.",
-       "marks": 2
+       "a": "Chipko andolan."
       },
       {
        "q": "Hum paryavaran ko kaise bachayein (3 tarike)?",
-       "a": "Ped lagana, plastic kam, kachra alg.",
-       "marks": 2
+       "a": "Ped lagana, plastic kam, kachra alg."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Jangal katai\" aur \"Pradushan\" me do farak likho.",
-       "a": "Jangal katai - kapas/kheti aur nirmaan; Pradushan - gaadi udyog",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah...",
-       "a": "Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk...",
-       "a": "Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Paryavaran ka \"hastaantar (transfer)\" - ek peedhi se doosri tak",
-       "a": "Paryavaran ka \"hastaantar (transfer)\" - ek peedhi se doosri tak",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "\"Hum prithvi ke uttaradhikari (custodian) hain, maalik nahi\" - 100 shabdon me likho.",
-       "a": "Apne shabdon me likho: Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain. Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm.",
-       "marks": 5
+       "a": "Apne shabdon me likho: Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain. Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm."
       },
       {
        "q": "Green movement ke yogdan par 6 line likho.",
-       "a": "Jaagrukta, kanoon, jungle bachav.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Jaagrukta, kanoon, jungle bachav."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Hornbill - Prose 4 Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain. Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm. Paryavaran ka \"hastaantar (transfer)\" - ek peedhi se doosri tak",
-       "sub": [
+       "q": "Aadhaar paath: The Ailing Planet: the Green Movement's Role",
+       "passage": "Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain. Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm.",
+       "parts": [
         {
-         "q": "Passage ke anusaar The Ailing Planet: the Green Movement's Role ke baare me likha hai - do line me batao.",
-         "a": "Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi.",
+         "a": "Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: Jangal katai ke liye kya diya gaya hai?",
+         "a": "kapas/kheti aur nirmaan"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Paryavaran ka \"hastaantar (transfer)\" - ek peedhi se doosri tak",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne mohalle me 3 paryavaran samashya likho aur unka samadhan batao.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: sustainable development aur green movement - dono likho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Lekhak kaun?",
-    "options": [
-     "Nani Palkhivala",
-     "Khushwant Singh",
-     "Gordon Cook"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Prithvi ko kya kaha?",
-    "options": [
-     "beemar grah",
-     "sundar",
-     "khali"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Sustainable development ka matlab?",
-    "options": [
-     "aane wali peedhi ke liye bachana",
-     "sab kharch karna",
-     "vriddhi rokna"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Green movement kis liye?",
-    "options": [
-     "paryavaran",
-     "vyapar",
-     "khel"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Jansankhya badhne se?",
-    "options": [
-     "paryavaran par dabav",
-     "faayda",
-     "kuch nahi"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Bharat me 2 paryavaran kanoon likho.",
-    "a": "Environment Protection Act 1986; Forest Conservation Act 1980."
-   },
-   {
-    "q": "Paryavaran andolan ka ek udaharan do.",
-    "a": "Chipko andolan."
-   },
-   {
-    "q": "Hum paryavaran ko kaise bachayein (3 tarike)?",
-    "a": "Ped lagana, plastic kam, kachra alg."
-   }
-  ],
-  "long": [
-   {
-    "q": "\"Hum prithvi ke uttaradhikari (custodian) hain, maalik nahi\" - 100 shabdon me likho.",
-    "a": "Apne shabdon me likho: Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain. Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm."
-   },
-   {
-    "q": "Green movement ke yogdan par 6 line likho.",
-    "a": "Jaagrukta, kanoon, jungle bachav."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Apne mohalle me 3 paryavaran samashya likho aur unka samadhan batao.",
-    "a": "Vyavharik upay likho - 3-4 bindu."
-   }
-  ]
- }
+ ]
 }

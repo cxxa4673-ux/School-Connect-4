@@ -19,22 +19,6 @@
    "text": "Prithvi (Earth) hamara ghar hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
-   "items": [
-    "Our Earth (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"prithvi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Our Earth (GK) - padho, samjho, karo.",
-    "Prithvi (Earth) hamara ghar hai.",
-    "\"prithvi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Prithvi par zameen, paani, pahad aur jungle hain."
   },
@@ -43,42 +27,12 @@
    "text": "Prithvi gol hai aur ghoomti (rotates) hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Prithvi par zameen, paani, pahad aur jungle hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Prithvi par zameen, paani, pahad aur jungle hain.",
-    "Prithvi gol hai aur ghoomti (rotates) hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Prithvi ke paas chaand chakkar lagata hai."
   },
   {
    "type": "p",
    "text": "Prithvi ko saaf rakho - kachra na fenko."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Prithvi ke paas chaand chakkar lagata hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"zameen\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Prithvi ke paas chaand chakkar lagata hai.",
-    "Prithvi ko saaf rakho - kachra na fenko.",
-    "\"zameen\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Our Earth ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Our Earth par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

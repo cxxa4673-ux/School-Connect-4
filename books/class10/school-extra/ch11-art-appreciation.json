@@ -19,22 +19,6 @@
    "text": "Art appreciation - kala ko dekhna aur samajhna."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
-   "items": [
-    "Art: Art Appreciation and Portfolio (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"appreciation\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Art: Art Appreciation and Portfolio (Art Education) - padho, samjho, karo.",
-    "Art appreciation - kala ko dekhna aur samajhna.",
-    "\"appreciation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rang, rekha aur composition par tippani."
   },
@@ -43,42 +27,12 @@
    "text": "Portfolio - apne kaam ka sangrah."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Rang, rekha aur composition par tippani. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Rang, rekha aur composition par tippani.",
-    "Portfolio - apne kaam ka sangrah."
-   ]
-  },
-  {
    "type": "p",
    "text": "Har kaam par date aur title likho."
   },
   {
    "type": "p",
    "text": "Exhibition se atm-vishwas badhta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Har kaam par date aur title likho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"exhibition\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Har kaam par date aur title likho.",
-    "Exhibition se atm-vishwas badhta hai.",
-    "\"exhibition\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -130,29 +84,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: appreciation, portfolio, exhibition, tippani.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Art: Art Appreciation and Portfolio ke bare me kaun sa kathan sahi hai?",
@@ -161,8 +98,7 @@
         "Ye baat paath me nahi aati",
         "Iska Art: Art Appreciation and Portfolio se koi sambandh nahi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Art: Art Appreciation and Portfolio ke bare me kaun si baat yaad rakhni chahiye?",
@@ -171,218 +107,131 @@
         "Koi baat yaad rakhne layak nahi",
         "Sirf khelne ke liye padhna hai"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Art: Art Appreciation and Portfolio (Art Education) - padho, samjho, karo\nKathan II: Art appreciation - kala ko dekhna aur samajhna",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Rang, rekha aur composition par tippani\nKathan II: Medium - samay",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Medium saman hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Har kaam par date aur title likho\nKathan II: Exhibition se atm-vishwas badhta hai",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Title - naam\nKathan II: Title - saman",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Title naam hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Art appreciation - kala ko dekhna aur samajhna.\nKaaran (R): Exhibition se atm-vishwas badhta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Exhibition se atm-vishwas badhta hai.\nKaaran (R): Art appreciation - kala ko dekhna aur samajhna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rang, rekha aur composition par tippani.\nKaaran (R): Portfolio - apne kaam ka sangrah.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Art: Art Appreciation and Portfolio ke bare me ek line likho.",
-       "a": "Art appreciation - kala ko dekhna aur samajhna",
-       "marks": 2
+       "a": "Art appreciation - kala ko dekhna aur samajhna"
       },
       {
        "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-       "a": "Ek zaroori shabd: appreciation",
-       "marks": 2
+       "a": "Ek zaroori shabd: appreciation"
       }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Title\" aur \"Medium\" me do farak likho.",
-       "a": "Title - naam; Medium - saman",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Art: Art Appreciation and Portfolio (Art Education) - padho, samjho,...",
-       "a": "Art: Art Appreciation and Portfolio (Art Education) - padho, samjho, karo",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Art appreciation - kala ko dekhna aur samajhna",
-       "a": "Art appreciation - kala ko dekhna aur samajhna",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Rang, rekha aur composition par tippani",
-       "a": "Rang, rekha aur composition par tippani",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Art: Art Appreciation and Portfolio par 5 line likho - kya, kaise aur kyun.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       },
       {
        "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Vyavharik upay likho - 3-4 bindu."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Art: Art Appreciation and Portfolio (Art Education) - padho, samjho, karo Art appreciation - kala ko dekhna aur samajhna. Rang, rekha aur composition par tippani",
-       "sub": [
+       "q": "Aadhaar paath: Art: Art Appreciation and Portfolio",
+       "passage": "Art appreciation - kala ko dekhna aur samajhna. Rang, rekha aur composition par tippani.",
+       "parts": [
         {
-         "q": "Passage ke anusaar appreciation ke baare me likha hai - do line me batao.",
-         "a": "Art: Art Appreciation and Portfolio (Art Education) - padho, samjho, karo",
-         "marks": 1
+         "q": "Passage me aaye \"appreciation\" shabd ka arth apne shabdon me likho.",
+         "a": "Art appreciation - kala ko dekhna aur samajhna."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Art appreciation - kala ko dekhna aur samajhna",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Exhibition se atm-vishwas badhta hai.",
+         "a": "Exhibition se atm-vishwas badhta hai."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Rang, rekha aur composition par tippani",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Title ke liye kya diya gaya hai?",
+         "a": "naam"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Art: Art Appreciation and Portfolio ke bare me kaun sa kathan sahi hai?",
-    "options": [
-     "Art appreciation - kala ko dekhna aur samajhna",
-     "Ye baat paath me nahi aati",
-     "Iska Art: Art Appreciation and Portfolio se koi sambandh nahi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Art: Art Appreciation and Portfolio ke bare me kaun si baat yaad rakhni chahiye?",
-    "options": [
-     "Rang, rekha aur composition par tippani",
-     "Koi baat yaad rakhne layak nahi",
-     "Sirf khelne ke liye padhna hai"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Art: Art Appreciation and Portfolio ke bare me ek line likho.",
-    "a": "Art appreciation - kala ko dekhna aur samajhna"
-   },
-   {
-    "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-    "a": "Ek zaroori shabd: appreciation"
-   }
-  ],
-  "long": [
-   {
-    "q": "Art: Art Appreciation and Portfolio par 5 line likho - kya, kaise aur kyun.",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   },
-   {
-    "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-    "a": "Vyavharik upay likho - 3-4 bindu."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   },
-   {
-    "q": "Apne parivar ko is paath ki 2 baat batao.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

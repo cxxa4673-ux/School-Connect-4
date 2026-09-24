@@ -15,22 +15,24 @@
    "text": "Unit 5 - Science and Curiosity"
   },
   {
-   "type": "p",
-   "text": "Class 6B me ek tota (parrot) aake baith gaya - bachchon ne use \"Mitthu\" naam diya."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 5 - Science and Curiosity Class 6B me ek tota (parrot) aake baith gaya - bachchon ne... - ise apne shabdon me samjhao.",
-    "\"feathered friend\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Class 6B me ek tota (parrot) aake baith gaya - ________ ne use \"Mitthu\" naam diya.",
+     "a": "bachchon"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: panchhi azaadi me hi geet gaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 5 - Science and Curiosity Class 6B me ek tota (parrot) aake baith gaya - bachchon ne use \"Mitthu\" naam diya.",
-    "\"feathered friend\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Class 6B me ek tota (parrot) aake baith gaya - bachchon ne use \"Mitthu\" naam diya."
   },
   {
    "type": "p",
@@ -43,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Mitthu kuch bolta tha - \"Doodh piyo, padho, khelo.\" Bachche usse roz baatein karte. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Mitthu kuch bolta tha - \"Doodh piyo, padho, khelo.\" ________ usse roz baatein karte.",
+     "a": "Bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Ab Mitthu azaad tha - par roz class me aata, bachchon ke saath.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Mitthu kuch bolta tha - \"Doodh piyo, padho, khelo.\" Bachche usse roz baatein karte.",
-    "Din bhar Mitthu class me rehta, par ek din ek bachche ne use pinjre me band kar diya - \"Sundar to lagta hai.\""
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,22 +65,6 @@
   {
    "type": "p",
    "text": "Bachchon ne pinjra khola. Mitthu ud kar aam ke ped par gaya, phir wapas aake unhi ke paas baith gaya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Mitthu ne khaana-paani chhod diya, aur chup ho gaya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"freedom\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mitthu ne khaana-paani chhod diya, aur chup ho gaya.",
-    "Class ki teacher Sunita madam ne kaha - \"Khushi chhheen kar kabhi khushi nahi milti.\" Bachchon ne pinjra khola.",
-    "\"freedom\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -179,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Pakshiyon ko pinjre me rakhna achha kyun nahi?",
@@ -192,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Pakshiyon ki madad ke 4 tarike likho.",

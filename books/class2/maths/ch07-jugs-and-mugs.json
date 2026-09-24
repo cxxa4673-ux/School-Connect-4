@@ -19,22 +19,6 @@
    "text": "Paani, doodh, tel - in ko naapne ke liye litre use hota hai. Chhoti matra ke liye millilitre (ml) hota hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
-   "items": [
-    "Ek glass paani, ek balti paani, ek mug chai - kitna paani? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"litre\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek glass paani, ek balti paani, ek mug chai - kitna paani?",
-    "Paani, doodh, tel - in ko naapne ke liye litre use hota hai.",
-    "\"litre\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Bartan",
@@ -79,18 +63,6 @@
    "text": "1. Kaun zyada?"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "\"Chhota glass\" kya hota hai?"
-   ],
-   "answers": [
-    "200 ml"
-   ]
-  },
-  {
    "type": "bullets",
    "items": [
     "Balti > bottle > mug > glass > chammach (kapasiti ke hisaab se).",
@@ -105,20 +77,6 @@
     "Ek litre doodh me kitne 200 ml ke glass bharenge?",
     "Ghar me sabse bada bartan kaun sa hai?",
     "Ek bucket aur ek glass - kaun zyada paani rakhta hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Balti > bottle > mug > glass > chammach (kapasiti ke hisaab se)..",
-    "\"kapasiti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Balti > bottle > mug > glass > chammach (kapasiti ke hisaab se).",
-    "\"kapasiti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -176,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein batao jisme litre me naapte hain.",
@@ -189,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek litre me 4 glass aate hain - ek glass me kitna paani hai?",
@@ -198,6 +158,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Roz kitna paani peete ho? Andaaza lagao aur likho.",

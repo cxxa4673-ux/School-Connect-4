@@ -11,28 +11,48 @@
  "chapterTitle": "A Trip to Bhopal",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek school ke ________ Bhopal ghaye.",
+     "a": "bachche"
+    },
+    {
+     "q": "Table dekhkar batao: Ek ticket ka kitna kya hai?",
+     "a": "20 rupaye"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhopal me unhe Sanchi, Bhojpur, Van Vihar aur taiyari (boat) dekhne gaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "School trip! Bus, ticket, khana, samay - poora hisaab!"
   },
   {
-   "type": "p",
-   "text": "Ek school ke bachche Bhopal ghaye. Bus me 52 bachche aur 4 teacher the."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bus, ticket, khana, samay - poora hisaab! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"yatra (trip)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Bus me 52 ________ aur 4 teacher the.",
+     "a": "bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Ticket ka hisaab, khane ka hisaab, aur samay ka hisaab - sab sochna padta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bus, ticket, khana, samay - poora hisaab!",
-    "Ek school ke bachche Bhopal ghaye.",
-    "\"yatra (trip)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek school ke bachche Bhopal ghaye. Bus me 52 bachche aur 4 teacher the."
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Bhopal me unhe Sanchi, Bhojpur, Van Vihar aur taiyari (boat) dekhne gaye."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Ticket ka hisaab, khane ka hisaab, aur samay ka hisaab - sab sochna padta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ticket ka hisaab, khane ka hisaab, aur samay ka hisaab - sab sochna padta hai.",
-    "Bhopal me unhe Sanchi, Bhojpur, Van Vihar aur taiyari (boat) dekhne gaye."
-   ]
   },
   {
    "type": "table",
@@ -92,20 +98,6 @@
     "56 logon ke liye kitni boat chahiye?",
     "Sab ticket ka kharcha kitna hua?",
     "Bhopal me kya-kya dekhne layak hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "\"Ek boat me baithte hain\" kya hota hai?",
-    "\"kharcha (expense)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "8 log",
-    "\"kharcha (expense)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -163,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "56 logon ke liye 7 boat kyun?",
@@ -176,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Class trip me 100 bachche aur 5 teacher hain. Har bus me 35 log aate hain. Kitni bus chahiye?",

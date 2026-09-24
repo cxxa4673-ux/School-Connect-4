@@ -19,20 +19,6 @@
    "text": "Program - nirdeshon ka kram."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
-   "items": [
-    "Introduction to Programming (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "\"program\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Introduction to Programming (Computer / IT) - padho, samjho, karo.",
-    "\"program\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Input - process - output ka model."
   },
@@ -41,42 +27,12 @@
    "text": "Variable, constant aur data type."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Input - process - output ka model. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Input - process - output ka model.",
-    "Variable, constant aur data type."
-   ]
-  },
-  {
    "type": "p",
    "text": "Condition (if-else) aur loop (for/while)."
   },
   {
    "type": "p",
    "text": "Debugging - galti dhoondh kar sudharna."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Condition (if-else) aur loop (for/while). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"loop\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Condition (if-else) aur loop (for/while).",
-    "Debugging - galti dhoondh kar sudharna.",
-    "\"loop\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Introduction to Programming ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Introduction to Programming par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

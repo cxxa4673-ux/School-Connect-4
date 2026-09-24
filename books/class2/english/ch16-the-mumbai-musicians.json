@@ -21,18 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Chaar dost ghar se nikal pade - Mumbai me sangeet sunane! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"donkey (gadha)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: There was a ________, a dog, a cat and a cock.",
+     "a": "donkey"
+    },
+    {
+     "q": "Sahi ya galat batao: The four friends ate well and lived there happily - and never needed to go to Mumbai at all.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Chaar dost ghar se nikal pade - Mumbai me sangeet sunane!",
-    "There was a donkey, a dog, a cat and a cock.",
-    "\"donkey (gadha)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +43,28 @@
    "text": "They decided to go to Mumbai to sing there."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
-   "items": [
-    "They lived on a small farm and were not happy. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "They lived on a small farm and were not happy.",
-    "They decided to go to Mumbai to sing there."
-   ]
-  },
-  {
    "type": "p",
    "text": "On the way, they met at a dark house. Some men were inside with stolen money."
   },
   {
-   "type": "p",
-   "text": "The donkey put his legs on the window, the dog climbed on the donkey,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "On the way, they met at a dark house. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"friend\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: They ________ to go to Mumbai to sing there.",
+     "a": "decided"
+    },
+    {
+     "q": "Sahi ya galat batao: the cat on the dog and the cock on the cat - they sang together!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "On the way, they met at a dark house.",
-    "Some men were inside with stolen money.",
-    "\"friend\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The donkey put his legs on the window, the dog climbed on the donkey,"
   },
   {
    "type": "p",
@@ -157,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "How did the friends frighten the thieves?",
@@ -170,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about one time when friends helped each other.",

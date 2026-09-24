@@ -19,22 +19,6 @@
    "text": "Program - ek ke baad ek nirdesh (instructions)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
-   "items": [
-    "Python / Block Coding Basics (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"program\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Python / Block Coding Basics (Computer / IT) - padho, samjho, karo.",
-    "Program - ek ke baad ek nirdesh (instructions).",
-    "\"program\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Algorithm - kaam karne ka kram."
   },
@@ -43,42 +27,12 @@
    "text": "Variable - dabba jisme value rakhi jaati hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Algorithm - kaam karne ka kram. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Algorithm - kaam karne ka kram.",
-    "Variable - dabba jisme value rakhi jaati hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Loop - kaam dohrana; condition - faisla."
   },
   {
    "type": "p",
    "text": "Coding se problem-solving seekhti hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Loop - kaam dohrana; condition - faisla. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"variable\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Loop - kaam dohrana; condition - faisla.",
-    "Coding se problem-solving seekhti hai.",
-    "\"variable\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Python / Block Coding Basics ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Python / Block Coding Basics par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

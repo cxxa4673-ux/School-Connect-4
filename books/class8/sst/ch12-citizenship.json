@@ -15,24 +15,28 @@
    "text": "Nagrik ke adhikaar aur kartavya - dono saath!"
   },
   {
-   "type": "p",
-   "text": "Nagrik (citizen) wo hota hai jo desh ka poora sadasya hai - uske paas adhikaar aur kartavya dono hote hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Nagrik ke adhikaar aur kartavya - dono saath! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"nagrik\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Nagrik (citizen) wo hota hai jo desh ka poora sadasya hai - uske paas ________ aur kartavya dono hote hain.",
+     "a": "adhikaar"
+    },
+    {
+     "q": "Table dekhkar batao: Samanata ka article kya hai?",
+     "a": "14"
+    },
+    {
+     "q": "Sahi ya galat batao: Nagrik ka sherni: neta banna, sawaal poochna, samajik kaam karna, jankari ka adhikaar (RTI) ka istemaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Nagrik ke adhikaar aur kartavya - dono saath!",
-    "Nagrik (citizen) wo hota hai jo desh ka poora sadasya hai - uske paas adhikaar aur kartavya dono hote hain.",
-    "\"nagrik\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nagrik (citizen) wo hota hai jo desh ka poora sadasya hai - uske paas adhikaar aur kartavya dono hote hain."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bharat ka nagrikta: janm, mata-pita ke aadhar par ya naturalisation se - kuch shartein... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Bharat ka nagrikta: janm, mata-pita ke aadhar par ya ________ se - kuch shartein hoti hain.",
+     "a": "naturalisation"
+    },
+    {
+     "q": "Sahi ya galat batao: Sakriya nagrik: vote dena, kanoon maanna, lagaan bharna, safai rakhna, paani-bijli bachaana, madad karna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bharat ka nagrikta: janm, mata-pita ke aadhar par ya naturalisation se - kuch shartein hoti hain.",
-    "Mool adhikaar (Fundamental Rights): samanata (14), swatantrata (19), shoshan ke viruddh (23-24), dharm ki swatantrata (25), sanskritik-shiksha (29-30), samvaidhanik upchar (32)."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Har adhikaar ke saath zimmedari aati hai - jaise bolne ki swatantrata par doosre ka samman."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Mool kartavya (Fundamental Duties) 1976 me jode gaye - 11 kartavya (51A): samvidhan ka... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mool kartavya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mool kartavya (Fundamental Duties) 1976 me jode gaye - 11 kartavya (51A): samvidhan ka samman, rashtriya dhwaj-rashtragaan, samanata, paryavaran ki raksha.",
-    "Har adhikaar ke saath zimmedari aati hai - jaise bolne ki swatantrata par doosre ka samman.",
-    "\"mool kartavya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -187,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek adhikaar aur uska ek kartavya likho.",
@@ -200,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek \"achhe nagrik\" ke 5 gun likho.",

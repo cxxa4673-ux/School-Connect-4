@@ -19,22 +19,6 @@
    "text": "Jab kuch cheezein kam ho jaati hain to hum ghatana (-) karte hain. Jaise 5 - 2 = 3. Ghatane par jawaab chhota ho jaata hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
-   "items": [
-    "Isko ghatana kehte hain - subtraction. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ghatana (subtraction)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Isko ghatana kehte hain - subtraction.",
-    "Jab kuch cheezein kam ho jaati hain to hum ghatana (-) karte hain.",
-    "\"ghatana (subtraction)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "objects",
    "shape": "ball",
    "count": 5,
@@ -57,18 +41,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: 4 - 1 = 3."
-   ],
-   "answers": [
-    "4 - 1 = 3"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "3 me se 3 nikaal dein to kitna bachega?",
@@ -81,20 +53,6 @@
    "kind": "activity",
    "title": "Rangoli wala ghatav",
    "text": "Kagaz par 6 gol banayein. 3 par cross lagayein. Ab gino kitne bache - yahi 6 - 3 = 3 hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Ab gino kitne bache - yahi 6 - 3 = 3 hai. - ise apne shabdon me samjhao.",
-    "\"bachna (left)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ab gino kitne bache - yahi 6 - 3 = 3 hai.",
-    "\"bachna (left)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",

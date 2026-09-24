@@ -15,24 +15,37 @@
    "text": "Duniya ke jeevon ka parichay - vargikaran ke kanoon."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Duniya ke jeevon ka parichay - vargikaran ke kanoon. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"vividhta\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Jeev ________ (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain.",
+     "a": "vividhta"
+    },
+    {
+     "q": "Table dekhkar batao: Monera ka udaharan kya hai?",
+     "a": "bacteria"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Duniya ke jeevon ka parichay - vargikaran ke kanoon.",
-    "Duniya ke jeevon ka parichay - vargikaran ke kanoon.",
-    "\"vividhta\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +56,28 @@
    "text": "Aaj ka vargikaran: kingdom, phylum, class, order, family, genus, species."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
-   "items": [
-    "Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath.",
-    "Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath."
-   ]
-  },
-  {
    "type": "p",
    "text": "Paanch kingdom (Whittaker): Monera, Protista, Fungi, Plantae, Animalia."
   },
   {
-   "type": "p",
-   "text": "Paanch rajya ke udaharan: bacteria (Monera), Amoeba (Protista), mushroom (Fungi), paudhe (Plantae), jantu (Animalia)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Paanch kingdom (Whittaker): Monera, Protista, Fungi, Plantae, Animalia. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"binomial\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Aaj ka ________: kingdom, phylum, class, order, family, genus, species.",
+     "a": "vargikaran"
+    },
+    {
+     "q": "Sahi ya galat batao: Sanrakshan (conservation): forest, wildlife sanctuary, national park aur biosphere reserve - jeev vividhta bachane ke liye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Paanch kingdom (Whittaker): Monera, Protista, Fungi, Plantae, Animalia.",
-    "Paanch rajya ke udaharan: bacteria (Monera), Amoeba (Protista), mushroom (Fungi), paudhe (Plantae), jantu (Animalia).",
-    "\"binomial\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Paanch rajya ke udaharan: bacteria (Monera), Amoeba (Protista), mushroom (Fungi), paudhe (Plantae), jantu (Animalia)."
   },
   {
    "type": "p",
@@ -154,29 +153,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Vividhta hi zindagi ki khoobsurti hai - bachao."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: vividhta, vargikaran, binomial, kingdom, sanrakshan.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Nucleus kis kingdom me nahi?",
@@ -185,8 +167,7 @@
         "Protista",
         "Fungi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Mushroom kis kingdom me?",
@@ -195,8 +176,7 @@
         "Plantae",
         "Animalia"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Homo sapiens kya hai?",
@@ -205,8 +185,7 @@
         "kingdom",
         "family"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Biodiversity ka matlab?",
@@ -215,8 +194,7 @@
         "ek hi jeev",
         "paryavaran"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Sanrakshan ka ek tarika?",
@@ -225,219 +203,145 @@
         "jangal kaatna",
         "shikar"
        ],
-       "answer": 0,
-       "marks": 1
-      },
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
       {
-       "q": "Abhikathan (A): Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori\nKaaran (R): Monera - bacteria",
+       "q": "Abhikathan (A): Sanrakshan (conservation): forest, wildlife sanctuary, national park aur biosphere reserve - jeev vividhta bachane ke liye.\nKaaran (R): Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori.",
+       "a": "a - Paath kehta hai: Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori.",
        "options": [
-        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
-        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
        "answer": 0,
-       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
-       "marks": 1,
-       "kind": "ar"
-      }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
-    },
-    {
-     "name": "B. Ati laghu uttar (2-2 mark)",
-     "items": [
-      {
-       "q": "Vargikaran ke 3 fayde likho.",
-       "a": "Padhna aasan, tulna aasan, samajh aasan.",
-       "marks": 2
+       "type": "ar"
       },
       {
+       "q": "Abhikathan (A): Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain.\nKaaran (R): Kul naamon ka tarika: do-naam paddhati (binomial nomenclature) - Homo sapiens, Mangifera indica.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath.\nKaaran (R): Aaj ka vargikaran: kingdom, phylum, class, order, family, genus, species.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
        "q": "Ek Protista ka udaharan do.",
-       "a": "Amoeba ya Euglena.",
-       "marks": 2
+       "a": "Amoeba ya Euglena."
       },
       {
        "q": "Binomial nomenclature ke do naam likho.",
-       "a": "Genus aur species.",
-       "marks": 2
+       "a": "Genus aur species."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "\"Monera\" aur \"Protista\" me do farak likho.",
-       "a": "Monera - bacteria; Protista - Amoeba",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Duniya ke jeevon ka parichay - vargikaran ke kanoon",
-       "a": "Duniya ke jeevon ka parichay - vargikaran ke kanoon",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Vargikaran (classification) se padhna aasan hota hai - saman gun wale...",
-       "a": "Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Aaj ka vargikaran: kingdom, phylum, class, order, family, genus,...",
-       "a": "Aaj ka vargikaran: kingdom, phylum, class, order, family, genus, species",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
-     "items": [
-      {
-       "q": "Paanch kingdom likho aur ek-ek udaharan do.",
-       "a": "Monera - bacteria; Protista - Amoeba; Fungi - mushroom; Plantae - neem; Animalia - manav.",
-       "marks": 5
+       "q": "Vargikaran ke 3 fayde likho.",
+       "a": "Padhna aasan, tulna aasan, samajh aasan."
       },
       {
        "q": "Bharat ki jeev vividhta ke 5 karan likho.",
-       "a": "Alag jalvayu, pahad-maidan-samundar, jungle, nadiyaan, sanrakshit chetre.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Alag jalvayu, pahad-maidan-samundar, jungle, nadiyaan, sanrakshit chetre."
+      },
+      {
+       "q": "Jeev vividhta bachane ke 5 tarike likho.",
+       "a": "Sanrakshit chetre, ped lagana, shikar par rok, prachar, pradushan kam."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Duniya ke jeevon ka parichay - vargikaran ke kanoon Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain. Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath",
-       "sub": [
+       "q": "Paanch kingdom likho aur ek-ek udaharan do.",
+       "a": "Monera - bacteria; Protista - Amoeba; Fungi - mushroom; Plantae - neem; Animalia - manav."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Patterns in Life: Diversity and Classification",
+       "passage": "Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain. Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath.",
+       "parts": [
         {
-         "q": "Passage ke anusaar vividhta ke baare me likha hai - do line me batao.",
-         "a": "Duniya ke jeevon ka parichay - vargikaran ke kanoon",
-         "marks": 1
+         "q": "Passage me aaye \"vividhta\" shabd ka arth apne shabdon me likho.",
+         "a": "Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori.",
+         "a": "Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Monera ke liye kya diya gaya hai?",
+         "a": "bacteria"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek jeev 2 naam se jaana jaata hai - \"Mangifera indica\". Kaun sa jeev?",
+       "a": "Aam (mango)."
+      },
+      {
+       "q": "Kyun vargikaran ke bina jeev vigyan padhna mushkil hai - 4 line likho.",
+       "a": "Laakhon prajatiyaan hain; naam aur gun ke hisaab se baant kar padhna aasan hota hai."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vividhta hi zindagi ki khoobsurti hai - bachao."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Nucleus kis kingdom me nahi?",
-    "options": [
-     "Monera",
-     "Protista",
-     "Fungi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Mushroom kis kingdom me?",
-    "options": [
-     "Fungi",
-     "Plantae",
-     "Animalia"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Homo sapiens kya hai?",
-    "options": [
-     "do-naam paddhati",
-     "kingdom",
-     "family"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Biodiversity ka matlab?",
-    "options": [
-     "jeev vividhta",
-     "ek hi jeev",
-     "paryavaran"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Sanrakshan ka ek tarika?",
-    "options": [
-     "national park",
-     "jangal kaatna",
-     "shikar"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Vargikaran ke 3 fayde likho.",
-    "a": "Padhna aasan, tulna aasan, samajh aasan."
-   },
-   {
-    "q": "Ek Protista ka udaharan do.",
-    "a": "Amoeba ya Euglena."
-   },
-   {
-    "q": "Binomial nomenclature ke do naam likho.",
-    "a": "Genus aur species."
-   }
-  ],
-  "long": [
-   {
-    "q": "Paanch kingdom likho aur ek-ek udaharan do.",
-    "a": "Monera - bacteria; Protista - Amoeba; Fungi - mushroom; Plantae - neem; Animalia - manav."
-   },
-   {
-    "q": "Bharat ki jeev vividhta ke 5 karan likho.",
-    "a": "Alag jalvayu, pahad-maidan-samundar, jungle, nadiyaan, sanrakshit chetre."
-   },
-   {
-    "q": "Jeev vividhta bachane ke 5 tarike likho.",
-    "a": "Sanrakshit chetre, ped lagana, shikar par rok, prachar, pradushan kam."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek jeev 2 naam se jaana jaata hai - \"Mangifera indica\". Kaun sa jeev?",
-    "a": "Aam (mango)."
-   },
-   {
-    "q": "Kyun vargikaran ke bina jeev vigyan padhna mushkil hai - 4 line likho.",
-    "a": "Laakhon prajatiyaan hain; naam aur gun ke hisaab se baant kar padhna aasan hota hai."
-   }
-  ]
- }
+ ]
 }

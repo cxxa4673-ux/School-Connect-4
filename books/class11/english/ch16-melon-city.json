@@ -15,22 +15,37 @@
    "text": "Snapshots - 8"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Snapshots - 8 Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle. - ise apne shabdon me samjhao.",
-    "\"the tale of melon city\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Raja ne mehrab (arch) ________ - wo nichha (low) tha, raja ka taj gir gaya.",
+     "a": "banwaya"
+    },
+    {
+     "q": "Table dekhkar batao: Taj girna ka vyang kya hai?",
+     "a": "choti baat se panchayat"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"satire aur irony\" ka sawaal aata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Snapshots - 8 Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle.",
-    "\"the tale of melon city\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +56,28 @@
    "text": "Raja ne \"dosh\" dhoondhne ko kaha - sab ne nirdosh logon ko blame kiya."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.2",
-   "items": [
-    "Raja ne mehrab (arch) banwaya - wo nichha (low) tha, raja ka taj gir gaya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Raja ne mehrab (arch) banwaya - wo nichha (low) tha, raja ka taj gir gaya.",
-    "Raja ne \"dosh\" dhoondhne ko kaha - sab ne nirdosh logon ko blame kiya."
-   ]
-  },
-  {
    "type": "p",
    "text": "Aakhir me raja ne khud apne ko doshi maana - aur \"maut\" ki saza paayi."
   },
   {
-   "type": "p",
-   "text": "\"Koi bhi doosh nahi\" - to ek melon (tarbuz) ko raja bana diya."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 16.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Aakhir me raja ne khud apne ko doshi maana - aur \"maut\" ki saza paayi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"the tale of melon city\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Raja ne \"dosh\" ________ ko kaha - sab ne nirdosh logon ko blame kiya.",
+     "a": "dhoondhne"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita kehti hai - budhiman shasan (wise rule) aur insaaf ka mazaak.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Aakhir me raja ne khud apne ko doshi maana - aur \"maut\" ki saza paayi.",
-    "\"Koi bhi doosh nahi\" - to ek melon (tarbuz) ko raja bana diya.",
-    "\"the tale of melon city\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Koi bhi doosh nahi\" - to ek melon (tarbuz) ko raja bana diya."
   },
   {
    "type": "p",
@@ -138,29 +139,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: vyang (satire) aur irony - dono ke udaharan likho."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: the tale of melon city.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Kavita ke kavi?",
@@ -169,8 +153,7 @@
         "Ted Hughes",
         "Shirley Toulson"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Raja ka taj kyun gira?",
@@ -179,8 +162,7 @@
         "hawa se",
         "chor se"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Raja ki saza?",
@@ -189,8 +171,7 @@
         "jail",
         "desh nikalna"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Naya raja kaun bana?",
@@ -199,8 +180,7 @@
         "mantri",
         "sipahi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kavita ka vishay?",
@@ -209,211 +189,127 @@
         "prem",
         "yuddh"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle\nKathan II: Raja ne mehrab (arch) banwaya - wo nichha (low) tha, raja ka taj gir gaya",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle.\nKaaran (R): Board me \"satire aur irony\" ka sawaal aata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Raja ne mehrab (arch) banwaya - wo nichha (low) tha, raja ka taj gir gaya.\nKaaran (R): Kavita kehti hai - budhiman shasan (wise rule) aur insaaf ka mazaak.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Raja ne \"dosh\" dhoondhne ko kaha - sab ne nirdosh logon ko blame kiya.\nKaaran (R): Aakhir me raja ne khud apne ko doshi maana - aur \"maut\" ki saza paayi.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Mehrab kya hai?",
-       "a": "Darwaze ka upar wala gol hissa (arch).",
-       "marks": 2
+       "a": "Darwaze ka upar wala gol hissa (arch)."
       },
       {
        "q": "Nagrikon ne melon raja kyun chuna?",
-       "a": "Wo kuch bolta nahi - shant raja.",
-       "marks": 2
+       "a": "Wo kuch bolta nahi - shant raja."
       },
       {
        "q": "Satire kya hai?",
-       "a": "Vyang - hasi ke saath sudhaar.",
-       "marks": 2
+       "a": "Vyang - hasi ke saath sudhaar."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Taj girna\" aur \"Saza\" me do farak likho.",
-       "a": "Taj girna - choti baat se panchayat; Saza - nirdosh par",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle",
-       "a": "Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Raja ne mehrab (arch) banwaya - wo nichha (low) tha, raja ka taj gir...",
-       "a": "Raja ne mehrab (arch) banwaya - wo nichha (low) tha, raja ka taj gir gaya",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Raja ne \"dosh\" dhoondhne ko kaha - sab ne nirdosh logon ko blame kiya",
-       "a": "Raja ne \"dosh\" dhoondhne ko kaha - sab ne nirdosh logon ko blame kiya",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "\"Judgement aur justice\" par 100 shabdon me likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       },
       {
        "q": "Kavita ka vyang samjhao (6 line).",
-       "a": "Nirdosh par ilzaam, melon raja.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Nirdosh par ilzaam, melon raja."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Snapshots - 8 Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle. Raja ne mehrab (arch) banwaya - wo nichha (low) tha, raja ka taj gir gaya. Raja ne \"dosh\" dhoondhne ko kaha - sab ne nirdosh logon ko blame kiya",
-       "sub": [
+       "q": "Aadhaar paath: The Tale of Melon City",
+       "passage": "Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle. Raja ne mehrab (arch) banwaya - wo nichha (low) tha, raja ka taj gir gaya.",
+       "parts": [
         {
-         "q": "Passage ke anusaar the tale of melon city ke baare me likha hai - do line me batao.",
-         "a": "Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"satire aur irony\" ka sawaal aata hai.",
+         "a": "Board me \"satire aur irony\" ka sawaal aata hai."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Raja ne mehrab (arch) banwaya - wo nichha (low) tha, raja ka taj gir gaya",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: Taj girna ke liye kya diya gaya hai?",
+         "a": "choti baat se panchayat"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Raja ne \"dosh\" dhoondhne ko kaha - sab ne nirdosh logon ko blame kiya",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kisi ek \"funny law\" (ajeeb kanoon) ke baare me likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vyang (satire) aur irony - dono ke udaharan likho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Kavita ke kavi?",
-    "options": [
-     "Vikram Seth",
-     "Ted Hughes",
-     "Shirley Toulson"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Raja ka taj kyun gira?",
-    "options": [
-     "mehrab nichha tha",
-     "hawa se",
-     "chor se"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Raja ki saza?",
-    "options": [
-     "maut",
-     "jail",
-     "desh nikalna"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Naya raja kaun bana?",
-    "options": [
-     "melon",
-     "mantri",
-     "sipahi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kavita ka vishay?",
-    "options": [
-     "satire/vyang",
-     "prem",
-     "yuddh"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Mehrab kya hai?",
-    "a": "Darwaze ka upar wala gol hissa (arch)."
-   },
-   {
-    "q": "Nagrikon ne melon raja kyun chuna?",
-    "a": "Wo kuch bolta nahi - shant raja."
-   },
-   {
-    "q": "Satire kya hai?",
-    "a": "Vyang - hasi ke saath sudhaar."
-   }
-  ],
-  "long": [
-   {
-    "q": "\"Judgement aur justice\" par 100 shabdon me likho.",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   },
-   {
-    "q": "Kavita ka vyang samjhao (6 line).",
-    "a": "Nirdosh par ilzaam, melon raja."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Kisi ek \"funny law\" (ajeeb kanoon) ke baare me likho.",
-    "a": "Kalpana se likho - apna naya vichaar jodo."
-   }
-  ]
- }
+ ]
 }

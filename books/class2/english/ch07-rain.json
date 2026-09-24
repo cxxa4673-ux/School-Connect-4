@@ -19,20 +19,6 @@
    "text": "Rain on the green grass,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
-   "items": [
-    "Baarish aayi - chhata lo, aur baarish ka maza lo! - ise apne shabdon me samjhao.",
-    "\"rain\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Baarish aayi - chhata lo, aur baarish ka maza lo!",
-    "\"rain\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "rain on the tree,"
   },
@@ -41,36 +27,12 @@
    "text": "rain on the rooftop"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "rain on the tree, rain on the rooftop - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "rain on the tree, rain on the rooftop"
-   ]
-  },
-  {
    "type": "p",
    "text": "but not on me!"
   },
   {
    "type": "p",
    "text": "Rain on the flowers,"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
-   "items": [
-    "\"grass\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"grass\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -182,6 +144,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What colour is the umbrella in the poem?",
@@ -195,6 +158,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two lines about what you do on a rainy day.",

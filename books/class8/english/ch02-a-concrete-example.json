@@ -15,22 +15,24 @@
    "text": "Unit 1 - Wit and Wisdom"
   },
   {
-   "type": "p",
-   "text": "Yeh kahani ek engineer aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 1 - Wit and Wisdom Yeh kahani ek engineer aur ek mazdoor ke rishte ki hai - jahan... - ise apne shabdon me samjhao.",
-    "\"engineer\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Yeh kahani ek ________ aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai.",
+     "a": "engineer"
+    },
+    {
+     "q": "Sahi ya galat batao: Yehi sabak aage chalkar us engineer ki pehchaan ban gaya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 1 - Wit and Wisdom Yeh kahani ek engineer aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai.",
-    "\"engineer\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Yeh kahani ek engineer aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai."
   },
   {
    "type": "p",
@@ -43,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ek naya engineer sheher ke pul ka kaam dekhte aaya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Ek naya ________ sheher ke pul ka kaam dekhte aaya.",
+     "a": "engineer"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne seekha - \"Khaooshta hisaab (concrete example)\" sab kuch nahi hota; zameeni tajurba bhi zaroori hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ek naya engineer sheher ke pul ka kaam dekhte aaya.",
-    "Usne sabko bataya - \"Mere design ke hisaab se yeh pul sabse mazboot banega.\" Ek boodha mazdoor Rahim chacha kaam karte waqt bola - \"Babuji, poora din dhoop me kaam karo, ek baar cement ka hisaab..."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,22 +65,6 @@
   {
    "type": "p",
    "text": "Engineer ne maafi maangi aur Rahim chacha ko apne saath tarikh (team) me rakha."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Kuch dinon baad dekha gaya ki cement ki ek bag ki nami se kaam kamzor pad raha tha - bag... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tajurba\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kuch dinon baad dekha gaya ki cement ki ek bag ki nami se kaam kamzor pad raha tha - bag geela ho gaya tha.",
-    "Engineer ne maafi maangi aur Rahim chacha ko apne saath tarikh (team) me rakha.",
-    "\"tajurba\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -179,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Tajurba\" ka angrezi shabd kya hai?",
@@ -192,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Kitaab aur tajurba dono zaroori hain\" - 5 line likho.",

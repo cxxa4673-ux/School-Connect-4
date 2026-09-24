@@ -19,22 +19,6 @@
    "text": "Left aur right pata karne ke liye hum apne haath ka istemal karte hain. Jo haath chammach pakadta hai, wo aam taur par right hota hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 22.1",
-   "items": [
-    "Left hai left, right hai right - rasta dhoondhna ek akal hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"baayein (left)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Left hai left, right hai right - rasta dhoondhna ek akal hai!",
-    "Left aur right pata karne ke liye hum apne haath ka istemal karte hain.",
-    "\"baayein (left)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "bullets",
    "items": [
     "Doobara right-left confuse ho jaye to saamne wale se poochhna chahiye.",
@@ -49,18 +33,6 @@
     "Tumhara right haath kaun sa hai? Kaise pata karte ho?",
     "School se ghar jaate waqt pehla mod kaun sa hai - left ya right?",
     "Naksha me upar kya hota hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 22.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Doobara right-left confuse ho jaye to saamne wale se poochhna chahiye.."
-   ],
-   "answers": [
-    "Doobara right-left confuse ho jaye to saamne wale se poochhna chahiye."
    ]
   },
   {
@@ -118,6 +90,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Rasta batane ke do shabd likho.",
@@ -131,6 +104,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar se school tak ka rasta 5 step me likho (left/right ke saath).",
@@ -138,22 +112,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 22.3",
-   "items": [
-    "Class me \"khazana\" chhupao aur dost ko 5 step me rasta batao - \"3 kadam aage, 2 baayein,... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mod (turn)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Class me \"khazana\" chhupao aur dost ko 5 step me rasta batao - \"3 kadam aage, 2 baayein, 1 daayein\".",
-    "Dekho khazana milta hai ya nahi.",
-    "\"mod (turn)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

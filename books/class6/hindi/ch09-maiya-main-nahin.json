@@ -15,46 +15,48 @@
    "text": "Maiya Main Nahin Makhan Khayo (Pad) - pad | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Surdas ke pad - Krishna aur Yashoda maa ka jhagda."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Maiya Main Nahin Makhan Khayo (Pad) - pad | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"krishna\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Surdas ke pad - ________ aur Yashoda maa ka jhagda.",
+     "a": "Krishna"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bhakti, bal-katha aur bhasha saundarya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Maiya Main Nahin Makhan Khayo (Pad) - pad | bhav-arth, shabd aur abhyas.",
-    "Surdas ke pad - Krishna aur Yashoda maa ka jhagda.",
-    "\"krishna\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Surdas ke pad - Krishna aur Yashoda maa ka jhagda."
   },
   {
    "type": "p",
    "text": "Krishna makhan khane se inkaar karte hain."
   },
   {
-   "type": "p",
-   "text": "Yashoda ki narazgi aur bal-krishna ki masoom baatein."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Krishna makhan khane se inkaar karte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ makhan khane se inkaar karte hain.",
+     "a": "Krishna"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhakti ka bhav - bal-leela ka varnan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Krishna makhan khane se inkaar karte hain.",
-    "Yashoda ki narazgi aur bal-krishna ki masoom baatein."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Yashoda ki narazgi aur bal-krishna ki masoom baatein."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Bhakti ka bhav - bal-leela ka varnan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Braj bhasha ki mithaas aur bhav. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"maiya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Braj bhasha ki mithaas aur bhav.",
-    "Bhakti ka bhav - bal-leela ka varnan.",
-    "\"maiya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -164,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bhakti ka matlab likho.",
@@ -177,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Pad ka saar 6 line me likho.",
@@ -190,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek bhajan ya pad suno aur likho kaisa laga.",

@@ -15,10 +15,6 @@
    "text": "Bhai-behen kitaab ki dukan gaye - socha 1 kitaab, liya kya?"
   },
   {
-   "type": "p",
-   "text": "Rina and her little brother Bunty went to a bookshop with fifty rupees."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/kids-reading.jpg",
    "caption": "Ped ke neeche baithkar padhna.",
@@ -27,40 +23,46 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bhai-behen kitaab ki dukan gaye - socha 1 kitaab, liya kya? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bookshop\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Rina and her little brother Bunty went to a ________ with fifty rupees.",
+     "a": "bookshop"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Readers are my best friends,\" he said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bhai-behen kitaab ki dukan gaye - socha 1 kitaab, liya kya?",
-    "Rina and her little brother Bunty went to a bookshop with fifty rupees.",
-    "\"bookshop\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rina and her little brother Bunty went to a bookshop with fifty rupees."
   },
   {
    "type": "p",
    "text": "\"We will buy one book,\" said Rina. Bunty nodded."
   },
   {
-   "type": "p",
-   "text": "Inside, there were shelves up to the ceiling - story books, picture books and books about animals."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "\"We will buy one book,\" said Rina. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Bunty ________ and said, \"Didi, you take the poem book.",
+     "a": "thought"
+    },
+    {
+     "q": "Sahi ya galat batao: The shopkeeper smiled and gave them a small comic free.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "\"We will buy one book,\" said Rina.",
-    "Inside, there were shelves up to the ceiling - story books, picture books and books about animals."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Inside, there were shelves up to the ceiling - story books, picture books and books about animals."
   },
   {
    "type": "p",
@@ -69,22 +71,6 @@
   {
    "type": "p",
    "text": "Bunty thought and said, \"Didi, you take the poem book. I will read it too.\""
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 18.3",
-   "items": [
-    "Bunty found a book of dinosaurs. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"price\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bunty found a book of dinosaurs.",
-    "Bunty thought and said, \"Didi, you take the poem book.",
-    "\"price\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -154,6 +140,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why could they buy only one book?",
@@ -167,6 +154,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about a thing you shared with someone. 4 lines.",

@@ -11,12 +11,28 @@
  "chapterTitle": "Basva's Farm",
  "blocks": [
   {
-   "type": "lead",
-   "text": "Basva ke khet - hal, beej, paani aur mehnat!"
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ hone par fasal usti hai.",
+     "a": "Baarish"
+    },
+    {
+     "q": "Table dekhkar batao: Hal chalana ka samay kya hai?",
+     "a": "March-April"
+    },
+    {
+     "q": "Sahi ya galat batao: Fasal taiyaar hone par kaati jaati hai aur mandi me bechi jaati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Basva ke papa kisan hain. Wo basant me hal chalate hain aur beej bote hain."
+   "type": "lead",
+   "text": "Basva ke khet - hal, beej, paani aur mehnat!"
   },
   {
    "type": "image",
@@ -27,18 +43,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Basva ke khet - hal, beej, paani aur mehnat! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kisan (farmer)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Basva nirai karta hai (ghaas ________ hai).",
+     "a": "nikalta"
+    }
    ],
-   "answers": [
-    "Basva ke khet - hal, beej, paani aur mehnat!",
-    "Wo basant me hal chalate hain aur beej bote hain.",
-    "\"kisan (farmer)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Basva ke papa kisan hain. Wo basant me hal chalate hain aur beej bote hain."
   },
   {
    "type": "p",
@@ -47,20 +63,6 @@
   {
    "type": "p",
    "text": "Fasal taiyaar hone par kaati jaati hai aur mandi me bechi jaati hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Baarish hone par fasal usti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Baarish hone par fasal usti hai.",
-    "Basva nirai karta hai (ghaas nikalta hai)."
-   ]
   },
   {
    "type": "table",
@@ -98,20 +100,6 @@
     "Basva ke papa kya ugate hain?",
     "Nirai kya hota hai?",
     "Fasal kaati ke baad kya hota hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "\"Nirai\" kya hota hai?",
-    "\"beej (seed)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "July",
-    "\"beej (seed)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -169,6 +157,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Fasal ugne ke liye kya-kya chahiye?",
@@ -182,6 +171,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Basva ke din ka table banao - subah, dopahar, shaam.",

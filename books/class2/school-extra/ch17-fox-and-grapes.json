@@ -19,22 +19,6 @@
    "text": "Ek lomdi (fox) ko angoor (grapes) dikhe."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
-   "items": [
-    "Story: The Fox and the Grapes (Rhymes) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"lomdi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Story: The Fox and the Grapes (Rhymes) - padho, samjho, karo.",
-    "Ek lomdi (fox) ko angoor (grapes) dikhe.",
-    "\"lomdi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Lomdi ne uchhal-uchhal kar koshish ki."
   },
@@ -43,42 +27,12 @@
    "text": "Angoor unche the - lomdi thak gayi."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Lomdi ne uchhal-uchhal kar koshish ki. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Lomdi ne uchhal-uchhal kar koshish ki.",
-    "Angoor unche the - lomdi thak gayi."
-   ]
-  },
-  {
    "type": "p",
    "text": "Lomdi ne kaha \"angoor khatte hain\"."
   },
   {
    "type": "p",
    "text": "Sandesh: na milne par bura kehna galat hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "Lomdi ne kaha \"angoor khatte hain\". - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"khatta\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Lomdi ne kaha \"angoor khatte hain\".",
-    "Sandesh: na milne par bura kehna galat hai.",
-    "\"khatta\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Story: The Fox and the Grapes ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Story: The Fox and the Grapes par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

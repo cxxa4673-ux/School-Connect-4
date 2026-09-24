@@ -15,24 +15,28 @@
    "text": "Kya khaate hain, kaise khaate hain - sehat ka raaz!"
   },
   {
-   "type": "p",
-   "text": "Swasth rehne ke liye santulit aahar chahiye - anaj, dal, sabzi, phal, doodh aur paani."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Kya khaate hain, kaise khaate hain - sehat ka raaz! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"santulit aahar\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Swasth rehne ke liye ________ chahiye - anaj, dal, sabzi, phal, doodh aur paani.",
+     "a": "santulit aahar"
+    },
+    {
+     "q": "Table dekhkar batao: Carbohydrate ka kaam kya hai?",
+     "a": "oorja"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me POSHAN abhiyaan aur midday meal jaise program bachchon ki sehat ke liye chalte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kya khaate hain, kaise khaate hain - sehat ka raaz!",
-    "Swasth rehne ke liye santulit aahar chahiye - anaj, dal, sabzi, phal, doodh aur paani.",
-    "\"santulit aahar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Swasth rehne ke liye santulit aahar chahiye - anaj, dal, sabzi, phal, doodh aur paani."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Khaane me milte hain: oorja dene wale (carbohydrate, fat), badan banane wale (protein),... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Khaane me milte hain: oorja dene wale (________, fat), badan banane wale (protein), bachav karne wale (vitamin, mineral) aur fibre (pachan ke liye).",
+     "a": "carbohydrate"
+    },
+    {
+     "q": "Sahi ya galat batao: Nashta skip karna galat hai - nashta din ka sabse zaroori khaana hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Khaane me milte hain: oorja dene wale (carbohydrate, fat), badan banane wale (protein), bachav karne wale (vitamin, mineral) aur fibre (pachan ke liye).",
-    "Vitamin aur mineral ki kami se bimariyan hoti hain - jaise vitamin C ki kami se sarkari, iron se khoon ki kami."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Din me kam se kam 8 glass paani piyo; junk food aur cold drink kam karo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Mindful eating: dhyan se, aaram se, chaba kar khaana; TV/mobile dekh kar nahi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"deficiency\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mindful eating: dhyan se, aaram se, chaba kar khaana; TV/mobile dekh kar nahi.",
-    "Din me kam se kam 8 glass paani piyo; junk food aur cold drink kam karo.",
-    "\"deficiency\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -187,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do protein wale khaane likho.",
@@ -200,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne school ke midday meal ka menu likho aur batao kya achha hai aur kya sudhaarna chahiye.",

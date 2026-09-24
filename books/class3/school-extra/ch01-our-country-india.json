@@ -19,22 +19,6 @@
    "text": "Bharat hamara desh hai - Asia mahadeep me."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
-   "items": [
-    "Our Country India (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bharat\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Our Country India (GK) - padho, samjho, karo.",
-    "Bharat hamara desh hai - Asia mahadeep me.",
-    "\"bharat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bharat ki rajdhani Nayi Dilli hai."
   },
@@ -43,42 +27,12 @@
    "text": "Bharat me 28 rajya aur 8 kendra shasit pradesh hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "Bharat ki rajdhani Nayi Dilli hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Bharat ki rajdhani Nayi Dilli hai.",
-    "Bharat me 28 rajya aur 8 kendra shasit pradesh hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bharat me anek bhashayein aur tyohaar hain."
   },
   {
    "type": "p",
    "text": "Bharat ka naksha (map) dekho - samudra chaaron or."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Bharat me anek bhashayein aur tyohaar hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"rajya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bharat me anek bhashayein aur tyohaar hain.",
-    "Bharat ka naksha (map) dekho - samudra chaaron or.",
-    "\"rajya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Our Country India ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Our Country India par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

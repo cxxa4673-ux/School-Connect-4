@@ -19,22 +19,6 @@
    "text": "Suraj din me roshni aur garmi deta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "Sun, Moon and Stars (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"suraj\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sun, Moon and Stars (GK) - padho, samjho, karo.",
-    "Suraj din me roshni aur garmi deta hai.",
-    "\"suraj\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Chaand raat me chamakta hai - roshni suraj se."
   },
@@ -43,42 +27,12 @@
    "text": "Taare (stars) raat me chamakte hain - bade suraj."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Chaand raat me chamakta hai - roshni suraj se. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Chaand raat me chamakta hai - roshni suraj se.",
-    "Taare (stars) raat me chamakte hain - bade suraj."
-   ]
-  },
-  {
    "type": "p",
    "text": "Din-raat prithvi ke ghoomne se hote hain."
   },
   {
    "type": "p",
    "text": "Aakash anant (infinite) hai - socho aur poochho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Din-raat prithvi ke ghoomne se hote hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"taara\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Din-raat prithvi ke ghoomne se hote hain.",
-    "Aakash anant (infinite) hai - socho aur poochho.",
-    "\"taara\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sun, Moon and Stars ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Sun, Moon and Stars par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

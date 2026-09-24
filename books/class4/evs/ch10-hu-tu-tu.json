@@ -11,28 +11,44 @@
  "chapterTitle": "Hu Tu Tu, Hu Tu Tu",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek khiladi saans rok kar doosri team ke ghere me jaata hai aur \"________-kabaddi\" kehta hai.",
+     "a": "kabaddi"
+    },
+    {
+     "q": "Table dekhkar batao: Ek team me khiladi ka kitna kya hai?",
+     "a": "7"
+    },
+    {
+     "q": "Sahi ya galat batao: Is khel me taakat, saans aur akal - teenon chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kabaddi! Ek shaan - aur awaaz \"hu-tu-tu\"!"
   },
   {
-   "type": "p",
-   "text": "Kabaddi ek bharatiya khel hai. Ek khiladi saans rok kar doosri team ke ghere me jaata hai aur \"kabaddi-kabaddi\" kehta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ek shaan - aur awaaz \"hu-tu-tu\"! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kabaddi\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Agar wo ________ wapas apni line par aa jaata hai aur kisi ko chhu leta hai, to team ko point milta hai.",
+     "a": "khiladi"
+    }
    ],
-   "answers": [
-    "Ek shaan - aur awaaz \"hu-tu-tu\"!",
-    "Ek khiladi saans rok kar doosri team ke ghere me jaata hai aur \"kabaddi-kabaddi\" kehta hai.",
-    "\"kabaddi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kabaddi ek bharatiya khel hai. Ek khiladi saans rok kar doosri team ke ghere me jaata hai aur \"kabaddi-kabaddi\" kehta hai."
   },
   {
    "type": "p",
@@ -41,20 +57,6 @@
   {
    "type": "p",
    "text": "Is khel me taakat, saans aur akal - teenon chahiye."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
-   "items": [
-    "Agar wo khiladi wapas apni line par aa jaata hai aur kisi ko chhu leta hai, to team ko... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Agar wo khiladi wapas apni line par aa jaata hai aur kisi ko chhu leta hai, to team ko point milta hai.",
-    "Is khel me taakat, saans aur akal - teenon chahiye."
-   ]
   },
   {
    "type": "table",
@@ -88,20 +90,6 @@
     "Kabaddi me khiladi kya kehta hai?",
     "Point kaise milta hai?",
     "Is khel me kya-kya chahiye?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "\"Ek khiladi ka samay\" kya hota hai?",
-    "\"point\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "30 second",
-    "\"point\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -159,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kabaddi kis desh ka khel hai?",
@@ -172,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kabaddi ke 4 niyam likho.",

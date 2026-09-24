@@ -15,24 +15,24 @@
    "text": "Pahad ki choti par - mehnat, tapasya aur team spirit!"
   },
   {
-   "type": "p",
-   "text": "Tenzing Norgay was born in a mountain village near Everest. He carried loads for climbers as a boy."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Pahad ki choti par - mehnat, tapasya aur team spirit! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"summit\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: He carried loads for ________ as a boy.",
+     "a": "climbers"
+    },
+    {
+     "q": "Sahi ya galat batao: Later he started a mountaineering institute so that young Indians could learn climbing.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Pahad ki choti par - mehnat, tapasya aur team spirit!",
-    "Tenzing Norgay was born in a mountain village near Everest.",
-    "\"summit\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Tenzing Norgay was born in a mountain village near Everest. He carried loads for climbers as a boy."
   },
   {
    "type": "p",
@@ -45,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "He trained for years - climbing, carrying, and learning to read the mountain's weather. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: He trained for years - climbing, ________, and learning to read the mountain's weather.",
+     "a": "carrying"
+    },
+    {
+     "q": "Sahi ya galat batao: The mountain taught us patience.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "He trained for years - climbing, carrying, and learning to read the mountain's weather.",
-    "In 1953, he and Edmund Hillary set out with a big team."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "On 29 May 1953 they reached the summit - the highest point on Earth."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Near the top, the snow was deep and the wind was cruel. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"teamwork\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Near the top, the snow was deep and the wind was cruel.",
-    "They shared oxygen and kept each other going.",
-    "\"teamwork\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -152,6 +138,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why was teamwork important on Everest?",
@@ -165,6 +152,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines on what qualities a climber needs.",

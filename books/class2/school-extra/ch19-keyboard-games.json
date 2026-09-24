@@ -19,22 +19,6 @@
    "text": "Keyboard se akshar aur number likhte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.1",
-   "items": [
-    "Keyboard Games (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"keyboard\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Keyboard Games (Computer) - padho, samjho, karo.",
-    "Keyboard se akshar aur number likhte hain.",
-    "\"keyboard\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Home row - a s d f j k l ;"
   },
@@ -43,36 +27,12 @@
    "text": "Ungliyan sahi jagah rakho - typing tez hoti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.2",
-   "items": [
-    "Home row - a s d f j k l ; Ungliyan sahi jagah rakho - typing tez hoti hai. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Home row - a s d f j k l ; Ungliyan sahi jagah rakho - typing tez hoti hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Space bar se shabd alag karo."
   },
   {
    "type": "p",
    "text": "Typing ka roz abhyas karo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.3",
-   "items": [
-    "\"typing\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"typing\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -153,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Keyboard Games ke bare me ek line likho.",
@@ -166,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Keyboard Games par 5 line likho - kya, kaise aur kyun.",
@@ -179,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

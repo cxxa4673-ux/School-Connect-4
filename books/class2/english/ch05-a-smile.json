@@ -19,20 +19,6 @@
    "text": "A smile costs nothing"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
-   "items": [
-    "Ek muskurahat kitni door jaati hai? - ise apne shabdon me samjhao.",
-    "\"smile\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek muskurahat kitni door jaati hai?",
-    "\"smile\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "but it gives so much."
   },
@@ -45,38 +31,12 @@
    "text": "it makes a dark day light."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "It makes a sad face bright, it makes a dark day light. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "It makes a sad face bright, it makes a dark day light."
-   ]
-  },
-  {
    "type": "p",
    "text": "Smile at your mother,"
   },
   {
    "type": "p",
    "text": "smile at your friend,"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "Smile at your mother, smile at your friend, - ise apne shabdon me samjhao.",
-    "\"sad\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Smile at your mother, smile at your friend,",
-    "\"sad\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -150,6 +110,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Who should we smile at?",
@@ -163,6 +124,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about a time when someone smiled at you and you felt happy.",

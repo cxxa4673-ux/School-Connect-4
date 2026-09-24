@@ -19,42 +19,12 @@
    "text": "Kabaadi wale bhaiya loki (paper), loha, plastic aur purane bartan tole (weigh) karke kharidte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Kabaadi wala purani cheezein le jaata hai - aur poora hisaab karta hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kabaad (junk)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kabaadi wala purani cheezein le jaata hai - aur poora hisaab karta hai!",
-    "Kabaadi wale bhaiya loki (paper), loha, plastic aur purane bartan tole (weigh) karke kharidte hain.",
-    "\"kabaad (junk)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Ek din Kiran ne dekha: 1 kg loha 12 rupaye, 1 kg akhbar 8 rupaye, 1 kg plastic 5 rupaye."
   },
   {
    "type": "p",
    "text": "Kiran ne hisaab kiya: agar ghar me 4 kg akhbar, 2 kg loha aur 3 kg plastic hai to kitna paisa milega?"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Ek din Kiran ne dekha: 1 kg loha 12 rupaye, 1 kg akhbar 8 rupaye, 1 kg plastic 5 rupaye. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Ek din Kiran ne dekha: 1 kg loha 12 rupaye, 1 kg akhbar 8 rupaye, 1 kg plastic 5 rupaye.",
-    "Kiran ne hisaab kiya: agar ghar me 4 kg akhbar, 2 kg loha aur 3 kg plastic hai to kitna paisa milega?"
-   ]
   },
   {
    "type": "table",
@@ -93,20 +63,6 @@
     "Kabaadi ki gaadi me kya-kya hota hai?",
     "1 kg loha ka daam kitna hai?",
     "Kabaad bechne se kya achha hota hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "\"Plastic\" kya hota hai?",
-    "\"daam (price)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "5",
-    "\"daam (price)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -164,6 +120,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "2 kg loha aur 3 kg akhbar ka kul daam kitna (12 aur 8 rupaye)?",
@@ -177,6 +134,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek kabaadi 10 kg loha (12 rupaye) aur 5 kg akhbar (8 rupaye) kharidta hai. Puri keemat batao.",

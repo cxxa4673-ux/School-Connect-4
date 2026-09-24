@@ -15,46 +15,48 @@
    "text": "Lakdi ka puthla jo jhooth bolne par lamba hota gaya - Pinocchio!"
   },
   {
-   "type": "p",
-   "text": "A woodcarver named Geppetto made a puppet of wood and called him Pinocchio."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Lakdi ka puthla jo jhooth bolne par lamba hota gaya - Pinocchio! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"puppet\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: A woodcarver named Geppetto made a ________ of wood and called him Pinocchio.",
+     "a": "puppet"
+    },
+    {
+     "q": "Sahi ya galat batao: She made him a real boy at last.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Lakdi ka puthla jo jhooth bolne par lamba hota gaya - Pinocchio!",
-    "A woodcarver named Geppetto made a puppet of wood and called him Pinocchio.",
-    "\"puppet\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "A woodcarver named Geppetto made a puppet of wood and called him Pinocchio."
   },
   {
    "type": "p",
    "text": "That night a fairy gave the puppet life. \"Be good,\" she said, \"and one day you will be a real boy.\""
   },
   {
-   "type": "p",
-   "text": "But Pinocchio loved to play. He ran away from school to see a puppet show."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "That night a fairy gave the puppet life. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: That night a fairy gave the ________ life.",
+     "a": "puppet"
+    },
+    {
+     "q": "Sahi ya galat batao: After many troubles he helped Geppetto when a big fish swallowed the old man.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "That night a fairy gave the puppet life.",
-    "\"Be good,\" she said, \"and one day you will be a real boy.\" But Pinocchio loved to play."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "But Pinocchio loved to play. He ran away from school to see a puppet show."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "After many troubles he helped Geppetto when a big fish swallowed the old man."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 20.3",
-   "items": [
-    "Every time he lied, his nose grew longer! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"truth\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Every time he lied, his nose grew longer!",
-    "After many troubles he helped Geppetto when a big fish swallowed the old man.",
-    "\"truth\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -148,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the fairy help Pinocchio?",
@@ -161,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines about a time you told the truth even when it was hard.",

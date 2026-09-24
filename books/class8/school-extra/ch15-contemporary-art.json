@@ -19,22 +19,6 @@
    "text": "Aadhunik Bharat ke chitrakar - Raja Ravi Verma."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
-   "items": [
-    "Indian Contemporary Art (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ravi verma\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Indian Contemporary Art (Art Education) - padho, samjho, karo.",
-    "Aadhunik Bharat ke chitrakar - Raja Ravi Verma.",
-    "\"ravi verma\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rabindranath Tagore aur Bengal School."
   },
@@ -43,42 +27,12 @@
    "text": "Amrita Sher-Gil - jeevan aur rang."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "Rabindranath Tagore aur Bengal School. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Rabindranath Tagore aur Bengal School.",
-    "Amrita Sher-Gil - jeevan aur rang."
-   ]
-  },
-  {
    "type": "p",
    "text": "Jamini Roy - lok-kala ka adhunik roop."
   },
   {
    "type": "p",
    "text": "Unke chitr Bharat ki katha kehte hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Jamini Roy - lok-kala ka adhunik roop. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"amrita sher-gil\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Jamini Roy - lok-kala ka adhunik roop.",
-    "Unke chitr Bharat ki katha kehte hain.",
-    "\"amrita sher-gil\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Indian Contemporary Art ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Indian Contemporary Art par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

@@ -1,412 +1,330 @@
 {
- "book": {
-  "series": "School-Connect Books",
-  "classLabel": "Class 10",
-  "subject": "Social Science",
+  "book": {
+    "series": "School-Connect Books",
+    "classLabel": "Class 10",
+    "subject": "Social Science",
+    "chapterNo": 6,
+    "chapterTitle": "Resources and Development",
+    "level": "senior"
+  },
   "chapterNo": 6,
   "chapterTitle": "Resources and Development",
-  "level": "senior"
- },
- "chapterNo": 6,
- "chapterTitle": "Resources and Development",
- "blocks": [
-  {
-   "type": "lead",
-   "text": "Part B - Geography"
-  },
-  {
-   "type": "p",
-   "text": "Resource wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij, jungle aur manav shram."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Part B - Geography Resource wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij,... - ise apne shabdon me samjhao.",
-    "\"resource\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Part B - Geography Resource wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij, jungle aur manav shram.",
-    "\"resource\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Prakar: navikarniya (renewable), anavikarniya (non-renewable), aur manav sansadhan (shram, kaushal)."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me mitti ke prakar: alluvial (upjaoo), black (kaali - kapas), red (laal), laterite, desert, mountain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Prakar: navikarniya (renewable), anavikarniya (non-renewable), aur manav sansadhan... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Prakar: navikarniya (renewable), anavikarniya (non-renewable), aur manav sansadhan (shram, kaushal).",
-    "Bharat me mitti ke prakar: alluvial (upjaoo), black (kaali - kapas), red (laal), laterite, desert, mountain."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Mitti ka ksharan (erosion) bada khatra hai - dhalan, barish aur galat kheti se hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Mitti sanrakshan: kontur jutai, teras kheti, vriksharopan, check dam aur strip farming."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Mitti ka ksharan (erosion) bada khatra hai - dhalan, barish aur galat kheti se hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mitti ke prakar\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mitti ka ksharan (erosion) bada khatra hai - dhalan, barish aur galat kheti se hota hai.",
-    "Mitti ka ksharan (erosion) bada khatra hai - dhalan, barish aur galat kheti se hota hai.",
-    "\"mitti ke prakar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Bharat me kheti ki katai (land under agriculture) kam ho rahi hai - shahar aur sadak ke karan."
-  },
-  {
-   "type": "p",
-   "text": "Vikas (development) ke liye srot ka sadupyog (sustainable use) zaroori hai."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me 2030 tak 33% forest cover ka lakshya hai."
-  },
-  {
-   "type": "table",
-   "head": [
-    "Mitti",
-    "Khaas",
-    "Kahan"
-   ],
-   "rows": [
-    [
-     "Alluvial",
-     "upjaoo",
-     "uttar maidan"
-    ],
-    [
-     "Black",
-     "kapas ke liye",
-     "Deccan"
-    ],
-    [
-     "Red",
-     "loha",
-     "dakshin-purab"
-    ],
-    [
-     "Laterite",
-     "chai-kaffee",
-     "Kerala, Karnataka"
-    ]
-   ],
-   "widths": [
-    150,
-    150,
-    173
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Resource ke 3 prakar likho.",
-    "Mitti ka ksharan kaise hota hai?",
-    "Mitti sanrakshan ke 2 tarike likho."
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "activity",
-   "title": "Soil sample",
-   "text": "Do jagah ki mitti lo (garh aur school) - rang aur boondein dekho. 5 line me antar likho."
-  },
-  {
-   "type": "keywords",
-   "title": "Naye shabd",
-   "items": [
-    "resource",
-    "navikarniya",
-    "mitti ke prakar",
-    "sanrakshan"
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: mitti ke prakar + sanrakshan ki table banao."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: resource, navikarniya, mitti ke prakar, sanrakshan.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
-   "type": "exercise",
-   "title": "Abhyas (board pattern)",
-   "sections": [
+  "blocks": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
-     "items": [
-      {
-       "q": "Kaali mitti kis ke liye?",
-       "options": [
-        "kapas",
-        "chai",
-        "gehoon"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Laterite mitti me?",
-       "options": [
-        "chai",
-        "kapas",
-        "gadir"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Contour jutai kis liye?",
-       "options": [
-        "mitti bachav",
-        "paani",
-        "beej"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Forest cover ka lakshya?",
-       "options": [
-        "33%",
-        "50%",
-        "20%"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Abhikathan (A): Bharat me kheti ki katai (land under agriculture) kam ho rahi hai - shahar aur sadak ke...\nKaaran (R): Vikas (development) ke liye srot ka sadupyog (sustainable use) zaroori hai",
-       "options": [
-        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
-        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
-        "A sahi hai, R galat hai",
-        "A galat hai, R sahi hai"
-       ],
-       "answer": 0,
-       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
-       "marks": 1,
-       "kind": "ar"
-      },
-      {
-       "q": "Kathan I: Mitti sanrakshan: kontur jutai, teras kheti, vriksharopan, check dam aur strip farming\nKathan II: Bharat me kheti ki katai (land under agriculture) kam ho rahi hai - shahar aur sadak ke...",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+      "type": "lead",
+      "text": "Part B - Geography"
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
-     "items": [
-      {
-       "q": "Renewable resource ka udaharan.",
-       "a": "Suraj ki roshni, hawa, paani.",
-       "marks": 2
-      },
-      {
-       "q": "Manav sansadhan kya hai?",
-       "a": "Logon ka shram aur kaushal.",
-       "marks": 2
-      }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+      "type": "boardfocus",
+      "title": "Board ki nazar me ye adhyay",
+      "unit": "Board paper: 80 marks board paper + 20 internal",
+      "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+      "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+      "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+      "tag": "board-extra"
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Alluvial\" aur \"Black\" me do farak likho.",
-       "a": "Alluvial - upjaoo; Black - kapas ke liye",
-       "marks": 3
-      },
-      {
-       "q": "Kaaran ke saath samjhao: Bharat me kheti ki katai (land under agriculture) kam ho rahi hai -...",
-       "a": "Bharat me kheti ki katai (land under agriculture) kam ho rahi hai - shahar aur sadak ke karan",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Resource wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij,...",
-       "a": "Resource wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij, jungle aur manav shram",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Prakar: navikarniya (renewable), anavikarniya (non-renewable), aur...",
-       "a": "Prakar: navikarniya (renewable), anavikarniya (non-renewable), aur manav sansadhan (shram, kaushal)",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
+      "type": "p",
+      "text": "Resource wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij, jungle aur manav shram."
     },
     {
-     "name": "D. Deergh uttar (5-5 mark)",
-     "items": [
-      {
-       "q": "Mitti sanrakshan ke 5 tarike likho.",
-       "a": "Contour jutai, teras, vriksharopan, check dam, strip farming.",
-       "marks": 5
-      },
-      {
-       "q": "Resource ka sadupyog kyun zaroori hai - 5 line.",
-       "a": "Aane wali peedhi ke liye bacha rakhna.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
-      }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
-    },
-    {
-     "name": "E. Case-based / source-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Part B - Geography Resource wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij, jungle aur manav shram. Prakar: navikarniya (renewable), anavikarniya (non-renewable), aur manav sansadhan (shram, kaushal). Bharat me mitti ke prakar:...",
-       "sub": [
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Ruko aur socho",
+      "items": [
         {
-         "q": "Passage ke anusaar resource ke baare me likha hai - do line me batao.",
-         "a": "Resource wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij, jungle aur manav shram",
-         "marks": 1
+          "q": "Khaali sthaan bharo: ________ wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij, jungle aur manav shram.",
+          "a": "Resource"
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Prakar: navikarniya (renewable), anavikarniya (non-renewable), aur manav sansadhan (shram, kaushal)",
-         "marks": 1
+          "q": "Table dekhkar batao: Alluvial ka khaas kya hai?",
+          "a": "upjaoo"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Bharat me mitti ke prakar: alluvial (upjaoo), black (kaali - kapas), red (laal), laterite, desert, mountain",
-         "marks": 2
+          "q": "Sahi ya galat batao: Bharat me 2030 tak 33% forest cover ka lakshya hai.",
+          "a": "Sahi - ye baat paath me likhi hai."
         }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Prakar: navikarniya (renewable), anavikarniya (non-renewable), aur manav sansadhan (shram, kaushal)."
+    },
+    {
+      "type": "p",
+      "text": "Bharat me mitti ke prakar: alluvial (upjaoo), black (kaali - kapas), red (laal), laterite, desert, mountain."
+    },
+    {
+      "type": "p",
+      "text": "Mitti ka ksharan (erosion) bada khatra hai - dhalan, barish aur galat kheti se hota hai."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Paath ke beech ke prashn",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: Mitti sanrakshan: kontur jutai, teras kheti, ________, check dam aur strip farming.",
+          "a": "vriksharopan"
+        },
+        {
+          "q": "Sahi ya galat batao: Vikas (development) ke liye srot ka sadupyog (sustainable use) zaroori hai.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Mitti sanrakshan: kontur jutai, teras kheti, vriksharopan, check dam aur strip farming."
+    },
+    {
+      "type": "p",
+      "text": "Bharat me kheti ki katai (land under agriculture) kam ho rahi hai - shahar aur sadak ke karan."
+    },
+    {
+      "type": "p",
+      "text": "Vikas (development) ke liye srot ka sadupyog (sustainable use) zaroori hai."
+    },
+    {
+      "type": "p",
+      "text": "Bharat me 2030 tak 33% forest cover ka lakshya hai."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Mitti",
+        "Khaas",
+        "Kahan"
+      ],
+      "rows": [
+        [
+          "Alluvial",
+          "upjaoo",
+          "uttar maidan"
+        ],
+        [
+          "Black",
+          "kapas ke liye",
+          "Deccan"
+        ],
+        [
+          "Red",
+          "loha",
+          "dakshin-purab"
+        ],
+        [
+          "Laterite",
+          "chai-kaffee",
+          "Kerala, Karnataka"
+        ]
+      ],
+      "widths": [
+        150,
+        150,
+        173
+      ]
+    },
+    {
+      "type": "qbox",
+      "title": "Socho aur batao",
+      "items": [
+        "Resource ke 3 prakar likho.",
+        "Mitti ka ksharan kaise hota hai?",
+        "Mitti sanrakshan ke 2 tarike likho."
+      ]
+    },
+    {
+      "type": "box",
+      "kind": "activity",
+      "title": "Soil sample",
+      "text": "Do jagah ki mitti lo (garh aur school) - rang aur boondein dekho. 5 line me antar likho."
+    },
+    {
+      "type": "keywords",
+      "title": "Naye shabd",
+      "items": [
+        "resource",
+        "navikarniya",
+        "mitti ke prakar",
+        "sanrakshan"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Abhyas",
+      "sections": [
+        {
+          "name": "A. Bahuvikalpiya prashn (1 ank)",
+          "type": "mcq",
+          "items": [
+            {
+              "q": "Kaali mitti kis ke liye?",
+              "options": [
+                "kapas",
+                "chai",
+                "gehoon"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Laterite mitti me?",
+              "options": [
+                "chai",
+                "kapas",
+                "gadir"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Contour jutai kis liye?",
+              "options": [
+                "mitti bachav",
+                "paani",
+                "beej"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Forest cover ka lakshya?",
+              "options": [
+                "33%",
+                "50%",
+                "20%"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "B. Abhikathan aur kaaran (1 ank)",
+          "type": "ar",
+          "items": [
+            {
+              "q": "Abhikathan (A): Bharat me mitti ke prakar: alluvial (upjaoo), black (kaali - kapas), red (laal), laterite, desert, mountain.\nKaaran (R): Mitti ka ksharan (erosion) bada khatra hai - dhalan, barish aur galat kheti se hota hai.",
+              "a": "a - Paath kehta hai: Mitti ka ksharan (erosion) bada khatra hai - dhalan, barish aur galat kheti se hota hai.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 0,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Resource wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij, jungle aur manav shram.\nKaaran (R): Bharat me 2030 tak 33% forest cover ka lakshya hai.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Mitti sanrakshan: kontur jutai, teras kheti, vriksharopan, check dam aur strip farming.\nKaaran (R): Bharat me kheti ki katai (land under agriculture) kam ho rahi hai - shahar aur sadak ke karan.",
+              "a": "a - Paath kehta hai: Bharat me kheti ki katai (land under agriculture) kam ho rahi hai - shahar aur sadak ke karan.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 0,
+              "type": "ar"
+            }
+          ]
+        },
+        {
+          "name": "D. Laghu uttariya (2 ank)",
+          "type": "short",
+          "items": [
+            {
+              "q": "Renewable resource ka udaharan.",
+              "a": "Suraj ki roshni, hawa, paani."
+            },
+            {
+              "q": "Manav sansadhan kya hai?",
+              "a": "Logon ka shram aur kaushal."
+            }
+          ]
+        },
+        {
+          "name": "F. Deergh uttariya (5 ank)",
+          "type": "long",
+          "items": [
+            {
+              "q": "Mitti sanrakshan ke 5 tarike likho.",
+              "a": "Contour jutai, teras, vriksharopan, check dam, strip farming."
+            },
+            {
+              "q": "Resource ka sadupyog kyun zaroori hai - 5 line.",
+              "a": "Aane wali peedhi ke liye bacha rakhna."
+            }
+          ]
+        },
+        {
+          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+          "type": "case",
+          "items": [
+            {
+              "q": "Aadhaar paath: Resources and Development",
+              "passage": "Resource wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij, jungle aur manav shram. Prakar: navikarniya (renewable), anavikarniya (non-renewable), aur manav sansadhan (shram, kaushal).",
+              "parts": [
+                {
+                  "q": "Passage me aaye \"resource\" shabd ka arth apne shabdon me likho.",
+                  "a": "Resource wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij, jungle aur manav shram."
+                },
+                {
+                  "q": "Passage / paath ke aadhaar par ek line me likho: Bharat me 2030 tak 33% forest cover ka lakshya hai.",
+                  "a": "Bharat me 2030 tak 33% forest cover ka lakshya hai."
+                },
+                {
+                  "q": "Table ke aadhaar par batao: Alluvial ke liye kya diya gaya hai?",
+                  "a": "upjaoo"
+                },
+                {
+                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
+                }
+              ],
+              "type": "case"
+            }
+          ]
+        },
+        {
+          "name": "H. Naksha kaam",
+          "type": "mapwork",
+          "items": [
+            {
+              "q": "Naksha kaam (Bharat): mitti ke naam likho - (i) sabse zyada ilaake me paayi jaane wali mitti; (ii) kapas (cotton) ke liye sabse acchi mitti; (iii) Kerala aur Karnataka ki mitti.",
+              "a": "(i) Jalu (alluvial) mitti (ii) Kaali (black/regur) mitti (iii) Laterite mitti",
+              "marks": 3,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam (Bharat): (i) Rajasthan ki mitti; (ii) Odisha aur Chhattisgarh ki mitti; (iii) Himalaya ke dhalano wali mitti.",
+              "a": "(i) Marusthali (arid) mitti (ii) Laal aur peeli (red & yellow) mitti (iii) Parvatiya (mountain) mitti",
+              "marks": 3,
+              "kind": "mapwork"
+            }
+          ],
+          "marks_each": 3,
+          "tag": "mapwork",
+          "total": 6
+        }
+      ],
+      "tag": "board-enriched"
+    },
+    {
+      "type": "box",
+      "kind": "remember",
+      "title": "Yaad rakho",
+      "text": "Board tip: mitti ke prakar + sanrakshan ki table banao."
     }
-   ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
-  }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Kaali mitti kis ke liye?",
-    "options": [
-     "kapas",
-     "chai",
-     "gehoon"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Laterite mitti me?",
-    "options": [
-     "chai",
-     "kapas",
-     "gadir"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Contour jutai kis liye?",
-    "options": [
-     "mitti bachav",
-     "paani",
-     "beej"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Forest cover ka lakshya?",
-    "options": [
-     "33%",
-     "50%",
-     "20%"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Renewable resource ka udaharan.",
-    "a": "Suraj ki roshni, hawa, paani."
-   },
-   {
-    "q": "Manav sansadhan kya hai?",
-    "a": "Logon ka shram aur kaushal."
-   }
-  ],
-  "long": [
-   {
-    "q": "Mitti sanrakshan ke 5 tarike likho.",
-    "a": "Contour jutai, teras, vriksharopan, check dam, strip farming."
-   },
-   {
-    "q": "Resource ka sadupyog kyun zaroori hai - 5 line.",
-    "a": "Aane wali peedhi ke liye bacha rakhna."
-   }
-  ],
-  "hots": []
- }
+  ]
 }

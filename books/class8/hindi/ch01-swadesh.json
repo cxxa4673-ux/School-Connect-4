@@ -15,46 +15,48 @@
    "text": "Swadesh (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Swadesh (apna desh) ke liye kavi ka prem."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Swadesh (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"swadesh\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ (apna desh) ke liye kavi ka prem.",
+     "a": "Swadesh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: rashtra prem aur kartavya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Swadesh (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
-    "Swadesh (apna desh) ke liye kavi ka prem.",
-    "\"swadesh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Swadesh (apna desh) ke liye kavi ka prem."
   },
   {
    "type": "p",
    "text": "Bharat ki mitti, nadi aur logon ka varnan."
   },
   {
-   "type": "p",
-   "text": "Desh ki seva aur balidan ka bhav."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Bharat ki mitti, nadi aur logon ka varnan. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Desh ki seva aur ________ ka bhav.",
+     "a": "balidan"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me ras aur alankar (simile, metaphor) ka prayog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bharat ki mitti, nadi aur logon ka varnan.",
-    "Desh ki seva aur balidan ka bhav."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Desh ki seva aur balidan ka bhav."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Kavita me ras aur alankar (simile, metaphor) ka prayog."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Videsh me rah kar bhi desh ki yaad. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mitti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Videsh me rah kar bhi desh ki yaad.",
-    "Kavita me ras aur alankar (simile, metaphor) ka prayog.",
-    "\"mitti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -164,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -177,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -190,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

@@ -11,28 +11,40 @@
  "chapterTitle": "A Peek Beyond the Point",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Table dekhkar batao: 4.5 ka vistrit roop kya hai?",
+     "a": "4 + 5/10"
+    },
+    {
+     "q": "Sahi ya galat batao: 3.07 = 3 poorna + 0 dashansh + 7 shatansh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Dashamlav (decimal) - bindu ke aage ki duniya!"
   },
   {
-   "type": "p",
-   "text": "Dashamlav me bindu ke baad dashansh (tenths), shatansh (hundredths) aur sahastransh (thousandths) hote hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Dashamlav (decimal) - bindu ke aage ki duniya! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dashamlav (decimal)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Sahi ya galat batao: 0.25 = 2 dashansh + 5 shatansh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Dashamlav (decimal) - bindu ke aage ki duniya!",
-    "Dashamlav me bindu ke baad dashansh (tenths), shatansh (hundredths) aur sahastransh (thousandths) hote hain.",
-    "\"dashamlav (decimal)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dashamlav me bindu ke baad dashansh (tenths), shatansh (hundredths) aur sahastransh (thousandths) hote hain."
   },
   {
    "type": "p",
@@ -41,20 +53,6 @@
   {
    "type": "p",
    "text": "Dashamlav jodte-ghatate samay bindu ke neeche bindu likho aur jagah khaali ho to 0 daalo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "0.25 = 2 dashansh + 5 shatansh. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "0.25 = 2 dashansh + 5 shatansh.",
-    "3.07 = 3 poorna + 0 dashansh + 7 shatansh."
-   ]
   },
   {
    "type": "table",
@@ -88,20 +86,6 @@
     "Dashansh aur shatansh me kya farak hai?",
     "2.7 + 3.05 kitna hoga?",
     "0.5 ka matlab kitne paise?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "\"6.008\" kya hota hai?",
-    "\"shatansh (hundredths)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "6 + 0/10 + 0/100 + 8/1000",
-    "\"shatansh (hundredths)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -159,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "3.45 aur 2.3 ka jod batao.",
@@ -172,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek dukan me 2.5 kg cheeni, 1.75 kg aata aur 0.5 kg namak khareeda. Kul wazan batao.",

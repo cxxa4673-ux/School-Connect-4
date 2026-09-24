@@ -15,22 +15,28 @@
    "text": "Unit 5 - Culture and Tradition"
   },
   {
-   "type": "p",
-   "text": "Bharat ek aashcharya desh hai - pahad, nadiyaan, samundar, registan aur hare khet."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 5 - Culture and Tradition Bharat ek aashcharya desh hai - pahad, nadiyaan, samundar,... - ise apne shabdon me samjhao.",
-    "\"vividhta\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Bharat ek ________ desh hai - pahad, nadiyaan, samundar, registan aur hare khet.",
+     "a": "aashcharya"
+    },
+    {
+     "q": "Table dekhkar batao: Bhasha ka khaas kya hai?",
+     "a": "22 + 1000 boliyaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Hamein \"Unity in Diversity\" par garv hai - alag hokar bhi ek.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 5 - Culture and Tradition Bharat ek aashcharya desh hai - pahad, nadiyaan, samundar, registan aur hare khet.",
-    "\"vividhta\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharat ek aashcharya desh hai - pahad, nadiyaan, samundar, registan aur hare khet."
   },
   {
    "type": "p",
@@ -43,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Yahan 22 bhashaein aur 1000 se zyada boliyaan hain; har rajya ka apna khana, kapde aur... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Yahan 22 ________ aur 1000 se zyada boliyaan hain; har rajya ka apna khana, kapde aur tyohaar.",
+     "a": "bhashaein"
+    },
+    {
+     "q": "Sahi ya galat batao: Aaj Bharat chandrayaan, mangalyaan, UPI aur IT me aage hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Yahan 22 bhashaein aur 1000 se zyada boliyaan hain; har rajya ka apna khana, kapde aur tyohaar.",
-    "Tyohaar: Diwali, Holi, Pongal, Bihu, Onam, Eid, Christmas - sab miljul kar manate hain."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,22 +69,6 @@
   {
    "type": "p",
    "text": "Aaj Bharat chandrayaan, mangalyaan, UPI aur IT me aage hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Bharat ki khoj: shunya, ayurved, yoga, aur duniya ka pehla vishwavidyalaya (Nalanda). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sanjhi sanskriti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bharat ki khoj: shunya, ayurved, yoga, aur duniya ka pehla vishwavidyalaya (Nalanda).",
-    "Aaj Bharat chandrayaan, mangalyaan, UPI aur IT me aage hai.",
-    "\"sanjhi sanskriti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -179,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Shunya ki khoj kis desh me hui?",
@@ -192,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne rajya ka parichay 6 line me likho (bhasha, khana, tyohaar, ek jagah).",

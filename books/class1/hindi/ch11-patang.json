@@ -15,46 +15,48 @@
    "text": "Patang (Kavita) - kavita | padho, samjho aur khush ho jao."
   },
   {
-   "type": "p",
-   "text": "Patang (kite) aasman me udti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Patang (Kavita) - kavita | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"patang\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ (kite) aasman me udti hai.",
+     "a": "Patang"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachche chhat par patang udate hain - aanand.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Patang (Kavita) - kavita | padho, samjho aur khush ho jao.",
-    "Patang (kite) aasman me udti hai.",
-    "\"patang\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Patang (kite) aasman me udti hai."
   },
   {
    "type": "p",
    "text": "Dori (string) se patang control me rehti hai."
   },
   {
-   "type": "p",
-   "text": "Hawa (wind) patang ko upar le jaati hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Dori (string) se patang control me rehti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Dori (string) se ________ control me rehti hai.",
+     "a": "patang"
+    },
+    {
+     "q": "Sahi ya galat batao: Hawa (wind) patang ko upar le jaati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Dori (string) se patang control me rehti hai.",
-    "Hawa (wind) patang ko upar le jaati hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hawa (wind) patang ko upar le jaati hai."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Vishay: khel, hawa aur aakash."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Bachche chhat par patang udate hain - aanand. - ise apne shabdon me samjhao.",
-    "\"hawa\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bachche chhat par patang udate hain - aanand.",
-    "\"hawa\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -170,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -183,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

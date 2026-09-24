@@ -19,22 +19,6 @@
    "text": "Pahiya (wheel) - sabse purana aavishkar."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Inventions and Discoveries (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"invention\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Inventions and Discoveries (GK) - padho, samjho, karo.",
-    "Pahiya (wheel) - sabse purana aavishkar.",
-    "\"invention\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bijli ke bulb - Edison."
   },
@@ -45,18 +29,6 @@
   {
    "type": "p",
    "text": "Computer aur internet - aadhunik kranti."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Computer aur internet - aadhunik kranti. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Computer aur internet - aadhunik kranti."
-   ]
   },
   {
    "type": "p",
@@ -89,22 +61,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Aavishkar (invention) se jeevan aasan hua. - ise apne shabdon me samjhao.",
-    "\"Radio\" kya hota hai?",
-    "\"bulb\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Aavishkar (invention) se jeevan aasan hua.",
-    "Marconi",
-    "\"bulb\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -161,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Inventions and Discoveries ke bare me ek line likho.",
@@ -174,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Inventions and Discoveries par 5 line likho - kya, kaise aur kyun.",
@@ -187,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

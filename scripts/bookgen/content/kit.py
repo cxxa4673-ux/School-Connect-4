@@ -157,18 +157,69 @@ def qa(q, a):
     return {'q': q, 'a': a}
 
 
-def ex(title='Abhyas', mcq=None, short=None, long=None, extra=None):
-    """mcq = [(q, [options], answer_index), ...]; short/long/extra = [(q, a), ...]"""
+# Section headings, junior vs board-exam style.  `marks` is printed after the
+# name so a student always knows what the question is worth (CBSE pattern).
+EX_SECTIONS_JUNIOR = [
+    ('mcq', 'A. Sahi option chuno'), ('short', 'B. Chhote jawab'),
+    ('long', 'C. Thode bade jawab'), ('extra', 'D. Sochne wale sawaal'),
+]
+EX_SECTIONS_BOARD = [
+    ('mcq', 'A. Bahuvikalpiya prashn (1 ank)'),
+    ('ar', 'B. Abhikathan aur kaaran (1 ank)'),
+    ('vsa', 'C. Ati laghu uttariya (1 ank)'),
+    ('short', 'D. Laghu uttariya (2-3 ank)'),
+    ('num', 'E. Sankhyatmak prashn (2-3 ank)'),
+    ('long', 'F. Deergh uttariya (5 ank)'),
+    ('case', 'G. Strotaadharit / case-based prashn (4 ank)'),
+    ('mapwork', 'H. Naksha kaam'),
+    ('pyq', 'I. Board-shaili prashn (pichhle varshon ke pattern par)'),
+    ('extra', 'J. HOTS - sochne wale sawaal'),
+]
+ROMAN = ('', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x')
+
+BOARD_KEYS = ('ar', 'case', 'num', 'pyq', 'vsa', 'mapwork')
+
+
+def ex(title='Abhyas', mcq=None, short=None, long=None, extra=None,
+       ar=None, case=None, num=None, pyq=None, vsa=None, mapwork=None, board=None):
+    """Build one exercise block.
+
+    Junior books:  mcq / short / long / extra.
+    Board classes: the CBSE pattern - mcq, ar (assertion-reason), vsa,
+    short, num (numericals), long, case (case/source-based), mapwork, pyq.
+
+    mcq  = [(q, [options], answer_index), ...]
+    ar   = [(assertion, reason, code, explanation), ...]   code: a/b/c/d
+    case = [(title, passage, [(q, a), ...]), ...]
+    others = [(q, a), ...]
+    """
+    if board is None:
+        board = any(x for x in (ar, case, num, pyq, vsa, mapwork))
+    table = EX_SECTIONS_BOARD if board else EX_SECTIONS_JUNIOR
+    given = {'mcq': mcq, 'ar': ar, 'vsa': vsa, 'short': short, 'num': num,
+             'long': long, 'case': case, 'mapwork': mapwork, 'pyq': pyq, 'extra': extra}
     sections = []
-    if mcq:
-        sections.append({'name': 'A. Sahi option chuno', 'type': 'mcq',
-                         'items': [mcq_item(*m) for m in mcq]})
-    if short:
-        sections.append({'name': 'B. Chhote jawab', 'items': [qa(*s) for s in short]})
-    if long:
-        sections.append({'name': 'C. Thode bade jawab', 'items': [qa(*s) for s in long]})
-    if extra:
-        sections.append({'name': 'D. Sochne wale sawaal', 'items': [qa(*s) for s in extra]})
+    for key, name in table:
+        data = given.get(key)
+        if not data:
+            continue
+        if key == 'mcq':
+            items = [mcq_item(*m) for m in data]
+        elif key == 'ar':
+            items = [{'q': 'Abhikathan (A): %s\nKaaran (R): %s' % (a, r), 'a': '%s\n%s' % (code, why),
+                      'options': ['Dono sahi, R, A ki sahi vyakhya hai',
+                                  'Dono sahi, par R, A ki vyakhya nahi hai',
+                                  'A sahi, R galat', 'A galat, R sahi'],
+                      'answer': 'abcd'.index(str(code)[0].lower()),
+                      'type': 'ar'} for a, r, code, why in data]
+        elif key == 'case':
+            items = []
+            for title_c, passage, parts in data:
+                items.append({'q': str(title_c), 'passage': passage,
+                              'parts': [qa(*p) for p in parts], 'type': 'case'})
+        else:
+            items = [qa(*x) for x in data]
+        sections.append({'name': name, 'type': key, 'items': items})
     return {'type': 'exercise', 'title': title, 'sections': sections}
 
 

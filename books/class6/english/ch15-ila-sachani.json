@@ -15,22 +15,24 @@
    "text": "Unit 5 - Culture and Tradition"
   },
   {
-   "type": "p",
-   "text": "Ila Sachani ka janm Gujarat ke Surendranagar me hua - woh paon se kaam karne wali kalaakaar hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 5 - Culture and Tradition Ila Sachani ka janm Gujarat ke Surendranagar me hua - woh... - ise apne shabdon me samjhao.",
-    "\"embroidery\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ila Sachani ka janm Gujarat ke ________ me hua - woh paon se kaam karne wali kalaakaar hain.",
+     "a": "Surendranagar"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: kala aur hausla kabhi kamzoor nahi hota.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 5 - Culture and Tradition Ila Sachani ka janm Gujarat ke Surendranagar me hua - woh paon se kaam karne wali kalaakaar hain.",
-    "\"embroidery\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ila Sachani ka janm Gujarat ke Surendranagar me hua - woh paon se kaam karne wali kalaakaar hain."
   },
   {
    "type": "p",
@@ -43,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Haath se kaam na kar sakne par bhi usne maa se paon se kadhai (embroidery) karna seekha. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Haath se kaam na kar sakne par bhi usne maa se paon se kadhai (________) karna seekha.",
+     "a": "embroidery"
+    },
+    {
+     "q": "Sahi ya galat batao: Unka kehna: \"Kami sharir me thi, hausle me nahi.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Haath se kaam na kar sakne par bhi usne maa se paon se kadhai (embroidery) karna seekha.",
-    "Voh binduon wale \"mirror work\" aur \"kathiawadi\" kadhai me mashhoor hui - sari, chunri aur dupatte par."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,22 +65,6 @@
   {
    "type": "p",
    "text": "Unhe Rashtrapati se samman mila - himmat ka samman."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Uske kaam Gujarat aur videsh me bikne laga; usne kaee mahilaon ko rozgaar diya. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"courage\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Uske kaam Gujarat aur videsh me bikne laga; usne kaee mahilaon ko rozgaar diya.",
-    "Unhe Rashtrapati se samman mila - himmat ka samman.",
-    "\"courage\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -179,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ila ki kala ka naam likho.",
@@ -192,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ila ki kahani se 4 sabak likho.",

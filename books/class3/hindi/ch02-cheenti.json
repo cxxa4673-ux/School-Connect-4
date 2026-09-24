@@ -15,46 +15,48 @@
    "text": "Cheenti (Kavita) - kavita | padho, samjho aur abhyas karo."
   },
   {
-   "type": "p",
-   "text": "Cheenti (ant) chhoti par mehnati."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Cheenti (Kavita) - kavita | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"cheenti\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ ka milkar kaam - ekta (unity).",
+     "a": "Cheenti"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: mehnat, ekta aur dhairya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Cheenti (Kavita) - kavita | padho, samjho aur abhyas karo.",
-    "Cheenti (ant) chhoti par mehnati.",
-    "\"cheenti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Cheenti (ant) chhoti par mehnati."
   },
   {
    "type": "p",
    "text": "Cheenti ka milkar kaam - ekta (unity)."
   },
   {
-   "type": "p",
-   "text": "Dana (grain) uthana - shram (labour) ki mahima."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Cheenti ka milkar kaam - ekta (unity). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Chhoti ________ badi seekh deti hai.",
+     "a": "cheenti"
+    },
+    {
+     "q": "Sahi ya galat batao: Dana (grain) uthana - shram (labour) ki mahima.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Cheenti ka milkar kaam - ekta (unity).",
-    "Dana (grain) uthana - shram (labour) ki mahima."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dana (grain) uthana - shram (labour) ki mahima."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Vishay: mehnat, ekta aur dhairya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Chhoti cheenti badi seekh deti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"ekta\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chhoti cheenti badi seekh deti hai.",
-    "Vishay: mehnat, ekta aur dhairya.",
-    "\"ekta\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ekta ka matlab likho.",
@@ -172,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 4 line me likho.",
@@ -185,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "5 minute cheenti ko dekho aur likho.",

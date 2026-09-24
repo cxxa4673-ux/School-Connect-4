@@ -15,22 +15,37 @@
    "text": "Flamingo - Prose 6"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Asokamitran ki Gemini Studios ke anubhav par rachna."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Flamingo - Prose 6 Asokamitran ki Gemini Studios ke anubhav par rachna. - ise apne shabdon me samjhao.",
-    "\"poets and pancakes\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ ki Gemini Studios ke anubhav par rachna.",
+     "a": "Asokamitran"
+    },
+    {
+     "q": "Table dekhkar batao: Lekhak ka khaas kya hai?",
+     "a": "naukar se writer"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"humour aur anubhav\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Flamingo - Prose 6 Asokamitran ki Gemini Studios ke anubhav par rachna.",
-    "\"poets and pancakes\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +56,28 @@
    "text": "Pancakes ka wahi makeup - har artist par lagta tha."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak.",
-    "Pancakes ka wahi makeup - har artist par lagta tha."
-   ]
-  },
-  {
    "type": "p",
    "text": "Sahitya (poetry) me ruchi - Subbu (adhikari), aur kavi ki bhent."
   },
   {
-   "type": "p",
-   "text": "Subbu ki kriyatmakta (creativity) aur uski poetry."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sahitya (poetry) me ruchi - Subbu (adhikari), aur kavi ki bhent. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"poets and pancakes\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Gemini Studios - ________ ka bada film studio; makeup boy se writer tak.",
+     "a": "Chennai"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhavna: film studio ka aantar bhaav, aur kavi ki aankh se dekha sansar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sahitya (poetry) me ruchi - Subbu (adhikari), aur kavi ki bhent.",
-    "Subbu ki kriyatmakta (creativity) aur uski poetry.",
-    "\"poets and pancakes\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Subbu ki kriyatmakta (creativity) aur uski poetry."
   },
   {
    "type": "p",
@@ -142,29 +143,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: studio ka varnan aur Subbu ka charitran - 5 mark me."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: poets and pancakes.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Lekhak kaun?",
@@ -173,8 +157,7 @@
         "Fischer",
         "Daudet"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Studio kahan?",
@@ -183,8 +166,7 @@
         "Mumbai",
         "Delhi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Pancake kya tha?",
@@ -193,8 +175,7 @@
         "khana",
         "kapda"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Subbu ki visheshata?",
@@ -203,8 +184,7 @@
         "gussa",
         "aalsi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Rachna ka vishay?",
@@ -213,211 +193,127 @@
         "yuddh",
         "khel"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Asokamitran ki Gemini Studios ke anubhav par rachna\nKathan II: Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Asokamitran ki Gemini Studios ke anubhav par rachna.\nKaaran (R): Bhavna: film studio ka aantar bhaav, aur kavi ki aankh se dekha sansar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak.\nKaaran (R): Board me \"humour aur anubhav\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pancakes ka wahi makeup - har artist par lagta tha.\nKaaran (R): Sahitya (poetry) me ruchi - Subbu (adhikari), aur kavi ki bhent.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Pancake ka upyog kyun?",
-       "a": "Chehre ka rang daalna.",
-       "marks": 2
+       "a": "Chehre ka rang daalna."
       },
       {
        "q": "Subbu kaisa insaan tha?",
-       "a": "Creative, milansaar, kushal.",
-       "marks": 2
+       "a": "Creative, milansaar, kushal."
       },
       {
        "q": "Lawley ka kissa likho.",
-       "a": "British, cricket ka shaukeen.",
-       "marks": 2
+       "a": "British, cricket ka shaukeen."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Lekhak\" aur \"Subbu\" me do farak likho.",
-       "a": "Lekhak - naukar se writer; Subbu - creative assistant",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Asokamitran ki Gemini Studios ke anubhav par rachna",
-       "a": "Asokamitran ki Gemini Studios ke anubhav par rachna",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak",
-       "a": "Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Pancakes ka wahi makeup - har artist par lagta tha",
-       "a": "Pancakes ka wahi makeup - har artist par lagta tha",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Gemini Studios ke mahaul ka varnan likho (100 shabd).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       },
       {
        "q": "Humour ke 3 udaharan rachna se likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Vyavharik upay likho - 3-4 bindu."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Flamingo - Prose 6 Asokamitran ki Gemini Studios ke anubhav par rachna. Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak. Pancakes ka wahi makeup - har artist par lagta tha",
-       "sub": [
+       "q": "Aadhaar paath: Poets and Pancakes",
+       "passage": "Asokamitran ki Gemini Studios ke anubhav par rachna. Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak.",
+       "parts": [
         {
-         "q": "Passage ke anusaar poets and pancakes ke baare me likha hai - do line me batao.",
-         "a": "Asokamitran ki Gemini Studios ke anubhav par rachna",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bhavna: film studio ka aantar bhaav, aur kavi ki aankh se dekha sansar.",
+         "a": "Bhavna: film studio ka aantar bhaav, aur kavi ki aankh se dekha sansar."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: Lekhak ke liye kya diya gaya hai?",
+         "a": "naukar se writer"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Pancakes ka wahi makeup - har artist par lagta tha",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek film ke peeche ka kaam likho (5 line) - kaun kaun kaam karta hai?",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: studio ka varnan aur Subbu ka charitran - 5 mark me."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Lekhak kaun?",
-    "options": [
-     "Asokamitran",
-     "Fischer",
-     "Daudet"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Studio kahan?",
-    "options": [
-     "Madras (Chennai)",
-     "Mumbai",
-     "Delhi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Pancake kya tha?",
-    "options": [
-     "makeup",
-     "khana",
-     "kapda"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Subbu ki visheshata?",
-    "options": [
-     "creativity",
-     "gussa",
-     "aalsi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Rachna ka vishay?",
-    "options": [
-     "studio ka jeevan",
-     "yuddh",
-     "khel"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Pancake ka upyog kyun?",
-    "a": "Chehre ka rang daalna."
-   },
-   {
-    "q": "Subbu kaisa insaan tha?",
-    "a": "Creative, milansaar, kushal."
-   },
-   {
-    "q": "Lawley ka kissa likho.",
-    "a": "British, cricket ka shaukeen."
-   }
-  ],
-  "long": [
-   {
-    "q": "Gemini Studios ke mahaul ka varnan likho (100 shabd).",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   },
-   {
-    "q": "Humour ke 3 udaharan rachna se likho.",
-    "a": "Vyavharik upay likho - 3-4 bindu."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ek film ke peeche ka kaam likho (5 line) - kaun kaun kaam karta hai?",
-    "a": "Vyavharik upay likho - 3-4 bindu."
-   }
-  ]
- }
+ ]
 }

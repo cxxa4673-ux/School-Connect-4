@@ -19,20 +19,6 @@
    "text": "Don’t tell, don’t tell"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
-   "items": [
-    "Ek raaz hai - kisi ko batana nahi! - ise apne shabdon me samjhao.",
-    "\"secret (raaz)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ek raaz hai - kisi ko batana nahi!",
-    "\"secret (raaz)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "about the little star"
   },
@@ -41,36 +27,12 @@
    "text": "that I caught in the water"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "about the little star that I caught in the water - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "about the little star that I caught in the water"
-   ]
-  },
-  {
    "type": "p",
    "text": "of my drinking jar."
   },
   {
    "type": "p",
    "text": "Don’t tell, don’t tell"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "\"share\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"share\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -165,6 +127,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What are the two secrets in the poem?",
@@ -178,6 +141,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about a surprise you planned for someone.",

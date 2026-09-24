@@ -11,28 +11,40 @@
  "chapterTitle": "Tables and Shares",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Table dekhkar batao: 3 x 4 ka jodne ka tarika kya hai?",
+     "a": "3+3+3+3"
+    },
+    {
+     "q": "Sahi ya galat batao: Baantna (division) matlab barabar hisson me todna: 12 toffee 4 bachchon me = har ek ko 3.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Tables seekho, aur cheezein sab me barabar baanto!"
   },
   {
-   "type": "p",
-   "text": "Guna (multiplication) baar-baar jodne ka aasan tarika hai: 4 x 3 = 4 + 4 + 4 = 12."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Tables seekho, aur cheezein sab me barabar baanto! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"guna (multiply)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Sahi ya galat batao: Guna (multiplication) baar-baar jodne ka aasan tarika hai: 4 x 3 = 4 + 4 + 4 = 12.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Tables seekho, aur cheezein sab me barabar baanto!",
-    "Guna (multiplication) baar-baar jodne ka aasan tarika hai: 4 x 3 = 4 + 4 + 4 = 12.",
-    "\"guna (multiply)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Guna (multiplication) baar-baar jodne ka aasan tarika hai: 4 x 3 = 4 + 4 + 4 = 12."
   },
   {
    "type": "p",
@@ -70,20 +82,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Baantna (division) matlab barabar hisson me todna: 12 toffee 4 bachchon me = har ek ko 3. - ise apne shabdon me samjhao.",
-    "\"5 x 6\" kya hota hai?"
-   ],
-   "answers": [
-    "Baantna (division) matlab barabar hisson me todna: 12 toffee 4 bachchon me = har ek ko 3.",
-    "5+5+5+5+5+5"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "4 x 5 kitna hota hai?",
@@ -96,20 +94,6 @@
    "kind": "activity",
    "title": "Share the beads",
    "text": "20 chhoti cheezein lo (daane/buttons). 4 dost me barabar baanto. Har ek ko kitni mili - likho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "20 chhoti cheezein lo (daane/buttons). - ise apne shabdon me samjhao.",
-    "\"pahada (table)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "20 chhoti cheezein lo (daane/buttons).",
-    "\"pahada (table)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -160,6 +144,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "5 ka pahada 5 se 50 tak likho.",
@@ -173,6 +158,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek dukan me 8 dabbe hain, har dabbe me 6 laddoo. Kul kitne laddoo? 4 bachchon me baantne par har ek ko kitne?",

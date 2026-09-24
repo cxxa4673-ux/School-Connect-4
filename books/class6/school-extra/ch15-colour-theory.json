@@ -19,22 +19,6 @@
    "text": "Mool rang (primary) - laal, neela, peela."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
-   "items": [
-    "Colour Theory (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"primary\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Colour Theory (Art Education) - padho, samjho, karo.",
-    "Mool rang (primary) - laal, neela, peela.",
-    "\"primary\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Do mool rang milne se secondary rang banta hai."
   },
@@ -43,42 +27,12 @@
    "text": "Laal + peela = narangi; neela + peela = hara."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "Do mool rang milne se secondary rang banta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Do mool rang milne se secondary rang banta hai.",
-    "Laal + peela = narangi; neela + peela = hara."
-   ]
-  },
-  {
    "type": "p",
    "text": "Garam (warm) aur thande (cool) rang."
   },
   {
    "type": "p",
    "text": "Contrast aur harmony se chitr sundar lagta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Garam (warm) aur thande (cool) rang. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"warm\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Garam (warm) aur thande (cool) rang.",
-    "Contrast aur harmony se chitr sundar lagta hai.",
-    "\"warm\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Colour Theory ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Colour Theory par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

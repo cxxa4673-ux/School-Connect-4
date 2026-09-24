@@ -15,46 +15,52 @@
    "text": "Sahi waqt par sahi baat - ye bhi ek hunar hai!"
   },
   {
-   "type": "p",
-   "text": "Sonu was clever but spoke quickly. One day his friend Meena lost her new notebook."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sahi waqt par sahi baat - ye bhi ek hunar hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kindness\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"You ________ lose things!\" said Sonu.",
+     "a": "always"
+    },
+    {
+     "q": "Table dekhkar batao: Dost ki galti ka kaisa jawaab sahi kya hai?",
+     "a": "aaram se samjhao"
+    },
+    {
+     "q": "Sahi ya galat batao: Sonu learnt that words can hurt like stones, or heal like medicine - we choose.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sahi waqt par sahi baat - ye bhi ek hunar hai!",
-    "Sonu was clever but spoke quickly.",
-    "\"kindness\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sonu was clever but spoke quickly. One day his friend Meena lost her new notebook."
   },
   {
    "type": "p",
    "text": "\"You always lose things!\" said Sonu. Meena began to cry."
   },
   {
-   "type": "p",
-   "text": "His grandmother said, \"Truth is important, but kindness is too. Say the right thing in the right way.\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "\"You always lose things!\" said Sonu. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: His grandmother said, \"Truth is important, but ________ is too.",
+     "a": "kindness"
+    },
+    {
+     "q": "Sahi ya galat batao: The boy smiled and became his friend.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "\"You always lose things!\" said Sonu.",
-    "His grandmother said, \"Truth is important, but kindness is too."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "His grandmother said, \"Truth is important, but kindness is too. Say the right thing in the right way.\""
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "The boy smiled and became his friend."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Next week a boy in class could not answer a question. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"hurt\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Next week a boy in class could not answer a question.",
-    "Sonu said, \"I did not know that last year either.",
-    "\"hurt\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -173,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did Meena cry?",
@@ -186,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines on \"Words can heal or hurt.\"",

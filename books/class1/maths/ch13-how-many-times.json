@@ -19,22 +19,6 @@
    "text": "Jab ek hi cheez baar-baar jodi jaati hai to hum guna karte hain. 2 ke 4 jod = 8. Hum likhte hain: 4 x 2 = 8. Isko padhte hain \"chaar guna do, aath\"."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
-   "items": [
-    "Jab ek hi cheez baar-baar jodi jaati hai to hum guna karte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"guna (multiplication)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Jab ek hi cheez baar-baar jodi jaati hai to hum guna karte hain.",
-    "Isko padhte hain \"chaar guna do, aath\".",
-    "\"guna (multiplication)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "objects",
    "shape": "ball",
    "count": 6,
@@ -85,18 +69,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "\"5 + 5 + 5\" kya hota hai?"
-   ],
-   "answers": [
-    "3 x 5"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Ek haath me 5 ungliyan. Do haath me 2 x 5 = ?",
@@ -109,18 +81,6 @@
    "kind": "activity",
    "title": "Jodi banao",
    "text": "Apne moze jodi me rakho. Har jodi me 2 moze. 4 jodi me kitne? 2 x 4 = 8. Ab cap ya pencil se bhi khelo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "\"jod (repeated addition)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "\"jod (repeated addition)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",

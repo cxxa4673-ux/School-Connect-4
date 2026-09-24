@@ -11,28 +11,40 @@
  "chapterTitle": "Mapping Your Way",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Naksha (map) chhoti shakal me bada ilaaka ________ hai.",
+     "a": "dikhata"
+    },
+    {
+     "q": "Sahi ya galat batao: Agar 1 cm = 10 m likha hai, to naksha me 3 cm ka matlab 30 m.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Naksha sabse aasan raasta dikhaata hai!"
   },
   {
-   "type": "p",
-   "text": "Naksha (map) chhoti shakal me bada ilaaka dikhata hai. Isliye naap ka paimana (scale) likha hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Naksha sabse aasan raasta dikhaata hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"naksha (map)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Naksha me Uttar (North) upar, Dakshin neeche, ________ baayein aur Purva daayein hota hai.",
+     "a": "Pashchim"
+    }
    ],
-   "answers": [
-    "Naksha sabse aasan raasta dikhaata hai!",
-    "Isliye naap ka paimana (scale) likha hota hai.",
-    "\"naksha (map)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Naksha (map) chhoti shakal me bada ilaaka dikhata hai. Isliye naap ka paimana (scale) likha hota hai."
   },
   {
    "type": "p",
@@ -41,20 +53,6 @@
   {
    "type": "p",
    "text": "Agar 1 cm = 10 m likha hai, to naksha me 3 cm ka matlab 30 m."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Naksha me Uttar (North) upar, Dakshin neeche, Pashchim baayein aur Purva daayein hota hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Naksha me Uttar (North) upar, Dakshin neeche, Pashchim baayein aur Purva daayein hota hai.",
-    "Agar 1 cm = 10 m likha hai, to naksha me 3 cm ka matlab 30 m."
-   ]
   },
   {
    "type": "table",
@@ -88,20 +86,6 @@
     "Naksha me upar kaun si disha hoti hai?",
     "Paimana kya batata hai?",
     "School aur mandi ke beech raste ka naksha kaise banega?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "\"1 cm = 1 km\" kya hota hai?",
-    "\"paimana (scale)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "1 km",
-    "\"paimana (scale)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -159,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Naksha par Uttar ka nishaan kaise lagate hain?",
@@ -172,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne school ka naksha banao aur usme 4 jagah likho: gate, playground, library, water tap.",

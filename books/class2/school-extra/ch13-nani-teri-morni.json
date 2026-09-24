@@ -19,22 +19,6 @@
    "text": "\"Nani teri morni ko mor le gaye\" - mazedaar rhyme."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
-   "items": [
-    "Rhyme: Nani Teri Morni (Rhymes) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"nani\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rhyme: Nani Teri Morni (Rhymes) - padho, samjho, karo.",
-    "\"Nani teri morni ko mor le gaye\" - mazedaar rhyme.",
-    "\"nani\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Mor (peacock) ek sundar pakshi hai."
   },
@@ -43,38 +27,12 @@
    "text": "Rhyme me nani aur mor ki baat."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "Mor (peacock) ek sundar pakshi hai. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Mor (peacock) ek sundar pakshi hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Rhyme ke saath bhaav dikhao."
   },
   {
    "type": "p",
    "text": "Dohrane se rhyme yaad ho jaati hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Dohrane se rhyme yaad ho jaati hai. - ise apne shabdon me samjhao.",
-    "\"mor\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Dohrane se rhyme yaad ho jaati hai.",
-    "\"mor\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Rhyme: Nani Teri Morni ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Rhyme: Nani Teri Morni par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

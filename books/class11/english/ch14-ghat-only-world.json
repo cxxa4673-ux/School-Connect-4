@@ -15,22 +15,37 @@
    "text": "Snapshots - 7"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Snapshots - 7 Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein. - ise apne shabdon me samjhao.",
-    "\"the ghat of the only world\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Amitav ne dost ka wada nibhaya - yeh ________ usi yaad ka hissa hai.",
+     "a": "chapter"
+    },
+    {
+     "q": "Table dekhkar batao: Dosti ka bhaav kya hai?",
+     "a": "vishwas"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"tribute aur friendship\" ka sawaal aata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Snapshots - 7 Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein.",
-    "\"the ghat of the only world\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +56,24 @@
    "text": "Kashmir se America tak - Shahid ka jeevan aur kavi ki pehchaan."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Shahid ko cancer tha - usne Amitav se kaha \"meri yaadein likho\". - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Shahid ko cancer tha - usne Amitav se kaha \"meri yaadein likho\".",
-    "Kashmir se America tak - Shahid ka jeevan aur kavi ki pehchaan."
-   ]
-  },
-  {
    "type": "p",
    "text": "Maut ke kareeb bhi uski hasi (humour) aur kavita ka pyaar."
   },
   {
-   "type": "p",
-   "text": "Dosti (friendship), maut (death) aur saahitya (literature) ka sangam."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Maut ke kareeb bhi uski hasi (humour) aur kavita ka pyaar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"the ghat of the only world\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Sahi ya galat batao: Kahani humein sikhati hai - yaadein jeevan ko amar (immortal) banati hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Maut ke kareeb bhi uski hasi (humour) aur kavita ka pyaar.",
-    "Dosti (friendship), maut (death) aur saahitya (literature) ka sangam.",
-    "\"the ghat of the only world\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dosti (friendship), maut (death) aur saahitya (literature) ka sangam."
   },
   {
    "type": "p",
@@ -138,29 +135,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: dosti aur yaadein - saar aur bhaav dono likho."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: the ghat of the only world.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Chapter ke lekhak?",
@@ -169,8 +149,7 @@
         "Priestley",
         "Cronin"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Shahid kaun the?",
@@ -179,8 +158,7 @@
         "daktar",
         "kheladi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Shahid kahan se the?",
@@ -189,8 +167,7 @@
         "Kerala",
         "Punjab"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Shahid ne kya kaha?",
@@ -199,8 +176,7 @@
         "gaana",
         "padhna"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Chapter ka vishay?",
@@ -209,211 +185,127 @@
         "vyapar",
         "yuddh"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein\nKathan II: Shahid ko cancer tha - usne Amitav se kaha \"meri yaadein likho\"",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein.\nKaaran (R): Board me \"tribute aur friendship\" ka sawaal aata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kashmir se America tak - Shahid ka jeevan aur kavi ki pehchaan.\nKaaran (R): Amitav ne dost ka wada nibhaya - yeh chapter usi yaad ka hissa hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Maut ke kareeb bhi uski hasi (humour) aur kavita ka pyaar.\nKaaran (R): Dosti (friendship), maut (death) aur saahitya (literature) ka sangam.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Yaadein jeevan ko kaise amar banati hain?",
-       "a": "Logon ke dilon me rehne se.",
-       "marks": 2
+       "a": "Logon ke dilon me rehne se."
       },
       {
        "q": "Shahid ki kavita ka vishay?",
-       "a": "Kashmir, ghar, aur pyaar.",
-       "marks": 2
+       "a": "Kashmir, ghar, aur pyaar."
       },
       {
        "q": "Amitav ka rishta Shahid se?",
-       "a": "Dost.",
-       "marks": 2
+       "a": "Dost."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Dosti\" aur \"Kavita\" me do farak likho.",
-       "a": "Dosti - vishwas; Kavita - pehchaan",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein",
-       "a": "Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Shahid ko cancer tha - usne Amitav se kaha \"meri yaadein likho\"",
-       "a": "Shahid ko cancer tha - usne Amitav se kaha \"meri yaadein likho\"",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Kashmir se America tak - Shahid ka jeevan aur kavi ki pehchaan",
-       "a": "Kashmir se America tak - Shahid ka jeevan aur kavi ki pehchaan",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Dosti par 100 shabdon ka anuchhed likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       },
       {
        "q": "Ek yaad jo tumhe himmat deti hai - 6 line likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Snapshots - 7 Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein. Shahid ko cancer tha - usne Amitav se kaha \"meri yaadein likho\". Kashmir se America tak - Shahid ka jeevan aur kavi ki pehchaan",
-       "sub": [
+       "q": "Aadhaar paath: The Ghat of the Only World",
+       "passage": "Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein. Kashmir se America tak - Shahid ka jeevan aur kavi ki pehchaan.",
+       "parts": [
         {
-         "q": "Passage ke anusaar the ghat of the only world ke baare me likha hai - do line me batao.",
-         "a": "Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"tribute aur friendship\" ka sawaal aata hai.",
+         "a": "Board me \"tribute aur friendship\" ka sawaal aata hai."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Shahid ko cancer tha - usne Amitav se kaha \"meri yaadein likho\"",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: Dosti ke liye kya diya gaya hai?",
+         "a": "vishwas"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Kashmir se America tak - Shahid ka jeevan aur kavi ki pehchaan",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kisi dost ke liye 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dosti aur yaadein - saar aur bhaav dono likho."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Chapter ke lekhak?",
-    "options": [
-     "Amitav Ghosh",
-     "Priestley",
-     "Cronin"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Shahid kaun the?",
-    "options": [
-     "kavi",
-     "daktar",
-     "kheladi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Shahid kahan se the?",
-    "options": [
-     "Kashmir",
-     "Kerala",
-     "Punjab"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Shahid ne kya kaha?",
-    "options": [
-     "yaadein likhna",
-     "gaana",
-     "padhna"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Chapter ka vishay?",
-    "options": [
-     "dosti aur yaadein",
-     "vyapar",
-     "yuddh"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Yaadein jeevan ko kaise amar banati hain?",
-    "a": "Logon ke dilon me rehne se."
-   },
-   {
-    "q": "Shahid ki kavita ka vishay?",
-    "a": "Kashmir, ghar, aur pyaar."
-   },
-   {
-    "q": "Amitav ka rishta Shahid se?",
-    "a": "Dost."
-   }
-  ],
-  "long": [
-   {
-    "q": "Dosti par 100 shabdon ka anuchhed likho.",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   },
-   {
-    "q": "Ek yaad jo tumhe himmat deti hai - 6 line likho.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Apne kisi dost ke liye 5 line likho.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

@@ -15,22 +15,37 @@
    "text": "Hornbill - Prose 7"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Hornbill - Prose 7 Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain -... - ise apne shabdon me samjhao.",
-    "\"silk road\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Lekhak Nick Middleton ________ (raisham marg) ki yatra karte hain - Tibet se Ladakh.",
+     "a": "silk road"
+    },
+    {
+     "q": "Table dekhkar batao: Tibet ka anubhav kya hai?",
+     "a": "unchai aur thand"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"travelogue aur varnan\" ka sawaal aata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hornbill - Prose 7 Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh.",
-    "\"silk road\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +56,28 @@
    "text": "Wo ek Tsetan ke saath SUV me safar karte hain - Lhamo Latso jheel dekhne."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.2",
-   "items": [
-    "Raasta bahut mushkil tha - thand, unchai aur khaali ilaake. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Raasta bahut mushkil tha - thand, unchai aur khaali ilaake.",
-    "Wo ek Tsetan ke saath SUV me safar karte hain - Lhamo Latso jheel dekhne."
-   ]
-  },
-  {
    "type": "p",
    "text": "Raste me bhojan, aaram aur sthaaniya logon se milna."
   },
   {
-   "type": "p",
-   "text": "Hor (high altitude sickness) - lekhak bimaar ho gaye, ilaaj ke liye bhi gaye."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 7.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Raste me bhojan, aaram aur sthaaniya logon se milna. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"silk road\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Raste me bhojan, aaram aur ________ logon se milna.",
+     "a": "sthaaniya"
+    },
+    {
+     "q": "Sahi ya galat batao: Yatra se lekhak ne seekha - sahanshilta (tolerance) aur sabra.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Raste me bhojan, aaram aur sthaaniya logon se milna.",
-    "Hor (high altitude sickness) - lekhak bimaar ho gaye, ilaaj ke liye bhi gaye.",
-    "\"silk road\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hor (high altitude sickness) - lekhak bimaar ho gaye, ilaaj ke liye bhi gaye."
   },
   {
    "type": "p",
@@ -138,29 +139,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: silk road ki yatra ke anubhav - varnan wala sawaal."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: silk road.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Lekhak kaun?",
@@ -169,8 +153,7 @@
         "Narlikar",
         "Khushwant Singh"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Kaun sa jheel dekha?",
@@ -179,8 +162,7 @@
         "Pangong",
         "Chilka"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Lekhak ko kya hua?",
@@ -189,8 +171,7 @@
         "bukhar",
         "sardi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Ladakh ka bhojan?",
@@ -199,8 +180,7 @@
         "idli",
         "dosa"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Yatra ka mool bhav?",
@@ -209,211 +189,131 @@
         "vyapar",
         "khel"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh\nKathan II: Raasta bahut mushkil tha - thand, unchai aur khaali ilaake",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh.\nKaaran (R): Board me \"travelogue aur varnan\" ka sawaal aata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Raasta bahut mushkil tha - thand, unchai aur khaali ilaake.\nKaaran (R): Yatra se lekhak ne seekha - sahanshilta (tolerance) aur sabra.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Raste me bhojan, aaram aur sthaaniya logon se milna.\nKaaran (R): Hor (high altitude sickness) - lekhak bimaar ho gaye, ilaaj ke liye bhi gaye.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Tsetan kaun tha?",
-       "a": "Gaadi chalane wala saathi.",
-       "marks": 2
+       "a": "Gaadi chalane wala saathi."
       },
       {
        "q": "High altitude sickness ke lakshan?",
-       "a": "Sar dard, ulti, thakan.",
-       "marks": 2
+       "a": "Sar dard, ulti, thakan."
       },
       {
        "q": "Ladakh ki khasiyatein likho.",
-       "a": "Pahaad, vihara, momos, thukpa.",
-       "marks": 2
+       "a": "Pahaad, vihara, momos, thukpa."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Tibet\" aur \"Lhamo Latso\" me do farak likho.",
-       "a": "Tibet - unchai aur thand; Lhamo Latso - jheel dekhna",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain -...",
-       "a": "Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Raasta bahut mushkil tha - thand, unchai aur khaali ilaake",
-       "a": "Raasta bahut mushkil tha - thand, unchai aur khaali ilaake",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Wo ek Tsetan ke saath SUV me safar karte hain - Lhamo Latso jheel...",
-       "a": "Wo ek Tsetan ke saath SUV me safar karte hain - Lhamo Latso jheel dekhne",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Lekhak ki yatra ka varnan 100 shabdon me likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu.",
-       "marks": 5
+       "a": "Vyavharik upay likho - 3-4 bindu."
       },
       {
        "q": "Ek yatra se hum kya seekhte hain - 6 line.",
-       "a": "Sabra, naye log, sahanshilta.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Sabra, naye log, sahanshilta."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Hornbill - Prose 7 Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh. Raasta bahut mushkil tha - thand, unchai aur khaali ilaake. Wo ek Tsetan ke saath SUV me safar karte hain - Lhamo Latso jheel dekhne",
-       "sub": [
+       "q": "Aadhaar paath: Silk Road",
+       "passage": "Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh. Raasta bahut mushkil tha - thand, unchai aur khaali ilaake.",
+       "parts": [
         {
-         "q": "Passage ke anusaar silk road ke baare me likha hai - do line me batao.",
-         "a": "Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh",
-         "marks": 1
+         "q": "Passage me aaye \"silk road\" shabd ka arth apne shabdon me likho.",
+         "a": "Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Raasta bahut mushkil tha - thand, unchai aur khaali ilaake",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"travelogue aur varnan\" ka sawaal aata hai.",
+         "a": "Board me \"travelogue aur varnan\" ka sawaal aata hai."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Wo ek Tsetan ke saath SUV me safar karte hain - Lhamo Latso jheel dekhne",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Tibet ke liye kya diya gaya hai?",
+         "a": "unchai aur thand"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni kisi yatra (5 line) likho - kya seekha?",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: silk road ki yatra ke anubhav - varnan wala sawaal."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Lekhak kaun?",
-    "options": [
-     "Nick Middleton",
-     "Narlikar",
-     "Khushwant Singh"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Kaun sa jheel dekha?",
-    "options": [
-     "Lhamo Latso",
-     "Pangong",
-     "Chilka"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Lekhak ko kya hua?",
-    "options": [
-     "high altitude sickness",
-     "bukhar",
-     "sardi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Ladakh ka bhojan?",
-    "options": [
-     "thukpa/momos",
-     "idli",
-     "dosa"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Yatra ka mool bhav?",
-    "options": [
-     "sabait aur siksha",
-     "vyapar",
-     "khel"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Tsetan kaun tha?",
-    "a": "Gaadi chalane wala saathi."
-   },
-   {
-    "q": "High altitude sickness ke lakshan?",
-    "a": "Sar dard, ulti, thakan."
-   },
-   {
-    "q": "Ladakh ki khasiyatein likho.",
-    "a": "Pahaad, vihara, momos, thukpa."
-   }
-  ],
-  "long": [
-   {
-    "q": "Lekhak ki yatra ka varnan 100 shabdon me likho.",
-    "a": "Vyavharik upay likho - 3-4 bindu."
-   },
-   {
-    "q": "Ek yatra se hum kya seekhte hain - 6 line.",
-    "a": "Sabra, naye log, sahanshilta."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Apni kisi yatra (5 line) likho - kya seekha?",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

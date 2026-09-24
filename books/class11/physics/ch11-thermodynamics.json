@@ -15,24 +15,37 @@
    "text": "Thermodynamics - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Thermodynamics - concept + numerical, board pattern me. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"thermodynamics\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Ooshma gati-vigyan (________) - urja ka badlav aur kaam ka sambandh.",
+     "a": "thermodynamics"
+    },
+    {
+     "q": "Table dekhkar batao: Samshiti (isothermal) ka sthir rehta hai kya hai?",
+     "a": "taap"
+    },
+    {
+     "q": "Sahi ya galat batao: Samshiti me taap sthir, rudhoshma me ooshma ka aadan-pradan nahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Thermodynamics - concept + numerical, board pattern me.",
-    "Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh.",
-    "\"thermodynamics\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +54,6 @@
   {
    "type": "p",
    "text": "Pehla niyam: delta Q = delta U + delta W (urja sanrakshan)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium) me ho to apas me... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium) me ho to apas me bhi.",
-    "Pehla niyam: delta Q = delta U + delta W (urja sanrakshan)."
-   ]
   },
   {
    "type": "p",
@@ -67,18 +66,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Antarik urja (internal energy) U sirf taap par nirbhar (ideal gas ke liye). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"thermodynamics\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Antarik urja (________ energy) U sirf taap par nirbhar (ideal gas ke liye).",
+     "a": "internal"
+    },
+    {
+     "q": "Sahi ya galat batao: Samshiti (isothermal) aur rudhoshma (adiabatic) prakriya: samshiti me P V = sthir, rudhoshma me P V^gamma = sthir.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Antarik urja (internal energy) U sirf taap par nirbhar (ideal gas ke liye).",
-    "Kaam delta W = P delta V - gas failne par dhanatmak.",
-    "\"thermodynamics\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -152,30 +151,84 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: pehla niyam + Carnot kshamta ka numerical - har saal aata hai."
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ushmaghatikiya paddhati aur andar ki urja",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "System, surroundings aur state variables (P, V, T, U); andar ki urja U ek state function hai - rasta nahi, keval stithi maayne rakhti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Karya aur ushma (first law)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "dQ = dU + dW; dW = P dV; adiabatic me Q = 0 (dU = -dW), isothermal me dT = 0.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vishesh prakram",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sthir aayatan (isochoric): W = 0. Sthir dabav (isobaric): W = P dV. Samtapman (isothermal): PV = constant. Ruddhoshma (adiabatic): PV^gamma = constant.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Carnot engine aur kshamta",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ideal engine ka chakra: isothermal expansion, adiabatic expansion, isothermal compression, adiabatic compression; kshamta eta = 1 - T2/T1.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Doosra niyam aur entropy",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ushma apne aap thande se garm ki or nahi jaati (Clausius); entropy dS = dQ/T - barkhast (reversible) ke liye shunya, anyatha badhti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sthir-dabav vishesh ushma aur sambandh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Cp - Cv = R (ideal gas); gamma = Cp/Cv = 1.4 hawa ke liye - ruddhoshma (adiabatic) me gamma hi ghaat me aata hai.",
+   "tag": "vistaar"
   },
   {
    "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: thermodynamics.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
-    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
-   ]
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Ushmaghatikiya paddhati aur andar ki urja, Karya aur ushma (first law), Vishesh prakram, Carnot engine aur kshamta, Doosra niyam aur entropy, Sthir-dabav vishesh ushma aur sambandh - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Pehla niyam?",
@@ -184,8 +237,7 @@
         "F = ma",
         "P V = nRT"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Carnot kshamta?",
@@ -194,8 +246,7 @@
         "T1/T2",
         "1 + T2/T1"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Samshiti me sthir?",
@@ -204,8 +255,7 @@
         "dabav",
         "aayatan"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Adiabatic me Q?",
@@ -214,8 +264,7 @@
         "1",
         "max"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Sthir aayatan me kaam?",
@@ -224,211 +273,131 @@
         "max",
         "1"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Thermodynamics - concept + numerical, board pattern me\nKathan II: Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh.\nKaaran (R): Samtapman (isothermal): PV = constant.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium) me ho to apas me bhi.\nKaaran (R): Sthir dabav (isobaric): W = P dV.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pehla niyam: delta Q = delta U + delta W (urja sanrakshan).\nKaaran (R): Antarik urja (internal energy) U sirf taap par nirbhar (ideal gas ke liye).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Doosra niyam kya kehta hai?",
-       "a": "Ooshma khud se thande se garam nahi ja sakti.",
-       "marks": 2
+       "a": "Ooshma khud se thande se garam nahi ja sakti."
       },
       {
        "q": "Internal energy kya hai?",
-       "a": "Andar ki kinetik + sthitij urja ka sum.",
-       "marks": 2
+       "a": "Andar ki kinetik + sthitij urja ka sum."
       },
       {
        "q": "Usma engine ka kaam kya hai?",
-       "a": "Ooshma ko kaam me badalna.",
-       "marks": 2
+       "a": "Ooshma ko kaam me badalna."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Samshiti (isothermal)\" aur \"Rudhoshma (adiabatic)\" me do farak likho.",
-       "a": "Samshiti (isothermal) - taap; Rudhoshma (adiabatic) - ooshma 0",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Thermodynamics - concept + numerical, board pattern me",
-       "a": "Thermodynamics - concept + numerical, board pattern me",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka...",
-       "a": "Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium)...",
-       "a": "Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium) me ho to apas me bhi",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Case-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Thermodynamics - concept + numerical, board pattern me Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh. Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium) me ho to apas me bhi",
-       "sub": [
-        {
-         "q": "Passage ke anusaar thermodynamics ke baare me likha hai - do line me batao.",
-         "a": "Thermodynamics - concept + numerical, board pattern me",
-         "marks": 1
-        },
-        {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh",
-         "marks": 1
-        },
-        {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium) me ho to apas me bhi",
-         "marks": 2
-        }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
-    },
-    {
-     "name": "E. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Ek engine 500 K aur 300 K ke beech chalta hai - Carnot kshamta nikaalo.",
-       "a": "eta = 1 - 300/500 = 0.4 (40%).",
-       "marks": 5
+       "a": "eta = 1 - 300/500 = 0.4 (40%)."
       },
       {
        "q": "Samshiti aur rudhoshma me 4 farak likho.",
-       "a": "Taap, ooshma, P V sambandh, kaam.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Taap, ooshma, P V sambandh, kaam."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Thermodynamics",
+       "passage": "Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh. Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium) me ho to apas me bhi.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"thermodynamics\" shabd ka arth apne shabdon me likho.",
+         "a": "Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Carnot chakra (cycle) - sabse achha sambhavit engine; Kelvin scale isi par.",
+         "a": "Carnot chakra (cycle) - sabse achha sambhavit engine; Kelvin scale isi par."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Samshiti (isothermal) ke liye kya diya gaya hai?",
+         "a": "taap"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Fridge doosre niyam ka ullanghan nahi karta - kyun? 4 line.",
+       "a": "Bahar se kaam lagta hai (bijli)."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pehla niyam + Carnot kshamta ka numerical - har saal aata hai."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Pehla niyam?",
-    "options": [
-     "delta Q = delta U + delta W",
-     "F = ma",
-     "P V = nRT"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Carnot kshamta?",
-    "options": [
-     "1 - T2/T1",
-     "T1/T2",
-     "1 + T2/T1"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Samshiti me sthir?",
-    "options": [
-     "taap",
-     "dabav",
-     "aayatan"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Adiabatic me Q?",
-    "options": [
-     "0",
-     "1",
-     "max"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Sthir aayatan me kaam?",
-    "options": [
-     "0",
-     "max",
-     "1"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Doosra niyam kya kehta hai?",
-    "a": "Ooshma khud se thande se garam nahi ja sakti."
-   },
-   {
-    "q": "Internal energy kya hai?",
-    "a": "Andar ki kinetik + sthitij urja ka sum."
-   },
-   {
-    "q": "Usma engine ka kaam kya hai?",
-    "a": "Ooshma ko kaam me badalna."
-   }
-  ],
-  "long": [
-   {
-    "q": "Ek engine 500 K aur 300 K ke beech chalta hai - Carnot kshamta nikaalo.",
-    "a": "eta = 1 - 300/500 = 0.4 (40%)."
-   },
-   {
-    "q": "Samshiti aur rudhoshma me 4 farak likho.",
-    "a": "Taap, ooshma, P V sambandh, kaam."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Fridge doosre niyam ka ullanghan nahi karta - kyun? 4 line.",
-    "a": "Bahar se kaam lagta hai (bijli)."
-   }
-  ]
- }
+ ]
 }

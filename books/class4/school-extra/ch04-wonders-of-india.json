@@ -19,22 +19,6 @@
    "text": "Taj Mahal (Agra) - safed sangmarmar, 7 ajoobe me."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
-   "items": [
-    "Wonders of India (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"taj mahal\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Wonders of India (GK) - padho, samjho, karo.",
-    "Taj Mahal (Agra) - safed sangmarmar, 7 ajoobe me.",
-    "\"taj mahal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Qutub Minar (Dilli) - sabse uncha eeton ka minar."
   },
@@ -43,42 +27,12 @@
    "text": "Konark Surya Mandir (Odisha) - patthar ka rath."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Qutub Minar (Dilli) - sabse uncha eeton ka minar. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Qutub Minar (Dilli) - sabse uncha eeton ka minar.",
-    "Konark Surya Mandir (Odisha) - patthar ka rath."
-   ]
-  },
-  {
    "type": "p",
    "text": "Sanchi Stupa aur Khajuraho ke mandir."
   },
   {
    "type": "p",
    "text": "Hamaare smarak - hamaari pehchaan aur garv."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Sanchi Stupa aur Khajuraho ke mandir. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"konark\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sanchi Stupa aur Khajuraho ke mandir.",
-    "Hamaare smarak - hamaari pehchaan aur garv.",
-    "\"konark\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Wonders of India ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Wonders of India par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

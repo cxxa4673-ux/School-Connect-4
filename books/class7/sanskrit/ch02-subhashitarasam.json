@@ -15,46 +15,48 @@
    "text": "Nityam Pibamah Subhashitarasam (Subhashit) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Subhashitarasam\" - achhi baaton ka ras."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Nityam Pibamah Subhashitarasam (Subhashit) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"nityam\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"________\" - achhi baaton ka ras.",
+     "a": "Subhashitarasam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: niti aur bhasha saundarya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Nityam Pibamah Subhashitarasam (Subhashit) - shabd-arth, vakya aur abhyas.",
-    "\"Subhashitarasam\" - achhi baaton ka ras.",
-    "\"nityam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Subhashitarasam\" - achhi baaton ka ras."
   },
   {
    "type": "p",
    "text": "Subhashit chhote pad me badi seekh dete hain."
   },
   {
-   "type": "p",
-   "text": "Nityam (roz) subhashit padhne se buddhi badhti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Subhashit chhote pad me badi seekh dete hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ chhote pad me badi seekh dete hain.",
+     "a": "Subhashit"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - nityam (roz), rasam (ras), pibamah (peeyein).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Subhashit chhote pad me badi seekh dete hain.",
-    "Nityam (roz) subhashit padhne se buddhi badhti hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nityam (roz) subhashit padhne se buddhi badhti hai."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Shabd - nityam (roz), rasam (ras), pibamah (peeyein)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Shabd - nityam (roz), rasam (ras), pibamah (peeyein). - ise apne shabdon me samjhao.",
-    "\"rasam\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shabd - nityam (roz), rasam (ras), pibamah (peeyein).",
-    "\"rasam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -166,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -179,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -192,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

@@ -19,22 +19,6 @@
    "text": "Storage se kaam yaad rehta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
-   "items": [
-    "Storage Devices (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"storage\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Storage Devices (Computer) - padho, samjho, karo.",
-    "Storage se kaam yaad rehta hai.",
-    "\"storage\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Hard disk - computer ke andar."
   },
@@ -43,38 +27,12 @@
    "text": "Pen drive - chhota, le jaane yogya."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
-   "items": [
-    "Pen drive - chhota, le jaane yogya. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Pen drive - chhota, le jaane yogya."
-   ]
-  },
-  {
    "type": "p",
    "text": "CD/DVD - gol disk."
   },
   {
    "type": "p",
    "text": "Memory card - camera aur mobile me."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "Memory card - camera aur mobile me. - ise apne shabdon me samjhao.",
-    "\"pen drive\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Memory card - camera aur mobile me.",
-    "\"pen drive\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Storage Devices ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Storage Devices par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

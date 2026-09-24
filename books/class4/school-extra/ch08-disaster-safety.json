@@ -19,22 +19,6 @@
    "text": "Aapda (disaster) kabhi bhi aa sakti hai - taiyari zaroori."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
-   "items": [
-    "Disaster Safety (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bhookamp\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Disaster Safety (GK) - padho, samjho, karo.",
-    "Aapda (disaster) kabhi bhi aa sakti hai - taiyari zaroori.",
-    "\"bhookamp\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Bhookamp (earthquake) me mazboot mez ke neeche chhupo."
   },
@@ -43,42 +27,12 @@
    "text": "Aag lage to lift nahi, seedhiyan use karo."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
-   "items": [
-    "Bhookamp (earthquake) me mazboot mez ke neeche chhupo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Bhookamp (earthquake) me mazboot mez ke neeche chhupo.",
-    "Aag lage to lift nahi, seedhiyan use karo."
-   ]
-  },
-  {
    "type": "p",
    "text": "Baadh (flood) me unchi jagah jao."
   },
   {
    "type": "p",
    "text": "Emergency number 112 yaad rakho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Baadh (flood) me unchi jagah jao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"baadh\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Baadh (flood) me unchi jagah jao.",
-    "Emergency number 112 yaad rakho.",
-    "\"baadh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Disaster Safety ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Disaster Safety par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

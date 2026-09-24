@@ -19,22 +19,6 @@
    "text": "Bharat ka mausam monsoon par nirbhar hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "India: Climate, Natural Vegetation and Wildlife (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"monsoon\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "India: Climate, Natural Vegetation and Wildlife (GK) - padho, samjho, karo.",
-    "Bharat ka mausam monsoon par nirbhar hai.",
-    "\"monsoon\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Monsoon ki hawayein samudra se barish laati hain."
   },
@@ -43,42 +27,12 @@
    "text": "Van ke prakar - sada-bahar,patjhad, mangrove."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Monsoon ki hawayein samudra se barish laati hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Monsoon ki hawayein samudra se barish laati hain.",
-    "Van ke prakar - sada-bahar,patjhad, mangrove."
-   ]
-  },
-  {
    "type": "p",
    "text": "Vanya jeevan - bagh, hathi, hiran, mor."
   },
   {
    "type": "p",
    "text": "Van katne se mausam aur jeev prabhavit hote hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Vanya jeevan - bagh, hathi, hiran, mor. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mangrove\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Vanya jeevan - bagh, hathi, hiran, mor.",
-    "Van katne se mausam aur jeev prabhavit hote hain.",
-    "\"mangrove\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "India: Climate, Natural Vegetation and Wildlife ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "India: Climate, Natural Vegetation and Wildlife par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

@@ -15,46 +15,52 @@
    "text": "Anuvad Abhyas: Vakya Rachna - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Anuvad - ek bhasha se doosri me badalna."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Anuvad Abhyas: Vakya Rachna - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"anuvadah\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Hindi vakya ko ________ me likhna.",
+     "a": "Sanskrit"
+    },
+    {
+     "q": "Table dekhkar batao: main padhta hoon ka sanskrit kya hai?",
+     "a": "aham pathami"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: anuvad aur vakya rachna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Anuvad Abhyas: Vakya Rachna - shabd-arth, vakya aur abhyas.",
-    "Anuvad - ek bhasha se doosri me badalna.",
-    "\"anuvadah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Anuvad - ek bhasha se doosri me badalna."
   },
   {
    "type": "p",
    "text": "Hindi vakya ko Sanskrit me likhna."
   },
   {
-   "type": "p",
-   "text": "Udaharan: main padhta hoon = aham pathami."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Hindi vakya ko Sanskrit me likhna. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________: main padhta hoon = aham pathami.",
+     "a": "Udaharan"
+    },
+    {
+     "q": "Sahi ya galat batao: Sanskrit me kriya aant me aati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hindi vakya ko Sanskrit me likhna.",
-    "Udaharan: main padhta hoon = aham pathami."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Udaharan: main padhta hoon = aham pathami."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Sanskrit me kriya aant me aati hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Karta, karm aur kriya ka kram yaad rakho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kriya\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Karta, karm aur kriya ka kram yaad rakho.",
-    "Sanskrit me kriya aant me aati hai.",
-    "\"kriya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -164,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -177,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -190,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

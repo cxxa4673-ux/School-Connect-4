@@ -15,24 +15,28 @@
    "text": "Aankh se na dikhne wale jeev - hamare dost aur kabhi dushman!"
   },
   {
-   "type": "p",
-   "text": "Microorganisms wo jeev hain jo aankh se nahi dikhte - unhe microscope se dekhte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Aankh se na dikhne wale jeev - hamare dost aur kabhi dushman! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"microorganism\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ wo jeev hain jo aankh se nahi dikhte - unhe microscope se dekhte hain.",
+     "a": "Microorganisms"
+    },
+    {
+     "q": "Table dekhkar batao: Bacteria ka upyog kya hai?",
+     "a": "dahi, achaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Food preservation: pasteurisation, drying, salting, sugar, oil, canning aur refrigerator.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Aankh se na dikhne wale jeev - hamare dost aur kabhi dushman!",
-    "Microorganisms wo jeev hain jo aankh se nahi dikhte - unhe microscope se dekhte hain.",
-    "\"microorganism\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Microorganisms wo jeev hain jo aankh se nahi dikhte - unhe microscope se dekhte hain."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Prakaar: bacteria, virus, fungi (kavak), algae (shaiwal), protozoa. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Upyogi ________: dahi aur achaar ke liye bacteria, bread aur idli ke liye yeast, antibiotic penicillin se, sewage saaf karne me.",
+     "a": "microorganisms"
+    },
+    {
+     "q": "Sahi ya galat batao: Vaccination se sharir me antibody bante hain - Edward Jenner ne pehla vaccine (smallpox) banaya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Prakaar: bacteria, virus, fungi (kavak), algae (shaiwal), protozoa.",
-    "Upyogi microorganisms: dahi aur achaar ke liye bacteria, bread aur idli ke liye yeast, antibiotic penicillin se, sewage saaf karne me."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Bachav: safai, ublaa hua paani, dhang se pakaya khaana, vaccination."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 2.3",
-   "items": [
-    "Hanikarak: kuch bacteria aur virus bimari dete hain - jaise typhoid, malaria... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"virus\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Hanikarak: kuch bacteria aur virus bimari dete hain - jaise typhoid, malaria (plasmodium), dengue.",
-    "Bachav: safai, ublaa hua paani, dhang se pakaya khaana, vaccination.",
-    "\"virus\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -188,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Microorganism ke 3 naam likho.",
@@ -201,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bimari se bachne ke 5 tarike likho.",

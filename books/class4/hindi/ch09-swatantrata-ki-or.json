@@ -15,24 +15,24 @@
    "text": "Swatantrata ki Or (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Swatantrata (freedom) ke liye ki gayi koshishon ki kahani."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Swatantrata ki Or (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"swatantrata\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ (freedom) ke liye ki gayi koshishon ki kahani.",
+     "a": "Swatantrata"
+    },
+    {
+     "q": "Sahi ya galat batao: Netritva (leadership) aur jan-sahbhagita (participation).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Swatantrata ki Or (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
-    "Swatantrata (freedom) ke liye ki gayi koshishon ki kahani.",
-    "\"swatantrata\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Swatantrata (freedom) ke liye ki gayi koshishon ki kahani."
   },
   {
    "type": "p",
@@ -45,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Angrezi shasan ke samay aam logon ki sthiti. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ shasan ke samay aam logon ki sthiti.",
+     "a": "Angrezi"
+    },
+    {
+     "q": "Sahi ya galat batao: Chhote-chhote kadam bhi aandolan (movement) ban sakte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Angrezi shasan ke samay aam logon ki sthiti.",
-    "Sahasi (brave) log aur unka balidan (sacrifice)."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Chhote-chhote kadam bhi aandolan (movement) ban sakte hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Nirbhay (fearless) hone ka matlab. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aandolan\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Nirbhay (fearless) hone ka matlab.",
-    "Chhote-chhote kadam bhi aandolan (movement) ban sakte hain.",
-    "\"aandolan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -178,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Swatantrata ka matlab likho.",
@@ -191,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Azaadi ki ladai ki 5 line likho.",
@@ -204,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Swatantrata Diwas par anubhav likho (5 line).",

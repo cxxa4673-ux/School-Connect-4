@@ -19,22 +19,6 @@
    "text": "Science hamare ghar me hai - bijli, mixer, pressure cooker."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
-   "items": [
-    "Science in Everyday Life (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"science\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Science in Everyday Life (GK) - padho, samjho, karo.",
-    "Science hamare ghar me hai - bijli, mixer, pressure cooker.",
-    "\"science\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Balanced diet ka vigyan (science)."
   },
@@ -43,42 +27,12 @@
    "text": "Safai aur bimari ka sambandh - sukshmjiv."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "Balanced diet ka vigyan (science). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Balanced diet ka vigyan (science).",
-    "Safai aur bimari ka sambandh - sukshmjiv."
-   ]
-  },
-  {
    "type": "p",
    "text": "Mausam ka anumaan aur satellite."
   },
   {
    "type": "p",
    "text": "Jigyasa rakho - sawaal poochho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Mausam ka anumaan aur satellite. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"satellite\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mausam ka anumaan aur satellite.",
-    "Jigyasa rakho - sawaal poochho.",
-    "\"satellite\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Science in Everyday Life ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Science in Everyday Life par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

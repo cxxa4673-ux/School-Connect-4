@@ -15,46 +15,52 @@
    "text": "Varg aur ghan - square aur cube ke jaadu!"
   },
   {
-   "type": "p",
-   "text": "Kisi sankhya ka varg (square) usko khud se guna karne par milta hai: 7 ka varg 49."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Varg aur ghan - square aur cube ke jaadu! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"varg (square)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kisi ________ ka varg (square) usko khud se guna karne par milta hai: 7 ka varg 49.",
+     "a": "sankhya"
+    },
+    {
+     "q": "Table dekhkar batao: 2 ka varg kya hai?",
+     "a": "4"
+    },
+    {
+     "q": "Sahi ya galat batao: Varg-mool nikaalne ke tarike: abhajya gunankhandan aur lamba bhaag (long division).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Varg aur ghan - square aur cube ke jaadu!",
-    "Kisi sankhya ka varg (square) usko khud se guna karne par milta hai: 7 ka varg 49.",
-    "\"varg (square)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kisi sankhya ka varg (square) usko khud se guna karne par milta hai: 7 ka varg 49."
   },
   {
    "type": "p",
    "text": "Ghan (cube) usko do baar khud se guna karne par: 3 ka ghan 27."
   },
   {
-   "type": "p",
-   "text": "Varg-mool (square root) nikaalne par wahi sankhya milti hai jiska varg diya ho. 144 ka varg-mool 12, kyunki 12 x 12 = 144."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ghan (cube) usko do baar khud se guna karne par: 3 ka ghan 27. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ (square root) nikaalne par wahi sankhya milti hai jiska varg diya ho.",
+     "a": "Varg-mool"
+    },
+    {
+     "q": "Sahi ya galat batao: Perfect square ke gun: unke ant me 0, 1, 4, 5, 6 ya 9 hota hai; negative sankhya ka varg-mool asli sankhya me nahi hota.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ghan (cube) usko do baar khud se guna karne par: 3 ka ghan 27.",
-    "144 ka varg-mool 12, kyunki 12 x 12 = 144."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Varg-mool (square root) nikaalne par wahi sankhya milti hai jiska varg diya ho. 144 ka varg-mool 12, kyunki 12 x 12 = 144."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Perfect square ke gun: unke ant me 0, 1, 4, 5, 6 ya 9 hota hai; negative sankhya ka varg-mool asli sankhya me nahi hota."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Ghan-mool (cube root) nikaalne par wahi sankhya milti hai jiska ghan diya ho. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"varg-mool (square root)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ghan-mool (cube root) nikaalne par wahi sankhya milti hai jiska ghan diya ho.",
-    "64 ka ghan-mool 4, kyunki 4 x 4 x 4 = 64.",
-    "\"varg-mool (square root)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -183,6 +173,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "17 ka varg batao.",
@@ -196,6 +187,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Varg-mool nikaalo: 1024 (abhajya gunankhandan se). Steps likho.",

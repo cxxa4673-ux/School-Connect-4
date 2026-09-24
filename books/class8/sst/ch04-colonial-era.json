@@ -15,24 +15,24 @@
    "text": "Vyapar se hukumat tak - kaise Bharat ghulaam bana!"
   },
   {
-   "type": "p",
-   "text": "17ve sadi me Angrej vyapari EIC (East India Company) ke roop me aaye - masale, kapda, chai ka vyapar."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Vyapar se hukumat tak - kaise Bharat ghulaam bana! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"EIC\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: 1757 ________ ki ladai me Siraj-ud-Daulah ki haar se Bengal par Company ka raj shuru.",
+     "a": "Palasi"
+    },
+    {
+     "q": "Sahi ya galat batao: Siksha aur railway ke kuch achhe parinaam bhi the, par uddeshya vyapar tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Vyapar se hukumat tak - kaise Bharat ghulaam bana!",
-    "17ve sadi me Angrej vyapari EIC (East India Company) ke roop me aaye - masale, kapda, chai ka vyapar.",
-    "\"EIC\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "17ve sadi me Angrej vyapari EIC (East India Company) ke roop me aaye - masale, kapda, chai ka vyapar."
   },
   {
    "type": "p",
@@ -45,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "1757 Palasi ki ladai me Siraj-ud-Daulah ki haar se Bengal par Company ka raj shuru. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: 1857 ka swatantrata sangram (sipahi vidroh) - Mangal Pandey (________, 1857), Rani Lakshmibai, Bahadur Shah Zafar.",
+     "a": "Barrackpore"
+    },
+    {
+     "q": "Sahi ya galat batao: 1876-78 ke akaal me kaee lakh log bhookhe mare - sarkar ki beparwahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "1757 Palasi ki ladai me Siraj-ud-Daulah ki haar se Bengal par Company ka raj shuru.",
-    "1857 ka swatantrata sangram (sipahi vidroh) - Mangal Pandey (Barrackpore, 1857), Rani Lakshmibai, Bahadur Shah Zafar."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Drain of wealth, lagaan, jansankhya ki fasal (corn laws), gharelu udyog ka vinash - Bharat ki gareebi ke karan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "1858 me Company ka raj khatam, British sarkar seedha shasak ban gayi; Queen Victoria ka... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"swatantrata sangram\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "1858 me Company ka raj khatam, British sarkar seedha shasak ban gayi; Queen Victoria ka shasan.",
-    "Drain of wealth, lagaan, jansankhya ki fasal (corn laws), gharelu udyog ka vinash - Bharat ki gareebi ke karan.",
-    "\"swatantrata sangram\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -187,6 +173,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Company ka raj kab khatam hua?",
@@ -200,6 +187,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "British raj ke 3 burayi aur 2 achhayi likho.",

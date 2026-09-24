@@ -19,22 +19,6 @@
    "text": "Purani cheezein fenkne ke bajaye naya banao."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.1",
-   "items": [
-    "Craft: Best out of Waste (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"best out of waste\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Craft: Best out of Waste (Drawing) - padho, samjho, karo.",
-    "Purani cheezein fenkne ke bajaye naya banao.",
-    "\"best out of waste\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Plastic bottle se flower pot."
   },
@@ -43,38 +27,12 @@
    "text": "Purane kaagaz se envelope aur bookmark."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.2",
-   "items": [
-    "Purane kaagaz se envelope aur bookmark. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Purane kaagaz se envelope aur bookmark."
-   ]
-  },
-  {
    "type": "p",
    "text": "Purane kapde se thaila (bag)."
   },
   {
    "type": "p",
    "text": "Ise \"best out of waste\" kehte hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.3",
-   "items": [
-    "Ise \"best out of waste\" kehte hain. - ise apne shabdon me samjhao.",
-    "\"reuse\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ise \"best out of waste\" kehte hain.",
-    "\"reuse\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Craft: Best out of Waste ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Craft: Best out of Waste par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

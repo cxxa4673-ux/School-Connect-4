@@ -19,22 +19,6 @@
    "text": "Gol cheezein luddhakti hain kyunki unka koi kona nahi hota. Jis cheez me kona hota hai, wo ruk jaati hai - jaise kitaab, box, carrom board."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
-   "items": [
-    "Gend gol hai, wo luddhakti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gol (round)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Gend gol hai, wo luddhakti hai.",
-    "Gol cheezein luddhakti hain kyunki unka koi kona nahi hota.",
-    "\"gol (round)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "objects",
    "shape": "ball",
    "count": 6,
@@ -50,18 +34,6 @@
     "Luddhakti hain: gend, sikka, thali, roti, orange, bangle.",
     "Nahi luddhakti: kitaab, pencil, box, brick, mobile.",
     "Kone wali cheezein rukti hain, gol cheezein chalti rehti hain."
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Luddhakti hain: gend, sikka, thali, roti, orange, bangle.."
-   ],
-   "answers": [
-    "Luddhakti hain: gend, sikka, thali, roti, orange, bangle."
    ]
   },
   {
@@ -105,20 +77,6 @@
    "items": [
     "Tumhare ghar me teen gol cheezein batao jo ludhakti hain.",
     "Ek cheez batao jo ludhakne ke baad ruk jaati hai - kyun?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "\"Bangle\" kya hota hai?",
-    "\"kona (corner)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "gol",
-    "\"kona (corner)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -177,6 +135,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Gol cheezein kyun luddhakti hain?",
@@ -190,6 +149,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Gend aur kitaab me farak likho.",
@@ -199,6 +159,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar ki 5 cheezein gino jo luddhak sakti hain.",

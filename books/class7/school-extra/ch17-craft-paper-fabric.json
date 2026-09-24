@@ -19,22 +19,6 @@
    "text": "Kaagaz mod kar (origami) aakaar banate hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
-   "items": [
-    "Craft: Paper and Fabric (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"origami\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Craft: Paper and Fabric (Art Education) - padho, samjho, karo.",
-    "Kaagaz mod kar (origami) aakaar banate hain.",
-    "\"origami\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Fabric painting kapde par design."
   },
@@ -43,42 +27,12 @@
    "text": "Tie and dye me baandh kar rang bharte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Fabric painting kapde par design. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Fabric painting kapde par design.",
-    "Tie and dye me baandh kar rang bharte hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Block printing me chhapa (block) se chhapai."
   },
   {
    "type": "p",
    "text": "Handmade craft ke liye sabra zaroori."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "Block printing me chhapa (block) se chhapai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"tie dye\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Block printing me chhapa (block) se chhapai.",
-    "Handmade craft ke liye sabra zaroori.",
-    "\"tie dye\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Craft: Paper and Fabric ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Craft: Paper and Fabric par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

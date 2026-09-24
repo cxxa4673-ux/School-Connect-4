@@ -15,46 +15,44 @@
    "text": "Bahut Hua (Kahani) - kahani | padho, samjho aur maza karo."
   },
   {
-   "type": "p",
-   "text": "\"Bahut hua\" - ab bas, ye kehna bhi zaroori."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bahut Hua (Kahani) - kahani | padho, samjho aur maza karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bahut\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Shor (noise) aur ________ ka mahatva.",
+     "a": "shanti"
+    },
+    {
+     "q": "Sahi ya galat batao: Sanyam (control) aur santulan (balance).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bahut Hua (Kahani) - kahani | padho, samjho aur maza karo.",
-    "\"Bahut hua\" - ab bas, ye kehna bhi zaroori.",
-    "\"bahut\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Bahut hua\" - ab bas, ye kehna bhi zaroori."
   },
   {
    "type": "p",
    "text": "Zyada (excess) kuch bhi achha nahi."
   },
   {
-   "type": "p",
-   "text": "Shor (noise) aur shanti ka mahatva."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Zyada (excess) kuch bhi achha nahi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Sahi ya galat batao: Zyada (excess) kuch bhi achha nahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Zyada (excess) kuch bhi achha nahi.",
-    "Shor (noise) aur shanti ka mahatva."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shor (noise) aur shanti ka mahatva."
   },
   {
    "type": "p",
@@ -63,20 +61,6 @@
   {
    "type": "p",
    "text": "Vishay: santulan aur samajh."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Sanyam (control) aur santulan (balance). - ise apne shabdon me samjhao.",
-    "\"shanti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sanyam (control) aur santulan (balance).",
-    "\"shanti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +141,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Shanti ka matlab likho.",
@@ -170,6 +155,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 3 line me likho.",
@@ -183,6 +169,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek din zyada TV/mobile nahi dekh kar likho kaisa laga.",

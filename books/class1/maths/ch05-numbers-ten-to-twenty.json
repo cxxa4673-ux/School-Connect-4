@@ -19,22 +19,6 @@
    "text": "10 ek \"dahai\" (tens) hai. 10 ke baad wale numbers me ek dahai aur kuch ikaiyan hoti hain. Jaise 13 = 10 + 3 (ek dahai, teen ikai)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
-   "items": [
-    "Dono haath ki ungliyan milakar das. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dahai (tens)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Dono haath ki ungliyan milakar das.",
-    "Uske baad ginti aage badhti hai - gyarah, barah, terah!",
-    "\"dahai (tens)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "objects",
    "shape": "star",
    "count": 10,
@@ -90,18 +74,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "\"13\" kya hota hai?"
-   ],
-   "answers": [
-    "1"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "12 me kitni dahaiyan aur kitni ikaiyan hain?",
@@ -114,20 +86,6 @@
    "kind": "activity",
    "title": "Bundle banao",
    "text": "10 pencil ya 10 bindi ka ek jhund banao, phir 5 aur alag rakho. Bolo: 10 + 5 = 15."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
-   "items": [
-    "10 pencil ya 10 bindi ka ek jhund banao, phir 5 aur alag rakho. - ise apne shabdon me samjhao.",
-    "\"gyarah se bees tak\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "10 pencil ya 10 bindi ka ek jhund banao, phir 5 aur alag rakho.",
-    "\"gyarah se bees tak\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",

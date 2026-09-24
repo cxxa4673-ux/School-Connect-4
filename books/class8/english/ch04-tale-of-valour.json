@@ -15,22 +15,24 @@
    "text": "Unit 2 - Values and Dispositions"
   },
   {
-   "type": "p",
-   "text": "1947 me Jammu-Kashmir ki badlabh (thandi) pathar (pahadiyon) par history ki sabse badi veerta ki kahani likhi gayi."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 2 - Values and Dispositions 1947 me Jammu-Kashmir ki badlabh (thandi) pathar... - ise apne shabdon me samjhao.",
-    "\"valour\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: 1947 me ________ ki badlabh (thandi) pathar (pahadiyon) par history ki sabse badi veerta ki kahani likhi gayi.",
+     "a": "Jammu-Kashmir"
+    },
+    {
+     "q": "Sahi ya galat batao: Unki veerta ka sabak - desh prem sirf bhashan nahi, kartavya ka poora karna hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 2 - Values and Dispositions 1947 me Jammu-Kashmir ki badlabh (thandi) pathar (pahadiyon) par history ki sabse badi veerta ki kahani likhi gayi.",
-    "\"valour\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "1947 me Jammu-Kashmir ki badlabh (thandi) pathar (pahadiyon) par history ki sabse badi veerta ki kahani likhi gayi."
   },
   {
    "type": "p",
@@ -43,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Major Somnath Sharma, Indian Army ke 4th Kumaon Regiment me the - haath tootne ke baad... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Major Somnath Sharma, Indian Army ke 4th Kumaon ________ me the - haath tootne ke baad bhi duty me wapas aa gaye the.",
+     "a": "Regiment"
+    },
+    {
+     "q": "Sahi ya galat batao: Major Somnath Sharma ki shaheedi me desh ko pehla Param Vir Chakra mila (maranottar).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Major Somnath Sharma, Indian Army ke 4th Kumaon Regiment me the - haath tootne ke baad bhi duty me wapas aa gaye the.",
-    "3 November 1947, Badgam me unki company (troop) ko phansaya gaya."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,20 +65,6 @@
   {
    "type": "p",
    "text": "Unhone goli chalate rehna aur apne sipahion ko himmat di; sirf apne saathiyon ke liye zameen bachayi."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Martyr se pehle unhone field me wireless par kaha - \"Mera haath toota hai, par main... - ise apne shabdon me samjhao.",
-    "\"Param Vir Chakra\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Martyr se pehle unhone field me wireless par kaha - \"Mera haath toota hai, par main pichhe nahi hatunga.\" Unhone goli chalate rehna aur apne sipahion ko himmat di; sirf apne saathiyon ke liye zameen...",
-    "\"Param Vir Chakra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -177,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Valour\" ka matlab likho.",
@@ -190,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Veerta ke 4 gun likho jo Major Sahab me the.",

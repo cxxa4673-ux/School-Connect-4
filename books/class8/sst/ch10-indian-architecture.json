@@ -15,24 +15,28 @@
    "text": "Pathar me likhi kahani - mandir se mahal tak!"
   },
   {
-   "type": "p",
-   "text": "Bharatiya architecture me sthapatya (architecture) ka itihaas chhupa hai - prachin, madhyakaalin aur aadhunik daur."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Pathar me likhi kahani - mandir se mahal tak! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sthapatya\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Bharatiya architecture me ________ (architecture) ka itihaas chhupa hai - prachin, madhyakaalin aur aadhunik daur.",
+     "a": "sthapatya"
+    },
+    {
+     "q": "Table dekhkar batao: Nagara ka khaas chinh kya hai?",
+     "a": "shikhra, mandap"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat ke 43 UNESCO World Heritage sites (jaise Taj, Konark, Hampi) - inki raksha hamari zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Pathar me likhi kahani - mandir se mahal tak!",
-    "Bharatiya architecture me sthapatya (architecture) ka itihaas chhupa hai - prachin, madhyakaalin aur aadhunik daur.",
-    "\"sthapatya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharatiya architecture me sthapatya (architecture) ka itihaas chhupa hai - prachin, madhyakaalin aur aadhunik daur."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Prachin: Mohenjodaro ke snanagar aur kaun, Sanchi ka stup, Mahabalipuram ke rath mandir,... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Prachin: Mohenjodaro ke snanagar aur kaun, Sanchi ka stup, Mahabalipuram ke rath mandir, ________ ki gufaayein.",
+     "a": "Ellora-Ajanta"
+    },
+    {
+     "q": "Sahi ya galat batao: Architecture sirf imarat nahi - samay, mausam, dharm, samaj aur takneek ki kahani.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Prachin: Mohenjodaro ke snanagar aur kaun, Sanchi ka stup, Mahabalipuram ke rath mandir, Ellora-Ajanta ki gufaayein.",
-    "Mandir shaili: nagara (uttar - shikhra upar), dravida (dakshin - gopuram), aur vesara (donon ka mishran)."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Aadhunik: Lutyens ka New Delhi, Parliament House, aur aaj ke \"green buildings\"."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 10.3",
-   "items": [
-    "Madhyakaalin: Qutab Minar (indo-islamic), Taj Mahal (safed sangmarmar, Mughal), Fatehpur... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"dravida\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Madhyakaalin: Qutab Minar (indo-islamic), Taj Mahal (safed sangmarmar, Mughal), Fatehpur Sikri, Charminar.",
-    "Aadhunik: Lutyens ka New Delhi, Parliament House, aur aaj ke \"green buildings\".",
-    "\"dravida\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -188,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Gopuram kya hai?",
@@ -201,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne sheher ki ek purani imarat ke bare me 5 line likho.",

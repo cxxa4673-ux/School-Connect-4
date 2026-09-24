@@ -15,24 +15,28 @@
    "text": "Muft Hi Muft (Gujarati Lokkatha) - lokkatha | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Gujarati lokkatha - \"muft hi muft\" (muft me hi muft)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Muft Hi Muft (Gujarati Lokkatha) - lokkatha | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"muft\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Gujarati lokkatha - \"________ hi muft\" (muft me hi muft).",
+     "a": "muft"
+    },
+    {
+     "q": "seekh kya hai? Apne shabdon me likho.",
+     "a": "Lok-kathayein (folk tales) me seekh chhupi hoti hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka sandesh: lalach nahi, samajhdari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Muft Hi Muft (Gujarati Lokkatha) - lokkatha | bhav-arth, shabd aur abhyas.",
-    "Gujarati lokkatha - \"muft hi muft\" (muft me hi muft).",
-    "\"muft\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gujarati lokkatha - \"muft hi muft\" (muft me hi muft)."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Lalach (greed) me aadmi sab kuch kho deta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ (greed) me aadmi sab kuch kho deta hai.",
+     "a": "Lalach"
+    },
+    {
+     "q": "Sahi ya galat batao: Hasya (humour) ke saath naitik (moral) shiksha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Lalach (greed) me aadmi sab kuch kho deta hai.",
-    "Muft ki cheez ka mol (value) nahi samajhta log."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Lok-kathayein (folk tales) me seekh chhupi hoti hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Sanyam (control) aur santosh ka paath. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"santosh\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sanyam (control) aur santosh ka paath.",
-    "Lok-kathayein (folk tales) me seekh chhupi hoti hai.",
-    "\"santosh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -178,6 +168,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Lok-katha kya hoti hai?",
@@ -191,6 +182,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -204,6 +196,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek lok-katha likho jo tumne dadi-nani se suni.",

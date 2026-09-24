@@ -15,24 +15,37 @@
    "text": "Work, Energy and Power - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta. Kaam scalar hai."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Work, Energy and Power - concept + numerical, board pattern me. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"work, energy and power\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kaam ke prakar: ________ (curve me aage badhna), rinatmak (gharshap ka kaam), aur zero (theta = 90° ya visthapan 0).",
+     "a": "dhanatmak"
+    },
+    {
+     "q": "Table dekhkar batao: Kaam ka sutra kya hai?",
+     "a": "F s cos theta"
+    },
+    {
+     "q": "Sahi ya galat batao: Practical: bijli ka bill kWh me - 1 kWh = 3.6 x 10^6 J.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Work, Energy and Power - concept + numerical, board pattern me.",
-    "Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta.",
-    "\"work, energy and power\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +54,6 @@
   {
    "type": "p",
    "text": "Gati urja (kinetic energy) KE = (1/2)mv^2; sthitij urja (potential energy) PE = mgh."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.2",
-   "items": [
-    "Kaam ke prakar: dhanatmak (curve me aage badhna), rinatmak (gharshap ka kaam), aur zero... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Kaam ke prakar: dhanatmak (curve me aage badhna), rinatmak (gharshap ka kaam), aur zero (theta = 90° ya visthapan 0).",
-    "Gati urja (kinetic energy) KE = (1/2)mv^2; sthitij urja (potential energy) PE = mgh."
-   ]
   },
   {
    "type": "p",
@@ -67,18 +66,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 5.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Kaam-urja pramey (work-energy theorem): kul kaam = gati urja me badlav (KE final - KE... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"work, energy and power\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Gati urja (kinetic energy) KE = (1/2)mv^2; sthitij urja (________ energy) PE = mgh.",
+     "a": "potential"
+    },
+    {
+     "q": "Sahi ya galat batao: Elastic takraav me samveg sanrakshan aur gati urja sanrakshan - dono lagao.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Kaam-urja pramey (work-energy theorem): kul kaam = gati urja me badlav (KE final - KE initial).",
-    "Urja sanrakshan: urja na banti hai na nasht hoti hai, keval roop badalti hai - swatantra patan me PE se KE.",
-    "\"work, energy and power\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -158,30 +157,84 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: kaam-urja pramey aur elastic-inelastic takraav me kaam ki jaanch - numerical me pakke."
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Karya aur uski paribhasha",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "W = F s cos theta; bal aur displacement ke beech 90 ho to karya shunya; 180 ho to karya rinatmak.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kinetic energy aur work-energy pramey",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "KE = (1/2)mv^2; karya-energy pramey: kul karya = KE me parivartan - gharshann wale prashn me sabse zyada use hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Potential energy",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Gurutvakarshan PE = mgh; spring ki PE = (1/2)kx^2 (k = spring constant).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sanyantrik bal aur urja sanrakshan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sirf sanyantrik bal kaam karein to kul mechaniki urja (KE + PE) samaan rehti hai - isse pendulam, roller-coaster, spring ke prashn hote hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Asanyantrik bal aur urja ka nash",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Gharshann asanyantrik bal hai - urja nashit hoti lagti hai, par in reality ushma me badal jaati hai (urja sanrakshan phir bhi chalta hai).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Collision",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pratyast (elastic): momentum aur KE dono sanrakshit; apratyast: sirf momentum. e = (v2 - v1)/(u1 - u2) = punarsthapan gunak.",
+   "tag": "vistaar"
   },
   {
    "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: work, energy and power.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
-    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
-   ]
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Karya aur uski paribhasha, Kinetic energy aur work-energy pramey, Potential energy, Sanyantrik bal aur urja sanrakshan, Asanyantrik bal aur urja ka nash, Collision - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Kaam ka sutra?",
@@ -190,8 +243,7 @@
         "F s",
         "F/t"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "KE ka sutra?",
@@ -200,8 +252,7 @@
         "mgh",
         "Fv"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "1 HP = ?",
@@ -210,8 +261,7 @@
         "1000 W",
         "500 W"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Spring ki PE?",
@@ -220,8 +270,7 @@
         "k x",
         "1/2 m v^2"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Elastic takraav me sthir?",
@@ -230,215 +279,131 @@
         "sirf KE",
         "sirf momentum"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Work, Energy and Power - concept + numerical, board pattern me\nKathan II: Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): W = F s cos theta; bal aur displacement ke beech 90 ho to karya shunya; 180 ho to karya rinatmak.\nKaaran (R): KE = (1/2)mv^2; karya-energy pramey: kul karya = KE me parivartan - gharshann wale prashn me sabse zyada use hota hai.",
+       "a": "a - Paath kehta hai: KE = (1/2)mv^2; karya-energy pramey: kul karya = KE me parivartan - gharshann wale prashn me sabse zyada use hota hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta.\nKaaran (R): Pratyast (elastic): momentum aur KE dono sanrakshit; apratyast: sirf momentum.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kaam ke prakar: dhanatmak (curve me aage badhna), rinatmak (gharshap ka kaam), aur zero (theta = 90° ya visthapan 0).\nKaaran (R): Gati urja (kinetic energy) KE = (1/2)mv^2; sthitij urja (potential energy) PE = mgh.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Zero kaam ka udaharan do.",
-       "a": "Cheez ko utha kar chalna - bal upar, visthapan aage.",
-       "marks": 2
+       "a": "Cheez ko utha kar chalna - bal upar, visthapan aage."
       },
       {
        "q": "Work-energy theorem likho.",
-       "a": "W = KE(final) - KE(initial).",
-       "marks": 2
+       "a": "W = KE(final) - KE(initial)."
       },
       {
        "q": "kWh kis rashi ka unit?",
-       "a": "Urja ka.",
-       "marks": 2
+       "a": "Urja ka."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Kaam\" aur \"Gati urja\" me do farak likho.",
-       "a": "Kaam - F s cos theta; Gati urja - (1/2) m v^2",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Work, Energy and Power - concept + numerical, board pattern me",
-       "a": "Work, Energy and Power - concept + numerical, board pattern me",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta",
-       "a": "Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Kaam ke prakar: dhanatmak (curve me aage badhna), rinatmak (gharshap...",
-       "a": "Kaam ke prakar: dhanatmak (curve me aage badhna), rinatmak (gharshap ka kaam), aur zero (theta = 90° ya visthapan 0)",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Case-based prashn (4 mark)",
-     "items": [
-      {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Work, Energy and Power - concept + numerical, board pattern me Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta. Kaam ke prakar: dhanatmak (curve me aage badhna), rinatmak (gharshap ka kaam), aur zero (theta = 90° ya visthapan 0)",
-       "sub": [
-        {
-         "q": "Passage ke anusaar work, energy and power ke baare me likha hai - do line me batao.",
-         "a": "Work, Energy and Power - concept + numerical, board pattern me",
-         "marks": 1
-        },
-        {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta",
-         "marks": 1
-        },
-        {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Kaam ke prakar: dhanatmak (curve me aage badhna), rinatmak (gharshap ka kaam), aur zero (theta = 90° ya visthapan 0)",
-         "marks": 2
-        }
-       ],
-       "marks": 4,
-       "kind": "case"
-      }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
-    },
-    {
-     "name": "E. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "2 kg ki vastu 3 m uchi se girti hai - niche pahunchne par gati urja nikaalo (g = 10).",
-       "a": "KE = mgh = 2 x 10 x 3 = 60 J.",
-       "marks": 5
+       "a": "KE = mgh = 2 x 10 x 3 = 60 J."
       },
       {
        "q": "500 W ka heater 2 ghante chalta hai - kitni urja kharch hui (kWh)?",
-       "a": "0.5 kW x 2 h = 1 kWh.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "0.5 kW x 2 h = 1 kWh."
+      },
+      {
+       "q": "Kaam-urja pramey se samjhao ki 10 m/s ki gati rukne me kitna kaam chahiye (m = 2 kg).",
+       "a": "W = 0 - 1/2 x 2 x 100 = -100 J."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Work, Energy and Power",
+       "passage": "Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta. Kaam ke prakar: dhanatmak (curve me aage badhna), rinatmak (gharshap ka kaam), aur zero (theta = 90° ya visthapan 0).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Elastic takraav me samveg sanrakshan aur gati urja sanrakshan - dono lagao.",
+         "a": "Elastic takraav me samveg sanrakshan aur gati urja sanrakshan - dono lagao."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Kaam ke liye kya diya gaya hai?",
+         "a": "F s cos theta"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bijli bachane ke 3 tarike likho - physics ke hisaab se.",
+       "a": "Shakti kam wale yantra, samay kam, LED."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: kaam-urja pramey aur elastic-inelastic takraav me kaam ki jaanch - numerical me pakke."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Kaam ka sutra?",
-    "options": [
-     "F s cos theta",
-     "F s",
-     "F/t"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "KE ka sutra?",
-    "options": [
-     "1/2 m v^2",
-     "mgh",
-     "Fv"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "1 HP = ?",
-    "options": [
-     "746 W",
-     "1000 W",
-     "500 W"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Spring ki PE?",
-    "options": [
-     "1/2 k x^2",
-     "k x",
-     "1/2 m v^2"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Elastic takraav me sthir?",
-    "options": [
-     "KE aur momentum",
-     "sirf KE",
-     "sirf momentum"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Zero kaam ka udaharan do.",
-    "a": "Cheez ko utha kar chalna - bal upar, visthapan aage."
-   },
-   {
-    "q": "Work-energy theorem likho.",
-    "a": "W = KE(final) - KE(initial)."
-   },
-   {
-    "q": "kWh kis rashi ka unit?",
-    "a": "Urja ka."
-   }
-  ],
-  "long": [
-   {
-    "q": "2 kg ki vastu 3 m uchi se girti hai - niche pahunchne par gati urja nikaalo (g = 10).",
-    "a": "KE = mgh = 2 x 10 x 3 = 60 J."
-   },
-   {
-    "q": "500 W ka heater 2 ghante chalta hai - kitni urja kharch hui (kWh)?",
-    "a": "0.5 kW x 2 h = 1 kWh."
-   },
-   {
-    "q": "Kaam-urja pramey se samjhao ki 10 m/s ki gati rukne me kitna kaam chahiye (m = 2 kg).",
-    "a": "W = 0 - 1/2 x 2 x 100 = -100 J."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Bijli bachane ke 3 tarike likho - physics ke hisaab se.",
-    "a": "Shakti kam wale yantra, samay kam, LED."
-   }
-  ]
- }
+ ]
 }

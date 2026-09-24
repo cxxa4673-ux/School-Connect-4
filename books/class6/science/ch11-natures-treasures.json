@@ -21,18 +21,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Jungle, paani, khanij - prakriti ka khazana! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"khanij\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Prakriti se humein milta hai: hawa, paani, mitti, ________, jungle aur oorja.",
+     "a": "khanij"
+    },
+    {
+     "q": "Table dekhkar batao: Koyal ka prakaar kya hai?",
+     "a": "anavikarniya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me koyal, loha aur abhrak bahut milta hai - isliye yeh hamare liye keemti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Jungle, paani, khanij - prakriti ka khazana!",
-    "Prakriti se humein milta hai: hawa, paani, mitti, khanij, jungle aur oorja.",
-    "\"khanij\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,42 +47,28 @@
    "text": "Khanij (minerals): loha, taamba, koyal, abhrak - zameen ke andar milte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Jungle hamein lakdi, phal, dawa, oxygen aur jeevon ka ghar dete hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Jungle hamein lakdi, phal, dawa, oxygen aur jeevon ka ghar dete hain.",
-    "Khanij (minerals): loha, taamba, koyal, abhrak - zameen ke andar milte hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Nadiyaan, jhilein aur bhoomigat jal (ground water) - paani ke srot."
   },
   {
-   "type": "p",
-   "text": "Ye srot anant nahi hain - kuch khatam ho jaate hain (koyal, petroleum)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Nadiyaan, jhilein aur bhoomigat jal (ground water) - paani ke srot. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"jal sanchay\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ hamein lakdi, phal, dawa, oxygen aur jeevon ka ghar dete hain.",
+     "a": "Jungle"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachat ke tarike: 3R, jal sanchay, bijli bachat, ped lagana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Nadiyaan, jhilein aur bhoomigat jal (ground water) - paani ke srot.",
-    "Ye srot anant nahi hain - kuch khatam ho jaate hain (koyal, petroleum).",
-    "\"jal sanchay\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ye srot anant nahi hain - kuch khatam ho jaate hain (koyal, petroleum)."
   },
   {
    "type": "p",
@@ -191,6 +181,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Jungle se humein 3 cheezein milti hain.",
@@ -204,6 +195,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Prakriti ke srot bachao\" - 6 line likho, 4 tarike batao.",

@@ -15,24 +15,24 @@
    "text": "Papa Jab Bachche The (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Kavita me bachche apne papa ke bachpan ke bare me sochte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Papa Jab Bachche The (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bachpan\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Kavita me bachche apne papa ke ________ ke bare me sochte hain.",
+     "a": "bachpan"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me hasya (humour) aur pyaar ka mel.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Papa Jab Bachche The (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
-    "Kavita me bachche apne papa ke bachpan ke bare me sochte hain.",
-    "\"bachpan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavita me bachche apne papa ke bachpan ke bare me sochte hain."
   },
   {
    "type": "p",
@@ -45,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Papa bhi bachche the - khelte, daudte, girte the. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Papa bhi ________ the - khelte, daudte, girte the.",
+     "a": "bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachchon ki jijnyasa (curiosity) - poochhna achhi baat hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Papa bhi bachche the - khelte, daudte, girte the.",
-    "Bachpan aur badhapan (adulthood) me farak."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Samay badalta hai, par pyaar wahi rehta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Papa aaj sakht lagte hain par unka bachpan bhi masoom tha. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"papa\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Papa aaj sakht lagte hain par unka bachpan bhi masoom tha.",
-    "Samay badalta hai, par pyaar wahi rehta hai.",
-    "\"papa\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -178,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bachpan ka matlab likho.",
@@ -191,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 5 line me likho.",
@@ -204,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar walon se ek purani mazedaar baat poochho aur likho.",

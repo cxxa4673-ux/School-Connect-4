@@ -19,22 +19,6 @@
    "text": "Hamare sharir ke bahut se ang (parts) hote hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.1",
-   "items": [
-    "My Body Parts (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"aankh\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "My Body Parts (GK) - padho, samjho, karo.",
-    "Hamare sharir ke bahut se ang (parts) hote hain.",
-    "\"aankh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Aankh se dekhte, kaan se sunte, naak se sunghte hain."
   },
@@ -43,42 +27,12 @@
    "text": "Haath se pakadte, pair se chalte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.2",
-   "items": [
-    "Aankh se dekhte, kaan se sunte, naak se sunghte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Aankh se dekhte, kaan se sunte, naak se sunghte hain.",
-    "Haath se pakadte, pair se chalte hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Muh se khate, daant se chabate hain."
   },
   {
    "type": "p",
    "text": "Sharir ki safai (cleanliness) roz karni chahiye."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 1.3",
-   "items": [
-    "Muh se khate, daant se chabate hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"naak\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Muh se khate, daant se chabate hain.",
-    "Sharir ki safai (cleanliness) roz karni chahiye.",
-    "\"naak\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -164,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "My Body Parts ke bare me ek line likho.",
@@ -177,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "My Body Parts par 5 line likho - kya, kaise aur kyun.",
@@ -190,6 +146,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

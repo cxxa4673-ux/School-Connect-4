@@ -15,46 +15,48 @@
    "text": "Vyakaran: Sandhi, Samas aur Muhavare - vyakaran | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Sandhi - do shabd milkar ek (vidya + alay = vidyalay)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Vyakaran: Sandhi, Samas aur Muhavare - vyakaran | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sandhi\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Muhavare - ________ arth (aankh ka tara).",
+     "a": "lakshanik"
+    },
+    {
+     "q": "Table dekhkar batao: Sandhi ka udaharan kya hai?",
+     "a": "surya + uday = suryoday"
+    },
+    {
+     "q": "Sahi ya galat batao: Lokoktiyan - kahavat (ek aur ek gyarah).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Vyakaran: Sandhi, Samas aur Muhavare - vyakaran | bhav-arth, shabd aur abhyas.",
-    "Vyakaran: Sandhi, Samas aur Muhavare - vyakaran | bhav-arth, shabd aur abhyas.",
-    "\"sandhi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sandhi - do shabd milkar ek (vidya + alay = vidyalay)."
   },
   {
    "type": "p",
    "text": "Samas - do shabd se naya shabd (raja-putra)."
   },
   {
-   "type": "p",
-   "text": "Muhavare - lakshanik arth (aankh ka tara)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Samas - do shabd se naya shabd (raja-putra). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Sahi ya galat batao: Samas - do shabd se naya shabd (raja-putra).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Samas - do shabd se naya shabd (raja-putra).",
-    "Muhavare - lakshanik arth (aankh ka tara)."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Muhavare - lakshanik arth (aankh ka tara)."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Vilom aur paryayvachi shabd."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Lokoktiyan - kahavat (ek aur ek gyarah). - ise apne shabdon me samjhao.",
-    "\"muhavara\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Lokoktiyan - kahavat (ek aur ek gyarah).",
-    "\"muhavara\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -162,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Paryayvachi ka matlab likho.",
@@ -175,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "10 muhavare likho aur arth likho.",
@@ -188,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek lokokti likho jo tumhe pasand hai.",

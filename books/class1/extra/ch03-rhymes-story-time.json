@@ -19,20 +19,6 @@
    "text": "Rhyme 1: Chanda Mama"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Chhoti-chhoti rhymes aur ek pyari kahani - gaao, suno aur bolo! - ise apne shabdon me samjhao.",
-    "\"rhyme\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chhoti-chhoti rhymes aur ek pyari kahani - gaao, suno aur bolo!",
-    "\"rhyme\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Chanda mama door ke,"
   },
@@ -41,38 +27,12 @@
    "text": "puye pakayenge."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Chanda mama door ke, puye pakayenge. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Chanda mama door ke, puye pakayenge."
-   ]
-  },
-  {
    "type": "p",
    "text": "Aap khayenge, thali me,"
   },
   {
    "type": "p",
    "text": "hum ko bhi khilayenge."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Aap khayenge, thali me, hum ko bhi khilayenge. - ise apne shabdon me samjhao.",
-    "\"chidiya (bird)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Aap khayenge, thali me, hum ko bhi khilayenge.",
-    "\"chidiya (bird)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "h2",
@@ -206,6 +166,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Rhyme gane me kya-kya lagta hai?",
@@ -219,6 +180,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni ek chhoti rhyme ya 3 line ki kahani banao.",

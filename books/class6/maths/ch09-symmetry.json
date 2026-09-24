@@ -19,42 +19,12 @@
    "text": "Jab koi aakar beech se baantne par dono taraf ek jaisa dikhe, to usme rekhik symmetry hoti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "Aina, patte aur titli - symmetry ka jaadu! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"symmetry\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Aina, patte aur titli - symmetry ka jaadu!",
-    "Jab koi aakar beech se baantne par dono taraf ek jaisa dikhe, to usme rekhik symmetry hoti hai.",
-    "\"symmetry\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Symmetry ki lakeer (axis) wo lakeer hoti hai jis par aakar ko modne par dono hisse ek jaise ho jaate hain."
   },
   {
    "type": "p",
    "text": "Kuch aakar me ek se zyada symmetry lakeerein hoti hain - jaise circle me ank! (infinite) aur square me 4."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Symmetry ki lakeer (axis) wo lakeer hoti hai jis par aakar ko modne par dono hisse ek... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Symmetry ki lakeer (axis) wo lakeer hoti hai jis par aakar ko modne par dono hisse ek jaise ho jaate hain.",
-    "Kuch aakar me ek se zyada symmetry lakeerein hoti hain - jaise circle me ank!"
-   ]
   },
   {
    "type": "p",
@@ -91,22 +61,6 @@
    "widths": [
     200,
     283
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Ghumane par bhi symmetry dikh sakti hai - jaise fan ki pankh (rotational symmetry). - ise apne shabdon me samjhao.",
-    "\"Samabahu triangle\" kya hota hai?",
-    "\"aakar (shape)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Ghumane par bhi symmetry dikh sakti hai - jaise fan ki pankh (rotational symmetry).",
-    "3",
-    "\"aakar (shape)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -173,6 +127,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do akshar likho jo symmetric hain.",
@@ -186,6 +141,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kagaz par ek aakar banao jisme 2 symmetry lakeerein hon, aur dono lakeerein dikhao.",

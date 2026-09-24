@@ -19,22 +19,6 @@
    "text": "Hafte me 7 din hote hain. Mahine me 28, 30 ya 31 din. Saal me 12 mahine aur 365 din hote hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "Par hafte ke saare din zaroori hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"din (day)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Par hafte ke saare din zaroori hain.",
-    "Saal me 12 mahine aur 365 din hote hain.",
-    "\"din (day)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Hafte ke din",
@@ -66,18 +50,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "\"Guruvar, Shukravar\" kya hota hai?"
-   ],
-   "answers": [
-    "May, June, July, August"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Tumhara favourite din kaun sa hai? Kyun?",
@@ -90,22 +62,6 @@
    "kind": "activity",
    "title": "Mera calendar",
    "text": "Kagaz par ek hafte ka calendar banao. Roz ka kaam likho: school, khel, padhai, chhutti. Poora hafta dekho aur batao sabse busy din kaun sa hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Kagaz par ek hafte ka calendar banao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mahina (month)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kagaz par ek hafte ka calendar banao.",
-    "Roz ka kaam likho: school, khel, padhai, chhutti.",
-    "\"mahina (month)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ravivar ke baad kaun sa din aata hai?",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek hafte ke saare din likho.",
@@ -179,6 +137,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apni summer holidays kitne din ki hoti hain? Andaaza lagao.",

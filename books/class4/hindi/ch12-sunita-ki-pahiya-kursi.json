@@ -15,24 +15,28 @@
    "text": "Sunita ki Pahiya Kursi (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Sunita ek divyang (differently-abled) bachchi - pahiya kursi (wheelchair) par."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sunita ki Pahiya Kursi (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sunita\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Samanta (equality) aur ________ (sensitivity) ki seekh.",
+     "a": "samvedansheelta"
+    },
+    {
+     "q": "pahiya kursi kya hai? Apne shabdon me likho.",
+     "a": "Sunita ek divyang (differently-abled) bachchi - pahiya kursi (wheelchair) par."
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka sandesh: sabke liye saman avsar (equal opportunity).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sunita ki Pahiya Kursi (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
-    "Sunita ek divyang (differently-abled) bachchi - pahiya kursi (wheelchair) par.",
-    "\"sunita\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sunita ek divyang (differently-abled) bachchi - pahiya kursi (wheelchair) par."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Uska hosla (courage) aur padhai me aage badhna. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ se badi se badi raah tay hoti hai.",
+     "a": "Himmat"
+    },
+    {
+     "q": "Sahi ya galat batao: Imaraan (building) me ramp aur elevator ki zaroorat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Uska hosla (courage) aur padhai me aage badhna.",
-    "School me uske saathi ka vyavhaar."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Imaraan (building) me ramp aur elevator ki zaroorat."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 12.3",
-   "items": [
-    "Samanta (equality) aur samvedansheelta (sensitivity) ki seekh. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"hosla\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Samanta (equality) aur samvedansheelta (sensitivity) ki seekh.",
-    "Imaraan (building) me ramp aur elevator ki zaroorat.",
-    "\"hosla\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -178,6 +168,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Samvedansheelta ka matlab likho.",
@@ -191,6 +182,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Sunita ki himmat par 5 line likho.",
@@ -204,6 +196,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek divyang mitra ki madad karne ka plan likho.",

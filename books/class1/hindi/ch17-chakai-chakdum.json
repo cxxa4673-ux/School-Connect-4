@@ -19,28 +19,6 @@
    "text": "Chakai (waterhen) pakshi ka khel - chakdum."
   },
   {
-   "type": "image",
-   "path": "books/assets/illus/an-crow.jpg",
-   "caption": "Pyaasa kauwa aur ghat - samajhdari se kaam ban gaya.",
-   "frac": 0.86
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
-   "items": [
-    "Chakai ke Chakdum (Kavita) - kavita | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chakai\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chakai ke Chakdum (Kavita) - kavita | padho, samjho aur khush ho jao.",
-    "Chakai (waterhen) pakshi ka khel - chakdum.",
-    "\"chakai\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Pakshi paani me tairta hai."
   },
@@ -55,6 +33,12 @@
   {
    "type": "p",
    "text": "Vishay: pakshi aur prakriti."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-crow.jpg",
+   "caption": "Pyaasa kauwa aur ghat - samajhdari se kaam ban gaya.",
+   "frac": 0.86
   },
   {
    "type": "table",
@@ -83,18 +67,6 @@
   },
   {
    "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "\"Pakshi\" kya hota hai?"
-   ],
-   "answers": [
-    "bird"
-   ]
-  },
-  {
-   "type": "qbox",
    "title": "Socho aur batao",
    "items": [
     "Chakai kahan rehti hai?",
@@ -106,20 +78,6 @@
    "kind": "activity",
    "title": "Bird watch",
    "text": "5 pakshi dekho aur unke rang likho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "5 pakshi dekho aur unke rang likho. - ise apne shabdon me samjhao.",
-    "\"paani\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "5 pakshi dekho aur unke rang likho.",
-    "\"paani\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "keywords",
@@ -161,6 +119,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -174,6 +133,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -187,6 +147,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

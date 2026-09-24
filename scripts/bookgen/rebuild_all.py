@@ -43,8 +43,19 @@ def main(only=None):
         print('  FAIL', n, '->', e)
 
     # the generators rewrite the chapter JSON, so post-processing runs after them
-    steps = [('board_practice.py', ['--apply']), ('sample_paper.py', ['--apply']),
-             ('intext_insert.py', ['--apply']), ('illus_insert.py', ['--apply'])]
+    # order matters: hand-authored board blocks, then questions, then the
+    # board pattern for 9-12, the end-of-book exam pack, textbook depth,
+    # illustrations.  sample_paper.py only fills the books board_pack.py
+    # leaves out (GK / computer), so the two never overlap.
+    steps = [('board_extra.py', ['--apply']),
+             ('intext_insert.py', ['--apply']),
+             ('explain_expand.py', ['--apply']),
+             ('board_enrich.py', ['--apply']),
+             ('mapwork_add.py', ['--apply']),      # naksha (map) prashn for SST
+             ('board_pack.py', ['--apply']),
+             ('deepen.py', ['--apply']),
+             ('illus_insert.py', ['--apply']),
+             ('sample_paper.py', ['--apply'])]
     for script, args in steps:
         r = subprocess.run([sys.executable, os.path.join(HERE, script)] + args,
                            cwd=ROOT, capture_output=True, text=True)

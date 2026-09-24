@@ -15,46 +15,48 @@
    "text": "Shehar ki subah - kitne log, sab apne kaam par!"
   },
   {
-   "type": "p",
-   "text": "Sing a song of people, walking fast or slow,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Shehar ki subah - kitne log, sab apne kaam par! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"people\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Sing a song of ________, walking fast or slow,",
+     "a": "people"
+    },
+    {
+     "q": "Sahi ya galat batao: each one has a story behind those busy eyes.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Shehar ki subah - kitne log, sab apne kaam par!",
-    "Sing a song of people, walking fast or slow,",
-    "\"people\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sing a song of people, walking fast or slow,"
   },
   {
    "type": "p",
    "text": "people who ride in buses, people down below."
   },
   {
-   "type": "p",
-   "text": "People in the subway, people in the air,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "people who ride in buses, people down below. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ who ride in buses, people down below.",
+     "a": "people"
+    },
+    {
+     "q": "Sahi ya galat batao: Sing a song of people, every shape and size -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "people who ride in buses, people down below.",
-    "People in the subway, people in the air,"
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "People in the subway, people in the air,"
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Sing a song of people, every shape and size -"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
-   "items": [
-    "people on a bicycle, people everywhere. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"busy\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "people on a bicycle, people everywhere.",
-    "Sing a song of people, every shape and size -",
-    "\"busy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -157,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Where do people travel according to the poem?",
@@ -170,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines about a person in your area whose work you like.",

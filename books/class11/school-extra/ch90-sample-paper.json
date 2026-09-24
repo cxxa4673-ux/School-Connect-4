@@ -13,7 +13,7 @@
  "blocks": [
   {
    "type": "lead",
-   "text": "Poori book par aadharit ek sample paper - board jaisa hi pattern, time 3 ghante, marks 80. Pehle bina dekhe likho, phir answer key se jaanch karo."
+   "text": "Poori book par aadharit ek abhyas test - jitne prashn is book me hain, unhi par, time 3 ghante, marks 65. Pehle bina dekhe likho, phir answer key se jaanch karo."
   },
   {
    "type": "box",
@@ -84,6 +84,45 @@
        "marks": 1
       },
       {
+       "q": "Abhikathan (A): Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan.\nKaaran (R): Exam me entry likhna aur balance milana - sabse zyada marks.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai.\nKaaran (R): Class 11 me important: journal, ledger, trial balance, banks, aur rectification.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Basic shabdaavali: capital, drawings, assets, liabilities, revenue, expense.\nKaaran (R): Lekha vidhi (double entry): har vyavhar ke do paksh - debit aur credit.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
        "q": "Sole proprietor ka dayitva?",
        "options": [
         "aseem",
@@ -134,6 +173,45 @@
        "marks": 1
       },
       {
+       "q": "Abhikathan (A): Vyavsayik sangathan (forms): sole proprietorship, partnership, HUF, company, cooperative.\nKaaran (R): Sole proprietor ka fayda-nuksaan - akele faisla, par aseem (unlimited) dayitva.",
+       "a": "a - Paath kehta hai: Sole proprietor ka fayda-nuksaan - akele faisla, par aseem (unlimited) dayitva.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Vyapar (business) - vastu aur seva ka utpadan aur vitaran.\nKaaran (R): Samajik uttardayitva (social responsibility) - paryavaran aur samaj.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Vyapar ke uddeshya: laabh, grahak santushti, samajik seva.\nKaaran (R): Vyavsayik sangathan (forms): sole proprietorship, partnership, HUF, company, cooperative.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
        "q": "Demand ka niyam?",
        "options": [
         "keemat badhe to mangi ghate",
@@ -172,66 +250,6 @@
        ],
        "answer": 0,
        "marks": 1
-      },
-      {
-       "q": "Utility ka matlab?",
-       "options": [
-        "santosh",
-        "keemat",
-        "kharach"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Bharat ke kitne pathar?",
-       "options": [
-        "kai",
-        "1",
-        "koi nahi"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Monsoon ka matlab?",
-       "options": [
-        "mausami hawa",
-        "barish",
-        "toofan"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Map ke prakar?",
-       "options": [
-        "samatal aur upgranh",
-        "ek hi",
-        "kuch nahi"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Nadiyon ka prakar?",
-       "options": [
-        "Himalayan aur Peninsular",
-        "ek hi",
-        "koi nahi"
-       ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Vanaspati kis par nirbhar?",
-       "options": [
-        "jaLvayu aur mitti",
-        "paisa",
-        "nagar"
-       ],
-       "answer": 0,
-       "marks": 1
       }
      ],
      "marks_each": 1,
@@ -257,18 +275,18 @@
        "marks": 2
       },
       {
-       "q": "Apne ek hafte ke kharch ka cash book banao (5 line).",
-       "a": "Apne shabdon me likho: Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan. Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai.",
+       "q": "Rupaye 50,000 se vyapar shuru - journal entry likho.",
+       "a": "Cash A/c Dr. 50,000; To Capital A/c 50,000.",
        "marks": 2
       },
       {
-       "q": "Vyapar aur vyavsay me farak.",
-       "a": "Vyapar - kharid-bikri; vyavsay - bada daayra.",
+       "q": "Kharida furniture 10,000 - entry likho.",
+       "a": "Furniture A/c Dr. 10,000; To Cash 10,000.",
        "marks": 2
       },
       {
-       "q": "Fayda aur laabh me farak likho.",
-       "a": "Faayda samajik; laabh paisa.",
+       "q": "Trial balance ke 3 labh likho.",
+       "a": "Arithmetic check, ledger accuracy, statement base.",
        "marks": 2
       }
      ],
@@ -280,66 +298,43 @@
      "name": "C. Laghu uttar (3-3 mark)",
      "items": [
       {
-       "q": "Ek chhote vyapar ka idea likho (5 line) - kaunsa roop chunoge?",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "q": "Apne ek hafte ke kharch ka cash book banao (5 line).",
+       "a": "Apne shabdon me likho: Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan. Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai.",
        "marks": 3
       },
       {
-       "q": "Arthashastra ki 3 kendriya samashyayein likho.",
-       "a": "Kya, kaise, kiske liye utpadan.",
+       "q": "Vyapar aur vyavsay me farak.",
+       "a": "Vyapar - kharid-bikri; vyavsay - bada daayra.",
        "marks": 3
       },
       {
-       "q": "Opportunity cost kya hai?",
-       "a": "Ek chunav chhodne ki keemat.",
+       "q": "Fayda aur laabh me farak likho.",
+       "a": "Faayda samajik; laabh paisa.",
        "marks": 3
       },
       {
-       "q": "Statistics ka ek upyog.",
-       "a": "Aankde samajhna.",
+       "q": "HUF ka matlab likho.",
+       "a": "Hindu Undivided Family.",
        "marks": 3
       },
       {
-       "q": "Mandi me 3 sabzi ki keemat likho - kis din badli? 5 line.",
-       "a": "Apne aas-paas dekh kar likho.",
+       "q": "Sole proprietorship ke 3 fayde aur nuksaan likho.",
+       "a": "Sole ka arth: ek maalik, aseem dayitva.",
        "marks": 3
       },
       {
-       "q": "Geography ka matlab likho.",
-       "a": "Dharti ka varnan - bhoomi ke aadhar par.",
+       "q": "Company ke 4 gun likho.",
+       "a": "Alag vyakti, limited dayitva, transferable shares, perpetual.",
        "marks": 3
       },
       {
-       "q": "Ppathar kya hai?",
-       "a": "Pathar wala uncha ilaaka (plateau).",
+       "q": "Social responsibility ke 3 udaharan likho.",
+       "a": "Paryavaran, karyakarta, samuday.",
        "marks": 3
       }
      ],
      "marks_each": 3,
      "total": 21,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
-     "items": [
-      {
-       "q": "Rupaye 50,000 se vyapar shuru - journal entry likho.",
-       "a": "Cash A/c Dr. 50,000; To Capital A/c 50,000.",
-       "marks": 5
-      },
-      {
-       "q": "Kharida furniture 10,000 - entry likho.",
-       "a": "Furniture A/c Dr. 10,000; To Cash 10,000.",
-       "marks": 5
-      },
-      {
-       "q": "Trial balance ke 3 labh likho.",
-       "a": "Arithmetic check, ledger accuracy, statement base.",
-       "marks": 5
-      }
-     ],
-     "marks_each": 5,
-     "total": 15,
      "type": ""
     },
     {
@@ -421,7 +416,7 @@
     }
    ],
    "board": true,
-   "boardTotal": 80
+   "boardTotal": 65
   }
  ]
 }

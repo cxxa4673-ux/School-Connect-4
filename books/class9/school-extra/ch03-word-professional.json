@@ -19,22 +19,6 @@
    "text": "Letter, report, resume aur notice banana."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
-   "items": [
-    "Word Processing: Professional Documents (Information Technology) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"styles\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Word Processing: Professional Documents (Information Technology) - padho, samjho, karo.",
-    "Letter, report, resume aur notice banana.",
-    "\"styles\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Styles aur theme se ek jaisa format."
   },
@@ -43,40 +27,12 @@
    "text": "Table of contents (TOC) automatic banti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
-   "items": [
-    "Styles aur theme se ek jaisa format. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Styles aur theme se ek jaisa format.",
-    "Table of contents (TOC) automatic banti hai."
-   ]
-  },
-  {
    "type": "p",
    "text": "Track changes aur comments se sudhaar."
   },
   {
    "type": "p",
    "text": "Save as PDF aur print layout."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Track changes aur comments se sudhaar. - ise apne shabdon me samjhao.",
-    "\"track changes\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Track changes aur comments se sudhaar.",
-    "\"track changes\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -128,29 +84,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: styles, toc, track changes, resume.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Word Processing: Professional Documents ke bare me kaun sa kathan sahi hai?",
@@ -159,8 +98,7 @@
         "Ye baat paath me nahi aati",
         "Iska Word Processing: Professional Documents se koi sambandh nahi"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Word Processing: Professional Documents ke bare me kaun si baat yaad rakhni chahiye?",
@@ -169,218 +107,131 @@
         "Koi baat yaad rakhne layak nahi",
         "Sirf khelne ke liye padhna hai"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Word Processing: Professional Documents (Information Technology) - padho, samjho, karo\nKathan II: Letter, report, resume aur notice banana",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Styles aur theme se ek jaisa format\nKathan II: Resume - alignment",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Resume table, style hai)",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Track changes aur comments se sudhaar\nKathan II: Save as PDF aur print layout",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
-      },
-      {
-       "q": "Kathan I: Report - TOC, headings\nKathan II: Report - table, style",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 1,
-       "a": "Kathan I sahi hai, Kathan II galat hai. (Report TOC, headings hai)",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Ati laghu uttar (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Letter, report, resume aur notice banana.\nKaaran (R): Track changes aur comments se sudhaar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Track changes aur comments se sudhaar.\nKaaran (R): Letter, report, resume aur notice banana.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Styles aur theme se ek jaisa format.\nKaaran (R): Table of contents (TOC) automatic banti hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Word Processing: Professional Documents ke bare me ek line likho.",
-       "a": "Letter, report, resume aur notice banana",
-       "marks": 2
+       "a": "Letter, report, resume aur notice banana"
       },
       {
        "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-       "a": "Ek zaroori shabd: styles",
-       "marks": 2
+       "a": "Ek zaroori shabd: styles"
       }
-     ],
-     "marks_each": 2,
-     "total": 4,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"Report\" aur \"Resume\" me do farak likho.",
-       "a": "Report - TOC, headings; Resume - table, style",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Word Processing: Professional Documents (Information Technology) -...",
-       "a": "Word Processing: Professional Documents (Information Technology) - padho, samjho, karo",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Letter, report, resume aur notice banana",
-       "a": "Letter, report, resume aur notice banana",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Styles aur theme se ek jaisa format",
-       "a": "Styles aur theme se ek jaisa format",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Word Processing: Professional Documents par 5 line likho - kya, kaise aur kyun.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do.",
-       "marks": 5
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
       },
       {
        "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Vyavharik upay likho - 3-4 bindu."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case-based / source-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Word Processing: Professional Documents (Information Technology) - padho, samjho, karo Letter, report, resume aur notice banana. Styles aur theme se ek jaisa format",
-       "sub": [
+       "q": "Aadhaar paath: Word Processing: Professional Documents",
+       "passage": "Letter, report, resume aur notice banana. Styles aur theme se ek jaisa format.",
+       "parts": [
         {
-         "q": "Passage ke anusaar styles ke baare me likha hai - do line me batao.",
-         "a": "Word Processing: Professional Documents (Information Technology) - padho, samjho, karo",
-         "marks": 1
+         "q": "Passage me aaye \"styles\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Letter, report, resume aur notice banana."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "Letter, report, resume aur notice banana",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Track changes aur comments se sudhaar.",
+         "a": "Track changes aur comments se sudhaar."
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Styles aur theme se ek jaisa format",
-         "marks": 2
+         "q": "Table ke aadhaar par batao: Report ke liye kya diya gaya hai?",
+         "a": "TOC, headings"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 36,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Word Processing: Professional Documents ke bare me kaun sa kathan sahi hai?",
-    "options": [
-     "Letter, report, resume aur notice banana",
-     "Ye baat paath me nahi aati",
-     "Iska Word Processing: Professional Documents se koi sambandh nahi"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Word Processing: Professional Documents ke bare me kaun si baat yaad rakhni chahiye?",
-    "options": [
-     "Styles aur theme se ek jaisa format",
-     "Koi baat yaad rakhne layak nahi",
-     "Sirf khelne ke liye padhna hai"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Word Processing: Professional Documents ke bare me ek line likho.",
-    "a": "Letter, report, resume aur notice banana"
-   },
-   {
-    "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-    "a": "Ek zaroori shabd: styles"
-   }
-  ],
-  "long": [
-   {
-    "q": "Word Processing: Professional Documents par 5 line likho - kya, kaise aur kyun.",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   },
-   {
-    "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-    "a": "Vyavharik upay likho - 3-4 bindu."
-   }
-  ],
-  "hots": [
-   {
-    "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   },
-   {
-    "q": "Apne parivar ko is paath ki 2 baat batao.",
-    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-   }
-  ]
- }
+ ]
 }

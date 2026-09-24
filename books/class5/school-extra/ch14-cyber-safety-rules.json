@@ -19,20 +19,6 @@
    "text": "Password kisi ko na do."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
-   "items": [
-    "Cyber Safety Rules (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "\"password\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Cyber Safety Rules (Computer) - padho, samjho, karo.",
-    "\"password\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Personal jaankari share na karo."
   },
@@ -41,42 +27,12 @@
    "text": "Anjaan link aur download se bacho."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Personal jaankari share na karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Personal jaankari share na karo.",
-    "Anjaan link aur download se bacho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Screen time seemit rakho - aankh aur neend."
   },
   {
    "type": "p",
    "text": "Kuch galat lage to bado ko batakar turant ruk jao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Screen time seemit rakho - aankh aur neend. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"screen time\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Screen time seemit rakho - aankh aur neend.",
-    "Kuch galat lage to bado ko batakar turant ruk jao.",
-    "\"screen time\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -157,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Cyber Safety Rules ke bare me ek line likho.",
@@ -170,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Cyber Safety Rules par 5 line likho - kya, kaise aur kyun.",
@@ -183,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

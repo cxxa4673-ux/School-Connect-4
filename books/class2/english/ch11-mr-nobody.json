@@ -21,16 +21,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Ghar me cheezein idhar-udhar kaun karta hai? - ise apne shabdon me samjhao.",
-    "\"nobody\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: He ________ papers on the floor,",
+     "a": "scatters"
+    },
+    {
+     "q": "Sahi ya galat batao: he leaves the tap running more and more.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ghar me cheezein idhar-udhar kaun karta hai?",
-    "\"nobody\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,38 +43,24 @@
    "text": "He leaves the door open wide,"
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "he does many things in our house. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "he does many things in our house."
-   ]
-  },
-  {
    "type": "p",
    "text": "he helps the wind come inside."
   },
   {
-   "type": "p",
-   "text": "He scatters papers on the floor,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "He scatters papers on the floor, - ise apne shabdon me samjhao.",
-    "\"tap\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Sahi ya galat batao: he does many things in our house.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "He scatters papers on the floor,",
-    "\"tap\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "He scatters papers on the floor,"
   },
   {
    "type": "p",
@@ -151,6 +139,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Write two things Mr. Nobody does.",
@@ -164,6 +153,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three good habits for your room.",

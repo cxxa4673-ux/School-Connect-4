@@ -15,10 +15,6 @@
    "text": "Unit 3 - Nurturing Nature"
   },
   {
-   "type": "lead",
-   "text": "Kavita - chhoti chidiya ki soch."
-  },
-  {
    "type": "image",
    "path": "books/assets/illus/an-parrot-peacock.jpg",
    "caption": "Tota aur mor - rangeen pakshi.",
@@ -27,16 +23,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Unit 3 - Nurturing Nature Kavita - chhoti chidiya ki soch. - ise apne shabdon me samjhao.",
-    "\"nest\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"I lived first in a ________ house,\nAnd lived there very well.\"",
+     "a": "little"
+    },
+    {
+     "q": "Sahi ya galat batao: Padhai bhi aisi hi hai - jitna padho, utni duniya khulti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Unit 3 - Nurturing Nature Kavita - chhoti chidiya ki soch.",
-    "\"nest\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Kavita - chhoti chidiya ki soch."
   },
   {
    "type": "p",
@@ -49,14 +51,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "\"I lived first in a little house,\nAnd lived there very well.\" Chidiya apne ande se nikli... - ise apne shabdon me samjhao."
+    {
+     "q": "Khaali sthaan bharo: ________ apne ande se nikli - usne socha duniya ande jitni badi hai.",
+     "a": "Chidiya"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka saar: jaise-jaise hum dekhte hain, hamari samajh badhti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "\"I lived first in a little house,\nAnd lived there very well.\" Chidiya apne ande se nikli - usne socha duniya ande jitni badi hai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,20 +71,6 @@
   {
    "type": "p",
    "text": "Har baar uski soch badli - kyunki usne nayi cheez dekhi."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Phir ghosla dekha - \"Duniya ghosle jitni hai.\" Phir ud kar aakash dekha - \"Arre, duniya... - ise apne shabdon me samjhao.",
-    "\"discover\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Phir ghosla dekha - \"Duniya ghosle jitni hai.\" Phir ud kar aakash dekha - \"Arre, duniya bahut badi hai!\" Har baar uski soch badli - kyunki usne nayi cheez dekhi.",
-    "\"discover\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -177,6 +169,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Nest\" ka matlab likho.",
@@ -190,6 +183,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Nayi cheez seekhne se soch badalti hai\" - 5 line likho.",

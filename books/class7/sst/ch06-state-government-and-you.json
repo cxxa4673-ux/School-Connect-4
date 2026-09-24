@@ -15,46 +15,52 @@
    "text": "Sarkar kaam kaise karti hai - aur tumahara role kya hai!"
   },
   {
-   "type": "p",
-   "text": "Sarkar ke teen star: kendra (Union), rajya (State) aur sthanik (Local). Samvidhaan me adhikar baante hue hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sarkar kaam kaise karti hai - aur tumahara role kya hai! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sarkar (government)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ me adhikar baante hue hain.",
+     "a": "Samvidhaan"
+    },
+    {
+     "q": "Table dekhkar batao: Vidhanika ka kaam kya hai?",
+     "a": "kayde banana"
+    },
+    {
+     "q": "Sahi ya galat batao: Sarkar ki yojanayein - MGNREGA (rozgar), Swachh Bharat, Sudakshya/PM Awas, RTE (shiksha ka adhikar).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sarkar kaam kaise karti hai - aur tumahara role kya hai!",
-    "Sarkar ke teen star: kendra (Union), rajya (State) aur sthanik (Local).",
-    "\"sarkar (government)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sarkar ke teen star: kendra (Union), rajya (State) aur sthanik (Local). Samvidhaan me adhikar baante hue hain."
   },
   {
    "type": "p",
    "text": "Sarkar ke teen ang: vidhanika (kayde banati), kriyatmak (kayde laagu karti) aur nyaypalika (nyay karti)."
   },
   {
-   "type": "p",
-   "text": "Vidhanika me Sansad (Lok Sabha + Rajya Sabha) aur Vidhan Sabha hoti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sarkar ke teen ang: vidhanika (kayde banati), kriyatmak (kayde laagu karti) aur... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Sarkar ke teen ang: vidhanika (kayde banati), kriyatmak (kayde laagu karti) aur ________ (nyay karti).",
+     "a": "nyaypalika"
+    },
+    {
+     "q": "Sahi ya galat batao: Nagrik ke kartavya: kayde maanna, kar bharna, safai rakhna, sabka aadar karna, vaatavaran bachana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sarkar ke teen ang: vidhanika (kayde banati), kriyatmak (kayde laagu karti) aur nyaypalika (nyay karti).",
-    "Vidhanika me Sansad (Lok Sabha + Rajya Sabha) aur Vidhan Sabha hoti hai."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vidhanika me Sansad (Lok Sabha + Rajya Sabha) aur Vidhan Sabha hoti hai."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Nagrik ke kartavya: kayde maanna, kar bharna, safai rakhna, sabka aadar karna, vaatavaran bachana."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Chunav me 18 saal se upar ke nagrik vote de sakte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"adhikar (rights)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Chunav me 18 saal se upar ke nagrik vote de sakte hain.",
-    "Vote hamara sabse bada adhikar hai.",
-    "\"adhikar (rights)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -177,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sansad ke do sadan ke naam likho.",
@@ -190,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Mera adhikar, mera kartavya\" par 5 line likho.",

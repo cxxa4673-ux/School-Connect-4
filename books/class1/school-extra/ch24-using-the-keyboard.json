@@ -19,22 +19,6 @@
    "text": "Keyboard se akshar (letters) likhte hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 24.1",
-   "items": [
-    "Using the Keyboard (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"keyboard\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Using the Keyboard (Computer) - padho, samjho, karo.",
-    "Keyboard se akshar (letters) likhte hain.",
-    "\"keyboard\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Numbers ke liye 0-9 keys."
   },
@@ -49,18 +33,6 @@
   {
    "type": "p",
    "text": "Backspace se galti mitai jaati hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 24.2",
-   "items": [
-    "Backspace se galti mitai jaati hai. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Backspace se galti mitai jaati hai."
-   ]
   },
   {
    "type": "table",
@@ -97,20 +69,6 @@
    "items": [
     "Space bar ka kaam?",
     "Galti kaise mitayein?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 24.3",
-   "items": [
-    "\"Backspace\" kya hota hai?",
-    "\"enter\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "mitana",
-    "\"enter\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -159,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Using the Keyboard ke bare me ek line likho.",
@@ -172,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Using the Keyboard par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

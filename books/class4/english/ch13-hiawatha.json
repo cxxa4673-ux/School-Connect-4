@@ -15,44 +15,48 @@
    "text": "Hiawatha jangal ki sabki bhasha samajhta tha!"
   },
   {
-   "type": "p",
-   "text": "Hiawatha was a little child"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Hiawatha jangal ki sabki bhasha samajhta tha! - ise apne shabdon me samjhao.",
-    "\"forest\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: who lived where tall ________ smiled.",
+     "a": "pine-trees"
+    },
+    {
+     "q": "Sahi ya galat batao: and loved the forest like his mother.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Hiawatha jangal ki sabki bhasha samajhta tha!",
-    "\"forest\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hiawatha was a little child"
   },
   {
    "type": "p",
    "text": "who lived where tall pine-trees smiled."
   },
   {
-   "type": "p",
-   "text": "He learnt the language of every bird,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "who lived where tall pine-trees smiled. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: He learnt the ________ of every bird,",
+     "a": "language"
+    },
+    {
+     "q": "Sahi ya galat batao: He knew the names of stars and leaves,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "who lived where tall pine-trees smiled.",
-    "He learnt the language of every bird,"
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "He learnt the language of every bird,"
   },
   {
    "type": "p",
@@ -61,22 +65,6 @@
   {
    "type": "p",
    "text": "He knew the names of stars and leaves,"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "of every jumping squirrel heard. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bird\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "of every jumping squirrel heard.",
-    "He knew the names of stars and leaves,",
-    "\"bird\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -155,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Where did Hiawatha live?",
@@ -168,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Why should we love trees? Write 4 lines.",

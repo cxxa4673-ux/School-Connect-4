@@ -19,22 +19,6 @@
    "text": "Loktantra (democracy) me janta shasak chunti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
-   "items": [
-    "Democracy and Local Government (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"loktantra\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Democracy and Local Government (GK) - padho, samjho, karo.",
-    "Loktantra (democracy) me janta shasak chunti hai.",
-    "\"loktantra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "73rd samvidhan sanshodhan se panchayati raj aayi."
   },
@@ -43,42 +27,12 @@
    "text": "Gram sabha me gaon ke log faisla lete hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "73rd samvidhan sanshodhan se panchayati raj aayi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "73rd samvidhan sanshodhan se panchayati raj aayi.",
-    "Gram sabha me gaon ke log faisla lete hain."
-   ]
-  },
-  {
    "type": "p",
    "text": "Teen star - gram panchayat, panchayat samiti, zila parishad."
   },
   {
    "type": "p",
    "text": "Shahar me nagar nigam/nagar palika."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Teen star - gram panchayat, panchayat samiti, zila parishad. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"panchayat\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Teen star - gram panchayat, panchayat samiti, zila parishad.",
-    "Shahar me nagar nigam/nagar palika.",
-    "\"panchayat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Democracy and Local Government ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Democracy and Local Government par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

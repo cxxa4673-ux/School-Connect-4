@@ -11,6 +11,26 @@
  "chapterTitle": "Constructions and Tilings",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke auzaar: scale, compass, protractor, pencil.",
+     "a": "Construction"
+    },
+    {
+     "q": "Table dekhkar batao: Square ka tiling mumkin? kya hai?",
+     "a": "haan"
+    },
+    {
+     "q": "Sahi ya galat batao: Har tile ke konon ka jod 360° hona chahiye, warna jagah bachegi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Scale, compass aur tiles - aakar banane ka hunar!"
   },
@@ -21,18 +41,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Scale, compass aur tiles - aakar banane ka hunar! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"construction\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ banane ke liye kam se kam 3 naap chahiye (SSS, SAS, ASA ya RHS).",
+     "a": "Triangle"
+    },
+    {
+     "q": "Sahi ya galat batao: Tiling (vaijanti) matlab bina khaali jagah chhode aakar se farsh sajana - jaise square, hexagon ke tiles.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Scale, compass aur tiles - aakar banane ka hunar!",
-    "Construction ke auzaar: scale, compass, protractor, pencil.",
-    "\"construction\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Tiling (vaijanti) matlab bina khaali jagah chhode aakar se farsh sajana - jaise square, hexagon ke tiles."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.2",
-   "items": [
-    "Triangle banane ke liye kam se kam 3 naap chahiye (SSS, SAS, ASA ya RHS). - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Triangle banane ke liye kam se kam 3 naap chahiye (SSS, SAS, ASA ya RHS).",
-    "Tiling (vaijanti) matlab bina khaali jagah chhode aakar se farsh sajana - jaise square, hexagon ke tiles."
-   ]
   },
   {
    "type": "p",
@@ -93,22 +99,6 @@
     150,
     130,
     173
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 14.3",
-   "items": [
-    "Har tile ke konon ka jod 360° hona chahiye, warna jagah bachegi. - ise apne shabdon me samjhao.",
-    "\"Regular pentagon\" kya hota hai?",
-    "\"compass\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Har tile ke konon ka jod 360° hona chahiye, warna jagah bachegi.",
-    "nahi",
-    "\"compass\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -175,6 +165,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do aakar likho jinse tiling hoti hai.",
@@ -188,6 +179,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kagaz par ek tiling pattern banao aur likho usme kaun sa aakar use kiya.",

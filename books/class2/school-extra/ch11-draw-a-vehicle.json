@@ -19,22 +19,6 @@
    "text": "Gaadi (vehicle) chaukor aur gola se banti hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
-   "items": [
-    "Draw a Vehicle (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"gaadi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Draw a Vehicle (Drawing) - padho, samjho, karo.",
-    "Gaadi (vehicle) chaukor aur gola se banti hai.",
-    "\"gaadi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Dhad ke liye lamba chaukor."
   },
@@ -43,38 +27,12 @@
    "text": "Pahiye ke liye do gola jinme gola."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Pahiye ke liye do gola jinme gola. - ise apne shabdon me samjhao."
-   ],
-   "answers": [
-    "Pahiye ke liye do gola jinme gola."
-   ]
-  },
-  {
    "type": "p",
    "text": "Khidki aur darwaza jodo."
   },
   {
    "type": "p",
    "text": "Rang bharo - lal, neela, peela."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "Rang bharo - lal, neela, peela. - ise apne shabdon me samjhao.",
-    "\"chaukor\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Rang bharo - lal, neela, peela.",
-    "\"chaukor\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -155,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Draw a Vehicle ke bare me ek line likho.",
@@ -168,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Draw a Vehicle par 5 line likho - kya, kaise aur kyun.",
@@ -181,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

@@ -11,28 +11,48 @@
  "chapterTitle": "The Valley of Flowers",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Valley of Flowers ________ ke Chamoli zile me hai.",
+     "a": "Uttarakhand"
+    },
+    {
+     "q": "brahmakamal kya hai? Apne shabdon me likho.",
+     "a": "Yahan blue poppy, brahmakamal aur primula jaise phool hote hain."
+    },
+    {
+     "q": "Table dekhkar batao: Brahmakamal ka khaas kya hai?",
+     "a": "rajya pushp"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Uttarakhand me ek vaadi hai jahan sainkdon rangon ke phool khilte hain!"
   },
   {
-   "type": "p",
-   "text": "Valley of Flowers Uttarakhand ke Chamoli zile me hai. Yahan June se September tak sainkdon phool khilte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.1",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Uttarakhand me ek vaadi hai jahan sainkdon rangon ke phool khilte hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"vaadi (valley)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Yahan June se ________ tak sainkdon phool khilte hain.",
+     "a": "September"
+    },
+    {
+     "q": "Sahi ya galat batao: Log yahan paidal yatra par aate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Uttarakhand me ek vaadi hai jahan sainkdon rangon ke phool khilte hain!",
-    "Valley of Flowers Uttarakhand ke Chamoli zile me hai.",
-    "\"vaadi (valley)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Valley of Flowers Uttarakhand ke Chamoli zile me hai. Yahan June se September tak sainkdon phool khilte hain."
   },
   {
    "type": "p",
@@ -41,20 +61,6 @@
   {
    "type": "p",
    "text": "Isi ilaake me Hemkund Sahib bhi hai. Log yahan paidal yatra par aate hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.2",
-   "items": [
-    "Yahan blue poppy, brahmakamal aur primula jaise phool hote hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Yahan blue poppy, brahmakamal aur primula jaise phool hote hain.",
-    "Isi ilaake me Hemkund Sahib bhi hai."
-   ]
   },
   {
    "type": "table",
@@ -92,20 +98,6 @@
     "Valley of Flowers kahan hai?",
     "Wahan kaun sa phool famous hai?",
     "Yahan log kaise pahunchte hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 11.3",
-   "items": [
-    "\"Primula\" kya hota hai?",
-    "\"brahmakamal\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "rang-birangi",
-    "\"brahmakamal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -163,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Valley of Flowers kyun mashhoor hai?",
@@ -176,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar tum vaadi me jaao to kya-kya dekhna chahoge? 3 line likho.",

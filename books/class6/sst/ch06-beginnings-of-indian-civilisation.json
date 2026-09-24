@@ -15,46 +15,48 @@
    "text": "Sindhu ghati ki sabhyata - duniya ki sabse puraani nagar-sabhyataon me se ek!"
   },
   {
-   "type": "p",
-   "text": "Bharat ki sabse puraani nagar-sabhyata Sindhu Ghati (Harappa) sabhyata thi - lagbhag 2500 BC."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Sindhu ghati ki sabhyata - duniya ki sabse puraani nagar-sabhyataon me se ek! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sabhyata (civilisation)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Bharat ki sabse puraani ________ Sindhu Ghati (Harappa) sabhyata thi - lagbhag 2500 BC.",
+     "a": "nagar-sabhyata"
+    },
+    {
+     "q": "Sahi ya galat batao: Harappan lipi (script) aaj tak padhi nahi jaa saki.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sindhu ghati ki sabhyata - duniya ki sabse puraani nagar-sabhyataon me se ek!",
-    "Bharat ki sabse puraani nagar-sabhyata Sindhu Ghati (Harappa) sabhyata thi - lagbhag 2500 BC.",
-    "\"sabhyata (civilisation)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki sabse puraani nagar-sabhyata Sindhu Ghati (Harappa) sabhyata thi - lagbhag 2500 BC."
   },
   {
    "type": "p",
    "text": "Iski bade sheher: Harappa, Mohenjodaro, Kalibangan, Dholavira, Lothal."
   },
   {
-   "type": "p",
-   "text": "Yahan pucca ghar, pakki sadkein, naali (drainage), sarvajanik snan-ghar (Great Bath) aur anaj ke godaam the."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Iski bade sheher: Harappa, Mohenjodaro, Kalibangan, Dholavira, Lothal. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Iski bade sheher: Harappa, ________, Kalibangan, Dholavira, Lothal.",
+     "a": "Mohenjodaro"
+    },
+    {
+     "q": "Sahi ya galat batao: Vyapaar samundar ke raaste se bhi hota tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Iski bade sheher: Harappa, Mohenjodaro, Kalibangan, Dholavira, Lothal.",
-    "Yahan pucca ghar, pakki sadkein, naali (drainage), sarvajanik snan-ghar (Great Bath) aur anaj ke godaam the."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Yahan pucca ghar, pakki sadkein, naali (drainage), sarvajanik snan-ghar (Great Bath) aur anaj ke godaam the."
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Lothal ek bandargah tha. Harappan lipi (script) aaj tak padhi nahi jaa saki."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Log mitti ke bartan, kapde, gehne aur dhaatu ke auzaar banate the. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"bandargah (port)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Log mitti ke bartan, kapde, gehne aur dhaatu ke auzaar banate the.",
-    "Vyapaar samundar ke raaste se bhi hota tha.",
-    "\"bandargah (port)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "diagram",
@@ -149,6 +135,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Harappan naali system kaisa tha?",
@@ -162,6 +149,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Harappan sheher ke 4 khaas lakshan likho.",

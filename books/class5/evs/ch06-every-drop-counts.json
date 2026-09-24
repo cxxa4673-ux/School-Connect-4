@@ -19,42 +19,12 @@
    "text": "Duniya me bahut paani hai, par peene layak paani bahut kam."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.1",
-   "items": [
-    "Paani ki ek boond bhi keemti hai - isko bachana hamara kaam! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"paani (water)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Paani ki ek boond bhi keemti hai - isko bachana hamara kaam!",
-    "Duniya me bahut paani hai, par peene layak paani bahut kam.",
-    "\"paani (water)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kuch jagah log tanker se paani laate hain, kuch jagah haath se pump karte hain."
   },
   {
    "type": "p",
    "text": "Paani bachane ke tarike: nal band rakhna, baalti me nahana, boond-bood wali sinchai, barsaat ka paani jama karna."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.2",
-   "items": [
-    "Kuch jagah log tanker se paani laate hain, kuch jagah haath se pump karte hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Kuch jagah log tanker se paani laate hain, kuch jagah haath se pump karte hain.",
-    "Paani bachane ke tarike: nal band rakhna, baalti me nahana, boond-bood wali sinchai, barsaat ka paani jama karna."
-   ]
   },
   {
    "type": "bullets",
@@ -71,20 +41,6 @@
     "Paani kahan se aata hai?",
     "Paani bachane ke kya tarike hain?",
     "Baarish ka paani kaise jama karte hain?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 6.3",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Brush karte samay nal band rakho..",
-    "\"sinchai (irrigation)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Brush karte samay nal band rakho.",
-    "\"sinchai (irrigation)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {
@@ -142,6 +98,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Paani bachane ke do tarike likho.",
@@ -155,6 +112,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne school me paani bachane ka ek plan 4 line me likho.",

@@ -15,22 +15,37 @@
    "text": "Footprints without Feet - 3 & 4"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "\"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Footprints without Feet - 3 & 4 \"The Midnight Visitor\" - Ausable ek mota, sust dikhne... - ise apne shabdon me samjhao.",
-    "\"wit\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: \"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala ________ tha.",
+     "a": "detective"
+    },
+    {
+     "q": "Table dekhkar batao: The Midnight Visitor ka nayak kya hai?",
+     "a": "Ausable"
+    },
+    {
+     "q": "Sahi ya galat batao: Dono kahaniyan batati hain - \"dikhawa bhram paida karta hai\" aur \"kaun sahi kaun galat\".",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Footprints without Feet - 3 & 4 \"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha.",
-    "\"wit\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,42 +56,28 @@
    "text": "Ek armed aadmi (Max) unke kamre me ghusa - \"papers chahiye\"."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.2",
-   "items": [
-    "Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta.",
-    "Ek armed aadmi (Max) unke kamre me ghusa - \"papers chahiye\"."
-   ]
-  },
-  {
    "type": "p",
    "text": "Ausable ne shant rahkar kaha - \"Balkon se police aane wali hai.\" Max ghabra gaya aur balcony se kooda - aur gir gaya."
   },
   {
-   "type": "p",
-   "text": "Sach ye tha ki balcony hi nahi thi - Ausable ne apni buddhi se kaam liya."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 17.3",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Ausable ne shant rahkar kaha - \"Balkon se police aane wali hai.\" Max ghabra gaya aur... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"crime\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Fowler (writer) ko laga - Ausable \"real\" ________ nahi lagta.",
+     "a": "detective"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne ek \"grihani\" se mila - wo police ki chief thi; ne \"unke gehne chura liye\" aur Horace fas gaya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Ausable ne shant rahkar kaha - \"Balkon se police aane wali hai.\" Max ghabra gaya aur balcony se kooda - aur gir gaya.",
-    "Sach ye tha ki balcony hi nahi thi - Ausable ne apni buddhi se kaam liya.",
-    "\"crime\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sach ye tha ki balcony hi nahi thi - Ausable ne apni buddhi se kaam liya."
   },
   {
    "type": "p",
@@ -141,29 +142,12 @@
    ]
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: Ausable ki buddhi aur Horace ka ant - dono kahaniyon ke point."
-  },
-  {
-   "type": "box",
-   "kind": "board",
-   "title": "Board ki drishti se",
-   "items": [
-    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
-    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
-    "Zaroori shabd jo answer me aane chahiye: wit, suspense, crime, trust.",
-    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
-    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
-   ]
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas (board pattern)",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "A. Objective prashn (1-1 mark)",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
      "items": [
       {
        "q": "Ausable kaisa dikhta tha?",
@@ -172,8 +156,7 @@
         "dubla",
         "lamba"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Max kya chahta tha?",
@@ -182,8 +165,7 @@
         "paisa",
         "khaana"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Balcony thi?",
@@ -192,8 +174,7 @@
         "haan",
         "shayad"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Horace kaun tha?",
@@ -202,8 +183,7 @@
         "police",
         "writer"
        ],
-       "answer": 0,
-       "marks": 1
+       "answer": 0
       },
       {
        "q": "Horace kitni chori karta tha?",
@@ -212,215 +192,131 @@
         "roz",
         "mahine me 10"
        ],
-       "answer": 0,
-       "marks": 1
-      },
-      {
-       "q": "Kathan I: Footprints without Feet - 3 & 4\nKathan II: \"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha",
-       "options": [
-        "Dono kathan sahi hain",
-        "Sirf Kathan I sahi hai",
-        "Sirf Kathan II sahi hai",
-        "Dono galat hain"
-       ],
-       "answer": 0,
-       "a": "Dono kathan sahi hain.",
-       "marks": 1,
-       "kind": "stmt"
+       "answer": 0
       }
-     ],
-     "marks_each": 1,
-     "total": 6,
-     "type": "mcq"
+     ]
     },
     {
-     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): \"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha.\nKaaran (R): Dono kahaniyan batati hain - \"dikhawa bhram paida karta hai\" aur \"kaun sahi kaun galat\".",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta.\nKaaran (R): Usne ek \"grihani\" se mila - wo police ki chief thi; ne \"unke gehne chura liye\" aur Horace fas gaya.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ek armed aadmi (Max) unke kamre me ghusa - \"papers chahiye\".\nKaaran (R): Ausable ne shant rahkar kaha - \"Balkon se police aane wali hai.\" Max ghabra gaya aur balcony se kooda - aur gir gaya.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ausable ne kaise jeeta?",
-       "a": "Apni buddhi aur shanti se.",
-       "marks": 2
+       "a": "Apni buddhi aur shanti se."
       },
       {
        "q": "Horace ka sapna?",
-       "a": "Kitaabein kharidna - bina chori kiye.",
-       "marks": 2
+       "a": "Kitaabein kharidna - bina chori kiye."
       },
       {
        "q": "\"A Question of Trust\" me kaun dhokha deta hai?",
-       "a": "Grihani (police chief).",
-       "marks": 2
+       "a": "Grihani (police chief)."
       }
-     ],
-     "marks_each": 2,
-     "total": 6,
-     "type": ""
+     ]
     },
     {
-     "name": "C. Laghu uttar (3-3 mark)",
-     "items": [
-      {
-       "q": "\"The Midnight Visitor\" aur \"A Question of Trust\" me do farak likho.",
-       "a": "The Midnight Visitor - Ausable; A Question of Trust - Horace Danby",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Footprints without Feet - 3 & 4",
-       "a": "Footprints without Feet - 3 & 4",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: \"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective...",
-       "a": "\"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha",
-       "marks": 3
-      },
-      {
-       "q": "Udaharan ke saath samjhao: Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta",
-       "a": "Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta",
-       "marks": 3
-      }
-     ],
-     "marks_each": 3,
-     "total": 12,
-     "type": ""
-    },
-    {
-     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Ausable ke charitran ke gun likho - 100 shabdon me.",
-       "a": "Shant, buddhiman, mazedaar.",
-       "marks": 5
+       "a": "Shant, buddhiman, mazedaar."
       },
       {
        "q": "Horace ki kahani ka saar likho.",
-       "a": "Saar: \"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha. Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta.",
-       "marks": 5,
-       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+       "a": "Saar: \"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha. Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta."
       }
-     ],
-     "marks_each": 5,
-     "total": 10,
-     "type": ""
+     ]
     },
     {
-     "name": "E. Case / srota-based prashn (4 mark)",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
      "items": [
       {
-       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
-       "passage": "Footprints without Feet - 3 & 4 \"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha. Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta",
-       "sub": [
+       "q": "Aadhaar paath: The Midnight Visitor & A Question of Trust",
+       "passage": "\"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha. Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta.",
+       "parts": [
         {
-         "q": "Passage ke anusaar wit ke baare me likha hai - do line me batao.",
-         "a": "Footprints without Feet - 3 & 4",
-         "marks": 1
+         "q": "Passage / paath ke aadhaar par ek line me likho: Dono kahaniyan batati hain - \"dikhawa bhram paida karta hai\" aur \"kaun sahi kaun galat\".",
+         "a": "Dono kahaniyan batati hain - \"dikhawa bhram paida karta hai\" aur \"kaun sahi kaun galat\"."
         },
         {
-         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
-         "a": "\"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha",
-         "marks": 1
+         "q": "Table ke aadhaar par batao: The Midnight Visitor ke liye kya diya gaya hai?",
+         "a": "Ausable"
         },
         {
-         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
-         "a": "Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta",
-         "marks": 2
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
        ],
-       "marks": 4,
-       "kind": "case"
+       "type": "case"
       }
-     ],
-     "marks_each": 4,
-     "total": 4,
-     "type": "case"
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Crime ka anjaam bura hota hai\" - 5 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Suspense kya hai? Dono kahaniyon me kaise bana?",
+       "a": "Rahasya banaana."
+      }
+     ]
     }
    ],
-   "board": true,
-   "boardTotal": 38,
-   "marksEach": true
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Ausable ki buddhi aur Horace ka ant - dono kahaniyon ke point."
   }
- ],
- "bank": {
-  "mcq": [
-   {
-    "q": "Ausable kaisa dikhta tha?",
-    "options": [
-     "mota aur sust",
-     "dubla",
-     "lamba"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Max kya chahta tha?",
-    "options": [
-     "papers",
-     "paisa",
-     "khaana"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Balcony thi?",
-    "options": [
-     "nahi",
-     "haan",
-     "shayad"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Horace kaun tha?",
-    "options": [
-     "chor",
-     "police",
-     "writer"
-    ],
-    "answer": 0
-   },
-   {
-    "q": "Horace kitni chori karta tha?",
-    "options": [
-     "saal me ek",
-     "roz",
-     "mahine me 10"
-    ],
-    "answer": 0
-   }
-  ],
-  "short": [
-   {
-    "q": "Ausable ne kaise jeeta?",
-    "a": "Apni buddhi aur shanti se."
-   },
-   {
-    "q": "Horace ka sapna?",
-    "a": "Kitaabein kharidna - bina chori kiye."
-   },
-   {
-    "q": "\"A Question of Trust\" me kaun dhokha deta hai?",
-    "a": "Grihani (police chief)."
-   }
-  ],
-  "long": [
-   {
-    "q": "Ausable ke charitran ke gun likho - 100 shabdon me.",
-    "a": "Shant, buddhiman, mazedaar."
-   },
-   {
-    "q": "Horace ki kahani ka saar likho.",
-    "a": "Saar: \"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha. Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta."
-   }
-  ],
-  "hots": [
-   {
-    "q": "\"Crime ka anjaam bura hota hai\" - 5 line.",
-    "a": "Kaaran ke saath likho - 2-3 bindu do."
-   },
-   {
-    "q": "Suspense kya hai? Dono kahaniyon me kaise bana?",
-    "a": "Rahasya banaana."
-   }
-  ]
- }
+ ]
 }

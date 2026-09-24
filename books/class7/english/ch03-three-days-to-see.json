@@ -15,24 +15,24 @@
    "text": "Aankhein ho to duniya kitni rangeen lagti hai - ek anokha soch!"
   },
   {
-   "type": "p",
-   "text": "The writer imagines: if she got only three days to see the world, what would she look at?"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Aankhein ho to duniya kitni rangeen lagti hai - ek anokha soch! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sight\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: On the second day she would see the world of nature - ________, birds, leaves, the sea.",
+     "a": "sunrise"
+    },
+    {
+     "q": "Sahi ya galat batao: Then every ordinary day becomes a precious gift.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Aankhein ho to duniya kitni rangeen lagti hai - ek anokha soch!",
-    "The writer imagines: if she got only three days to see the world, what would she look at?",
-    "\"sight\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The writer imagines: if she got only three days to see the world, what would she look at?"
   },
   {
    "type": "p",
@@ -45,16 +45,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "On the first day she would look at the faces of her family and friends - their smiles and... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: On the third day she would watch daily life - streets, shops, ________ and people at work.",
+     "a": "markets"
+    },
+    {
+     "q": "Sahi ya galat batao: She asks us to look at everything as if we would soon lose our sight.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "On the first day she would look at the faces of her family and friends - their smiles and kindness.",
-    "On the second day she would see the world of nature - sunrise, birds, leaves, the sea."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +65,6 @@
   {
    "type": "p",
    "text": "Her message is simple: we rarely notice what we already have."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "On the third day she would watch daily life - streets, shops, markets and people at work. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"notice\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "On the third day she would watch daily life - streets, shops, markets and people at work.",
-    "Her message is simple: we rarely notice what we already have.",
-    "\"notice\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -152,6 +138,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What does the writer mean by \"three days to see\"?",
@@ -165,6 +152,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "If you had three days to hear, what would you listen to? 5 lines.",

@@ -15,44 +15,48 @@
    "text": "Raat ka andhera dushman nahi - wo aaram ka samay hai!"
   },
   {
-   "type": "p",
-   "text": "Do not fear the dark, my dear,"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Raat ka andhera dushman nahi - wo aaram ka samay hai! - ise apne shabdon me samjhao.",
-    "\"dark\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: the moon and stars are ________ near.",
+     "a": "always"
+    },
+    {
+     "q": "Sahi ya galat batao: the morning sun will come again.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Raat ka andhera dushman nahi - wo aaram ka samay hai!",
-    "\"dark\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Do not fear the dark, my dear,"
   },
   {
    "type": "p",
    "text": "the moon and stars are always near."
   },
   {
-   "type": "p",
-   "text": "The little lamp beside your bed"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "the moon and stars are always near. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: The little lamp ________ your bed",
+     "a": "beside"
+    },
+    {
+     "q": "Sahi ya galat batao: Close your eyes and count to ten -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "the moon and stars are always near.",
-    "The little lamp beside your bed"
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The little lamp beside your bed"
   },
   {
    "type": "p",
@@ -61,22 +65,6 @@
   {
    "type": "p",
    "text": "Close your eyes and count to ten -"
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "will shine like sunshine on your head. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"stars\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "will shine like sunshine on your head.",
-    "Close your eyes and count to ten -",
-    "\"stars\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -155,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What should we do if we feel afraid of the dark?",
@@ -168,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 3 lines about what you like about the night.",

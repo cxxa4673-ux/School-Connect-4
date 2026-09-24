@@ -19,22 +19,6 @@
    "text": "Khel se swasthya aur anushasan milta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.1",
-   "items": [
-    "Sports and Games (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"khel\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Sports and Games (GK) - padho, samjho, karo.",
-    "Khel se swasthya aur anushasan milta hai.",
-    "\"khel\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Cricket, hockey, football - team khel."
   },
@@ -43,42 +27,12 @@
    "text": "Kabaddi, kho-kho - Bharat ke desi khel."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.2",
-   "items": [
-    "Cricket, hockey, football - team khel. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Cricket, hockey, football - team khel.",
-    "Kabaddi, kho-kho - Bharat ke desi khel."
-   ]
-  },
-  {
    "type": "p",
    "text": "Olympic khel har 4 saal me hote hain."
   },
   {
    "type": "p",
    "text": "Khel me safai (fair play) sabse zaroori."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 4.3",
-   "items": [
-    "Olympic khel har 4 saal me hote hain. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kabaddi\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Olympic khel har 4 saal me hote hain.",
-    "Khel me safai (fair play) sabse zaroori.",
-    "\"kabaddi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -163,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sports and Games ke bare me ek line likho.",
@@ -176,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Sports and Games par 5 line likho - kya, kaise aur kyun.",
@@ -189,6 +145,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

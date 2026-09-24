@@ -15,24 +15,28 @@
    "text": "Veer sainikon ko shraddhanjali - unki kahaniyan humari virasat!"
   },
   {
-   "type": "p",
-   "text": "Every year on 26 January and 15 August we remember the soldiers who guard our country."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Veer sainikon ko shraddhanjali - unki kahaniyan humari virasat! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"soldier\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: ________ serve in heat, snow, desert and swamp - far from their families for months.",
+     "a": "Soldiers"
+    },
+    {
+     "q": "Table dekhkar batao: 1947-48 ka khaas baat kya hai?",
+     "a": "Kashmir ki raksha"
+    },
+    {
+     "q": "Sahi ya galat batao: Their bravery is not only in war - it is also in keeping discipline and duty.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Veer sainikon ko shraddhanjali - unki kahaniyan humari virasat!",
-    "Every year on 26 January and 15 August we remember the soldiers who guard our country.",
-    "\"soldier\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Every year on 26 January and 15 August we remember the soldiers who guard our country."
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Soldiers serve in heat, snow, desert and swamp - far from their families for months. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Martyrs like ________ Vikram Batra, Major Somnath Sharma and many others gave up their lives.",
+     "a": "Captain"
+    },
+    {
+     "q": "Sahi ya galat batao: We honour them by respecting the flag, being honest citizens and helping the families of soldiers.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Soldiers serve in heat, snow, desert and swamp - far from their families for months.",
-    "In 1947-48, 1962, 1965, 1971 and 1999, soldiers fought bravely to protect the country."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "The National War Memorial in Delhi has the names of more than 25,000 soldiers engraved on its walls."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Martyrs like Captain Vikram Batra, Major Somnath Sharma and many others gave up their... - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"duty\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Martyrs like Captain Vikram Batra, Major Somnath Sharma and many others gave up their lives.",
-    "The National War Memorial in Delhi has the names of more than 25,000 soldiers engraved on its walls.",
-    "\"duty\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -181,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What qualities do soldiers show?",
@@ -194,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines on \"Freedom is not free.\"",

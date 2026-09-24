@@ -19,22 +19,6 @@
    "text": "Kumhar (potter) mitti ko paani se gundh kar chak par rakhta hai aur ghumakar bartan banata hai. Phir unhe aanch me pakata hai (aavon me)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.1",
-   "items": [
-    "Mitti se ghada, matka aur kulhad - kumhar ke haath ka kamaal! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kumhar (potter)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Mitti se ghada, matka aur kulhad - kumhar ke haath ka kamaal!",
-    "Kumhar (potter) mitti ko paani se gundh kar chak par rakhta hai aur ghumakar bartan banata hai.",
-    "\"kumhar (potter)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "bullets",
    "items": [
     "Mitti ko gundhna - paani ke saath.",
@@ -50,18 +34,6 @@
     "Kumhar kis cheez se bartan banata hai?",
     "Matka kis kaam aata hai?",
     "Plastic ke bartan aur mitti ke bartan me kya farak hai?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.2",
-   "items": [
-    "Yeh bindu apne shabdon me samjhao: Mitti ko gundhna - paani ke saath.."
-   ],
-   "answers": [
-    "Mitti ko gundhna - paani ke saath."
    ]
   },
   {
@@ -119,6 +91,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Mitti ke bartan ki ek achhi baat batao.",
@@ -132,6 +105,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kumhar ke kaam ka varnan 4 line me likho.",
@@ -139,20 +113,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 15.3",
-   "items": [
-    "Geeli mitti ya aata le kar chhota kulhad banao. - ise apne shabdon me samjhao.",
-    "\"mitti (clay)\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Geeli mitti ya aata le kar chhota kulhad banao.",
-    "\"mitti (clay)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

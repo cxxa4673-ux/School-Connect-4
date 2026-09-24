@@ -19,22 +19,6 @@
    "text": "Kaagaz mod kar (fold) kai cheezein banti hain."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.1",
-   "items": [
-    "Paper Craft (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"craft\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Paper Craft (Drawing) - padho, samjho, karo.",
-    "Kaagaz mod kar (fold) kai cheezein banti hain.",
-    "\"craft\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Paper boat, plane aur top aasan hai."
   },
@@ -43,42 +27,12 @@
    "text": "Fold ki rekha nakhun se dabao - saaf mod."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.2",
-   "items": [
-    "Paper boat, plane aur top aasan hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Paper boat, plane aur top aasan hai.",
-    "Fold ki rekha nakhun se dabao - saaf mod."
-   ]
-  },
-  {
    "type": "p",
    "text": "Kaatne ke liye sai (scissors) savdhani se."
   },
   {
    "type": "p",
    "text": "Purane kaagaz ka upyog karo - paryavaran bachao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 19.3",
-   "items": [
-    "Kaatne ke liye sai (scissors) savdhani se. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"boat\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kaatne ke liye sai (scissors) savdhani se.",
-    "Purane kaagaz ka upyog karo - paryavaran bachao.",
-    "\"boat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Paper Craft ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paper Craft par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

@@ -28,7 +28,18 @@ def main():
         rel = os.path.relpath(d, ROOT)
         m = json.load(open(man, encoding='utf-8'))
         listed = m.get('chapters', [])
-        found = sorted(f for f in os.listdir(d) if f.startswith('ch') and f.endswith('.json'))
+        found = sorted(f for f in os.listdir(d) if f.endswith('.json')
+                       and (f.startswith('ch') or f.startswith('bx')))
+        def _exists(q):
+            if os.path.isabs(q):
+                return os.path.exists(q)
+            return (os.path.exists(os.path.join(ROOT, q))
+                    or os.path.exists(os.path.join(d, q)))
+
+        missing = [os.path.basename(q) for q in listed if not _exists(q)]
+        if missing:
+            problems.append('%s: manifest lists missing file(s) %s'
+                            % (rel, ', '.join(missing[:3])))
         stale = sorted(f for f in os.listdir(d) if f.startswith('stale-'))
         pdfs = [f for f in glob.glob(os.path.join(d, '*.pdf')) if not os.path.basename(f).startswith('stale')]
         if not pdfs:

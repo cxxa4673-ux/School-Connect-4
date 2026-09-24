@@ -19,22 +19,6 @@
    "text": "Jaankari ikattha karke table ya chart me likhna \"data handling\" hai. Chart ke baad sabse zyada aur kam turant dikh jaata hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.1",
-   "items": [
-    "Jaankari ikattha karke table ya chart me likhna \"data handling\" hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"data\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Jaankari ikattha karke table ya chart me likhna \"data handling\" hai.",
-    "Chart ke baad sabse zyada aur kam turant dikh jaata hai.",
-    "\"data\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "table",
    "head": [
     "Fruit",
@@ -76,18 +60,6 @@
     "Sabse zyada pasandeeda fal kaun sa?",
     "Seb aur angoor milakar kitne bachche?",
     "Tum chaart kaise banaoge?"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.2",
-   "items": [
-    "\"Kela\" kya hota hai?"
-   ],
-   "answers": [
-    "5"
    ]
   },
   {
@@ -146,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Seb aur kela milakar kitne bachche?",
@@ -159,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar me 5 alag-alag rang ke kapde gino aur table banao.",
@@ -168,6 +142,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek hafta tak roz temperature likho aur dekho sabse garam din kaun sa tha.",
@@ -175,22 +150,6 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 13.3",
-   "items": [
-    "Class me poocho: cricket, football, khokho, badminton - kaun khelta hai? - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"chart\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Class me poocho: cricket, football, khokho, badminton - kaun khelta hai?",
-    "Table banao aur sabse zyada khelne wala khel likho.",
-    "\"chart\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
    ]
   },
   {

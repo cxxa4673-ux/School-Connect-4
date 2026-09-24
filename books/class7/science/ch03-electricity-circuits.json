@@ -15,46 +15,52 @@
    "text": "Bijli ka rasta - circuit banate hain!"
   },
   {
-   "type": "p",
-   "text": "Bijli ke liye cell (battery), taar, switch aur bulb chahiye - inhe jodne par bandh paripath (circuit) banta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Bijli ka rasta - circuit banate hain! - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"paripath (circuit)\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Cell ka ________ (+) aur rin-atmak (-) sira hota hai.",
+     "a": "dhan-atmak"
+    },
+    {
+     "q": "Table dekhkar batao: Cell ka kaam kya hai?",
+     "a": "bijli deta hai"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghar me sambandh (series) aur samantar (parallel) jod ka farak hota hai - ghar me parallel jod hota hai taaki ek kharab ho to doosra chale.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Bijli ka rasta - circuit banate hain!",
-    "Bijli ke liye cell (battery), taar, switch aur bulb chahiye - inhe jodne par bandh paripath (circuit) banta hai.",
-    "\"paripath (circuit)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bijli ke liye cell (battery), taar, switch aur bulb chahiye - inhe jodne par bandh paripath (circuit) banta hai."
   },
   {
    "type": "p",
    "text": "Paripath bandh ho to bijli behti hai; khula ho to nahi. Switch isi liye lagta hai."
   },
   {
-   "type": "p",
-   "text": "Bijli ka behta hai - ise dhara (current) kehte hain. Cell ka dhan-atmak (+) aur rin-atmak (-) sira hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Paripath bandh ho to bijli behti hai; khula ho to nahi. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Bijli ke conductor: copper, ________ - inme bijli behti hai.",
+     "a": "aluminium"
+    },
+    {
+     "q": "Sahi ya galat batao: Insulator: plastic, lakdi - inme nahi behti (safety ke liye).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Paripath bandh ho to bijli behti hai; khula ho to nahi.",
-    "Bijli ka behta hai - ise dhara (current) kehte hain."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bijli ka behta hai - ise dhara (current) kehte hain. Cell ka dhan-atmak (+) aur rin-atmak (-) sira hota hai."
   },
   {
    "type": "p",
@@ -63,22 +69,6 @@
   {
    "type": "p",
    "text": "Ghar me sambandh (series) aur samantar (parallel) jod ka farak hota hai - ghar me parallel jod hota hai taaki ek kharab ho to doosra chale."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Bijli ke conductor: copper, aluminium - inme bijli behti hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"conductor\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Bijli ke conductor: copper, aluminium - inme bijli behti hai.",
-    "Insulator: plastic, lakdi - inme nahi behti (safety ke liye).",
-    "\"conductor\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -173,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do insulator ke naam likho.",
@@ -186,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek circuit ka diagram banao aur likho bulb kab jalega.",

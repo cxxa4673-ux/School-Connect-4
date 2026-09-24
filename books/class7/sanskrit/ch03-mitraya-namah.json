@@ -15,46 +15,48 @@
    "text": "Mitraya Namah (Mitrata) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Mitra (friend) ko namaskar - mitrata ka paath."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.1",
+   "title": "Ruko aur socho",
    "items": [
-    "Mitraya Namah (Mitrata) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"mitram\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Mitra (friend) ko ________ - mitrata ka paath.",
+     "a": "namaskar"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - mitram (dost), snehah (pyaar), vishvasah (trust).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Mitraya Namah (Mitrata) - shabd-arth, vakya aur abhyas.",
-    "Mitra (friend) ko namaskar - mitrata ka paath.",
-    "\"mitram\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Mitra (friend) ko namaskar - mitrata ka paath."
   },
   {
    "type": "p",
    "text": "Sachcha mitra mushkil me saath deta hai."
   },
   {
-   "type": "p",
-   "text": "Mitra praapti (dost milna) bhagya ki baat."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Sachcha mitra mushkil me saath deta hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: ________ mitra mushkil me saath deta hai.",
+     "a": "Sachcha"
+    },
+    {
+     "q": "Sahi ya galat batao: Mitra praapti (dost milna) bhagya ki baat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Sachcha mitra mushkil me saath deta hai.",
-    "Mitra praapti (dost milna) bhagya ki baat."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Mitra praapti (dost milna) bhagya ki baat."
   },
   {
    "type": "p",
@@ -63,20 +65,6 @@
   {
    "type": "p",
    "text": "Samvad ke roop me paath."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 3.3",
-   "items": [
-    "Shabd - mitram (dost), snehah (pyaar), vishvasah (trust). - ise apne shabdon me samjhao.",
-    "\"vishvasah\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Shabd - mitram (dost), snehah (pyaar), vishvasah (trust).",
-    "\"vishvasah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -166,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -179,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -192,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

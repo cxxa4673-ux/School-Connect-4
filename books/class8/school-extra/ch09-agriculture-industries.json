@@ -19,22 +19,6 @@
    "text": "Kheti (agriculture) Bharat ka mukhya vyavsay."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.1",
-   "items": [
-    "India: Agriculture and Industries (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kheti\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "India: Agriculture and Industries (GK) - padho, samjho, karo.",
-    "Kheti (agriculture) Bharat ka mukhya vyavsay.",
-    "\"kheti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
-  },
-  {
    "type": "p",
    "text": "Fasal - kharif (barish), rabi (sardi), zaid."
   },
@@ -43,42 +27,12 @@
    "text": "Sinchai (irrigation) - nahar, kuaan, drip."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.2",
-   "items": [
-    "Fasal - kharif (barish), rabi (sardi), zaid. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
-   ],
-   "answers": [
-    "Fasal - kharif (barish), rabi (sardi), zaid.",
-    "Sinchai (irrigation) - nahar, kuaan, drip."
-   ]
-  },
-  {
    "type": "p",
    "text": "Udyog (industry) - kapda, lohe-ispat, chini, IT."
   },
   {
    "type": "p",
    "text": "Kheti aur udyog dono desh ki reedh (backbone)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 9.3",
-   "items": [
-    "Udyog (industry) - kapda, lohe-ispat, chini, IT. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"sinchai\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Udyog (industry) - kapda, lohe-ispat, chini, IT.",
-    "Kheti aur udyog dono desh ki reedh (backbone).",
-    "\"sinchai\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "table",
@@ -159,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "India: Agriculture and Industries ke bare me ek line likho.",
@@ -172,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "India: Agriculture and Industries par 5 line likho - kya, kaise aur kyun.",
@@ -185,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

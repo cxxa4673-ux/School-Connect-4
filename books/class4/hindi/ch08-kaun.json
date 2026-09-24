@@ -15,24 +15,28 @@
    "text": "Kaun? (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
-   "type": "p",
-   "text": "Kavita me prashn (questions) hain - kaun kya karta hai?"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.1",
+   "title": "Ruko aur socho",
    "items": [
-    "(Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao.",
-    "\"kaun\" ka arth likho aur ek udaharan do."
+    {
+     "q": "Khaali sthaan bharo: Prashn ________ seekhne ka pehla kadam hai.",
+     "a": "poochhna"
+    },
+    {
+     "q": "shram kya hai? Apne shabdon me likho.",
+     "a": "Har kaam ke peeche ek vyakti ka shram (labour) hota hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka bhav: sawaal karo aur shram ko samman do.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "(Kavita) - kavita | bhav-arth, shabd aur abhyas.",
-    "Kavita me prashn (questions) hain - kaun kya karta hai?",
-    "\"kaun\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavita me prashn (questions) hain - kaun kya karta hai?"
   },
   {
    "type": "p",
@@ -45,16 +49,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.2",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Prashn poochhna seekhne ka pehla kadam hai. - ise apne shabdon me samjhao.",
-    "Kyun? Kaaran ke saath batao."
+    {
+     "q": "Khaali sthaan bharo: Kaam chhota ya bada nahi hota - sab ________ hai.",
+     "a": "zaroori"
+    },
+    {
+     "q": "Sahi ya galat batao: Jigyasa (curiosity) se gyaan badhta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "answers": [
-    "Prashn poochhna seekhne ka pehla kadam hai.",
-    "Har kaam ke peeche ek vyakti ka shram (labour) hota hai."
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -63,20 +69,6 @@
   {
    "type": "p",
    "text": "Shram ka samman karna chahiye."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "intext": true,
-   "title": "Path-prashn 8.3",
-   "items": [
-    "Kaam chhota ya bada nahi hota - sab zaroori hai. - ise apne shabdon me samjhao.",
-    "\"prashn\" ka arth likho aur ek udaharan do."
-   ],
-   "answers": [
-    "Kaam chhota ya bada nahi hota - sab zaroori hai.",
-    "\"prashn\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
-   ]
   },
   {
    "type": "p",
@@ -176,6 +168,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Shram ka matlab likho.",
@@ -189,6 +182,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "5 kaam aur unko karne wale ka naam likho.",
@@ -202,6 +196,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me kisi ke kaam ki tareef karo aur likho.",
