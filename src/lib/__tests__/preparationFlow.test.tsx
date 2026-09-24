@@ -175,17 +175,32 @@ describe("connected preparation workflows", () => {
     fireEvent.click(screen.getByText("Copy selected"));
     expect(screen.getByText("Revise optics · 1")).toBeTruthy();
   });
-  it("opens NCERT chapters in-app and tracks completion", () => {
+  it("opens NCERT chapters in-app and tracks completion", async () => {
     mount(<NCERTHub />);
     fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
     fireEvent.click(
       screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
     );
+    // proxy se PDF mili → same-origin reader
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        headers: { get: () => "application/pdf" },
+      })),
+    );
     // NCERT-style: chapter select karte hi PDF app ke andar open
     fireEvent.click(screen.getByRole("button", { name: "Chapter 1" }));
-    const frame = screen.getByTitle("Physics XII · Part I Chapter 1");
-    expect(frame.getAttribute("src")).toContain("/api/ncert/book");
-    expect(frame.getAttribute("src")).toContain("leph101");
+    await waitFor(() =>
+      expect(
+        screen
+          .getByTitle("Physics XII · Part I Chapter 1")
+          .getAttribute("src"),
+      ).toContain("/api/ncert/book"),
+    );
+    expect(
+      screen.getByTitle("Physics XII · Part I Chapter 1").getAttribute("src"),
+    ).toContain("leph101");
     fireEvent.click(screen.getByLabelText("Chapter 1 read"));
     cleanup();
     mount(<NCERTHub />);
@@ -193,9 +208,38 @@ describe("connected preparation workflows", () => {
     expect(
       screen.getByRole("button", { name: /1\/8 chapters read/ }),
     ).toBeTruthy();
+    vi.unstubAllGlobals();
   });
 
-  it("highlights me selected subject ke saare NCERT chapters dikhte hain", () => {
+  it("proxy fail hone par official NCERT PDF usi iframe me direct khulti hai", async () => {
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 502,
+        headers: { get: () => "application/json" },
+      })),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Chapter 2" }));
+    await waitFor(() =>
+      expect(
+        screen
+          .getByTitle("Physics XII · Part I Chapter 2")
+          .getAttribute("src"),
+      ).toContain("https://ncert.nic.in/textbook/pdf/leph102.pdf"),
+    );
+    // book app ke andar hi hai — nayi tab ka sirf fallback link hai
+    expect(screen.getByText(/Official NCERT file direct load ho rahi hai/))
+      .toBeTruthy();
+    vi.unstubAllGlobals();
+  });
+
+  it("highlights me selected subject ke saare NCERT chapters dikhte hain", async () => {
     mount(<NCERTHub />);
     fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
     // curated rich card bhi hai aur baaki chapters compact rows me bhi
@@ -206,12 +250,22 @@ describe("connected preparation workflows", () => {
     // curated chapter compact list me duplicate nahi hota
     expect(screen.getAllByText("Wave Optics").length).toBe(1);
     // ek click me PDF app ke andar open
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        headers: { get: () => "application/pdf" },
+      })),
+    );
     fireEvent.click(
       screen.getAllByRole("button", { name: "Open PDF →" })[0],
     );
-    expect(
-      screen.getByTitle("Physics XII · Part I Chapter 1"),
-    ).toBeTruthy();
+    await waitFor(() =>
+      expect(
+        screen.getByTitle("Physics XII · Part I Chapter 1"),
+      ).toBeTruthy(),
+    );
+    vi.unstubAllGlobals();
   });
   it("renders readiness with honest empty values and an actionable next step", () => {
     mount(<ReadinessOverview />);

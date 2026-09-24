@@ -49,6 +49,9 @@ export const NCERTHub: React.FC = () => {
   const { rows, put } = usePreparation();
   const [book, setBook] = useState('');
   const [chapter, setChapter] = useState<number | null>(null);
+  const [pdfSrc, setPdfSrc] = useState('');
+  const [pdfLoading, setPdfLoading] = useState(false);
+  const [pdfFallback, setPdfFallback] = useState(false);
   const entry = NCERT_BOOKS.find((b) => b.id === book);
   const chapterUrl =
     chapter !== null && book ? ncertPdf(book, chapter) : null;
@@ -69,6 +72,8 @@ export const NCERTHub: React.FC = () => {
   const openBook = (id: string) => {
     setBook(id);
     setChapter(null);
+    setPdfSrc('');
+    setPdfFallback(false);
   };
   const openChapter = (id: string, n: number) => {
     setBook(id);
@@ -81,6 +86,29 @@ export const NCERTHub: React.FC = () => {
     document
       .getElementById('ncert-reader-panel')
       ?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    const official = ncertPdf(id, n);
+    if (!official) {
+      setPdfSrc('');
+      return;
+    }
+    const proxied = ncertProxySrc(official, 1);
+    setPdfLoading(true);
+    setPdfSrc('');
+    // Proxy pehle — server PDF stream kar paya to same-origin reader chalta
+    // hai. Nahi (jaise 502) to official NCERT file isi iframe me direct load
+    // hoti hai: book app ke andar hi khulti hai, website par jump nahi hota.
+    fetch(proxied)
+      .then((res) => {
+        const ct = res.headers.get('content-type') || '';
+        const ok = res.ok && ct.includes('pdf');
+        setPdfFallback(!ok);
+        setPdfSrc(ok ? proxied : `${official}#page=1`);
+      })
+      .catch(() => {
+        setPdfFallback(true);
+        setPdfSrc(`${official}#page=1`);
+      })
+      .finally(() => setPdfLoading(false));
   };
   const toggleRead = (completed: boolean) => {
     if (chapter === null) return;
@@ -593,12 +621,32 @@ export const NCERTHub: React.FC = () => {
                   />
                   Chapter {chapter} padh liya
                 </label>
-                <iframe
-                  key={`${book}:${chapter}`}
-                  title={`${entry.name} Chapter ${chapter}`}
-                  src={ncertProxySrc(chapterUrl, 1)}
-                  className="w-full h-[70vh] rounded-xl bg-white border border-slate-700"
-                />
+                {pdfLoading && (
+                  <p className="text-xs text-slate-400 animate-pulse">
+                    PDF load ho raha hai…
+                  </p>
+                )}
+                {pdfFallback && !pdfLoading && (
+                  <p className="text-[11px] text-slate-500">
+                    Official NCERT file direct load ho rahi hai.{' '}
+                    <a
+                      className="text-emerald-300 underline"
+                      href={pdfSrc}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Official PDF ↗
+                    </a>
+                  </p>
+                )}
+                {pdfSrc && (
+                  <iframe
+                    key={`${book}:${chapter}:${pdfSrc}`}
+                    title={`${entry.name} Chapter ${chapter}`}
+                    src={pdfSrc}
+                    className="w-full h-[70vh] rounded-xl bg-white border border-slate-700"
+                  />
+                )}
               </>
             )}
           </div>
