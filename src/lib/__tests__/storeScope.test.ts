@@ -7,6 +7,7 @@ import {
   publishChecklist,
   publishedFlags,
   storeBadge,
+  sortStoreItems,
   storeClassOptions,
   storeSubjectOptions,
 } from '../storeScope';
@@ -132,5 +133,38 @@ describe('publish checklist (moderation queue nahi — bas publish ke waqt check
       storeVisible: false,
       approvalStatus: 'draft',
     });
+  });
+});
+
+describe('sort — naye / rating / daam', () => {
+  const items = [
+    item({ id: 'old-cheap', price: 'Free', rating: 3, createdAt: '2026-01-01T00:00:00.000Z' }),
+    item({ id: 'new-pricey', price: '₹299', rating: 4.9, createdAt: '2026-09-01T00:00:00.000Z' }),
+    item({ id: 'mid', price: '₹99', rating: 4.2, createdAt: '2026-05-01T00:00:00.000Z' }),
+  ];
+
+  it('naye pehle (default)', () => {
+    expect(sortStoreItems(items, 'new').map((i) => i.id)).toEqual(['new-pricey', 'mid', 'old-cheap']);
+  });
+
+  it('rating sabse zyada pehle', () => {
+    expect(sortStoreItems(items, 'rating').map((i) => i.id)).toEqual(['new-pricey', 'mid', 'old-cheap']);
+  });
+
+  it('daam kam se zyada (free sabse pehle)', () => {
+    expect(sortStoreItems(items, 'price-low').map((i) => i.id)).toEqual(['old-cheap', 'mid', 'new-pricey']);
+  });
+
+  it('daam zyada se kam', () => {
+    expect(sortStoreItems(items, 'price-high').map((i) => i.id)).toEqual(['new-pricey', 'mid', 'old-cheap']);
+  });
+
+  it('barabar rating/daam par naya pehle, aur original list nahi badalti', () => {
+    const same = [
+      item({ id: 'a', price: '₹10', createdAt: '2026-01-01T00:00:00.000Z' }),
+      item({ id: 'b', price: '₹10', createdAt: '2026-06-01T00:00:00.000Z' }),
+    ];
+    expect(sortStoreItems(same, 'price-low').map((i) => i.id)).toEqual(['b', 'a']);
+    expect(same.map((i) => i.id)).toEqual(['a', 'b']);
   });
 });

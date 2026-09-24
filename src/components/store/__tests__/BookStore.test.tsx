@@ -336,3 +336,78 @@ describe('Payout — kamai claim karna', () => {
     );
   });
 });
+
+describe('Store me sort aur "Padho" ka rasta', () => {
+  it('sort dropdown se daam/rating par order badalta hai', () => {
+    state.marketplaceItems = [
+      book({ id: 'cheap', title: 'Sasta notes', price: 'Free' }),
+      book({ id: 'pricey', title: 'Mehngi guide', price: '₹499' }),
+    ];
+    render(<BookStore />);
+    const titles = () =>
+      screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent || '');
+
+    fireEvent.change(screen.getByLabelText('Store ka sort'), { target: { value: 'price-low' } });
+    expect(titles()[0]).toBe('Sasta notes');
+
+    fireEvent.change(screen.getByLabelText('Store ka sort'), { target: { value: 'price-high' } });
+    expect(titles()[0]).toBe('Mehngi guide');
+  });
+
+  it('jo book apne paas hai, uspar Padho button Study kholta hai', async () => {
+    render(<BookStore />);
+    fireEvent.click(screen.getByRole('button', { name: /Free me lo/ }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Padho' })).toBeTruthy());
+    fireEvent.click(screen.getByRole('button', { name: 'Padho' }));
+    expect(state.setCurrentView).toHaveBeenCalledWith('study');
+  });
+
+  it('detail sheet me file aur Meri Study dono ke raste hain', async () => {
+    state.currentUser = { ...state.currentUser, purchasedItems: ['bk-1'] } as never;
+    render(<BookStore />);
+    fireEvent.click(screen.getByRole('button', { name: 'Dekho' }));
+    expect(screen.getByRole('link', { name: /File kholo/ })).toHaveProperty(
+      'href',
+      'https://example.com/book.pdf',
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Meri Study me padho/ }));
+    expect(state.setCurrentView).toHaveBeenCalledWith('study');
+  });
+});
+
+describe('Seller panel — latest ratings', () => {
+  it('apni books par aayi ratings kisne di, yahi dikhta hai', async () => {
+    state.currentUser = { ...state.currentUser, id: 'tea-1', name: 'Ravi Sir', role: 'teacher' } as never;
+    state.marketplaceItems = [book({ id: 'mine', authorId: 'tea-1', price: '₹299' })];
+    localStorage.setItem(
+      'sc_store_reviews_v1_seller',
+      JSON.stringify([
+        {
+          id: 'rev_1',
+          itemId: 'mine',
+          orderId: 'o1',
+          userId: 'stu-1',
+          userName: 'Aarav',
+          rating: 5,
+          text: 'Bahut badhiya notes',
+          createdAt: '2026-09-20T00:00:00.000Z',
+        },
+        {
+          id: 'rev_other',
+          itemId: 'someone-else-book',
+          orderId: 'o9',
+          userId: 'stu-2',
+          userName: 'Diya',
+          rating: 4,
+          createdAt: '2026-09-19T00:00:00.000Z',
+        },
+      ]),
+    );
+    render(<SellerPanel />);
+    expect(await screen.findByText('Latest ratings (1)')).toBeTruthy();
+    expect(screen.getByText('Aarav')).toBeTruthy();
+    expect(screen.getByText(/Bahut badhiya notes/)).toBeTruthy();
+    // Dusre seller ki book ka review yahan nahi aata.
+    expect(screen.queryByText('Diya')).toBeNull();
+  });
+});

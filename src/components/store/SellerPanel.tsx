@@ -111,6 +111,16 @@ export const SellerPanel: React.FC = () => {
     [orders, reviews, sellerId],
   );
   const payouts_summary = useMemo(() => payoutSummary(payouts), [payouts]);
+  /** Apni books par aayi latest ratings (kisne kya diya). */
+  const myItemIds = useMemo(() => new Set(myBooks.map((b) => b.id)), [myBooks]);
+  const recentRatings = useMemo(
+    () =>
+      reviews
+        .filter((r) => myItemIds.has(r.itemId))
+        .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+        .slice(0, 5),
+    [reviews, myItemIds],
+  );
   const claimablePaise = useMemo(
     () => availableForPayout(orders, payouts, sellerId),
     [orders, payouts, sellerId],
@@ -313,6 +323,38 @@ export const SellerPanel: React.FC = () => {
                 >
                   Payment received
                 </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* Recent ratings — sirf kharidne wale ki rating yahan dikhti hai */}
+      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
+        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+          <Star className="w-3.5 h-3.5" aria-hidden="true" />
+          Latest ratings ({recentRatings.length})
+        </h2>
+        {recentRatings.length === 0 ? (
+          <p className="mt-2 text-[11px] text-slate-500">
+            Abhi koi rating nahi — jo khareedenge wahi rate kar payenge.
+          </p>
+        ) : (
+          <ul className="mt-2 space-y-1.5">
+            {recentRatings.map((r) => (
+              <li
+                key={r.id}
+                className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
+              >
+                <span className="text-xs text-slate-200">{r.userName || 'Student'}</span>
+                <span className="flex items-center gap-0.5 text-amber-300 text-[11px] font-bold">
+                  {r.rating}
+                  <Star className="w-3 h-3 fill-amber-300" aria-hidden="true" />
+                </span>
+                {r.text && <span className="text-[11px] text-slate-400 truncate">“{r.text}”</span>}
+                <span className="ml-auto text-[10px] text-slate-500">
+                  {String(r.createdAt).slice(0, 10)}
+                </span>
               </li>
             ))}
           </ul>

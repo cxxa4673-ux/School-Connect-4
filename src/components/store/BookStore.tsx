@@ -5,9 +5,12 @@ import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import {
   filterStoreItems,
   listedStoreItems,
+  sortStoreItems,
+  STORE_SORTS,
   storeBadge,
   storeClassOptions,
   storeSubjectOptions,
+  type StoreSort,
 } from '../../lib/storeScope';
 import {
   buildReview,
@@ -16,7 +19,6 @@ import {
   entitledItemIds,
   loadOrders,
   loadReviews,
-  ownsItem,
   pendingOrderFor,
   ratingForItem,
   saveOrders,
@@ -61,6 +63,7 @@ export const BookStore: React.FC = () => {
   const [classLevel, setClassLevel] = useState<number | 'all'>('all');
   const [subject, setSubject] = useState<string>('all');
   const [query, setQuery] = useState('');
+  const [sort, setSort] = useState<StoreSort>('new');
   const [orders, setOrders] = useState<StoreOrder[]>(() => loadOrders(currentUser?.id || 'guest'));
   const [reviews, setReviews] = useState<StoreReview[]>(() => loadReviews(currentUser?.id || 'guest'));
   const [openItem, setOpenItem] = useState<StoreItem | null>(null);
@@ -87,12 +90,19 @@ export const BookStore: React.FC = () => {
   const classOptions = useMemo(() => storeClassOptions(listed), [listed]);
   const subjectOptions = useMemo(() => storeSubjectOptions(listed), [listed]);
   const visible = useMemo(
-    () => filterStoreItems(listed, { classLevel, subject, query }),
-    [listed, classLevel, subject, query],
+    () => sortStoreItems(filterStoreItems(listed, { classLevel, subject, query }), sort),
+    [listed, classLevel, subject, query, sort],
   );
 
-  const ownedIds = useMemo(() => entitledItemIds(orders), [orders]);
-  const isOwned = (item: StoreItem) => ownsItem(orders, item.id) || item.isBundled === true;
+  // Apne paas kya hai: paid orders + profile ki library (purane/legacy purchases).
+  const ownedIds = useMemo(
+    () =>
+      Array.from(
+        new Set([...entitledItemIds(orders), ...(currentUser?.purchasedItems || [])]),
+      ),
+    [orders, currentUser?.purchasedItems],
+  );
+  const isOwned = (item: StoreItem) => ownedIds.includes(item.id) || item.isBundled === true;
 
   const ratingOf = (item: StoreItem) => {
     const fromReviews = ratingForItem(reviews, item.id);
@@ -262,9 +272,26 @@ export const BookStore: React.FC = () => {
           </div>
         )}
 
-        <p className="mt-2 text-[11px] text-slate-400">
-          {visible.length} material{visible.length === 1 ? '' : 's'} · {ownedIds.length} aapke paas
-        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <p className="text-[11px] text-slate-400">
+            {visible.length} material{visible.length === 1 ? '' : 's'} · {ownedIds.length} aapke paas
+          </p>
+          <label className="ml-auto flex items-center gap-1.5 text-[11px] text-slate-400">
+            <span>Sort:</span>
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as StoreSort)}
+              aria-label="Store ka sort"
+              className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-[11px] text-slate-200 focus:outline-none focus:border-blue-500"
+            >
+              {STORE_SORTS.map((sopt) => (
+                <option key={sopt.id} value={sopt.id}>
+                  {sopt.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -340,10 +367,20 @@ export const BookStore: React.FC = () => {
 
                   <div className="mt-auto pt-3 flex items-center gap-2">
                     {owned ? (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
-                        <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        Aapke paas hai
-                      </span>
+                      <>
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
+                          <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          Aapke paas hai
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setCurrentView('study' as never)}
+                          className="ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+                        >
+                          <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                          Padho
+                        </button>
+                      </>
                     ) : pending ? (
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300">
                         <Clock className="w-3.5 h-3.5" aria-hidden="true" />
@@ -494,14 +531,28 @@ export const BookStore: React.FC = () => {
 
               <div className="mt-4 flex items-center gap-2">
                 {isOwned(openItem) ? (
-                  <a
-                    href={openItem.url || undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
-                  >
-                    Kholo ↗
-                  </a>
+                  <>
+                    {openItem.url && (
+                      <a
+                        href={openItem.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+                      >
+                        File kholo ↗
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenItem(null);
+                        setCurrentView('study' as never);
+                      }}
+                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-[11px] font-bold"
+                    >
+                      Meri Study me padho
+                    </button>
+                  </>
                 ) : (
                   <button
                     type="button"

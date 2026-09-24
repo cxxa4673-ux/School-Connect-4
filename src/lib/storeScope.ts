@@ -38,6 +38,39 @@ export const storeClassOptions = (items: StoreItem[]): number[] => {
 export const storeSubjectOptions = (items: StoreItem[]): string[] =>
   [...new Set(items.map((i) => (i.subject || '').trim()).filter(Boolean))].sort();
 
+export type StoreSort = 'new' | 'rating' | 'price-low' | 'price-high';
+
+export const STORE_SORTS: Array<{ id: StoreSort; label: string }> = [
+  { id: 'new', label: 'Naye pehle' },
+  { id: 'rating', label: 'Rating' },
+  { id: 'price-low', label: 'Daam: kam se zyada' },
+  { id: 'price-high', label: 'Daam: zyada se kam' },
+];
+
+/** Store ka sort — rating/daam par, aur barabar hone par naye pehle. */
+export const sortStoreItems = (items: StoreItem[], sort: StoreSort): StoreItem[] => {
+  const byNew = (a: StoreItem, b: StoreItem) =>
+    String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+  const list = [...items];
+  switch (sort) {
+    case 'rating':
+      return list.sort(
+        (a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0) || byNew(a, b),
+      );
+    case 'price-low':
+      return list.sort(
+        (a, b) => parsePriceToPaise(a.price) - parsePriceToPaise(b.price) || byNew(a, b),
+      );
+    case 'price-high':
+      return list.sort(
+        (a, b) => parsePriceToPaise(b.price) - parsePriceToPaise(a.price) || byNew(a, b),
+      );
+    case 'new':
+    default:
+      return list.sort(byNew);
+  }
+};
+
 export type StoreFilter = {
   classLevel: number | 'all';
   subject: string | 'all';
