@@ -67,7 +67,7 @@ const TYPE_CHIP: Record<string, string> = {
  * hai: ek jagah badlo to poore app me badalta hai.
  */
 export const Library: React.FC = () => {
-  const { currentUser, marketplaceItems } = useApp();
+  const { currentUser, marketplaceItems, setCurrentView } = useApp();
   // PYQ/syllabus se "Library me kholo" aaya ho to seedha usi chapter par khulo.
   const focus = useMemo(() => takeLibraryFocus(), []);
   const [section, setSection] = useState<'ncert' | 'school'>(focus ? 'school' : 'ncert');
@@ -94,7 +94,7 @@ export const Library: React.FC = () => {
             </p>
           </div>
         </div>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap items-center gap-2">
           {(
             [
               ['ncert', 'NCERT Hub'],
@@ -114,6 +114,23 @@ export const Library: React.FC = () => {
               {label}
             </button>
           ))}
+
+          {/* Base ek hi hai — isliye yahan se hi Store aur Study tak jaata hai. */}
+          <span className="hidden sm:block h-5 w-px bg-slate-700 mx-1" aria-hidden="true" />
+          <button
+            type="button"
+            onClick={() => setCurrentView('book-store' as never)}
+            className="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800/70 text-amber-200 hover:bg-slate-800 hover:text-amber-100 transition"
+          >
+            Book Store ↗
+          </button>
+          <button
+            type="button"
+            onClick={() => setCurrentView('study' as never)}
+            className="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800/70 text-blue-200 hover:bg-slate-800 hover:text-blue-100 transition"
+          >
+            Study / Meri Study ↗
+          </button>
         </div>
       </div>
 

@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { SubjectName } from '../../types';
 import { examTargetLabel } from '../../lib/examSchedule';
 import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search } from 'lucide-react';
+import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { primarySubject } from '../../lib/teacherSubject';
 
 export const SyllabusTracker: React.FC = () => {
@@ -451,6 +452,13 @@ export const SyllabusTracker: React.FC = () => {
                         </div>
                       ))}
                     </div>
+
+                    {/* Is chapter ka Library material — Library hi base hai, isliye
+                        yahan wahi dikhta hai (teacher/admin wahan badle, yahan turant). */}
+                    <ChapterLibraryStrip
+                      subject={ch.subject as never}
+                      chapter={ch.name}
+                    />
                   </div>
                 )}
               </div>

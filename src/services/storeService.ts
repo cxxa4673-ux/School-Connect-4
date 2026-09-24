@@ -264,9 +264,18 @@ export const sellerOrders = (orders: StoreOrder[], sellerId: string): StoreOrder
 
 export const loadPayouts = (uid: string): StorePayout[] => readCache(payoutKey(uid), uid);
 
-export const savePayouts = (uid: string, rows: StorePayout[]): void => {
+export const savePayouts = (
+  uid: string,
+  rows: StorePayout[],
+  opts: { cloud?: boolean } = {},
+): void => {
   writeCache(payoutKey(uid), uid, rows);
-  void upsertCollection('storePayouts', rows as unknown as Record<string, unknown>[]);
+  if (opts.cloud === false) return;
+  // RLS insert sirf apne payout ka deta hai — doosre seller ke rows cloud par
+  // nahi bhejte (warna poora batch reject ho jata).
+  const mine = rows.filter((p) => p.sellerId === uid);
+  if (mine.length === 0) return;
+  void upsertCollection('storePayouts', mine as unknown as Record<string, unknown>[]);
 };
 
 export const fetchPayouts = async (): Promise<StorePayout[]> => {
@@ -289,6 +298,22 @@ export const buildPayout = (
   periodTo: to,
   createdAt: now,
 });
+
+/**
+ * Kitna paisa payout ke liye taiyar hai = kamai (net) − jo pehle se maanga/
+ * bheja gaya. Kabhi negative nahi — paisa aage nahi khinch sakte.
+ */
+export const availableForPayout = (
+  orders: StoreOrder[],
+  payouts: StorePayout[],
+  sellerId: string,
+): number => {
+  const net = computeSellerStats(orders, [], sellerId).netPaise;
+  const claimed = payouts
+    .filter((p) => p.sellerId === sellerId)
+    .reduce((acc, p) => acc + p.amountPaise, 0);
+  return Math.max(0, net - claimed);
+};
 
 export const payoutSummary = (payouts: StorePayout[]) => ({
   pendingPaise: payouts

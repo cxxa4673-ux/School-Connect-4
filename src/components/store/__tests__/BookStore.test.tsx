@@ -288,3 +288,51 @@ describe('Seller panel — payment gateway status', () => {
     }
   });
 });
+
+describe('Payout — kamai claim karna', () => {
+  const paidOrder = (id: string, itemId: string) => ({
+    id,
+    itemId,
+    itemTitle: 'Book',
+    buyerId: 'stu-1',
+    buyerName: 'Aarav',
+    sellerId: 'tea-1',
+    amountPaise: 29900,
+    currency: 'INR',
+    status: 'paid',
+    gateway: 'manual',
+    platformFeePaise: 4485,
+    sellerEarningPaise: 25415,
+    createdAt: '2026-09-01T00:00:00.000Z',
+    updatedAt: '2026-09-01T00:00:00.000Z',
+  });
+
+  beforeEach(() => {
+    state.currentUser = { ...state.currentUser, id: 'tea-1', name: 'Ravi Sir', role: 'teacher' } as never;
+    localStorage.setItem('sc_store_orders_v1_seller', JSON.stringify([paidOrder('o1', 'bk-1')]));
+  });
+
+  it('claim karne layak rakam dikhti hai aur payout maangne par record banta hai', async () => {
+    render(<SellerPanel />);
+    const btn = await screen.findByRole('button', { name: /Payout maango \(₹254\.15\)/ });
+    fireEvent.click(btn);
+    await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
+    expect(screen.getByRole('status').textContent).toMatch(/Payout request ban gayi/);
+
+    const saved = JSON.parse(localStorage.getItem('sc_store_payouts_v1_tea-1') || '[]');
+    expect(saved).toHaveLength(1);
+    expect(saved[0]).toMatchObject({ sellerId: 'tea-1', amountPaise: 25415, status: 'pending' });
+  });
+
+  it('ek baar maangne ke baad dobara wahi rakam claim nahi hoti', async () => {
+    render(<SellerPanel />);
+    fireEvent.click(await screen.findByRole('button', { name: /Payout maango/ }));
+    await waitFor(() => expect(localStorage.getItem('sc_store_payouts_v1_tea-1')).toBeTruthy());
+    cleanup();
+    render(<SellerPanel />);
+    expect(await screen.findByRole('button', { name: /kuch pending nahi/ })).toHaveProperty(
+      'disabled',
+      true,
+    );
+  });
+});

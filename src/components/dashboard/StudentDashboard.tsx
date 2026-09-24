@@ -21,6 +21,7 @@ import {
   StreakCounter,
   fireGoalConfetti,
 } from '../ui/animations';
+import { LibraryQuickCard } from './LibraryQuickCard';
 
 export const StudentDashboard: React.FC = () => {
   const {
@@ -714,6 +715,9 @@ export const StudentDashboard: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column (2 cols on desktop) */}
         <div className="lg:col-span-2 space-y-6">
+          {/* Library / Book Store / Meri Study — ek tap me (Library hi base hai) */}
+          <LibraryQuickCard />
+
           {/* Quick PYQ Launcher Box */}
           <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div className="flex items-center justify-between mb-3">

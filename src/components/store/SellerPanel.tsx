@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import {
+  availableForPayout,
+  buildPayout,
   computeSellerStats,
   fetchOrders,
   fetchPayouts,
@@ -12,6 +14,7 @@ import {
   payoutSummary,
   ratingForItem,
   saveOrders,
+  savePayouts,
   sellerOrders,
   updateOrderStatus,
 } from '../../services/storeService';
@@ -51,7 +54,8 @@ export const SellerPanel: React.FC = () => {
   const [refreshed, setRefreshed] = useState(false);
   const [notice, setNotice] = useState('');
   const [gatewayStatus, setGatewayStatus] = useState<GatewayStatus | null>(null);
-  const [payouts, setPayouts] = useState(() => loadPayouts('seller'));
+  // Payout records seller ke apne id par likhte hain (RLS bhi wahi maangta hai).
+  const [payouts, setPayouts] = useState(() => loadPayouts(sellerId));
 
   // Payment gateway ka status — kaunsa live hai (koi secret client tak nahi aata).
   React.useEffect(() => {
@@ -107,6 +111,30 @@ export const SellerPanel: React.FC = () => {
     [orders, reviews, sellerId],
   );
   const payouts_summary = useMemo(() => payoutSummary(payouts), [payouts]);
+  const claimablePaise = useMemo(
+    () => availableForPayout(orders, payouts, sellerId),
+    [orders, payouts, sellerId],
+  );
+
+  /**
+   * Payout maango: itni kamai ab tak claim nahi hui, uske liye ek pending
+   * payout record banta hai (platform use settle karke 'paid' karta hai).
+   * Isse paisa khinchne ka hisaab hamesha ek jagah rehta hai.
+   */
+  const requestPayout = () => {
+    if (claimablePaise <= 0) return;
+    const paid = myOrders.filter((o) => o.status === 'paid');
+    const from = paid.length > 0
+      ? paid.reduce((min, o) => (o.createdAt < min ? o.createdAt : min), paid[0].createdAt)
+      : now;
+    const record = buildPayout(sellerId, claimablePaise, from, now, now);
+    const next = [...payouts, record];
+    setPayouts(next);
+    savePayouts(sellerId, next);
+    setNotice(
+      `Payout request ban gayi: ${formatPaise(claimablePaise)} — platform settle karke 'paid' mark karega.`,
+    );
+  };
 
   /** Offline/UPI payment aane par seller khud confirm karta hai. */
   const markPaid = (order: StoreOrder) => {
@@ -183,6 +211,16 @@ export const SellerPanel: React.FC = () => {
           <span className="px-2 py-0.5 rounded-md border border-slate-700 bg-slate-800/60 text-slate-300 font-semibold">
             {formatPaise(payouts_summary.paidPaise)} bheja gaya
           </span>
+          <button
+            type="button"
+            onClick={requestPayout}
+            disabled={claimablePaise <= 0}
+            className="ml-auto px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {claimablePaise > 0
+              ? `Payout maango (${formatPaise(claimablePaise)})`
+              : 'Payout ke liye kuch pending nahi'}
+          </button>
         </p>
 
         {refreshed && (
