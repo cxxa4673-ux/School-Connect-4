@@ -7,7 +7,6 @@ import {
   ncertSubjectsFor,
   ncertProxySrc,
 } from '../../lib/ncertScope';
-import { field, button, secondary } from '../preparation/PrepUI';
 import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, Bookmark } from 'lucide-react';
 
 type NcertSubject = 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
@@ -41,39 +40,43 @@ export const NCERTHub: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeReadingChapter, setActiveReadingChapter] = useState<NCERTChapterData | null>(null);
 
-  /* merged textbook reader — books open in-app via the /api/ncert/book proxy */
+  /* NCERT-style reader: class apne aap, book select karo, chapter select karo,
+     PDF app ke andar khulti hai — koi extra control nahi. */
   const { rows, put } = usePreparation();
   const [book, setBook] = useState('');
-  const [chapter, setChapter] = useState(1);
-  const [page, setPage] = useState(1);
-  const [showPdf, setShowPdf] = useState(false);
-  const [message, setMessage] = useState('');
+  const [chapter, setChapter] = useState<number | null>(null);
   const entry = NCERT_BOOKS.find((b) => b.id === book);
-  const url = ncertPdf(book, chapter);
+  const chapterUrl =
+    chapter !== null && book ? ncertPdf(book, chapter) : null;
   const saved = rows.find(
     (r) =>
       r.kind === 'reading' &&
       r.data.book === book &&
       r.data.chapter === chapter,
   );
-  const openBook = (id: string, ch?: number) => {
-    const history = rows
-      .filter((r) => r.kind === 'reading' && r.data.book === id)
-      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-    const r = ch ? history.find((x) => x.data.chapter === ch) : history[0];
+  const isChapterRead = (id: string, n: number) =>
+    rows.some(
+      (r) =>
+        r.kind === 'reading' &&
+        r.data.book === id &&
+        r.data.chapter === n &&
+        r.data.completed === true,
+    );
+  const openBook = (id: string) => {
     setBook(id);
-    setChapter(ch || Number(r?.data.chapter || 1));
-    setPage(Number(r?.data.page || 1));
-    setShowPdf(false);
-    setMessage('');
+    setChapter(null);
   };
-  const savePosition = (completed: boolean) => {
-    if (!Number.isInteger(page) || page < 1 || page > 2000) {
-      setMessage('Enter a page from 1 to 2000.');
-      return;
-    }
-    put('reading', `${book}:${chapter}`, { book, chapter, page, completed });
-    setMessage('Reading position saved.');
+  const openChapter = (n: number) => {
+    setChapter(n);
+    put('reading', `${book}:${n}`, {
+      book,
+      chapter: n,
+      completed: isChapterRead(book, n),
+    });
+  };
+  const toggleRead = (completed: boolean) => {
+    if (chapter === null) return;
+    put('reading', `${book}:${chapter}`, { book, chapter, completed });
   };
   const booksInView = NCERT_BOOKS.filter(
     (b) => b.classLevel === selectedClass && b.subject === selectedSubject,
@@ -511,7 +514,7 @@ export const NCERTHub: React.FC = () => {
                 </p>
                 <h3 className="text-sm font-bold text-white my-1">{b.name}</h3>
                 <p className="text-[11px] text-slate-400">
-                  {done}/{b.chapters} chapters read · Open / resume →
+                  {done}/{b.chapters} chapters read · Open →
                 </p>
               </button>
             );
@@ -531,83 +534,46 @@ export const NCERTHub: React.FC = () => {
           )}
         </div>
 
-        {entry && url && (
+        {entry && (
           <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-sm font-bold text-white mr-auto">
-                {entry.name}
-              </h3>
-              <label className="flex gap-2 items-center text-xs text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={saved?.data.completed === true}
-                  onChange={(e) => savePosition(e.target.checked)}
-                />
-                Chapter read
-              </label>
-            </div>
-            <div className="flex flex-wrap items-end gap-2">
-              <label className="text-xs text-slate-400">
-                Chapter file
-                <select
-                  className={field}
-                  value={chapter}
-                  onChange={(e) => openBook(book, Number(e.target.value))}
+            <h3 className="text-sm font-bold text-white">{entry.name}</h3>
+            <div className="flex flex-wrap gap-1.5">
+              {Array.from({ length: entry.chapters }, (_, i) => (
+                <button
+                  key={i}
+                  onClick={() => openChapter(i + 1)}
+                  className={`px-3 py-1.5 rounded-lg border text-xs transition ${
+                    chapter === i + 1
+                      ? 'border-emerald-500 bg-emerald-600 text-white font-bold'
+                      : isChapterRead(book, i + 1)
+                        ? 'border-emerald-700 bg-emerald-950/40 text-emerald-300'
+                        : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-emerald-500/40'
+                  }`}
                 >
-                  {Array.from({ length: entry.chapters }, (_, i) => (
-                    <option key={i} value={i + 1}>
-                      File {i + 1}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="text-xs text-slate-400">
-                PDF page
-                <input
-                  className={field}
-                  type="number"
-                  min="1"
-                  max="2000"
-                  value={page}
-                  onChange={(e) => setPage(Number(e.target.value))}
-                />
-              </label>
-              <button
-                className={button}
-                onClick={() => {
-                  savePosition(saved?.data.completed === true);
-                  setShowPdf(true);
-                }}
-              >
-                Save & open reader
-              </button>
-              <a
-                className={secondary}
-                href={`${url}#page=${page}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Official PDF ↗
-              </a>
+                  {isChapterRead(book, i + 1) ? '✓ ' : ''}
+                  Chapter {i + 1}
+                </button>
+              ))}
             </div>
-            {message && (
-              <p role="status" className="text-xs text-emerald-300">
-                {message}
-              </p>
+            {chapter !== null && chapterUrl && (
+              <>
+                <label className="flex gap-2 items-center text-xs text-slate-300">
+                  <input
+                    type="checkbox"
+                    aria-label={`Chapter ${chapter} read`}
+                    checked={saved?.data.completed === true}
+                    onChange={(e) => toggleRead(e.target.checked)}
+                  />
+                  Chapter {chapter} padh liya
+                </label>
+                <iframe
+                  key={`${book}:${chapter}`}
+                  title={`${entry.name} Chapter ${chapter}`}
+                  src={ncertProxySrc(chapterUrl, 1)}
+                  className="w-full h-[70vh] rounded-xl bg-white border border-slate-700"
+                />
+              </>
             )}
-            {showPdf && (
-              <iframe
-                key={`${book}:${chapter}:${saved?.data.page || page}`}
-                title={`${entry.name} chapter file ${chapter}`}
-                src={ncertProxySrc(url, Number(saved?.data.page) || page)}
-                className="w-full h-[65vh] rounded-xl bg-white border border-slate-700"
-              />
-            )}
-            <p className="text-[11px] text-slate-500">
-              Book app ke andar hi khulti hai (official NCERT file server se
-              proxy hoti hai). Page number save karke agli baar wahin resume
-              karein; file numbering NCERT downloads ke anusar hai.
-            </p>
           </div>
         )}
       </div>

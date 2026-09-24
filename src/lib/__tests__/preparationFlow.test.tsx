@@ -175,34 +175,24 @@ describe("connected preparation workflows", () => {
     fireEvent.click(screen.getByText("Copy selected"));
     expect(screen.getByText("Revise optics · 1")).toBeTruthy();
   });
-  it("resumes an explicit NCERT page and tracks chapter completion", () => {
+  it("opens NCERT chapters in-app and tracks completion", () => {
     mount(<NCERTHub />);
     fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
     fireEvent.click(
       screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
     );
-    fireEvent.change(screen.getByLabelText("PDF page"), {
-      target: { value: "9" },
-    });
-    fireEvent.click(screen.getByText("Save & open reader"));
-    expect(
-      screen
-        .getByTitle("Physics XII · Part I chapter file 1")
-        .getAttribute("src"),
-    ).toContain("#page=9");
-    fireEvent.click(screen.getByLabelText("Chapter read"));
+    // NCERT-style: chapter select karte hi PDF app ke andar open
+    fireEvent.click(screen.getByRole("button", { name: "Chapter 1" }));
+    const frame = screen.getByTitle("Physics XII · Part I Chapter 1");
+    expect(frame.getAttribute("src")).toContain("/api/ncert/book");
+    expect(frame.getAttribute("src")).toContain("leph101");
+    fireEvent.click(screen.getByLabelText("Chapter 1 read"));
     cleanup();
     mount(<NCERTHub />);
     fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
-    fireEvent.click(
-      screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
-    );
-    expect((screen.getByLabelText("PDF page") as HTMLInputElement).value).toBe(
-      "9",
-    );
     expect(
-      (screen.getByLabelText("Chapter read") as HTMLInputElement).checked,
-    ).toBe(true);
+      screen.getByRole("button", { name: /1\/8 chapters read/ }),
+    ).toBeTruthy();
   });
   it("renders readiness with honest empty values and an actionable next step", () => {
     mount(<ReadinessOverview />);
