@@ -89,6 +89,168 @@
    "text": "Van de Graaff generator aur unke upyog (tvarak-kann)."
   },
   {
+   "type": "p",
+   "text": "Vidyut vibhav (potential) kshetr ka woh gun hai jo batata hai ki ek ikai dhanatmak aavesh ko kisi bindu tak laane me kitna kaam karna padega. Do bindu aaveshon ke beech vibhavantar V = W/q hota hai, aur vaidyut vibhavantar ki ikai volt (V) hai: 1 volt = 1 joule/coulomb. Vibhav ek adish (scalar) raashi hai - isliye kaam karna bahut aasan ho jaata hai, sirf sankhya jodni hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Bindu aavesh q ke kaaran vibhav V = k q / r hota hai. Dhanatmak aavesh ke paas vibhav dhanatmak aur rinatmak aavesh ke paas rinatmak hota hai; anant par vibhav shoonya maan liya jaata hai. Aavesh ke samooh ke kaaran vibhav us sabhi aaveshon ke vibhavon ka alag-beej yog hota hai (superposition) - isi liye pehle vibhav nikaalo, phir usse kshetr nikalna zyada aasan padta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kshetr aur vibhav ka rishta: E = -dV/dr. Yaani kshetr vibhav ke ghataane ki disha me hota hai, aur kshetr ki teevrata vibhav-prishth ke lambvat (perpendicular) hoti hai. Ek hi vibhav-prishth ke kisi bhi do bindu ke beech vibhavantar shoonya hota hai, isliye us prishth ke saath aavesh ghumane me koi kaam nahi hota. Kheenchne wala niyam bhi isi se nikalta hai: E = -dV/dr ka matlab hai - jahan vibhav sabse tezi se gira raha hai, wahan kshetr sabse tez hai."
+  },
+  {
+   "type": "p",
+   "text": "Sthitij urja (potential energy): do aaveshon ke ek yugm ki urja U = k q1 q2 / r hoti hai. Samaan aaveshon me ise dhanatmak milta hai (unhe paas laane me kaam karna padta hai), vipreet aaveshon me rinatmak. Kai aaveshon ke sistam ke liye sabhi yugmon ki urja jodni padti hai. Yehi urja aavesh ke sanrakshan ke vichaar se jud jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Chalak (conductor) ke andar vidyut kshetr shoonya hota hai - kyunki uske free electron apne aap ko aise jama kar lete hain ki andar kshetr khatam ho jaaye. Isi kaaran chalak ke andar har jagah vibhav samaan hota hai (chalak ek samvibhavi prishth hai), aur koi bhi alag aavesh chalak ki bahari saath (surface) par jama hota hai. Bahari saath ke paas E = sigma / epsilon0 hota hai aur saath ke theek bahar kshetr saath ke lambvat hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Yadi ek alag chalak ke andar ek gofa (cavity) ho, to gofa ke andar kshetr shoonya rehta hai (isliye electric equipment ko dhaatu ke khol me rakhte hain). Bahari aavesh chahe kitna bhi bada ho, gofa ke andar ke upkaran surakshit rehte hain - ise hi vidyut parikshan kehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Dhara-asankran (capacitance) batata hai ki koi sistam kitna aavesh sambhaal sakta hai: C = Q/V. Iski ikai farad (F) hai; vyavahar me microfarad (10^-6 F) aur picofarad (10^-12 F) chhote capacitor ke liye istemaal hote hain. Ek samtal samaanantar plate capacitor ke liye C = epsilon0 A / d (hawa/vacuum me) aur K paravidyutank wale madhyam me C = K epsilon0 A / d. Yaani plate ka kshetrafal badhao ya doori kam karo - dhara-asankran badh jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Dhara-asankran me dielectric (kuchalank) ki bhumika: dielectric ke andar aaveshit kan bahar kshetr ki disha me thoda khisak jaate hain aur poorvgrahan (polarisation) ban jaata hai. Isse andar ka kshetr kam ho jaata hai, isliye ek hi aavesh par vibhav antar kam lagta hai - yaani dhara-asankran K guna badh jaata hai. Isi kaaran capacitor me mica, kerosene ya kagaz ki parat dali jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan (combination): sreni (series) me har capacitor par aavesh ek hi hota hai aur vibhav bant jaata hai - 1/C = 1/C1 + 1/C2 + ... ; samantar (parallel) me vibhav ek hi hota hai aur aavesh bant jaata hai - C = C1 + C2 + ... Sreni me saman dhara-asankran chhota ho jaata hai, samantar me bada. Ye niyam pratirodh ke theek ulta hai - yaad rakhne ka aasan tarika."
+  },
+  {
+   "type": "p",
+   "text": "Charged capacitor me bhandha urja U = (1/2) C V^2 = (1/2) QV = Q^2 / 2C hoti hai. Yeh urja plate ke beech ke kshetr me hi jama hoti hai. Kshetr ki prati ikai aayatan me bhandha urja ko urja ghanatva (energy density) kehte hain: u = (1/2) epsilon0 E^2. Yahi vichaar aage vidyut-chumbbakiya tarangon aur prakash ke vichaar me kaam aata hai."
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn 1 - sreni aur samantar",
+   "lines": [
+    [
+     "3 microF aur 6 microF ke do capacitor (a) sreni me aur (b) samantar me jode gaye hain. Dono sthiti me tulaya dhara-asankran nikaalo.",
+     ""
+    ],
+    [
+     "Sreni:",
+     "1/C = 1/3 + 1/6 = 1/2, isliye C = 2 microF"
+    ],
+    [
+     "Samantar:",
+     "C = 3 + 6 = 9 microF"
+    ],
+    [
+     "Uttar:",
+     "Sreni me 2 microF, samantar me 9 microF."
+    ]
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn 2 - plate capacitor",
+   "lines": [
+    [
+     "Ek samtal capacitor ki plate ka kshetrafal 0.02 m^2 aur unke beech ki doori 1 mm hai. Khali jagah me iski dhara-asankran nikaalo.",
+     ""
+    ],
+    [
+     "Sutra:",
+     "C = epsilon0 A / d"
+    ],
+    [
+     "Rakhne par:",
+     "C = 8.85 x 10^-12 x 0.02 / 0.001"
+    ],
+    [
+     "Hisab:",
+     "C = 1.77 x 10^-10 F"
+    ],
+    [
+     "Uttar:",
+     "C ~ 177 pF."
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Dhyan rakhne ki baat"
+   ],
+   "rows": [
+    [
+     "Bindu aavesh ka vibhav",
+     "V = k q / r",
+     "Adish raashi - chinh ke saath jodo"
+    ],
+    [
+     "Kshetr aur vibhav",
+     "E = -dV/dr",
+     "E vibhav-prishth ke lambvat hota hai"
+    ],
+    [
+     "Yugm ki urja",
+     "U = k q1 q2 / r",
+     "Samaan aaveshon me dhanatmak"
+    ],
+    [
+     "Plate capacitor",
+     "C = epsilon0 A / d",
+     "A kshetrafal, d doori"
+    ],
+    [
+     "Dielectric ke saath",
+     "C = K epsilon0 A / d",
+     "K paravidyutank"
+    ],
+    [
+     "Samantar sanyojan",
+     "C = C1 + C2 + ...",
+     "Vibhav ek hi rehta hai"
+    ],
+    [
+     "Sreni sanyojan",
+     "1/C = 1/C1 + 1/C2 + ...",
+     "Aavesh ek hi rehta hai"
+    ],
+    [
+     "Bhandhi urja",
+     "U = (1/2) C V^2",
+     "Prashn me V ya Q - jo diya ho wahi lagao"
+    ]
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Sreni aur samantar ke sutra ulte laga dena - yaad rakho, capacitor me sreni ka niyam pratirodh ke samantar jaisa hota hai.",
+    "Vibhav ko saadish maan lena: vibhav adish hai, isliye do aaveshon ke beech ke bindu par dono vibhav sirf jodne hain (disha ka sawal nahi).",
+    "Chalak ke andar kshetr shoonya hai, par vibhav shoonya nahi - yeh assertion-reason ka pyaara prashn hai.",
+    "Urja ke sutra me V aur Q ko mila dena; pehle dekho ki prashn me kya diya hai.",
+    "Dielectric lagane par aavesh wahi rehta hai par vibhav kam ho jaata hai - dono ko ek jaise badalna galat hai."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board tip",
+   "items": [
+    "Vibhavantar ki paribhasha likhte waqt \"ikai dhanatmak aavesh ko anant se us bindu tak laane me kiya gaya kaam\" likho - bas \"kaam\" likhne par aadha ank kat jaata hai.",
+    "Capacitor ke sanyojan ka numerical aksar 3 ank ka hota hai: pehle sreni/samantar pahchano, phir aavesh ya vibhav nikaalo, ant me urja poochhi jaaye to U = Q^2/2C.",
+    "Chalak ke gun (andar E = 0, vibhav samaan, aavesh bahari saath par) - teen points me likho; case study me inhi par aadharit prashn aate hain."
+   ]
+  },
+  {
    "type": "table",
    "head": [
     "Sanyojan",
@@ -228,5 +390,6 @@
    "text": "Board tip: shreni-samantar ke sutra aur urja ka numerical - pakke karo."
   }
  ],
- "board_layer": true
+ "board_layer": true,
+ "deepened": true
 }

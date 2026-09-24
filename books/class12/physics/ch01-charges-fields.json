@@ -69,6 +69,182 @@
    "text": "Aavesh sanrakshan (conservation of charge) aur Aaveshan (charging) ke tarike."
   },
   {
+   "type": "p",
+   "text": "Aavesh (charge) kisi vastu ka woh gun hai jo usse vidyut bal anubhav karata hai. Do aavesh ek doosre par bal lagate hain - ise vidyut bal kaha jaata hai. Aavesh vikarsh (repulsion) ke roop me sabse aasaani se pehchana jaata hai, kyunki vikarsh sirf samaan aaveshon me hota hai; aakarshan (attraction) samaan aavesh aur vipreet aavesh - dono me ho sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Aavesh ke mool gun: (i) Aavesh ke do hi prakar hain - dhanatmak aur rinatmak; samaan prakar ke aavesh vikarsh karte hain, vipreet prakar ke aakarshit karte hain. (ii) Aavesh sanyojya (additive) hai - kisi vastu ka kul aavesh uske sabhi aaveshon ka alag-beej yog (algebraic sum) hota hai. (iii) Aavesh sanrakshit (conserved) hai - kisi band sistam ka kul aavesh nahi badalta. (iv) Aavesh kwanit hai - q = ne, jahan e = 1.6 x 10^-19 C aur n ek poornaank hai. Isliye 10^-19 C se chhota aavesh kabhi nahi milta; 1 C aavesh me lagbhag 6.25 x 10^18 electron hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Coulomb ka niyam batata hai ki do bindu aaveshon ke beech ka bal unke gunaafal ke samanupati aur unke beech ki doori ke varg ke vyutkram-anupati hota hai: F = (1/4*pi*epsilon0) * (q1 q2 / r^2). Yahan epsilon0 = 8.854 x 10^-12 C^2/N m^2 khali jagah ki vidyutshilta (permittivity) hai. Kisi anya madhyam me bal F_medium = F_vacuum / K ho jaata hai, jahan K us madhyam ka paravidyutank (dielectric constant) hai. Isi liye paani me aaveshon ke beech ka bal hawa ke mukable 80 guna kam ho jaata hai - isi kaaran ionic yaugik paani me tutkar aayan ban jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Bal ek saadish (vector) hai. Isliye Coulomb ke niyam ko saadish roop me likhkar disha ka dhyan rakhna zaroori hai: ek-jaise aaveshon me bal kendra-rekha ke anudish bahar ki taraf (vikarsh), vipreet aaveshon me andar ki taraf (aakarshan) hota hai. Agar do se zyada aavesh hon, to kisi ek aavesh par lagne wala kul bal baaki sabhi aaveshon se lagne wale balon ka saadish yog hota hai - ise adhyaropan ka siddhant (principle of superposition) kehte hain. Isi siddhant ki wajah se hum aaveshon ke bade samooh ka kshetr nikal paate hain."
+  },
+  {
+   "type": "p",
+   "text": "Kshetr (field) ka vichaar: aavesh chaaron taraf vidyut kshetr banata hai, aur isi kshetr ke kaaran koi doosra aavesh bal anubhav karta hai. Kshetr ki taakat ko vidyut kshetr ki teevrata E se vyakt karte hain: E = F/q0 (parikshan aavesh q0 par lagne wala bal bata kar). E ki ikai N/C ya V/m hoti hai. Bindu aavesh q ke liye E = k q / r^2; kshetr ki disha dhanatmak aavesh se bahar ki taraf hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kshetr rekhaayein kshetr ko sabse aasani se dikhati hain. Inke niyam yaad rakho: (i) kshetr rekha dhanatmak aavesh se nikal kar rinatmak aavesh par khatam hoti hai (ya anant tak / anant se aati hai), (ii) do kshetr rekhaayein kabhi ek doosre ko nahi kaatti - warna ek hi bindu par kshetr ki do dishaayein ho jaayengi, jo asambhav hai, (iii) rekhaayein tanav (tension) ki tarah vyavahar karti hain - ek doosre ko samaanantar rakhti hain, (iv) jahan rekhaayein ghani hoti hain wahan kshetr tez hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Do bindu aaveshon ke beech lagne wale bal ka asar unke beech rakhi kisi teesri vastu se nahi badalta (agar wo vastu khud aaveshit na ho). Isi liye ek aaveshit chhadi ko dhaatu ke bartan me rakhkar uske bahari pind se aavesh nikal jaata hai. Yeh vidyut parikshan (electrostatic shielding) ka mool hai - isi kaaran car ya hawai jahaz me chingari nahi banti aur ek dhaatu ke pinjre ke andar baithe vyakti bijli ke discharge se surakshit rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Dvi-dhruv (dipole) do barabar aur vipreet aaveshon ka yugm hai jo 2a doori par ho. Iska aavesh-kshan (dipole moment) p = q x 2a hota hai, disha rinatmak se dhanatmak aavesh ki taraf. Dvi-dhruv ke kaaran kshetr: akishiye rekha par E = 2kp/r^3 (bahar ki taraf), nabhilamb samdwi-bhaajak par E = kp/r^3. Dhyan do ki dono sthiti me E, r^2 ke nahi, r^3 ke vyutkram-anupati hai, aur r ke badhne par dvi-dhruv ka kshetr bindu aavesh ke kshetr se bahut tezi se kam hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek samaan vidyut kshetr me rakhe dvi-dhruv par ek bal-yugm (torque) lagta hai: tau = p x E, jiska parimaan tau = pE sin theta. Isi kaaran dvi-dhruv kshetr ki disha me mud jaata hai. Dvi-dhruv ki sthitij urja U = -p . E = -pE cos theta hoti hai; theta = 0 par urja nyoontam (sthayi santulan) aur theta = 180 par urja adhikatam (asthayi santulan) hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Gauss ka niyam calculus ka shortcut hai: kisi band pusht (surface) se guzarne wala kul vidyut fluks us pusht ke andar band kul aavesh ka 1/epsilon0 guna hota hai, phi = oint E . dA = q_enclosed / epsilon0. Iska sabse bada laabh samamit (symmetry) wale prashnon me hai - lambe taar, anant chadar (sheet), gola (sphere) ke kshetr bina bhaari integral ke nikal aate hain. Gauss ka niyam Coulomb ke niyam se nikalta hai, isliye dono ek hi bhautiki batate hain."
+  },
+  {
+   "type": "p",
+   "text": "Gauss ke niyam ke teen maanak parinam yaad rakho: (i) anant lamba, ek samaan aaveshit taar (line charge density lambda) ke liye E = lambda / (2 pi epsilon0 r), taar se door ki disha me; (ii) anant aaveshit chadar (surface charge density sigma) ke liye E = sigma / (2 epsilon0), chadar ke dono taraf aur doori par nirbhar nahi; (iii) ek samaan aaveshit patli khol (spherical shell, aavesh q) ke liye khol ke bahar E = k q / r^2, khol ke andar E = 0. Yaani ek uniform aaveshit khol apne andar koi kshetr nahi banati - yahi dhaatu ke pinjre ka raaz hai."
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn 1 - bal ka parimaan",
+   "lines": [
+    [
+     "Do bindu aavesh +2 microC aur -3 microC hawa me 30 cm door rakhe hain. Unke beech lagne wale bal ka parimaan aur prakar likho. (k = 9 x 10^9 N m^2/C^2)",
+     ""
+    ],
+    [
+     "Diya hai:",
+     "q1 = 2 x 10^-6 C, q2 = -3 x 10^-6 C, r = 0.30 m"
+    ],
+    [
+     "Sutra:",
+     "F = k |q1 q2| / r^2"
+    ],
+    [
+     "Rakhne par:",
+     "F = 9 x 10^9 x (2 x 10^-6 x 3 x 10^-6) / (0.30)^2"
+    ],
+    [
+     "Hisab:",
+     "F = 9 x 10^9 x 6 x 10^-12 / 0.09 = 0.6 N"
+    ],
+    [
+     "Uttar:",
+     "F = 0.6 N, aakarshan (attraction) - kyunki aavesh vipreet hain."
+    ]
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn 2 - kshetr ki teevrata",
+   "lines": [
+    [
+     "4 x 10^-7 C ka aavesh kisi bindu par 2 x 10^4 N/C kshetr banata hai. Us bindu ki aavesh se doori nikaalo.",
+     ""
+    ],
+    [
+     "Sutra:",
+     "E = k q / r^2, isliye r = sqrt(k q / E)"
+    ],
+    [
+     "Rakhne par:",
+     "r = sqrt(9 x 10^9 x 4 x 10^-7 / 2 x 10^4)"
+    ],
+    [
+     "Hisab:",
+     "r = sqrt(1.8 x 10^-1) = 0.42 m"
+    ],
+    [
+     "Uttar:",
+     "r = 0.42 m (lagbhag 42 cm)."
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Yaad rakhne ki baat"
+   ],
+   "rows": [
+    [
+     "Coulomb bal",
+     "F = k q1 q2 / r^2",
+     "r^2 par nirbhar; disha kendra-rekha par"
+    ],
+    [
+     "Vidyut kshetr (bindu aavesh)",
+     "E = k q / r^2",
+     "Dhanatmak aavesh se bahar ki disha"
+    ],
+    [
+     "Dvi-dhruv kshan",
+     "p = q x 2a",
+     "Disha rinatmak se dhanatmak aavesh"
+    ],
+    [
+     "Dvi-dhruv par bal-yugm",
+     "tau = p E sin theta",
+     "theta = 0 par tau = 0"
+    ],
+    [
+     "Gauss ka niyam",
+     "phi = q / epsilon0",
+     "Sirf samamit sthiti me kaam aata hai"
+    ],
+    [
+     "Lamba taar ka kshetr",
+     "E = lambda / (2 pi epsilon0 r)",
+     "r ke vyutkram-anupati"
+    ],
+    [
+     "Aaveshit chadar",
+     "E = sigma / (2 epsilon0)",
+     "Doori par nirbhar nahi"
+    ]
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Kwanitikaran (q = ne) ko bhoole kar aavesh ke da-samak (decimal) maan likh dena - board me 2 x 10^-6 C likhna sahi hai, par 2 x 10^-19 C likhna galat hai.",
+    "Bal ka parimaan nikaalne me aaveshon ke chinh (sign) lagana - sutra me |q1 q2| lagta hai, chinh sirf bal ka prakar batane ke liye hai.",
+    "Kshetr rekhaayein kaatti hui banana - do kshetr rekhaayein kabhi cross nahi karti.",
+    "Gauss ka niyam wahan laga dena jahan samamit nahi hai; us sthiti me integral karna padta hai ya superposition ka istemaal hota hai.",
+    "Dvi-dhruv ke kshetr me r^2 ke bajay r^3 likhna bhool jaana.",
+    "Ikai (unit) na likhna - N/C aur N m^2/C^2 alag-alag cheezein hain."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Karke dekho",
+   "text": "Ek baalon wala gubbaara lo, use oon (wool) ke kapde se ragdo aur deewar par chipka do. Ab gubbaare ka kshetr deewar ke aavesh ke saath kaise vyavahar karta hai? Ek kagaz ke tukde uske paas la jaao aur dekho ki gubbaara kabhi aakarshit karta hai, kabhi vikarshit. Apne nirikshan likho aur samjhao ki aakarshan aur vikarsh dono ek hi samay par kaise dikh sakte hain."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board tip",
+   "items": [
+    "Board me Coulomb ke niyam ka saadish roop aur Gauss ke niyam ka kathan - dono yaad rakho; assertion-reason me inhi par prashn aate hain.",
+    "Numerical me pehle sabhi raashiyon ko SI ikai me badlo (microC -> 10^-6 C, cm -> m). Aadhe ank isi baat ke milte hain.",
+    "Gauss ke niyam ke teen maanak parinam (lamba taar, chadar, khol) likhkar unke aadhar par 3-5 ank ke prashn aate hain; diagram ke saath likho to aur achha."
+   ]
+  },
+  {
    "type": "table",
    "head": [
     "Rashi",
@@ -223,5 +399,6 @@
    "text": "Board tip: Coulomb, Gauss aur dipole ke sutra - teenon numerical me aate hain."
   }
  ],
- "board_layer": true
+ "board_layer": true,
+ "deepened": true
 }
