@@ -24,8 +24,210 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Sankraman tatva (transition elements) kaun hain",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "d-block (transition) elements - 3d, 4d, 5d shreni; f-block (inner transition) - lanthanide aur actinide."
+   "text": "Jo tatva apni d ya f upkosh me aadhe bhare (partially filled) electron rakhte hain, unhe sankraman tatva kehte hain. d-block me 3 se 12 group ke tatva aate hain (Sc se Zn tak), aur f-block me lanthanoid aur actinoid aate hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Inka naam \"sankraman\" (transition) isliye hai kyunki ye s-block (bahut kriyashil dhatu) aur p-block (kam kriyashil) ke beech ka sankraman dikhate hain - gunon me dono ke beech padte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Zinc ko bahut se prashnon me sankraman tatva nahi maana jaata, kyunki uski d upkosh poori bhari hoti hai (3d^10 4s^2) aur wo koi asaadharan oxidation avastha nahi dikhata. Board me ye trap sawaal aata hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Saamaanya gun aur unka kaaran",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "1. Dhatvik gun: unme kuchalna (malleability), chamak aur vidyut-chaalakta hoti hai - kyunki d electron bhi bandhan me hissa lete hain aur mukta gati kar sakte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "2. Galnank aur kvaankank unche: d electron bandhan ko prabal banate hain - tungsten (3422 degree C) sabse uncha galnank rakhta hai, isliye bulb ke filament me lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "3. Aaynik trijya: pehle kam hoti hai phir thodi badhti hai - kyunki naya electron badhne se parda (shielding) badhta hai par aavesh bhi badhta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "4. Aaynan urja (ionisation enthalpy): upche hote hain (s-block se zyada) aur shreni me badhte hain; Cu aur Cr me asaadharan kam dikhti hai kyunki unki d upkosh aadhi ya poori bhari hoti hai (sthirta ke kaaran).",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Mahatvapurn gun: rang, chumbkatav, ubhiprerak",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Rang: zyadatar sankraman dhatu ke ion rangeen hote hain kyunki d-d sankraman (transition) se drishya prakash ka avshoshan hota hai. Jitna bada vibhaajan (splitting), utna chhota wavelength - isliye Cu2+ neela aur Fe3+ peela-bhoora dikhta hai. Zn2+ aur Sc3+ rangeen nahi hote (d^10 aur d^0 me koi d-d sankraman nahi hota).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chumbkatav: jinke paas yugm (pair) nahi bane electron hote hain wo anuchumbkiya (paramagnetic) hote hain. Chumbkiya aaghoorn ka sutra: mu = root(n(n+2)) BM, jahan n = akele electron ki sankhya hai. Yahi spin-only formula numerical me use hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ubhiprerak: dhatu ki satah aur unke ion dono utprekaran me hissa lete hain - vanadium pentoxide (V2O5) se so2 se so3, iron se ammonia (Haber process), nickel se hydrogenation. Isi kaaran ye industrial rasayan me sabse zyada kaam aate hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Mishradhatu: sankraman dhatu ek doosre ke saath aasani se mishradhatu banate hain (stainless steel, brass, bronze) - isliye inka alloy steel industry ka aadhaar hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ion",
+    "Config (d electron)",
+    "Akele electron (n)",
+    "Magnetic nature"
+   ],
+   "rows": [
+    [
+     "Sc3+",
+     "3d^0",
+     "0",
+     "Dia-chumbkiya"
+    ],
+    [
+     "Ti3+",
+     "3d^1",
+     "1",
+     "Anu-chumbkiya (1.73 BM)"
+    ],
+    [
+     "Cr3+",
+     "3d^3",
+     "3",
+     "Anu-chumbkiya (3.87 BM)"
+    ],
+    [
+     "Fe3+",
+     "3d^5",
+     "5",
+     "Anu-chumbkiya (5.92 BM)"
+    ],
+    [
+     "Cu2+",
+     "3d^9",
+     "1",
+     "Anu-chumbkiya (1.73 BM)"
+    ],
+    [
+     "Zn2+",
+     "3d^10",
+     "0",
+     "Dia-chumbkiya"
+    ]
+   ],
+   "widths": [
+    110,
+    150,
+    120,
+    133
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Oxidation avastha aur upyog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sankraman dhatu kai oxidation avastha dikhate hain; bich wale tatva (jaise Mn) me sabse zyada avasthayein dikhti hain. Sabse unchi oxidation avastha unke d-electron aur s-electron ke yog ke barabar hoti hai (Mn me +7, Cr me +6). KMnO4 aur K2Cr2O7 inhi uchch avasthaon ke prabal okikaran (oxidising) kaarak hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Manganate (MnO4) ka rang baingani aur dichromate (Cr2O7) ka rang narangi hota hai. Dono amliya madhyam me okikaran karte hain - KMnO4 amliya madhyam me rangheen Mn2+ deta hai (isliye titration me \"self indicator\" hota hai).",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Lanthanoid aur Actinoid",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Lanthanoid (58-71) me 4f upkosh bharta hai. Inki khaas baat hai lanthanoid sankuchan (lanthanoid contraction) - nucleus ka aavesh badhne se trijya dheere-dheere ghatti hai, isliye Zr aur Hf ke gun lagbhag same ho jaate hain (iska aage coordination aur periodicity me bahut use hota hai).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sabhi lanthanoid +3 avastha dikhate hain (Ce +4 aur Eu +2 bhi); inka upyog mishradhatu, flint (chakmak), laser aur MRI contrast me hota hai. Actinoid radioactive hote hain; uranium se aage ke sabhi tatva pravartit (man-made) hain - thorium aur uranium ka use nabhik urja me hota hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Fe3+ ion ka spin-only chumbkiya aaghoorn nikalo.",
+     ""
+    ],
+    [
+     "Fe (Z = 26) -> Fe3+ ki config 3d^5 hoti hai, isliye n = 5 akele electron. mu = root(5 x 7) = root 35 = 5.92 BM.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "\"Zn sankraman tatva hai ya nahi\" - answer: nahi, kyunki 3d^10 poori bhari hoti hai aur koi asaadharan oxidation avastha nahi dikhati. Aur chumbkiya numerical me electron ginti me (d electron + charge) galti sabse aam hai - pehle shudh dhatu ki config likho, phir electron hatao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "d-block (transition) elements - 3d, 4d, 5d shreni; f-block (inner transition) - lanthanide aur actinide.",
+    "Transition elements ke gun: ashuddh (variable) oxidation avastha, rang, chumbakatva, catalysing.",
+    "Electronic vinyas (n-1)d^1-10 ns^1-2 - isliye niyam ke apvaad.",
+    "Rang ka kaaran d-d sankraman (transition).",
+    "Ashuddh oxidation - Fe: +2, +3; Mn: +2 se +7.",
+    "Lanthanide sankuchan (contraction) aur uske prabhav.",
+    "KMnO4 (permanganate) aur K2Cr2O7 (dichromate) - banane ke tarike aur upyog.",
+    "Udyog me upyog: steel, catalyst, glass colour, aur battery.",
+    "f-block: lanthanide (4f) - chhota, sundar rang, aur actinide (5f) - radioaktiv.",
+    "d-block me 3d se 5d tak; paramagnetic, rangin yogik aur bahu oxidation stithi - yeh unki khaas pehchaan hai.",
+    "3d5 aur 3d10 sthir (half/full filled); isliye Cr^+ (d5) aur Cu^+ (d10) bante hain; aayan aakaar ke saath badalte hain (lanthanoid sankuchan).",
+    "Mn me +2 se +7 tak; yaad rakho ki sabse zyada oxidation sankhya samuh ke number ke barabar (Fe +8 tak dikh sakti hai, par khaas sthir +2 aur +3).",
+    "d-d sankraman se rang (Cu^2+ neela); ashuddh (unpaired) electron se paramagnetikta; EAN aur sankar (hybrid) se geo-pattern.",
+    "Lanthanoid: 4f bharna, 14 elements; sankuchan (lanthanoid contraction) ke karan aakaar dhire badhta hai; actinoid: radioactive.",
+    "KMnO4 (oxidising), K2Cr2O7 (titration), AgNO3, aur catalyst ke roop me iron - board me sutra aur upyog saath likhna zaroori.",
+    "Steel khud hi an alloy hai (Fe + C); stainless steel me Cr (jang rokta hai); bronze (Cu + Sn) - dhatvik jeevan ke udaharan."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +250,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Transition elements ke gun: ashuddh (variable) oxidation avastha, rang, chumbakatva, catalysing."
-  },
-  {
-   "type": "p",
-   "text": "Electronic vinyas (n-1)d^1-10 ns^1-2 - isliye niyam ke apvaad."
-  },
-  {
-   "type": "p",
-   "text": "Rang ka kaaran d-d sankraman (transition)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,26 +264,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Ashuddh oxidation - Fe: +2, +3; Mn: +2 se +7."
-  },
-  {
-   "type": "p",
-   "text": "Lanthanide sankuchan (contraction) aur uske prabhav."
-  },
-  {
-   "type": "p",
-   "text": "KMnO4 (permanganate) aur K2Cr2O7 (dichromate) - banane ke tarike aur upyog."
-  },
-  {
-   "type": "p",
-   "text": "Udyog me upyog: steel, catalyst, glass colour, aur battery."
-  },
-  {
-   "type": "p",
-   "text": "f-block: lanthanide (4f) - chhota, sundar rang, aur actinide (5f) - radioaktiv."
   },
   {
    "type": "table",
@@ -157,18 +327,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "d-block me 3d se 5d tak; paramagnetic, rangin yogik aur bahu oxidation stithi - yeh unki khaas pehchaan hai.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Electronic vinyas aur sthirta",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "3d5 aur 3d10 sthir (half/full filled); isliye Cr^+ (d5) aur Cu^+ (d10) bante hain; aayan aakaar ke saath badalte hain (lanthanoid sankuchan).",
    "tag": "vistaar"
   },
   {
@@ -177,18 +337,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Mn me +2 se +7 tak; yaad rakho ki sabse zyada oxidation sankhya samuh ke number ke barabar (Fe +8 tak dikh sakti hai, par khaas sthir +2 aur +3).",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Rang aur paramagnetikta",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "d-d sankraman se rang (Cu^2+ neela); ashuddh (unpaired) electron se paramagnetikta; EAN aur sankar (hybrid) se geo-pattern.",
    "tag": "vistaar"
   },
   {
@@ -197,28 +347,13 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Lanthanoid: 4f bharna, 14 elements; sankuchan (lanthanoid contraction) ke karan aakaar dhire badhta hai; actinoid: radioactive.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Sankraman tatva ke mahatvapurn yogik",
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "KMnO4 (oxidising), K2Cr2O7 (titration), AgNO3, aur catalyst ke roop me iron - board me sutra aur upyog saath likhna zaroori.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Mishradhatu (alloy) aur unke upyog",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Steel khud hi an alloy hai (Fe + C); stainless steel me Cr (jang rokta hai); bronze (Cu + Sn) - dhatvik jeevan ke udaharan.",
    "tag": "vistaar"
   },
   {
@@ -411,5 +546,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: transition element ke gun aur KMnO4/K2Cr2O7 - board me poochha jaata hai."
   }
- ]
+ ],
+ "deepened": true
 }

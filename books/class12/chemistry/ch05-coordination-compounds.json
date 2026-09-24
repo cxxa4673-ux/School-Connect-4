@@ -24,8 +24,191 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Coordination yugm aur uski bhasha",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas."
+   "text": "Jab ek kendra dhatu ion ke chaaron taraf kai anion ya neutral anu (ligand) ek nirdisht sankhya me jude hote hain, to bane yugm ko coordination yugm kehte hain. Jaise [Co(NH3)6]Cl3 me Co3+ kendra hai, chhah NH3 ligand hain aur teen Cl- bahari gola (ionisation sphere) me hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ligand ka wo atom jo dhatu se judta hai daan atom (donor atom) kehlata hai. Ligand apne daan atom ke jariye electron deta hai, isliye ye Lewis kshara (base) jaisa hai aur dhatu Lewis aml (acid).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Samanv sankhya (coordination number) = kendra dhatu se jude daan atom ki sankhya - yahi 2, 4 ya 6 hoti hai. Yugm ka aavesh (charge) = dhatu ion ka aavesh + saare ligand ke aavesh ka yog.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Ligand ke prakar aur nomenklatura",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ligand ke naam: H2O - aqua, NH3 - ammine, CO - carbonyl, OH - hydroxo, CN - cyano, Cl - chloro, NO - nitrosyl. Rinatmak ligand ke naam me \"-o\" lagta hai, dhanatmak ke aage \"-ium\" (jaise NH4+ = ammonium).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Daan atom ki sankhya se ligand ke prakar: ek daan atom wala ek-danti (unidentate, jaise NH3), do daan atom wala dvi-danti (bidentate, jaise ethane-1,2-diamine/en), aur do ya adhik binduo par kendra dhatu ko jakadne wala chelat (chelate) ligand - jaise EDTA (hexadentate). Chelate yugm adhik sthir hote hain, ise chelate prabhav kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Nomenklatura ke niyam: (i) pahle cation, (ii) ligand varnanukram (alphabetical) me, (iii) ligand ki sankhya ke liye di, tri, tetra, penta, hexa, (iv) dhatu ka naam aur oxidation avastha Roman ank me - jaise [Co(NH3)6]Cl3 = hexaamminecobalt(III) chloride.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Samghatan (isomerism)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Coordination yugm me do bade prakar ki samghatan hoti hai:",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "1. Sanrachnatmak samghatan: aaynan samghatan (ionisation), nirdesh samghatan (linkage), samanv sankhya samghatan, aur hydration (solvate) samghatan.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "2. Sthanki (stereo) samghatan: jyamitik (geometric - cis/trans aur fac/mer) aur optik (chiral - d/l rup). Chaukas samataliya (square planar) [MA2B2] me cis-trans hoti hai, aur okta-edriy [MA3B3] me fac-mer hoti hai - yahi board ke pasandeeda udaharan hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Optik samghatan me do rup aaine ka pratibimb (mirror image) hote hain jo ek doosre par nahi rakhe ja sakte - jaise [Co(en)3]3+ ka d aur l rup.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Bond ka siddhant: VBT",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Valence bond siddhant (VBT) me: ligand ke electron dhatu ki khali kaksha me jaate hain aur sankarn (hybridisation) hota hai. Sankaran ke prakar se jyamiti tay hoti hai:",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "sp3 sankarn - chausa (tetrahedral), jaise [NiCl4]2- (high spin, paramagnetic).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "dsp2 - chaukas samataliya (square planar), jaise [Ni(CN)4]2- (diamagnetic).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "d2sp3 - okta-edriy (octahedral), inner orbital complex, jaise [Co(NH3)6]3+ (diamagnetic).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "sp3d2 - okta-edriy, outer orbital complex, jaise [Ni(NH3)6]2+ (paramagnetic).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Yadav strong ligand (CN-, CO, NO2-) d electron ko yugmit kar dete hain (inner orbital), aur kamzor ligand (H2O, F-, Cl-) yugm nahi banate (outer orbital) - isse chumbkatav tay hota hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Crystal field siddhant (CFT)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "CFT kehta hai ki ligand ka kshetra dhatu ki d kakshaon ko do satah me tod deta hai (okta-edriy me t2g teen neeche aur eg do upar). Is antar ko crystal field vibhaajan (splitting, delta_0) kehte hain. Yahi vibhaajan rang aur chumbkatav dono ka kaaran hai:",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kam vibhaajan (kamzor ligand) - high spin, zyada akele electron, paramagnetic (jaise [Fe(H2O)6]3+).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bada vibhaajan (prabal ligand) - low spin, electron yugm, kam akele electron, diamagnetic (jaise [Fe(CN)6]3-).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Strong field ligand ka kram (spectrochemical series): I- < Br- < Cl- < F- < OH- < H2O < NH3 < en < NO2- < CN- < CO. Rang ke liye: jon bada delta, utni kam wavelength (zyada frequency) - isliye [Ti(H2O)6]3+ baingani dikhta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "K3[Fe(CN)6] ka naam likho aur batao ki ye chumbkiya hai ya nahi.",
+     ""
+    ],
+    [
+     "Naam: potassium hexacyanoferrate(III). Fe3+ ki config 3d^5, CN- prabal ligand hai isliye electron yugmit ho jaate hain -> sirf 1 akele electron bachta hai -> anu-chumbkiya (para) hai, mu = 1.73 BM.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Naam likhne me ligand ko pehle aur dhatu ko baad me likho, aur oxidation avastha Roman aank me - yeh do galtiyaan sabse zyada ank katati hain. Aur VBT/CFT ke answer me \"strong/weak ligand\" ka naam likhna zaroori hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Coordination yugm ke vyavaharik upyog: chlorophyll me Mg, haemoglobin me Fe, vitamin B12 me Co; cyanide ki jaanch, hard water ka titration (EDTA), photographic fixer, aur platinum-based cancer dava (cis-platin)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas.",
+    "Ligand aur unke prakar: unidentate, bidentate, polydentate (EDTA).",
+    "Sanyojan sankhya (coordination number) - kendra ke aas-paas ligand ki sankhya.",
+    "Werner ka siddhant - prathmik aur dvitiyak sanujji.",
+    "Nomenclature (naamkaran) ke niyam - ligand pehle, phir metal, oxidation Roman me.",
+    "IUPAC naam: [Cu(NH3)4]SO4 = tetraamminecopper(II) sulphate.",
+    "Rang aur chumbakatva - crystal field theory (CFT) aur spectrochemical shreni.",
+    "Isomerism: cis-trans, ionisation, ligand, coordination.",
+    "Chelate (chelate) aur unka upyog: chlorophyll, haemoglobin, vitamin B12.",
+    "Upyog: dawa (cis-platin), photography, metal extraction aur hard water test.",
+    "Kendra dhaatu aayan ke chaaron or ligand judte hain (jaise [Cu(NH3)4]^2+); Werner ki theory se samajh aaya ki yeh alag jog hote hain.",
+    "Monodentate (NH3, Cl-), bidentate (en, oxalate), hexadentate (EDTA); ligand me electron ka daan (donar) - aayan ke saath samanyojak aabandh.",
+    "Kendra aayan ke saath jud-ne wale daan (donor) kank ki sankhya; 2, 4, 6 sabse aam - geometry isi se tay hoti hai.",
+    "Pehle ligand (aksharik kram me), phir dhaatu; aayan par charge likho; [Pt(NH3)2Cl2] = diamminedichloridoplatinum(II).",
+    "Structural (ionisation, hydrate, linkage, coordination) aur stereochemistry (geometrical cis-trans, optical); [Co(NH3)5Br]SO4 ka udaharan.",
+    "Crystal field theory: ligand d-orbitals ko alag star men todte hain; splitting Delta se rang aur sthirta (CFSE); strong aur weak field ligand.",
+    "Effective atomic number = kendra aayan ke electron + ligand ke donated electron; 18 electron ka niyam carbonyl complexes me kaam aata hai."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,22 +231,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Ligand aur unke prakar: unidentate, bidentate, polydentate (EDTA)."
-  },
-  {
-   "type": "p",
-   "text": "Sanyojan sankhya (coordination number) - kendra ke aas-paas ligand ki sankhya."
-  },
-  {
-   "type": "p",
-   "text": "Werner ka siddhant - prathmik aur dvitiyak sanujji."
-  },
-  {
-   "type": "p",
-   "text": "Nomenclature (naamkaran) ke niyam - ligand pehle, phir metal, oxidation Roman me."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -78,26 +245,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "IUPAC naam: [Cu(NH3)4]SO4 = tetraamminecopper(II) sulphate."
-  },
-  {
-   "type": "p",
-   "text": "Rang aur chumbakatva - crystal field theory (CFT) aur spectrochemical shreni."
-  },
-  {
-   "type": "p",
-   "text": "Isomerism: cis-trans, ionisation, ligand, coordination."
-  },
-  {
-   "type": "p",
-   "text": "Chelate (chelate) aur unka upyog: chlorophyll, haemoglobin, vitamin B12."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: dawa (cis-platin), photography, metal extraction aur hard water test."
   },
   {
    "type": "table",
@@ -161,18 +308,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Kendra dhaatu aayan ke chaaron or ligand judte hain (jaise [Cu(NH3)4]^2+); Werner ki theory se samajh aaya ki yeh alag jog hote hain.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Ligand aur unke prakar",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Monodentate (NH3, Cl-), bidentate (en, oxalate), hexadentate (EDTA); ligand me electron ka daan (donar) - aayan ke saath samanyojak aabandh.",
    "tag": "vistaar"
   },
   {
@@ -181,18 +318,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Kendra aayan ke saath jud-ne wale daan (donor) kank ki sankhya; 2, 4, 6 sabse aam - geometry isi se tay hoti hai.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Nomenclature (naamkaran) ke niyam",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Pehle ligand (aksharik kram me), phir dhaatu; aayan par charge likho; [Pt(NH3)2Cl2] = diamminedichloridoplatinum(II).",
    "tag": "vistaar"
   },
   {
@@ -201,28 +328,13 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Structural (ionisation, hydrate, linkage, coordination) aur stereochemistry (geometrical cis-trans, optical); [Co(NH3)5Br]SO4 ka udaharan.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Sanyojan aabandh aur CFT",
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Crystal field theory: ligand d-orbitals ko alag star men todte hain; splitting Delta se rang aur sthirta (CFSE); strong aur weak field ligand.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "EAN niyam aur yogik ki sthirta",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Effective atomic number = kendra aayan ke electron + ligand ke donated electron; 18 electron ka niyam carbonyl complexes me kaam aata hai.",
    "tag": "vistaar"
   },
   {
@@ -415,5 +527,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: IUPAC naamkaran aur CFT - dono board me mahatvapurn hain."
   }
- ]
+ ],
+ "deepened": true
 }

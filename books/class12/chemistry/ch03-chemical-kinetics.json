@@ -24,8 +24,176 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Abhikriya ki dar (rate of reaction)",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan."
+   "text": "Dar (rate) ka matlab hai - ekank samay me sadratta me parivartan. Aavg dar (average rate) = delta[R]/delta t aur turant dar (instantaneous rate) = -d[R]/dt. kisi abhikriya me reactant ki dar rinatmak aur product ki dar dhanatmak hoti hai, isliye reactant ke aage minus lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dar ko prabhavit karne wale kaarak: sadratta, taapman, satah kshetrafal, ubhiprerak (catalyst) aur roshni. Chhote tukde me padarth tez kriyakriya karta hai kyunki satah kshetrafal badhta hai - isliye bhanbe (churan) tez aur dekhkar (dana) dheema ghulta hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Dar niyam, koti (order) aur anu-koti",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dar niyam (rate law) experiment se nikalta hai: rate = k[A]^x[B]^y. Yahan x + y abhikriya ki koti (order) hai. Koti shunya, ardh, ek, do ya teen ho sakti hai - par experimentally pata chalti hai, santulit samikaran se nahi.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Anu-koti (molecularity) ek hi pad (step) me shaamil mole ki asli sankhya hai. Ye sirf poorn sankhya hoti hai, jabki koti kabhi asaadharan bhi ho sakti hai (jaise 1.5). Dar sthirank k ki ikai koti par nirbhar karti hai: shunya koti ke liye mol L^-1 s^-1, pratham koti ke liye s^-1, dvitiyak koti ke liye L mol^-1 s^-1.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Koti",
+    "Dar samikaran",
+    "k ki ikai",
+    "Aadha jeevan"
+   ],
+   "rows": [
+    [
+     "0",
+     "rate = k",
+     "mol L^-1 s^-1",
+     "t(1/2) = [A]0 / 2k"
+    ],
+    [
+     "1",
+     "rate = k[A]",
+     "s^-1",
+     "t(1/2) = 0.693/k"
+    ],
+    [
+     "2",
+     "rate = k[A]^2",
+     "L mol^-1 s^-1",
+     "t(1/2) = 1/(k[A]0)"
+    ]
+   ],
+   "widths": [
+    80,
+    160,
+    145,
+    128
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Samakalit dar samikaran (integrated rate equations)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shunya koti: [A] = [A]0 - kt - matlab sadratta samay ke saath rekhik (linearly) ghatti hai, graph seedhi line banata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pratham koti: ln([A]0/[A]) = kt ya k = (2.303/t) log([A]0/[A]). Aadha jeevan (half life) sadratta par nirbhar nahi karta, isliye radioactive kshati aur pratham koti ke reactions ke liye t(1/2) sthir hota hai. Yahi kaaran hai ki pehli koti ki abhikriya ka graph \"exponential decay\" banata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Gram-sthirank (pseudo-first order) abhikriya: agar ek reactant bahut adhik matra me ho (jaise paani), to uski sadratta badalti nahi - isliye doosri koti ki abhikriya bhi pehli koti jaisi dikhti hai (jal-apghatan iska udaharan).",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Taapman ka asar - Arrhenius samikaran",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Taapman badhne par lagbhag har abhikriya tez hoti hai (lagbhag 10 degree C par dar dugni). Arrhenius ne ise samjhaya: k = A e^(-Ea/RT), jahan A aavritti kaarak (frequency factor) aur Ea sakriyan urja (activation energy) hai. Sirf woh mole kriyakriya karte hain jinki urja Ea se zyada ho.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Logarithm lekar: log (k2/k1) = (Ea/2.303R) (1/T1 - 1/T2). Isliye Ea graafh se bhi nikal sakti hai - log k aur 1/T ka graph seedhi line deta hai jiska dhaal -Ea/2.303R hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ubhiprerak (catalyst) Ea ko kam kar deta hai, isliye dono disha ki dar badh jaati hai par santulan nahi badalta. Kuch abhikriyaon me ubhiprerak dar ko 10^6 guna tak badha deta hai - isliye industries me yahi jaan bachata hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Sankatan siddhant (collision theory)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Abhikriya tab hoti hai jab kan takrayein, par har takraav se abhikriya nahi hoti. Do shartein hain: (i) takraav ki urja dehli (threshold) se zyada ho, aur (ii) takraav sahi disha (proper orientation) me ho.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sankatan aavritti (Z), prabhavi sankatan (Z_eff) aur aavritti kaarak ke beech sambandh: k = P Z e^(-Ea/RT), jahan P disha-kaarak (steric factor) hai. Yahi kaaran hai ki bade anu (jaise enzymes ke substrate) ke liye P chhota, isliye dar thodi kam hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek pratham koti ki abhikriya me 100 s me sadratta 0.8 M se 0.2 M ho jaati hai. Dar sthirank aur aadha jeevan nikalo.",
+     ""
+    ],
+    [
+     "k = (2.303/t) log([A]0/[A]) = (2.303/100) log(0.8/0.2) = (2.303/100) x 0.602 = 0.0139 s^-1. t(1/2) = 0.693/k = 0.693/0.0139 = 50 s lagbhag.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Koti ko santulit samikaran ke gunankon se nikalna sabse badi galti hai - koti hamesha experiment (dar data) se nikalti hai. Aur log aur ln me farak rakho: 2.303 ka gunaank log ke saath aata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan.",
+    "Rate = k [A]^x [B]^y; k = rate constant; x + y = order.",
+    "Order aur molecularity me farak.",
+    "Rate ko prabhavit karte hain: sadrata, taap, surface area, aur catalyst.",
+    "Shunya order reaction: rate = k (sadhra se swatantra).",
+    "Pratham order: k = (2.303/t) log (a / (a - x)); half-life t1/2 = 0.693/k.",
+    "Arrhenius samikaran: k = A e^(-Ea/RT); log (k2/k1) = Ea/2.303R (1/T1 - 1/T2).",
+    "Ashkit (activation) urja - Ea kam karne me catalyst ki bhumika.",
+    "Sanpatti siddhant (collision theory) - sabhi takraav se reaction nahi hota.",
+    "Gati = sadhan me parivartan / samay; average aur instantaneous gati; gati sthirank (rate constant) k ka unit (sankhya ke kram par nirbhar).",
+    "Gati = k[A]^x[B]^y; x + y = abhikriya ka kram (order); kram experiment se nikalta hai, santulit samikaran se nahi.",
+    "Zero degree: [A] = [A]0 - kt (line straight); First degree: ln[A] = ln[A]0 - kt; ardha-aayu t_(1/2) = 0.693/k - first order me sthir.",
+    "Half-life constant rahe to first order; half-life [A]0 ke samanupati ho to zero order - graph se kram pakad-na aata hai.",
+    "k = A e^(-Ea/RT); log (k2/k1) = (Ea/2.303R)(1/T1 - 1/T2); aareniyus (activation) urja jitni kam, abhikriya utni tez.",
+    "Prarthana (reaction) ke liye kankon ka takraav aur aareniyus urja chahiye; utprekak zaroori kyunki Ea ghatata hai - board me graph banake likhna."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +216,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Rate = k [A]^x [B]^y; k = rate constant; x + y = order."
-  },
-  {
-   "type": "p",
-   "text": "Order aur molecularity me farak."
-  },
-  {
-   "type": "p",
-   "text": "Rate ko prabhavit karte hain: sadrata, taap, surface area, aur catalyst."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,26 +230,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Shunya order reaction: rate = k (sadhra se swatantra)."
-  },
-  {
-   "type": "p",
-   "text": "Pratham order: k = (2.303/t) log (a / (a - x)); half-life t1/2 = 0.693/k."
-  },
-  {
-   "type": "p",
-   "text": "Arrhenius samikaran: k = A e^(-Ea/RT); log (k2/k1) = Ea/2.303R (1/T1 - 1/T2)."
-  },
-  {
-   "type": "p",
-   "text": "Ashkit (activation) urja - Ea kam karne me catalyst ki bhumika."
-  },
-  {
-   "type": "p",
-   "text": "Sanpatti siddhant (collision theory) - sabhi takraav se reaction nahi hota."
   },
   {
    "type": "table",
@@ -157,18 +293,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Gati = sadhan me parivartan / samay; average aur instantaneous gati; gati sthirank (rate constant) k ka unit (sankhya ke kram par nirbhar).",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Gati ke niyam aur kram (order)",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Gati = k[A]^x[B]^y; x + y = abhikriya ka kram (order); kram experiment se nikalta hai, santulit samikaran se nahi.",
    "tag": "vistaar"
   },
   {
@@ -177,18 +303,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Zero degree: [A] = [A]0 - kt (line straight); First degree: ln[A] = ln[A]0 - kt; ardha-aayu t_(1/2) = 0.693/k - first order me sthir.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Ardha-aayu aur kram ki jaanch",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Half-life constant rahe to first order; half-life [A]0 ke samanupati ho to zero order - graph se kram pakad-na aata hai.",
    "tag": "vistaar"
   },
   {
@@ -197,18 +313,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "k = A e^(-Ea/RT); log (k2/k1) = (Ea/2.303R)(1/T1 - 1/T2); aareniyus (activation) urja jitni kam, abhikriya utni tez.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Sandhiksh (collision) siddhant aur urja-profile",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Prarthana (reaction) ke liye kankon ka takraav aur aareniyus urja chahiye; utprekak zaroori kyunki Ea ghatata hai - board me graph banake likhna.",
    "tag": "vistaar"
   },
   {
@@ -395,5 +501,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: first order ke numerical aur Arrhenius - har saal aate hain."
   }
- ]
+ ],
+ "deepened": true
 }
