@@ -78,6 +78,7 @@ export const LibraryManage: React.FC = () => {
     addMarketplaceItem,
     updateMarketplaceItem,
     removeMarketplaceItem,
+    setCurrentView,
   } = useApp();
 
   const staff = isLibraryStaff(currentUser);
@@ -334,7 +335,14 @@ export const LibraryManage: React.FC = () => {
               onChange={(e) => void pickFile(e.target.files?.[0])}
             />
           </label>
-          <span className="text-[10px] text-slate-500">
+          <button
+          type="button"
+          onClick={() => setCurrentView('seller-panel' as never)}
+          className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+        >
+          Meri bikri / earning ↗
+        </button>
+        <span className="text-[10px] text-slate-500">
             PDF, max {Math.round(MAX_BOOK_BYTES / (1024 * 1024))}MB
           </span>
         </div>
@@ -417,7 +425,7 @@ export const LibraryManage: React.FC = () => {
         )}
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={save}

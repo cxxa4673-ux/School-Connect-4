@@ -553,6 +553,12 @@ export const BookStore: React.FC = () => {
                       Meri Study me padho
                     </button>
                   </>
+                ) : activeOrderFor(openItem) ? (
+                  // Dobara order na ho — pehle wala pending hi rehne do.
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-200 text-[11px] font-bold">
+                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                    Payment pending — seller confirm karega
+                  </span>
                 ) : (
                   <button
                     type="button"

@@ -411,3 +411,23 @@ describe('Seller panel — latest ratings', () => {
     expect(screen.queryByText('Diya')).toBeNull();
   });
 });
+
+describe('Dobara order nahi hota', () => {
+  it('pending order ke baad detail sheet bhi buy button nahi dikhata', async () => {
+    // Pehle ke test se purchasedItems carry na ho.
+    state.currentUser = { ...state.currentUser, purchasedItems: [] };
+    state.marketplaceItems = [book({ price: '₹299' })];
+    render(<BookStore />);
+    fireEvent.click(screen.getByRole('button', { name: /Kharido ₹299/ }));
+    await waitFor(() => expect(screen.getByText('Payment pending')).toBeTruthy());
+
+    // Card par: pending chip. Sheet me bhi dobara kharidne ka option nahi.
+    fireEvent.click(screen.getByRole('button', { name: 'Dekho' }));
+    expect(screen.getByText('Payment pending — seller confirm karega')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Kharido/ })).toBeNull();
+
+    // Ek hi order bana.
+    const orders = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+    expect(orders).toHaveLength(1);
+  });
+});
