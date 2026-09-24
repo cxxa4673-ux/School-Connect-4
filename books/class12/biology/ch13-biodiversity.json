@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biodiversity and conservation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: biodiversity and conservation",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Biodiversity kya hai?",
+    "In-situ aur ex-situ me farak?",
+    "Kilk-vinash ke kaaran likho."
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Hotspots kitne?",
+       "options": [
+        "34",
+        "20",
+        "50"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me hotspots?",
+       "options": [
+        "4",
+        "2",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "In-situ ka udaharan?",
+       "options": [
+        "national park",
+        "zoo",
+        "seed bank"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Diversity ka star?",
+       "options": [
+        "gene, species, ecosystem",
+        "sirf gene",
+        "sirf ecosystem"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kilkon ka nash - bada kaaran?",
+       "options": [
+        "aawas ka nash",
+        "barish",
+        "hawa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Species-area sambandh likho.",
+       "a": "Bada area -> zyada species (curve)."
+      },
+      {
+       "q": "Ex-situ ke 2 udaharan.",
+       "a": "Zoo, botanical garden."
+      },
+      {
+       "q": "Bharat ke 2 hotspot ke naam likho.",
+       "a": "Western Ghats, Himalaya."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne kshetra ke 3 paudhe/jaanvar likho jo kam ho rahe hain - 5 line.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Biodiversity ke 3 star likho aur 3 labh likho.",
+       "a": "Apne shabdon me likho: Jaiv-vividhata (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata. Bharat mega-diverse desh - 2.4% dharti par 8% kilk (species)."
+      },
+      {
+       "q": "Kilk-vinash ke 4 kaaran likho.",
+       "a": "Habitat loss, over-exploitation, pollution, invasion."
+      },
+      {
+       "q": "In-situ aur ex-situ me farak likho (5 line).",
+       "a": "In-situ ka arth: national park, biosphere."
+      }
+     ]
     }
    ]
   },

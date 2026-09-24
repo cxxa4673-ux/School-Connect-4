@@ -35,7 +35,7 @@ CH = [
                  'Dvigun-pravan (double fertilisation) - ek shukranu beejanda se, doosra kendra se.',
                  'Beej (seed) aur phal (fruit) ka banna; bhurntthali se apushpi (apomixis) bhi.',
                  'Apushpi, parthenocarpy aur polyembryony - board me theory sawaal.'],
-         tbl=(['Bhag', 'Kagaz (part)'], [['Androecium', 'stamen'], ['Gynoecium', 'pistil'], ['Calyx', 'sepal'], ['Corolla', 'petal']], [150, 333]),
+         tbl=(['Phool ka chaturang', 'Uske bhag'], [['Androecium', 'stamen'], ['Gynoecium', 'pistil'], ['Calyx', 'sepal'], ['Corolla', 'petal']], [150, 333]),
          think=['Flower ke chaturang likho.', 'Double fertilisation kya hai?', 'Self aur cross pollination me farak?'],
          exs=dict(mcq=[('Male ang?', ['stamen', 'pistil', 'sepal'], 0),
                        ('Female ang?', ['pistil', 'stamen', 'petal'], 0),

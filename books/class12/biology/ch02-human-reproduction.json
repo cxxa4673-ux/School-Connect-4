@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: human reproduction",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: human reproduction",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Purush aur stree ke gamete me farak?",
+    "Menstrual cycle ka kya kaam?",
+    "Placenta kya karta hai?"
    ]
   },
   {
@@ -158,7 +161,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sperm kahan banta hai?",
+       "options": [
+        "testes",
+        "ovary",
+        "uterus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fertilisation kahan?",
+       "options": [
+        "fallopian tube",
+        "uterus",
+        "ovary"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Placenta ka kaam?",
+       "options": [
+        "poshan",
+        "gamete",
+        "blood"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Colostrum me kya?",
+       "options": [
+        "antibody",
+        "fat",
+        "sugar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ovulation kab?",
+       "options": [
+        "14ve din",
+        "1ve din",
+        "28ve din"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Menstrual cycle kya batata hai?",
+       "a": "Pregnancy ke liye taiyari."
+      },
+      {
+       "q": "Zygote aur embryo me farak.",
+       "a": "Zygote ek cell; embryo kai cell."
+      },
+      {
+       "q": "Lactation ka mahatva.",
+       "a": "Bachche ko poshan aur immunity."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -184,6 +257,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Maa aur bacche ke rishte par 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Human female reproductive system ke ang likho.",
+       "a": "Ovary, tube, uterus, cervix, vagina."
+      },
+      {
+       "q": "Placenta ki 3 bhumika likho.",
+       "a": "Poshan, gas exchange, waste nikalna."
+      },
+      {
+       "q": "Menstrual cycle ke 3 charan likho.",
+       "a": "Follicular, ovulation, luteal."
+      }
+     ]
     }
    ]
   },

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: evolution",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: evolution",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Darwin ka siddhant likho.",
+    "Homologous aur analogous me farak?",
+    "Hardy-Weinberg ka matlab?"
    ]
   },
   {
@@ -150,7 +153,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Natural selection kis ne diya?",
+       "options": [
+        "Darwin",
+        "Lamarck",
+        "Mendel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Homologous ang ka udaharan?",
+       "options": [
+        "manav ka haath aur pakshi ki wing",
+        "pakshi ki wing aur keede ki wing",
+        "pankh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Analogous ang ka udaharan?",
+       "options": [
+        "pakshi ki wing aur keede ki wing",
+        "haath aur wing",
+        "paon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adaptive radiation kis me?",
+       "options": [
+        "finches",
+        "fossil",
+        "genes"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Manav ka purvaj?",
+       "options": [
+        "Homo",
+        "Rana",
+        "Canis"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Homologous aur analogous me 4 farak likho.",
+       "a": "Dhanch vs kaam, purvaj."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Fossil kya batate hain?",
+       "a": "Purane jeevon ka dhanch aur samay."
+      },
+      {
+       "q": "Lamarck ka siddhant kya tha?",
+       "a": "Upyog-apyog aur arjit gun."
+      },
+      {
+       "q": "Hardy-Weinberg ka 1 gun likho.",
+       "a": "Bina kriya ke gene frequency sthir."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +260,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek jaanvar ka anukulan (adaptation) likho (5 line).",
+       "a": "Oont ka registan, machhli ka gill."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Darwin ke prakrutik vran ka siddhant samjhao (6 line).",
+       "a": "Apne shabdon me likho: Vikasvad (evolution) - jeevon me samay ke saath badlav. Charles Darwin - prakrutik vran (natural selection) ka siddhant; HMS Beagle ki yatra."
+      },
+      {
+       "q": "Manav vikas ka kram likho.",
+       "a": "Ramapithecus -> Australopithecus -> Homo."
+      },
+      {
+       "q": "Homologous aur analogous me 4 farak likho.",
+       "a": "Dhanch vs kaam, purvaj."
+      }
+     ]
     }
    ]
   },

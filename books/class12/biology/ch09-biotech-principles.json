@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biotechnology: principles and processes",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: biotechnology: principles and processes",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "rDNA technology ke 4 kadam likho.",
+    "PCR kya hai?",
+    "Restriction enzyme ka kaam?"
    ]
   },
   {
@@ -158,7 +161,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "DNA kaatne wala enzyme?",
+       "options": [
+        "restriction",
+        "ligase",
+        "polymerase"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "PCR me?",
+       "options": [
+        "DNA amplify",
+        "protein",
+        "sugar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vector ka udaharan?",
+       "options": [
+        "plasmid",
+        "gel",
+        "buffer"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sticky ends kise?",
+       "options": [
+        "restriction enzyme",
+        "gel",
+        "stain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gel electrophoresis kis liye?",
+       "options": [
+        "DNA alag",
+        "stain",
+        "heat"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ligase ka kaam likho.",
+       "a": "DNA ke tukdon ko jodna."
+      },
+      {
+       "q": "Palindromic sequence kya hai?",
+       "a": "Dono taraf same padhne wala DNA."
+      },
+      {
+       "q": "Bioreactor kya hai?",
+       "a": "Bade paimane par culture ka bartan."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -184,6 +257,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Insulin banane me biotech ka yogdan likho (5 line).",
+       "a": "Human insulin E. coli se."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "rDNA technology ke 3 mukhya kadam likho.",
+       "a": "Isolation, insertion, transformation."
+      },
+      {
+       "q": "PCR ki 3 steps likho.",
+       "a": "Denaturation, annealing, extension."
+      },
+      {
+       "q": "Gel electrophoresis ki vidhi samjhao (5 line).",
+       "a": "DNA -ve charge se anode taraf."
+      }
+     ]
     }
    ]
   },

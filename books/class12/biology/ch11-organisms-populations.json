@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: organisms and populations",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: organisms and populations",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Exponential aur logistic vriddhi me farak?",
+    "Mutualism ka udaharan?",
+    "Anukulan kya hai?"
    ]
   },
   {
@@ -146,7 +149,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Logistic vriddhi ka graph?",
+       "options": [
+        "S-akar",
+        "J-akar",
+        "line"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mutualism ka udaharan?",
+       "options": [
+        "lichen",
+        "ghas aur bakri",
+        "amla aur keeda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parasitism ka udaharan?",
+       "options": [
+        "cuscuta",
+        "lichen",
+        "mycorrhiza"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Population ghanatva ka matlab?",
+       "options": [
+        "per area jeev",
+        "total jeev",
+        "weight"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anukulan ka udaharan?",
+       "options": [
+        "oont ka registan",
+        "kutte ka bhaunkna",
+        "billi ka sona"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Habitat aur niche me farak.",
+       "a": "Ghar aur kaam (role)."
+      },
+      {
+       "q": "Commensalism ka udaharan.",
+       "a": "Orchid ped par, machhli aur shark."
+      },
+      {
+       "q": "Jansankhya vriddhi ke 2 model likho.",
+       "a": "Exponential aur logistic."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +245,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne kshetra ke 3 ped ka naam likho aur unke jeev likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Logistic vriddhi ka samikaran likho aur samjhao.",
+       "a": "dN/dt = rN(K-N)/K."
+      },
+      {
+       "q": "Antarjatiya sambandh ke 3 prakar likho.",
+       "a": "Mutualism, commensalism, parasitism."
+      },
+      {
+       "q": "Registan me jeev ka anukulan likho (5 line).",
+       "a": "Kantile paudhe, mote patte, paani bachana."
+      }
+     ]
     }
    ]
   },

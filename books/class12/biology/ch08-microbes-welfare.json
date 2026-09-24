@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: microbes in human welfare"
+    "Zaroori: microbes in human welfare",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ghar ke 3 microbe wale khaane likho.",
+    "Biogas kaise banta hai?",
+    "Biocontrol kya hai?",
     "Ghar me dahi jamau - kitne ghante me jama? 5 line likho."
    ]
   },
@@ -159,7 +162,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Dahi me?",
+       "options": [
+        "Lactobacillus",
+        "Yeast",
+        "Virus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Penicillin kis se?",
+       "options": [
+        "Penicillium",
+        "Rhizobium",
+        "Bacillus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Biogas me?",
+       "options": [
+        "Methanogens",
+        "Algae",
+        "Fungi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rhizobium kya karta hai?",
+       "options": [
+        "nitrogen fix",
+        "sugar",
+        "water"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Idli ke liye?",
+       "options": [
+        "fermentation",
+        "boiling",
+        "frying"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Sewage treatment ke 2 charan likho.",
+       "a": "Primary (physical) aur secondary (biological)."
+      },
+      {
+       "q": "Biocontrol ka udaharan.",
+       "a": "Ladybird se aphid control."
+      },
+      {
+       "q": "Mycorrhiza kya hai?",
+       "a": "Fungus aur paudhe ka sahayogi sambandh."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -185,6 +258,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ghar me dahi jamane ka tarika likho (5 line).",
+       "a": "Warm milk + starter culture."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Sukshmjeevon ke 4 upyog likho (ghar aur udyog).",
+       "a": "Apne shabdon me likho: Sukshmjeev (microbes) - dhoomrapaan (invisible) par bahut upyogi. Ghar me: dahi, achaar, idli, dosa, cheese, bread - microbes se."
+      },
+      {
+       "q": "Biogas banne ki prakriya likho (5 line).",
+       "a": "Anaerobic fermentation se methane."
+      },
+      {
+       "q": "Bio-khaad ke fayde likho (4 line).",
+       "a": "Chemical khaad kam, mitti swasth."
+      }
+     ]
     }
    ]
   },

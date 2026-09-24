@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: reproductive health",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: reproductive health",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Family planning ke 3 tarike likho.",
+    "IVF kya hai?",
+    "STD se kaise bachein?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Condom kya rokta hai?",
+       "options": [
+        "garbhdharan",
+        "hormone",
+        "doodh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Test tube baby me?",
+       "options": [
+        "IVF",
+        "IUI",
+        "MTP"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "IUD ka doosra naam?",
+       "options": [
+        "loop",
+        "chip",
+        "gel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "STD ka matlab?",
+       "options": [
+        "sexually transmitted disease",
+        "skin disease",
+        "heart disease"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ART ka ek udaharan?",
+       "options": [
+        "ZIFT",
+        "X-ray",
+        "ECG"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Reproductive health kya hai?",
+       "a": "Prajanan se juda poora swasthya."
+      },
+      {
+       "q": "Surrogacy kya hai?",
+       "a": "Doosri mahila bachche ko janm de."
+      },
+      {
+       "q": "Lactational amenorrhea ka matlab.",
+       "a": "Doodh pilane ke samay periods rukna."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Sahi jaankari phailane ke 3 tarike likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Family planning ke 4 tarike likho aur samjhao.",
+       "a": "Apne shabdon me likho: Prajanan swasthya - shaaririk, mansik aur samajik swasthya. Jansankhya vriddhi (population growth) - vishv me sabse bada mudda."
+      },
+      {
+       "q": "ART ke 3 tarike likho.",
+       "a": "IVF, ZIFT, GIFT."
+      },
+      {
+       "q": "Kishoravastha me swasthya ki 3 batein likho.",
+       "a": "Santulit aahaar, vyayam, sahi jaankari."
+      }
+     ]
     }
    ]
   },

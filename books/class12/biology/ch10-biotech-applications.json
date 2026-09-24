@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: biotechnology and its applications"
+    "Zaroori: biotechnology and its applications",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Bt cotton kaise kaam karta hai?",
+    "Gene therapy kya hai?",
+    "ELISA se kya pata chalta hai?",
     "Ghar ke kisi packed food ka label padho - kya GM ka zikr hai? 5 line likho."
    ]
   },
@@ -159,7 +162,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bt cotton me?",
+       "options": [
+        "Bt toxin gene",
+        "vitamin",
+        "hormone"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gene therapy kis rog me pehle?",
+       "options": [
+        "ADA deficiency",
+        "cancer",
+        "flu"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ELISA kis liye?",
+       "options": [
+        "diagnosis",
+        "farming",
+        "cooking"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Golden rice me?",
+       "options": [
+        "vitamin A",
+        "iron",
+        "protein"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "GEAC kya hai?",
+       "options": [
+        "regulator",
+        "enzyme",
+        "company"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Molecular diagnosis ka fayda.",
+       "a": "Bimari jaldi pakdi jaati hai."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "GM fasal kya hai?",
+       "a": "Jisme gene badal kar gun sudhara gaya."
+      },
+      {
+       "q": "Transgenic jaanvar ka udaharan.",
+       "a": "Insulin banane wali cow/sheep."
+      },
+      {
+       "q": "Molecular diagnosis ka fayda.",
+       "a": "Bimari jaldi pakdi jaati hai."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -185,6 +269,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "GM khaane ke bare me apni raay likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Bt cotton ka kaam samjhao (5 line).",
+       "a": "Toxin protein keede ko maarta hai."
+      },
+      {
+       "q": "Gene therapy ki vidhi likho.",
+       "a": "Sahi gene patient ke cell me daalna."
+      },
+      {
+       "q": "Biotech ke 4 aahaar upyog likho.",
+       "a": "Apne shabdon me likho: Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal. Bt toxin - Bacillus thuringiensis se; keede ko maarta hai."
+      }
+     ]
     }
    ]
   },

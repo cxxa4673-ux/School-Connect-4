@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: ecosystem",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: ecosystem",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Ecosystem ke do bhaag likho.",
+    "Energy piramid kya dikhati hai?",
+    "Decomposition ke 4 charan?"
    ]
   },
   {
@@ -158,7 +161,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Energy ka pravah?",
+       "options": [
+        "ek disha",
+        "do disha",
+        "chakra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Producer kaun?",
+       "options": [
+        "paudhe",
+        "sher",
+        "mushroom"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Decomposer kaun?",
+       "options": [
+        "fungi",
+        "ghas",
+        "bakri"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Piramid kitne prakar?",
+       "options": [
+        "3",
+        "2",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Succesion ka ant?",
+       "options": [
+        "climax",
+        "pond",
+        "rock"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Food chain aur food web me farak.",
+       "a": "Rekha aur jaal."
+      },
+      {
+       "q": "Nutrient cycle kya hai?",
+       "a": "Poshak ka chakra - mitti se jeev aur wapas."
+      },
+      {
+       "q": "10% niyam kya hai?",
+       "a": "Energy ka 10% agle star me jaata hai."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -184,6 +257,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek talaab ka ecosystem likho (5 line) - kaun kise khata hai?",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ecosystem ke components samjhao (6 line).",
+       "a": "Abiotic + biotic."
+      },
+      {
+       "q": "Energy piramid aur number piramid me farak likho.",
+       "a": "Apne shabdon me likho: Pariytantra (ecosystem) = jeev + bhautik paryavaran. Components: abhiotic (hawa, paani, mitti) aur biotic (paudhe, jaanvar, microbes)."
+      },
+      {
+       "q": "Carbon cycle ka chitra mann me banao aur likho (5 line).",
+       "a": "Photosynthesis, respiration, combustion."
+      }
+     ]
     }
    ]
   },
