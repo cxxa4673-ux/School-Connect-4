@@ -419,3 +419,77 @@ describe("connected preparation workflows", () => {
     expect(screen.getAllByText(/^Paper \d+$/)).toHaveLength(1);
   });
 });
+
+describe('NCERT reader — source cache aur retry', () => {
+  it('jo source ek baar chala, dobara khulte waqt wahi pehle dikhta hai (probe skip)', async () => {
+    localStorage.removeItem('sc_ncert_source_v1');
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole('button', { name: 'Class 12 NCERT' }));
+    fireEvent.click(screen.getByRole('button', { name: /Physics XII · Part I\b/ }));
+
+    const fetchSpy = vi.fn(async () => ({
+      ok: true,
+      headers: { get: () => 'application/pdf' },
+    }));
+    vi.stubGlobal('fetch', fetchSpy);
+    fireEvent.click(screen.getByRole('button', { name: 'Chapter 5' }));
+    await waitFor(() =>
+      expect(
+        screen.getByTitle('Physics XII · Part I Chapter 5').getAttribute('src'),
+      ).toContain('leph105'),
+    );
+    const probesFirstTime = fetchSpy.mock.calls.length;
+    expect(probesFirstTime).toBeGreaterThan(0);
+    cleanup();
+
+    // Dobara wahi chapter: cache se seedha, koi naya probe nahi.
+    const fetchSpy2 = vi.fn(async () => ({
+      ok: true,
+      headers: { get: () => 'application/pdf' },
+    }));
+    vi.stubGlobal('fetch', fetchSpy2);
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole('button', { name: 'Class 12 NCERT' }));
+    fireEvent.click(screen.getByRole('button', { name: /Physics XII · Part I\b/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Chapter 5' }));
+    await waitFor(() =>
+      expect(
+        screen.getByTitle('Physics XII · Part I Chapter 5').getAttribute('src'),
+      ).toContain('leph105'),
+    );
+    expect(fetchSpy2).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+    cleanup();
+  });
+
+  it('cache me pada dead source par atakta nahi — retry chain dobara chalata hai', async () => {
+    // Ek purana (ab dead) cached source pada hai — reader usi par nahi atakna chahiye.
+    localStorage.setItem(
+      'sc_ncert_source_v1',
+      JSON.stringify({ 'leph:6': { src: 'https://dead.example/x.pdf', at: Date.now() } }),
+    );
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole('button', { name: 'Class 12 NCERT' }));
+    fireEvent.click(screen.getByRole('button', { name: /Physics XII · Part I\b/ }));
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: true, headers: { get: () => 'application/pdf' } })),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Chapter 6' }));
+    await waitFor(() =>
+      expect(
+        screen.getByTitle('Physics XII · Part I Chapter 6').getAttribute('src'),
+      ).toContain('leph106'),
+    );
+    // Retry button maujood hai (load na hone par user khud bhi try kar sakta hai).
+    const retry = screen.getByRole('button', { name: /Dobara try karo/ });
+    fireEvent.click(retry);
+    await waitFor(() =>
+      expect(
+        screen.getByTitle('Physics XII · Part I Chapter 6').getAttribute('src'),
+      ).toContain('leph106'),
+    );
+    vi.unstubAllGlobals();
+  });
+});

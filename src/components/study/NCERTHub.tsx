@@ -52,6 +52,58 @@ const probePdf = async (src: string): Promise<'pdf' | 'no' | 'unknown'> => {
   }
 };
 
+/**
+ * Kaam karne wala source yaad rakho (per book+chapter).
+ *
+ * Har chapter kholne par teen source probe karna slow hai, aur NCERT ki site
+ * aksar down rehti hai — jo source pichhli baar chala tha, wahi pehle dikhao.
+ * Cache purana ho jaye ya iframe error de to chain dobara chalti hai, isliye
+ * kabhi dead source par atka nahi rehta.
+ */
+const SOURCE_CACHE_KEY = 'sc_ncert_source_v1';
+const SOURCE_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
+
+type SourceCache = Record<string, { src: string; at: number }>;
+
+const readSourceCache = (): SourceCache => {
+  try {
+    const raw = localStorage.getItem(SOURCE_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' ? (parsed as SourceCache) : {};
+  } catch {
+    return {};
+  }
+};
+
+const rememberSource = (key: string, src: string): void => {
+  try {
+    const cache = readSourceCache();
+    cache[key] = { src, at: Date.now() };
+    localStorage.setItem(SOURCE_CACHE_KEY, JSON.stringify(cache));
+  } catch {
+    /* storage band — sirf cache ka fayda miss hoga */
+  }
+};
+
+const forgetSource = (key: string): void => {
+  try {
+    const cache = readSourceCache();
+    if (cache[key]) {
+      delete cache[key];
+      localStorage.setItem(SOURCE_CACHE_KEY, JSON.stringify(cache));
+    }
+  } catch {
+    /* ignore */
+  }
+};
+
+const cachedSourceFor = (key: string): string | null => {
+  const hit = readSourceCache()[key];
+  if (!hit || !hit.src) return null;
+  if (Date.now() - Number(hit.at || 0) > SOURCE_CACHE_TTL_MS) return null;
+  return hit.src;
+};
+
 export const NCERTHub: React.FC = () => {
   const { triggerAIQuickPrompt, launchAIFormulaSheet, ncertResources, currentUser } = useApp();
 
@@ -113,43 +165,70 @@ export const NCERTHub: React.FC = () => {
     document
       .getElementById('ncert-reader-panel')
       ?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    resolvePdf(id, n);
+  };
+
+  /**
+   * Chapter ka PDF source chuno: pehle wahi jo pichhli baar chala tha (cache),
+   * warna apna proxy → Internet Archive → seedhi NCERT file.
+   *
+   * Teeno hi isi iframe me khulti hain (website par jump nahi hota), har probe
+   * ka timeout hai taaki koi latka hua source reader ko hang na kare, aur
+   * spinner iframe load hone tak chalta hai (30s cap).
+   */
+  const resolvePdf = (id: string, n: number, opts: { skipCache?: boolean } = {}) => {
     const official = ncertPdf(id, n);
     if (!official) {
       setPdfSrc('');
+      setPdfLoading(false);
       return;
     }
+    const cacheKey = `${id}:${n}`;
+    const cached = opts.skipCache ? null : cachedSourceFor(cacheKey);
+    if (cached) {
+      setPdfFallback(cached.includes('web.archive.org'));
+      setPdfSrc(cached);
+      startPdfCap();
+      return;
+    }
+
     const proxied = ncertProxySrc(official, 1);
     const archived = ncertArchiveSrc(official);
     setPdfLoading(true);
     setPdfSrc('');
-    // Pehle apna proxy (deployment par same-origin stream + cache). Proxy
-    // 502/hang ho to Internet Archive ki official copy, warna seedhi NCERT
-    // file — teeno hi isi iframe me khulti hain, website par jump nahi hota.
-    // Har probe ka timeout hai taaki koi bhi source latka rahe to reader
-    // atka na rahe.
+
     void probePdf(proxied)
       .then(async (proxyState) => {
         if (proxyState === 'pdf') {
           setPdfFallback(false);
           setPdfSrc(proxied);
+          rememberSource(cacheKey, proxied);
           return;
         }
         // NCERT ki site aksar down rehti hai (Cloudflare 502), isliye
         // archive ko seedhi NCERT file par tarjeeh: sirf tabhi official
         // file use karo jab archive ne saaf mana kar diya ho.
         const archiveState = await probePdf(archived);
+        const chosen =
+          archiveState === 'no' ? `${official}#page=1` : archived;
         setPdfFallback(true);
-        setPdfSrc(
-          archiveState === 'no' ? `${official}#page=1` : archived,
-        );
+        setPdfSrc(chosen);
+        rememberSource(cacheKey, chosen);
       })
-      .finally(() => {
-        // Spinner tabhi band jab iframe load ho (onLoad) ya 30s cap —
-        // archive cold snapshot thoda slow hota hai, blank screen se behtar
-        // hai "load ho raha hai".
-        if (pdfTimer.current) clearTimeout(pdfTimer.current);
-        pdfTimer.current = setTimeout(() => setPdfLoading(false), 30000);
-      });
+      .finally(startPdfCap);
+  };
+
+  /** Spinner tabhi band jab iframe load ho (onLoad) ya 30s cap. */
+  const startPdfCap = () => {
+    if (pdfTimer.current) clearTimeout(pdfTimer.current);
+    pdfTimer.current = setTimeout(() => setPdfLoading(false), 30000);
+  };
+
+  /** Iframe ne load hi nahi kiya (ya user ne retry dabaya): cache hatao, dobara. */
+  const retryPdf = () => {
+    if (!book || chapter === null) return;
+    forgetSource(`${book}:${chapter}`);
+    resolvePdf(book, chapter, { skipCache: true });
   };
   const toggleRead = (completed: boolean) => {
     if (chapter === null) return;
@@ -667,6 +746,15 @@ export const NCERTHub: React.FC = () => {
                     PDF load ho raha hai…
                   </p>
                 )}
+                {pdfSrc && (
+                  <button
+                    type="button"
+                    onClick={retryPdf}
+                    className="text-[11px] font-semibold text-slate-400 hover:text-slate-200 underline"
+                  >
+                    Load nahi hua? Dobara try karo
+                  </button>
+                )}
                 {pdfFallback && (
                   <p className="text-[11px] text-slate-500">
                     {pdfSrc.includes('web.archive.org')
@@ -692,6 +780,8 @@ export const NCERTHub: React.FC = () => {
                       if (pdfTimer.current) clearTimeout(pdfTimer.current);
                       setPdfLoading(false);
                     }}
+                    // Source dead: cache se hata do aur chain dobara chalao.
+                    onError={retryPdf}
                     className="w-full h-[70vh] rounded-xl bg-white border border-slate-700"
                   />
                 )}
