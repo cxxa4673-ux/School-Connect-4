@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: mahajanapada, Maurya, Gupta, Chola"
+    "Zaroori: mahajanapada, Maurya, Gupta, Chola",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Maurya samrajya ke 2 shasak likho.",
+    "Ashoka ka dhamma kya tha?",
+    "Nalanda ka mahatva kya tha?",
     "Ashoka ke ek shilalekh ka saral matlab likho (jaise \"sab jeevon par daya\"). Kaun sa sandesh aaj bhi kaam ka hai?"
    ]
   },
@@ -161,7 +164,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Arthashastra kisne likhi?",
+       "options": [
+        "Kautilya",
+        "Ashoka",
+        "Kalidasa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Swarn yug kis daur ka?",
+       "options": [
+        "Gupta",
+        "Maurya",
+        "Rajput"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nalanda kya tha?",
+       "options": [
+        "vishwavidyalaya",
+        "kila",
+        "bandargah"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chola kahan ke shasak?",
+       "options": [
+        "dakshin Bharat",
+        "uttar Bharat",
+        "pashchim"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ashoka ke stambh par kya likha hai?",
+       "a": "Shilalekh/dhamma ke sandesh."
+      },
+      {
+       "q": "Rajaraja Chola ne kya banwaya?",
+       "a": "Brihadeeswarar mandir, Thanjavur."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -187,6 +247,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Maurya aur Gupta daur ke 4-4 yogdaan likho.",
+       "a": "Maurya ka arth: Chandragupta, Ashoka."
+      },
+      {
+       "q": "Prachin Bharat me samaj ke 4 samooh likho aur unke kaam.",
+       "a": "Brahmin, kshatriya, vaishya, shudra - kaam ke saath."
+      }
+     ]
     }
    ]
   },

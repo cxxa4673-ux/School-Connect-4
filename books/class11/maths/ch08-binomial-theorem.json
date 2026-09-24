@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: binomial theorem",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: binomial theorem",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "(a + b)^n me kitne pad hote hain?",
+    "General term ka sutra likho.",
+    "Gunankon ka jod kitna?"
    ]
   },
   {
@@ -150,7 +153,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "(a + b)^5 me kitne pad?",
+       "options": [
+        "6",
+        "5",
+        "7"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "T(r+1) ka sutra?",
+       "options": [
+        "nCr a^(n-r) b^r",
+        "nPr a^r",
+        "nCr a^n"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gunankon ka jod?",
+       "options": [
+        "2^n",
+        "n^2",
+        "n!"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "n = 4 ke liye madhya pad ka index?",
+       "options": [
+        "3rd",
+        "2nd",
+        "4th"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(1 + x)^3 ka vistar?",
+       "options": [
+        "1 + 3x + 3x^2 + x^3",
+        "1 + x^3",
+        "1 + 3x"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "(1 + x)^10 me x^6 ka gunank nikaalo.",
+       "a": "10C6 = 210."
+      },
+      {
+       "q": "(1.01)^5 ka lagbhag maan nikaalo binomiy pramey se.",
+       "a": "lagbhag 1.051."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Binomiy pramey likho.",
+       "a": "(a + b)^n = Sum nCr a^(n-r) b^r."
+      },
+      {
+       "q": "nC2 ka maan n = 6 ke liye?",
+       "a": "15."
+      },
+      {
+       "q": "Do madhya pad kab hote hain?",
+       "a": "Jab n visham ho."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +264,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "(1.01)^5 ka lagbhag maan nikaalo binomiy pramey se.",
+       "a": "lagbhag 1.051."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "(2x + 3)^4 ka vistar likho.",
+       "a": "16x^4 + 96x^3 + 216x^2 + 216x + 81."
+      },
+      {
+       "q": "(1 + x)^10 me x^6 ka gunank nikaalo.",
+       "a": "10C6 = 210."
+      },
+      {
+       "q": "Siddh karo nC0 + nC1 + ... + nCn = 2^n.",
+       "a": "a = b = 1 rakh kar."
+      }
+     ]
     }
    ]
   },

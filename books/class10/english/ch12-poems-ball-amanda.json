@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: loss, responsibility, freedom, nagging",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: loss, responsibility, freedom, nagging",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Ladka udaas kyun hua?",
+    "Amanda kaun hai?",
+    "Dono kavitaon ka saanjha vishay?"
    ]
   },
   {
@@ -135,7 +138,106 @@
   {
    "type": "exercise",
    "title": "Abhyas - board pattern",
-   "sections": []
+   "sections": [
+    {
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"The Ball Poem\" ka kavi?",
+       "options": [
+        "John Berryman",
+        "Robin Klein",
+        "Norris"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladka kya khoya?",
+       "options": [
+        "gend",
+        "kitaab",
+        "pen"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Money is external\" ka matlab?",
+       "options": [
+        "dhan se sab wapas nahi",
+        "paisa sab kuch hai",
+        "paisa vyarth"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amanda kis se pareshaan?",
+       "options": [
+        "maa ke taane",
+        "school",
+        "dost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amanda banna chahti?",
+       "options": [
+        "mermaid",
+        "daktar",
+        "teacher"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ladka gend kaise khoya?",
+       "a": "Khelte-khelte nadi/naali me gir gayi."
+      },
+      {
+       "q": "Amanda ke sapne likho.",
+       "a": "Mermaid, orphan, azaad."
+      },
+      {
+       "q": "Kavi ka sandesh?",
+       "a": "Bachchon ko khud rehne do."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Maa-baap ko bachchon se kaise baat karni chahiye - 5 line.",
+       "a": "Apne shabdon me likho: \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai. Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi."
+      },
+      {
+       "q": "Apni 4-line kavita \"Azaadi\" likho.",
+       "a": "Apne shabdon me likho: \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai. Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"The Ball Poem\" ka saar likho.",
+       "a": "Loss, responsibility, growing up."
+      },
+      {
+       "q": "\"Amanda\" me maa aur beti ka rishta - 6 line.",
+       "a": "Bina samjhe tokna - bachche ka dabaav."
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "box",

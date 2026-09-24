@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: the d- and f-block elements"
+    "Zaroori: the d- and f-block elements",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Transition element ke 3 gun likho.",
+    "Lanthanide sankuchan kya hai?",
+    "KMnO4 ka rang?",
     "Gharelu cheezein jaise haldi, gulab jal, iron ka keel - kis ka rang kaise badalta hai? 5 line."
    ]
   },
@@ -155,7 +158,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Transition element ki shreni?",
+       "options": [
+        "d",
+        "s",
+        "p"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "KMnO4 ka rang?",
+       "options": [
+        "purple",
+        "yellow",
+        "green"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lanthanide ka f orbital?",
+       "options": [
+        "4f",
+        "3d",
+        "5f"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ashuddh oxidation dikhate hain?",
+       "options": [
+        "transition",
+        "alkali",
+        "noble"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "K2Cr2O7 ka rang?",
+       "options": [
+        "orange",
+        "blue",
+        "white"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Transition element ka matlab likho.",
+       "a": "d-shell adhura bhara hua."
+      },
+      {
+       "q": "Lanthanide sankuchan ka kaaran.",
+       "a": "Nucleus ka aavesh badhna aur 4f ka kamzor parichhan."
+      },
+      {
+       "q": "K2Cr2O7 ka ek upyog.",
+       "a": "Oxidising agent."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -181,6 +254,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Gharelu 3 cheezein jisme transition metal - 4 line.",
+       "a": "Steel ka bartan, taamba ka taar, iron ki keel."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Transition elements ke 5 gun likho.",
+       "a": "Variable oxidation, rang, chumbakatva, catalysis, alloy."
+      },
+      {
+       "q": "KMnO4 banane ki vidhi likho (5 line).",
+       "a": "MnO2 se alkaline oxidation."
+      },
+      {
+       "q": "Lanthanide sankuchan ke prabhav likho.",
+       "a": "Trijya me chhota antar, rashayan me samanata."
+      }
+     ]
     }
    ]
   },

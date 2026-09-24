@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the tiger king",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: the tiger king",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Jyotishi ne kya kaha?",
+    "Maharaja ne kitne tiger maare?",
+    "Ant me maut kaise hui?"
    ]
   },
   {
@@ -142,7 +145,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "Kalki",
+        "Frost",
+        "Keats"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kitne tiger maare?",
+       "options": [
+        "99",
+        "50",
+        "10"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Maut ka kaaran?",
+       "options": [
+        "infection from blade",
+        "tiger attack",
+        "bimari"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "vyang aur niyati",
+        "prem",
+        "yuddh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Maharaja kis rajya ka?",
+       "options": [
+        "Pratibandapuram",
+        "Kashi",
+        "Delhi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Vyang kya hai?",
+       "a": "Hasi ke saath sudhaar."
+      },
+      {
+       "q": "Irony ka udaharan do.",
+       "a": "Tiger se bachne wale ki maut tiger ke naam se."
+      },
+      {
+       "q": "Jyotishi ka vyavhaar kaisa?",
+       "a": "Darr aur chatur."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -168,6 +241,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Chidiyaghar (zoo) jaakar tiger ka ek varnan likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"The Tiger King\" ki vyang (satire) samjhao (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Shakta aur niyati ka khel likho.",
+       "a": "Bhagya se bacha nahi ja sakta."
+      }
+     ]
     }
    ]
   },

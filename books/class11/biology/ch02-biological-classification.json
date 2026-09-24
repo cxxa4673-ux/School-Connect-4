@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biological classification",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: biological classification",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "5 jagat ke naam likho.",
+    "Virus jeev hai ya nahi - kyun?",
+    "Lichen kya hai?"
    ]
   },
   {
@@ -158,7 +161,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bacteria kis jagat me?",
+       "options": [
+        "Monera",
+        "Protista",
+        "Fungi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lichen me kaun-kaun?",
+       "options": [
+        "fungi + algae",
+        "fungi + root",
+        "algae + plant"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Virus me kya hota hai?",
+       "options": [
+        "protein coat + nucleic acid",
+        "nucleus",
+        "cytoplasm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kapasi (mushroom) kis me?",
+       "options": [
+        "Fungi",
+        "Protista",
+        "Monera"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Viroids me sirf?",
+       "options": [
+        "RNA",
+        "DNA",
+        "protein"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Prokaryote aur eukaryote me farak likho.",
+       "a": "Nucleus ki maujoodgi."
+      },
+      {
+       "q": "Mycorrhiza ka fayda likho.",
+       "a": "Podhe ko khanij aur paani."
+      },
+      {
+       "q": "Prions kya hain?",
+       "a": "Sanakrmak protein - rog ke kaaran."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -189,6 +262,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Rog failaane wale 3 suchkramu (microbes) ke naam likho.",
+       "a": "Virus (COVID/Flu), bacteria (TB), fungi (ringworm)."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Paanch jagat ka vargikaran Whittaker ne kyun kiya - 6 line likho.",
+       "a": "Koshika prakar, poshan (nutrition) aur shareer ke aadhar par."
+      },
+      {
+       "q": "Fungi ke 3 varga likho aur ek-ek example do.",
+       "a": "Ascomycetes (yeast), Basidiomycetes (mushroom), Deuteromycetes (alternaria)."
+      }
+     ]
     }
    ]
   },

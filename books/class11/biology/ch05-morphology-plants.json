@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: morphology of flowering plants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: morphology of flowering plants",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Jad ke 2 prakar likho.",
+    "Phool ke 4 chakra likho.",
+    "Patra ka mukhya kaam?"
    ]
   },
   {
@@ -158,7 +161,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Gaajar kya hai?",
+       "options": [
+        "jad",
+        "tana",
+        "patta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Alu kya hai?",
+       "options": [
+        "tanabind",
+        "jad",
+        "phool"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Phool ka chakra kitne?",
+       "options": [
+        "4",
+        "3",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parallel venation kis me?",
+       "options": [
+        "monocot",
+        "dicot",
+        "gymnosperm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhojan banana kis me?",
+       "options": [
+        "patra",
+        "jad",
+        "phool"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Stambh jad ka udaharan do.",
+       "a": "Banyan (bargad) ki jad."
+      },
+      {
+       "q": "Ubhaylingi phool kya hai?",
+       "a": "Jisme pumang aur mool-ya dono hon."
+      },
+      {
+       "q": "Sookhe phal ka udaharan do.",
+       "a": "Mungfali, badam."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -189,6 +262,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne bagiche ke podhe ka ek patta le kar shirika (venation) dekho.",
+       "a": "Apne shabdon me likho: Morphology ka matlab bahari aakar aur uske bhaag. Jad (root): mool jad, apradhan (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Phool ke chaar chakra aur unka kaam likho.",
+       "a": "Calyx - raksha; corolla - aakarshan; androecium - nar; gynoecium - maada."
+      },
+      {
+       "q": "Podh ke khane wale 5 bhaag likho (udaharan ke saath).",
+       "a": "Jad - gaajar; tana - aloo; patta - palak; phool - gobhi; phal - seb."
+      }
+     ]
     }
    ]
   },

@@ -42,7 +42,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: mixture, shudh padarth, utpadan, chromatography"
+    "Zaroori: mixture, shudh padarth, utpadan, chromatography",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -62,7 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Shudh padarth aur mixture me farak likho.",
+    "Distillation kahan kaam aata hai?",
+    "Chromatography se kya alag karte hain?",
     "Kagaz ki patti par ek boond kali inkn lagao aur paani me sira rakho. 10 minute baad kitne rang dikhe?"
    ]
   },
@@ -157,7 +160,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Namak-paani alag karne ka tarika?",
+       "options": [
+        "vapnan",
+        "filtration",
+        "distillation"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Do dravia alag karne ka tarika?",
+       "options": [
+        "utpadan",
+        "chhanna",
+        "magnat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mixture kya hai?",
+       "options": [
+        "do ya zyada padarth",
+        "ek element",
+        "ek compound"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chromatography kis liye?",
+       "options": [
+        "rang alag karna",
+        "paani saaf",
+        "namak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hawa kis prakar ka padarth hai?",
+       "options": [
+        "mixture",
+        "compound",
+        "element"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Filtration ke liye ek udaharan do.",
+       "a": "Chai chhanna ya rait-paani."
+      },
+      {
+       "q": "Kya mixture ke gun apne hisson jaise hote hain?",
+       "a": "Haan - mixture me gun waise hi rehte hain."
+      },
+      {
+       "q": "Sedimentation aur decantation me farak likho.",
+       "a": "Sedimentation: bhaari kan neeche baithte hain; decantation: upar ka saaf paani dhalna."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -183,6 +256,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek kisan khet me namak wali mitti se meethe paani kaise nikaalega? 4 line likho.",
+       "a": "Paani daal kar gholna, filtration, phir vapnan (ya reverse osmosis)."
+      },
+      {
+       "q": "Kya doodh ek shudh padarth hai? Kaaran likho.",
+       "a": "Nahi - doodh ek mixture hai (paani, fat, protein, sugar)."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Namak, rait aur loha ka mixture kaise alag karoge - steps likho.",
+       "a": "Magnat se loha; paani daal kar filtration se rait; vapnan se namak."
+      },
+      {
+       "q": "Utpadan aur vapnan me 4 farak likho.",
+       "a": "Utpadan me drav bhi wapas milta hai, do dravia ke liye; vapnan me thos bacha rehta hai."
+      },
+      {
+       "q": "Rozana ke 5 separation ke udaharan likho.",
+       "a": "Chai chhanna, namak banana, makkhan, paani ka filter, dhool hataana."
+      }
+     ]
     }
    ]
   },

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the summer of the beautiful white horse",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: the summer of the beautiful white horse",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Mourad ne ghoda kahan se laaya?",
+    "Byro ne ilzaam kyun nahi lagaya?",
+    "Kahani ka mool bhav?"
    ]
   },
   {
@@ -142,7 +145,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ladke kaun the?",
+       "options": [
+        "Aram aur Mourad",
+        "Sue aur John",
+        "Taplow"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghode ka maalik?",
+       "options": [
+        "John Byro",
+        "Aram",
+        "Mourad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parivar ki shohrat?",
+       "options": [
+        "imaandaari",
+        "dhan",
+        "kheti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ant me ghoda?",
+       "options": [
+        "wapas kar diya",
+        "bech diya",
+        "rakh liya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "imaandaari aur masoomiyat",
+        "vyapar",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Mourad ghoda kyun laaya?",
+       "a": "Ghode se pyaar aur sawari ka shauk."
+      },
+      {
+       "q": "Byro ne kya kaha?",
+       "a": "Ghoda khush lagta hai, theek ho gaya hai."
+      },
+      {
+       "q": "Bachpan ki masoomiyat ka udaharan do.",
+       "a": "Chori ko \"udhaar\" samajhna."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -168,6 +241,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Aisa koi mauka likho jab tumne sach bol kar santi (relief) paayi.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"Imaandaari sabse bada gehna hai\" - 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Aram ke mann ki uljhan likho.",
+       "a": "Chori vs parivar ki imaandaari."
+      }
+     ]
     }
    ]
   },

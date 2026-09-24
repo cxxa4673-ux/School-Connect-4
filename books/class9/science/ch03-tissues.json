@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: tissue, xylem, phloem, epithelial",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: tissue, xylem, phloem, epithelial",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Tissue kya hai?",
+    "Xylem aur phloem ka kaam kya hai?",
+    "Muscular tissue ke 3 prakar likho."
    ]
   },
   {
@@ -160,7 +163,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paani le jaane wala tissue?",
+       "options": [
+        "xylem",
+        "phloem",
+        "parenchyma"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Blood kaun sa tissue?",
+       "options": [
+        "connective",
+        "epithelial",
+        "muscular"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hriday ki muscle?",
+       "options": [
+        "cardiac",
+        "streakit",
+        "smooth"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Badhne wala paudha tissue?",
+       "options": [
+        "meristem",
+        "sclerenchyma",
+        "phloem"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nervous tissue ki ikai?",
+       "options": [
+        "neuron",
+        "nephron",
+        "corpuscle"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Sclerenchyma ka kya kaam hai?",
+       "a": "Paudhe ko mazbooti dena."
+      },
+      {
+       "q": "Tendon aur ligament me farak likho.",
+       "a": "Tendon muscle-haddi jodta hai; ligament haddi-haddi."
+      },
+      {
+       "q": "Voluntary muscle kya hai?",
+       "a": "Jise hum apni marzi se hilate hain - jaise haath."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -186,6 +259,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek vyakti ki twacha jal gayi. Kaun sa tissue prabhavit hua?",
+       "a": "Epithelial tissue - skin."
+      },
+      {
+       "q": "Kyun paudhe zameen se khade reh sakte hain? 4 line likho.",
+       "a": "Sclerenchyma aur xylem ki mazbooti aur cell wall ke karan."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Paudha aur jantu tissue me 5 farak likho.",
+       "a": "Paudha me nirjiv material zyada; badhna jeevan bhar; xylem-phloem; jantu me khoon, muscle, nerve."
+      },
+      {
+       "q": "Jantu tissue ke 4 prakar aur unke kaam likho.",
+       "a": "Epithelial, connective, muscular, nervous - dhakna, jodna, hilana, signal."
+      },
+      {
+       "q": "Ek paudhe ka tana (stem) mazboot kaise hota hai - tissue ke naam likho.",
+       "a": "Sclerenchyma aur collenchyma se."
+      }
+     ]
     }
    ]
   },

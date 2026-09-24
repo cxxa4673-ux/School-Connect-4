@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vinirman, pradushan, MSME, IT",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: vinirman, pradushan, MSME, IT",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Vinirman ke 2 fayde likho.",
+    "Udyog ke sthaan ke 3 kaarak likho.",
+    "Pradushan rokne ke 2 tarike likho."
    ]
   },
   {
@@ -160,7 +163,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "IT ka kendra?",
+       "options": [
+        "Bengaluru",
+        "Kanpur",
+        "Surat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sutti kapda kis sheher me?",
+       "options": [
+        "Mumbai",
+        "Bhilai",
+        "Kolkata"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Scrubber kya rokta hai?",
+       "options": [
+        "hawa pradushan",
+        "paani",
+        "dhwani"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "MSME ka matlab?",
+       "options": [
+        "chhote udyog",
+        "bade udyog",
+        "kheti"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Udyog ke sthaan ke 2 kaarak likho.",
+       "a": "Kachcha maal aur bazaar."
+      },
+      {
+       "q": "Pradushan ke 3 prakar likho.",
+       "a": "Hawa, paani, dhwani."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -186,6 +246,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Udyog se hone wale pradushan aur unke samadhan likho (5 line).",
+       "a": "Scrubber, treatment plant, tree belt, waste management."
+      },
+      {
+       "q": "\"Make in India\" ka udyog par kya asar hai - 5 line.",
+       "a": "Bharat me udyog badhna, rozgaar, technology."
+      }
+     ]
     }
    ]
   },

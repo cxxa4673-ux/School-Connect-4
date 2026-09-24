@@ -20,62 +20,268 @@
    "title": "Bharat ke board paper ki drishti se",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: electric charges and fields",
+    "Zaroori: 1. Vidyut aavesh aur uske prakar, 2. Coulomb ka niyam - bina derivation ke samajh lo, Madhyam ka asar (dielectric constant), 3. Vidyut kshetra aur kshetra rekhaayein, 4. Dvi-dhruv (dipole)",
     "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
-   "type": "p",
-   "text": "Do prakar ke aavesh (charges): dhanatmak aur rinatmak; samnaam (like) pratikarshit, vipreet aakarshit."
+   "type": "h2",
+   "text": "1. Vidyut aavesh aur uske prakar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Coulomb ka niyam: F = k q1 q2 / r^2; k = 9 x 10^9 N m^2/C^2."
+   "text": "Kisi bhi padarth me electron aur proton ki sankhya barabar hoti hai, isliye wo udaseen (neutral) rehta hai. Jab kisi vastu se electron hat jaate hain to usme dhanatmak (positive) aavesh bachta hai; jab electron chale jaate hain to wo rinatmak (negative) ho jaati hai. Aavesh ka SI maatrak coulomb (C) hai aur ye ek skelar rashi hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Vidyut kshetra (electric field) E = F/q; bindu aavesh ke liye E = kq/r^2."
+   "text": "Aavesh ke do buniyadi gun hamesha yaad rakho: (i) samnaam aavesh ek doosre ko dhakelte hain aur vipreet aavesh aakarshit karte hain, (ii) aavesh sanrakshit (conserved) hota hai - kisi band tantra me kul aavesh kabhi nahi badalta, sirf ek vastu se doosri vastu me jaata hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kshetra rekhaayein (field lines) - dhanatmak se nikal kar rinatmak me jaati hain, ek doosre ko nahi kaatti."
+   "text": "Aavesh ka aakar (quantisation): q = ne, jahan e = 1.6 x 10^-19 C. Iska matlab hai ki aavesh sirf e ke poorn gunak me milta hai - aadha electron ka aavesh kabhi nahi hoga.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Kahani / note"
+   ],
+   "rows": [
+    [
+     "Aavesh",
+     "q = ne",
+     "e = 1.6 x 10^-19 C, ek electron ka aavesh"
+    ],
+    [
+     "Coulomb bal",
+     "F = k q1 q2 / r^2",
+     "k = 1/(4 pi epsilon0) = 9 x 10^9 N m^2 C^-2"
+    ],
+    [
+     "Vidyut kshetra",
+     "E = F/q0",
+     "Test aavesh par lagne wala bal, ikai N/C ya V/m"
+    ],
+    [
+     "Kshetra rekha ghanatva",
+     "E = N/A (rekha per unaat lamb kshetra)",
+     "Rekhaayen paas-paas = kshetra tez"
+    ],
+    [
+     "Flux",
+     "phi = E A cos theta",
+     "Kshetra aur kshetrafal ke beech ka kon maayne rakhta hai"
+    ],
+    [
+     "Gauss ka niyam",
+     "phi = q/epsilon0",
+     "Band satah se guzarne wala kul flux"
+    ]
+   ],
+   "widths": [
+    150,
+    190,
+    173
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Coulomb ka niyam - bina derivation ke samajh lo",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Coulomb ne bataya ki do bindu aaveshon ke beech ka bal unke aaveshon ke gunanphal ke samanupati aur unke beech ki doori ke varg ke vyutkramanupati hota hai: F = k q1 q2 / r^2. Bal ki disha dono aaveshon ko jodne wali rekha ke anudish hoti hai - vipreet aavesh me bal aakarshan ka aur samnaam aavesh me apkarshan ka hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dhyan do: Coulomb ka bal ek kendraiya bal hai (central force) aur yah Newton ke teesre niyam ka paalan karta hai - matlab q1 par q2 jitna bal lagata hai, utna hi bal q2 par lagaata hai, bas disha ulti hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vidyut bal gravitation bal se bahut zyada prabal hota hai (lagbhag 10^36 guna) - isliye do kitabon ko ek doosre par rakhne par unka vidyut aakarshan mehsoos nahi hota: aavesh santulit rehte hain aur bal bahut chhota nikalta hai.",
+   "deep": true
   },
   {
    "type": "qbox",
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: 1. Vidyut aavesh aur uske prakar, 2. Coulomb ka niyam - bina derivation ke samajh lo, Madhyam ka asar (dielectric constant), 3. Vidyut kshetra aur kshetra rekhaayein, 4. Dvi-dhruv (dipole)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
-   "type": "p",
-   "text": "Dvi-dhruv (dipole): do barabar aur vipreet aavesh - aaghoorn (torque) = pE sin theta."
+   "type": "h3",
+   "text": "Madhyam ka asar (dielectric constant)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Gauss ka niyam: kul flux = q/epsilon0 - sammitata (symmetry) se kshetra nikaalna."
+   "text": "Jab aavesh kisi madhyam (jaise paani ya kaanch) me rakhe jaate hain to bal kam ho jaata hai: F_madhyam = F_hawa / K, jahan K madhyam ka parishuddhankan (dielectric constant) hai. Hawa/vacuum ke liye K = 1 aur paani ke liye K = 80 - isliye paani me vidyut bal lagbhag 80 guna kamzor pad jaata hai. Isi kaaran kathor paani (jismein ion zyada hain) sabun ki jhaag kam deta hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Vidyut kshetra aur kshetra rekhaayein",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Gauss ke upyog: anant chapati (sheet) E = sigma/2epsilon0, golaka (sphere) E = kq/r^2."
+   "text": "Kisi aavesh ke chaaron taraf ke us kshetra ko vidyut kshetra kehte hain jahan koi doosra aavesh rakhe jaane par bal mehsoos hota hai. Iski paribhasha hai: E = F/q0, jahan q0 ek chhota dhanatmak test aavesh hai. Iska matlab E ek saadi (vector) rashi hai - uski disha dhanatmak aavesh par lagne wale bal ki disha hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kshetra rekhaayein kalpana ka sahara hain: ye dhanatmak aavesh se nikal kar rinatmak aavesh me jaati hain, kisi bindu par do rekhaayein kabhi nahi milti (kyunki ek bindu par E ki ek hi disha ho sakti hai) aur ye kisi chalak ki satah par lambwat (perpendicular) hoti hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "solved",
+   "title": "Solved example",
+   "text": "Do aavesh +2 uC aur -3 uC 30 cm door hain. Beech me kis bindu par vidyut kshetra zero hoga?\n(1) Dono aavesh vipreet hain, isliye shunya bindu bahar, chhote aavesh (+2 uC) ke peechhe hoga. (2) Maan lo ye bindu +2 uC se x door hai, to -3 uC se (x + 30) door. (3) k(2)/x^2 = k(3)/(x+30)^2 -> (x+30)^2/x^2 = 3/2 -> (x+30)/x = 1.22 -> x = 1.35 cm (lagbhag).",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Dvi-dhruv (dipole)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do barabar aur vipreet aavesh, jo bahut chhoti doori par alag hon, milkar vidyut dvi-dhruv banate hain. Dvi-dhruv aaghoorn (dipole moment) p = q x 2a hota hai, jiski disha rinatmak se dhanatmak aavesh ki taraf hoti hai. Iska maatrak C m hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek samaan vidyut kshetra me rakhe dvi-dhruv par kul bal zero hota hai, par ek aaghoorn (torque) lagta hai: tau = p E sin theta. Isi kaaran dvi-dhruv kshetra ke anudish ho jaata hai - yahi siddhant water molecule (jo swabhavik dvi-dhruv hai) par microwave ke saath lagta hai, jisse khana garam hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dvi-dhruv kshetra ke nikat (axial) E = 2kp/r^3 aur niraksh (equatorial) E = kp/r^3 - axial kshetra, niraksh se do guna hota hai aur dono ka r^3 par nirbhar hona yaad rakho.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Gauss ka niyam aur uske upyog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Gauss ka niyam kehta hai: kisi bhi kalpanik band satah (closed surface) se guzarne wala kul vidyut flux us satah ke andar ke kul aavesh ka 1/epsilon0 guna hota hai - phi = q_enclosed/epsilon0. Ye niyam Coulomb ke niyam ka hi doosra roop hai, par sammitata (symmetry) wale prashnon me ye bahut aasan ho jaata hai.",
+   "deep": true
   },
   {
    "type": "qbox",
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: electric charges and fields",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Aavesh ka quantisation ka matlab kya hai?   (Uttar: q = ne - aavesh sirf e ke poorn gunak me ho sakta hai.)",
+    "Coulomb niyam likho.",
+    "Gauss ka niyam kya hai?",
+    "Kshetra rekhaayein kaise hoti hain?"
    ]
   },
   {
    "type": "p",
-   "text": "Chapad (conductor) ke andar E = 0; bahar E = sigma/epsilon0."
+   "text": "Gaussian satah chunne ka hunar hi asli sawaal hai: agar aavesh bindu ya golaka hai to satah golaka lo, lambi taar ke liye belan (cylinder) lo, aur chapati/sheet ke liye dibba (box) lo - jahan kshetra har jagah same ho aur kshetrafal lambwat ho.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Gaussian satah",
+    "Kshetra"
+   ],
+   "rows": [
+    [
+     "Bindu aavesh / golaka",
+     "Golaka (sphere)",
+     "E = kq/r^2"
+    ],
+    [
+     "Anant lambi rekha aavesh (linear charge lambda)",
+     "Belan",
+     "E = lambda/(2 pi epsilon0 r)"
+    ],
+    [
+     "Anant chapati (surface charge sigma)",
+     "Dibba",
+     "E = sigma/(2 epsilon0)"
+    ],
+    [
+     "Chalak ki chapati",
+     "Dibba",
+     "E = sigma/epsilon0 (bahar), andar 0"
+    ]
+   ],
+   "widths": [
+    230,
+    150,
+    133
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "6. Chalak, vishistk aur avaran",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Aavesh sanrakshan (conservation of charge) aur Aaveshan (charging) ke tarike."
+   "text": "Chalak (conductor) ke andar vidyut kshetra shunya hota hai, isliye kul aavesh chalak ki bahari satah par jama hota hai. Isi kaaran ek dhatu ke dibbe ke andar rakhna \"vidyut avarodhan\" (electrostatic shielding) hai - car me baith kar bijli girne par bhi suraksha rehti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vishistk (insulator) me aavesh ek jagah ruk jaate hain aur unke chhote vibhaajan (polarisation) se aakarshit bal banta hai - isi kaaran charge hui kangi kagaz ke tukdon ko utha leti hai aur gubbaara deewar se chipak jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar par karo",
+   "text": "Ek gubbaare ko balon se ragad kar deewar par laga do aur kuch minute baad hata do. Phir ek patli paani ki dhaar ke paas le jaao - dhaar mud jaayegi. Kaaran: gubbaare ka aavesh paani ke dvi-dhruv ko aakarshit karta hai (polarisation).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Numerical ke liye: aavesh C me, doori m me aur bal N me likho. uC ko 10^-6 se badalna na bhoolo - yahi sabse aam galti hai jisse poora answer galat ho jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Do prakar ke aavesh (charges): dhanatmak aur rinatmak; samnaam (like) pratikarshit, vipreet aakarshit.",
+    "Coulomb ka niyam: F = k q1 q2 / r^2; k = 9 x 10^9 N m^2/C^2.",
+    "Vidyut kshetra (electric field) E = F/q; bindu aavesh ke liye E = kq/r^2.",
+    "Kshetra rekhaayein (field lines) - dhanatmak se nikal kar rinatmak me jaati hain, ek doosre ko nahi kaatti.",
+    "Dvi-dhruv (dipole): do barabar aur vipreet aavesh - aaghoorn (torque) = pE sin theta.",
+    "Gauss ka niyam: kul flux = q/epsilon0 - sammitata (symmetry) se kshetra nikaalna.",
+    "Gauss ke upyog: anant chapati (sheet) E = sigma/2epsilon0, golaka (sphere) E = kq/r^2.",
+    "Chapad (conductor) ke andar E = 0; bahar E = sigma/epsilon0.",
+    "Aavesh sanrakshan (conservation of charge) aur Aaveshan (charging) ke tarike."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -127,16 +333,28 @@
    "text": "Board se ek raat pehle sirf yahi table padho.",
    "lines": [
     [
+     "Aavesh",
+     "q = ne"
+    ],
+    [
      "Coulomb bal",
-     "k q1 q2/r^2"
+     "F = k q1 q2 / r^2"
     ],
     [
      "Vidyut kshetra",
-     "F/q"
+     "E = F/q0"
+    ],
+    [
+     "Kshetra rekha ghanatva",
+     "E = N/A (rekha per unaat lamb kshetra)"
     ],
     [
      "Flux",
-     "q/epsilon0"
+     "phi = E A cos theta"
+    ],
+    [
+     "Gauss ka niyam",
+     "phi = q/epsilon0"
     ]
    ]
   },
@@ -151,25 +369,115 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "k ka maan?",
+       "options": [
+        "9 x 10^9",
+        "6.67 x 10^-11",
+        "3.14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gauss niyam me flux = ?",
+       "options": [
+        "q/epsilon0",
+        "q epsilon0",
+        "E A"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dipole ka torque?",
+       "options": [
+        "pE sin theta",
+        "pE",
+        "qE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chapad ke andar E?",
+       "options": [
+        "0",
+        "max",
+        "sigma/epsilon0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Do barabar aavesh ke beech bal?",
+       "options": [
+        "pratikarshan",
+        "aakarshan",
+        "zero"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Do 2 microC aavesh 30 cm door hain - bal nikaalo (k = 9 x 10^9).",
+       "a": "F = 9e9 x 4e-12 / 0.09 = 0.4 N."
+      },
+      {
+       "q": "Gauss niyam se anant chapati ka kshetra nikaalo.",
+       "a": "E = sigma/2epsilon0."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Aavesh ke gun likho.",
+       "a": "Sanrakshan, addition, quantization."
+      },
+      {
+       "q": "E aur V me sambandh likho.",
+       "a": "E = -dV/dr."
+      },
+      {
+       "q": "Epsilon0 ka maan likho.",
+       "a": "8.85 x 10^-12 C^2/N m^2."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Coulomb bal - k q1 q2/r^2; Vidyut kshetra - F/q; Flux - q/epsilon0",
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Aavesh - q = ne; Coulomb bal - F = k q1 q2 / r^2; Vidyut kshetra - E = F/q0; Kshetra rekha ghanatva - E = N/A (rekha per unaat lamb kshetra)",
        "parts": [
         {
          "label": "(a)",
-         "q": "Table ke anusaar Coulomb bal ka sutra kya hai?",
-         "a": "k q1 q2/r^2"
+         "q": "Table ke anusaar Aavesh ka sutra kya hai?",
+         "a": "q = ne"
         },
         {
          "label": "(b)",
-         "q": "Table ke anusaar Vidyut kshetra ka sutra kya hai?",
-         "a": "F/q"
+         "q": "Table ke anusaar Coulomb bal ka sutra kya hai?",
+         "a": "F = k q1 q2 / r^2"
         },
         {
          "label": "(c)",
+         "q": "Table me Kshetra rekha ghanatva ke baad kaun sa rashi aata hai?",
+         "a": "Flux"
+        },
+        {
+         "label": "(d)",
          "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
          "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
         }
@@ -177,6 +485,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek gubbaare ko ragad kar baalon se chipkao - kyun? 4 line.",
+       "a": "Static aaveshan (charging by friction)."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Do 2 microC aavesh 30 cm door hain - bal nikaalo (k = 9 x 10^9).",
+       "a": "F = 9e9 x 4e-12 / 0.09 = 0.4 N."
+      },
+      {
+       "q": "Gauss niyam se anant chapati ka kshetra nikaalo.",
+       "a": "E = sigma/2epsilon0."
+      },
+      {
+       "q": "Dipole ke akshiya bindu par E ka sutra likho.",
+       "a": "E = 2kp/r^3."
+      }
+     ]
     }
    ]
   },
@@ -186,5 +522,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Coulomb, Gauss aur dipole ke sutra - teenon numerical me aate hain."
   }
- ]
+ ],
+ "deepened": true
 }

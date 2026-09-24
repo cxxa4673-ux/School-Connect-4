@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: flamingo poems: my mother at sixty-six, an elementary school classroom in a slum, keeping quiet, a thing of beauty, a roadside stand, aunt jennifer's tigers",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: flamingo poems: my mother at sixty-six, an elementary school classroom in a slum, keeping quiet, a thing of beauty, a roadside stand, aunt jennifer's tigers",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "\"Keeping Quiet\" me kavi kya chahta hai?",
+    "Keats sundarta ko kya kehte hain?",
+    "Aunt Jennifer ke tigers kya dikhate hain?"
    ]
   },
   {
@@ -170,7 +173,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"My Mother at Sixty-six\" ke kavi?",
+       "options": [
+        "Kamala Das",
+        "Keats",
+        "Frost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Slum ke bachche kahan rehte hain?",
+       "options": [
+        "jhuggi me",
+        "ghar me",
+        "school me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neruda kis kavita ke?",
+       "options": [
+        "Keeping Quiet",
+        "Thing of Beauty",
+        "Roadside"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Keats ka vishay?",
+       "options": [
+        "sundarta",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aunt Jennifer ke tigers?",
+       "options": [
+        "azadi ke pratik",
+        "khel",
+        "jaanvar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"A Thing of Beauty\" ka saar likho.",
+       "a": "Sundarta sukhad hai, dukh kam karti hai."
+      },
+      {
+       "q": "Roadside stand wale kisan ki samashya.",
+       "a": "Gareebi aur shahar ka beparvahi."
+      },
+      {
+       "q": "Aunt Jennifer ka dukh kya hai?",
+       "a": "Patniva (purush) ka dabav aur bandhan."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -201,6 +274,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apni maa/pita par 4 line ki kavita likho.",
+       "a": "Apne shabdon me likho: \"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr. \"An Elementary School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Kisi ek kavita ka saar aur bhaav 100 shabd me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Kavitaon me pratik (symbol) ka mahatva likho.",
+       "a": "Chhote chinh, bade bhaav."
+      }
+     ]
     }
    ]
   },

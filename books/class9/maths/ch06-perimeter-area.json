@@ -42,7 +42,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, parimap, kshetrafal, Heron, area"
+    "Zaroori: Solved example, parimap, kshetrafal, Heron, area",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -62,7 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Parimap aur area me farak likho.",
+    "Heron ka sutra kab use karte hain?",
+    "Vritt ka area ka sutra likho.",
     "Apne kamre ki lambai aur chaurai naapo. Area aur parimap nikaalo. 25 cm x 25 cm tile se kitne lagege?"
    ]
   },
@@ -167,7 +170,100 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "12 cm x 5 cm aayat ka area?",
+       "options": [
+        "60",
+        "34",
+        "17"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Varg ka parimap (a = 9)?",
+       "options": [
+        "36",
+        "81",
+        "18"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Triangle ka area (b = 10, h = 6)?",
+       "options": [
+        "30",
+        "60",
+        "16"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "7 cm trijya ke vritt ka area?",
+       "options": [
+        "154",
+        "44",
+        "49"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Heron sutra me s?",
+       "options": [
+        "(a+b+c)/2",
+        "a+b+c",
+        "abc"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "20 m x 15 m khet ka area?",
+       "a": "300 m^2."
+      },
+      {
+       "q": "Ek triangle ki bhujaayein 13, 14, 15 hain - Heron sutra se area nikaalo.",
+       "a": "s = 21; area = sqrt(21x8x7x6) = 84."
+      },
+      {
+       "q": "Ek 10 m x 8 m kamre me 2 m x 2 m ke tile lagane hain - kitne chahiye?",
+       "a": "80/4 = 20 tiles."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "20 m x 15 m khet ka area?",
+       "a": "300 m^2."
+      },
+      {
+       "q": "Varg ka area 49 - bhuja?",
+       "a": "7."
+      },
+      {
+       "q": "Heron me a=3,b=4,c=5 to s?",
+       "a": "6."
+      },
+      {
+       "q": "Ring ka area ka sutra likho.",
+       "a": "pi (R^2 - r^2)."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -193,6 +289,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek aayat ka parimap 40 m hai aur lambai chaurai se 4 m zyada. Maap nikaalo.",
+       "a": "l + b = 20; l = b + 4 -> b = 8, l = 12."
+      },
+      {
+       "q": "Kyun khet me beej ki matra area se tay hoti hai - 3 line likho.",
+       "a": "Beej har square meter me nishchit matra me boya jaata hai."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek triangle ki bhujaayein 13, 14, 15 hain - Heron sutra se area nikaalo.",
+       "a": "s = 21; area = sqrt(21x8x7x6) = 84."
+      },
+      {
+       "q": "Ek 10 m x 8 m kamre me 2 m x 2 m ke tile lagane hain - kitne chahiye?",
+       "a": "80/4 = 20 tiles."
+      },
+      {
+       "q": "Vishrit rekha (fencing) ke liye khet ka parimap (25 m x 18 m) nikaalo.",
+       "a": "86 m."
+      }
+     ]
     }
    ]
   },

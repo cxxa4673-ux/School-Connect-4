@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: samnbhavna, anukool parinaam, purak ghatna, taash",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: samnbhavna, anukool parinaam, purak ghatna, taash",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Samnbhavna ki range likho.",
+    "P(E) + P(not E) = ?",
+    "Ek paase par 7 aane ki samnbhavna?"
    ]
   },
   {
@@ -157,7 +160,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ek sikka - P(head)?",
+       "options": [
+        "1/2",
+        "1",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek paasa par 7 ki samnbhavna?",
+       "options": [
+        "0",
+        "1/6",
+        "1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taash me laal patte?",
+       "options": [
+        "26",
+        "13",
+        "52"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "P(E) + P(not E) = ?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Do sikke - dono head ki samnbhavna?",
+       "options": [
+        "1/4",
+        "1/2",
+        "1/3"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek thaili me 3 laal, 5 neeli aur 2 hari gend hain. Ek gend nikala jaata hai - laal, neeli, hari ki samnbhavna nikaalo.",
+       "a": "Kul 10; P(laal) = 3/10, P(neeli) = 5/10 = 1/2, P(hari) = 2/10 = 1/5."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Do paase uchhaalne par kul parinaam?",
+       "a": "36."
+      },
+      {
+       "q": "Ek paase par asam sankhya aane ki samnbhavna?",
+       "a": "3/6 = 1/2."
+      },
+      {
+       "q": "Kya samnbhavna 1.5 ho sakti hai?",
+       "a": "Nahi - 0 se 1 ke beech hi."
+      },
+      {
+       "q": "Taash me ikka (ace) ki samnbhavna?",
+       "a": "4/52 = 1/13."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -188,6 +276,48 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Prayog / practical adharit prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Kyun experimental samnbhavna theoretical se alag ho sakti hai? 4 line likho.",
+       "a": "Prayogon ki sankhya kam hone par parinaam asamaan (uneven) ho jaate hain; zyada prayog se theoretical ke paas aate hain."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek factory ke 1000 bulb me 30 kharab hain. Ek bulb nikalne par kharab nikalne ki samnbhavna? Achha nikalne ki?",
+       "a": "P(kharab) = 0.03; P(achha) = 0.97."
+      },
+      {
+       "q": "Kyun experimental samnbhavna theoretical se alag ho sakti hai? 4 line likho.",
+       "a": "Prayogon ki sankhya kam hone par parinaam asamaan (uneven) ho jaate hain; zyada prayog se theoretical ke paas aate hain."
+      }
+     ]
+    },
+    {
+     "name": "Section G. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek thaili me 3 laal, 5 neeli aur 2 hari gend hain. Ek gend nikala jaata hai - laal, neeli, hari ki samnbhavna nikaalo.",
+       "a": "Kul 10; P(laal) = 3/10, P(neeli) = 5/10 = 1/2, P(hari) = 2/10 = 1/5."
+      },
+      {
+       "q": "Do sikke ek saath uchhaale jaate hain - kam se kam ek head ki samnbhavna?",
+       "a": "P = 3/4 (HH, HT, TH)."
+      },
+      {
+       "q": "52 patton ki gaddi se ek patta nikala jaata hai - (a) ikka, (b) laal, (c) mukhya patta ki samnbhavna likho.",
+       "a": "(a) 1/13, (b) 1/2, (c) 12/52 = 3/13."
+      }
+     ]
     }
    ]
   },

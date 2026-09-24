@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: should wizard hit mommy",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: should wizard hit mommy",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Roger Skunk ki samashya kya thi?",
+    "Jo ne kya kaha?",
+    "Kahani ka sandesh?"
    ]
   },
   {
@@ -142,7 +145,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "John Updike",
+        "Kalki",
+        "Buck"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Roger kaun tha?",
+       "options": [
+        "skunk",
+        "wizard",
+        "owl"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ma ne kya kiya?",
+       "options": [
+        "khushbu badal di",
+        "kuch nahi",
+        "madad ki"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jo ne kya kaha?",
+       "options": [
+        "wizard should hit mommy",
+        "thank you",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "bachche ka nazariya",
+        "vyapar",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Skunk ka kya matlab?",
+       "a": "Badbu wala jaanvar."
+      },
+      {
+       "q": "Jo ka kaaran kya tha?",
+       "a": "Wo maa ko galat samajhti hai."
+      },
+      {
+       "q": "Jack ki kahani ka ant kaisa?",
+       "a": "Maa ki jeet, Jo ka gussa."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -168,6 +241,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne chhote bhai/behen ko ek kahani sunao aur 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Jo aur Jack ke rishte ka varnan likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Bachche aur maa-baap ke farak (generation gap) samjhao.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
    ]
   },

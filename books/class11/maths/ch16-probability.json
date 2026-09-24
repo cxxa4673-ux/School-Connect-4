@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: probability",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: probability",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "P(E) ki range likho.",
+    "Mutually exclusive kya hai?",
+    "P(A  U  B) ka sutra likho."
    ]
   },
   {
@@ -158,7 +161,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ek sikka par P(head)?",
+       "options": [
+        "1/2",
+        "1",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paase par 5 aane ki sambhavna?",
+       "options": [
+        "1/6",
+        "1/5",
+        "5/6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "P(A  N  B) svatantra me?",
+       "options": [
+        "P(A) P(B)",
+        "P(A) + P(B)",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taash me P(heart)?",
+       "options": [
+        "1/4",
+        "1/13",
+        "1/52"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Do paase me kul parinaam?",
+       "options": [
+        "36",
+        "12",
+        "6"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Do paase uchhaalne par jod 7 aane ki sambhavna nikaalo.",
+       "a": "6 anukool parinaam / 36 = 1/6."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "P(E) + P(not E) = ?",
+       "a": "1."
+      },
+      {
+       "q": "Ek thaili me 3 laal 2 hari gend hai - P(laal)?",
+       "a": "3/5."
+      },
+      {
+       "q": "Mutually exclusive ka udaharan do.",
+       "a": "Ek sikka - head aur tail saath nahi."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -184,6 +268,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apni class ke 20 bachchon me se 8 footballer, 12 cricketer hain - kisi ek ko chunne ki sambhavna?",
+       "a": "Apne shabdon me likho: Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh. Ghatna (event) nirupan sthal ka upasamooh hoti hai."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Do paase uchhaalne par jod 7 aane ki sambhavna nikaalo.",
+       "a": "6 anukool parinaam / 36 = 1/6."
+      },
+      {
+       "q": "Ek dabba me 4 laal, 5 neeli, 6 hari gend hai - har rang ki sambhavna likho.",
+       "a": "P(laal) = 4/15, P(neeli) = 5/15, P(hari) = 6/15."
+      },
+      {
+       "q": "P(A) = 0.4, P(B) = 0.5, P(A  N  B) = 0.2 ho to P(A  U  B)?",
+       "a": "0.4 + 0.5 - 0.2 = 0.7."
+      }
+     ]
     }
    ]
   },

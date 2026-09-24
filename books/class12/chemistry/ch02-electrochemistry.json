@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: electrochemistry"
+    "Zaroori: electrochemistry",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Nernst samikaran likho.",
+    "EMF aur Gibbs urja ka sambandh?",
+    "Corrosion se kaise bachein?",
     "Namak ke paani me 9 V battery se 2 taar daalo - kya dikhta hai? 5 line."
    ]
   },
@@ -155,7 +158,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 F kitna coulomb?",
+       "options": [
+        "96500",
+        "1000",
+        "9.65"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nernst samikaran me 298 K par?",
+       "options": [
+        "0.059/n",
+        "n/0.059",
+        "RT"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "dG = ?",
+       "options": [
+        "-nFE",
+        "nFE",
+        "FE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lead storage battery me?",
+       "options": [
+        "H2SO4",
+        "HCl",
+        "NaOH"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Galvanization me?",
+       "options": [
+        "zinc ki parat",
+        "paint",
+        "plastic"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "2 A dhaara 30 minute - aavesh q nikaalo.",
+       "a": "Q = 2 x 1800 = 3600 C."
+      },
+      {
+       "q": "E0(cell) = 1.1 V, n = 2 - delta G nikaalo.",
+       "a": "dG = -2 x 96500 x 1.1 = -212 kJ/mol."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Electrode potential kya hai?",
+       "a": "Electrode par vibhav ka vikas."
+      },
+      {
+       "q": "Fuel cell ka fayda.",
+       "a": "Paryavaran-friendly, high efficiency."
+      },
+      {
+       "q": "Salt bridge ka kaam.",
+       "a": "Ion ka bahav aur circuit pura karna."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -181,6 +269,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Mobile ki battery charge hone me kya hota hai - 4 line.",
+       "a": "Electrolysis aur ion ka bahav."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "2 A dhaara 30 minute - aavesh q nikaalo.",
+       "a": "Q = 2 x 1800 = 3600 C."
+      },
+      {
+       "q": "E0(cell) = 1.1 V, n = 2 - delta G nikaalo.",
+       "a": "dG = -2 x 96500 x 1.1 = -212 kJ/mol."
+      },
+      {
+       "q": "Kohlrausch ka niyam likho aur ek udaharan do.",
+       "a": "Lambd0 = nu+ Lambd+ + nu- Lambd-."
+      }
+     ]
     }
    ]
   },

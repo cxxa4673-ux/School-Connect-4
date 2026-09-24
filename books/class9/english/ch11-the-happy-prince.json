@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: statue, swallow, kindness, sacrifice",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: statue, swallow, kindness, sacrifice",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Murti kyun ro rahi thi?",
+    "Abe-le ne kya kiya?",
+    "Kahani ka mool bhav kya hai?"
    ]
   },
   {
@@ -162,7 +165,55 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Happy Prince kya tha?",
+       "options": [
+        "murti",
+        "aadmi",
+        "pakshi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Abe-le ne kya kiya?",
+       "options": [
+        "madad ki",
+        "bhaag gaya",
+        "so gaya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mool bhav?",
+       "options": [
+        "baantna",
+        "jama karna",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"Kindness\" ka matlab likho.",
+       "a": "Daya, dayalu vyavhaar."
+      },
+      {
+       "q": "Murti ne gareebon ki madad kaise ki?",
+       "a": "Apne sone aur gehne baant kar."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -193,6 +244,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Kahani ka saar 8 line me likho.",
+       "a": "Saar: Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain. Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai."
+      },
+      {
+       "q": "\"Sachchi khushi baantne me hai\" - 5 line likho.",
+       "a": "Apne shabdon me likho: Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain. Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai."
+      }
+     ]
     }
    ]
   },

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: tarang, aavritti, echo, sonar",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: tarang, aavritti, echo, sonar",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Sound nirvayat me kyun nahi chalti?",
+    "Audible range kya hai?",
+    "Echo ke liye 0.1 s ka niyam kya batata hai?"
    ]
   },
   {
@@ -160,7 +163,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sound kis me nahi chalti?",
+       "options": [
+        "nirvayat",
+        "paani",
+        "loha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ultrasonic ki range?",
+       "options": [
+        "20,000 Hz se upar",
+        "20 Hz se neeche",
+        "20-20,000"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hawa me sound ki chaal?",
+       "options": [
+        "343 m/s",
+        "1500 m/s",
+        "3 m/s"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pitch kis se?",
+       "options": [
+        "aavritti",
+        "aayam",
+        "chaal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sonar kis liye?",
+       "options": [
+        "gehrai naapna",
+        "bijli",
+        "garmi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek vyakti 1.5 s baad echo sunta hai. Doori nikaalo (v = 343 m/s).",
+       "a": "d = 343 x 1.5 / 2 lagbhag 257 m."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Sound ki chaal sabse tez kis me?",
+       "a": "Thos (loha) me."
+      },
+      {
+       "q": "Echo ke liye kam se kam doori?",
+       "a": "17 m (approx)."
+      },
+      {
+       "q": "Decibel kis liye?",
+       "a": "Awaaz ki tezai naapne ke liye."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -186,6 +270,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek school me 100 dB ka shor hai. Kya yeh surakshit hai? Kaaran likho.",
+       "a": "Nahi - 80 dB se zyada shor kaan ki sunne ki shakti kam kar deta hai."
+      },
+      {
+       "q": "Kyun ultrasonic se saafai hoti hai? 4 line likho.",
+       "a": "Ultrasonic tarang geeli gandagi ko hila kar alag kar deti hai - jaise jewellery cleaning."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Sound ki 4 khaas baatein likho.",
+       "a": "Mechanical wave, madhyam chahiye, 343 m/s hawa me, 20-20000 Hz shruti."
+      },
+      {
+       "q": "Ek vyakti 1.5 s baad echo sunta hai. Doori nikaalo (v = 343 m/s).",
+       "a": "d = 343 x 1.5 / 2 lagbhag 257 m."
+      },
+      {
+       "q": "Sonar kaise kaam karta hai - 5 line likho.",
+       "a": "Ultrasound bhejte hain, pratidhwani ka samay naapte hain, d = vt/2 se gehrai."
+      }
+     ]
     }
    ]
   },

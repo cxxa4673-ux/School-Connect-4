@@ -41,7 +41,8 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: html, css, static, hosting"
    ]
   },
   {
@@ -57,8 +58,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: html, css, static, hosting",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Static aur dynamic page me farak?",
+    "CSS ka kaam?"
    ]
   },
   {
@@ -123,7 +125,75 @@
   {
    "type": "exercise",
    "title": "Abhyas - board pattern",
-   "sections": []
+   "sections": [
+    {
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "IT 402: Web Applications and HTML ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Static aur dynamic web page ka farak",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Web Applications and HTML se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "IT 402: Web Applications and HTML ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "HTML structure - html, head, title, body",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "IT 402: Web Applications and HTML ke bare me ek line likho.",
+       "a": "Static aur dynamic web page ka farak"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: html"
+      }
+     ]
+    },
+    {
+     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "IT 402: Web Applications and HTML par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "box",

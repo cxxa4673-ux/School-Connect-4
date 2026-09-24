@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: power sharing, federalism, panchayat, samooh"
+    "Zaroori: power sharing, federalism, panchayat, samooh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Power sharing kya hai?",
+    "Belgium ka udaharan kyun achha hai?",
+    "Panchayat raaj se kya hua?",
     "Apne school me satta kaise batti hai - monitor, teacher, principal? Chart banao aur 5 line likho."
    ]
   },
@@ -151,7 +154,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Belgium me kitni bhashaein?",
+       "options": [
+        "Dutch aur French",
+        "sirf French",
+        "sirf English"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sri Lanka me kis ki satta?",
+       "options": [
+        "Sinhala bahusankhyak",
+        "Tamil",
+        "English"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Panchayat raaj ka amendment?",
+       "options": [
+        "73rd",
+        "42nd",
+        "44th"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Power sharing se?",
+       "options": [
+        "santulan",
+        "yuddh",
+        "pradushan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Power sharing ke 2 prakar likho.",
+       "a": "Vidhayika ke sthar par aur samajik samoohon me."
+      },
+      {
+       "q": "Concurrent list me kya aata hai?",
+       "a": "Dono sarkar ke saanjhe adhikar."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +237,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Belgium aur Sri Lanka ki tulna karo (6 line).",
+       "a": "Belgium me sharing se shanti; Sri Lanka me majortytarianism se yuddh."
+      },
+      {
+       "q": "Bharat me power sharing ke 4 udaharan likho.",
+       "a": "Federal, panchayat, alag dal, nyaypalika."
+      }
+     ]
     }
    ]
   },

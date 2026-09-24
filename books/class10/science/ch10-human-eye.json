@@ -198,7 +198,59 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Assertion-Reason",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Myopia me kaun sa lens?",
+       "options": [
+        "concave",
+        "convex",
+        "bifocal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Safed praksh ka 7 rang me batna?",
+       "options": [
+        "dispersion",
+        "reflection",
+        "scattering"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aakash neela kyun?",
+       "options": [
+        "chhote kan neela phailate hain",
+        "paani",
+        "dhool"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Presbyopia kya hai?",
+       "options": [
+        "umar se nazar kamzor",
+        "aankh ka rang",
+        "aankh ka dard"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taare jhilmil kyun karte hain?",
+       "options": [
+        "vayumandal ka apvartan",
+        "praksh kam",
+        "aankh kamzor"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Assertion-Reason",
      "marks": "1",
      "type": "ar",
      "items": [
@@ -246,7 +298,7 @@
      "instruction": "Dono kathan padho aur sahi vikalp chuno."
     },
     {
-     "name": "Section B. Bahut chhote uttar",
+     "name": "Section C. Bahut chhote uttar",
      "marks": "1",
      "items": [
       {
@@ -264,7 +316,36 @@
      ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
+     "name": "Section D. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek vyakti 50 cm se door saaf nahi dekh sakta. Uska dosh aur lens batao.",
+       "a": "Myopia - concave lens (f = -50 cm)."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section E. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Aankh me pratibimb kahan banta hai?",
+       "a": "Retina par."
+      },
+      {
+       "q": "Tyndall effect ka ek udaharan likho.",
+       "a": "Dhoop me dhool ka raasta dikhna."
+      },
+      {
+       "q": "Hypermetropia ka ilaaj likho.",
+       "a": "Convex lens ka chashma."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Laghu uttariya prashn",
      "marks": "3",
      "items": [
       {
@@ -282,7 +363,7 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
+     "name": "Section G. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -315,7 +396,7 @@
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
     },
     {
-     "name": "Section E. Prayog / practical adharit prashn",
+     "name": "Section H. Prayog / practical adharit prashn",
      "marks": "2-3",
      "items": [
       {
@@ -325,7 +406,7 @@
      ]
     },
     {
-     "name": "Section F. Kaushal (competency) adharit prashn",
+     "name": "Section I. Kaushal (competency) adharit prashn",
      "marks": "4",
      "items": [
       {
@@ -335,6 +416,24 @@
       {
        "q": "Chetavni (danger) signal laal rang ke kyun hote hain?",
        "a": "Laal light ka wavelength sabse zyada hota hai, isliye ye kam bikhrati hai aur door tak dikhti hai."
+      }
+     ]
+    },
+    {
+     "name": "Section J. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Aankh ke 5 bhaag aur unke kaam likho.",
+       "a": "Cornea - praksh andar; iris - putli; lens - focus; retina - image; optic nerve - signal."
+      },
+      {
+       "q": "Vikiran (dispersion) kya hai? Indradhanush kaise banta hai - 5 line likho.",
+       "a": "Safed praksh ka 7 rang me batna; paani ki boond me refraction + internal reflection se rainbow."
+      },
+      {
+       "q": "Sooraj pehle dikhta hai aur der tak dikhta hai - kaaran likho.",
+       "a": "Vayumandal ka apvartan - praksh mudta hai, isliye sooraj kshitiij ke pehle upar dikhta hai."
       }
      ]
     }

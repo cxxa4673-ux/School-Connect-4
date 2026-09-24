@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: motion in a straight line",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: motion in a straight line",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Duri aur visthapan me farak likho.",
+    "Sthir veg ka graaf kaisa hota hai?",
+    "Free fall me tvaran kitna hota hai?"
    ]
   },
   {
@@ -150,7 +153,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Visthapan kaisa rashi?",
+       "options": [
+        "vector",
+        "scalar",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "v = u + at me a kya?",
+       "options": [
+        "tvaran",
+        "duri",
+        "samay"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Free fall me tvaran?",
+       "options": [
+        "9.8 m/s^2",
+        "0",
+        "19.6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Stheen (velocity-time) graaf ki dhalan?",
+       "options": [
+        "tvaran",
+        "veg",
+        "duri"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Graaf ke neeche ka kshetrafal?",
+       "options": [
+        "duri",
+        "tvaran",
+        "samay"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek car 20 m/s se chalti hai aur 5 s me ruk jaati hai - mandan nikaalo.",
+       "a": "a = (0 - 20)/5 = -4 m/s^2 (mandan 4 m/s^2)."
+      },
+      {
+       "q": "Ek gend 20 m/s se upar uchhaali gayi - kitni unchai tak jaayegi? (g = 10 m/s^2)",
+       "a": "h = u^2/2g = 400/20 = 20 m."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Visthapan 0 ho sakta hai jab duri na ho?",
+       "a": "Nahi - duri 0 ho to visthapan bhi 0."
+      },
+      {
+       "q": "Ausat veg ka sutra likho.",
+       "a": "Visthapan / samay."
+      },
+      {
+       "q": "Retardation kya hai?",
+       "a": "Veg ka ghatna - tvaran rit me."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +264,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Car ka veg-samay graaf banao jisme 0-5 s tvaran aur 5-10 s sthir veg ho.",
+       "a": "Apne shabdon me likho: Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle. Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector)."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek car 20 m/s se chalti hai aur 5 s me ruk jaati hai - mandan nikaalo.",
+       "a": "a = (0 - 20)/5 = -4 m/s^2 (mandan 4 m/s^2)."
+      },
+      {
+       "q": "Ek gend 20 m/s se upar uchhaali gayi - kitni unchai tak jaayegi? (g = 10 m/s^2)",
+       "a": "h = u^2/2g = 400/20 = 20 m."
+      }
+     ]
     }
    ]
   },

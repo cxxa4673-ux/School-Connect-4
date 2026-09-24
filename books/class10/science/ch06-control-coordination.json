@@ -199,7 +199,59 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Assertion-Reason",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Signal lene wala bhaag?",
+       "options": [
+        "dendrite",
+        "axon",
+        "myelin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Santulan banaane wala bhaag?",
+       "options": [
+        "cerebellum",
+        "cerebrum",
+        "medulla"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Insulin kahan banta hai?",
+       "options": [
+        "pankreas",
+        "thyroid",
+        "pituitary"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Phototropism kis hormone se?",
+       "options": [
+        "auxin",
+        "thyroxine",
+        "insulin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Reflex action ka kendra?",
+       "options": [
+        "spinal cord",
+        "brain",
+        "nerve"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Assertion-Reason",
      "marks": "1",
      "type": "ar",
      "items": [
@@ -247,7 +299,7 @@
      "instruction": "Dono kathan padho aur sahi vikalp chuno."
     },
     {
-     "name": "Section B. Bahut chhote uttar",
+     "name": "Section C. Bahut chhote uttar",
      "marks": "1",
      "items": [
       {
@@ -265,7 +317,25 @@
      ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
+     "name": "Section D. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Neuron ke 3 bhaag likho.",
+       "a": "Dendrite, cell body, axon."
+      },
+      {
+       "q": "Goitre ka karan rokne ke liye kya khayein?",
+       "a": "Iodine wala namak."
+      },
+      {
+       "q": "Ek hormone aur uska kaam likho.",
+       "a": "Adrenaline - emergency me dil ki dhadkan badhata hai."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Laghu uttariya prashn",
      "marks": "3",
      "items": [
       {
@@ -283,7 +353,7 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
+     "name": "Section F. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -316,7 +386,7 @@
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
     },
     {
-     "name": "Section E. Prayog / practical adharit prashn",
+     "name": "Section G. Prayog / practical adharit prashn",
      "marks": "2-3",
      "items": [
       {
@@ -326,7 +396,7 @@
      ]
     },
     {
-     "name": "Section F. Kaushal (competency) adharit prashn",
+     "name": "Section H. Kaushal (competency) adharit prashn",
      "marks": "4",
      "items": [
       {
@@ -336,6 +406,24 @@
       {
        "q": "Nindy (diabetes) ke rogi ko cheeni kam kyun karni padti hai?",
        "a": "Insulin kam banta hai, isliye rakt me glucose badh jaata hai - diet aur insulin injection chahiye."
+      }
+     ]
+    },
+    {
+     "name": "Section I. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Reflex action aur voluntary action me 4 farak likho.",
+       "a": "Reflex: turant, spinal cord, protection; Voluntary: soch kar, brain se."
+      },
+      {
+       "q": "Paudhon me tropism ke 3 prakar udaharan ke saath likho.",
+       "a": "Phototropism - suraj ki taraf; geotropism - jad neeche; hydrotropism - paani ki taraf."
+      },
+      {
+       "q": "Manav mastaishk ke 3 bhaag aur unke kaam likho.",
+       "a": "Cerebrum - sochna, cerebellum - santulan, medulla - saans/dhadkan."
       }
      ]
     }

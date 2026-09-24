@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Goa, Coorg, Assam, vividhta",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Goa, Coorg, Assam, vividhta",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Goa ke pader kaun the?",
+    "Coorg ko \"Scotland of India\" kyun kehte hain?",
+    "Chai ki khoj kahan hui?"
    ]
   },
   {
@@ -151,7 +154,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"A Baker from Goa\" me kaun log hain?",
+       "options": [
+        "pader (baker)",
+        "kisan",
+        "machhera"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Coorg kis rajya me?",
+       "options": [
+        "Karnataka",
+        "Kerala",
+        "Tamil Nadu"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assam me kya utpann hota hai?",
+       "options": [
+        "chai",
+        "kaapi",
+        "kapas"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rajvir kis ke saath gaya?",
+       "options": [
+        "Pranjol",
+        "Ravi",
+        "Anil"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pahaad, khaan-paan - yeh kis baat ka udaharan?",
+       "options": [
+        "vividhta",
+        "garibi",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Goa ke pader kaun sa bread banate the?",
+       "a": "Paau aur bol."
+      },
+      {
+       "q": "Coorg ke log kaise hain?",
+       "a": "Veer, mehnati, hospitality wale."
+      },
+      {
+       "q": "Chai kaise phaili?",
+       "a": "China se duniya me."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +250,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apni manzil (pahad/samundar/shahar) ka varnan 5 line me likho.",
+       "a": "Apne shabdon me likho: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+      },
+      {
+       "q": "Chai ke bagaan me kaam kaise hota hai - 4 line likho.",
+       "a": "Apne shabdon me likho: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Teen anuchhedon ka saar apne shabdon me likho (150 shabd).",
+       "a": "Saar: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+      },
+      {
+       "q": "Bharat ki vividhta par 8-10 line likho.",
+       "a": "Apne shabdon me likho: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+      }
+     ]
     }
    ]
   },

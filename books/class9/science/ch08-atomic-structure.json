@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: atom, proton, neutron, electron",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: atom, proton, neutron, electron",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Atom ke 3 kan likho.",
+    "Valence electron kya hai?",
+    "Isotope ka ek udaharan do."
    ]
   },
   {
@@ -152,7 +155,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Proton ka aavesh?",
+       "options": [
+        "+1",
+        "0",
+        "-1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nucleus me kaun?",
+       "options": [
+        "proton aur neutron",
+        "sirf electron",
+        "sirf proton"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Na (Z = 11) me valence electron?",
+       "options": [
+        "1",
+        "2",
+        "3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Isotope me kya same?",
+       "options": [
+        "proton",
+        "neutron",
+        "dravyaman"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Electron kahan?",
+       "options": [
+        "kaksha me",
+        "nucleus me",
+        "bahar hi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Oxygen (Z = 8) ka distribution likho.",
+       "a": "2, 6."
+      },
+      {
+       "q": "Valence electron ka matlab kya hai?",
+       "a": "Sabse bahari kaksha ke electron."
+      },
+      {
+       "q": "Ek isobar ka udaharan do.",
+       "a": "Argon-40 aur Calcium-40."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -178,6 +251,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek element me 17 proton aur 18 neutron hain. Parmanu sankhya aur dravyaman sankhya likho.",
+       "a": "Z = 17, A = 35."
+      },
+      {
+       "q": "Kyun noble gas abhikriya nahi karte? 3 line likho.",
+       "a": "Unki valence kaksha poori hoti hai - isliye sthir rehte hain."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Bohr ka model 5 line me likho.",
+       "a": "Electron nucleus ke charon taraf nishchit kakshaon me chalte hain; har kaksha me nishchit sankhya."
+      },
+      {
+       "q": "Isotope ke 3 upyog likho.",
+       "a": "Cancer ke ilaaj me (cobalt-60), carbon dating, aur nuclear fuel."
+      },
+      {
+       "q": "Sodium (11) ka electron distribution likho aur valence electron batao.",
+       "a": "2, 8, 1 -> valence electron 1."
+      }
+     ]
     }
    ]
   },

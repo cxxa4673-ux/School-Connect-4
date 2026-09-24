@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: apartheid, equality, freedom, bravery"
+    "Zaroori: apartheid, equality, freedom, bravery",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Mandela kitne saal jail me rahe?",
+    "\"Freedom is indivisible\" ka matlab kya hai?",
+    "Apartheid kya tha?",
     "Apni 5 azaadiyan likho (padhna, khelna, bolna) aur batao - kya sab bachchon ko yeh milti hain?"
    ]
   },
@@ -155,7 +158,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Mandela ka desh?",
+       "options": [
+        "South Africa",
+        "Zimbabwe",
+        "Kenya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shapath kab li?",
+       "options": [
+        "10 May 1994",
+        "1990",
+        "1996"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jail me kitne saal?",
+       "options": [
+        "27",
+        "17",
+        "37"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Apartheid ka matlab?",
+       "options": [
+        "rang-bhed",
+        "loktantra",
+        "vishwas"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Uski prerna kaun tha?",
+       "options": [
+        "sab azaadi ke sipahi",
+        "sirf parivar",
+        "sena"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Rainbow gathering kya thi?",
+       "a": "Duniya bhar ke netaon ka samaroh."
+      },
+      {
+       "q": "Mandela ki do sabse badi adhikar cheezein?",
+       "a": "Parivar aur desh ke log."
+      },
+      {
+       "q": "Sahsi ka Mandela ka matlab?",
+       "a": "Jeet ke liye darr ka samna karna."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -181,6 +254,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Kisi ek azaadi sipahi ka naam likho aur unka yogdan batao.",
+       "a": "Mahatma Gandhi, Subhash Chandra Bose, Bhagat Singh (India); Martin Luther King (USA)."
+      },
+      {
+       "q": "Loktantra me \"deshbhakti (patriotism)\" kya hai?",
+       "a": "Nafrat me kuchh nahi likha; desh ke saare logon ka vikas."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Mandela ke jeevan se seekh li gayi 3 baatein likho - 100 shabdon me.",
+       "a": "Samman, samanata, sahasi virodh."
+      },
+      {
+       "q": "\"Freedom is indivisible\" par anuchhed likho.",
+       "a": "Sabki azaadi judi hai; ek ki azaadi chhinni to sabki chhinni."
+      }
+     ]
     }
    ]
   },

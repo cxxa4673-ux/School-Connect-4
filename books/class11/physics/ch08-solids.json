@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: mechanical properties of solids"
+    "Zaroori: mechanical properties of solids",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Hook ka niyam likho.",
+    "Young modulus kya batata hai?",
+    "Lachila aur bhagn me farak?",
     "Rubber band aur dhaage ko kheencho - kaunsa zyada khinchta hai? 4 line."
    ]
   },
@@ -156,7 +159,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pratibal ka sutra?",
+       "options": [
+        "F/A",
+        "A/F",
+        "F L"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vikriti ka matrak?",
+       "options": [
+        "koi nahi",
+        "N/m^2",
+        "joule"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Young modulus ka symbol?",
+       "options": [
+        "Y",
+        "B",
+        "G"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lachila padarth ka udaharan?",
+       "options": [
+        "taamba",
+        "kitaab",
+        "kite"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hook ka niyam me?",
+       "options": [
+        "pratibal ~ vikriti",
+        "F = ma",
+        "p = mv"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek taar (L = 2 m, A = 10^-6 m^2) par 100 N bal lagta hai aur 1 mm lamba hoti hai - Y nikaalo.",
+       "a": "Y = (100/10^-6)/(0.001/2) = 2 x 10^11 N/m^2."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Bulk modulus kya batata hai?",
+       "a": "Aayatan me badlav ke prati pratyastata."
+      },
+      {
+       "q": "Steel ki Y rubber se zyada kyun?",
+       "a": "Steel kam stretch hota hai."
+      },
+      {
+       "q": "Graaf me A-B kya hai?",
+       "a": "Plastic kshetra (permanent badlav)."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -182,6 +266,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Rubber ki gend aur steel ki gend me farak - 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek taar (L = 2 m, A = 10^-6 m^2) par 100 N bal lagta hai aur 1 mm lamba hoti hai - Y nikaalo.",
+       "a": "Y = (100/10^-6)/(0.001/2) = 2 x 10^11 N/m^2."
+      },
+      {
+       "q": "Elasticity ka rozana jeevan me 5 upyog likho.",
+       "a": "Spring, bridge, cricket bat, katputli, brake."
+      }
+     ]
     }
    ]
   },

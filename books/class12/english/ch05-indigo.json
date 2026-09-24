@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: indigo",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: indigo",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Rajkumar Shukla kaun tha?",
+    "Indigo kis liye bo rahe the?",
+    "Satyagraha ka natija?"
    ]
   },
   {
@@ -158,7 +161,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Louis Fischer",
+        "Daudet",
+        "Lagerlof"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun sa saal?",
+       "options": [
+        "1917",
+        "1947",
+        "1905"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shukla kahan se?",
+       "options": [
+        "Champaran",
+        "Punjab",
+        "Delhi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kisaano ko kitna mila?",
+       "options": [
+        "25% ilaaka",
+        "50%",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "satyagraha",
+        "vyapar",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Satyagraha kya hai?",
+       "a": "Sach aur ahimsa se ladai."
+      },
+      {
+       "q": "Gandhi ka pehla kadam kya tha?",
+       "a": "Yahan jaakar sach jaan na."
+      },
+      {
+       "q": "Tinakathiya ka kya natija?",
+       "a": "Kisaano ka shoshan."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -184,6 +257,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Champaran kis rajya me hai - naksha me dhoondho (3 line).",
+       "a": "Bihar."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Champaran satyagraha ka varnan likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Gandhi ke netritva ke 3 gun likho.",
+       "a": "Sach, sahas, seva."
+      }
+     ]
     }
    ]
   },

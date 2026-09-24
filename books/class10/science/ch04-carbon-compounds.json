@@ -203,7 +203,59 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Assertion-Reason",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Carbon ki valence?",
+       "options": [
+        "4",
+        "2",
+        "3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Alkane ka general formula?",
+       "options": [
+        "CnH2n+2",
+        "CnH2n",
+        "CnH2n-2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "-COOH kis liye?",
+       "options": [
+        "carboxylic acid",
+        "alcohol",
+        "aldehyde"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabun hard paani me jhaag kyun kam deta hai?",
+       "options": [
+        "Ca/Mg ke saath avashit (scum)",
+        "paani garam",
+        "sabun kam"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ethanoic acid ka pH?",
+       "options": [
+        "7 se kam",
+        "7",
+        "7 se zyada"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Assertion-Reason",
      "marks": "1",
      "type": "ar",
      "items": [
@@ -251,7 +303,7 @@
      "instruction": "Dono kathan padho aur sahi vikalp chuno."
     },
     {
-     "name": "Section B. Bahut chhote uttar",
+     "name": "Section C. Bahut chhote uttar",
      "marks": "1",
      "items": [
       {
@@ -269,7 +321,7 @@
      ]
     },
     {
-     "name": "Section C. Sankhyatmak prashn",
+     "name": "Section D. Sankhyatmak prashn",
      "marks": "2-3",
      "items": [
       {
@@ -280,7 +332,29 @@
      "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
     },
     {
-     "name": "Section D. Laghu uttariya prashn",
+     "name": "Section E. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ethene ka formula likho.",
+       "a": "C2H4."
+      },
+      {
+       "q": "Ester kya hai aur kisi upyog likho.",
+       "a": "Ethanol + acid se banta hai; perfume/essence me use."
+      },
+      {
+       "q": "Sabun kaise banate hain (ek line)?",
+       "a": "Tel/ghee + NaOH se - saponification."
+      },
+      {
+       "q": "Carbon ke allotrope ke 3 naam likho.",
+       "a": "Diamond, graphite, fullerene."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Laghu uttariya prashn",
      "marks": "3",
      "items": [
       {
@@ -298,7 +372,7 @@
      ]
     },
     {
-     "name": "Section E. Case / source adharit prashn",
+     "name": "Section G. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -331,7 +405,7 @@
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
     },
     {
-     "name": "Section F. Prayog / practical adharit prashn",
+     "name": "Section H. Prayog / practical adharit prashn",
      "marks": "2-3",
      "items": [
       {
@@ -341,7 +415,7 @@
      ]
     },
     {
-     "name": "Section G. Kaushal (competency) adharit prashn",
+     "name": "Section I. Kaushal (competency) adharit prashn",
      "marks": "4",
      "items": [
       {
@@ -351,6 +425,24 @@
       {
        "q": "Spirit aur paani aapas me mix ho jaate hain par tel nahi - kyun?",
        "a": "Ethanol aur paani dhrubiya (polar) hain, isliye hydrogen bond banata hai; tel apola hai, isliye alag rehta hai."
+      }
+     ]
+    },
+    {
+     "name": "Section J. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ethanol ke 4 upyog aur 2 harm likho.",
+       "a": "Upyog: sanitiser, fuel, medicine, sharaab. Harm: nasha, sharir par asar."
+      },
+      {
+       "q": "Sanyojak aur aaynik yogik me 4 farak likho.",
+       "a": "Covalent: shared electrons, low melting point, non-conducting, gases/liquids. Ionic: transfer, high MP, conducting in molten."
+      },
+      {
+       "q": "Samrupiy shreni ke 3 gun likho aur ek udaharan do.",
+       "a": "Same functional group, -CH2- ka antar, gradual physical properties badalti hain - e.g. CH4, C2H6, C3H8."
       }
      ]
     }

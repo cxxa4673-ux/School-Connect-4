@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the browning version",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: the browning version",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Crocker-Harris kaisa adhyaapak tha?",
+    "Taplow ne kya gift diya?",
+    "Natak ka mool bhav kya hai?"
    ]
   },
   {
@@ -142,7 +145,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Natak ke lekhak?",
+       "options": [
+        "Terence Rattigan",
+        "Chekhov",
+        "Shakespeare"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Crocker-Harris ka vyavhaar?",
+       "options": [
+        "sakht par imaandar",
+        "mazedaar",
+        "lachaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taplow ne kya diya?",
+       "options": [
+        "Agamemnon ki translation",
+        "phool",
+        "kitab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kis bhasha ka natak?",
+       "options": [
+        "Greek (Agamemnon)",
+        "Hindi",
+        "French"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Natak ka bhav?",
+       "options": [
+        "samman aur daya",
+        "humor",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Crocker-Harris kis school me?",
+       "a": "Ek English public school me."
+      },
+      {
+       "q": "Taplow kis class me?",
+       "a": "Lower fifth me."
+      },
+      {
+       "q": "Mrs. Harris ka naam?",
+       "a": "Millie."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -168,6 +241,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek achhe adhyaapak ke 5 gun likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Crocker-Harris ka charitran 100 shabdon me likho.",
+       "a": "Sakht, imaandar, akela, samman ki chah."
+      },
+      {
+       "q": "Taplow ke gift ka mahatva samjhao.",
+       "a": "Chhota tohfa bada bhaav."
+      }
+     ]
     }
    ]
   },

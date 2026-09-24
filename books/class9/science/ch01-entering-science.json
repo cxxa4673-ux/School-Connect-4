@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Vaigyanik vidhi ka ek udaharan, observation, hypothesis, SI unit, scientific method",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Vaigyanik vidhi ka ek udaharan, observation, hypothesis, SI unit, scientific method",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Vaigyanik vidhi ke 4 step likho.",
+    "Hypothesis aur theory me kya farak hai?",
+    "Lab me suraksha ke 3 niyam likho."
    ]
   },
   {
@@ -169,7 +172,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lambai ki SI unit?",
+       "options": [
+        "meter",
+        "kilogram",
+        "second"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Test karne layak andaaza?",
+       "options": [
+        "hypothesis",
+        "law",
+        "theory"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lab me pehna chahiye?",
+       "options": [
+        "apron aur goggles",
+        "chappal",
+        "topi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samay naapne ka yantra?",
+       "options": [
+        "stopwatch",
+        "scale",
+        "balance"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Science ka pehla kadam?",
+       "options": [
+        "nirikshan",
+        "nateeja",
+        "sidhant"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Theory kya hoti hai?",
+       "a": "Bahut baar test ki gayi explanation."
+      },
+      {
+       "q": "Kaun si rashi kilogram me naapte hain?",
+       "a": "Dravyaman."
+      },
+      {
+       "q": "Variable kya hai?",
+       "a": "Wo cheez jo experiment me badalti hai."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -195,6 +268,40 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Prayog / practical adharit prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Apna ek chhota experiment design karo: sawaal, hypothesis, tarika aur nateeja likho.",
+       "a": "Apne shabdon me likho: Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence). Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek bachcha kehta hai \"ped raat me saans lete hain\". Isse kaise test karoge?",
+       "a": "Do paudhe - din aur raat me CO2/O2 naapo (ya patta test), baaki conditions same rakho."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Apna ek chhota experiment design karo: sawaal, hypothesis, tarika aur nateeja likho.",
+       "a": "Apne shabdon me likho: Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence). Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho."
+      },
+      {
+       "q": "Kyun baar-baar test karna zaroori hai - 5 line likho.",
+       "a": "Isse nateeja pakka hota hai, galti pakdi jaati hai, aur doosre bhi jaanch sakte hain."
+      }
+     ]
     }
    ]
   },

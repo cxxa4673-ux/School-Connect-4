@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the adventure",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: the adventure",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Gaitonde kaun the?",
+    "Parallel universe kya hai?",
+    "Katha ka mool bhav?"
    ]
   },
   {
@@ -142,7 +145,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Jayant Narlikar",
+        "Ruskin Bond",
+        "Nani Palkhivala"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaitonde kya the?",
+       "options": [
+        "vaigyanik",
+        "kheladi",
+        "chitrakar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "parallel universe",
+        "yuddh",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaitonde ko kahan hosh aaya?",
+       "options": [
+        "doosri duniya",
+        "ghar",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Katha ka prakar?",
+       "options": [
+        "science fiction",
+        "romance",
+        "hasya"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Parallel universe ka matlab?",
+       "a": "Samanantar duniya jahan ghatnayein alag hui hain."
+      },
+      {
+       "q": "Gaitonde ko kaun sa itihaas mila?",
+       "a": "Jahan Maratha rajya vijayi tha."
+      },
+      {
+       "q": "Narlikar ka yogdan?",
+       "a": "Vigyan-katha aur astrophysics."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -168,6 +241,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apni ek vigyan-katha (5 line) likho.",
+       "a": "Apne shabdon me likho: Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani. Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"Itihaas ek rekha nahi, kai sambhavnayein hain\" - 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Vigyan-katha (science fiction) ka mahatva likho.",
+       "a": "Kalpana se vigyan ko nayi disha."
+      }
+     ]
     }
    ]
   },

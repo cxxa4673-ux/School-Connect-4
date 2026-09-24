@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: mahasagar, currents, salinity, pradushan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: mahasagar, currents, salinity, pradushan",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Kitne mahasagar hain?",
+    "Samudra se kya-kya milta hai?",
+    "Samudra pradushan ke 2 kaaran likho."
    ]
   },
   {
@@ -154,7 +157,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse bada mahasagar?",
+       "options": [
+        "Pacific",
+        "Atlantic",
+        "Arctic"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samudra ki satah ka hissa?",
+       "options": [
+        "71%",
+        "50%",
+        "29%"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samudri pradushan?",
+       "options": [
+        "plastic",
+        "hawa",
+        "mitti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Trench kya hai?",
+       "options": [
+        "gehri jagah",
+        "pahad",
+        "kinara"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Salinity kya hai?",
+       "a": "Paani me namak ki matra."
+      },
+      {
+       "q": "Samudri dhaarayein kya karti hain?",
+       "a": "Mausam aur taapman ko prabhavit karti hain."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -180,6 +240,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Samudra ke mahatva ke 5 point likho.",
+       "a": "Machhli, namak, khanij, mausam, oxygen."
+      },
+      {
+       "q": "Samudra bachane ke 5 tarike likho.",
+       "a": "Plastic kam, sahi machhli, saafai, sanrakshit chetre, pradushan rokna."
+      }
+     ]
     }
    ]
   },

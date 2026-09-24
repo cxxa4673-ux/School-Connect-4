@@ -42,7 +42,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: craft, artisan, dignity of labour, design"
+    "Zaroori: craft, artisan, dignity of labour, design",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -62,7 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Kumbhar ka kaam kya tha?",
+    "Seth ne kya salaah di?",
+    "Kumbhar ne kya jawaab diya?",
     "Mitti ya aate ki goli se ek bartan banao. Us par koi design banao aur 5 line likho ki kis se seekha?"
    ]
   },
@@ -150,7 +153,55 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kumbhar kis se kaam karta hai?",
+       "options": [
+        "mitti",
+        "loha",
+        "lakdi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Seth ne kya kaha?",
+       "options": [
+        "machine se banao",
+        "kaam chhodo",
+        "mehnga becho"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kumbhar ka ghada kaisa bika?",
+       "options": [
+        "sabse mehnga",
+        "sabse sasta",
+        "koi nahi kharida"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"Artisan\" ka matlab likho.",
+       "a": "Kaarigar, haath se kaam karne wala."
+      },
+      {
+       "q": "Shram ka samman kyun zaroori hai?",
+       "a": "Har kaam se samaj chalta hai."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +227,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Kumbhar ki kala aur machine me 4 farak likho.",
+       "a": "Haath ki nakkashi, mitti, samay, aur design."
+      },
+      {
+       "q": "Apne aas-paas ke 3 kaarigaron ke naam likho aur unka kaam.",
+       "a": "Apne shabdon me likho: Ek kumbhar (pot maker) roz subah mitti lekar chak par baithta hai - aur mudde se bartan banata hai. Ek din ek seth uski dukaan par aaya: \"Machine se bartan banao, zyada paisa milega.\""
+      }
+     ]
     }
    ]
   },

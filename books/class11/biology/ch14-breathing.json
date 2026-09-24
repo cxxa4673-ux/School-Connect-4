@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: breathing and exchange of gases",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: breathing and exchange of gases",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Shaans ke ang likho.",
+    "Gas ka aadan-pradan kahan hota hai?",
+    "Shaans ka niyantran kaun karta hai?"
    ]
   },
   {
@@ -142,7 +145,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Gas ka aadan-pradan kahan?",
+       "options": [
+        "alveoli",
+        "trachea",
+        "naak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tidal volume kitna?",
+       "options": [
+        "500 mL",
+        "4000 mL",
+        "100 mL"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "O2 kis se dhalta hai?",
+       "options": [
+        "haemoglobin",
+        "plasma",
+        "platelet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shaans ka kendra?",
+       "options": [
+        "medulla",
+        "cerebrum",
+        "cerebellum"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Emphysema kis ka rog?",
+       "options": [
+        "phuphphus",
+        "hriday",
+        "gurda"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Apni shaans ki dar naapo (1 minute me kitni baar).",
+       "a": "Apne shabdon me likho: Shaans (breathing) me O2 lena aur CO2 chhodna - gas ka aadan-pradan. Manav ke shaans ang: naak, gala (pharynx), swashnali (trachea), bronchi, phuphphus (lungs)."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Prabhav aur nichhvas me farak likho.",
+       "a": "Andar lena aur bahar chhodna."
+      },
+      {
+       "q": "Vital capacity kya hai?",
+       "a": "Adhiktam hawa jo bahar nikaal sakte hain."
+      },
+      {
+       "q": "CO2 ka parivahan kaise hota hai?",
+       "a": "Plasma aur bikarbonat ke roop me."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -168,6 +252,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apni shaans ki dar naapo (1 minute me kitni baar).",
+       "a": "Apne shabdon me likho: Shaans (breathing) me O2 lena aur CO2 chhodna - gas ka aadan-pradan. Manav ke shaans ang: naak, gala (pharynx), swashnali (trachea), bronchi, phuphphus (lungs)."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Manav ke shaans tantra ka varnan likho (6 line).",
+       "a": "Naak se alveoli tak."
+      },
+      {
+       "q": "Shaans rog ke 3 kaaran aur bachav likho.",
+       "a": "Dhuan, pradushan, dhool; mask aur saaf hawa."
+      }
+     ]
     }
    ]
   },

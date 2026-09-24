@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: dream, self-belief, perseverance, goal",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -57,8 +59,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: dream, self-belief, perseverance, goal",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Rakesh ka sapna kya tha?",
+    "Logon ne kya kaha?",
+    "Kavita ka saar kya hai?"
    ]
   },
   {
@@ -145,7 +148,55 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rakesh kya banna chahta tha?",
+       "options": [
+        "engineer",
+        "daktar",
+        "shikshak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fees ke liye usne kya kiya?",
+       "options": [
+        "dukaan par kaam",
+        "chhod diya",
+        "udhaar liya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ka saar?",
+       "options": [
+        "atm-vishwas",
+        "paisa",
+        "naseeb"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"Perseverance\" ka matlab likho.",
+       "a": "Lagatar koshish, zidd."
+      },
+      {
+       "q": "Rakesh aage adhyapak kaise bana?",
+       "a": "Mehnat aur padhai se."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -171,6 +222,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"Girna bura nahi, uthna zaroori\" - 5 line likho.",
+       "a": "Apne shabdon me likho: Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi. Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya."
+      },
+      {
+       "q": "Apni 8 line ki \"Khud par vishwas\" kavita likho.",
+       "a": "Apne shabdon me likho: Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi. Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya."
+      }
+     ]
     }
    ]
   },

@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, circle, radius, chord, arc",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Solved example, circle, radius, chord, arc",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Sabse badi jya kaun hoti hai?",
+    "Semicircle ka kon kitna?",
+    "Cyclic quadrilateral ke konon ka jod?"
    ]
   },
   {
@@ -160,7 +163,66 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse badi jya?",
+       "options": [
+        "vyas",
+        "trijya",
+        "chhap"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Semicircle ka kon?",
+       "options": [
+        "90",
+        "180",
+        "60"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kendra kon aur chhap kon me sambandh?",
+       "options": [
+        "kendra dugna",
+        "barabar",
+        "aadha"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Trijya 10 cm, kendra se jya ki doori 6 cm - jya nikaalo.",
+       "a": "Aadhi jya = 8 cm, jya = 16 cm."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Vyas aur trijya ka sambandh likho.",
+       "a": "d = 2r."
+      },
+      {
+       "q": "Cyclic quadrilateral ke sammukh kon?",
+       "a": "Jod 180 degree."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -186,6 +248,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Trijya 10 cm, kendra se jya ki doori 6 cm - jya nikaalo.",
+       "a": "Aadhi jya = 8 cm, jya = 16 cm."
+      },
+      {
+       "q": "Ek vritt me barabar jya barabar chhap katati hain - kaaran likho.",
+       "a": "Kendra se saman doori par jya barabar hoti hain."
+      }
+     ]
     }
    ]
   },

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Delhi Sultanat, Mughal, Vijayanagar, Bhakti",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Delhi Sultanat, Mughal, Vijayanagar, Bhakti",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Resistance aur resilience me farak likho.",
+    "Vijayanagar ka prasiddh raja kaun tha?",
+    "Bhakti aur Sufi ka sandesh kya tha?"
    ]
   },
   {
@@ -164,7 +167,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Vijayanagar ka sheher kaunsa?",
+       "options": [
+        "Hampi",
+        "Surat",
+        "Agra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Krishnadevaraya kis daur me?",
+       "options": [
+        "Vijayanagar",
+        "Maurya",
+        "Gupta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhakti-Sufi ka sandesh?",
+       "options": [
+        "prem aur samanata",
+        "yuddh",
+        "kar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Surat kya tha?",
+       "options": [
+        "bandargah",
+        "kila",
+        "mandir"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Mansabdari kya thi?",
+       "a": "Mughal sainya/prashasan vyavastha."
+      },
+      {
+       "q": "Gopuram kis mandir me?",
+       "a": "Dravida mandir (dakshin Bharat)."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -190,6 +250,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "1000-1700 ke 5 bade raajya likho aur unka ek-ek yogdaan.",
+       "a": "Apne shabdon me likho: Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar. Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh."
+      },
+      {
+       "q": "Is daur me sanskriti kaise phir se khadi hui - 5 line.",
+       "a": "Bhasha, kala, bhakti, vyapar - accept sensible."
+      }
+     ]
     }
    ]
   },

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: kingdom, fool, order, wisdom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: kingdom, fool, order, wisdom",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Raja ka ajeeb aadesh kya tha?",
+    "Guru ne buddhi kaise dikhayi?",
+    "Kahani me mazaa kahan hai?"
    ]
   },
   {
@@ -162,7 +165,55 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Raja ne kya aadesh diya?",
+       "options": [
+        "raat me kaam",
+        "sab ko khelna",
+        "sab ko sona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Guru kaisa tha?",
+       "options": [
+        "samajhdar",
+        "darpok",
+        "murkh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka sabak?",
+       "options": [
+        "buddhi se kaam",
+        "krodh",
+        "bhagdaud"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"Fool\" ka matlab likho.",
+       "a": "Murkh."
+      },
+      {
+       "q": "Rajya ka niyam kyun ajeeb tha?",
+       "a": "Kaam ke samay ka ulta tha."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -193,6 +244,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Guru aur chele ka samvaad likho (6 line, direct speech me).",
+       "a": "guru ka arth: adhyapak."
+      },
+      {
+       "q": "Murkh raja ki nishaniyan likho (4 line).",
+       "a": "Apne shabdon me likho: Ek rajya me raja aur uske mantri murkh the - unke ajeeb aadesh chalte hain. Raja ne aadesh diya: din me sab soyein aur raat me kaam karein."
+      }
+     ]
     }
    ]
   },

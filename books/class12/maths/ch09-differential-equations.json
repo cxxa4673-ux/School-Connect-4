@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: differential equations",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: differential equations",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Order aur degree me farak?",
+    "IF ka sutra?",
+    "General aur particular hal me farak?"
    ]
   },
   {
@@ -146,7 +149,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "dy/dx + Py = Q me IF?",
+       "options": [
+        "e^(int P dx)",
+        "int Q dx",
+        "P Q"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Order ka matlab?",
+       "options": [
+        "sabse zyada derivative ki koti",
+        "ghaat",
+        "degree"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Variable separable me?",
+       "options": [
+        "variables alag",
+        "koi change nahi",
+        "y = vx"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Homogeneous me kya rakhein?",
+       "options": [
+        "y = vx",
+        "y = x + v",
+        "y = 0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "General solution me?",
+       "options": [
+        "arbitrary constant",
+        "koi constant nahi",
+        "ek hi hal"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Degree kya hai?",
+       "a": "Sabse zyada derivative ki ghaat (power)."
+      },
+      {
+       "q": "Particular solution kab milta hai?",
+       "a": "Initial condition dene par."
+      },
+      {
+       "q": "Ek upyog likho.",
+       "a": "Jansankhya vriddhi ka model."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +245,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Aryabhata ka ek ganit yogdan likho - 3 line.",
+       "a": "Shunya, pi ka maan, sine tables."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "dy/dx = 2x hal karo.",
+       "a": "y = x^2 + C."
+      },
+      {
+       "q": "dy/dx + y = 1 hal karo.",
+       "a": "IF = e^x; y = 1 + C e^-x."
+      },
+      {
+       "q": "Radioactive kshaya ka samikaran likho aur hal karo.",
+       "a": "dN/dt = -kN; N = N0 e^-kt."
+      }
+     ]
     }
    ]
   },

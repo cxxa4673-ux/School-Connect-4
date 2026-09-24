@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: accountancy (lekhashastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: accountancy (lekhashastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Double entry system kya hai?",
+    "Journal aur ledger me farak?",
+    "Trial balance ka fayda?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Double entry me har vyavhar ke?",
+       "options": [
+        "do paksh",
+        "teen paksh",
+        "ek paksh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Capital kya hai?",
+       "options": [
+        "vyapari ka nivesh",
+        "karz",
+        "kharach"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ledger kya hai?",
+       "options": [
+        "accounts ka sangrah",
+        "saal ka record",
+        "bill"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Trial balance milta hai jab?",
+       "options": [
+        "debit = credit",
+        "debit > credit",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "GAAP ka matlab?",
+       "options": [
+        "Generally Accepted Accounting Principles",
+        "Global Accounting",
+        "Govt Account"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Asset aur liability me farak.",
+       "a": "Jo milkiyat hai vs jo dena hai."
+      },
+      {
+       "q": "Accounting ka ek aadhar likho.",
+       "a": "Accrual - jab hua tab likho."
+      },
+      {
+       "q": "Journal ka format likho.",
+       "a": "Date, particulars, LF, debit, credit."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne ek hafte ke kharch ka cash book banao (5 line).",
+       "a": "Apne shabdon me likho: Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan. Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Rupaye 50,000 se vyapar shuru - journal entry likho.",
+       "a": "Cash A/c Dr. 50,000; To Capital A/c 50,000."
+      },
+      {
+       "q": "Kharida furniture 10,000 - entry likho.",
+       "a": "Furniture A/c Dr. 10,000; To Cash 10,000."
+      },
+      {
+       "q": "Trial balance ke 3 labh likho.",
+       "a": "Arithmetic check, ledger accuracy, statement base."
+      }
+     ]
     }
    ]
   },

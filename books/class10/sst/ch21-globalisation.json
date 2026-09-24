@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: globalisation, MNC, WTO, LPG"
+    "Zaroori: globalisation, MNC, WTO, LPG",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Globalisation kya hai?",
+    "MNC kya karti hai?",
+    "LPG ke 3 ang likho.",
     "Apne ghar ke 5 videshi brand aur 5 bharatiya brand likho. Kaun sa behter lagta hai aur kyun?"
    ]
   },
@@ -137,7 +140,79 @@
   {
    "type": "exercise",
    "title": "Abhyas - board pattern",
-   "sections": []
+   "sections": [
+    {
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "MNC ka matlab?",
+       "options": [
+        "multinational",
+        "municipal",
+        "mandi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me udarikaran kab?",
+       "options": [
+        "1991",
+        "1950",
+        "2005"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "WTO kya karta hai?",
+       "options": [
+        "vyapar niyam",
+        "sena",
+        "chunav"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Globalisation ka fayda?",
+       "options": [
+        "nayi technology",
+        "karyak",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ek MNC ka naam likho.",
+       "a": "Coca-Cola, Toyota, Infosys (bharatiya bhi)."
+      },
+      {
+       "q": "Local udyog ko kya khatra hai?",
+       "a": "Videshi saste maal se muqabla."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Globalisation ke 3 fayde aur 3 nuksaan likho.",
+       "a": "Nuksaan ka arth: chhote udyog band, asuraksha."
+      },
+      {
+       "q": "Bharat ko globalisation se kaise faayda uthana chahiye - 5 line.",
+       "a": "Skill, technology, export, local brand, mazdoor suraksha."
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "box",

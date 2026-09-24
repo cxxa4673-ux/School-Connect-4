@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: samroop, BPT, Pythagoras, samanupat",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: samroop, BPT, Pythagoras, samanupat",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "BPT kya kehta hai?",
+    "Samroop triangles me area ka anupat kya hota hai?",
+    "Pythagoras pramey likho."
    ]
   },
   {
@@ -146,7 +149,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "AA kis liye?",
+       "options": [
+        "samroopta",
+        "kshetrafal",
+        "parimap"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Karn^2 = ?",
+       "options": [
+        "a^2 + b^2",
+        "a + b",
+        "a^2 - b^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samroop me kone?",
+       "options": [
+        "barabar",
+        "alag",
+        "anupat me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Area ka anupat?",
+       "options": [
+        "bhujaon ke varg ka anupat",
+        "bhujaon ka anupat",
+        "barabar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "BPT kis se juda?",
+       "options": [
+        "samantar rekha",
+        "vritt",
+        "kon"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek 6 m unchai ke khambhe ki chhaya 4 m hai. Usi samay 15 m unchai wale ped ki chhaya kitni?",
+       "a": "6/4 = 15/x -> x = 10 m."
+      },
+      {
+       "q": "Ek triangle me DE || BC, AD = 3 cm, DB = 5 cm, AE = 4.5 cm. EC nikaalo.",
+       "a": "AD/DB = AE/EC -> 3/5 = 4.5/EC -> EC = 7.5 cm."
+      },
+      {
+       "q": "Do samroop triangles ke area 81 cm^2 aur 49 cm^2 hain; bhujaon ka anupat nikaalo.",
+       "a": "Sqrt(81/49) = 9:7."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Do samroop triangles ke kone barabar hote hain - haan/na.",
+       "a": "Haan."
+      },
+      {
+       "q": "3, 4, 5 samkon triangle hai? Kaaran.",
+       "a": "Haan - 9 + 16 = 25."
+      },
+      {
+       "q": "Samroopta ka sahi chinh likho.",
+       "a": "~ (tilde)."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +264,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek triangle me DE || BC, AD = 3 cm, DB = 5 cm, AE = 4.5 cm. EC nikaalo.",
+       "a": "AD/DB = AE/EC -> 3/5 = 4.5/EC -> EC = 7.5 cm."
+      },
+      {
+       "q": "Do samroop triangles ke area 81 cm^2 aur 49 cm^2 hain; bhujaon ka anupat nikaalo.",
+       "a": "Sqrt(81/49) = 9:7."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "BPT ka praman likho (chhote shabdon me).",
+       "a": "DE || BC to AD/DB = AE/EC - samroop triangles aur samanupat se sabit hota hai."
+      },
+      {
+       "q": "Pythagoras pramey ka praman likho.",
+       "a": "Samroop triangles bana kar ya area method se: karn^2 = aadhar^2 + lamb^2."
+      },
+      {
+       "q": "Ek 6 m unchai ke khambhe ki chhaya 4 m hai. Usi samay 15 m unchai wale ped ki chhaya kitni?",
+       "a": "6/4 = 15/x -> x = 10 m."
+      }
+     ]
     }
    ]
   },

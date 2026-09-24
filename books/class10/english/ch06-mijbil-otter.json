@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: otter, pet, care, companion"
+    "Zaroori: otter, pet, care, companion",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Mijbil kaun tha?",
+    "Mijbil ko London le jaana mushkil kyun tha?",
+    "Otter ki aadatein likho.",
     "Agar tumhe ek jaanwar paalna ho to kaun sa? Uski dekhbhal ka plan 6 line me likho."
    ]
   },
@@ -155,7 +158,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Mijbil kya tha?",
+       "options": [
+        "otter",
+        "billi",
+        "kutta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak ka naam?",
+       "options": [
+        "Gavin Maxwell",
+        "Ruskin Bond",
+        "R.K. Narayan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mijbil kis desh se aaya?",
+       "options": [
+        "Iraq",
+        "Iran",
+        "India"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mijbil ko kya pasand tha?",
+       "options": [
+        "paani",
+        "aag",
+        "havai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak ne kya seekha?",
+       "options": [
+        "jaanwar ka pyaar",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Mijbil ko hawai jahaaz me kaise le gaye?",
+       "a": "Box me, khaas vyavastha se."
+      },
+      {
+       "q": "Mijbil ki awaaz kaisi thi?",
+       "a": "Taraha-taraha ki - chhoti bayein."
+      },
+      {
+       "q": "Otter kahan rehta hai?",
+       "a": "Paani ke aas-paas."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -181,6 +254,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Jaanwar ka samman kyun zaroori hai - 5 line likho.",
+       "a": "Apne shabdon me likho: Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya. Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha."
+      },
+      {
+       "q": "\"Pets are family\" - is par 4 line likho.",
+       "a": "Apne shabdon me likho: Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya. Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Mijbil aur lekhak ka rishta - 100 shabdon me likho.",
+       "a": "Pyaar, dekhbhal, saath, jaanwar ka vishwas."
+      },
+      {
+       "q": "Jaanwar paalna kya sikhata hai - 6 line likho.",
+       "a": "Zimmedari, pyaar, samay dena, sabra."
+      }
+     ]
     }
    ]
   },

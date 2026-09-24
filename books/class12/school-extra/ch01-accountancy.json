@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: accountancy (lekhashastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: accountancy (lekhashastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Partnership me profit sharing ratio ka matlab?",
+    "Goodwill kya hai?",
+    "Ratio analysis ke 4 prakar?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Partnership ka kanoon?",
+       "options": [
+        "1932",
+        "1956",
+        "1947"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Goodwill kis me?",
+       "options": [
+        "punargathan",
+        "sirf naye vyapar",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Current ratio ka formula?",
+       "options": [
+        "current assets/current liabilities",
+        "debt/equity",
+        "profit/sales"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Debenture ka matlab?",
+       "options": [
+        "karz",
+        "hisse",
+        "kharch"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cash flow me?",
+       "options": [
+        "operating aur investing",
+        "sirf sales",
+        "koi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Active aur sleeping partner me farak.",
+       "a": "Kaam karta hai vs sirf poonji."
+      },
+      {
+       "q": "Balance sheet ka matlab likho.",
+       "a": "Ek din ki sthiti - assets aur liabilities."
+      },
+      {
+       "q": "Ek liquidity ratio likho.",
+       "a": "Current ratio = CA/CL."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek sajhedari vyapar ka example likho (5 line).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Partnership me profit sharing ka 3 tarika likho.",
+       "a": "Capital ke anupat, kharach ke anupat, baraabar."
+      },
+      {
+       "q": "Goodwill ke 3 mulyankan vidhi likho.",
+       "a": "Average, super profit, capitalisation."
+      },
+      {
+       "q": "Debenture aur share me 4 farak likho.",
+       "a": "Karz vs poonji, byaaj vs laabhansh."
+      }
+     ]
     }
    ]
   },

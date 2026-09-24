@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, mol, Avogadro sankhya, molar mass, santulan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Solved example, mol, Avogadro sankhya, molar mass, santulan",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Avogadro sankhya kitni hai?",
+    "Mol kaise nikaalte hain?",
+    "Dravyaman sanrakshan niyam likho."
    ]
   },
   {
@@ -166,7 +169,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Avogadro sankhya?",
+       "options": [
+        "6.022 x 10^23",
+        "3.14",
+        "9.8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "18 g paani me mol?",
+       "options": [
+        "1",
+        "2",
+        "18"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "CO2 ka molar mass?",
+       "options": [
+        "44",
+        "28",
+        "12"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dravyaman sanrakshan niyam?",
+       "options": [
+        "dravyaman same rehta hai",
+        "badal jaata hai",
+        "gayab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "NaCl ka molar mass?",
+       "options": [
+        "58.5",
+        "23",
+        "35.5"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek mol oxygen me kitne molecule?",
+       "a": "6.022 x 10^23."
+      },
+      {
+       "q": "44 g CO2 me mol?",
+       "a": "1 mol."
+      },
+      {
+       "q": "Molar mass ka unit?",
+       "a": "g/mol."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ek mol oxygen me kitne molecule?",
+       "a": "6.022 x 10^23."
+      },
+      {
+       "q": "44 g CO2 me mol?",
+       "a": "1 mol."
+      },
+      {
+       "q": "Molar mass ka unit?",
+       "a": "g/mol."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -192,6 +284,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek dukaan 2 kg namak becha. Kitne mol NaCl?",
+       "a": "2000/58.5 lagbhag 34.2 mol."
+      },
+      {
+       "q": "Kyun mol concept zaroori hai - 4 line likho.",
+       "a": "Jab itne chhote kan hote hain to ginti mushkil hai; mol se ginti aur dravyaman jodna aasan hota hai."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Na atom (Z = 11) aur Cl (Z = 17) ke aavesh batao aur formula likho.",
+       "a": "Na+ aur Cl- -> NaCl."
+      },
+      {
+       "q": "36 g paani me mol aur molecule nikaalo.",
+       "a": "2 mol; 1.2044 x 10^24 molecules."
+      },
+      {
+       "q": "Rasayanik sutra banane ke 3 step likho (molecular compound).",
+       "a": "Symbol, valency, phir cross-over se formula."
+      }
+     ]
     }
    ]
   },

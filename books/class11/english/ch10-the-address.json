@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the address",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: the address",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Ladki kis se milne gayi?",
+    "Mrs. Dorling ne kya kiya?",
+    "Ladki ne ant me kya kiya?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhika kaun?",
+       "options": [
+        "Marga Minco",
+        "Saroyan",
+        "A.J. Cronin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Saamaan kis ka tha?",
+       "options": [
+        "ladki ke parivar ka",
+        "Dorling ka",
+        "sarkar ka"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mrs. Dorling ne pehchaana?",
+       "options": [
+        "nahi",
+        "haan",
+        "shayad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladki ne ant me kya kiya?",
+       "options": [
+        "saamaan chhod diya",
+        "sab le liya",
+        "shikayat ki"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "yaadein aur vishwasghaat",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ladki ko address kaise mila?",
+       "a": "Maa ke saaman/purane kagazon se."
+      },
+      {
+       "q": "Yaadein saamaan me kyun nahi hoti?",
+       "a": "Yaadein mann me hoti hain."
+      },
+      {
+       "q": "Mrs. Dorling ka vyavhaar kaisa tha?",
+       "a": "Lalchi aur dhokhebaaz."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apni koi purani cheez dekh kar kya yaad aata hai - 5 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"Cheezein rishton se badhkar nahi hoti\" - 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Ladki ka manobhaav (psychological state) likho.",
+       "a": "Umeed se vishwasghaat, phir mukti."
+      }
+     ]
     }
    ]
   },

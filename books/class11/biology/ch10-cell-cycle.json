@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: cell cycle and cell division",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: cell cycle and cell division",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Cell cycle ke charan likho.",
+    "Mitosis aur meiosis me farak?",
+    "Crossing over kya hai?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "DNA dublikaran kis me?",
+       "options": [
+        "S phase",
+        "G1",
+        "M"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Meiosis se kitni koshikayein?",
+       "options": [
+        "4",
+        "2",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mitosis ka kaam?",
+       "options": [
+        "vriddhi",
+        "janan koshika",
+        "vividhta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Crossing over kis me?",
+       "options": [
+        "meiosis",
+        "mitosis",
+        "interphase"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anaphase me kya?",
+       "options": [
+        "chromosome alag",
+        "DNA ban",
+        "nucleus ban"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Cell cycle ka matlab likho.",
+       "a": "Ek vibhajan se agle tak ka samay."
+      },
+      {
+       "q": "Haploid aur diploid me farak.",
+       "a": "n aur 2n chromosome."
+      },
+      {
+       "q": "Meiosis ka mahatva likho.",
+       "a": "Vividhta aur ardh chromosome."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Paudhon me mitosis kahan tez hota hai?",
+       "a": "Shirsh meristem aur kalika me."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Mitosis ke chaar charan likho.",
+       "a": "Prophase, metaphase, anaphase, telophase."
+      },
+      {
+       "q": "Mitosis aur meiosis me 5 farak likho.",
+       "a": "Vibhajan ki baar, chromosome, koshikayein, mahatva."
+      }
+     ]
     }
    ]
   },

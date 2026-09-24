@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: invisible, curiosity, hard work, science",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: invisible, curiosity, hard work, science",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Griffin ne kya kiya?",
+    "Adrishya hone ke baad bhi kaise pakda gaya?",
+    "Richard ke teen gun likho."
    ]
   },
   {
@@ -139,7 +142,106 @@
   {
    "type": "exercise",
    "title": "Abhyas - board pattern",
-   "sections": []
+   "sections": [
+    {
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Griffin kaun tha?",
+       "options": [
+        "scientist",
+        "chor",
+        "dukaandaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Griffin ne khud ko kya banaya?",
+       "options": [
+        "adrishya",
+        "lamba",
+        "chhota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Richard ne kya ikattha kiya?",
+       "options": [
+        "titliyan",
+        "sikkay",
+        "patte"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Richard ke kitne gun?",
+       "options": [
+        "3",
+        "5",
+        "1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dono me saanjha?",
+       "options": [
+        "science aur jeevan",
+        "dhan",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Griffin ne chori kyun ki?",
+       "a": "Bhoore (ang) dhaanpne ke liye."
+      },
+      {
+       "q": "Richard ki sabse badi khoj?",
+       "a": "mRNA ke kaam me yogdan."
+      },
+      {
+       "q": "Scientist banne ke liye kya chahiye?",
+       "a": "Curiosity, mehnat, sikhne ki chah."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apna ek sapna likho aur uske liye 3 kadam likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Science hamare jeevan me kaise madad karti hai - 5 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Griffin ke galat kaam ka ant kaisa hua - 100 shabdon me likho.",
+       "a": "Pakda gaya; shakti ka galat istemal."
+      },
+      {
+       "q": "Richard Ebright ke jeevan se kya seekh milti hai - 6 line.",
+       "a": "Chhote kaam se bada; curiosity aur mehnat."
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "box",

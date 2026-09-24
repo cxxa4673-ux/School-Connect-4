@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vayumandal, jalmandal, bhumandal, jeevmandal",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: vayumandal, jalmandal, bhumandal, jeevmandal",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Prithvi ke 4 mandal likho.",
+    "Oorja ka mukhya srot kaun hai?",
+    "Sanrakshan ke 3 upay likho."
    ]
   },
   {
@@ -156,7 +159,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paani kis mandal me?",
+       "options": [
+        "jalmandal",
+        "vayumandal",
+        "bhumandal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Oorja ka mukhya srot?",
+       "options": [
+        "sooraj",
+        "chaand",
+        "tare"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaarbon chakra kya dikhata hai?",
+       "options": [
+        "carbon ka safar",
+        "paani",
+        "hawa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "3R ka pehla R?",
+       "options": [
+        "Reduce",
+        "Reuse",
+        "Recycle"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jal chakra ka ek padav?",
+       "options": [
+        "vapnan (evaporation)",
+        "photosynthesis",
+        "shwasan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Biosphere kya hai?",
+       "a": "Prithvi ka wo bhaag jahan jeev rehte hain."
+      },
+      {
+       "q": "Greenhouse gas ke 2 naam likho.",
+       "a": "CO2 aur methane."
+      },
+      {
+       "q": "Jal sanchay ka ek tarika.",
+       "a": "Chhat ka paani tanki me jama karna."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -182,6 +255,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Agar prithvi ka vayumandal na ho to kya hoga - 4 line likho.",
+       "a": "Dhoop-seekhna, meteor takraav, saans ki kami - jeevan sambhav nahi."
+      },
+      {
+       "q": "Tum aaj se prithvi ke liye kaun se 3 kaam karoge?",
+       "a": "Apne shabdon me likho: Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere). Ye chaaron ek doosre se jude hain - paani bhaap banta hai, badal barasta hai, mitti banti hai, jeev badhte hain."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Jal chakra ke 5 padav likho.",
+       "a": "Vapnan, sandran (condensation), varsha, bahav, bhoomigat jal."
+      },
+      {
+       "q": "Prithvi ke 4 mandal aur unke aapas ka sambandh likho.",
+       "a": "Chaaron milkar jeevan chalate hain - paani, hawa, mitti, jeev."
+      },
+      {
+       "q": "Pradushan kam karne ke 5 upay likho.",
+       "a": "Public transport, plastic kam, bijli bachat, kachra alag, ped lagana."
+      }
+     ]
     }
    ]
   },

@@ -192,7 +192,59 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Assertion-Reason",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ohm ka niyam?",
+       "options": [
+        "V = IR",
+        "V = I/R",
+        "I = VR"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Series me current?",
+       "options": [
+        "same",
+        "bat jaata hai",
+        "zero"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "P = ?",
+       "options": [
+        "VI",
+        "V/I",
+        "I/V"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 unit = ?",
+       "options": [
+        "3.6 x 10^6 J",
+        "1000 J",
+        "1 J"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "R kis par nirbhar karta hai?",
+       "options": [
+        "lambai-chaurai-padarth",
+        "rang",
+        "aakar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Assertion-Reason",
      "marks": "1",
      "type": "ar",
      "items": [
@@ -240,7 +292,7 @@
      "instruction": "Dono kathan padho aur sahi vikalp chuno."
     },
     {
-     "name": "Section B. Bahut chhote uttar",
+     "name": "Section C. Bahut chhote uttar",
      "marks": "1",
      "items": [
       {
@@ -258,7 +310,7 @@
      ]
     },
     {
-     "name": "Section C. Sankhyatmak prashn",
+     "name": "Section D. Sankhyatmak prashn",
      "marks": "2-3",
      "items": [
       {
@@ -277,7 +329,29 @@
      "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
     },
     {
-     "name": "Section D. Laghu uttariya prashn",
+     "name": "Section E. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Do 4 ohm ka shreni pratirodh kya hoga?",
+       "a": "8 ohm."
+      },
+      {
+       "q": "Do 4 ohm ka samantar pratirodh?",
+       "a": "2 ohm."
+      },
+      {
+       "q": "Ek bulb 100 W 220 V par - current kitna?",
+       "a": "I = P/V = 100/220 lagbhag 0.45 A."
+      },
+      {
+       "q": "Vidyut shakti kya hai?",
+       "a": "Oorja ke khapat ki dar - watt me."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Laghu uttariya prashn",
      "marks": "3",
      "items": [
       {
@@ -295,7 +369,7 @@
      ]
     },
     {
-     "name": "Section E. Case / source adharit prashn",
+     "name": "Section G. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -328,7 +402,7 @@
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
     },
     {
-     "name": "Section F. Prayog / practical adharit prashn",
+     "name": "Section H. Prayog / practical adharit prashn",
      "marks": "2-3",
      "items": [
       {
@@ -338,7 +412,7 @@
      ]
     },
     {
-     "name": "Section G. Kaushal (competency) adharit prashn",
+     "name": "Section I. Kaushal (competency) adharit prashn",
      "marks": "4",
      "items": [
       {
@@ -348,6 +422,24 @@
       {
        "q": "Fuse ka taar mota kyun nahi hota?",
        "a": "Mota taar zyada dhara sahan karega aur pighlega nahi - fuse ka kaam hi kam melting point par tootna hai."
+      }
+     ]
+    },
+    {
+     "name": "Section J. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek circuit me 3 ohm, 4 ohm aur 5 ohm shreni me hain aur 12 V battery lagi hai. Current nikaalo.",
+       "a": "R = 12 ohm; I = V/R = 1 A."
+      },
+      {
+       "q": "5 ohm aur 10 ohm samantar me, 15 V battery - kul current aur har branch ka current nikaalo.",
+       "a": "R = 3.33 ohm; I = 4.5 A; branches: 3 A aur 1.5 A."
+      },
+      {
+       "q": "Vidyut oorja aur bill ke bare me 5 line likho (formula ke saath).",
+       "a": "P = VI; unit kWh; 10 bulbs x 60 W, 5 ghante = 3 kWh per day."
       }
      ]
     }

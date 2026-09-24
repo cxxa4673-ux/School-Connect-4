@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Buddha, dukh, karuna, shanti",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Buddha, dukh, karuna, shanti",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Buddha ka janm kahan hua?",
+    "Unhone gyaan kahan paya?",
+    "Kisa Gautami ko kya samajh aaya?"
    ]
   },
   {
@@ -154,7 +157,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Buddha ka janm kab?",
+       "options": [
+        "563 BCE",
+        "1000 BCE",
+        "500 CE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gyaan kahan mila?",
+       "options": [
+        "Bodh Gaya",
+        "Sarnath",
+        "Lumbini"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kisa Gautami kaun thi?",
+       "options": [
+        "maa",
+        "behen",
+        "shishya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dukh ki jad?",
+       "options": [
+        "ichha",
+        "paisa",
+        "log"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Buddha ka updesh?",
+       "options": [
+        "karuna",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Siddharth ne ghar kyun chhoda?",
+       "a": "Dukh ka kaaran jaanne ke liye."
+      },
+      {
+       "q": "\"Sermon\" ka matlab?",
+       "a": "Updesh / pravachan."
+      },
+      {
+       "q": "Kisa Gautami ne kya kiya?",
+       "a": "Bete ke ilaaj ke liye madad maangi; phir sach samjha."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -180,6 +253,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Kisi ek tyohaar ka mahatva likho (Buddha Purnima).",
+       "a": "Apne shabdon me likho: Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam. Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye."
+      },
+      {
+       "q": "Mann ki shanti ke 3 tarike likho.",
+       "a": "Dhyaan, sabra, madad karna."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Buddha ke updesh ka saar 100 shabdon me likho.",
+       "a": "Dukh, ichha, karuna, shanti."
+      },
+      {
+       "q": "\"Mrityu sabke liye hai\" - is par 6 line likho.",
+       "a": "Apne shabdon me likho: Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam. Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye."
+      }
+     ]
     }
    ]
   },

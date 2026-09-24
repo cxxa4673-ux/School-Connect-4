@@ -203,7 +203,59 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Assertion-Reason",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "f = 10 cm to R?",
+       "options": [
+        "20 cm",
+        "5 cm",
+        "10 cm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lens ki kshamta ka unit?",
+       "options": [
+        "dioptre",
+        "newton",
+        "joule"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "n = c/v me n kya hai?",
+       "options": [
+        "apvartanank",
+        "vakrata",
+        "aavardhan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samtal darpan ka pratibimb?",
+       "options": [
+        "virtual aur seedha",
+        "real",
+        "ulta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Convex lens kis kaam aata hai?",
+       "options": [
+        "praksh jama karna",
+        "phailana",
+        "rokna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Assertion-Reason",
      "marks": "1",
      "type": "ar",
      "items": [
@@ -251,7 +303,7 @@
      "instruction": "Dono kathan padho aur sahi vikalp chuno."
     },
     {
-     "name": "Section B. Bahut chhote uttar",
+     "name": "Section C. Bahut chhote uttar",
      "marks": "1",
      "items": [
       {
@@ -269,7 +321,7 @@
      ]
     },
     {
-     "name": "Section C. Sankhyatmak prashn",
+     "name": "Section D. Sankhyatmak prashn",
      "marks": "2-3",
      "items": [
       {
@@ -284,7 +336,29 @@
      "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
     },
     {
-     "name": "Section D. Laghu uttariya prashn",
+     "name": "Section E. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Darpan sutra likho.",
+       "a": "1/v + 1/u = 1/f."
+      },
+      {
+       "q": "Ek lens ki kshamta 2.5 D hai - f kitna?",
+       "a": "f = 1/2.5 = 0.4 m = 40 cm."
+      },
+      {
+       "q": "Aavardhan ka formula likho.",
+       "a": "m = h'/h = -v/u (darpan ke liye)."
+      },
+      {
+       "q": "Refraction kya hai?",
+       "a": "Prakash ka ek madhyam se doosre me jaate waqt mudna."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Laghu uttariya prashn",
      "marks": "3",
      "items": [
       {
@@ -302,7 +376,7 @@
      ]
     },
     {
-     "name": "Section E. Case / source adharit prashn",
+     "name": "Section G. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -335,7 +409,7 @@
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
     },
     {
-     "name": "Section F. Prayog / practical adharit prashn",
+     "name": "Section H. Prayog / practical adharit prashn",
      "marks": "2-3",
      "items": [
       {
@@ -345,7 +419,7 @@
      ]
     },
     {
-     "name": "Section G. Kaushal (competency) adharit prashn",
+     "name": "Section I. Kaushal (competency) adharit prashn",
      "marks": "4",
      "items": [
       {
@@ -355,6 +429,24 @@
       {
        "q": "PaanI ke pool me taire hue vyakti ki gehraai asli se kam dikhti hai - kyun?",
        "a": "Prakash ke apvartan (refraction) ke karan - paani se hawa me aate waqt kiran abhilamb se door hatti hai, isliye aabhasi gehraai kam dikhti hai."
+      }
+     ]
+    },
+    {
+     "name": "Section J. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek vastu avatal darpan se 20 cm door hai, f = 15 cm. Pratibimb ki sthiti aur aavardhan nikaalo.",
+       "a": "1/v = 1/f - 1/u = 1/15 - 1/(-20) = 7/60 -> v = 60/7 lagbhag 8.6 cm; m = -v/u = -(8.6)/(-20) = 0.43 (chhota, seedha)."
+      },
+      {
+       "q": "Convex lens f = 20 cm, vastu 30 cm door - pratibimb kahan?",
+       "a": "1/v = 1/f + 1/u = 1/20 + 1/(-30) = 1/60 -> v = 60 cm (doosri taraf, real)."
+      },
+      {
+       "q": "Uttal darpan ka use gaadi me kyun hota hai - 4 line likho.",
+       "a": "Chhota par chaude kshetra ka pratibimb dikhata hai, isliye peeche ka zyada hissa dikhta hai."
       }
      ]
     }

@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: system of particles and rotational motion"
+    "Zaroori: system of particles and rotational motion",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Torque ka sutra likho.",
+    "Konik samveg sanrakshan ka ek udaharan do.",
+    "Rolling me kul urja kaise likhte hain?",
     "Ek sikkay aur ek ring (dhakkan) ko dhaal par giro - kaun tez rolling karta hai? 5 line."
    ]
   },
@@ -159,7 +162,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Torque = ?",
+       "options": [
+        "I alpha",
+        "ma",
+        "mv"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ring ka I?",
+       "options": [
+        "M R^2",
+        "(1/2)MR^2",
+        "(2/5)MR^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Konik samveg?",
+       "options": [
+        "I omega",
+        "mv",
+        "F t"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rolling me v aur omega ka sambandh?",
+       "options": [
+        "v = omega r",
+        "v = omega/r",
+        "v = r/omega"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghurn gati ki KE?",
+       "options": [
+        "1/2 I omega^2",
+        "1/2 mv^2",
+        "I omega"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek 2 kg ki disk (r = 0.5 m) 4 rad/s se ghoom rahi hai - konik samveg aur urja nikaalo.",
+       "a": "I = 0.25 kg m^2; L = 1 kg m^2/s; KE = 2 J."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Kendra ka matlab kya hai?",
+       "a": "Jahan kul mass kendrit maana jaaye."
+      },
+      {
+       "q": "Konik tvaran ka sutra likho.",
+       "a": "alpha = (omega - omega0)/t."
+      },
+      {
+       "q": "Disk ka I kyun ring se kam hai?",
+       "a": "Mass kendra ke paas hota hai."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -185,6 +269,44 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Prayog / practical adharit prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Pahiye ka moment of inertia ka practical mahatva likho.",
+       "a": "Ghurn aasan, kam urja."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Cycle ka pahiya aur ring ka I tulna karo - 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section G. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek 2 kg ki disk (r = 0.5 m) 4 rad/s se ghoom rahi hai - konik samveg aur urja nikaalo.",
+       "a": "I = 0.25 kg m^2; L = 1 kg m^2/s; KE = 2 J."
+      },
+      {
+       "q": "Ballet dancer apni bahein kyun sametta hai - samjhao.",
+       "a": "I ghatta hai to omega badhta hai (L sthir)."
+      },
+      {
+       "q": "Pahiye ka moment of inertia ka practical mahatva likho.",
+       "a": "Ghurn aasan, kam urja."
+      }
+     ]
     }
    ]
   },

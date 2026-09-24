@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the rattrap",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: the rattrap",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Pedlar duniya ko kya samajhta hai?",
+    "Edla ne kya kiya?",
+    "Ant kaisa hua?"
    ]
   },
   {
@@ -146,7 +149,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "Selma Lagerlof",
+        "Daudet",
+        "Anees Jung"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pedlar kya bechta hai?",
+       "options": [
+        "rattrap",
+        "joote",
+        "kapde"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sikka kaun chura leta hai?",
+       "options": [
+        "pedlar",
+        "Edla",
+        "father"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Edla ne usse kya kaha?",
+       "options": [
+        "bhai",
+        "naukar",
+        "chor"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ant me pedlar ne kya kiya?",
+       "options": [
+        "sikka wapas",
+        "bhaag gaya",
+        "jhooth bola"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"Rattrap\" ka pratik (symbol) kya hai?",
+       "a": "Duniya ka jaal - tras aur faisle."
+      },
+      {
+       "q": "Edla ka charitran likho.",
+       "a": "Pyaar, vishwas aur samman."
+      },
+      {
+       "q": "Pedlar ne kyun wapas kiya?",
+       "a": "Vishwas ne usse badal diya."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +245,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Kisi ko dusre mauka dene ka anubhav likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Pedlar ka badlav kaise hua - 100 shabd me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "\"Daya se sudhar\" - kahani se sabit karo.",
+       "a": "Edla ka vyavhaar."
+      }
+     ]
     }
    ]
   },

@@ -42,7 +42,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: change, soil, conservation, harvest"
+    "Zaroori: change, soil, conservation, harvest",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -58,7 +59,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Gaon walon ki samashya kya thi?",
+    "Adhyapak ne kya kaha?",
+    "Badlav kaise aaya?",
     "Apne aangan ya bagiche ki mitti lo. Paani ka ek glass daalo - kitni der me paani neeche gaya? Mitti ke bare me 5 line likho."
    ]
   },
@@ -146,7 +149,55 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Gaon me kya samashya thi?",
+       "options": [
+        "sookha",
+        "baadh",
+        "bimari"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adhyapak ne kya bataya?",
+       "options": [
+        "paani rokna",
+        "shahar jao",
+        "fasal chhodo"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Agle saal kya hua?",
+       "options": [
+        "fasal lagi",
+        "sookha raha",
+        "gaon khali hua"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Jal sanchay ka ek tarika likho.",
+       "a": "Gaddhe khodna / chhote bandh."
+      },
+      {
+       "q": "\"Canvas of soil\" ka matlab kya hai?",
+       "a": "Mitti ko kala ke roop me dekhna."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +223,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"Chhote kadam se bada badlav\" - apne anubhav se 6 line likho.",
+       "a": "Apne shabdon me likho: Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi. Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\""
+      },
+      {
+       "q": "Mitti bachane ke 5 tarike likho.",
+       "a": "Ped lagana, jal sanchay, organic khaad, plag (mulch), jhooth (crop rotation)."
+      }
+     ]
     }
    ]
   },

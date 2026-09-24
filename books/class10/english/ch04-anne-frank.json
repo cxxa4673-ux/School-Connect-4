@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: diary, war, hope, Nazi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: diary, war, hope, Nazi",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Anne ko diary kyun di gayi?",
+    "Anne ne diary ka kya naam rakha?",
+    "Uska ek sandesh likho."
    ]
   },
   {
@@ -154,7 +157,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Anne kaise din me rehti thi?",
+       "options": [
+        "chhipi hui jagah",
+        "school",
+        "khet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Diary ka naam?",
+       "options": [
+        "Kitty",
+        "Anna",
+        "Rose"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anne kitne saal ki thi?",
+       "options": [
+        "13",
+        "10",
+        "16"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anne ke parivar ke dharm?",
+       "options": [
+        "Yahudi",
+        "Hindi",
+        "Isai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anne ka vishwas?",
+       "options": [
+        "manushya bhala hai",
+        "sab bura hai",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"Paper has more patience than people\" ka matlab?",
+       "a": "Diary sunne wali hai - kabhi katti nahi."
+      },
+      {
+       "q": "Anne ke parivar ko kyun chhupna pada?",
+       "a": "Nazi atyachar se."
+      },
+      {
+       "q": "Diary kis bhasha me likhi?",
+       "a": "Dutch."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -180,6 +253,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Yuddh bachchon ke jeevan ko kaise badalta hai - 5 line likho.",
+       "a": "Apne shabdon me likho: Anne Frank ek 13 saal ki Yahudi ladki thi jo Netherlands me rehti thi. Nazi (Hitler) ke atyachar se bachne ke liye uske parivar ne ek chhipi hui jagah (Secret Annexe) me jaa kar rehna shuru kiya."
+      },
+      {
+       "q": "Anne ki diary aaj bhi padhi jaati hai - kyun?",
+       "a": "Sachchi bhavna aur aasha ke liye."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Anne Frank ke jeevan se hum kya seekh sakte hain - 100 shabdon me.",
+       "a": "Himmat, aasha, likhne ki shakti, manavta."
+      },
+      {
+       "q": "Is chapter ka saar apne shabdon me likho.",
+       "a": "Saar: Anne Frank ek 13 saal ki Yahudi ladki thi jo Netherlands me rehti thi. Nazi (Hitler) ke atyachar se bachne ke liye uske parivar ne ek chhipi hui jagah (Secret Annexe) me jaa kar rehna shuru kiya."
+      }
+     ]
     }
    ]
   },

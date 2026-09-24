@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, unchaai kon, avasan kon, line of sight, tan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Solved example, unchaai kon, avasan kon, line of sight, tan",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Angle of elevation kya hai?",
+    "tan ka use kab karte hain?",
+    "Diagram banane ka fayda kya hai?"
    ]
   },
   {
@@ -151,7 +154,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Suraj 45° par, chhaya 30 m to unchaai?",
+       "options": [
+        "30 m",
+        "15 m",
+        "60 m"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unchaai-drishti kon kis liye?",
+       "options": [
+        "upar dekhna",
+        "neeche dekhna",
+        "door dekhna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "tan 60° = ?",
+       "options": [
+        "sqrt3",
+        "1",
+        "1/sqrt3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Line of sight kya hai?",
+       "options": [
+        "aankh se vastu tak rekha",
+        "chhaya",
+        "unchaai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Angle of depression kahan banta hai?",
+       "options": [
+        "kshitij se",
+        "deewar se",
+        "karn se"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ped 10 m uncha; suraj 30° par - chhaya kitni?",
+       "a": "tan 30° = 10/x -> x = 10sqrt3 lagbhag 17.3 m."
+      },
+      {
+       "q": "Ek 1.5 m lamba ladka 30 m door khade minar ko 60° par dekhta hai. Minar ki unchaai nikaalo.",
+       "a": "tan 60° = h/30 -> h = 30sqrt3 lagbhag 52 m; kul = 53.5 m."
+      },
+      {
+       "q": "Do khambhe 20 m aur 35 m unche hain. Ek hi rekha me, unke bech ki doori 10 m - kone nikaalo.",
+       "a": "tan kon = 15/10 = 1.5 -> kon lagbhag 56°."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ped 10 m uncha; suraj 30° par - chhaya kitni?",
+       "a": "tan 30° = 10/x -> x = 10sqrt3 lagbhag 17.3 m."
+      },
+      {
+       "q": "Kya elevation 90° ho sakta hai?",
+       "a": "Haan - seedha upar dekhne par."
+      },
+      {
+       "q": "Hawa mein udte patang ka sutra banane ke liye kaun sa sutra?",
+       "a": "sin kon = unchaai/karn."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +269,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek helicopter 300 m unchaai par hai; pilot ko jameen par ek sthan 30° depression par dikhta hai. Doori nikaalo.",
+       "a": "tan 30° = 300/x -> x = 300sqrt3 lagbhag 519 m."
+      },
+      {
+       "q": "Kyun trigonometri ke bina nakshe/unchaai naapna mushkil hota? 4 line likho.",
+       "a": "Kyunki seedha naapna sambhav nahi hota - kone se ganit se nikaalte hain."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek 1.5 m lamba ladka 30 m door khade minar ko 60° par dekhta hai. Minar ki unchaai nikaalo.",
+       "a": "tan 60° = h/30 -> h = 30sqrt3 lagbhag 52 m; kul = 53.5 m."
+      },
+      {
+       "q": "Do khambhe 20 m aur 35 m unche hain. Ek hi rekha me, unke bech ki doori 10 m - kone nikaalo.",
+       "a": "tan kon = 15/10 = 1.5 -> kon lagbhag 56°."
+      },
+      {
+       "q": "Ek nadi ke kinare se doosre kinare par khade ped ka unchaai kon 45° hai; doori 40 m - nadi ki chaurai?",
+       "a": "tan 45° = h/40 -> h = 40 m (aur chaurai 40 m)."
+      }
+     ]
     }
    ]
   },

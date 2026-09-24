@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: industrialisation, textile, gomastha, Swadeshi"
+    "Zaroori: industrialisation, textile, gomastha, Swadeshi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Industrialisation ke 2 fayde likho.",
+    "Bharatiya kapda udyog kaise tabah hua?",
+    "Swadeshi andolan ka asar kya tha?",
     "Apne ghar ke 10 samaan dekho - kitne \"Made in India\" hain? Table banao aur 5 line likho."
    ]
   },
@@ -152,7 +155,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pehli cotton mill kab lagi?",
+       "options": [
+        "1854",
+        "1905",
+        "1860"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gomastha kaun tha?",
+       "options": [
+        "angrezi agent",
+        "kisan",
+        "mazdoor"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Swadeshi andolan kis saal?",
+       "options": [
+        "1905",
+        "1854",
+        "1919"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Britain me industrialisation kab?",
+       "options": [
+        "18ve sadi ant",
+        "1905",
+        "1500"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Karkhane kis liye kaam aate hain?",
+       "a": "Zyada utpadan aur kam samay me kaam."
+      },
+      {
+       "q": "Bharat me udyog ke do kendra likho.",
+       "a": "Mumbai, Ahmedabad."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -178,6 +238,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Bharatiya kapda udyog ke patan ke 4 kaaran likho.",
+       "a": "Mahanga taar (tax), mugabal, machine, kanoon."
+      },
+      {
+       "q": "Industrialisation ke samajik asar 5 line me likho.",
+       "a": "Sheher badna, mazdoor varg, kaam ki sthiti, shiksha, andolan."
+      }
+     ]
     }
    ]
   },

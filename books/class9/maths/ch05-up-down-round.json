@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: translation, reflection, rotation, symmetry"
+    "Zaroori: translation, reflection, rotation, symmetry",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Translation aur rotation me farak likho.",
+    "Tangent kya hoti hai?",
+    "Vritt ka paridhi ka sutra likho.",
     "Apne ghar ke 10 samaan me jal-symmetry dhoondho (butterfly, darpan, kitab). Har ek me kitni jal rekha hai?"
    ]
   },
@@ -157,7 +160,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ghar par pankha?",
+       "options": [
+        "rotation",
+        "translation",
+        "reflection"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vritt me vyas = ?",
+       "options": [
+        "2r",
+        "r",
+        "r/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tangent vritt ko kaise chhooti hai?",
+       "options": [
+        "ek bindu",
+        "do bindu",
+        "teen"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vritt ka kshetrafal?",
+       "options": [
+        "pi r^2",
+        "2 pi r",
+        "pi d"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "90° rotation kitne degrees?",
+       "options": [
+        "90",
+        "180",
+        "360"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek samkon chaturbhuj ki kitni jal rekha?",
+       "a": "2 (square ke)."
+      },
+      {
+       "q": "r = 7 cm to kshetrafal?",
+       "a": "154 cm^2."
+      },
+      {
+       "q": "Ek pahiye ka vyas 42 cm hai. 1 km me kitne chakkar?",
+       "a": "Paridhi = 132 cm = 1.32 m; 1000/1.32 lagbhag 758 chakkar."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ek samkon chaturbhuj ki kitni jal rekha?",
+       "a": "2 (square ke)."
+      },
+      {
+       "q": "r = 7 cm to kshetrafal?",
+       "a": "154 cm^2."
+      },
+      {
+       "q": "Ek udaharan jal symmetry ka.",
+       "a": "Butterfly, kitab, darpan."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -183,6 +275,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek pahiye ka vyas 42 cm hai. 1 km me kitne chakkar?",
+       "a": "Paridhi = 132 cm = 1.32 m; 1000/1.32 lagbhag 758 chakkar."
+      },
+      {
+       "q": "Darpan me likha shabd palta kyun dikhta hai - 4 line likho.",
+       "a": "Reflection me bayen aur daayen badal jaate hain."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Vritt ke 5 bhaag likho aur unka kaam batao.",
+       "a": "Kendra, trijya, vyas, jya, tangent."
+      },
+      {
+       "q": "Ek aakar banao jisme rotation symmetry 4 ho. Kaun sa aakar hai?",
+       "a": "Square (ya swastik jaisa aakar)."
+      }
+     ]
     }
    ]
   },

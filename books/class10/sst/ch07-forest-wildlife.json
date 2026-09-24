@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biodiversity, sanctuary, Project Tiger, vanvasi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: biodiversity, sanctuary, Project Tiger, vanvasi",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Biodiversity kya hai?",
+    "Project Tiger kab shuru hua?",
+    "Forest Rights Act kya deta hai?"
    ]
   },
   {
@@ -151,7 +154,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse purana national park?",
+       "options": [
+        "Jim Corbett",
+        "Kanha",
+        "Gir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Project Tiger kab?",
+       "options": [
+        "1973",
+        "1950",
+        "2006"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Forest Rights Act kab?",
+       "options": [
+        "2006",
+        "1973",
+        "1991"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gir kis liye prasiddh?",
+       "options": [
+        "sher (lion)",
+        "tiger",
+        "hathi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ek sanrakshit chetra ka naam likho.",
+       "a": "Kaziranga (rhino ke liye)."
+      },
+      {
+       "q": "Jangal katai ke 2 asar likho.",
+       "a": "Barish kam, mitti ksharan."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +237,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Vanjeev sanrakshan ke 5 tarike likho.",
+       "a": "Sanctuary, kanoon, jaagrukta, samudayik prabandhan, plastic kam."
+      },
+      {
+       "q": "Vanvasiyon ke jeevan aur jungle ka sambandh - 6 line.",
+       "a": "Apne shabdon me likho: Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar. Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai."
+      }
+     ]
     }
    ]
   },

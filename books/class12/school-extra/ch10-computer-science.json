@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: computer science / informatics practices",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: computer science / informatics practices",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Function kyun likhte hain?",
+    "SQL me SELECT ka kaam?",
+    "Stack aur queue me farak?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Function banane ke liye?",
+       "options": [
+        "def",
+        "print",
+        "for"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "SQL me data nikalne ke liye?",
+       "options": [
+        "SELECT",
+        "DELETE",
+        "DROP"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Stack ka kaam?",
+       "options": [
+        "LIFO",
+        "FIFO",
+        "random"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "IP address kis liye?",
+       "options": [
+        "network me pehchaan",
+        "printing",
+        "storage"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "File kholne ke liye?",
+       "options": [
+        "open()",
+        "read",
+        "list"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "FIFO kya hai?",
+       "a": "Pehle aaya, pehle gaya (queue)."
+      },
+      {
+       "q": "DBMS kya hai?",
+       "a": "Database management system."
+      },
+      {
+       "q": "Ek protocol likho.",
+       "a": "HTTP / TCP-IP."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne school ke computer lab ka ek sudhaar likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Python me 5 numbers ka average nikalne ka program likho.",
+       "a": "sum(list)/len(list)."
+      },
+      {
+       "q": "SQL me table banao aur 2 records daalo.",
+       "a": "CREATE TABLE + INSERT."
+      },
+      {
+       "q": "Network ke 3 labh likho.",
+       "a": "Sharing, communication, speed."
+      }
+     ]
     }
    ]
   },

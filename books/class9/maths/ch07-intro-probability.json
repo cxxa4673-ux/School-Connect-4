@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: probability, event, outcome, experiment",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: probability, event, outcome, experiment",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Probability ki range likho.",
+    "P(E) + P(not E) = ?",
+    "Ek dice par 6 aane ki sambhavna?"
    ]
   },
   {
@@ -149,7 +152,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ek sikka - P(tail)?",
+       "options": [
+        "1/2",
+        "1",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dice par 4 aane ki sambhavna?",
+       "options": [
+        "1/6",
+        "1/4",
+        "4/6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "P(E) = 1 ka matlab?",
+       "options": [
+        "nishchit",
+        "asambhav",
+        "mushkil"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taash me 52 me se heart?",
+       "options": [
+        "13",
+        "26",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "P(E) + P(not E)?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek thaili me 5 laal, 4 neeli aur 1 hari gend hai - har rang ki sambhavna nikaalo.",
+       "a": "P(laal) = 1/2, P(neeli) = 2/5, P(hari) = 1/10."
+      },
+      {
+       "q": "Ek factory ke 500 bulb me 25 kharab nikle. Kharab bulb ki sambhavna nikaalo.",
+       "a": "25/500 = 1/20."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Do sikke ke kul parinaam likho.",
+       "a": "4 (HH, HT, TH, TT)."
+      },
+      {
+       "q": "Dice par 7 ki sambhavna?",
+       "a": "0 (asambhav)."
+      },
+      {
+       "q": "Ek thaili me 3 laal aur 2 neeli gend - P(laal)?",
+       "a": "3/5."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -175,6 +263,48 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Prayog / practical adharit prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Experimental aur theoretical probability me 4 farak likho.",
+       "a": "Prayogatmak - asli ginti se; theoretical - soch se (assumption par)."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek factory ke 500 bulb me 25 kharab nikle. Kharab bulb ki sambhavna nikaalo.",
+       "a": "25/500 = 1/20."
+      },
+      {
+       "q": "Mausam vibhag 70% barish batata hai - iska matlab kya hai?",
+       "a": "70% chance barish hone ka (ya 100 me 70 baar aisa hua)."
+      }
+     ]
+    },
+    {
+     "name": "Section G. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek thaili me 5 laal, 4 neeli aur 1 hari gend hai - har rang ki sambhavna nikaalo.",
+       "a": "P(laal) = 1/2, P(neeli) = 2/5, P(hari) = 1/10."
+      },
+      {
+       "q": "Do sikke uchhaalne par kam se kam ek head ki sambhavna?",
+       "a": "3/4."
+      },
+      {
+       "q": "Experimental aur theoretical probability me 4 farak likho.",
+       "a": "Prayogatmak - asli ginti se; theoretical - soch se (assumption par)."
+      }
+     ]
     }
    ]
   },

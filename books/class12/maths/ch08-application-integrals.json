@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: application of integrals",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: application of integrals",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Area nikaalne ka tarika kya hai?",
+    "Ellipse ka area ka sutra?",
+    "Upper curve kaise chunein?"
    ]
   },
   {
@@ -146,7 +149,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Circle ka area?",
+       "options": [
+        "pi r^2",
+        "2 pi r",
+        "pi r"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ellipse ka area?",
+       "options": [
+        "pi a b",
+        "2 pi ab",
+        "a b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Do curves ke beech ka area?",
+       "options": [
+        "int (y1 - y2)",
+        "int y1 + y2",
+        "int y1 y2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "X-axis ke upar area?",
+       "options": [
+        "int y dx",
+        "int x dy",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Area ka unit?",
+       "options": [
+        "square units",
+        "units",
+        "cubic"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "y = x^2 aur x = 2 ke beech x-axis ke saath area nikaalo.",
+       "a": "8/3 square units."
+      },
+      {
+       "q": "y = x^2 aur y = x ke beech ka area nikaalo.",
+       "a": "1/6 square units."
+      },
+      {
+       "q": "Ellipse x^2/9 + y^2/4 = 1 ka area nikaalo.",
+       "a": "pi x 3 x 2 = 6 pi."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Limits kaise dhoondhein?",
+       "a": "Curves ke intersection se."
+      },
+      {
+       "q": "Circle ka area integral se likho.",
+       "a": "int -r se r sqrt(r^2 - x^2) dx = pi r^2."
+      },
+      {
+       "q": "Graph kyun zaroori hai?",
+       "a": "Sahi curve aur area pehchaan ne ke liye."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +264,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne kamre ka area naapo - aayat aur varg me likho (5 line).",
+       "a": "Apne shabdon me likho: Curve ke neeche ka kshetrafal (area) - integral se. X-axis ke upar ka area = int y dx."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "y = x^2 aur x = 2 ke beech x-axis ke saath area nikaalo.",
+       "a": "8/3 square units."
+      },
+      {
+       "q": "y = x^2 aur y = x ke beech ka area nikaalo.",
+       "a": "1/6 square units."
+      },
+      {
+       "q": "Ellipse x^2/9 + y^2/4 = 1 ka area nikaalo.",
+       "a": "pi x 3 x 2 = 6 pi."
+      }
+     ]
     }
    ]
   },

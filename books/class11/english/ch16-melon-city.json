@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the tale of melon city",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: the tale of melon city",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Raja ka taj kaise gira?",
+    "Raja ko saza kyun mili?",
+    "Melon raja kyun banaya?"
    ]
   },
   {
@@ -142,7 +145,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita ke kavi?",
+       "options": [
+        "Vikram Seth",
+        "Ted Hughes",
+        "Shirley Toulson"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Raja ka taj kyun gira?",
+       "options": [
+        "mehrab nichha tha",
+        "hawa se",
+        "chor se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Raja ki saza?",
+       "options": [
+        "maut",
+        "jail",
+        "desh nikalna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Naya raja kaun bana?",
+       "options": [
+        "melon",
+        "mantri",
+        "sipahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ka vishay?",
+       "options": [
+        "satire/vyang",
+        "prem",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Mehrab kya hai?",
+       "a": "Darwaze ka upar wala gol hissa (arch)."
+      },
+      {
+       "q": "Nagrikon ne melon raja kyun chuna?",
+       "a": "Wo kuch bolta nahi - shant raja."
+      },
+      {
+       "q": "Satire kya hai?",
+       "a": "Vyang - hasi ke saath sudhaar."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -168,6 +241,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Kisi ek \"funny law\" (ajeeb kanoon) ke baare me likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"Judgement aur justice\" par 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Kavita ka vyang samjhao (6 line).",
+       "a": "Nirdosh par ilzaam, melon raja."
+      }
+     ]
     }
    ]
   },

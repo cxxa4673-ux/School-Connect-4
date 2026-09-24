@@ -20,25 +20,39 @@
    "title": "Bharat ke board paper ki drishti se",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: electromagnetic induction",
+    "Zaroori: 1. Chumbkiya flux aur viddyut-chumbkiya pravartan, 2. Emf paida karne ke tarike, Swa-preran (self induction) aur anya-preran (mutual induction), Mukhya bindu - ek nazar me, electromagnetic induction",
     "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
-   "type": "p",
-   "text": "Vidyut-chumbakiya preran (induction): badalte chumbakiya flux se EMF paida hota hai."
+   "type": "h2",
+   "text": "1. Chumbkiya flux aur viddyut-chumbkiya pravartan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Faraday ke niyam: e = -d(flux)/dt; Lenz ka niyam rit (opposing) disha batata hai."
+   "text": "Kisi tal se guzarne wale chumbkiya kshetra ki matra ko chumbkiya flux (magnetic flux) kehte hain: phi = B A cos theta, jiska maatrak weber (Wb) hai. Theta kshetra aur tal ke lambwat ke beech ka kon hai - isliye tal ghoomane se flux badalta hai, chahe B same rahe.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Flux (phi) = B A cos theta; ek Weber = 1 T m^2."
+   "text": "Faraday ne dikhaya ki jab bhi flux badalta hai to loop me vidyut vahak bal (emf) paida hota hai: e = -d phi/dt. Isi ko electromagnetic induction kehte hain - bijli ghar ka generator, cycle ka dynamo, wireless charging aur induction chulha (stove) sab isi par chalte hain.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Gati (motional) EMF: e = B v L."
+   "text": "Lenz ka niyam rinatmak chinh ki vyakhya karta hai: induit dhara ki disha hamesha aise hoti hai ki wo apne kaaran banne wale badlav ka virodh kare. Yahi urja sanrakshan ka nateeja hai - warna urja bina kaam ke mil jaati.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Emf paida karne ke tarike",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Emf char tarah se paida ho sakta hai: (i) chalak ko kshetra me hilana (motional emf e = B l v), (ii) chumbak ko coil ke paas-andar-bahar karana, (iii) kshetra ko khud badalna, (iv) coil ko ghoomana (AC generator). In sab me asli kaam hai - flux me badlav.",
+   "deep": true
   },
   {
    "type": "qbox",
@@ -46,37 +60,120 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: electromagnetic induction"
+    "Zaroori: 1. Chumbkiya flux aur viddyut-chumbkiya pravartan, 2. Emf paida karne ke tarike, Swa-preran (self induction) aur anya-preran (mutual induction), Mukhya bindu - ek nazar me, electromagnetic induction",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
    "type": "p",
-   "text": "Swapr (self) preran: e = -L dI/dt; inductance ka unit henry."
+   "text": "Motivational emf ka sutra e = B l v tab lagta hai jab chalak, kshetra aur gati teeno ek doosre ke lambwat hon. Coil me N chakkar hon to e = N B l v.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Swa-preran (self induction) aur anya-preran (mutual induction)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Paraspar (mutual) preran: ek coil me dhaara badalne se doosri coil me EMF."
+   "text": "Jab kisi coil me dhara badalti hai to uske apne andar flux badalta hai aur virodhi emf paida hota hai: e = -L dI/dt. Ye L swa-prerank (self inductance) hai, jiska maatrak henry (H) hai. Solenoid ke liye L = mu0 N^2 A / l.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Urja bhandar: U = (1/2) L I^2."
+   "text": "Do coils paas-paas hon to ek me dhara badalne se doosre me emf paida hota hai: e2 = -M dI1/dt. Yahi anya-preran hai - transformer, induction coil aur wireless charging isi par chalte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Coil me sanchit chumbkiya urja U = 1/2 L I^2 hoti hai. Isliye bade inductance wale coil ka dhara turant band karna khatarnak hota hai - banne wala emf spark paida karta hai.",
+   "deep": true
   },
   {
    "type": "qbox",
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Faraday ke niyam likho.",
+    "Lenz ka niyam kya kehta hai?",
+    "Eddy current kya hai?",
     "Ek chumb ko coil ke andar-peeche hilao (torch/tester ke saath) - kya hota hai? 5 line."
    ]
   },
   {
-   "type": "p",
-   "text": "AC generator aur DC generator - kaam ka tarika."
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Note"
+   ],
+   "rows": [
+    [
+     "Flux",
+     "phi = B A cos theta",
+     "1 Wb = 1 T m^2"
+    ],
+    [
+     "Faraday ka niyam",
+     "e = -N d phi/dt",
+     "Flux me badlav hi asli kaaran"
+    ],
+    [
+     "Motional emf",
+     "e = B l v",
+     "Lambi taar ki gati se"
+    ],
+    [
+     "Swa-prerank",
+     "e = -L dI/dt, U = 1/2 L I^2",
+     "Henry me naapte hain"
+    ],
+    [
+     "Anya-prerank",
+     "e2 = -M dI1/dt",
+     "Transformer ka aadhaar"
+    ]
+   ],
+   "widths": [
+    170,
+    200,
+    113
+   ],
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Eddy currents aur unke upyog (induction heating) aur bachav (lamination)."
+   "type": "box",
+   "kind": "solved",
+   "title": "Solved example",
+   "text": "Ek 200 chakkar ki coil ka kshetrafal 0.02 m^2 hai. Chumbkiya kshetra 0.5 s me 0.2 T se 0.6 T ho jaata hai. Induit emf nikalo.\nd phi = A dB = 0.02 x 0.4 = 0.008 Wb. e = N dphi/dt = 200 x 0.008/0.5 = 3.2 V.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar par karo",
+   "text": "Ek coil aur ek chumbak le kar coil ke siro par galvanometer (ya LED) jodo aur chumbak ko tez andar-bahar karo. Sui/LED ka hilna electromagnetic induction ka sabse aasan pramaan hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Vidyut-chumbakiya preran (induction): badalte chumbakiya flux se EMF paida hota hai.",
+    "Faraday ke niyam: e = -d(flux)/dt; Lenz ka niyam rit (opposing) disha batata hai.",
+    "Flux (phi) = B A cos theta; ek Weber = 1 T m^2.",
+    "Gati (motional) EMF: e = B v L.",
+    "Swapr (self) preran: e = -L dI/dt; inductance ka unit henry.",
+    "Paraspar (mutual) preran: ek coil me dhaara badalne se doosri coil me EMF.",
+    "Urja bhandar: U = (1/2) L I^2.",
+    "AC generator aur DC generator - kaam ka tarika.",
+    "Eddy currents aur unke upyog (induction heating) aur bachav (lamination)."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -127,20 +224,24 @@
    "text": "Board se ek raat pehle sirf yahi table padho.",
    "lines": [
     [
-     "Faraday niyam",
-     "e = -d flux/dt"
+     "Flux",
+     "phi = B A cos theta"
     ],
     [
-     "Motional EMF",
-     "B v L"
+     "Faraday ka niyam",
+     "e = -N d phi/dt"
     ],
     [
-     "Self EMF",
-     "e = -L dI/dt"
+     "Motional emf",
+     "e = B l v"
     ],
     [
-     "Inductor urja",
-     "(1/2) L I^2"
+     "Swa-prerank",
+     "e = -L dI/dt, U = 1/2 L I^2"
+    ],
+    [
+     "Anya-prerank",
+     "e2 = -M dI1/dt"
     ]
    ]
   },
@@ -155,25 +256,111 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Faraday ka niyam?",
+       "options": [
+        "e = -d flux/dt",
+        "V = IR",
+        "F = ma"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Inductance ka unit?",
+       "options": [
+        "henry",
+        "tesla",
+        "weber"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lenz ka niyam kis se juda?",
+       "options": [
+        "urja sanrakshan",
+        "dhaara",
+        "taap"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Motional EMF?",
+       "options": [
+        "B v L",
+        "B v/L",
+        "BL/v"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Eddy current ka upyog?",
+       "options": [
+        "induction heating",
+        "cooling",
+        "lighting"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "0.2 m^2 ke loop me B 0.5 T se 0.1 T 0.1 s me badalta hai - EMF nikaalo.",
+       "a": "e = (0.2 x 0.4)/0.1 = 0.8 V."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Flux ka matlab likho.",
+       "a": "Kshetra rekhaon ki sankhya jo kshetrafal se guzarti hai."
+      },
+      {
+       "q": "AC aur DC generator me farak.",
+       "a": "AC me EMF disha badalti hai; DC me nahi (commutator)."
+      },
+      {
+       "q": "Lamination kyun?",
+       "a": "Eddy current kam karne ke liye."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Faraday niyam - e = -d flux/dt; Motional EMF - B v L; Self EMF - e = -L dI/dt; Inductor urja - (1/2) L I^2",
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Flux - phi = B A cos theta; Faraday ka niyam - e = -N d phi/dt; Motional emf - e = B l v; Swa-prerank - e = -L dI/dt, U = 1/2 L I^2",
        "parts": [
         {
          "label": "(a)",
-         "q": "Table ke anusaar Faraday niyam ka sutra kya hai?",
-         "a": "e = -d flux/dt"
+         "q": "Table ke anusaar Flux ka sutra kya hai?",
+         "a": "phi = B A cos theta"
         },
         {
          "label": "(b)",
-         "q": "Table ke anusaar Motional EMF ka sutra kya hai?",
-         "a": "B v L"
+         "q": "Table ke anusaar Faraday ka niyam ka sutra kya hai?",
+         "a": "e = -N d phi/dt"
         },
         {
          "label": "(c)",
+         "q": "Table me Swa-prerank ke baad kaun sa rashi aata hai?",
+         "a": "Anya-prerank"
+        },
+        {
+         "label": "(d)",
          "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
          "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
         }
@@ -181,6 +368,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Metal detector kaise kaam karta hai - 4 line likho.",
+       "a": "Eddy current se."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "0.2 m^2 ke loop me B 0.5 T se 0.1 T 0.1 s me badalta hai - EMF nikaalo.",
+       "a": "e = (0.2 x 0.4)/0.1 = 0.8 V."
+      },
+      {
+       "q": "Motional EMF ka sutra se samjhao ki generator kaise kaam karta hai.",
+       "a": "Coil ghoomti hai, flux badalta hai, EMF paida hoti hai."
+      },
+      {
+       "q": "Self aur mutual induction me 4 farak likho.",
+       "a": "Ek coil vs do coil, L vs M."
+      }
+     ]
     }
    ]
   },
@@ -190,5 +405,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Faraday ka niyam aur motional EMF - numerical me pakka sawaal."
   }
- ]
+ ],
+ "deepened": true
 }

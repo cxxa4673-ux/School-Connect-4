@@ -194,7 +194,59 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Assertion-Reason",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Amoeba kis se badhta hai?",
+       "options": [
+        "binary fission",
+        "budding",
+        "spore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fertilisation manav me kahan?",
+       "options": [
+        "fallopian tube",
+        "uterus",
+        "ovary"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yeast me prajanan ka tarika?",
+       "options": [
+        "budding",
+        "fission",
+        "spore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Garbhashay kya hai?",
+       "options": [
+        "uterus",
+        "ovary",
+        "testis"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Condom kya karta hai?",
+       "options": [
+        "shukranu rokta hai",
+        "hormone deta hai",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Assertion-Reason",
      "marks": "1",
      "type": "ar",
      "items": [
@@ -242,7 +294,7 @@
      "instruction": "Dono kathan padho aur sahi vikalp chuno."
     },
     {
-     "name": "Section B. Bahut chhote uttar",
+     "name": "Section C. Bahut chhote uttar",
      "marks": "1",
      "items": [
       {
@@ -260,7 +312,25 @@
      ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
+     "name": "Section D. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Vegetative propagation ke 2 udaharan likho.",
+       "a": "Potato, sugarcane."
+      },
+      {
+       "q": "Zygote se kya banta hai?",
+       "a": "Embryo."
+      },
+      {
+       "q": "Reproductive health ke 2 niyam likho.",
+       "a": "Safai, sahi jaankari."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Laghu uttariya prashn",
      "marks": "3",
      "items": [
       {
@@ -278,7 +348,7 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
+     "name": "Section F. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -311,7 +381,7 @@
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
     },
     {
-     "name": "Section E. Prayog / practical adharit prashn",
+     "name": "Section G. Prayog / practical adharit prashn",
      "marks": "2-3",
      "items": [
       {
@@ -321,7 +391,7 @@
      ]
     },
     {
-     "name": "Section F. Kaushal (competency) adharit prashn",
+     "name": "Section H. Kaushal (competency) adharit prashn",
      "marks": "4",
      "items": [
       {
@@ -331,6 +401,24 @@
       {
        "q": "Bache ki janch me DNA test ka kya faayda hai?",
        "a": "DNA maa aur pita dono se aadha-aadha aata hai - isliye test se rishta confirm hota hai."
+      }
+     ]
+    },
+    {
+     "name": "Section I. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Asexual prajanan ke 5 tarike udaharan ke saath likho.",
+       "a": "Fission - Amoeba; Budding - Yeast; Fragmentation - Planaria; Spore - Rhizopus; Vegetative - Potato."
+      },
+      {
+       "q": "Manav stree janan tantra ke 4 ang likho aur kaam batao.",
+       "a": "Ovary - egg; fallopian tube - fertilisation; uterus - baby badhta hai; vagina - janm ka marg."
+      },
+      {
+       "q": "Contraception kyun zaroori hai - 4 point likho.",
+       "a": "Jansankhya niyantran, maa ki sehat, bimari se bachav, sikhsha-padhai ka samay."
       }
      ]
     }

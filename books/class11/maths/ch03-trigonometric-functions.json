@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: trigonometric functions",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: trigonometric functions",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "180° kitne radian?",
+    "Sin^2 + cos^2 ka maan?",
+    "Sin 2A ka sutra likho."
    ]
   },
   {
@@ -158,7 +161,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "180° = ?",
+       "options": [
+        "pi radian",
+        "2 pi",
+        "pi/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "sin^2 + cos^2?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "sin 2A = ?",
+       "options": [
+        "2 sin A cos A",
+        "sin A + cos A",
+        "cos^2 A"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "tan theta ka period?",
+       "options": [
+        "pi",
+        "2 pi",
+        "pi/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "cos ka graaf kaisa?",
+       "options": [
+        "even",
+        "odd",
+        "na even na odd"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Agar sin theta = 3/5 ho to cos theta aur tan theta nikaalo (pratham chaturth me).",
+       "a": "cos = 4/5, tan = 3/4."
+      },
+      {
+       "q": "sin 75° ka maan nikaalo.",
+       "a": "sin(45 + 30) = (sqrt6 + sqrt2)/4 lagbhag 0.966."
+      },
+      {
+       "q": "Ek 30 m unchai ke mubarak (tower) ka shikhar 60° par dikhta hai kitni door se? ",
+       "a": "tan 60 = 30/d -> d = 30/sqrt3 = 10 sqrt3 lagbhag 17.3 m."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Radian aur degree ka sambandh likho.",
+       "a": "180° = pi radian."
+      },
+      {
+       "q": "1 + tan^2 theta = ?",
+       "a": "sec^2 theta."
+      },
+      {
+       "q": "sin 90° aur cos 0° ka maan?",
+       "a": "Dono 1."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -184,6 +276,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Sin aur cos ka graaf ek saath banao.",
+       "a": "Apne shabdon me likho: Kona (angle) radian aur degree me; 180° = pi radian. Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Agar sin theta = 3/5 ho to cos theta aur tan theta nikaalo (pratham chaturth me).",
+       "a": "cos = 4/5, tan = 3/4."
+      },
+      {
+       "q": "sin 75° ka maan nikaalo.",
+       "a": "sin(45 + 30) = (sqrt6 + sqrt2)/4 lagbhag 0.966."
+      },
+      {
+       "q": "Ek 30 m unchai ke mubarak (tower) ka shikhar 60° par dikhta hai kitni door se? ",
+       "a": "tan 60 = 30/d -> d = 30/sqrt3 = 10 sqrt3 lagbhag 17.3 m."
+      }
+     ]
     }
    ]
   },

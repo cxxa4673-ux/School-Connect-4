@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: aldehydes, ketones and carboxylic acids",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: aldehydes, ketones and carboxylic acids",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Aldehyde aur ketone me farak?",
+    "Aldol condensation kya hai?",
+    "Vinegar kya hai?"
    ]
   },
   {
@@ -158,7 +161,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tollens test kis liye?",
+       "options": [
+        "aldehyde",
+        "ketone",
+        "ether"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Acetone ka formula?",
+       "options": [
+        "CH3COCH3",
+        "CH3CHO",
+        "CH3COOH"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vinegar me kaun sa aml?",
+       "options": [
+        "acetic acid",
+        "citric",
+        "HCl"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aldol condensation me?",
+       "options": [
+        "alpha-H",
+        "beta-H",
+        "koi H nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Formaldehyde ka upyog?",
+       "options": [
+        "preservative",
+        "fuel",
+        "dye"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ester ki khushbu ka udaharan.",
+       "a": "Banana, pineapple (fruit ester)."
+      },
+      {
+       "q": "Fehling solution ka rang?",
+       "a": "Neela; aldehyde se laal."
+      },
+      {
+       "q": "Carboxylic acid acidic kyun?",
+       "a": "Resonance-stabilised carboxylate ion."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -184,6 +257,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ghar me vinegar aur imli ka kaam likho - 4 line.",
+       "a": "Acid ka swad aur preservation."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Tollens aur Fehling test me farak likho (5 line).",
+       "a": "Reagent, sensitivity, product."
+      },
+      {
+       "q": "Aldol condensation ka samikaran likho.",
+       "a": "2 CH3CHO -> CH3CH(OH)CH2CHO."
+      },
+      {
+       "q": "Carboxylic acid ke 3 upyog likho.",
+       "a": "Vinegar, ester, dawa."
+      }
+     ]
     }
    ]
   },

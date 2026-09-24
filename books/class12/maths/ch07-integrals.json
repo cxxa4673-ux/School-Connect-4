@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: integrals",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: integrals",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Integration by parts ka sutra?",
+    "ILATE kya hai?",
+    "Nishchit sammelan ka matlab?"
    ]
   },
   {
@@ -154,7 +157,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "x^n ka sammelan?",
+       "options": [
+        "x^(n+1)/(n+1)",
+        "nx^(n-1)",
+        "x^n/n"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1/x ka sammelan?",
+       "options": [
+        "ln|x|",
+        "x",
+        "1/x^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "By parts me?",
+       "options": [
+        "uv - int u' v",
+        "uv + int u'v",
+        "uv"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "e^x ka sammelan?",
+       "options": [
+        "e^x",
+        "xe^x",
+        "e^x/x"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nishchit sammelan kya deta hai?",
+       "options": [
+        "sankhya",
+        "falan",
+        "graph"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Integral (2x + 3) dx nikaalo.",
+       "a": "x^2 + 3x + C."
+      },
+      {
+       "q": "Integral x e^x dx nikaalo.",
+       "a": "e^x (x - 1) + C."
+      },
+      {
+       "q": "Integral 0 se pi/2 sin x dx nikaalo.",
+       "a": "1."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "ILATE ka matlab likho.",
+       "a": "Inverse, Log, Algebraic, Trig, Exponential - order."
+      },
+      {
+       "q": "Nishchit sammelan ka kshetrafal se sambandh.",
+       "a": "Curve ke neeche ka area."
+      },
+      {
+       "q": "+ C kyun likhte hain?",
+       "a": "Kyunki infinitely many antiderivatives hote hain."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -180,6 +272,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek curve ke neeche ka area graph par dikhao - 4 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Integral (2x + 3) dx nikaalo.",
+       "a": "x^2 + 3x + C."
+      },
+      {
+       "q": "Integral x e^x dx nikaalo.",
+       "a": "e^x (x - 1) + C."
+      },
+      {
+       "q": "Integral 0 se pi/2 sin x dx nikaalo.",
+       "a": "1."
+      }
+     ]
     }
    ]
   },

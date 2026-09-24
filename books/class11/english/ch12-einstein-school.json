@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: albert einstein at school",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: albert einstein at school",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Albert ko school kyun pasand nahi tha?",
+    "Adhyaapak ka vyavhaar kaisa tha?",
+    "Kahani ka mool bhav?"
    ]
   },
   {
@@ -142,7 +145,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Albert kis desh me tha?",
+       "options": [
+        "Germany",
+        "Italy",
+        "France"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Albert ko kya pasand tha?",
+       "options": [
+        "vigyan aur sochna",
+        "khel",
+        "sangeet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adhyaapak ne kya kaha?",
+       "options": [
+        "tum fail ho jaoge",
+        "tum aage badhoge",
+        "tum shant ho"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Albert ne kya kiya?",
+       "options": [
+        "school chhoda",
+        "padhai badhai",
+        "sab yaad kiya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aage Albert kya bane?",
+       "options": [
+        "vaigyanik",
+        "adhyaapak",
+        "daktar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Albert ki soch kaisi thi?",
+       "a": "Sawaal poochhna aur samajhna."
+      },
+      {
+       "q": "School ka tareeka kaisa tha?",
+       "a": "Ratne (rote learning) par zor."
+      },
+      {
+       "q": "Albert ne Italy kyun jaana chaha?",
+       "a": "Bhai ke paas aur azaad mahaul."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -168,6 +241,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Kya tumhe ratne se ya samajhne se padhai achhi lagti hai - 5 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"Har bachche ka tarika alag hota hai\" - 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Einstein ke jeevan se 4 seekh likho.",
+       "a": "Curiosity, sabra, sawaal, himmat."
+      }
+     ]
     }
    ]
   },

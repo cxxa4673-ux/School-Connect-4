@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: courage, appearance, beauty, humour",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: courage, appearance, beauty, humour",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Custard kaisa tha?",
+    "Chor aane par kya hua?",
+    "Anne Gregory ki kavita ka sandesh kya hai?"
    ]
   },
   {
@@ -139,7 +142,106 @@
   {
    "type": "exercise",
    "title": "Abhyas - board pattern",
-   "sections": []
+   "sections": [
+    {
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Custard kaun tha?",
+       "options": [
+        "dragon",
+        "billi",
+        "chor"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Custard kaisa tha?",
+       "options": [
+        "darpok",
+        "bahadur",
+        "chhota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ka lekhak?",
+       "options": [
+        "Ogden Nash",
+        "Yeats",
+        "Frost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"For Anne Gregory\" me charcha kis par?",
+       "options": [
+        "baalon ke rang",
+        "paisa",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sandesh?",
+       "options": [
+        "andar ki sundarta",
+        "bahari rang",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Chor kaise aaya?",
+       "a": "Pirate bankar, talwar ke saath."
+      },
+      {
+       "q": "Custard ne kya kiya?",
+       "a": "Ghar (pirate) par hamla kiya aur use khaya."
+      },
+      {
+       "q": "Anne ka mansha?",
+       "a": "Woh chahti thi ki usse baalon ke rang ke liye na dekha jaaye."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne kisi dost ki chhupi hui khoobi likho - 4 line.",
+       "a": "Apne shabdon me likho: \"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha. Custard bada darpok (coward) tha - sab usse mazaak karte the."
+      },
+      {
+       "q": "Hasya kavita padhne ka kya maza hai - 3 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"Dikhne me chhota/bada koi mayne nahi - andar ki baat mayne rakhti hai\" - 100 shabdon me likho.",
+       "a": "Apne shabdon me likho: \"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha. Custard bada darpok (coward) tha - sab usse mazaak karte the."
+      },
+      {
+       "q": "Dono kavitaon ki tulna karo - 6 line.",
+       "a": "Dikhawa vs sacchai; humar aur sandesh."
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "box",

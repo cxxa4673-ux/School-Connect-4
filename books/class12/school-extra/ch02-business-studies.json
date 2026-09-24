@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: business studies",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: business studies",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Management ke 5 kaam likho.",
+    "Fayol aur Taylor me farak?",
+    "Consumer protection kyun?"
    ]
   },
   {
@@ -150,7 +153,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Management ka pehla kaam?",
+       "options": [
+        "planning",
+        "controlling",
+        "staffing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fayol ke siddhant kitne?",
+       "options": [
+        "14",
+        "10",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Marketing ka 4P?",
+       "options": [
+        "product, price, place, promotion",
+        "people, plan",
+        "profit"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Consumer protection kis liye?",
+       "options": [
+        "grahak ke adhikar",
+        "vyapar ko nuksaan",
+        "tax"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prerana ka matlab?",
+       "options": [
+        "motivation",
+        "punishment",
+        "salary"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek marketing mix ka hissa likho.",
+       "a": "Price / product / place / promotion."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Management ko kala kyun kehte hain?",
+       "a": "Vyaktigat kaushal chahiye."
+      },
+      {
+       "q": "Delegation kya hai?",
+       "a": "Kaam aur adhikar dena."
+      },
+      {
+       "q": "Ek marketing mix ka hissa likho.",
+       "a": "Price / product / place / promotion."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +260,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek chhota vyapar ka management plan banao (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Management ke 5 kaam likh kar samjhao.",
+       "a": "Apne shabdon me likho: Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan. Management ke kaam: planning, organising, staffing, directing, controlling."
+      },
+      {
+       "q": "Taylor ke 4 siddhant likho.",
+       "a": "Science, harmony, cooperation, development."
+      },
+      {
+       "q": "Consumer ke 4 adhikar likho.",
+       "a": "Suraksha, jaankari, chunav, sunwai."
+      }
+     ]
     }
    ]
   },

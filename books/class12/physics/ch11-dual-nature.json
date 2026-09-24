@@ -20,58 +20,141 @@
    "title": "Bharat ke board paper ki drishti se",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: dual nature of radiation and matter",
+    "Zaroori: 1. Prakash ka kanika svaroop aur prakash-vidyut prabhav, 2. Kanika (particle) ka tarang svaroop, Photocell aur uske upyog, Mukhya bindu - ek nazar me, dual nature of radiation and matter",
     "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
-   "type": "p",
-   "text": "Prakash-vidyut prabhav (photoelectric effect) - dhaatu par roshni se electron nikalna."
+   "type": "h2",
+   "text": "1. Prakash ka kanika svaroop aur prakash-vidyut prabhav",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Dehli (threshold) aavritti aur nirvachan (work function) - kam aavritti par kuch nahi hota."
+   "text": "Prakash kabhi tarang ki tarah vyavhar karta hai (vyatikan, vivartan) aur kabhi kanika (photon) ki tarah - isi ko prakash ka dvait prakriti kehte hain. Photon ki urja E = h nu = hc/lambda hoti hai, jahan h = 6.63 x 10^-34 J s Planck ka sthirank hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Einstein ka samikaran: h nu = phi + KE(max)."
+   "text": "Dhatu ki satah par roshni padne se electron nikalna prakash-vidyut prabhav (photoelectric effect) kehlata hai. Iske teen niyam yaad rakho: (i) dhara teevrata ke samanupati hoti hai, (ii) nikalne wale electron ki urja keval baarambarta (rang) par nirbhar karti hai, teevrata par nahi, (iii) har dhatu ke liye ek nirdisht dehli baarambarta hoti hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Prakash ka kand (photon) - urja E = h nu = hc/lambda."
+   "text": "Einstein ne ise samjhaya: ek photon, ek electron - h nu = phi0 + K_max, jahan phi0 karyafalan (work function) hai. Isi kaaran surkhab (red) roshni se kam karyafalan wali dhatu me electron nikal jaate hain, par hari roshni se zyada karyafalan wali me nahi nikalte - chahe roshni kitni tez ho.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kanika (particle) ka tarang svaroop",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "De Broglie ne ulta sawaal poochha: agar tarang kanika ki tarah vyavhar kar sakti hai, to kanika bhi tarang ki tarah karti hogi. Uska sutra lambda = h/p = h/(mv) hai - ise de Broglie wavelength kehte hain. Chalne wali gend me bhi tarang hoti hai, par uska lambda bahut chhota hota hai (10^-34 ke aas-paas), isliye wo dikhta nahi.",
+   "deep": true
   },
   {
    "type": "qbox",
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: 1. Prakash ka kanika svaroop aur prakash-vidyut prabhav, 2. Kanika (particle) ka tarang svaroop, Photocell aur uske upyog, Mukhya bindu - ek nazar me, dual nature of radiation and matter",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
    "type": "p",
-   "text": "De Broglie tarang: lambda = h / p = h / mv."
+   "text": "Electron microscope isi kaaran bana: electron ka lambda X-ray se bhi chhota hota hai, isliye bahut badi aavardhan aur spashtata milti hai - yahi virus aur chhoti cheezon ki photo leti hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Photocell aur uske upyog",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Davisson-Germer pramey - electron ki tarang prakriti."
+   "text": "Dhara-napak photocell me ek photo-sensitiv satah (jaise caesium) hoti hai; roshni padne par dhara bahati hai. Iska upyog automatic door, TV remote, alarm, aur fire alarm me hota hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Prakash aur padarth dono ki dvi-prakriti (dual nature)."
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Ikai / note"
+   ],
+   "rows": [
+    [
+     "Photon ki urja",
+     "E = h nu = hc/lambda",
+     "Joule ya eV me"
+    ],
+    [
+     "Karyaphalan",
+     "phi0 = h nu0",
+     "Har dhatu ka apna"
+    ],
+    [
+     "Einstein ka samikaran",
+     "h nu = phi0 + K_max",
+     "Electron ki max gati urja"
+    ],
+    [
+     "Nirvartan vibhav",
+     "e V0 = K_max",
+     "Experiment me naapa jaata hai"
+    ],
+    [
+     "de Broglie tarang",
+     "lambda = h/mv",
+     "Electron microscope"
+    ]
+   ],
+   "widths": [
+    190,
+    190,
+    103
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: dual nature of radiation and matter",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Photoelectric effect kya hai?",
+    "De Broglie tarang likho.",
+    "Threshold aavritti kya hai?"
    ]
   },
   {
-   "type": "p",
-   "text": "Upyog: solar cell, photodiode, aur electron microscope."
+   "type": "box",
+   "kind": "solved",
+   "title": "Solved example",
+   "text": "Ek dhatu ka karyafalan 2.0 eV hai. 3.0 eV ke photon se nikalne wale electron ki max gati urja aur nirvartan vibhav nikalo.\nK_max = 3.0 - 2.0 = 1.0 eV = 1.6 x 10^-19 J. Nirvartan vibhav V0 = K_max/e = 1.0 V. Chaaha jaaye to chaal v = root(2K/m) = 5.9 x 10^5 m/s.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prakash-vidyut prabhav (photoelectric effect) - dhaatu par roshni se electron nikalna.",
+    "Dehli (threshold) aavritti aur nirvachan (work function) - kam aavritti par kuch nahi hota.",
+    "Einstein ka samikaran: h nu = phi + KE(max).",
+    "Prakash ka kand (photon) - urja E = h nu = hc/lambda.",
+    "De Broglie tarang: lambda = h / p = h / mv.",
+    "Davisson-Germer pramey - electron ki tarang prakriti.",
+    "Prakash aur padarth dono ki dvi-prakriti (dual nature).",
+    "Upyog: solar cell, photodiode, aur electron microscope."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -122,20 +205,24 @@
    "text": "Board se ek raat pehle sirf yahi table padho.",
    "lines": [
     [
-     "Photon urja",
-     "h nu"
+     "Photon ki urja",
+     "E = h nu = hc/lambda"
     ],
     [
-     "Photoelectric",
-     "h nu = phi + KE"
+     "Karyaphalan",
+     "phi0 = h nu0"
     ],
     [
-     "De Broglie",
+     "Einstein ka samikaran",
+     "h nu = phi0 + K_max"
+    ],
+    [
+     "Nirvartan vibhav",
+     "e V0 = K_max"
+    ],
+    [
+     "de Broglie tarang",
      "lambda = h/mv"
-    ],
-    [
-     "h ka maan",
-     "6.63 x 10^-34 J s"
     ]
    ]
   },
@@ -150,25 +237,119 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Photon ki urja?",
+       "options": [
+        "h nu",
+        "mv",
+        "qE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Photoelectric me kya nikalta hai?",
+       "options": [
+        "electron",
+        "proton",
+        "neutron"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "De Broglie lambda?",
+       "options": [
+        "h/mv",
+        "mv/h",
+        "h/m"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "h ka maan?",
+       "options": [
+        "6.63 x 10^-34",
+        "9 x 10^9",
+        "1.6 x 10^-19"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Threshold aavritti se kam par?",
+       "options": [
+        "kuch nahi",
+        "ke zyada",
+        "sab nikal"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Photon ki chaal kitni?",
+       "a": "c = 3 x 10^8 m/s."
+      },
+      {
+       "q": "Nirvachan 2 eV hai, aavritti 1.5 x 10^15 Hz - KE(max) nikaalo.",
+       "a": "nu0 = phi/h = 4.8 x 10^14 Hz; KE = h(nu - nu0) = lagbhag 4.3 eV."
+      },
+      {
+       "q": "De Broglie tarang ka udaharan: 100 g gend 10 m/s se - lambda nikaalo.",
+       "a": "lambda = 6.63e-34/1 = 6.63 x 10^-34 m (bahut chhoti)."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Work function kya hai?",
+       "a": "Electron nikalne ke liye chahiye nyuntam urja."
+      },
+      {
+       "q": "Photon ki chaal kitni?",
+       "a": "c = 3 x 10^8 m/s."
+      },
+      {
+       "q": "Dvi-prakriti kya hai?",
+       "a": "Prakash aur padarth ke tarang aur kan gun."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Photon urja - h nu; Photoelectric - h nu = phi + KE; De Broglie - lambda = h/mv; h ka maan - 6.63 x 10^-34 J s",
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Photon ki urja - E = h nu = hc/lambda; Karyaphalan - phi0 = h nu0; Einstein ka samikaran - h nu = phi0 + K_max; Nirvartan vibhav - e V0 = K_max",
        "parts": [
         {
          "label": "(a)",
-         "q": "Table ke anusaar Photon urja ka sutra kya hai?",
-         "a": "h nu"
+         "q": "Table ke anusaar Photon ki urja ka sutra kya hai?",
+         "a": "E = h nu = hc/lambda"
         },
         {
          "label": "(b)",
-         "q": "Table ke anusaar Photoelectric ka sutra kya hai?",
-         "a": "h nu = phi + KE"
+         "q": "Table ke anusaar Karyaphalan ka sutra kya hai?",
+         "a": "phi0 = h nu0"
         },
         {
          "label": "(c)",
+         "q": "Table me Nirvartan vibhav ke baad kaun sa rashi aata hai?",
+         "a": "de Broglie tarang"
+        },
+        {
+         "label": "(d)",
          "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
          "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
         }
@@ -176,6 +357,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Solar cell paryavaran ke liye achha kyun - 4 line.",
+       "a": "Saaf urja, koi pradushan nahi."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Nirvachan 2 eV hai, aavritti 1.5 x 10^15 Hz - KE(max) nikaalo.",
+       "a": "nu0 = phi/h = 4.8 x 10^14 Hz; KE = h(nu - nu0) = lagbhag 4.3 eV."
+      },
+      {
+       "q": "De Broglie tarang ka udaharan: 100 g gend 10 m/s se - lambda nikaalo.",
+       "a": "lambda = 6.63e-34/1 = 6.63 x 10^-34 m (bahut chhoti)."
+      },
+      {
+       "q": "Photoelectric effect ke 3 niyam likho.",
+       "a": "Nirvachan, tivrata se dhaara, taap se kuch nahi."
+      }
+     ]
     }
    ]
   },
@@ -185,5 +394,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: photoelectric samikaran aur De Broglie - numerical me pakke."
   }
- ]
+ ],
+ "deepened": true
 }

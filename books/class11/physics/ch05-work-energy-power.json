@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: work, energy and power",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: work, energy and power",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Zero kaam kab hota hai?",
+    "KE aur PE me farak likho.",
+    "Elastic aur inelastic takraav me farak?"
    ]
   },
   {
@@ -164,7 +167,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kaam ka sutra?",
+       "options": [
+        "F s cos theta",
+        "F s",
+        "F/t"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "KE ka sutra?",
+       "options": [
+        "1/2 m v^2",
+        "mgh",
+        "Fv"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 HP = ?",
+       "options": [
+        "746 W",
+        "1000 W",
+        "500 W"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Spring ki PE?",
+       "options": [
+        "1/2 k x^2",
+        "k x",
+        "1/2 m v^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Elastic takraav me sthir?",
+       "options": [
+        "KE aur momentum",
+        "sirf KE",
+        "sirf momentum"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "2 kg ki vastu 3 m uchi se girti hai - niche pahunchne par gati urja nikaalo (g = 10).",
+       "a": "KE = mgh = 2 x 10 x 3 = 60 J."
+      },
+      {
+       "q": "500 W ka heater 2 ghante chalta hai - kitni urja kharch hui (kWh)?",
+       "a": "0.5 kW x 2 h = 1 kWh."
+      },
+      {
+       "q": "Kaam-urja pramey se samjhao ki 10 m/s ki gati rukne me kitna kaam chahiye (m = 2 kg).",
+       "a": "W = 0 - 1/2 x 2 x 100 = -100 J."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Zero kaam ka udaharan do.",
+       "a": "Cheez ko utha kar chalna - bal upar, visthapan aage."
+      },
+      {
+       "q": "Work-energy theorem likho.",
+       "a": "W = KE(final) - KE(initial)."
+      },
+      {
+       "q": "kWh kis rashi ka unit?",
+       "a": "Urja ka."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -190,6 +282,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Bijli bachane ke 3 tarike likho - physics ke hisaab se.",
+       "a": "Shakti kam wale yantra, samay kam, LED."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "2 kg ki vastu 3 m uchi se girti hai - niche pahunchne par gati urja nikaalo (g = 10).",
+       "a": "KE = mgh = 2 x 10 x 3 = 60 J."
+      },
+      {
+       "q": "500 W ka heater 2 ghante chalta hai - kitni urja kharch hui (kWh)?",
+       "a": "0.5 kW x 2 h = 1 kWh."
+      },
+      {
+       "q": "Kaam-urja pramey se samjhao ki 10 m/s ki gati rukne me kitna kaam chahiye (m = 2 kg).",
+       "a": "W = 0 - 1/2 x 2 x 100 = -100 J."
+      }
+     ]
     }
    ]
   },

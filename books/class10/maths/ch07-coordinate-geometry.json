@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, nirdeshank, doori sutra, vibhajan sutra, kshetrafal",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Solved example, nirdeshank, doori sutra, vibhajan sutra, kshetrafal",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Doori sutra likho.",
+    "Madhya bindu ka sutra kya hai?",
+    "x-aksh par y ka maan kya hota hai?"
    ]
   },
   {
@@ -159,7 +162,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "(0,0) se (3,4) ki doori?",
+       "options": [
+        "5",
+        "7",
+        "1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(2,3) aur (4,3) ka madhya bindu?",
+       "options": [
+        "(3,3)",
+        "(2,3)",
+        "(4,3)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x-aksh par bindu ka roop?",
+       "options": [
+        "(x, 0)",
+        "(0, y)",
+        "(x, y)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Doori sutra me varg kaise?",
+       "options": [
+        "x aur y ke antar ka varg",
+        "x*y",
+        "x + y"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kshetrafal ka unit?",
+       "options": [
+        "varg ikai",
+        "ikai",
+        "ghanaik"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Bindu P(2, -3) aur Q(10, y) ki doori 10 hai. y nikaalo.",
+       "a": "64 + (y+3)^2 = 100 -> (y+3)^2 = 36 -> y = 3 ya -9."
+      },
+      {
+       "q": "A(2, 3), B(4, 1) ko 1:1 me milane wala bindu aur doori nikaalo.",
+       "a": "Madhya = (3, 2); AB = sqrt8 = 2sqrt2."
+      },
+      {
+       "q": "Ek chaurahe se school 3 km north, 4 km east par hai. Seedhi doori kitni?",
+       "a": "5 km."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "(1,1) aur (4,5) ki doori.",
+       "a": "5 units."
+      },
+      {
+       "q": "(-1, 2) aur (3, 6) ka madhya bindu.",
+       "a": "(1, 4)."
+      },
+      {
+       "q": "y-aksh par bindu ka roop kya hai?",
+       "a": "(0, y)."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -185,6 +277,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek virasat-sthal ke nakshe me mandir (1, 2), kuan (5, 6) aur bazaar (9, 10) hai. Kya tino ek hi rekha me hain?",
+       "a": "Haan - slopes saman (1) hain, isliye sath-rekhiya hain."
+      },
+      {
+       "q": "Ek chaurahe se school 3 km north, 4 km east par hai. Seedhi doori kitni?",
+       "a": "5 km."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Sidh karo ki A(1,7), B(4,2), C(-1,-1) se bana triangle samkon nahi hai.",
+       "a": "AB = sqrt34, BC = sqrt34, AC = sqrt68; AC^2 = AB^2 + BC^2 - samkon hai (waise hi))."
+      },
+      {
+       "q": "Bindu P(2, -3) aur Q(10, y) ki doori 10 hai. y nikaalo.",
+       "a": "64 + (y+3)^2 = 100 -> (y+3)^2 = 36 -> y = 3 ya -9."
+      },
+      {
+       "q": "A(2, 3), B(4, 1) ko 1:1 me milane wala bindu aur doori nikaalo.",
+       "a": "Madhya = (3, 2); AB = sqrt8 = 2sqrt2."
+      }
+     ]
     }
    ]
   },

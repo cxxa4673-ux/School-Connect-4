@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: biomolecules"
+    "Zaroori: biomolecules",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Biomolecules ke 4 prakar likho.",
+    "Enzyme kya hai?",
+    "DNA aur RNA me farak?",
     "Khaane me starch test karo (aatalu/iodine) - rang badla? 5 line."
    ]
   },
@@ -157,7 +160,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Protein ka monomer?",
+       "options": [
+        "amino acid",
+        "glucose",
+        "nucleotide"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Enzyme kya hai?",
+       "options": [
+        "biocatalyst",
+        "vitamin",
+        "hormone"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "DNA ka kaam?",
+       "options": [
+        "vansh ki soochna",
+        "urja",
+        "raksha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cellulose kis me?",
+       "options": [
+        "polysaccharide",
+        "disaccharide",
+        "monosaccharide"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Enzyme kaam kaise karta hai?",
+       "options": [
+        "kriya tez karta hai",
+        "kriya rokta",
+        "urja banata"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Chaaron biomolecules ka kaam 6 line me likho.",
+       "a": "Apne shabdon me likho: Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids. Carbohydrate: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose)."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Peptide bond kya hai?",
+       "a": "Do amino acid ke beech ka bandh."
+      },
+      {
+       "q": "Enzyme kis se prabhavit hota hai?",
+       "a": "Temperature aur pH se."
+      },
+      {
+       "q": "Metabolism ke 2 prakar likho.",
+       "a": "Catabolism aur anabolism."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -183,6 +267,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne khaane me carbohydrate, protein aur fat ke ek-ek source likho.",
+       "a": "Chawal/roti, dal/anda, ghee/tel."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Chaaron biomolecules ka kaam 6 line me likho.",
+       "a": "Apne shabdon me likho: Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids. Carbohydrate: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose)."
+      },
+      {
+       "q": "Enzyme ki kriya par temperature ka asar samjhao.",
+       "a": "Kam taap - dheemi; zyada taap - denature."
+      }
+     ]
     }
    ]
   },

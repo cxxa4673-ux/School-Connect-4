@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: jal sanchay, multipurpose project, bhoomigat jal, sinchai"
+    "Zaroori: jal sanchay, multipurpose project, bhoomigat jal, sinchai",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Multipurpose project ke 3 fayde likho.",
+    "Dam ke 2 nuksaan likho.",
+    "Jal sanchay ke 2 tarike likho.",
     "Ek din me ghar me kitna paani kharch hota hai? Anuman lagao (balti gino) aur bachane ke 5 tarike likho."
    ]
   },
@@ -151,7 +154,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bhakra Nangal kis nadi par?",
+       "options": [
+        "Sutlej",
+        "Ganga",
+        "Yamuna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tanka kahan use hota hai?",
+       "options": [
+        "Rajasthan",
+        "Kerala",
+        "Punjab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ground water kis se ghatta hai?",
+       "options": [
+        "borewell",
+        "barish",
+        "nadi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jal sanchay ka fayda?",
+       "options": [
+        "paani bacha",
+        "paani ghatta",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Sinchai kyun zaroori hai?",
+       "a": "Fasal ke liye paani."
+      },
+      {
+       "q": "Ek purana jal sanchay tarika likho.",
+       "a": "Tanka, khadin, ya ohran."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +237,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Multipurpose project ke fayde aur nuksaan likho (5 line).",
+       "a": "Bijli-sinchai-flood control; visthapan, mitti ksharan."
+      },
+      {
+       "q": "Jal sanrakshan ke 5 tarike likho.",
+       "a": "Chhat jal, talab, drip sinchai, leak theek, reuse."
+      }
+     ]
     }
    ]
   },

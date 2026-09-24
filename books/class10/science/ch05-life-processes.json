@@ -198,7 +198,59 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Assertion-Reason",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Photosynthesis kis ang me?",
+       "options": [
+        "chloroplast",
+        "mitochondria",
+        "nucleus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anaerobic shwasan se muscles me kya banta hai?",
+       "options": [
+        "lactic acid",
+        "glucose",
+        "urea"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khoon ka pH lagbhag?",
+       "options": [
+        "7.4",
+        "5.5",
+        "9"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paani ka parivahan paudhe me?",
+       "options": [
+        "xylem",
+        "phloem",
+        "stomata"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Urine kis ang me banta hai?",
+       "options": [
+        "gurda",
+        "yakeet",
+        "hriday"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Assertion-Reason",
      "marks": "1",
      "type": "ar",
      "items": [
@@ -246,7 +298,7 @@
      "instruction": "Dono kathan padho aur sahi vikalp chuno."
     },
     {
-     "name": "Section B. Bahut chhote uttar",
+     "name": "Section C. Bahut chhote uttar",
      "marks": "1",
      "items": [
       {
@@ -264,7 +316,7 @@
      ]
     },
     {
-     "name": "Section C. Sankhyatmak prashn",
+     "name": "Section D. Sankhyatmak prashn",
      "marks": "2-3",
      "items": [
       {
@@ -275,7 +327,29 @@
      "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
     },
     {
-     "name": "Section D. Laghu uttariya prashn",
+     "name": "Section E. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Khaana pachne me HCl ka kaam likho.",
+       "a": "Amashaya me protein todne me madad aur keedu maarna."
+      },
+      {
+       "q": "Xylem aur phloem me farak likho.",
+       "a": "Xylem paani, phloem khana le jaata hai."
+      },
+      {
+       "q": "Hriday ke 4 chamber ke naam likho.",
+       "a": "Right atrium, right ventricle, left atrium, left ventricle."
+      },
+      {
+       "q": "Stomata ka kaam kya hai?",
+       "a": "Gas exchange aur transpiration."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Laghu uttariya prashn",
      "marks": "3",
      "items": [
       {
@@ -293,7 +367,7 @@
      ]
     },
     {
-     "name": "Section E. Case / source adharit prashn",
+     "name": "Section G. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -326,7 +400,7 @@
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
     },
     {
-     "name": "Section F. Prayog / practical adharit prashn",
+     "name": "Section H. Prayog / practical adharit prashn",
      "marks": "2-3",
      "items": [
       {
@@ -336,7 +410,7 @@
      ]
     },
     {
-     "name": "Section G. Kaushal (competency) adharit prashn",
+     "name": "Section I. Kaushal (competency) adharit prashn",
      "marks": "4",
      "items": [
       {
@@ -346,6 +420,24 @@
       {
        "q": "Paani kam peene se vrikk par kya asar padta hai?",
        "a": "Mootra gadha (concentrated) hota hai, patthari ka khatra badhta hai, utsarjan theek se nahi hota."
+      }
+     ]
+    },
+    {
+     "name": "Section J. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Manav pachan tantra ke 5 ang likho aur har ek ka kaam batao.",
+       "a": "Munh - amylase; amashaya - HCl/pepsin; chhoti aant - avshoshan; badi aant - jal; gudda - metabolic."
+      },
+      {
+       "q": "Shwasan ke 3 tarah aur unke parinam likho (energy ke saath).",
+       "a": "Aerobic - CO2+H2O+zyada energy; anaerobic - lactic acid/ethanol+kam energy."
+      },
+      {
+       "q": "Khoon ke 3 kaam likho aur uske 3 components likho.",
+       "a": "Kaam: O2, khana, kachra le jaana. Components: plasma, RBC, WBC, platelets."
       }
      ]
     }

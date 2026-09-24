@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: resource, navikarniya, mitti ke prakar, sanrakshan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: resource, navikarniya, mitti ke prakar, sanrakshan",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Resource ke 3 prakar likho.",
+    "Mitti ka ksharan kaise hota hai?",
+    "Mitti sanrakshan ke 2 tarike likho."
    ]
   },
   {
@@ -159,7 +162,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kaali mitti kis ke liye?",
+       "options": [
+        "kapas",
+        "chai",
+        "gehoon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Laterite mitti me?",
+       "options": [
+        "chai",
+        "kapas",
+        "gadir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Contour jutai kis liye?",
+       "options": [
+        "mitti bachav",
+        "paani",
+        "beej"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Forest cover ka lakshya?",
+       "options": [
+        "33%",
+        "50%",
+        "20%"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Renewable resource ka udaharan.",
+       "a": "Suraj ki roshni, hawa, paani."
+      },
+      {
+       "q": "Manav sansadhan kya hai?",
+       "a": "Logon ka shram aur kaushal."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -185,6 +245,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Mitti sanrakshan ke 5 tarike likho.",
+       "a": "Contour jutai, teras, vriksharopan, check dam, strip farming."
+      },
+      {
+       "q": "Resource ka sadupyog kyun zaroori hai - 5 line.",
+       "a": "Aane wali peedhi ke liye bacha rakhna."
+      }
+     ]
     }
    ]
   },

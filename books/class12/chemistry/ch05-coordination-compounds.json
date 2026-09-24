@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: coordination compounds"
+    "Zaroori: coordination compounds",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ligand kya hai?",
+    "CFT kya samjhata hai?",
+    "Chelate ka udaharan?",
     "Ghar/khana me 3 dhatu dhoondho - kaunse complex banate hain? 5 line."
    ]
   },
@@ -159,7 +162,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "EDTA kitne dentate?",
+       "options": [
+        "6",
+        "2",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "[Cu(NH3)4]SO4 ka naam?",
+       "options": [
+        "tetraamminecopper(II) sulphate",
+        "copper ammine",
+        "ammine sulphate"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cis-platin ka upyog?",
+       "options": [
+        "cancer dawa",
+        "khaad",
+        "rang"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Haemoglobin me kaun sa metal?",
+       "options": [
+        "Fe",
+        "Cu",
+        "Mg"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bidentate ligand ka udaharan?",
+       "options": [
+        "en",
+        "NH3",
+        "Cl"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Sanyojan sankhya kya hai?",
+       "a": "Kendra ke aas ligand ki sankhya."
+      },
+      {
+       "q": "Chlorophyll me kaun sa metal?",
+       "a": "Magnesium (Mg)."
+      },
+      {
+       "q": "CFT ka matlab likho.",
+       "a": "Crystal field theory - d-orbital ka vibhajan."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -185,6 +258,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Vitamin B12 me kaun sa metal - dhoondho aur likho (3 line).",
+       "a": "Cobalt (Co)."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "[Fe(CN)6]^4- ka IUPAC naam likho.",
+       "a": "Hexacyanoferrate(II)."
+      },
+      {
+       "q": "Cis-trans isomerism ka udaharan do.",
+       "a": "[Pt(NH3)2Cl2] cis aur trans."
+      },
+      {
+       "q": "Coordination compound ke 3 upyog likho.",
+       "a": "Dawa, hard water test, metal extraction."
+      }
+     ]
     }
    ]
   },

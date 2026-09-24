@@ -15,6 +15,12 @@
    "text": "Is Jal Pralay Mein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-fish-water.jpg",
+   "caption": "Talab me machhli, kachhua aur mendhak.",
+   "frac": 0.74
+  },
+  {
    "type": "qbox",
    "kind": "board",
    "title": "Bharat ke board paper ki drishti se",
@@ -23,12 +29,6 @@
     "Zaroori: samaj, sahitya, kisan, sangharsh",
     "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-fish-water.jpg",
-   "caption": "Talab me machhli, kachhua aur mendhak.",
-   "frac": 0.74
   },
   {
    "type": "p",
@@ -47,7 +47,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: samaj, sahitya, kisan, sangharsh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -63,8 +65,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: samaj, sahitya, kisan, sangharsh",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Lekhak ka vishay kya hai?",
+    "Sahitya aur samaj ka rishta?",
+    "Renu ki bhasha kaisi hai?"
    ]
   },
   {
@@ -139,7 +142,46 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Nadi, baadh (flood) aur kisan ka jeevan",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav. Nadi, baadh (flood) aur kisan ka jeevan."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav. Nadi, baadh (flood) aur kisan ka jeevan."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -165,6 +207,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav. Nadi, baadh (flood) aur kisan ka jeevan."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
    ]
   },

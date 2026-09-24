@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: rashtravad, Civil Code, unification, Balkans",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: rashtravad, Civil Code, unification, Balkans",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Civil Code ke 3 niyam likho.",
+    "Bismarck ki neeti kya thi?",
+    "Rashtravad ke 3 prateek likho."
    ]
   },
   {
@@ -151,7 +154,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Napoleon ka code kab aaya?",
+       "options": [
+        "1804",
+        "1789",
+        "1848"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Italy ke neta?",
+       "options": [
+        "Mazzini",
+        "Bismarck",
+        "Napoleon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pehla vishwa yuddh kab?",
+       "options": [
+        "1914",
+        "1871",
+        "1848"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bismarck kis desh ke?",
+       "options": [
+        "Germany",
+        "Italy",
+        "France"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Civil Code ke 2 fayde likho.",
+       "a": "Kanoon ke samne samanata, sampatti ka adhikar."
+      },
+      {
+       "q": "Rashtragaan ka mahatva kya hai?",
+       "a": "Ek rashtra ki bhavna jagaata hai."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +237,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Italy ke ekikaran ki kahani 6 line me likho.",
+       "a": "Mazzini ki soch, Cavour ki rajneeti, Garibaldi ka sainya."
+      },
+      {
+       "q": "Rashtravad labh aur hani - 4-4 point likho.",
+       "a": "Labh: ekta, swabhiman; hani: yuddh, vivaad, chauvinism."
+      }
+     ]
     }
    ]
   },

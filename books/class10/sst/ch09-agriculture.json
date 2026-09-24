@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: kharif, rabi, Hari kraanti, MSP",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: kharif, rabi, Hari kraanti, MSP",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Kharif aur rabi me farak likho.",
+    "Hari kraanti ka fayda kya tha?",
+    "Kisan ki 2 samasyaein likho."
    ]
   },
   {
@@ -151,7 +154,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Dhaan kis fasal me?",
+       "options": [
+        "kharif",
+        "rabi",
+        "zaid"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gehoon kis mausam me?",
+       "options": [
+        "sardi",
+        "garmi",
+        "monsoon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hari kraanti se kya badha?",
+       "options": [
+        "utpadan",
+        "kar",
+        "sheher"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "MSP kis liye?",
+       "options": [
+        "kisan ko daam",
+        "upbhokta",
+        "vyapari"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Jhum kheti kya hai?",
+       "a": "Jangal jala kar kheti (slash and burn)."
+      },
+      {
+       "q": "Drip sinchai ka fayda?",
+       "a": "Paani bachta hai."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +237,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Kheti ke 5 prakar likho (naam + ek line).",
+       "a": "Jhum, intensive, dry, plantation, mixed."
+      },
+      {
+       "q": "Kisan ki madad ke liye 5 sarkari kadam likho.",
+       "a": "MSP, bima, sinchai, sasta loan, mandi."
+      }
+     ]
     }
    ]
   },

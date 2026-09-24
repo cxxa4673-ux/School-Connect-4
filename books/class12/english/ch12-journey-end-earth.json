@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: journey to the end of the earth",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: journey to the end of the earth",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Antarctica kaisa mahadeep hai?",
+    "Gondwana kya hai?",
+    "Paryavaran ka sandesh kya hai?"
    ]
   },
   {
@@ -146,7 +149,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhika kaun?",
+       "options": [
+        "Tishani Doshi",
+        "Kamala Das",
+        "Rich"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Antarctica ka mahatva?",
+       "options": [
+        "paryavaran indicator",
+        "vyapar",
+        "yuddh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yatra kitne hafte?",
+       "options": [
+        "3",
+        "1",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Global warming se?",
+       "options": [
+        "barf pighalti",
+        "thand",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "paryavaran",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Antarctica ki 3 visheshata likho.",
+       "a": "Thanda, sukha, hawadar."
+      },
+      {
+       "q": "Gondwana ka kya matlab?",
+       "a": "Ek purana mahadeep."
+      },
+      {
+       "q": "Hum kya seekhein?",
+       "a": "Santulan aur sanrakshan."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +245,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Paryavaran ke liye apne 3 kadam likho (5 line).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Lekhika ki yatra ka varnan likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Global warming ke 3 prabhav likho.",
+       "a": "Ice melt, samudra level, jeev khatra."
+      }
+     ]
     }
    ]
   },

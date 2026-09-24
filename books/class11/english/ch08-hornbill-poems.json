@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: hornbill poems: a photograph, the laburnum top, the voice of the rain, childhood, father to son",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: hornbill poems: a photograph, the laburnum top, the voice of the rain, childhood, father to son",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "\"A Photograph\" ka mool bhav?",
+    "Laburnum ka ped kaisa hai?",
+    "Barish khud ko kya kehti hai?"
    ]
   },
   {
@@ -158,7 +161,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"A Photograph\" ke kavi?",
+       "options": [
+        "Shirley Toulson",
+        "Ted Hughes",
+        "Whitman"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"The Laburnum Top\" me kaun sa pakshi?",
+       "options": [
+        "goldfinch",
+        "crow",
+        "parrot"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Barish kis ki beti hai?",
+       "options": [
+        "dharti",
+        "aasman",
+        "sagar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Childhood\" ka vishay?",
+       "options": [
+        "bachpan ki khoj",
+        "khel",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Father to Son\" ka vishay?",
+       "options": [
+        "pita-putra ki doori",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"A Photograph\" me kavi kya yaad karti hain?",
+       "a": "Apni maa aur samudra-tat ki chhuttiyan."
+      },
+      {
+       "q": "Goldfinch ka aana kis baat ka pratik?",
+       "a": "Jeevan aur khushi ka."
+      },
+      {
+       "q": "Barish ka kaam kya hai?",
+       "a": "Dharti ko jeevan dena, aur punah aana."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -189,6 +262,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apni ek 4-line kavita likho (bachpan ya pita par).",
+       "a": "Apne shabdon me likho: \"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain. \"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Kisi ek kavita ka saar 100 shabdon me likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Kavitaon me pratik (symbol) ka mahatva likho.",
+       "a": "Chhote chinh me bade bhaav."
+      }
+     ]
     }
    ]
   },

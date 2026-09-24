@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: motion in a plane"
+    "Zaroori: motion in a plane",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Projectile me horizontal veg kyun sthir rehta hai?",
+    "45° par paris adhiktam kyun?",
+    "Kendraabhimukhi bal ka kaam kya hai?",
     "Ek gend ko alag konon par uchhaalo (30°, 45°, 60°) - kaun sabse door jaati hai? 5 line likho."
    ]
   },
@@ -159,7 +162,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paris ka sutra?",
+       "options": [
+        "u^2 sin 2theta/g",
+        "u^2/g",
+        "2u/g"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adhiktam paris ke liye kona?",
+       "options": [
+        "45°",
+        "30°",
+        "60°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Projectile me horizontal tvaran?",
+       "options": [
+        "0",
+        "g",
+        "u"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A x B kis liye?",
+       "options": [
+        "torque",
+        "kaam",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kendraabhimukhi tvaran?",
+       "options": [
+        "v^2/r",
+        "v/r",
+        "vr"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek ball 20 m/s se 30° par uchhaali gayi. Udaan samay, unchai aur paris nikaalo (g = 10).",
+       "a": "T = 2 s, H = 5 m, R = 20 sqrt(3) = 34.6 m."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Vector ke 2 components likho.",
+       "a": "Ax = A cos theta, Ay = A sin theta."
+      },
+      {
+       "q": "Dot product ka sutra?",
+       "a": "AB cos theta."
+      },
+      {
+       "q": "Vritt gati me bal kis taraf?",
+       "a": "Kendra ki taraf."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -185,6 +269,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Cricket me sixer maarna kaunsa kona hai - 2 line likho.",
+       "a": "Apne shabdon me likho: Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan. Vector jodne ka niyam: triangle aur parallelogram law."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek ball 20 m/s se 30° par uchhaali gayi. Udaan samay, unchai aur paris nikaalo (g = 10).",
+       "a": "T = 2 s, H = 5 m, R = 20 sqrt(3) = 34.6 m."
+      },
+      {
+       "q": "Kyun 45° par paris adhiktam hota hai - samjhao.",
+       "a": "sin 2theta max = 1 jab 2theta = 90°, isliye theta = 45°."
+      }
+     ]
     }
    ]
   },

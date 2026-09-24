@@ -49,7 +49,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: redox reactions",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -73,8 +75,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: redox reactions",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Oksidran aur redukshan me farak likho.",
+    "Oksidran sankhya nikaalne ka ek niyam likho.",
+    "Santarpan kya hai?"
    ]
   },
   {
@@ -162,7 +165,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Oksidran me electron?",
+       "options": [
+        "hatta hai",
+        "milta hai",
+        "same"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Oxygen ki oksidran sankhya (normally)?",
+       "options": [
+        "-2",
+        "+2",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "KMnO4 ka rang?",
+       "options": [
+        "purple",
+        "orange",
+        "green"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Redox me dono kriyaayein?",
+       "options": [
+        "saath chalte hain",
+        "alag",
+        "rukti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "H2O2 ka vyaavhaar?",
+       "options": [
+        "dono (oxidant + reductant)",
+        "sirf oxidant",
+        "sirf reductant"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "KMnO4 me Mn ki oksidran sankhya nikaalo.",
+       "a": "K +1, O -2 x 4 = -8; Mn +7."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Oxidation number ke 2 niyam likho.",
+       "a": "Free element 0; group 1 metals +1."
+      },
+      {
+       "q": "Loha ka un (rusting) ka samikaran likho.",
+       "a": "4Fe + 3O2 -> 2Fe2O3."
+      },
+      {
+       "q": "Redox ka ek rozana udaharan do.",
+       "a": "Shvashan (respiration)."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -188,6 +272,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Photo (photography) me redox ka kaam likho - 4 line.",
+       "a": "AgBr ka apchayan - silver kaale bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "KMnO4 me Mn ki oksidran sankhya nikaalo.",
+       "a": "K +1, O -2 x 4 = -8; Mn +7."
+      },
+      {
+       "q": "Redox samikaran ko aayanan-electron vidhi se santulit karo (Fe2+ aur MnO4-).",
+       "a": "5Fe2+ + MnO4- + 8H+ -> 5Fe3+ + Mn2+ + 4H2O."
+      },
+      {
+       "q": "Santarpan ka ek udaharan likho.",
+       "a": "2H2O2 -> 2H2O + O2."
+      }
+     ]
     }
    ]
   },

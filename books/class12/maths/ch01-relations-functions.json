@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: relations and functions"
+    "Zaroori: relations and functions",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Equivalence relation ki 3 shartein?",
+    "One-one aur onto me farak?",
+    "(fog)^-1 ka sutra?",
     "Apne parivar ke naam ke aadhar par ek sambandh banao - reflexive hai? 5 line."
    ]
   },
@@ -147,7 +150,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Equivalence relation me kitne gun?",
+       "options": [
+        "3",
+        "2",
+        "1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "f^-1 ke liye f kaisa ho?",
+       "options": [
+        "one-one onto",
+        "one-one",
+        "onto"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(fog)(x) = ?",
+       "options": [
+        "f(g(x))",
+        "g(f(x))",
+        "f(x)g(x)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Binary operation ka gun?",
+       "options": [
+        "associative",
+        "linear",
+        "binary"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Range ka matlab?",
+       "options": [
+        "output values",
+        "inputs",
+        "subset"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "f(x) = 2x + 3 ka inverse nikaalo.",
+       "a": "f^-1(x) = (x - 3)/2."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Reflexive ka matlab likho.",
+       "a": "Har element khud se juda ho."
+      },
+      {
+       "q": "Aik-aik falan kya hai?",
+       "a": "One-one aur onto dono."
+      },
+      {
+       "q": "Domain aur range me farak.",
+       "a": "Input aur output ke samuchay."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -173,6 +257,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Roll number ke aadhar par ek sambandh banao - kya equivalence hai? 4 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "R = {(1,1),(2,2),(1,2),(2,1)} - kaunse gun hain?",
+       "a": "Reflexive, symmetric, transitive (equivalence)."
+      },
+      {
+       "q": "f(x) = 2x + 3 ka inverse nikaalo.",
+       "a": "f^-1(x) = (x - 3)/2."
+      },
+      {
+       "q": "Sanyojan ka udaharan do aur samjhao.",
+       "a": "fog aur gof dono."
+      }
+     ]
     }
    ]
   },

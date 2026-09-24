@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: geography (bhugol)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: geography (bhugol)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Push aur pull factor kya hain?",
+    "Prathmik aur dvitiyak gatividhi me farak?",
+    "Human development kya hai?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Primary activity?",
+       "options": [
+        "kheti",
+        "factory",
+        "bank"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Push factor ka udaharan?",
+       "options": [
+        "gareebi",
+        "naukri",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Human development me?",
+       "options": [
+        "shiksha, swasthya, aay",
+        "sirf aay",
+        "sirf kheti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tertiary activity?",
+       "options": [
+        "seva",
+        "kheti",
+        "khanan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me bhashayein?",
+       "options": [
+        "anek",
+        "ek",
+        "do"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Population density ka matlab likho.",
+       "a": "Prati varg km me log."
+      },
+      {
+       "q": "Migration ke 2 prakar.",
+       "a": "Antarrashtriya aur antarraajya."
+      },
+      {
+       "q": "Trade ka matlab likho.",
+       "a": "Vastuon ka kharid-bikri deshon ke beech."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne shahar ka ek naksha banao - 5 jagah likho.",
+       "a": "Apne shabdon me likho: Manav bhugol (human geography) - manav aur paryavaran ka sambandh. Jansankhya (population) - ghanatva, vitaran aur vriddhi."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Push aur pull kaarako ke 4 udaharan likho.",
+       "a": "Apne shabdon me likho: Manav bhugol (human geography) - manav aur paryavaran ka sambandh. Jansankhya (population) - ghanatva, vitaran aur vriddhi."
+      },
+      {
+       "q": "Aarthik gatividhiyon ke 3 kshetra likho.",
+       "a": "Primary, secondary, tertiary."
+      },
+      {
+       "q": "Bharat ke shaharikaran ke 3 prabhav likho.",
+       "a": "Bheed, pollution, rojgar."
+      }
+     ]
     }
    ]
   },

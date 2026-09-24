@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, vakr kshetrafal, aayatan, belan, shanku",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Solved example, vakr kshetrafal, aayatan, belan, shanku",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Belan ka vakr kshetrafal kya hai?",
+    "Goom ka aayatan sutra likho.",
+    "Shanku ki tirchhi unchai kaise nikaalte hain?"
    ]
   },
   {
@@ -166,7 +169,100 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ghan ka aayatan?",
+       "options": [
+        "a^3",
+        "6a^2",
+        "3a"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Goom ka kshetrafal?",
+       "options": [
+        "4pir^2",
+        "2pir",
+        "pir^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shanku ka aayatan?",
+       "options": [
+        "(1/3)pir^2h",
+        "pir^2h",
+        "(4/3)pir^3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Belan ka vakr kshetrafal?",
+       "options": [
+        "2pirh",
+        "pir^2",
+        "2pir(r+h)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hemisphere ka aayatan?",
+       "options": [
+        "(2/3)pir^3",
+        "(4/3)pir^3",
+        "pir^3"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Cube ka aayatan (a = 5 cm)?",
+       "a": "125 cm^3."
+      },
+      {
+       "q": "r = 7 cm, h = 10 cm ke belan ka aayatan?",
+       "a": "1540 cm^3."
+      },
+      {
+       "q": "l nikaalo jab r = 3, h = 4.",
+       "a": "l = 5."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Cube ka aayatan (a = 5 cm)?",
+       "a": "125 cm^3."
+      },
+      {
+       "q": "r = 7 cm, h = 10 cm ke belan ka aayatan?",
+       "a": "1540 cm^3."
+      },
+      {
+       "q": "Goom ka kshetrafal (r = 7)?",
+       "a": "4 x 22/7 x 49 = 616 cm^2."
+      },
+      {
+       "q": "l nikaalo jab r = 3, h = 4.",
+       "a": "l = 5."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -192,6 +288,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek 5 cm trijya ka gola (sphere) pighla kar 1 cm trijya ki goliyaan banaayi gayi. Kitni goliyaan banengi?",
+       "a": "Anupat = (5/1)^3 = 125 goliyaan."
+      },
+      {
+       "q": "Ek tanki belan aakar ki hai - r = 1.4 m, h = 5 m. Kitne litre paani?",
+       "a": "V = 30.8 m^3 = 30800 litre."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "7 cm trijya ke belan me 10 cm paani hai. Ek 7 cm trijya ka goom (ball) daala jaata hai. Kitna paani badhega?",
+       "a": "Ball ka aayatan = (4/3)pir^3 = 1437 cm^3 (paani utna oopar aayega)."
+      },
+      {
+       "q": "Ek 3 cm trijya aur 4 cm unchai ka shanku - vakr kshetrafal aur aayatan nikaalo.",
+       "a": "l = 5; CSA = pirl lagbhag 47 cm^2; V = (1/3)pi(9)(4) lagbhag 37.7 cm^3."
+      },
+      {
+       "q": "21 cm vyas ke goom (sphere) ka aayatan nikaalo.",
+       "a": "r = 10.5; V = (4/3)(22/7)(10.5^3) lagbhag 4851 cm^3."
+      }
+     ]
     }
    ]
   },

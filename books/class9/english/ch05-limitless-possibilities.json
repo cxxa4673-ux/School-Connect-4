@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: dream, possibility, hard work, sportsmanship",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -57,8 +59,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: dream, possibility, hard work, sportsmanship",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Sapna ne kya banaya?",
+    "Usne kya seekha?",
+    "Poem ka saar kya hai?"
    ]
   },
   {
@@ -145,7 +148,55 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sapna ne kya banaya?",
+       "options": [
+        "chhota telescope",
+        "radio",
+        "computer"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sapna aage kya bani?",
+       "options": [
+        "scientist",
+        "teacher",
+        "kisan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Poem ka saar?",
+       "options": [
+        "saath jeetna",
+        "akela jeetna",
+        "medal"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"Limitless\" ka matlab likho.",
+       "a": "Jiski koi had nahi."
+      },
+      {
+       "q": "Kyun doosre khiladi ruk gaye?",
+       "a": "Gira hua saathi dekh kar madad karne."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -171,6 +222,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Apne sapne ke bare me 8 line likho aur 3 koshish likho.",
+       "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+      },
+      {
+       "q": "\"Saath jeetna\" par 5 line likho.",
+       "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+      }
+     ]
     }
    ]
   },

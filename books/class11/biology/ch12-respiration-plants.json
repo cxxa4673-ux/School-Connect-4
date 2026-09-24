@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: respiration in plants"
+    "Zaroori: respiration in plants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Shaans ka samikaran likho.",
+    "Glycolysis kahan hoti hai?",
+    "RQ kya hai?",
     "Cheeni paani me yeast mila kar 1 ghante rakho - bubbles aaye? 5 line."
    ]
   },
@@ -148,7 +151,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Shaans ka mukhya utpad?",
+       "options": [
+        "ATP",
+        "glucose",
+        "CO2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Glycolysis kahan?",
+       "options": [
+        "cytoplasm",
+        "mitochondria",
+        "chloroplast"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anaerobi shaans me muscle me?",
+       "options": [
+        "lactic acid",
+        "alcohol",
+        "CO2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Krebs chakra kahan?",
+       "options": [
+        "mitochondria",
+        "cytoplasm",
+        "nucleus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "RQ = ?",
+       "options": [
+        "CO2/O2",
+        "O2/CO2",
+        "ATP/ADP"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Aerobic aur anaerobic me farak likho.",
+       "a": "O2 ki maujoodgi aur utpad."
+      },
+      {
+       "q": "Fermentation ka ek upyog likho.",
+       "a": "Dahi, bread, sharaab banaana."
+      },
+      {
+       "q": "ETC ka kaam kya hai?",
+       "a": "NADH se ATP banana."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -174,6 +247,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Bhaagte samay manspeshi me jalan kyun hoti hai?",
+       "a": "Lactic acid ke karan."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Shaans ke 3 charan likho (sthal ke saath).",
+       "a": "Glycolysis, Krebs, ETC."
+      },
+      {
+       "q": "Din me podhe shaans karte hain - phir bhi oxygen kyun dete hain?",
+       "a": "Photosynthesis ki dar shaans se zyada hoti hai."
+      }
+     ]
     }
    ]
   },

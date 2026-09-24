@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: melody, harmony, music, companion",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -57,8 +59,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: melody, harmony, music, companion",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Do behno me kya farak tha?",
+    "Logon ne kya kaha?",
+    "Sangit ka kya mahatva hai?"
    ]
   },
   {
@@ -141,7 +144,55 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ek behna kya karti thi?",
+       "options": [
+        "gaana",
+        "bajaana",
+        "likhna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Logon ne kya kaha?",
+       "options": [
+        "do sur, ek dil",
+        "band karo",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sangit kaisa dost hai?",
+       "options": [
+        "kabhi chhodta nahi",
+        "bhaag jaata",
+        "chhup jaata"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"Harmony\" ka matlab likho.",
+       "a": "Surtal, milaap."
+      },
+      {
+       "q": "Sangit kya jodta hai?",
+       "a": "Logon ke dil."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -167,6 +218,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Sangit tumhare jeevan me kya karta hai - 6 line likho.",
+       "a": "Apne shabdon me likho: Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi. Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me."
+      },
+      {
+       "q": "Apni 6 line ki kavita \"Sangit\" likho.",
+       "a": "Apne shabdon me likho: Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi. Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me."
+      }
+     ]
     }
    ]
   },

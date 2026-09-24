@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Asahyog, satyagrah, swadeshi, Quit India",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Asahyog, satyagrah, swadeshi, Quit India",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Rowlatt Act kya tha?",
+    "Dandi yatra ka kya mahatva tha?",
+    "Quit India andolan ka naara kya tha?"
    ]
   },
   {
@@ -160,7 +163,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Jallianwala Bagh kis saal?",
+       "options": [
+        "1919",
+        "1930",
+        "1942"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dandi yatra kis liye?",
+       "options": [
+        "namak kanoon",
+        "jagir",
+        "kar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Quit India ka naara?",
+       "options": [
+        "Karo ya maro",
+        "Vande Mataram",
+        "Jai Hind"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Asahyog andolan kab shuru?",
+       "options": [
+        "1920",
+        "1935",
+        "1885"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Khadi ka mahatva likho.",
+       "a": "Swadeshi aur garib ko rozgaar."
+      },
+      {
+       "q": "Bhagat Singh ne kya kiya?",
+       "a": "Angrezi hukumat ke khilaaf sangharsh."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -186,6 +246,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Asahyog andolan ka pura varnan 6 line me likho.",
+       "a": "Boycott, charkha, prachar, logon ki bhaagidari."
+      },
+      {
+       "q": "1942 ke andolan ka mahatva likho.",
+       "a": "\"Karo ya maro\" ka sandesh aur azaadi ki tez chal."
+      }
+     ]
     }
    ]
   },

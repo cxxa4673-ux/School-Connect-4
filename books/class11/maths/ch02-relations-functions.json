@@ -50,7 +50,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: relations and functions"
+    "Zaroori: relations and functions",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -74,7 +75,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Function kya hai?",
+    "One-one aur onto me farak?",
+    "Inverse function kab milta hai?",
     "Apne parivar ke naam lo aur \"bhai-behen\" ka sambandh likho. Kya yeh sankraman hai? 5 line."
    ]
   },
@@ -155,7 +158,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "R = {(1,2),(2,3)} kis prakar?",
+       "options": [
+        "sankraman",
+        "svararthi",
+        "sammit"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "f(x) = x^2 ka praant (real)?",
+       "options": [
+        "sab real",
+        "sirf dhanatmak",
+        "sirf 0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(f o g)(x) = ?",
+       "options": [
+        "f(g(x))",
+        "g(f(x))",
+        "f(x) g(x)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ekek phalan me har y ke liye?",
+       "options": [
+        "max ek x",
+        "do x",
+        "koi x nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Identity phalan?",
+       "options": [
+        "f(x) = x",
+        "f(x) = 1",
+        "f(x) = 0"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "f(x) = 2x + 1 aur g(x) = x^2 ho to (f o g)(2) aur (g o f)(2) nikaalo.",
+       "a": "f(g(2)) = f(4) = 9; g(f(2)) = g(5) = 25."
+      },
+      {
+       "q": "Batao ki f(x) = 3x - 4 ekek aur onto hai (R se R me) - inverse bhi nikaalo.",
+       "a": "f^-1(y) = (y + 4)/3."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Domain aur range me farak likho.",
+       "a": "Domain = input, range = output."
+      },
+      {
+       "q": "A x B me kitne jode jab n(A) = 3, n(B) = 2?",
+       "a": "6 jode."
+      },
+      {
+       "q": "Tulyata sambandh ke liye kaunse 3 gun chahiye?",
+       "a": "Reflexive, symmetric, transitive."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -181,6 +269,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "f(x) = x^3 ka graaf banao.",
+       "a": "Apne shabdon me likho: Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b). Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "f(x) = 2x + 1 aur g(x) = x^2 ho to (f o g)(2) aur (g o f)(2) nikaalo.",
+       "a": "f(g(2)) = f(4) = 9; g(f(2)) = g(5) = 25."
+      },
+      {
+       "q": "Batao ki f(x) = 3x - 4 ekek aur onto hai (R se R me) - inverse bhi nikaalo.",
+       "a": "f^-1(y) = (y + 4)/3."
+      },
+      {
+       "q": "Ek sambandh ka udaharan do jo sammit ho par sankraman nahi.",
+       "a": "R = {(1,2),(2,1),(3,4)}."
+      }
+     ]
     }
    ]
   },

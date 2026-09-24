@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: going places",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: going places",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Sophie kaisi ladki thi?",
+    "Danny Casey kaun tha?",
+    "Kahani ka mool bhav?"
    ]
   },
   {
@@ -146,7 +149,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "A.R. Barton",
+        "Umberto Eco",
+        "Fischer"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sophie kis se milna chahti thi?",
+       "options": [
+        "Danny Casey",
+        "Geoff",
+        "Jansie"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Danny ka khel?",
+       "options": [
+        "football",
+        "hockey",
+        "tennis"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sophie ka jhoot?",
+       "options": [
+        "Danny se milna",
+        "school",
+        "kaam"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "sapna aur asliyat",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Sophie ka sapna kya tha?",
+       "a": "Danny Casey se milna."
+      },
+      {
+       "q": "Jansie kaisi thi?",
+       "a": "Vyavharik aur asliyat pasand."
+      },
+      {
+       "q": "Geoff ki visheshata?",
+       "a": "Shaant, kam bolne wala."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +245,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apna ek bada sapna likho - usse kaise paoge? 5 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Sophie ka charitran likho (100 shabd).",
+       "a": "Sapno me rehne wali, kalpna shil."
+      },
+      {
+       "q": "Sapne aur asliyat ka takraav samjhao.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
    ]
   },

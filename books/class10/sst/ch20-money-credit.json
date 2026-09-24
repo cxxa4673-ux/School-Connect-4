@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: money, credit, formal, informal",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: money, credit, formal, informal",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Barter ki samasya kya thi?",
+    "Formal aur informal karz me farak likho.",
+    "SHG kya hai?"
    ]
   },
   {
@@ -140,7 +143,79 @@
   {
    "type": "exercise",
    "title": "Abhyas - board pattern",
-   "sections": []
+   "sections": [
+    {
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paisa kis liye?",
+       "options": [
+        "khareedna",
+        "khelna",
+        "padhna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Formal karz kahan se?",
+       "options": [
+        "bank",
+        "mahajan",
+        "dost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "SHG ka matlab?",
+       "options": [
+        "self-help group",
+        "school",
+        "bank"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Informal karz me?",
+       "options": [
+        "zyada byaaj",
+        "kam byaaj",
+        "koi byaaj nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Barter kya hai?",
+       "a": "Vaastu ke badle vaastu."
+      },
+      {
+       "q": "UPI kya karta hai?",
+       "a": "Mobile se paisa bhejna."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Formal aur informal karz ke 4 farak likho.",
+       "a": "Byaaj, kanoon, suraksha, sharton."
+      },
+      {
+       "q": "Credit ki zaroorat aur khatra - 6 line.",
+       "a": "Beej-mashin ke liye zaroori, par karz jaal khatarnak."
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "box",

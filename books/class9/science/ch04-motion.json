@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, gati, chaal, veg, tvaran",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Solved example, gati, chaal, veg, tvaran",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Doori aur visthapan me farak likho.",
+    "Tvaran ka formula kya hai?",
+    "Samay-chaal graaf ka dhalan kya batata hai?"
    ]
   },
   {
@@ -166,7 +169,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chaal ka unit?",
+       "options": [
+        "m/s",
+        "m",
+        "s"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "v = u + at me a kya?",
+       "options": [
+        "tvaran",
+        "chaal",
+        "doori"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Visthapan ka unit?",
+       "options": [
+        "meter",
+        "m/s",
+        "m/s^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samay-sthan graaf ka dhalan?",
+       "options": [
+        "chaal",
+        "tvaran",
+        "doori"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek vartul ka aadha chakkar (r = 7) - doori?",
+       "options": [
+        "22 m",
+        "14 m",
+        "44 m"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "10 s me 100 m chalne wali chaal?",
+       "a": "10 m/s."
+      },
+      {
+       "q": "Ek gadi 72 km/h se 5 s me rukti hai. Tvaran aur doori nikaalo.",
+       "a": "u = 20 m/s, v = 0, t = 5; a = -4 m/s^2; s = 20x5 - (1/2)(4)(25) = 50 m."
+      },
+      {
+       "q": "Ek pathar 5 s me gire (g = 10 m/s^2). Kitni doori aur antim veg?",
+       "a": "s = (1/2)(10)(25) = 125 m; v = 50 m/s."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "10 s me 100 m chalne wali chaal?",
+       "a": "10 m/s."
+      },
+      {
+       "q": "Kya chaal shunya ho par veg nahi? ",
+       "a": "Haan - jab cheez ghoom kar wapas aa jaaye."
+      },
+      {
+       "q": "Ek car ki chaal 36 km/h - m/s me?",
+       "a": "10 m/s."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -192,6 +284,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek bachcha 300 m east, phir 400 m north chala. Doori aur visthapan nikaalo.",
+       "a": "Doori = 700 m; visthapan = sqrt(300^2+400^2) = 500 m (north-east)."
+      },
+      {
+       "q": "Kyun graaf banana aasan hai - 4 line likho.",
+       "a": "Graaf se pattern dikhta hai aur ganit se nateeja nikalna aasan hota hai."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek gadi 72 km/h se 5 s me rukti hai. Tvaran aur doori nikaalo.",
+       "a": "u = 20 m/s, v = 0, t = 5; a = -4 m/s^2; s = 20x5 - (1/2)(4)(25) = 50 m."
+      },
+      {
+       "q": "Ek pathar 5 s me gire (g = 10 m/s^2). Kitni doori aur antim veg?",
+       "a": "s = (1/2)(10)(25) = 125 m; v = 50 m/s."
+      },
+      {
+       "q": "Samaan gati aur visham gati me 4 farak likho.",
+       "a": "Samaan: barabar antar samay me barabar doori, seedhi line graaf; visham: alag doori."
+      }
+     ]
     }
    ]
   },

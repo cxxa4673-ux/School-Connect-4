@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the portrait of a lady",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: the portrait of a lady",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Dadi kaisi mahila thi?",
+    "Shahar jaane ke baad kya badla?",
+    "Lekhak ne chidiyaon ka pratik kyun use kiya?"
    ]
   },
   {
@@ -142,7 +145,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kaun hain?",
+       "options": [
+        "Khushwant Singh",
+        "R.K. Narayan",
+        "Ruskin Bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dadi roz kahan jaati thi?",
+       "options": [
+        "mandir aur Gurudwara",
+        "bazaar",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dadi ne kya khilana band kiya?",
+       "options": [
+        "rajma/panjiri",
+        "doodh",
+        "rot"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ant me kaun ghoomte the?",
+       "options": [
+        "chidiya",
+        "kutta",
+        "billi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "pyaar aur samman",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Dadi ka charitran 3 line me likho.",
+       "a": "Dharmik, mehnati, pyaar wali."
+      },
+      {
+       "q": "Dadi ne lekhak ko kaise pyaar dikhaya?",
+       "a": "Khaana, khayal, prarthana, saath."
+      },
+      {
+       "q": "Shahar jaane ka asar kya hua?",
+       "a": "Dono ke beech doori aur chhoti baatein kam."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -168,6 +241,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apni dadi/nani ke saath ki ek yaad likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"Dadi ka pyaar nishchhal (selfless) tha\" - 100 shabdon me likho.",
+       "a": "Apne shabdon me likho: Lekhak Khushwant Singh apni dadi (grandmother) ka chitr (portrait) banate hain. Dadi ka shareer kamzor tha par aatma (spirit) majboot - roz mandir aur Gurudwara."
+      },
+      {
+       "q": "Lekhak ne mrityu ke baad chidiyaon ka pratik kaise bandha - samjhao.",
+       "a": "Shaant wapsi ka pratik."
+      }
+     ]
     }
    ]
   },

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: freedom, captivity, humour, wildlife",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: freedom, captivity, humour, wildlife",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Pinjre ka sher kaisa lagta hai?",
+    "Kavi jaanwar ki pehchaan kaise karate hain?",
+    "Dono kavitaon ka vishay kya hai?"
    ]
   },
   {
@@ -139,7 +142,106 @@
   {
    "type": "exercise",
    "title": "Abhyas - board pattern",
-   "sections": []
+   "sections": [
+    {
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"A Tiger in the Zoo\" ka kavi?",
+       "options": [
+        "Leslie Norris",
+        "Carolyn Wells",
+        "Frost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pinjre me sher kaisa?",
+       "options": [
+        "chup-chaap",
+        "hasta",
+        "gaata"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sher ki asli jagah?",
+       "options": [
+        "jungle",
+        "zoo",
+        "ghar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"How to Tell Wild Animals\" kaisi kavita?",
+       "options": [
+        "hasya",
+        "gehri",
+        "dukh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dono ka vishay?",
+       "options": [
+        "jaanwar aur azaadi",
+        "khel",
+        "kheti"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Pinjre ka sher kya sochta hai?",
+       "a": "Azaadi ki raat aur jungle ki yaad."
+      },
+      {
+       "q": "Hasya kavita me kaunsa jaanwar hai?",
+       "a": "Sher, leopard, bear, crocodile, chameleon."
+      },
+      {
+       "q": "Kavita ka sandesh?",
+       "a": "Jaanwar ko azaad rakho."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Jaanwar ke samman par 5 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Apni 4-line hasya kavita likho.",
+       "a": "Apne shabdon me likho: \"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\" par chal nahi sakta. Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak hai."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"Tiger in the Zoo\" ka bhavarth 100 shabdon me likho.",
+       "a": "Pinjde ka dukh, azaadi ki chah."
+      },
+      {
+       "q": "Hasya kavita ka maza kaise badhta hai - 6 line.",
+       "a": "Rhyme, exaggeration, comparison."
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "box",

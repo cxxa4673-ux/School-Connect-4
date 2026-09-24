@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: economics (arthashastra)"
+    "Zaroori: economics (arthashastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "GDP kya hai?",
+    "RBI ke 2 kaam likho.",
+    "Udarikaran kya hai?",
     "Ek mahine ka parivar budget banao - bachat kaise badhegi?"
    ]
   },
@@ -151,7 +154,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "GDP ka matlab?",
+       "options": [
+        "Gross Domestic Product",
+        "Great Development Plan",
+        "Global Data"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "RBI kya karta hai?",
+       "options": [
+        "central bank",
+        "tax",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Budget ka matlab?",
+       "options": [
+        "sarkar ki aay-vyay",
+        "vyapar",
+        "karz"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Inflation ka matlab?",
+       "options": [
+        "mehngai",
+        "sasta",
+        "sthir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1991 me kya hua?",
+       "options": [
+        "udarikaran",
+        "aazaadi",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "National income ka matlab likho.",
+       "a": "Desh ki kul aay."
+      },
+      {
+       "q": "Fiscal deficit kya hai.",
+       "a": "Kul vyay minus kul aay (karz chhod kar)."
+      },
+      {
+       "q": "Manav vikas ka ek sanket likho.",
+       "a": "HDI - shiksha, swasthya, aay."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +250,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne parivar ki mahine ki aay-vyay likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "GDP, GNP aur NNP me farak likho.",
+       "a": "GDP ka arth: desh me utpadan."
+      },
+      {
+       "q": "RBI ke 4 kaam likho.",
+       "a": "Note issue, bank ka bank, credit control, videshi veem."
+      },
+      {
+       "q": "Bharat ke vikas ki 3 chunautiyan likho.",
+       "a": "Gareebi, berozgari, pradushan."
+      }
+     ]
     }
    ]
   },

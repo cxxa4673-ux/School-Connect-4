@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: aay, kharch, bachat, nivesh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: aay, kharch, bachat, nivesh",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Aay ke 3 srot likho.",
+    "Budget kyun zaroori hai?",
+    "Loan lete waqt kya dekhna chahiye?"
    ]
   },
   {
@@ -164,7 +167,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bachat ka matlab?",
+       "options": [
+        "paisa bachana",
+        "paisa kharch",
+        "udhaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "FD kis tarah ka?",
+       "options": [
+        "nivesh",
+        "kharch",
+        "karz"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "OTP kisko batana?",
+       "options": [
+        "kisi ko nahi",
+        "dost",
+        "dukandar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Atal Pension Yojana kis liye?",
+       "options": [
+        "budhape ki aay",
+        "school",
+        "kheti"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Need aur want me farak likho.",
+       "a": "Zaroori (need) aur ichha (want)."
+      },
+      {
+       "q": "SIP kya hai?",
+       "a": "Har mahine thoda nivesh (systematic investment plan)."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -190,6 +250,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek mahine ka budget banao (3000 rupaye) aur 5 line me likho kya bachaya.",
+       "a": "Apne shabdon me likho: Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai. Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return."
+      },
+      {
+       "q": "Digital paisa surakshit rakhne ke 5 niyam likho.",
+       "a": "OTP gupt, PIN gupt, sahi app, link na kholo, bank ko batao."
+      }
+     ]
     }
    ]
   },

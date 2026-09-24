@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: physical education (sharirik shiksha)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: physical education (sharirik shiksha)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Olympic ka moto kya hai?",
+    "Yoga ke 3 labh likho.",
+    "Aerobic aur anaerobic me farak?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Olympic moto?",
+       "options": [
+        "Citius Altius Fortius",
+        "Fast High",
+        "Run Jump"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pranayam se?",
+       "options": [
+        "saans aur mann",
+        "paisa",
+        "kaam"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aerobic vyayam?",
+       "options": [
+        "tez chalan-daud",
+        "bhaar uthana",
+        "sona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Arjuna award kis liye?",
+       "options": [
+        "khel",
+        "padhai",
+        "bijli"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhujangasana ka labh?",
+       "options": [
+        "reer ki haddi",
+        "pachan",
+        "neend"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Fitness ka matlab likho.",
+       "a": "Swasth sharir aur mann."
+      },
+      {
+       "q": "Vyayam se pehle warm-up kyun?",
+       "a": "Chot se bachav."
+      },
+      {
+       "q": "Kheladi ka aahar kaisa?",
+       "a": "Protein, carbohydrate, paani."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek hafte ka vyayam chart banao (10 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Yoga ke 4 labh likho.",
+       "a": "Lachilapan, shaant, saans, ekagrata."
+      },
+      {
+       "q": "Olympic ke bare me 5 line likho.",
+       "a": "Praacheen Greece se aadhunik khel."
+      },
+      {
+       "q": "Swasth rehne ke 5 niyam likho.",
+       "a": "Vyayam, neend, paani, aahar, safai."
+      }
+     ]
     }
    ]
   },

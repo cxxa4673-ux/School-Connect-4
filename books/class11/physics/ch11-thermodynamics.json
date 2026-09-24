@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: thermodynamics"
+    "Zaroori: thermodynamics",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Pehla niyam likho.",
+    "Carnot engine ki kshamta ka sutra?",
+    "Rudhoshma me Q kitna?",
     "Thande paani ke gilas me garm cheez daalo - taap kaise badalti hai? 5 line likho."
    ]
   },
@@ -159,7 +162,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pehla niyam?",
+       "options": [
+        "delta Q = delta U + delta W",
+        "F = ma",
+        "P V = nRT"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Carnot kshamta?",
+       "options": [
+        "1 - T2/T1",
+        "T1/T2",
+        "1 + T2/T1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samshiti me sthir?",
+       "options": [
+        "taap",
+        "dabav",
+        "aayatan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adiabatic me Q?",
+       "options": [
+        "0",
+        "1",
+        "max"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sthir aayatan me kaam?",
+       "options": [
+        "0",
+        "max",
+        "1"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek engine 500 K aur 300 K ke beech chalta hai - Carnot kshamta nikaalo.",
+       "a": "eta = 1 - 300/500 = 0.4 (40%)."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Doosra niyam kya kehta hai?",
+       "a": "Ooshma khud se thande se garam nahi ja sakti."
+      },
+      {
+       "q": "Internal energy kya hai?",
+       "a": "Andar ki kinetik + sthitij urja ka sum."
+      },
+      {
+       "q": "Usma engine ka kaam kya hai?",
+       "a": "Ooshma ko kaam me badalna."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -185,6 +269,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Fridge doosre niyam ka ullanghan nahi karta - kyun? 4 line.",
+       "a": "Bahar se kaam lagta hai (bijli)."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek engine 500 K aur 300 K ke beech chalta hai - Carnot kshamta nikaalo.",
+       "a": "eta = 1 - 300/500 = 0.4 (40%)."
+      },
+      {
+       "q": "Samshiti aur rudhoshma me 4 farak likho.",
+       "a": "Taap, ooshma, P V sambandh, kaam."
+      }
+     ]
     }
    ]
   },

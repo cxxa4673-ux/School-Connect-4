@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: matrices",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: matrices",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Matrix ka gunan kab hota hai?",
+    "Skew-symmetric ka gun kya hai?",
+    "Identity matrix kya hai?"
    ]
   },
   {
@@ -146,7 +149,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "A 3x2 aur B 2x4 ka gunan?",
+       "options": [
+        "3x4",
+        "2x2",
+        "nahi hota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Symmetric matrix me?",
+       "options": [
+        "A = A'",
+        "A = -A'",
+        "A = 0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Identity matrix me?",
+       "options": [
+        "diagonal 1",
+        "sab 1",
+        "sab 0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A + B ke liye?",
+       "options": [
+        "saman order",
+        "saman row",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Transpose me?",
+       "options": [
+        "row <-> column",
+        "double",
+        "square"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Matrix aur determinant me farak likho.",
+       "a": "Matrix - sankhya ka aayog; determinant - ek sankhya."
+      },
+      {
+       "q": "Skew-symmetric ka udaharan.",
+       "a": "[[0, a],[-a, 0]]."
+      },
+      {
+       "q": "Zero matrix kya hai?",
+       "a": "Sabhi elements 0."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +245,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne 3 vishay ke number ek matrix me likho (marks).",
+       "a": "Apne shabdon me likho: Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein. Koshthak (order) m x n - rows x columns; element a(ij)."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "[1 2; 3 4] ka transpose likho.",
+       "a": "[[1,3],[2,4]]."
+      },
+      {
+       "q": "2x2 symmetric matrix banao aur samjhao.",
+       "a": "Apne shabdon me likho: Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein. Koshthak (order) m x n - rows x columns; element a(ij)."
+      },
+      {
+       "q": "Matrix ke gunan ke 2 gun likho.",
+       "a": "Associative, distributive; commutative nahi."
+      }
+     ]
     }
    ]
   },

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: birth",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: birth",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Dr. Manson kaun the?",
+    "Bachche ka kya hua tha?",
+    "Doctor ne kya kiya?"
    ]
   },
   {
@@ -150,7 +153,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "A.J. Cronin",
+        "Saroyan",
+        "Minco"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dr. Manson ka pesha?",
+       "options": [
+        "daktar",
+        "adhyaapak",
+        "kisan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachcha paida hone par?",
+       "options": [
+        "mara hua tha",
+        "rongta tha",
+        "hans raha tha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Doctor ne kya kiya?",
+       "options": [
+        "himmat se koshish",
+        "chala gaya",
+        "injection"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "himmat aur jeevan",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "\"Har jeevan anmol hai\" - 6 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Stillborn ka matlab?",
+       "a": "Paida hone se pehle mara hua."
+      },
+      {
+       "q": "Doctor ne kaise bachaya?",
+       "a": "Thanda paani aur koshish se saans laayi."
+      },
+      {
+       "q": "Doctor ki duty kya hai?",
+       "a": "Hamesha prayas karna."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +260,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Kisi daktar ya nurse ki madad ka anubhav likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Dr. Manson ka charitran 100 shabdon me likho.",
+       "a": "Mehnati, samvedanshil, himmat wala."
+      },
+      {
+       "q": "\"Har jeevan anmol hai\" - 6 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
    ]
   },

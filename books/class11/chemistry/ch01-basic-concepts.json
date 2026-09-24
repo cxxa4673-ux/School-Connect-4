@@ -49,7 +49,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: some basic concepts of chemistry",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -73,8 +75,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: some basic concepts of chemistry",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Mol ka matlab kya hai?",
+    "Molarity aur molality me farak?",
+    "Empirical aur molecular sutra me farak?"
    ]
   },
   {
@@ -162,7 +165,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Avogadro sankhya?",
+       "options": [
+        "6.022 x 10^23",
+        "3.14 x 10^23",
+        "9.8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mol bhaar ka unit?",
+       "options": [
+        "g/mol",
+        "g/L",
+        "mol"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "STP par 1 mol gais ka aayatan?",
+       "options": [
+        "22.4 L",
+        "11.2 L",
+        "1 L"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Molarity ka unit?",
+       "options": [
+        "mol/L",
+        "mol/kg",
+        "g/mol"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pani ka mol bhaar?",
+       "options": [
+        "18 g/mol",
+        "16",
+        "2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "18 g paani me kitne mol aur kitne anu hote hain?",
+       "a": "1 mol = 6.022 x 10^23 anu."
+      },
+      {
+       "q": "Ek yogik me C 40%, H 6.7%, O 53.3% hai - empirical sutra nikaalo.",
+       "a": "Mole anupat 1:2:1 -> CH2O."
+      },
+      {
+       "q": "Molarity ka sutra likho aur 0.5 mol NaCl ko 250 mL me ghoulne par molarity nikaalo.",
+       "a": "M = 0.5/0.25 = 2 M."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Tatv aur yogik me farak likho.",
+       "a": "Tatv ek prakar ka paramanu; yogik do ya adhik tatv nishchit anupat me."
+      },
+      {
+       "q": "Empirical sutra kya hai?",
+       "a": "Sabse saral poorn sankhya anupat."
+      },
+      {
+       "q": "Dalton ka siddhant likho.",
+       "a": "Padarth chhote avibhajya kanon se bana hai."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -188,6 +280,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Rasayan vigyan ke 4 upyog likho (dawa, kheti, plastic, saaf paani).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "18 g paani me kitne mol aur kitne anu hote hain?",
+       "a": "1 mol = 6.022 x 10^23 anu."
+      },
+      {
+       "q": "Ek yogik me C 40%, H 6.7%, O 53.3% hai - empirical sutra nikaalo.",
+       "a": "Mole anupat 1:2:1 -> CH2O."
+      },
+      {
+       "q": "Molarity ka sutra likho aur 0.5 mol NaCl ko 250 mL me ghoulne par molarity nikaalo.",
+       "a": "M = 0.5/0.25 = 2 M."
+      }
+     ]
     }
    ]
   },

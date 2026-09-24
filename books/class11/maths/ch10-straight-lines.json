@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: straight lines",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: straight lines",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Dhalan ka sutra likho.",
+    "Samantar aur lambavat rekhaon ki dhalan ka sambandh?",
+    "Bindu se rekha ki doori ka sutra?"
    ]
   },
   {
@@ -150,7 +153,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Slope of x-axis?",
+       "options": [
+        "0",
+        "1",
+        "infinite"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Perpendicular ka m1 m2 = ?",
+       "options": [
+        "-1",
+        "1",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "y = 2x + 3 ki dhalan?",
+       "options": [
+        "2",
+        "3",
+        "1/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parallel lines ki dhalan?",
+       "options": [
+        "barabar",
+        "ulat",
+        "zero"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x/a + y/b = 1 kaunsa roop?",
+       "options": [
+        "intercept",
+        "slope",
+        "general"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Rekha 3x + 4y - 10 = 0 se bindu (1, 2) ki doori nikaalo.",
+       "a": "d = |3 + 8 - 10|/5 = 0.2."
+      },
+      {
+       "q": "Ek nakshe par 3 bindu lo aur unse guzarne wali rekha ka samikaran nikaalo.",
+       "a": "Apne shabdon me likho: Do binduon ke beech dhalan (slope) m = (y2 - y1)/(x2 - x1). Rekha ke samikaran: dhalan-bindu roop y - y1 = m(x - x1)."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "(1, 2) aur (3, 6) se guzarne wali rekha ki dhalan likho.",
+       "a": "m = 2."
+      },
+      {
+       "q": "Rekha 3x + 4y - 12 = 0 ka x-intercept?",
+       "a": "4."
+      },
+      {
+       "q": "Lambavat rekha ka udaharan do (slope 2).",
+       "a": "Slope -1/2."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +264,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek nakshe par 3 bindu lo aur unse guzarne wali rekha ka samikaran nikaalo.",
+       "a": "Apne shabdon me likho: Do binduon ke beech dhalan (slope) m = (y2 - y1)/(x2 - x1). Rekha ke samikaran: dhalan-bindu roop y - y1 = m(x - x1)."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "(2, 3) se guzarne wali aur dhalan 4 wali rekha ka samikaran likho.",
+       "a": "y - 3 = 4(x - 2) -> 4x - y - 5 = 0."
+      },
+      {
+       "q": "Rekha 3x + 4y - 10 = 0 se bindu (1, 2) ki doori nikaalo.",
+       "a": "d = |3 + 8 - 10|/5 = 0.2."
+      },
+      {
+       "q": "Do rekhaon 2x + 3y = 6 aur 4x + 6y = 12 ke beech ka sambandh batao.",
+       "a": "Samantar (same slope) - ek hi rekha."
+      }
+     ]
     }
    ]
   },

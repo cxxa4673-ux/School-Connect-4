@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: statistics",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: statistics",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Mean aur median me farak likho.",
+    "Variance ka sutra likho.",
+    "CV kya batata hai?"
    ]
   },
   {
@@ -158,7 +161,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Aankde 2, 4, 6, 8 ka mean?",
+       "options": [
+        "5",
+        "4",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "SD kis ka vargmul hai?",
+       "options": [
+        "variance",
+        "mean",
+        "mode"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mode kya hai?",
+       "options": [
+        "sabse zyada baar",
+        "beech ka",
+        "ausat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "CV ka sutra?",
+       "options": [
+        "(SD/mean) x 100",
+        "SD x mean",
+        "mean/SD"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Range = ?",
+       "options": [
+        "max - min",
+        "max + min",
+        "mean"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Aankde 4, 6, 8, 10, 12 ka mean, variance aur SD nikaalo.",
+       "a": "Mean 8; variance 8; SD = 2.83."
+      },
+      {
+       "q": "Apni class ke 10 doston ki unchai naapo aur mean, median nikaalo.",
+       "a": "Mean ka arth: sum f x / sum f."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Median ka matlab likho.",
+       "a": "Aankdon ke beech ka maan."
+      },
+      {
+       "q": "Aankde 5, 5, 6, 7, 9 ka mode?",
+       "a": "5."
+      },
+      {
+       "q": "Variance ka unit?",
+       "a": "Aankdon ke unit ka varg."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -184,6 +272,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apni class ke 10 doston ki unchai naapo aur mean, median nikaalo.",
+       "a": "Mean ka arth: sum f x / sum f."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Aankde 4, 6, 8, 10, 12 ka mean, variance aur SD nikaalo.",
+       "a": "Mean 8; variance 8; SD = 2.83."
+      },
+      {
+       "q": "Do class ke score ka CV nikaal kar batao kiska falg (spread) zyada hai.",
+       "a": "CV = SD/mean x 100 se tulna."
+      },
+      {
+       "q": "Vargit aankdon me mean nikaalne ka tarika likho.",
+       "a": "Mid-value x frequency ka jod / kul frequency."
+      }
+     ]
     }
    ]
   },

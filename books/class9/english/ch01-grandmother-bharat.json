@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: literacy, determination, legacy, poem",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: literacy, determination, legacy, poem",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Dadi ko kya mushkil thi?",
+    "Kaveri ne kya kiya?",
+    "Aapka koi padhne me madad karta hai?"
    ]
   },
   {
@@ -149,7 +152,55 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Dadi kis cheez ko padhna chahti thi?",
+       "options": [
+        "weekly patrika",
+        "kitaab",
+        "akhbaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaveri ne kya kiya?",
+       "options": [
+        "padhna sikhaya",
+        "patrika band ki",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaveri ne kya seekha?",
+       "options": [
+        "padhna azaadi hai",
+        "paisa",
+        "kaam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"Determination\" ka matlab likho.",
+       "a": "Sankalp, thaan lena."
+      },
+      {
+       "q": "Poem \"Bharat Our Land\" ka vishay kya hai?",
+       "a": "Bharat ki prakriti aur mitti ka prem."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -175,6 +226,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Dadi aur Kaveri ke rishte ka varnan 6 line me likho.",
+       "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
+      },
+      {
+       "q": "Apni 8 line ki \"Mera Bharat\" kavita likho.",
+       "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
+      }
+     ]
     }
    ]
   },

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: rajnitik dal, chunav, virodh, paardarshita",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: rajnitik dal, chunav, virodh, paardarshita",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Dal ke 3 kaam likho.",
+    "Dal ki 2 chunautiyaan likho.",
+    "Achhe dal ke 2 gun likho."
    ]
   },
   {
@@ -153,7 +156,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Dal ke 3 kaam likho?",
+       "options": [
+        "niti, ummedwar, sarkar",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me kaun si vyavastha?",
+       "options": [
+        "bahu-dal",
+        "ek-dal",
+        "do-dal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dal ko kahan register karna padta hai?",
+       "options": [
+        "nirvachan aayog",
+        "adalat",
+        "sansad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parivar-vad kya hai?",
+       "options": [
+        "ek parivar ka raaj",
+        "chunav",
+        "niti"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Vipaksh ka kaam kya hai?",
+       "a": "Sarkar se sawaal poochhna aur virodh karna."
+      },
+      {
+       "q": "Dal ko audited account kyun dena padta hai?",
+       "a": "Paardarshita ke liye."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -179,6 +239,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Rajnitik dal ke 5 kaam likho.",
+       "a": "Niti, ummedwar, kanoon, sarkar, virodh."
+      },
+      {
+       "q": "Dal me sudhar ke 5 upay likho.",
+       "a": "Andar ki loktantra, paisa seema, aay batana, mahila reservation, paardarshita."
+      }
+     ]
     }
    ]
   },

@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: solutions"
+    "Zaroori: solutions",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Raoult ka niyam likho.",
+    "Colligative gun kya hain?",
+    "Molarta aur molalata me farak?",
     "Aadha glass paani me 3 chammach namak/cheeni gholo - kaunsi jaldi ghulti hai? 5 line."
    ]
   },
@@ -155,7 +158,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Molarta ki ikai?",
+       "options": [
+        "mol/L",
+        "mol/kg",
+        "g/L"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Raoult niyam?",
+       "options": [
+        "p = p0 x",
+        "pV = nRT",
+        "PV = k"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaunsa colligative gun nahi?",
+       "options": [
+        "vaashp dabav",
+        "nritya",
+        "himank"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "i ka maan NaCl ke liye?",
+       "options": [
+        "2",
+        "1",
+        "0.5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Osmotic dabav ka sutra?",
+       "options": [
+        "C R T",
+        "P V",
+        "m K"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "18 g glucose 1 L paani me - molarta nikaalo.",
+       "a": "M = 0.1 mol/L (M = 180)."
+      },
+      {
+       "q": "Himank giraavat 1.86 K kg/mol, m = 0.5 - dTf nikaalo.",
+       "a": "dTf = 0.93 K."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Anaadarsh vilayan kya hai?",
+       "a": "Jo Raoult niyam ka paalan nahi karte."
+      },
+      {
+       "q": "Himank giraavat ka upyog.",
+       "a": "Sadak par namak daalna."
+      },
+      {
+       "q": "ppm ka matlab likho.",
+       "a": "Parts per million."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -181,6 +269,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Nimbu ka achaar me namak kyun - 4 line.",
+       "a": "Osmosis aur kharaapan roknna."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "18 g glucose 1 L paani me - molarta nikaalo.",
+       "a": "M = 0.1 mol/L (M = 180)."
+      },
+      {
+       "q": "Himank giraavat 1.86 K kg/mol, m = 0.5 - dTf nikaalo.",
+       "a": "dTf = 0.93 K."
+      },
+      {
+       "q": "Colligative gun ke 4 udaharan likho.",
+       "a": "dTb, dTf, pi, vaashp dabav."
+      }
+     ]
     }
    ]
   },

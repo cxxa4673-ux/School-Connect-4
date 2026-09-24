@@ -15,6 +15,12 @@
    "text": "Footprints without Feet - 9 & 10"
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/kids-reading.jpg",
+   "caption": "Ped ke neeche baithkar padhna.",
+   "frac": 0.74
+  },
+  {
    "type": "qbox",
    "kind": "board",
    "title": "Bharat ke board paper ki drishti se",
@@ -23,12 +29,6 @@
     "Zaroori: education, courage, knowledge, satire",
     "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/kids-reading.jpg",
-   "caption": "Ped ke neeche baithkar padhna.",
-   "frac": 0.74
   },
   {
    "type": "p",
@@ -51,7 +51,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: education, courage, knowledge, satire",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -71,8 +73,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: education, courage, knowledge, satire",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Bholi ka asli naam kya tha?",
+    "Usne shaadi se kyun mana kar diya?",
+    "Kitaab ne Earth ko kaise bachaaya?"
    ]
   },
   {
@@ -149,7 +152,106 @@
   {
    "type": "exercise",
    "title": "Abhyas - board pattern",
-   "sections": []
+   "sections": [
+    {
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bholi ka asli naam?",
+       "options": [
+        "Sulekha",
+        "Bholi",
+        "Ramla"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bholi ko chot kab lagi?",
+       "options": [
+        "bachpan me",
+        "school me",
+        "shaadi me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bholi ne kya kiya?",
+       "options": [
+        "shaadi se mana",
+        "haan kahi",
+        "chhip gayi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Think-Tank kahan ka?",
+       "options": [
+        "Mars",
+        "Moon",
+        "Earth"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kitaab kaun si thi?",
+       "options": [
+        "Mother Goose",
+        "Ramayan",
+        "Science"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Bholi ne himmat kaise payi?",
+       "a": "Shiksha aur adhyapak ke sahara se."
+      },
+      {
+       "q": "Mars walon ne kya samjha?",
+       "a": "Kitaab ko shastra (pooja ki cheez)."
+      },
+      {
+       "q": "Dono kahaniyon ka saanjha bhav?",
+       "a": "Gyaan aur himmat."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ladkiyon ki shiksha kyun zaroori hai - 5 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "\"Books are our best friends\" - 4 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Bholi ke charitran ka vikas likho - 100 shabdon me.",
+       "a": "Dheere se aatm-vishwasi tak."
+      },
+      {
+       "q": "\"Shiksha sabse badi taakat hai\" - 6 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "box",

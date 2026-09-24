@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: geography (bhugol)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: geography (bhugol)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Physical aur human geography me farak?",
+    "Monsoon ka mahatva?",
+    "Map ke kitne prakar?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bharat ke kitne pathar?",
+       "options": [
+        "kai",
+        "1",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Monsoon ka matlab?",
+       "options": [
+        "mausami hawa",
+        "barish",
+        "toofan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Map ke prakar?",
+       "options": [
+        "samatal aur upgranh",
+        "ek hi",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nadiyon ka prakar?",
+       "options": [
+        "Himalayan aur Peninsular",
+        "ek hi",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vanaspati kis par nirbhar?",
+       "options": [
+        "jaLvayu aur mitti",
+        "paisa",
+        "nagar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Geography ka matlab likho.",
+       "a": "Dharti ka varnan - bhoomi ke aadhar par."
+      },
+      {
+       "q": "Ppathar kya hai?",
+       "a": "Pathar wala uncha ilaaka (plateau)."
+      },
+      {
+       "q": "Scale kya hai?",
+       "a": "Naqshe par doori ka anupat."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne kshetra ka chhota naqsha banao - school, ghar, mandir likho.",
+       "a": "Apne shabdon me likho: Bhugol - dharti, prakriti aur manav ke sambandh ka adhyayan. Bhaugolik (physical) bhugol: bhoomi, jal, vaayu, jeev."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Bharat ke 3 bhaugolik kshetra likho.",
+       "a": "Parvat, maidan, pathar."
+      },
+      {
+       "q": "Monsoon ka jeevan par prabhav likho (5 line).",
+       "a": "Krishi, paani, tyohaar."
+      },
+      {
+       "q": "Samatal aur upgranh naqshe me 3 farak likho.",
+       "a": "Cartographic vs landform."
+      }
+     ]
     }
    ]
   },

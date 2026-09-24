@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: plant growth and development",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: plant growth and development",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Paanch hormon likho.",
+    "ABA ko stress hormone kyun?",
+    "Photoperiodism kya hai?"
    ]
   },
   {
@@ -166,7 +169,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Patta murjhane wala hormon?",
+       "options": [
+        "ABA",
+        "auxin",
+        "ethylene"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fal pakne ka hormon?",
+       "options": [
+        "ethylene",
+        "auxin",
+        "cytokinin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Auxin ka kaam?",
+       "options": [
+        "vriddhi",
+        "pakna",
+        "rokna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Photoperiodism kis se juda?",
+       "options": [
+        "din-ratri ki lambai",
+        "taap",
+        "paani"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Apikal prabhutva me kaun?",
+       "options": [
+        "auxin",
+        "ABA",
+        "cytokinin"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Vriddhi ke 3 charan likho.",
+       "a": "Lag, log, stationary."
+      },
+      {
+       "q": "Vernalisation kya hai?",
+       "a": "Sardi ka phool aane par prabhav."
+      },
+      {
+       "q": "Cytokinin ka kaam likho.",
+       "a": "Koshika vibhajan badhana."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -197,6 +270,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ghar me rakhe podhe ki vriddhi 1 hafte tak naapo aur likho.",
+       "a": "Apne shabdon me likho: Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra. Vriddhi ki dar: arithmetical aur geometrical."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Paanch paudh hormon aur unka kaam likho.",
+       "a": "Auxin, gibberellin, cytokinin, ABA, ethylene."
+      },
+      {
+       "q": "Vriddhi ko prabhavit karne wale kaarak likho (5 line).",
+       "a": "Prakash, paani, taap, khanij, hormon."
+      }
+     ]
     }
    ]
   },

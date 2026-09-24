@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: history (itihaas)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: history (itihaas)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Harappan sabhyata ki 2 visheshata?",
+    "1857 vidroh ke kaaran?",
+    "Samvidhan ne kya badla?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Harappan sabhyata ki visheshata?",
+       "options": [
+        "nagar aur likhawat",
+        "yuddh",
+        "kheti nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1857 vidroh?",
+       "options": [
+        "sipahi vidroh",
+        "andolan",
+        "yuddh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gandhi ka pehla andolan?",
+       "options": [
+        "Champaran",
+        "Dandi",
+        "Quit India"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vibhajan kab?",
+       "options": [
+        "1947",
+        "1857",
+        "1919"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samvidhan kab lagu?",
+       "options": [
+        "1950",
+        "1947",
+        "1942"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Srot kya hain?",
+       "a": "Abhilekh, sikke, smritiyan."
+      },
+      {
+       "q": "Akbar ki niti ka ek udaharan.",
+       "a": "Sulah-kul aur mansabdari."
+      },
+      {
+       "q": "Mauryan raajya ki 2 visheshata.",
+       "a": "Kendra-shashan, adhyaksh praja ki suraksha."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne kshetra ka ek itihaas srot (purani cheez) likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Harappan sabhyata ke 4 pramaan likho.",
+       "a": "Seal, likhawat, ghar, vyapar."
+      },
+      {
+       "q": "Rashtriya aandolan ke 3 charan likho.",
+       "a": "1919-34, 1935-42, 1942-47."
+      },
+      {
+       "q": "Samvidhan ke nirmaan me Ambedkar ka yogdan likho.",
+       "a": "Draft committee ke adhyaksh."
+      }
+     ]
     }
    ]
   },

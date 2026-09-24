@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: chemical kinetics"
+    "Zaroori: chemical kinetics",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Rate constant kya hai?",
+    "Pratham order ka half-life?",
+    "Arrhenius samikaran likho.",
     "Garam aur thande paani me cheeni ka ghol banau - kaunsi jaldi gholi? 5 line."
    ]
   },
@@ -155,7 +158,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pratham order ka t1/2?",
+       "options": [
+        "0.693/k",
+        "k/0.693",
+        "2k"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rate ka unit zero order me?",
+       "options": [
+        "mol L-1 s-1",
+        "s-1",
+        "mol"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ea ka matlab?",
+       "options": [
+        "activation urja",
+        "energy absorbed",
+        "electrode"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Arrhenius me k?",
+       "options": [
+        "A e^(-Ea/RT)",
+        "A + Ea",
+        "RT/Ea"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taap badhne par rate?",
+       "options": [
+        "badhta",
+        "ghatta",
+        "same"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Order aur molecularity me farak.",
+       "a": "Order prabandh (experimental), molecularity ganit."
+      },
+      {
+       "q": "Pratham order, k = 0.02 /s - half life nikaalo.",
+       "a": "t1/2 = 0.693/0.02 = 34.65 s."
+      },
+      {
+       "q": "Arrhenius se Ea nikaalo jab taap 300 se 310 K, rate double.",
+       "a": "Ea = lagbhag 53 kJ/mol."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Order aur molecularity me farak.",
+       "a": "Order prabandh (experimental), molecularity ganit."
+      },
+      {
+       "q": "Catalyst rate kaise badhata hai?",
+       "a": "Ea kam karta hai."
+      },
+      {
+       "q": "Rate ka matlab likho.",
+       "a": "Ekank samay me sadrata ka parivartan."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -181,6 +273,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Fridge me khaana kyun rakhate hain - 4 line.",
+       "a": "Rate dheemi hoti hai."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Pratham order, k = 0.02 /s - half life nikaalo.",
+       "a": "t1/2 = 0.693/0.02 = 34.65 s."
+      },
+      {
+       "q": "Arrhenius se Ea nikaalo jab taap 300 se 310 K, rate double.",
+       "a": "Ea = lagbhag 53 kJ/mol."
+      },
+      {
+       "q": "Taap 10 K badhne par rate lagbhag double kyun? 5 line.",
+       "a": "Takraav badhte hain, Ea paar karne wale anu badhte hain."
+      }
+     ]
     }
    ]
   },

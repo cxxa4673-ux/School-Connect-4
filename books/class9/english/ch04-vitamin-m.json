@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: care, emotion, memories, poem",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -57,8 +59,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: care, emotion, memories, poem",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Vitamin-M ka matlab kya hai?",
+    "Bachche ko bimaar hone par maa ne kya kiya?",
+    "Kavita ka saar likho."
    ]
   },
   {
@@ -141,7 +144,55 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Vitamin-M kis liye?",
+       "options": [
+        "maa ka pyaar",
+        "sharir ki dawa",
+        "khana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachcha bimaar hua to?",
+       "options": [
+        "maa ne dekh-rekh ki",
+        "akela raha",
+        "school gaya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita me kya yaad rehti hai?",
+       "options": [
+        "awaaz aur mamta",
+        "sifaarish",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"Care\" ka matlab likho.",
+       "a": "Dekh-rekh, parvarish."
+      },
+      {
+       "q": "Kavita ka mool bhav kya hai?",
+       "a": "Maa ki yaadein hamesha saath rehti hain."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -167,6 +218,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Maa/pita ya dekh-rekh karne wale ke bare me 6 line likho.",
+       "a": "Apne shabdon me likho: Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
+      },
+      {
+       "q": "Apni 6 line ki kavita \"Maa\" likho.",
+       "a": "Apne shabdon me likho: Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
+      }
+     ]
     }
    ]
   },

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: ranga's marriage",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: ranga's marriage",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Ranga kaun tha?",
+    "Lekhak ne kya yojana banayi?",
+    "Kahani ka humour kahan hai?"
    ]
   },
   {
@@ -142,7 +145,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ka lekhak?",
+       "options": [
+        "Masti Venkatesha Iyengar",
+        "Marga Minco",
+        "Saroyan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaon ka naam?",
+       "options": [
+        "Hosahalli",
+        "Hasanpur",
+        "Ramgarh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak ne kya kiya?",
+       "options": [
+        "shaadi karayi",
+        "chori ki",
+        "padhaya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ratna kaun thi?",
+       "options": [
+        "ladki",
+        "gaon ki",
+        "dost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka bhav?",
+       "options": [
+        "humour aur goan jeevan",
+        "dukh",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ranga ki shaadi ke baare me kya sochta tha?",
+       "a": "Apni pasand se shaadi."
+      },
+      {
+       "q": "Shastri ne kya kaha?",
+       "a": "Shubh muhurat ka bahana."
+      },
+      {
+       "q": "Gaon ke jeevan ka varnan likho.",
+       "a": "Saral, pyaar bhara, haseen."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -168,6 +241,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne gaon/mohalle ki ek shaadi ki rasm likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Lekhak ki yojana ka varnan 100 shabdon me likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Humour kaise paida hua - 6 line likho.",
+       "a": "Khabar failne se, shastri ke jhoot."
+      }
+     ]
     }
    ]
   },

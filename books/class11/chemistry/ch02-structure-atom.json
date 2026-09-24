@@ -50,7 +50,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: structure of atom"
+    "Zaroori: structure of atom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -74,7 +75,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Rutherford ke model ki 2 kamiyan likho.",
+    "Hund ka niyam kya hai?",
+    "Orbital aur orbit me farak?",
     "Ek prism ya CD se sooraj ki roshni ka rang dekho - kis-kis rang ki patti banti hai? 5 line."
    ]
   },
@@ -167,7 +170,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Neutron kisne khoja?",
+       "options": [
+        "Chadwick",
+        "Bohr",
+        "Dalton"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2p me l ka maan?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek orbital me max electron?",
+       "options": [
+        "2",
+        "6",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Heisenberg siddhant?",
+       "options": [
+        "anishchitata",
+        "apvarg",
+        "Aufbau"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "s-orbital ka aakar?",
+       "options": [
+        "gol",
+        "dumbbell",
+        "chaturbhuj"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Bohr ka pahla siddhant likho.",
+       "a": "Electron keval nishchit urja kach me chalte hain."
+      },
+      {
+       "q": "Aufbau siddhant kya kehta hai?",
+       "a": "Kam urja wala orbital pehle bharta hai."
+      },
+      {
+       "q": "Pauli siddhant likho.",
+       "a": "Do electron ki chaaron sankhya same nahi."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -193,6 +266,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Atom ka diagram banao aur bhaag ka naam likho.",
+       "a": "Nucleus, electron, kach."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Bohr model ki 2 upabdhiyaan aur 2 seemayein likho.",
+       "a": "Hydrogen ka spectrum samjhaya; par bahu-electron aur Zeeman prabhav nahi."
+      },
+      {
+       "q": "Na (11) aur Cl (17) ka electronic vinyas likho.",
+       "a": "Na: 2,8,1; Cl: 2,8,7."
+      },
+      {
+       "q": "n = 2 ke liye kitne orbital aur kitne electron?",
+       "a": "4 orbital (2s + 3 p) -> 8 electron."
+      }
+     ]
     }
    ]
   },

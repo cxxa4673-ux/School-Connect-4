@@ -49,7 +49,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: thermal properties of matter",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -73,8 +75,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: thermal properties of matter",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Taap aur ooshma me farak likho.",
+    "Latent ooshma kya hai?",
+    "Stefan ka niyam likho."
    ]
   },
   {
@@ -162,7 +165,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "K = C + ?",
+       "options": [
+        "273.15",
+        "100",
+        "32"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pani ka specific heat?",
+       "options": [
+        "sabse zyada",
+        "kam",
+        "zero"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Boiling me ooshma kahan lagti hai?",
+       "options": [
+        "latent",
+        "sensitive",
+        "kinetic"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Conduction kahan?",
+       "options": [
+        "thos",
+        "drav",
+        "vaccum"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Stefan niyam me ghaat?",
+       "options": [
+        "4",
+        "2",
+        "3"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "2 kg paani ko 20°C se 80°C karne me kitni ooshma chahiye (s = 4200 J/kg°C)?",
+       "a": "Q = 2 x 4200 x 60 = 504000 J."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Anomalous vistar kya hai?",
+       "a": "Pani 4°C par sabse ghana."
+      },
+      {
+       "q": "Baf se jalan kyun zyada?",
+       "a": "Latent ooshma chhupi hoti hai."
+      },
+      {
+       "q": "Bhautik (black body) kya hai?",
+       "a": "Jo poori ooshma sookh le."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -188,6 +272,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Sardi me ooni kapde garmi kyun rakhte hain - 4 line likho.",
+       "a": "Hawa ko phansa kar conduction rokta hai."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "2 kg paani ko 20°C se 80°C karne me kitni ooshma chahiye (s = 4200 J/kg°C)?",
+       "a": "Q = 2 x 4200 x 60 = 504000 J."
+      },
+      {
+       "q": "Ooshma sanchalan ke 3 tarike likho aur ek-ek udaharan do.",
+       "a": "Conduction - loha; convection - hawa; radiation - sooraj."
+      }
+     ]
     }
    ]
   },

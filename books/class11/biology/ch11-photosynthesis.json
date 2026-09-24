@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: photosynthesis in higher plants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: photosynthesis in higher plants",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Photosynthesis ka samikaran likho.",
+    "Calvin cycle kya hai?",
+    "C4 podhe C3 se behtar kyun?"
    ]
   },
   {
@@ -136,7 +139,102 @@
   {
    "type": "exercise",
    "title": "Abhyas - board pattern",
-   "sections": []
+   "sections": [
+    {
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Photosynthesis me gas liya jaata hai?",
+       "options": [
+        "CO2",
+        "O2",
+        "N2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mukhya varnak?",
+       "options": [
+        "chlorophyll-a",
+        "carotene",
+        "xanthophyll"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Calvin cycle kahan?",
+       "options": [
+        "stroma",
+        "thylakoid",
+        "mitochondria"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "RuBisCO kaam?",
+       "options": [
+        "CO2 nirupan",
+        "paani todna",
+        "ATP banana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "C4 podhe ka udaharan?",
+       "options": [
+        "makka",
+        "gehoon",
+        "chana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Photosynthesis ka mahatva likho.",
+       "a": "Khaana, oxygen, CO2 ka santulan."
+      },
+      {
+       "q": "Light reaction ke utpad likho.",
+       "a": "ATP aur NADPH."
+      },
+      {
+       "q": "Photorespiration kya hai?",
+       "a": "RuBisCO ka O2 ke saath kriya - urja barbaad."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek patte ka starch test likho (bade ki madad se).",
+       "a": "Apne shabdon me likho: Prakash sanshleshan (photosynthesis): paani + CO2 + roshni -> glucose + O2. Patta (leaf) iska mukhya sthal (site); chloroplast me hota hai."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Photosynthesis ki kriya 6 line me samjhao.",
+       "a": "Light aur dark reaction ka sambandh."
+      },
+      {
+       "q": "Photosynthesis ko prabhavit karne wale kaarak likho.",
+       "a": "Roshni, CO2, taap, paani, klorofil."
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "box",

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: over-indulgence, care, health, humour",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: over-indulgence, care, health, humour",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Tricki kaisa ho gaya tha?",
+    "Daktar ne kya kaha?",
+    "\"Triumph of surgery\" ka matlab kya hai?"
    ]
   },
   {
@@ -145,7 +148,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tricki kaun tha?",
+       "options": [
+        "kutta",
+        "billi",
+        "gilli"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mrs. Pumphrey kaun thi?",
+       "options": [
+        "ameer aurat",
+        "daktar",
+        "adhyapika"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Daktar ne kya kaha?",
+       "options": [
+        "khana band",
+        "dawa",
+        "tehalna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tricki 3 din me kaisa?",
+       "options": [
+        "patla aur phurtila",
+        "aur mota",
+        "bimar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "pyaar me limit",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Tricki sust kyun ho gaya?",
+       "a": "Zyada khaane se mota ho gaya."
+      },
+      {
+       "q": "Mr. Herriot kaun tha?",
+       "a": "Veterinary daktar."
+      },
+      {
+       "q": "\"Triumph\" ka matlab?",
+       "a": "Badi jeet."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -171,6 +244,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Janwaron ke khaane ka dhyan kaise rakhein - 5 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Apne paaltu jaanwar ke liye pyaar dikhao - 4 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Mrs. Pumphrey ka pyaar aur galti - 100 shabdon me likho.",
+       "a": "Pyaar achha par hadh se zyada khilana galat."
+      },
+      {
+       "q": "\"Pyaar me bhi samajhdari zaroori hai\" - 6 line.",
+       "a": "Apne shabdon me likho: Mrs. Pumphrey ek ameer (rich) aurat thi jise apne kutte (Tricki) se prem tha. Tricki ko zyada khilaane se wo mota ho gaya - chalna-phirna mushkil ho gaya."
+      }
+     ]
     }
    ]
   },

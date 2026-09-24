@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: startup, entrepreneur, business plan, MSME",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: startup, entrepreneur, business plan, MSME",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Startup kya hota hai?",
+    "Business plan me kya likha jaata hai?",
+    "Make in India kya karta hai?"
    ]
   },
   {
@@ -158,7 +161,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Risk kaun leta hai?",
+       "options": [
+        "entrepreneur",
+        "grahak",
+        "sarkar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amul kis tarah ka?",
+       "options": [
+        "sahakari",
+        "private",
+        "sarkari"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "MSME kis liye?",
+       "options": [
+        "chhote udyog",
+        "kheti",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Creative destruction ka matlab?",
+       "options": [
+        "purana hata, naya lao",
+        "tod-phod",
+        "naya kar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Kaarak ke 3 naam likho.",
+       "a": "Punji, shram, vichaar."
+      },
+      {
+       "q": "UPI ne vyapar me kya badla?",
+       "a": "Digital payment aasan kiya."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -184,6 +244,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek startup ki kahani likho (10 line) - vichaar se safalta tak.",
+       "a": "Vichaar ka arth: naya product."
+      },
+      {
+       "q": "Startup ke 4 jokhim (risks) likho aur unka samadhan batao.",
+       "a": "Paisa kam - loan; grahak kam - prachar; takneek - seekho; muqabla - naya suvidha."
+      }
+     ]
     }
    ]
   },

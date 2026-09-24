@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: alcohols, phenols and ethers"
+    "Zaroori: alcohols, phenols and ethers",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Alcohol ka kvaank zyada kyun?",
+    "Phenol acidic kyun?",
+    "Lucas test kya batata hai?",
     "Gud/cheeni ke ghol me yeast daal kar 1 din rakh do - kya hota hai? 5 line."
    ]
   },
@@ -151,7 +154,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Phenol acidic kyun?",
+       "options": [
+        "resonance-stabilised ion",
+        "H-bond",
+        "bp"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Primary alcohol oxidation se?",
+       "options": [
+        "aldehyde",
+        "ketone",
+        "ether"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ether ka upyog?",
+       "options": [
+        "solvent",
+        "dawa",
+        "fuel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lucas test ka reagent?",
+       "options": [
+        "ZnCl2 + HCl",
+        "NaOH",
+        "H2SO4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ethanol ka formula?",
+       "options": [
+        "C2H5OH",
+        "CH3OH",
+        "C3H7OH"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Esterification kya hai?",
+       "a": "Acid + alcohol -> ester + paani."
+      },
+      {
+       "q": "Phenol ka ek upyog.",
+       "a": "Antiseptic (Phenyl)."
+      },
+      {
+       "q": "Spirit ka matlab likho.",
+       "a": "Ethanol ka 95% ghol."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +250,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ghar me 3 alcohol wali cheezein likho (sanitizer, perfume).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Primary, secondary aur tertiary alcohol ke oxidation ke utpad likho.",
+       "a": "Aldehyde, ketone, kuch nahi."
+      },
+      {
+       "q": "Williamson synthesis likho aur samjhao (5 line).",
+       "a": "R-X + R'O-Na+ -> R-O-R'."
+      },
+      {
+       "q": "Alcohol aur phenol me 4 farak likho.",
+       "a": "Aliphatic vs aromatic, reactivity, acidity."
+      }
+     ]
     }
    ]
   },

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: arthashastra, simit srot, avsar lagat, mishrit vyavastha",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: arthashastra, simit srot, avsar lagat, mishrit vyavastha",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Simit srot ka matlab kya hai?",
+    "Avsar lagat kya hai?",
+    "Bharat ki arthik vyavastha kaun si hai?"
    ]
   },
   {
@@ -145,7 +148,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Arthashastra ki jad?",
+       "options": [
+        "simit srot",
+        "paisa",
+        "kar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat ki vyavastha?",
+       "options": [
+        "mishrit",
+        "bazaar",
+        "niyojit"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chhodi hui cheez ka maan?",
+       "options": [
+        "avsar lagat",
+        "mirgi",
+        "subsidy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kya utpadan karein - yeh?",
+       "options": [
+        "mukhya sawaal",
+        "gair-zaroori",
+        "kar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Subsidy kya hai?",
+       "a": "Sarkar ki madad (ghati daam par)."
+      },
+      {
+       "q": "Mixed economy ka matlab?",
+       "a": "Sarkar aur niji kshetra dono saath."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -171,6 +231,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Teen mukhya arthik sawaal likho aur udaharan do.",
+       "a": "Kya-kaise-kiske liye utpadan."
+      },
+      {
+       "q": "Ek parivar ka budget banao (3000 rupaye) aur batao kya chhoda aur kyun.",
+       "a": "Apne shabdon me likho: Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain. Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti."
+      }
+     ]
     }
    ]
   },

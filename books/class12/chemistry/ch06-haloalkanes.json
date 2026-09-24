@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: haloalkanes and haloarenes",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: haloalkanes and haloarenes",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "SN1 aur SN2 me farak?",
+    "Haloarene kam kriya-sheel kyun?",
+    "Freon ka nuksaan?"
    ]
   },
   {
@@ -158,7 +161,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "SN2 me kram?",
+       "options": [
+        "prathmik > tritiya",
+        "tritiya > prathmik",
+        "sama"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chloroform ka formula?",
+       "options": [
+        "CHCl3",
+        "CH2Cl2",
+        "CCl4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "DDT kya hai?",
+       "options": [
+        "pesticide",
+        "dawa",
+        "fuel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Freon ozone ko?",
+       "options": [
+        "nuksaan",
+        "labh",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Grignard reagent me?",
+       "options": [
+        "Mg",
+        "Fe",
+        "Cu"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Iodoform test kya batata hai?",
+       "a": "CH3CO- ya CH3CH(OH)- group."
+      },
+      {
+       "q": "R-X me X ka matlab likho.",
+       "a": "Halogen (Cl, Br, I)."
+      },
+      {
+       "q": "Zaitsev niyam likho.",
+       "a": "Zyada substituted alkene banta hai."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -184,6 +257,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Fridge/freon ka paryavaran par asar - 4 line.",
+       "a": "Ozone layer ka nuksaan."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "SN1 aur SN2 ki karyavidhi samjhao (6 line).",
+       "a": "Carbocation ban-na vs ek saath attack."
+      },
+      {
+       "q": "Haloarene kam kriya-sheel kyun - 5 line likho.",
+       "a": "Resonance, C-X bond ka partial double character."
+      },
+      {
+       "q": "DDT ka paryavaran par prabhav likho.",
+       "a": "Biomagnification, kilk (species) par asar."
+      }
+     ]
     }
    ]
   },

@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: plate tectonics, bhukhamp, weathering, erosion"
+    "Zaroori: plate tectonics, bhukhamp, weathering, erosion",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Prithvi ki teen parat likho.",
+    "Bhukhamp kaise aata hai?",
+    "Weathering aur erosion me farak likho.",
     "Bharat ka bhukamp (seismic) naksha dekho - kaun se chetre high risk me hain? 5 rajya likho."
    ]
   },
@@ -152,7 +155,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Prithvi ka kendra kaisa hai?",
+       "options": [
+        "garam",
+        "thanda",
+        "khali"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Himalaya kaise bana?",
+       "options": [
+        "plate takraav",
+        "nadi",
+        "hawa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Richter scale kis liye?",
+       "options": [
+        "bhukhamp",
+        "barish",
+        "taapman"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "U-ghati kis se?",
+       "options": [
+        "glaisher",
+        "nadi",
+        "hawa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Weathering kya hai?",
+       "a": "Chattano ka tootna (wahi jagah, tanpaan ke bina)."
+      },
+      {
+       "q": "Delta kaise banta hai?",
+       "a": "Nadi ke kan samundar me jama hone se."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -178,6 +238,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Bhukhamp se bachav ke 5 upay likho.",
+       "a": "Pakka ghar, bharkam furniture, drill, emergency kit, kholi jagah."
+      },
+      {
+       "q": "Plates ke 3 prakar ke seema likho (convergent, divergent, transform).",
+       "a": "Milna, alag hona, sarakna."
+      }
+     ]
     }
    ]
   },

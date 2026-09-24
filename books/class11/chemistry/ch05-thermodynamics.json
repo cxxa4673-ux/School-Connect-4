@@ -49,7 +49,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: thermodynamics (chemistry)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -73,8 +75,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: thermodynamics (chemistry)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Pehla niyam likho.",
+    "Exothermic aur endothermic me farak?",
+    "delta G ka matlab kya hai?"
    ]
   },
   {
@@ -162,7 +165,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pehla niyam?",
+       "options": [
+        "delta U = q + w",
+        "delta S = q/T",
+        "P V = nRT"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sphoort kriya me delta G?",
+       "options": [
+        "rinatmak",
+        "dhanatmak",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Entropy kis baat ka maap?",
+       "options": [
+        "bekhoyi",
+        "taap",
+        "dabav"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hess ka niyam kis par?",
+       "options": [
+        "enthalpi",
+        "entropy",
+        "dabav"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Exothermic me delta H?",
+       "options": [
+        "rinatmak",
+        "dhanatmak",
+        "0"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek kriya me delta H = -50 kJ aur delta S = +100 J/K hai 300 K par - delta G nikaalo.",
+       "a": "delta G = -50000 - 300(100) = -80000 J = -80 kJ (sphoort)."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Nikaay aur parivesh kya hai?",
+       "a": "System = padarth ka bhaag; baaki sab surroundings."
+      },
+      {
+       "q": "H = U + PV kyun likha jaata hai?",
+       "a": "Kyunki dabav-aayatan kaam alag karte hain."
+      },
+      {
+       "q": "Entropy badhne wale 2 udaharan.",
+       "a": "Barf ka pighalna; gas ka failna."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -188,6 +272,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Bhathi-kalap kriya ke 2 udaharan likho.",
+       "a": "Lakdi jalna, sans leshna (respiration)."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek kriya me delta H = -50 kJ aur delta S = +100 J/K hai 300 K par - delta G nikaalo.",
+       "a": "delta G = -50000 - 300(100) = -80000 J = -80 kJ (sphoort)."
+      },
+      {
+       "q": "Hess ke niyam ka ek udaharan likho.",
+       "a": "CO2 banne ka poora rasta - ek hi delta H."
+      },
+      {
+       "q": "Sign convention samjhao (q aur w ke chinh).",
+       "a": "System par kaam +, system dwara -; ooshma nikalne par q - ."
+      }
+     ]
     }
    ]
   },

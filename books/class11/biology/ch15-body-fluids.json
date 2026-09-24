@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: body fluids and circulation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: body fluids and circulation",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Rakt ke 3 koshikayein likho.",
+    "SA node kya karta hai?",
+    "BP ka saamaanya maan?"
    ]
   },
   {
@@ -154,7 +157,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Khun jamaav me kaun?",
+       "options": [
+        "platelets",
+        "RBC",
+        "WBC"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "O2 kaun dhalta hai?",
+       "options": [
+        "RBC",
+        "WBC",
+        "plasma"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hriday ke kitne kaksh?",
+       "options": [
+        "4",
+        "2",
+        "3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pacemaker kaun?",
+       "options": [
+        "SA node",
+        "AV node",
+        "ECG"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "BP ka saamaanya maan?",
+       "options": [
+        "120/80",
+        "80/120",
+        "200/100"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Rakt ka pH kitna?",
+       "a": "lagbhag 7.4."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Rakt ka pH kitna?",
+       "a": "lagbhag 7.4."
+      },
+      {
+       "q": "Universal donor kaun?",
+       "a": "O negative (sabse surakshit)."
+      },
+      {
+       "q": "Lymph ka kaam likho.",
+       "a": "Vahika me taral lautaana aur raksha."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -180,6 +264,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek ECG ka chitra dekho aur uske bhaag likho.",
+       "a": "P, QRS, T wave."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Manav hriday ka varnan likho (4 kaksh aur valve ke saath).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Rakt ke 3 koshikaon ka kaam likho.",
+       "a": "RBC, WBC, platelets."
+      }
+     ]
     }
    ]
   },

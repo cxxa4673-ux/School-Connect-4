@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, coordinate, quadrant, abscissa, ordinate",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Solved example, coordinate, quadrant, abscissa, ordinate",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Origin ke coordinate kya hain?",
+    "Quadrant II me kon se chinh hote hain?",
+    "Doori ka sutra likho."
    ]
   },
   {
@@ -172,7 +175,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Origin ke nirdeshank?",
+       "options": [
+        "(0,0)",
+        "(1,1)",
+        "(0,1)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(-3, 2) kis quadrant me?",
+       "options": [
+        "II",
+        "I",
+        "III"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x-aksh par bindu ka y?",
+       "options": [
+        "0",
+        "1",
+        "x"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(0,0) se (5,12) ki doori?",
+       "options": [
+        "13",
+        "17",
+        "12"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(2,3) ka abscissa?",
+       "options": [
+        "2",
+        "3",
+        "5"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Bindu P(x, y) dono akshon se barabar door hai aur (8, 6) se 10 unit door hai - P nikaalo.",
+       "a": "x = y maan kar: (x-8)^2 + (x-6)^2 = 100 -> x = 0 ya 14: P(0,0) ya P(14,14)."
+      },
+      {
+       "q": "Ek khiladi 3 m north aur 4 m east chala. Prarambhik bindu se doori nikaalo.",
+       "a": "5 m."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "(4, 0) kahan hai?",
+       "a": "x-aksh par (y = 0)."
+      },
+      {
+       "q": "(-5, -5) ka quadrant likho.",
+       "a": "III."
+      },
+      {
+       "q": "(1, 2) aur (4, 6) ki doori?",
+       "a": "5 units."
+      },
+      {
+       "q": "(a, b) ka ordinate kaun?",
+       "a": "b."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -198,6 +290,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek khiladi 3 m north aur 4 m east chala. Prarambhik bindu se doori nikaalo.",
+       "a": "5 m."
+      },
+      {
+       "q": "Kyun GPS ko coordinates chahiye - 4 line likho.",
+       "a": "Har jagah ka nishchit pata dene ke liye - nakshe aur raaste batane me madad."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Sidh karo ki (3, 4), (7, 4), (7, 8) ek samkon triangle banate hain.",
+       "a": "Side lengths: 4, 4, sqrt(32) - Pythagoras lagu hota hai."
+      },
+      {
+       "q": "Bindu P(x, y) dono akshon se barabar door hai aur (8, 6) se 10 unit door hai - P nikaalo.",
+       "a": "x = y maan kar: (x-8)^2 + (x-6)^2 = 100 -> x = 0 ya 14: P(0,0) ya P(14,14)."
+      }
+     ]
     }
    ]
   },

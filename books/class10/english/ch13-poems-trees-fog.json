@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: imagery, metaphor, personification, freedom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: imagery, metaphor, personification, freedom",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Ped kahan the aur kahan jaana chahte the?",
+    "Fog ko kis se tulna kiya gaya?",
+    "Personification ka udaharan do."
    ]
   },
   {
@@ -139,7 +142,106 @@
   {
    "type": "exercise",
    "title": "Abhyas - board pattern",
-   "sections": []
+   "sections": [
+    {
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"Fog\" ka kavi?",
+       "options": [
+        "Carl Sandburg",
+        "Adrienne Rich",
+        "Frost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fog ko kis se tulna?",
+       "options": [
+        "billi",
+        "kutta",
+        "pakshi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"The Trees\" me kya?",
+       "options": [
+        "ped jungle lautta",
+        "ped sookhe",
+        "ped kate"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Personification kya hai?",
+       "options": [
+        "cheezon ko insaan jaisa banana",
+        "tulna karna",
+        "chhipana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dono kavitaon me?",
+       "options": [
+        "imagery",
+        "humour",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Fog kaise aata hai?",
+       "a": "Billi ki tarah - chupke se."
+      },
+      {
+       "q": "\"The Trees\" ka sandesh?",
+       "a": "Azaadi ki chah aur sangharsh."
+      },
+      {
+       "q": "Metaphor aur simile me farak?",
+       "a": "Simile me \"like/as\"; metaphor me seedha tulna."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne aas-paas ki dhoondh (kohere) ka varnan 4 line me likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Kisi ek cheez ko insaan jaisa likho - 3 line.",
+       "a": "Apne shabdon me likho: \"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain. Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe (roots) ka kaam karna."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"The Trees\" ka bhavarth 100 shabdon me likho.",
+       "a": "Ped ka bandhan, azaadi ki chah, nayi pattiyan."
+      },
+      {
+       "q": "\"Fog\" chhoti kavita hai par jaadu hai - 6 line likho.",
+       "a": "Metaphor aur imagery."
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "box",

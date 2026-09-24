@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: authority, danda, nyaya, checks and balances"
+    "Zaroori: authority, danda, nyaya, checks and balances",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Authority ke 3 prakar likho.",
+    "Kautilya ne kis par bal diya?",
+    "Checks and balances kya hai?",
     "Apne school ki satta ka chart banao: principal, teacher, monitor, student council. Kaun kya faisla karta hai?"
    ]
   },
@@ -151,7 +154,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Samvidhan se aane wali satta?",
+       "options": [
+        "kanooni",
+        "paramparik",
+        "charismatika"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Arthashastra kisne likhi?",
+       "options": [
+        "Kautilya",
+        "Ashoka",
+        "Chanakya se pehle"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me satta ka srot?",
+       "options": [
+        "janta",
+        "fauj",
+        "raja"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Teen ang me se kanoon kaunsa banata hai?",
+       "options": [
+        "vidhayika",
+        "karyapalika",
+        "nyaypalika"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Zimmedari aur jawabdehi me farak likho.",
+       "a": "Kaam karna (zimmedari) aur uski jaanch (jawabdehi)."
+      },
+      {
+       "q": "Shukranitisara me kya likha hai?",
+       "a": "Naitik shasan aur praja ka kalyan."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +237,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Authority ke 4 gun likho (sahi satta ke).",
+       "a": "Kanoon ke andar, jawabdeh, nishpaksh, janta ke vishwas wala."
+      },
+      {
+       "q": "Bharat ke 3 ang likho aur unka kaam.",
+       "a": "Vidhayika - kanoon; Karyapalika - lagu; Nyaypalika - insaaf."
+      }
+     ]
     }
    ]
   },

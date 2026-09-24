@@ -28,7 +28,7 @@ def main(only=None):
         print('  FAIL', n, '->', e)
 
     # the generators rewrite the chapter JSON, so post-processing runs after them
-    steps = [('board_pack.py', ['--apply']), ('illus_insert.py', ['--apply'])]
+    steps = [('deepen.py', ['--apply']), ('board_pack.py', ['--apply']), ('illus_insert.py', ['--apply'])]
     for script, args in steps:
         r = subprocess.run([sys.executable, os.path.join(HERE, script)] + args,
                            cwd=ROOT, capture_output=True, text=True)

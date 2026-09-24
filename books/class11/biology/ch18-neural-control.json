@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: neural control and coordination"
+    "Zaroori: neural control and coordination",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Neuron ke bhaag likho.",
+    "Reflex action kya hai?",
+    "Cerebellum ka kaam?",
     "Halke se hath hatheli par chhu kar dekho - ungliyan apne aap mudi? 4 line."
    ]
   },
@@ -151,7 +154,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Santulan ka kendra?",
+       "options": [
+        "cerebellum",
+        "cerebrum",
+        "medulla"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shaans ka niyantran?",
+       "options": [
+        "medulla",
+        "thalamus",
+        "cerebrum"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neuron ka lamha (long) bhaag?",
+       "options": [
+        "axon",
+        "dendrite",
+        "kaya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Reflex action kahan se?",
+       "options": [
+        "spinal cord",
+        "cerebrum",
+        "cerebellum"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "CSF ka kaam?",
+       "options": [
+        "shock se raksha",
+        "shaans",
+        "pachan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Nervous system ke 2 bhaag likho.",
+       "a": "Central aur peripheral."
+      },
+      {
+       "q": "Neurotransmitter kya hai?",
+       "a": "Rasayan jo synapse par sandesh pahunchata hai."
+      },
+      {
+       "q": "Sympathetic aur parasympathetic me farak.",
+       "a": "Emergency aur aaram ke liye."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +250,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Andhere se akele nikalna - kis ang ne kaam kiya? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Mastishk ke bhaag aur unke kaam likho (6 line).",
+       "a": "Cerebrum, cerebellum, medulla, thalamus."
+      },
+      {
+       "q": "Reflex arc ka varnan karo.",
+       "a": "Receptor, sensory neuron, spinal cord, motor neuron, effector."
+      }
+     ]
     }
    ]
   },

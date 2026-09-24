@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: political science (rajnitishastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: political science (rajnitishastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Samvidhan kab lagu hua?",
+    "Mool adhikar kya hain?",
+    "Loktantra me vote ka mahatva?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Samvidhan kab lagu?",
+       "options": [
+        "26 Jan 1950",
+        "15 Aug 1947",
+        "1952"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mool adhikar kitne?",
+       "options": [
+        "6",
+        "4",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vidhayika ka kaam?",
+       "options": [
+        "kanoon banana",
+        "nyay",
+        "tax"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Federalism kis ke beech?",
+       "options": [
+        "kendra aur rajya",
+        "do desh",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Panchayat kis star par?",
+       "options": [
+        "gaon",
+        "desh",
+        "rajya"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Loktantra ka matlab likho.",
+       "a": "Janta ka, janta ke liye shasan."
+      },
+      {
+       "q": "Mool kartavya ka ek udaharan.",
+       "a": "Samvidhan ka palan, rashtriya nishan ka samman."
+      },
+      {
+       "q": "Ambedkar ko samvidhan ka nirmata kyun kehte hain?",
+       "a": "Draft committee ke adhyaksh."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek loktantrik mulya likho jise tum roz jee sakte ho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Mool adhikaron ki 6 suchi likho.",
+       "a": "Samanata, swatantrata, shoshan ke viruddh, dharm, sanskriti-shiksha, samvidhan upchar."
+      },
+      {
+       "q": "Sanghvad ke fayde aur chunauti likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Nagrik ke 3 kartavya likho.",
+       "a": "Vote, kanoon palan, samman."
+      }
+     ]
     }
    ]
   },

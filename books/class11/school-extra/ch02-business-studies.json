@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: business studies",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: business studies",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Vyapar ka uddeshya kya hai?",
+    "Company aur partnership me farak?",
+    "Social responsibility kya hai?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sole proprietor ka dayitva?",
+       "options": [
+        "aseem",
+        "seemit",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Company me member ka dayitva?",
+       "options": [
+        "seemit",
+        "aseem",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cooperative me vote?",
+       "options": [
+        "ek vyakti ek vote",
+        "paisa ke hisaab",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Business environment me?",
+       "options": [
+        "aarthik aur samajik",
+        "sirf aarthik",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Partnership me kitne sajhedar?",
+       "options": [
+        "2+",
+        "1",
+        "10"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Vyapar aur vyavsay me farak.",
+       "a": "Vyapar - kharid-bikri; vyavsay - bada daayra."
+      },
+      {
+       "q": "Fayda aur laabh me farak likho.",
+       "a": "Faayda samajik; laabh paisa."
+      },
+      {
+       "q": "HUF ka matlab likho.",
+       "a": "Hindu Undivided Family."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek chhote vyapar ka idea likho (5 line) - kaunsa roop chunoge?",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Sole proprietorship ke 3 fayde aur nuksaan likho.",
+       "a": "Sole ka arth: ek maalik, aseem dayitva."
+      },
+      {
+       "q": "Company ke 4 gun likho.",
+       "a": "Alag vyakti, limited dayitva, transferable shares, perpetual."
+      },
+      {
+       "q": "Social responsibility ke 3 udaharan likho.",
+       "a": "Paryavaran, karyakarta, samuday."
+      }
+     ]
     }
    ]
   },

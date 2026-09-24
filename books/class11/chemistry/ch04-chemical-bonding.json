@@ -49,7 +49,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: chemical bonding and molecular structure",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -73,8 +75,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: chemical bonding and molecular structure",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Ionic aur covalent bandh me farak likho.",
+    "VSEPR kya batata hai?",
+    "H-bond ka ek udaharan do?"
    ]
   },
   {
@@ -172,7 +175,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "NaCl me kaunsa bandh?",
+       "options": [
+        "ionic",
+        "covalent",
+        "H-bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "CH4 ka aakar?",
+       "options": [
+        "tetrahedral",
+        "linear",
+        "bent"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "sp2 ka kona?",
+       "options": [
+        "120°",
+        "180°",
+        "109.5°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bandh order ka sutra?",
+       "options": [
+        "(bandhi - virodhi)/2",
+        "bandhi + virodhi",
+        "n/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pani me kaun sa bandh?",
+       "options": [
+        "H-bond",
+        "ionic",
+        "metallic"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Bindu niyam likho.",
+       "a": "Atom 8 electron paana chahta hai."
+      },
+      {
+       "q": "Hybridisation ke 3 prakar likho.",
+       "a": "sp, sp2, sp3."
+      },
+      {
+       "q": "Resonance kya hai?",
+       "a": "Ek hi anu ke kai samvidha (structures)."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -198,6 +271,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apni kitaab me 3 yogik chuno aur bandh batao.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "CH4, NH3 aur H2O ke aakar aur kone samjhao.",
+       "a": "Lone pair ke karan kona ghatta hai: 109.5 -> 107 -> 104.5."
+      },
+      {
+       "q": "O2 ke anu ka MO varnan likho.",
+       "a": "Do apari (unpaired) electron - paramagnetic."
+      },
+      {
+       "q": "Covalent bandh ki 2 khasiyat likho.",
+       "a": "Saanjha electron, nishchit disha."
+      }
+     ]
     }
    ]
   },

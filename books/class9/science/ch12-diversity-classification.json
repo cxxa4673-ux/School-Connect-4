@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vividhta, vargikaran, binomial, kingdom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: vividhta, vargikaran, binomial, kingdom",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Vargikaran ke 5 starr likho.",
+    "Binomial nomenclature kya hai?",
+    "Biodiversity kyun zaroori hai?"
    ]
   },
   {
@@ -160,7 +163,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Nucleus kis kingdom me nahi?",
+       "options": [
+        "Monera",
+        "Protista",
+        "Fungi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mushroom kis kingdom me?",
+       "options": [
+        "Fungi",
+        "Plantae",
+        "Animalia"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Homo sapiens kya hai?",
+       "options": [
+        "do-naam paddhati",
+        "kingdom",
+        "family"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Biodiversity ka matlab?",
+       "options": [
+        "jeev vividhta",
+        "ek hi jeev",
+        "paryavaran"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanrakshan ka ek tarika?",
+       "options": [
+        "national park",
+        "jangal kaatna",
+        "shikar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Vargikaran ke 3 fayde likho.",
+       "a": "Padhna aasan, tulna aasan, samajh aasan."
+      },
+      {
+       "q": "Ek Protista ka udaharan do.",
+       "a": "Amoeba ya Euglena."
+      },
+      {
+       "q": "Binomial nomenclature ke do naam likho.",
+       "a": "Genus aur species."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -186,6 +259,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek jeev 2 naam se jaana jaata hai - \"Mangifera indica\". Kaun sa jeev?",
+       "a": "Aam (mango)."
+      },
+      {
+       "q": "Kyun vargikaran ke bina jeev vigyan padhna mushkil hai - 4 line likho.",
+       "a": "Laakhon prajatiyaan hain; naam aur gun ke hisaab se baant kar padhna aasan hota hai."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Paanch kingdom likho aur ek-ek udaharan do.",
+       "a": "Monera - bacteria; Protista - Amoeba; Fungi - mushroom; Plantae - neem; Animalia - manav."
+      },
+      {
+       "q": "Bharat ki jeev vividhta ke 5 karan likho.",
+       "a": "Alag jalvayu, pahad-maidan-samundar, jungle, nadiyaan, sanrakshit chetre."
+      },
+      {
+       "q": "Jeev vividhta bachane ke 5 tarike likho.",
+       "a": "Sanrakshit chetre, ped lagana, shikar par rok, prachar, pradushan kam."
+      }
+     ]
     }
    ]
   },

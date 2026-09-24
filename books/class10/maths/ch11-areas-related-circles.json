@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, trijya, ttriya-khand, chhap, vritt-khand",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Solved example, trijya, ttriya-khand, chhap, vritt-khand",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Vritt ka kshetrafal sutra likho.",
+    "Sector ka area kaise nikaalte hain?",
+    "pi ki value kitni hoti hai?"
    ]
   },
   {
@@ -160,7 +163,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Vritt ka area?",
+       "options": [
+        "pir^2",
+        "2pir",
+        "pir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "180° sector ka area?",
+       "options": [
+        "pir^2/2",
+        "pir^2",
+        "2pir^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paridhi ka formula?",
+       "options": [
+        "2pir",
+        "pir^2",
+        "pid/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Arc ki lambai me theta kis me?",
+       "options": [
+        "degree",
+        "cm",
+        "radian hamesha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "14 cm trijya ke vritt ka area (pi = 22/7)?",
+       "options": [
+        "616 cm^2",
+        "308 cm^2",
+        "88 cm^2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "21 cm trijya ka kshetrafal nikaalo.",
+       "a": "pir^2 = (22/7)x441 = 1386 cm^2."
+      },
+      {
+       "q": "60° sector ka area (r = 7) nikaalo.",
+       "a": "(1/6) x 154 lagbhag 25.7 cm^2."
+      },
+      {
+       "q": "Ek vritt ka vyas 28 cm hai; 90° ttriya-khand ka area aur arc ki lambai nikaalo.",
+       "a": "r = 14; area = (1/4)(22/7)(196) = 154 cm^2; arc = 22 cm."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "21 cm trijya ka kshetrafal nikaalo.",
+       "a": "pir^2 = (22/7)x441 = 1386 cm^2."
+      },
+      {
+       "q": "60° sector ka area (r = 7) nikaalo.",
+       "a": "(1/6) x 154 lagbhag 25.7 cm^2."
+      },
+      {
+       "q": "Arc ki lambai ka sutra likho.",
+       "a": "(theta/360) x 2pir."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -186,6 +278,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek chakki (wheel) ka vyas 70 cm hai. 1 km chalne me kitne chakkar lagega?",
+       "a": "Paridhi = 220 cm = 2.2 m; 1000/2.2 lagbhag 455 chakkar."
+      },
+      {
+       "q": "Ek garden me 7 m trijya ka gool (circular) flower bed hai; 2 m chaurai ka rasta uske bahar. Rasta ka area nikaalo.",
+       "a": "pi(9^2 - 7^2) = pi x 32 lagbhag 100.5 m^2."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek vritt ka vyas 28 cm hai; 90° ttriya-khand ka area aur arc ki lambai nikaalo.",
+       "a": "r = 14; area = (1/4)(22/7)(196) = 154 cm^2; arc = 22 cm."
+      },
+      {
+       "q": "14 cm trijya ke vritt me 30° ka sector; kshetrafal nikaalo.",
+       "a": "(30/360)(22/7)(196) = 51.3 cm^2."
+      },
+      {
+       "q": "Ek ring ki bahari trijya 10 cm aur andar ki 6 cm - ring ka area?",
+       "a": "pi(100-36) = 64pi lagbhag 201 cm^2."
+      }
+     ]
     }
    ]
   },

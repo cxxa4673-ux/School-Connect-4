@@ -50,7 +50,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: hydrocarbons"
+    "Zaroori: hydrocarbons",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -74,7 +75,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Alkane aur alkene me farak likho.",
+    "Markovnikov ka niyam likho.",
+    "Benzene sthir kyun hai?",
     "Ghar me LPG cylinder ka label dekho - kis gais ka naam likha hai? 4 line."
    ]
   },
@@ -164,7 +167,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Methane ka sutra?",
+       "options": [
+        "CH4",
+        "C2H6",
+        "C2H4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Alkene me bandh?",
+       "options": [
+        "double",
+        "single",
+        "triple"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Benzene me kitne karbon?",
+       "options": [
+        "6",
+        "5",
+        "7"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LPG me kaun?",
+       "options": [
+        "butane/propane",
+        "methane",
+        "ethane"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Markovnikov ka niyam kis me?",
+       "options": [
+        "addition",
+        "substitution",
+        "elimination"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "LPG aur CNG me farak likho - 4 line.",
+       "a": "LPG butane/propane (bhaari), CNG methane (halka)."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "CNG ka mukhya gais kaun?",
+       "a": "Methane."
+      },
+      {
+       "q": "Cracking kya hai?",
+       "a": "Bade hydrocarbon ko todkar chhote banana."
+      },
+      {
+       "q": "Alkyne ka ek udaharan likho.",
+       "a": "Ethyne (C2H2)."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -190,6 +274,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "LPG aur CNG me farak likho - 4 line.",
+       "a": "LPG butane/propane (bhaari), CNG methane (halka)."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Alkene ki addition kriya samjhao (ethene + HBr).",
+       "a": "Markovnikov ke hisaab se product banta hai."
+      },
+      {
+       "q": "Benzene ki sanrachna banao aur resonance samjhao.",
+       "a": "6 pi electron delocalised."
+      },
+      {
+       "q": "Hydrocarbon ke 3 pradushan ki jaanch likho.",
+       "a": "CO, unburnt HC, dhuaan."
+      }
+     ]
     }
    ]
   },

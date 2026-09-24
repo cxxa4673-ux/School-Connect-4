@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: limits and derivatives",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: limits and derivatives",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Limit aur avkalaj me sambandh?",
+    "d/dx (x^5) = ?",
+    "Derivative ka bhaotik matlab?"
    ]
   },
   {
@@ -158,7 +161,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "lim (x->2) 3x + 1 = ?",
+       "options": [
+        "7",
+        "6",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "d/dx (x^3) = ?",
+       "options": [
+        "3x^2",
+        "x^2",
+        "3x"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "d/dx (sin x) = ?",
+       "options": [
+        "cos x",
+        "-sin x",
+        "tan x"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "lim (x->0) sin x/x = ?",
+       "options": [
+        "1",
+        "0",
+        "infinite"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Velocity kis ka avkalaj hai?",
+       "options": [
+        "sthaan",
+        "tvaran",
+        "samay"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "lim (x -> 3) (x^2 - 9)/(x - 3) nikaalo.",
+       "a": "x + 3 -> 6."
+      },
+      {
+       "q": "f(x) = x^2 + 3x ka avkalaj pehle siddhant se nikaalo.",
+       "a": "f'(x) = 2x + 3."
+      },
+      {
+       "q": "s = 5t^2 + 2t ho to t = 2 par veg aur tvaran nikaalo.",
+       "a": "v = 10t + 2 = 22; a = 10."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Limit ki paribhasha likho.",
+       "a": "Phalan ka nazdeeki maan."
+      },
+      {
+       "q": "d/dx (5x^4) likho.",
+       "a": "20x^3."
+      },
+      {
+       "q": "Avkalaj ka geometric matlab?",
+       "a": "Graaf ki dhalan."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -184,6 +276,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Graaf par dhalan (slope) ko dikhao - ek rekha ka example.",
+       "a": "Apne shabdon me likho: Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai. Left-hand aur right-hand limit barabar ho to limit hoti hai."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "lim (x -> 3) (x^2 - 9)/(x - 3) nikaalo.",
+       "a": "x + 3 -> 6."
+      },
+      {
+       "q": "f(x) = x^2 + 3x ka avkalaj pehle siddhant se nikaalo.",
+       "a": "f'(x) = 2x + 3."
+      },
+      {
+       "q": "s = 5t^2 + 2t ho to t = 2 par veg aur tvaran nikaalo.",
+       "a": "v = 10t + 2 = 22; a = 10."
+      }
+     ]
     }
    ]
   },

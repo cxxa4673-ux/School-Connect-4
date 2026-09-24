@@ -198,7 +198,59 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Assertion-Reason",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Current wale taar ke paas compass sui?",
+       "options": [
+        "mudti hai",
+        "kuch nahi hota",
+        "gir jaati hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Motor kis niyam par?",
+       "options": [
+        "left-hand rule",
+        "right-hand rule",
+        "Ohm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me AC ki aavritti?",
+       "options": [
+        "50 Hz",
+        "60 Hz",
+        "100 Hz"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Induced current kab banta hai?",
+       "options": [
+        "chumbkiya kshetra badalne par",
+        "rokne par",
+        "garmi par"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fuse kis liye?",
+       "options": [
+        "suraksha",
+        "garmi",
+        "awaaz"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Assertion-Reason",
      "marks": "1",
      "type": "ar",
      "items": [
@@ -246,7 +298,7 @@
      "instruction": "Dono kathan padho aur sahi vikalp chuno."
     },
     {
-     "name": "Section B. Bahut chhote uttar",
+     "name": "Section C. Bahut chhote uttar",
      "marks": "1",
      "items": [
       {
@@ -264,7 +316,36 @@
      ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
+     "name": "Section D. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Kyun gharelu wiring me earthing zaroori hai?",
+       "a": "Kharab insulation par current zameen me chala jaata hai, shock se bachav hota hai."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section E. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Chumbak ke 2 gun likho.",
+       "a": "North-south me rukna; dhruv ka niyam."
+      },
+      {
+       "q": "Solenoid kya hai?",
+       "a": "Bahut se turns ka coil jo chumbak ki tarah kaam karta hai."
+      },
+      {
+       "q": "Fleming ka left-hand rule kis liye?",
+       "a": "Motor me bal ki disha ke liye."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Laghu uttariya prashn",
      "marks": "3",
      "items": [
       {
@@ -282,7 +363,7 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
+     "name": "Section G. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -315,7 +396,7 @@
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
     },
     {
-     "name": "Section E. Prayog / practical adharit prashn",
+     "name": "Section H. Prayog / practical adharit prashn",
      "marks": "2-3",
      "items": [
       {
@@ -325,7 +406,7 @@
      ]
     },
     {
-     "name": "Section F. Kaushal (competency) adharit prashn",
+     "name": "Section I. Kaushal (competency) adharit prashn",
      "marks": "4",
      "items": [
       {
@@ -335,6 +416,24 @@
       {
        "q": "Bijli ghar me generator ka upyog kyun hota hai aur DC ke bajay AC kyun bhejte hain?",
        "a": "AC ka voltage transformer se aasani se badalta hai, isliye door tak bhejne me kharcha kam hota hai."
+      }
+     ]
+    },
+    {
+     "name": "Section J. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Vidyut motor kaise kaam karta hai - 5 line likho (energy badlav ke saath).",
+       "a": "Current + magnet -> bal -> coil ghoomti hai; electrical energy se mechanical energy."
+      },
+      {
+       "q": "EM induction kya hai? Fleming ke right-hand rule ko samjhao.",
+       "a": "Chumbak aur coil ke beech relative gati se current paida hota hai; rule se current ki disha pata karte hain."
+      },
+      {
+       "q": "Bijli se bachne ke 5 niyam likho.",
+       "a": "MCB/fuse, earthing, sookhe haath, kharab taar theek karna, bade se madad."
       }
      ]
     }

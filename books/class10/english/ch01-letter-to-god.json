@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: faith, hope, honesty, irony",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: faith, hope, honesty, irony",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Lencho ne bhagwan ko chitthi kyun likhi?",
+    "Post office ke logon ne kya kiya?",
+    "Lencho ne daakiye par ilzaam kyun lagaya?"
    ]
   },
   {
@@ -146,7 +149,81 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lencho ka pesha kya tha?",
+       "options": [
+        "kisan",
+        "daakiya",
+        "adhyapak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lencho ne kitne peso maange?",
+       "options": [
+        "100",
+        "70",
+        "50"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Karmchariyon ne kitna bheja?",
+       "options": [
+        "70",
+        "100",
+        "30"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chitthi par kya likha tha?",
+       "options": [
+        "God",
+        "Lencho",
+        "Postmaster"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka mool bhav?",
+       "options": [
+        "aastha aur irony",
+        "paisa",
+        "mehnat"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Lencho ki fasal kaise tabah hui?",
+       "a": "Toofani baarish se."
+      },
+      {
+       "q": "Lencho ka bhagwan par vishwas kaisa tha?",
+       "a": "Andha aur adig (unbreakable) vishwas."
+      },
+      {
+       "q": "Postmaster ne kya kiya?",
+       "a": "Chanda jama karke chitthi ka jawaab bheja."
+      },
+      {
+       "q": "Yeh kahani kaunsi irony dikhati hai?",
+       "a": "Lencho ne imaandar logon par chor ka ilzaam lagaya."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Yeh kahani kahaan ki hai?",
+       "a": "Latin America (Mexico jaisa) - sookhe kshetra."
+      },
+      {
+       "q": "Irony (vyang) kya hai? Is kahani me ek udaharan do.",
+       "a": "Jab vachan se ulta arth nikle - daakiye par chor ka ilzaam."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Lencho ka charitran 100 shabdon me likho - mehnat, aastha aur saralta ke saath.",
+       "a": "Kisan, mehnati, bhagwan par vishwas, saral, gusse me ilzaam."
+      },
+      {
+       "q": "\"Aastha\" par ek anuchhed likho - Lencho ke vishwas se seekh lete hue.",
+       "a": "Aastha andar ki shakti hai; mushkil me sahara deti hai."
+      }
+     ]
     }
    ]
   },

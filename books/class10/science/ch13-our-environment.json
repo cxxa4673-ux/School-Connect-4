@@ -198,7 +198,59 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Assertion-Reason",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Oorja ka kitna hissa aage jaata hai?",
+       "options": [
+        "10%",
+        "50%",
+        "100%"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ozone parat humein kis se bachaati hai?",
+       "options": [
+        "UV kirne",
+        "barish",
+        "hawa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "CFC kaise pahunchta hai?",
+       "options": [
+        "fridge/AC se",
+        "ped se",
+        "mitti se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Plastic kaisa kachra?",
+       "options": [
+        "non-biodegradable",
+        "biodegradable",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Utpadak kaun?",
+       "options": [
+        "ghaas",
+        "sher",
+        "bakri"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Assertion-Reason",
      "marks": "1",
      "type": "ar",
      "items": [
@@ -246,7 +298,7 @@
      "instruction": "Dono kathan padho aur sahi vikalp chuno."
     },
     {
-     "name": "Section B. Bahut chhote uttar",
+     "name": "Section C. Bahut chhote uttar",
      "marks": "1",
      "items": [
       {
@@ -264,7 +316,25 @@
      ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
+     "name": "Section D. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ek food chain likho.",
+       "a": "Ghaas -> tiddi -> mendhak -> saanp."
+      },
+      {
+       "q": "3R ka matlab kya hai?",
+       "a": "Reduce, Reuse, Recycle."
+      },
+      {
+       "q": "Greenhouse gas ke 2 naam likho.",
+       "a": "CO2 aur methane."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Laghu uttariya prashn",
      "marks": "3",
      "items": [
       {
@@ -282,7 +352,7 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
+     "name": "Section F. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -315,7 +385,7 @@
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
     },
     {
-     "name": "Section E. Prayog / practical adharit prashn",
+     "name": "Section G. Prayog / practical adharit prashn",
      "marks": "2-3",
      "items": [
       {
@@ -325,7 +395,7 @@
      ]
     },
     {
-     "name": "Section F. Kaushal (competency) adharit prashn",
+     "name": "Section H. Kaushal (competency) adharit prashn",
      "marks": "4",
      "items": [
       {
@@ -335,6 +405,24 @@
       {
        "q": "Kyun sher (top carnivore) ki sankhya sabse kam hoti hai?",
        "a": "Kyunki urja ke 10% niyam se sabse kam urja us level tak pahunchti hai."
+      }
+     ]
+    },
+    {
+     "name": "Section I. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ozone parat ka ksharan kaise hota hai - 5 line likho aur bachav batao.",
+       "a": "CFC UV se tootkar chlorine deta hai jo ozone todta hai; AC/fridge ka purana gas safely dispose karo."
+      },
+      {
+       "q": "Kachra prabandhan ke 5 tarike likho.",
+       "a": "Alag karna, compost, recycle, plastic kam, kachra jalaana nahi."
+      },
+      {
+       "q": "Food chain me oorja kam kyun hoti hai - 5 line likho.",
+       "a": "Har level par oorja shwasan, garmi aur kachra me nikal jaati hai - 10% niyam."
       }
      ]
     }

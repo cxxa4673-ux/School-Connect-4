@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: three dimensional geometry",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: three dimensional geometry",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Rekha ka samikaran likho.",
+    "Plane ka normal kya hai?",
+    "Bindu se samtal ki doori ka sutra?"
    ]
   },
   {
@@ -146,7 +149,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rekha ka samikaran?",
+       "options": [
+        "(x-x1)/a = (y-y1)/b",
+        "x + y = z",
+        "ax + by = c"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Plane ka normal?",
+       "options": [
+        "(a,b,c)",
+        "(x,y,z)",
+        "(0,0,0)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Do rekhayein lambavat jab?",
+       "options": [
+        "a1a2 + b1b2 + c1c2 = 0",
+        "= 1",
+        "cross = 0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Doori ka sutra?",
+       "options": [
+        "|ax1+by1+cz1-d|/|n|",
+        "ax1+by1",
+        "|n|"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Origin se plane ki doori?",
+       "options": [
+        "|d|/|n|",
+        "d",
+        "0"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "(1,2,3) aur (4,6,9) ke beech doori nikaalo.",
+       "a": "sqrt(9+16+36) = sqrt61."
+      },
+      {
+       "q": "Bindu (1,1,1) se plane x + y + z = 6 ki doori nikaalo.",
+       "a": "|3-6|/sqrt3 = sqrt3."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Direction ratios kya hain?",
+       "a": "Rekha ki disha ke numbers."
+      },
+      {
+       "q": "Samantar rekhayein ka test.",
+       "a": "Direction ratios anupat me."
+      },
+      {
+       "q": "Samtal aur rekh ka kon kaise?",
+       "a": "sin theta = |a.l + b.m + c.n|/..."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +260,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne kamre ke corner ka (x, y, z) soch kar likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "(1,2,3) aur (4,6,9) ke beech doori nikaalo.",
+       "a": "sqrt(9+16+36) = sqrt61."
+      },
+      {
+       "q": "Rekha (x-1)/2 = (y+2)/3 = z/4 aur plane 2x + 3y + 4z = 5 samantar hain?",
+       "a": "Haan, direction = normal."
+      },
+      {
+       "q": "Bindu (1,1,1) se plane x + y + z = 6 ki doori nikaalo.",
+       "a": "|3-6|/sqrt3 = sqrt3."
+      }
+     ]
     }
    ]
   },

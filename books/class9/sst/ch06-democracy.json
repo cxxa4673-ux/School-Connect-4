@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: loktantra, matadhikar, pratinidhi, samvidhan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: loktantra, matadhikar, pratinidhi, samvidhan",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Loktantra ke 3 gun likho.",
+    "Direct aur representative loktantra me farak likho.",
+    "Loktantra ke 4 stambh likho."
    ]
   },
   {
@@ -153,7 +156,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bharat me loktantra kab shuru?",
+       "options": [
+        "1950",
+        "1947",
+        "1935"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Direct democracy ka udaharan?",
+       "options": [
+        "Switzerland",
+        "Bharat",
+        "China"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Loktantra ka 4th stambh?",
+       "options": [
+        "media",
+        "police",
+        "fauj"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vaishali kis liye prasiddh?",
+       "options": [
+        "sabha",
+        "kila",
+        "mandir"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Election Commission ka kaam likho.",
+       "a": "Chunav karana aur unhe nishpaksh rakhna."
+      },
+      {
+       "q": "Loktantra me jawabdehi kyun zaroori?",
+       "a": "Isse sarkar janta ke prati jawaabdeh rehti hai."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -179,6 +239,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Loktantra aur gair-loktantra me 5 farak likho.",
+       "a": "Apne shabdon me likho: Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain. Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi."
+      },
+      {
+       "q": "Loktantra ki 4 chunautiyaan likho aur unka samadhan batao.",
+       "a": "Bhedbhav - shiksha; bhrashtachar - jaankari; garibi - yojana; fake news - sahi jaankari."
+      }
+     ]
     }
    ]
   },

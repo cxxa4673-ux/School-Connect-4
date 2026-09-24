@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: excretory products and their elimination",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: excretory products and their elimination",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Nefron kya hai?",
+    "Mootra banne ke 3 charan likho.",
+    "Dialysis kya hai?"
    ]
   },
   {
@@ -142,7 +145,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Manushya ka utsarjan urja?",
+       "options": [
+        "urea",
+        "ammonia",
+        "uric acid"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nefron kahan?",
+       "options": [
+        "gurda",
+        "liver",
+        "phuphphus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mootra me mukhya?",
+       "options": [
+        "paani aur urea",
+        "protein",
+        "glucose"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pakshi ka utsarjan?",
+       "options": [
+        "uric acid",
+        "urea",
+        "ammonia"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dialysis kis liye?",
+       "options": [
+        "khun saaf karna",
+        "shaans",
+        "pachan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek din me kitna paani peete ho - gin kar likho aur gurde se iska sambandh batao.",
+       "a": "Apne shabdon me likho: Utsarjan (excretion) - shareer se vaij (waste) nikalna. Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Gurde ke kitne bhaag likho.",
+       "a": "Filtration, reabsorption, secretion."
+      },
+      {
+       "q": "Pasina kis ang se?",
+       "a": "Tva (skin) se."
+      },
+      {
+       "q": "Gurde ka 2 kaam likho.",
+       "a": "Vaij nikalna; BP aur paani ka santulan."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -168,6 +252,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek din me kitna paani peete ho - gin kar likho aur gurde se iska sambandh batao.",
+       "a": "Apne shabdon me likho: Utsarjan (excretion) - shareer se vaij (waste) nikalna. Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Mootra banne ki kriya 6 line me samjhao.",
+       "a": "Glomerulus se tubule tak."
+      },
+      {
+       "q": "Gurde rog se bachav ke 4 tarike likho.",
+       "a": "Paani adhik, namak kam, dawa se bachav, check-up."
+      }
+     ]
     }
    ]
   },

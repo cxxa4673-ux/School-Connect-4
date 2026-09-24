@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: linear programming"
+    "Zaroori: linear programming",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Objective function kya hai?",
+    "Feasible region kaha milta hai?",
+    "Optimum kahan milta hai?",
     "Apne 100 rupaye ke pocket money ka plan banao - sabse zyada fayda kaise?"
    ]
   },
@@ -147,7 +150,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Optimum solution kahan?",
+       "options": [
+        "corner points",
+        "beech me",
+        "bahar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Z = 3x + 2y kis prakar ki falan?",
+       "options": [
+        "objective",
+        "constraint",
+        "infeasible"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Feasible region kya hai?",
+       "options": [
+        "shartein poori karne wala kshetra",
+        "koi kshetra nahi",
+        "poora graph"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x >= 0 ka matlab?",
+       "options": [
+        "pehla quadrant",
+        "doosra",
+        "teesra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LP me badha kaise likhte hain?",
+       "options": [
+        "inequalities",
+        "equations",
+        "graph"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Feasible region ke 3 konon par Z nikaalo - sabse bada chuno.",
+       "a": "Feasible ka arth: sabhi shartein poori karne wala area."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Corner point ka mahatva kyun?",
+       "a": "Sabse achha hal wahin milta hai."
+      },
+      {
+       "q": "Infeasible kya hai?",
+       "a": "Jahan koi sambhavy hal nahi."
+      },
+      {
+       "q": "LP ka ek upyog likho.",
+       "a": "Sabse kam kharch me khaana chunna."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -173,6 +257,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne mahine ka kharch (khana, travel) ka LP banao - kam kaise karein? 5 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Z = 3x + 2y ko x + y <= 4, x, y >= 0 me maximise karo.",
+       "a": "Z = 12 at (4,0)."
+      },
+      {
+       "q": "Ek dukaan 2 vastuon par labh deti hai - LP banao aur hal karo.",
+       "a": "Apne shabdon me likho: Rekhik pranayan (linear programming) - sabse kam/sabse zyada ka ganit. Uddeshya falan (objective function) Z = ax + by - maximise/minimise."
+      },
+      {
+       "q": "Feasible region ke 3 konon par Z nikaalo - sabse bada chuno.",
+       "a": "Feasible ka arth: sabhi shartein poori karne wala area."
+      }
+     ]
     }
    ]
   },

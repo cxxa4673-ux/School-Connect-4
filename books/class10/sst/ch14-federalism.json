@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: federalism, union list, state list, decentralisation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: federalism, union list, state list, decentralisation",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Federalism kya hai?",
+    "Concurrent list me kya aata hai?",
+    "Decentralisation ka matlab kya hai?"
    ]
   },
   {
@@ -150,7 +153,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Police kis list me?",
+       "options": [
+        "State",
+        "Union",
+        "Concurrent"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shiksha kis list me?",
+       "options": [
+        "Concurrent",
+        "Union",
+        "State"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rajya Sabha kis liye?",
+       "options": [
+        "rajyaon ka pratinidhitva",
+        "kanoon",
+        "nyay"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "73rd amendment?",
+       "options": [
+        "panchayat",
+        "railway",
+        "tax"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Union list ka ek vishay likho.",
+       "a": "Defence ya currency."
+      },
+      {
+       "q": "Kyun 1956 me rajya banaye gaye?",
+       "a": "Bhasha ke aadhar par."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +236,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Federalism ke 4 gun likho.",
+       "a": "Satta baantna, vividhta ko samman, vikas, ekta."
+      },
+      {
+       "q": "Panchayat raaj ke fayde 5 line me likho.",
+       "a": "Gaon ki zaroorat, local faisla, mahila bhaagidari, vikas."
+      }
+     ]
     }
    ]
   },

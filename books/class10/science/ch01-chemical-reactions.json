@@ -213,7 +213,59 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Assertion-Reason",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "CaCO3 ko garam karne par kya banta hai?",
+       "options": [
+        "CaO + CO2",
+        "Ca + CO2",
+        "Ca(OH)2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jang lagne ka karan?",
+       "options": [
+        "oxidation",
+        "reduction",
+        "displacement"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Visthapan abhikriya ka udaharan?",
+       "options": [
+        "Fe + CuSO4",
+        "CaO + H2O",
+        "NaOH + HCl"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chandi ke bartan kaale kyun pad jaate hain?",
+       "options": [
+        "Ag2S banata hai",
+        "AgCl banta hai",
+        "AgO banta hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rancidity rokne ka tarika?",
+       "options": [
+        "antioxidant milana",
+        "paani daalna",
+        "garmi karna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Assertion-Reason",
      "marks": "1",
      "type": "ar",
      "items": [
@@ -261,7 +313,7 @@
      "instruction": "Dono kathan padho aur sahi vikalp chuno."
     },
     {
-     "name": "Section B. Bahut chhote uttar",
+     "name": "Section C. Bahut chhote uttar",
      "marks": "1",
      "items": [
       {
@@ -279,7 +331,7 @@
      ]
     },
     {
-     "name": "Section C. Sankhyatmak prashn",
+     "name": "Section D. Sankhyatmak prashn",
      "marks": "2-3",
      "items": [
       {
@@ -290,7 +342,29 @@
      "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
     },
     {
-     "name": "Section D. Laghu uttariya prashn",
+     "name": "Section E. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Santulit karo: H2 + O2 -> H2O",
+       "a": "2H2 + O2 -> 2H2O"
+      },
+      {
+       "q": "Ushmakshepi aur utkraman abhikriya me farak likho.",
+       "a": "Endothermic heat leti hai, exothermic heat deti hai."
+      },
+      {
+       "q": "Pb + CuCl2 -> ? samikaran poora karo.",
+       "a": "Pb + CuCl2 -> PbCl2 + Cu"
+      },
+      {
+       "q": "Sanyojan abhikriya ka ek udaharan do.",
+       "a": "2Mg + O2 -> 2MgO"
+      }
+     ]
+    },
+    {
+     "name": "Section F. Laghu uttariya prashn",
      "marks": "3",
      "items": [
       {
@@ -308,7 +382,7 @@
      ]
     },
     {
-     "name": "Section E. Case / source adharit prashn",
+     "name": "Section G. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -341,7 +415,7 @@
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
     },
     {
-     "name": "Section F. Prayog / practical adharit prashn",
+     "name": "Section H. Prayog / practical adharit prashn",
      "marks": "2-3",
      "items": [
       {
@@ -351,7 +425,7 @@
      ]
     },
     {
-     "name": "Section G. Kaushal (competency) adharit prashn",
+     "name": "Section I. Kaushal (competency) adharit prashn",
      "marks": "4",
      "items": [
       {
@@ -361,6 +435,24 @@
       {
        "q": "Aapko ek aisa padarth chahiye jo paani ke sampark me aane par gas de. Kaun sa padarth chunenge aur kyun?",
        "a": "Sodium (ya calcium) - ye kriyashil dhatu hain aur paani se hydrogen gas dete hain; isliye kerosene me rakhe jaate hain."
+      }
+     ]
+    },
+    {
+     "name": "Section J. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Sanyojan aur viyojan abhikriya ke 2-2 udaharan samikaran ke saath likho.",
+       "a": "Sanyojan: 2Mg + O2 -> 2MgO; CaO + H2O -> Ca(OH)2. Viyojan: CaCO3 -> CaO + CO2; 2FeSO4 -> Fe2O3 + SO2 + SO3."
+      },
+      {
+       "q": "Corrosion aur rancidity ko rokne ke 4 tarike likho.",
+       "a": "Paint, greasing/galvanisation, antioxidant, nitrogen flushing/air-tight packing."
+      },
+      {
+       "q": "Zn + CuSO4 abhikriya me kya hoga? Kaaran ke saath likho.",
+       "a": "Zn zyada kriyashil hai, isliye Cu ko hatayega - blue rang halka pad jayega aur Cu jamav banega."
       }
      ]
     }

@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: honesty, deception, contentment, judgement"
+    "Zaroori: honesty, deception, contentment, judgement",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Matilda kaun thi?",
+    "Haar kaisa khoya?",
+    "Hack driver kaun nikla?",
     "Apni 5 icchayein (wants) aur 5 zarooratein (needs) likho - kaun zyada zaroori hai?"
    ]
   },
@@ -144,7 +147,106 @@
   {
    "type": "exercise",
    "title": "Abhyas - board pattern",
-   "sections": []
+   "sections": [
+    {
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Matilda ne kya udhaar liya?",
+       "options": [
+        "haar",
+        "kapde",
+        "gaadi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Matilda kitne saal karz chukaya?",
+       "options": [
+        "10",
+        "5",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Haar asli tha?",
+       "options": [
+        "nahi",
+        "haan",
+        "shayad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hack driver kaun tha?",
+       "options": [
+        "Lutkins ka bhai",
+        "dost",
+        "police"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabak?",
+       "options": [
+        "dhokha pehchaano",
+        "dhan",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Matilda ko kaise pata chala ki haar nakli tha?",
+       "a": "10 saal baad dost ne bataya."
+      },
+      {
+       "q": "Clerk kyun New Mullion gaya?",
+       "a": "Summons dene."
+      },
+      {
+       "q": "Achhi zindagi ka matlab?",
+       "a": "Santosh (contentment) se rehna."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apni ek galti se seekha - 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Dost aur dhokhebaaz me farak kaise pehchaanein - 4 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"The Necklace\" ka saar likho - 100 shabdon me.",
+       "a": "Dikhaava, karz, sach."
+      },
+      {
+       "q": "Dono kahaniyon ka saanjha sandesh - 6 line.",
+       "a": "Dikhawa aur dhokhe se bacho; sach samjho."
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "box",

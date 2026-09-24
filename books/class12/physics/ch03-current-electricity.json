@@ -20,25 +20,44 @@
    "title": "Bharat ke board paper ki drishti se",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: current electricity",
+    "Zaroori: 1. Vidyut dhara aur apvaah (drift velocity), 2. Ohm ka niyam, 3. Pratirodhak aur vishist pratirodh, 4. Cell, emf aur antarik pratirodh, 5. Vidyut urja, shakti aur tap prabhav",
     "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
-   "type": "p",
-   "text": "Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta."
+   "type": "h2",
+   "text": "1. Vidyut dhara aur apvaah (drift velocity)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Ohm ka niyam: V = IR (sthir taap par); R = rho L / A."
+   "text": "Vidyut dhara (current) aavesh ke bahav ki dar hai: I = q/t, iska SI maatrak ampere (A) hai. Chalak me electron pehle se hi hote hain, par ve random gati karte hain - jab battery lagti hai to kshetra unhe ek disha me bahaata hai. Ye dheemi ek-disha gati apvaah veg (drift velocity) kehlati hai, I = n e A v_d.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Pratirodh (resistivity) padarth par nirbhar; taap badhne par dhatu ka rho badhta hai."
+   "text": "Dhara ki disha badlav (conventional current) dhanatmak aavesh ki disha maani jaati hai - matlab electron ke bahav ke ulta. Ye sirf ek parampara hai, par sab numerical isi par hote hain, isliye confuse na ho.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Ohm ka niyam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Pratirodh ke sanyojan: shreni R = R1 + R2; samantar 1/R = 1/R1 + 1/R2."
+   "text": "Sthir taapman par chalak me vidyut dhara vibhav antar ke samanupati hoti hai: V = IR, jahan R pratirodh (resistance) hai aur iska maatrak ohm (ohm) hai. Ohm ka niyam har padarth par nahi lagta - ye dhatu (metal) ke liye lagta hai, par diode, transistor ya galnit (molten) electrolysis ke liye nahi.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pratirodh R = rho l / A hota hai: lambi taar ka pratirodh zyada aur moti taar ka kam. Yahi kaaran hai ki lambi extension wire par bulb halka jalata hai aur heaters me patli, lambe vaale taar (nichrome) lagte hain - jiske rho bahut zyada hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Taapman badhne par dhatu ka pratirodh badhta hai (R = R0(1 + alpha deltaT)) kyunki atom zyada hilte hain aur electron ki raah rukaavt se bhar jaati hai. Germanium jaisi ardchalak me ulta hota hai - wahan taapman se pratirodh kam hota hai.",
+   "deep": true
   },
   {
    "type": "qbox",
@@ -46,41 +65,130 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: current electricity"
+    "Zaroori: 1. Vidyut dhara aur apvaah (drift velocity), 2. Ohm ka niyam, 3. Pratirodhak aur vishist pratirodh, 4. Cell, emf aur antarik pratirodh, 5. Vidyut urja, shakti aur tap prabhav",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
-   "type": "p",
-   "text": "Kirchhoff ke niyam: sanrakshan (junction) aur volta chakra (loop) - kramsh."
+   "type": "h2",
+   "text": "3. Pratirodhak aur vishist pratirodh",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Wheatstone seet (bridge) santulit ho to P/Q = R/S."
+   "text": "Pratirodhak (resistor) ka kaam dhara ko niyantrit karna hai. Vishist pratirodh (resistivity) rho padarth ka apna gun hai, ye taar ke aakar par nirbhar nahi karta. Copper ka rho bahut kam (1.7 x 10^-8 ohm m) hai isliye ye wiring me use hota hai, aur nichrome ka rho zyada (~100 x 10^-8) isliye ye heater/iron me lagta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Potentiometer se EMF aur antar pratiridh (internal resistance) naapna."
+   "text": "Kuchh padarth jaise constantan, manganin ka rho taapman ke saath bahut kam badalta hai - isliye standard pratirodh (resistance box) inhi ke bane hote hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanyojan",
+    "Dhara",
+    "Vibhav",
+    "Tulnatmak pratirodh"
+   ],
+   "rows": [
+    [
+     "Shreni (series)",
+     "Har jagah same",
+     "Bant jaata hai",
+     "R = R1 + R2 + ..."
+    ],
+    [
+     "Samantar (parallel)",
+     "Bant jaati hai",
+     "Har jagah same",
+     "1/R = 1/R1 + 1/R2 + ..."
+    ]
+   ],
+   "widths": [
+    180,
+    150,
+    180,
+    203
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Cell, emf aur antarik pratirodh",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Vidyut urja aur shakti: P = VI = I^2 R = V^2/R; bijli ka bill kWh me."
+   "text": "Cell ka vidyut vahak bal (emf, E) wo voltage hai jab koi dhara nahi behti, aur antarik pratirodh r ke kaaran terminal voltage V = E - Ir hota hai. Isliye jab cell purana hota hai to r badh jaata hai aur bulb ki chamak kam ho jaati hai, chahe emf utna hi rahe.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do cells shreni me jodne par emf jude jaate hain (E1 + E2) aur samantar me same emf par dhara zyada mil sakti hai. Kirchhoff ke niyam jab paripath (circuit) sanyukt ho: (i) sandhi (junction) par kul dhara zero hoti hai, (ii) kisi band loop me vibhav badlavon ka kul yog zero hota hai.",
+   "deep": true
   },
   {
    "type": "qbox",
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ohm ka niyam likho.",
+    "Kirchhoff ke niyam likho.",
+    "Wheatstone seet kya hai?",
     "Torch ki do battery (shreni) aur ek - kya farak dikhta hai? 5 line."
    ]
   },
   {
-   "type": "p",
-   "text": "Taap prabhav (heating effect) aur upyog: heater, bulb, fuse."
+   "type": "box",
+   "kind": "solved",
+   "title": "Solved example",
+   "text": "Ek cell ka emf 2 V aur antarik pratirodh 0.5 ohm hai. Use 3.5 ohm ke pratirodh se joda gaya hai. Dhara aur terminal voltage nikalo.\n(1) I = E/(R + r) = 2/(3.5 + 0.5) = 0.5 A. (2) V = IR = 0.5 x 3.5 = 1.75 V. (3) Check: E - Ir = 2 - 0.5 x 0.5 = 1.75 V  - terminal voltage hamesha emf se kam hota hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Vidyut urja, shakti aur tap prabhav",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Drift veg aur pratiridh ka sambandh - v_d = I / (n A e)."
+   "text": "Vidyut shakti P = VI = I^2R = V^2/R hoti hai aur khapat wali urja E = P t. Board me energy ke liye kWh (commercial unit) maanga jaata hai: 1 kWh = 3.6 x 10^6 J. Ghar ke meter isi kWh ko count karte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Joule ka tap niyam H = I^2 R t batata hai ki pratirodh me vidyut urja ushma me badalti hai. Iron, heater, geyser, bulb sab isi prabhav par chalte hain. Isi prabhav ka bura roop short circuit hai - zyada dhara se taare garam hokar aag pakad sakte hain, isliye fuse lagta hai (usi rating ka, jo overload par pighal jaata hai).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Wheatstone bridge santulit hone par: P/Q = R/S aur galvanometer me dhara zero. Iska upyog pratirodh naapne ke liye (metre bridge) hota hai - ye board me 3-mark ka pasandeeda sawaal hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta.",
+    "Ohm ka niyam: V = IR (sthir taap par); R = rho L / A.",
+    "Pratirodh (resistivity) padarth par nirbhar; taap badhne par dhatu ka rho badhta hai.",
+    "Pratirodh ke sanyojan: shreni R = R1 + R2; samantar 1/R = 1/R1 + 1/R2.",
+    "Kirchhoff ke niyam: sanrakshan (junction) aur volta chakra (loop) - kramsh.",
+    "Wheatstone seet (bridge) santulit ho to P/Q = R/S.",
+    "Potentiometer se EMF aur antar pratiridh (internal resistance) naapna.",
+    "Vidyut urja aur shakti: P = VI = I^2 R = V^2/R; bijli ka bill kWh me.",
+    "Taap prabhav (heating effect) aur upyog: heater, bulb, fuse.",
+    "Drift veg aur pratiridh ka sambandh - v_d = I / (n A e)."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -131,20 +239,12 @@
    "text": "Board se ek raat pehle sirf yahi table padho.",
    "lines": [
     [
-     "Ohm niyam",
-     "V = I R"
+     "Shreni (series)",
+     "Har jagah same"
     ],
     [
-     "Pratirodh",
-     "rho L / A"
-    ],
-    [
-     "Shakti",
-     "V I = I^2 R"
-    ],
-    [
-     "Shreni R",
-     "R1 + R2"
+     "Samantar (parallel)",
+     "Bant jaati hai"
     ]
    ]
   },
@@ -159,7 +259,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ohm niyam?",
+       "options": [
+        "V = IR",
+        "V = I/R",
+        "I = VR"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shakti ka sutra?",
+       "options": [
+        "I^2 R",
+        "IR^2",
+        "V^2 I"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kirchhoff ka niyam kis par?",
+       "options": [
+        "aavesh aur urja",
+        "dravyman",
+        "bal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Potentiometer kis liye?",
+       "options": [
+        "EMF naapna",
+        "dhaara",
+        "taap"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 kWh = ?",
+       "options": [
+        "3.6 x 10^6 J",
+        "1000 J",
+        "3600 J"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "3 ohm aur 6 ohm samantar me ho to saman R nikaalo.",
+       "a": "1/R = 1/3 + 1/6 -> R = 2 ohm."
+      },
+      {
+       "q": "Ek bulb 100 W, 220 V par chalta hai - dhaara nikaalo.",
+       "a": "I = P/V = 0.45 A."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Drift veg kya hai?",
+       "a": "Electron ka ausat veg jisse dhaara banti hai."
+      },
+      {
+       "q": "Fuse kyun lagta hai?",
+       "a": "Adhik dhaara par pighal kar circuit tod de."
+      },
+      {
+       "q": "R ka unit aur symbol likho.",
+       "a": "Ohm (omega)."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -185,6 +370,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ghar ke bijli bill ka 1 mahine ka hisaab likho (unit x rate).",
+       "a": "Apne shabdon me likho: Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta. Ohm ka niyam: V = IR (sthir taap par); R = rho L / A."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "3 ohm aur 6 ohm samantar me ho to saman R nikaalo.",
+       "a": "1/R = 1/3 + 1/6 -> R = 2 ohm."
+      },
+      {
+       "q": "Ek bulb 100 W, 220 V par chalta hai - dhaara nikaalo.",
+       "a": "I = P/V = 0.45 A."
+      },
+      {
+       "q": "Wheatstone seet ka santulan ka niyam likho aur ek udaharan do.",
+       "a": "P/Q = R/S."
+      }
+     ]
     }
    ]
   },
@@ -194,5 +407,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Ohm niyam, R ke sanyojan aur shakti ke numerical - har saal."
   }
- ]
+ ],
+ "deepened": true
 }

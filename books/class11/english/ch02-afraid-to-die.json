@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: we're not afraid to die... if we can all be together",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: we're not afraid to die... if we can all be together",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Toofan kab aaya?",
+    "Bachchon ne kya kaha?",
+    "Kahani ka mool bhav kya hai?"
    ]
   },
   {
@@ -142,7 +145,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak ka naam?",
+       "options": [
+        "Gordon Cook",
+        "Khushwant Singh",
+        "Ruskin Bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jahaaz ko kya takkar maari?",
+       "options": [
+        "lehar",
+        "pahad",
+        "machhli"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachchon ke naam?",
+       "options": [
+        "Sue aur Jonathan",
+        "Anne aur Jim",
+        "Larry aur Herb"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaunsa island mila?",
+       "options": [
+        "Woollard",
+        "Andaman",
+        "Lakshadweep"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka bhav?",
+       "options": [
+        "himmat aur teamwork",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Lekhak ka sapna kya tha?",
+       "a": "Apne parivar ke saath samudri yatra."
+      },
+      {
+       "q": "\"We are not afraid to die\" ka matlab?",
+       "a": "Maut se darr nahi jab sab saath hain."
+      },
+      {
+       "q": "Bachchon ne himmat kaise dikhayi?",
+       "a": "Darte nahi the, madad karte rahe."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -168,6 +241,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek adventure trip ka plan banao (5 line) - kya seekhoge?",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Toofan ke samay ki ghatna 100 shabdon me likho.",
+       "a": "Toofan ka arth: pariksha."
+      },
+      {
+       "q": "Teamwork ka mahatva is kahani se samjhao.",
+       "a": "Larry, Herb, parivar - sab mile."
+      }
+     ]
     }
    ]
   },

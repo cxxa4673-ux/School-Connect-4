@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vritt, sparsh rekha, sparsh bindu, trijya",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: vritt, sparsh rekha, sparsh bindu, trijya",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Tangent aur secant me kya farak hai?",
+    "Sparsh bindu par trijya ka kona kitna?",
+    "Bahari bindu se do tangents barabar hote hain - kya sahi?"
    ]
   },
   {
@@ -155,7 +158,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tangent sparsh bindu par trijya se?",
+       "options": [
+        "lambavat",
+        "samantar",
+        "45°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vyas = ?",
+       "options": [
+        "2r",
+        "r/2",
+        "4r"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bahari bindu se tangents?",
+       "options": [
+        "barabar",
+        "alag",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Secant vritt ko kitne bindu par kaatti?",
+       "options": [
+        "2",
+        "1",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tangent kitne bindu chhooti hai?",
+       "options": [
+        "1",
+        "2",
+        "0"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Tangent ki lambai 5 cm aur r = 12 cm - bahari bindu ki doori?",
+       "a": "sqrt(25+144) = 13 cm."
+      },
+      {
+       "q": "Vritt ke bahari bindu se 8 cm door, tangent ki lambai 6 cm - trijya nikaalo.",
+       "a": "r^2 = 64 - 36 = 28 -> r = 2sqrt7 lagbhag 5.3 cm."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Teen tangent wale chaturbhuj ka kya naam hai?",
+       "a": "Sparsh chaturbhuj (tangential quadrilateral)."
+      },
+      {
+       "q": "Tangent ki lambai 5 cm aur r = 12 cm - bahari bindu ki doori?",
+       "a": "sqrt(25+144) = 13 cm."
+      },
+      {
+       "q": "Kya tangent chord ke samantar ho sakta hai?",
+       "a": "Haan - sparsh bindu par."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -181,6 +269,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Chaar tangents se bana chaturbhuj ABCD - sidh karo AB + CD = BC + DA.",
+       "a": "Barabar tangent lambaaiyon se jodne/ghatane par sambandh milta hai."
+      },
+      {
+       "q": "Kyun cycle ke pahiye me tangent ki soch zaroori hai? 4 line likho.",
+       "a": "Sadak aur pahiya ek bindu par chhoote hain - isliye tangent gaadi ki gati ki disha deta hai."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Pramey: sparsh bindu par trijya tangent ke lambavat hoti hai - praman likho.",
+       "a": "Agar lambavat nahi hoti to tangent vritt ko doosre bindu par bhi chhuti - jo asambhav hai."
+      },
+      {
+       "q": "Do tangent bahari bindu P se khinche hain - dono ki lambai barabar hai, sabit karo.",
+       "a": "Dono triangle (POQ, POR) me OP saman, OQ = OR = r, kona 90° - RHS se congruent -> PA = PB."
+      },
+      {
+       "q": "Vritt ke bahari bindu se 8 cm door, tangent ki lambai 6 cm - trijya nikaalo.",
+       "a": "r^2 = 64 - 36 = 28 -> r = 2sqrt7 lagbhag 5.3 cm."
+      }
+     ]
     }
    ]
   },

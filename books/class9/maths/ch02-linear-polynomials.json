@@ -41,7 +41,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, linear, polynomial, shunyak, slope",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -61,8 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Solved example, linear, polynomial, shunyak, slope",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Raikhiya bahupad ka roop likho.",
+    "Shunyak kya hota hai?",
+    "Taxi ka kiraya kis sambandh se likha ja sakta hai?"
    ]
   },
   {
@@ -157,7 +160,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "2x - 6 ka shunyak?",
+       "options": [
+        "3",
+        "-3",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ax + b me ghaat?",
+       "options": [
+        "1",
+        "2",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x + 4 ka shunyak?",
+       "options": [
+        "-4",
+        "4",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Raikhiya bahupad ka graaf?",
+       "options": [
+        "seedhi rekha",
+        "parabola",
+        "vritt"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "5x = 20 me x?",
+       "options": [
+        "4",
+        "5",
+        "25"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek mobile plan: 200 rupaye + 1.5 rupaye/minute. 300 minute ka bill nikaalo aur samikaran likho.",
+       "a": "y = 200 + 1.5x; x = 300 -> 650 rupaye."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "3x + 9 = 0 hal karo.",
+       "a": "x = -3."
+      },
+      {
+       "q": "y = 2x + 1 me x = 3 par y?",
+       "a": "7."
+      },
+      {
+       "q": "Kya x^2 + 1 linear hai?",
+       "a": "Nahi - ghaat 2 hai."
+      },
+      {
+       "q": "Shunyak ka doosra naam kya hai?",
+       "a": "Zero of polynomial."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -183,6 +271,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek dukaan 5 rupaye me ek pen bechti hai aur 50 rupaye ki table lagati hai. Samikaran banao aur 20 pen par kharch batao.",
+       "a": "y = 50 + 5x; 20 pen par 150 rupaye."
+      },
+      {
+       "q": "Linear sambandh ka graaf seedha kyun hota hai - 4 line likho.",
+       "a": "Kyunki barabar antar par barabar badlav hota hai (constant slope)."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek mobile plan: 200 rupaye + 1.5 rupaye/minute. 300 minute ka bill nikaalo aur samikaran likho.",
+       "a": "y = 200 + 1.5x; x = 300 -> 650 rupaye."
+      },
+      {
+       "q": "Do raikhiya samikaran x + y = 7 aur x - y = 1 ko vilopan se hal karo.",
+       "a": "Jodne par 2x = 8, x = 4; y = 3."
+      }
+     ]
     }
    ]
   },

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biome, biodiversity, biosphere reserve, vanvasi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: biome, biodiversity, biosphere reserve, vanvasi",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Biome kya hai?",
+    "Sundarban ki khaas baat likho.",
+    "Ecotourism ke 2 niyam likho."
    ]
   },
   {
@@ -160,7 +163,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sundarban kaisa jungle?",
+       "options": [
+        "mangrove",
+        "desert",
+        "grassland"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Biosphere reserve kya hai?",
+       "options": [
+        "sanrakshit chetra",
+        "bazaar",
+        "kila"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Forest Rights Act kab aaya?",
+       "options": [
+        "2006",
+        "1950",
+        "1991"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tundra biome me?",
+       "options": [
+        "bahut thand",
+        "bahut garam",
+        "barish"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ecotourism kya hai?",
+       "a": "Bina nuksaan ke jungle dekhna."
+      },
+      {
+       "q": "Vanvasiyon ko jungle se kya milta hai?",
+       "a": "Khaana, dawa, lakdi, rozgaar."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -186,6 +246,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Bharat ke 5 biome likho aur ek-ek jeev batao.",
+       "a": "Apne shabdon me likho: Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra. Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban)."
+      },
+      {
+       "q": "Jungle bachane ke 5 tarike likho.",
+       "a": "Ped katai rok, aag se bachav, shikar band, jaagrukta, vanvasi adhikar."
+      }
+     ]
     }
    ]
   },

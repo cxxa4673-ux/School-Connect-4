@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: political science (rajnitishastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: political science (rajnitishastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Cold War kya tha?",
+    "Globalisation ke fayde?",
+    "Bharat ki videsh niti ke 2 aadhar?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Cold War ka kaal?",
+       "options": [
+        "1945-1991",
+        "1914-18",
+        "2001"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "USSR ka patan?",
+       "options": [
+        "1991",
+        "1947",
+        "1989"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Globalisation me?",
+       "options": [
+        "vyapar aur nivesh",
+        "yuddh",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paris samjhauta kis liye?",
+       "options": [
+        "vishv taap",
+        "vyapar",
+        "yuddh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat ki niti me?",
+       "options": [
+        "panchsil aur guatniryapaksheelta",
+        "yuddh",
+        "koi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Shit-yuddh ka matlab likho.",
+       "a": "Do mahaashaktiyon ke beech tanav."
+      },
+      {
+       "q": "NPT kya hai?",
+       "a": "Nuclear Non-Proliferation Treaty."
+      },
+      {
+       "q": "Ek gair-paramparik suraksha mudda likho.",
+       "a": "Aatankwad, cyber, jansankhya, paryavaran."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek samachar article padho aur 5 line me samjhao.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Globalisation ke 3 fayde aur 2 nuksaan likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "US hegemony ke 3 pramaan likho.",
+       "a": "Military, economy, culture."
+      },
+      {
+       "q": "Paryavaran ke liye vishv prayas likho (5 line).",
+       "a": "UNFCCC, Kyoto, Paris."
+      }
+     ]
     }
    ]
   },

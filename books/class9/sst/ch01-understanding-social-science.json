@@ -42,7 +42,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: social science, source, history, geography"
+    "Zaroori: social science, source, history, geography",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -62,7 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Social science ke 4 vishay likho.",
+    "Srot (source) ke 3 udaharan do.",
+    "Social science ke 3 moolya likho.",
     "Apne parivar ke 3 buzurgon se poochho - unke samay me school, kaam aur tyohaar kaise the? 8 line likho."
    ]
   },
@@ -157,7 +160,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Samaj ka adhyayan?",
+       "options": [
+        "social science",
+        "science",
+        "maths"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kautilya ki pustak?",
+       "options": [
+        "Arthashastra",
+        "Ramayan",
+        "Geeta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhoogol kis bare me?",
+       "options": [
+        "prithvi aur log",
+        "yuddh",
+        "paisa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Itihaas ka srot?",
+       "options": [
+        "abhilekh, sikke",
+        "mausam",
+        "kitaab"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Economics kya padhti hai?",
+       "a": "Kaam, paisa aur bazaar."
+      },
+      {
+       "q": "Srot (source) kya hota hai?",
+       "a": "Purani cheez jo itihaas batati hai."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -183,6 +243,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Social science ke 4 vishay aur unke sawaal likho.",
+       "a": "Apne shabdon me likho: Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar. Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai kaam-dhandha kaise chalta hai."
+      },
+      {
+       "q": "Kyun social science padhna zaroori hai - 5 line.",
+       "a": "Samaj samajhne, sahi faisla lene, nagrik banne ke liye."
+      }
+     ]
     }
    ]
   },

@@ -49,7 +49,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: sets",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -73,8 +75,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: sets",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Khaali samooh kya hota hai?",
+    "n(A  U  B) ka sutra likho.",
+    "Power set kya hai?"
    ]
   },
   {
@@ -154,7 +157,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "A = {1,2,3} ke upasamooh kitne?",
+       "options": [
+        "8",
+        "6",
+        "3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A  U  B me kaun tattv?",
+       "options": [
+        "dono ke",
+        "saanjhe",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Empty set ka chinh?",
+       "options": [
+        "phi",
+        "U",
+        "N"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A - B ka matlab?",
+       "options": [
+        "A me par B me nahi",
+        "B me par A me nahi",
+        "dono ke"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cardinal sankhya batati hai?",
+       "options": [
+        "tattv ki ginti",
+        "samooh ka rang",
+        "tattv ka bhaar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Roster aur set-builder me farak likho.",
+       "a": "Roster me tattv likhe jaate hain; set-builder me niyam."
+      },
+      {
+       "q": "n(A) = 12, n(B) = 15, n(A  N  B) = 5 ho to n(A  U  B)?",
+       "a": "12 + 15 - 5 = 22."
+      },
+      {
+       "q": "Complement ka udaharan do.",
+       "a": "U = 1..10 me A = even, to A' = odd."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -180,6 +253,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Venn aarekh mein A  N  B ko shade karo.",
+       "a": "A  N  B ka arth: saanjhe tattv."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek class me 40 bachche hain - 25 cricket khelte hain, 20 badminton, 10 dono. Kitne koi khel nahi khelte?",
+       "a": "n(A  U  B) = 25 + 20 - 10 = 35; koi khel nahi = 5."
+      },
+      {
+       "q": "Shakti (power) samooh ka udaharan do A = {a, b} ke liye.",
+       "a": "phi, {a}, {b}, {a, b} - 4 upasamooh."
+      }
+     ]
     }
    ]
   },

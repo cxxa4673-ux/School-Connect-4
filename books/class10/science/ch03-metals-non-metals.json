@@ -199,7 +199,59 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Assertion-Reason",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse jyada kriyashil dhatu?",
+       "options": [
+        "K",
+        "Au",
+        "Cu"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ionic yogik ki khaas baat?",
+       "options": [
+        "paani me ghulti hai",
+        "gas hai",
+        "bhaurbhur hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Steel me kya hota hai?",
+       "options": [
+        "Fe + C",
+        "Cu + Zn",
+        "Pb + Sn"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Graphite kya hai?",
+       "options": [
+        "adhatu par suvaahak",
+        "dhatu",
+        "mishradhatu"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jang rokne ka tarika?",
+       "options": [
+        "galvanisation",
+        "paani",
+        "garmi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Assertion-Reason",
      "marks": "1",
      "type": "ar",
      "items": [
@@ -247,7 +299,7 @@
      "instruction": "Dono kathan padho aur sahi vikalp chuno."
     },
     {
-     "name": "Section B. Bahut chhote uttar",
+     "name": "Section C. Bahut chhote uttar",
      "marks": "1",
      "items": [
       {
@@ -265,7 +317,7 @@
      ]
     },
     {
-     "name": "Section C. Sankhyatmak prashn",
+     "name": "Section D. Sankhyatmak prashn",
      "marks": "2-3",
      "items": [
       {
@@ -276,7 +328,25 @@
      "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
     },
     {
-     "name": "Section D. Laghu uttariya prashn",
+     "name": "Section E. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Kriyashilta shreni kya batati hai?",
+       "a": "Dhatuon ki abhikriya karne ki chamta ka kram."
+      },
+      {
+       "q": "Roasting aur calcination me farak likho.",
+       "a": "Roasting sulfide ayask me hawa ke saath; calcination carbonate ayask me bina hawa."
+      },
+      {
+       "q": "Ek apwaad (exception) likho jahan adhatu bijli chalata hai.",
+       "a": "Graphite."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Laghu uttariya prashn",
      "marks": "3",
      "items": [
       {
@@ -294,7 +364,7 @@
      ]
     },
     {
-     "name": "Section E. Case / source adharit prashn",
+     "name": "Section G. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -327,7 +397,7 @@
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
     },
     {
-     "name": "Section F. Prayog / practical adharit prashn",
+     "name": "Section H. Prayog / practical adharit prashn",
      "marks": "2-3",
      "items": [
       {
@@ -337,7 +407,7 @@
      ]
     },
     {
-     "name": "Section G. Kaushal (competency) adharit prashn",
+     "name": "Section I. Kaushal (competency) adharit prashn",
      "marks": "4",
      "items": [
       {
@@ -347,6 +417,24 @@
       {
        "q": "Loha par galvanisation ki parat tootne par bhi loha bach jaata hai - kyun?",
        "a": "Zinc pehle oxidise hota hai (sacrificial protection) - isliye loha toota bhi chalta hai."
+      }
+     ]
+    },
+    {
+     "name": "Section J. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Dhatu abhikriya ke 3 samikaran likho (paani, oxygen, acid ke saath).",
+       "a": "4Na + O2 -> 2Na2O; 2Na + 2H2O -> 2NaOH + H2; Zn + 2HCl -> ZnCl2 + H2."
+      },
+      {
+       "q": "Loha ko jang se bachane ke 5 tarike likho.",
+       "a": "Paint, oiling, galvanisation, alloying, chromium plating."
+      },
+      {
+       "q": "Aaynik yogik ke 4 gun likho aur ek udaharan do.",
+       "a": "Uchch gala/uchch kvaathankan, paani me ghulansheel, pighli avastha me chalak, bhaurbhur - NaCl."
       }
      ]
     }

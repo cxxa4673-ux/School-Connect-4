@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: ling bhedbhav, securalism, jati, pratinidhitva",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: ling bhedbhav, securalism, jati, pratinidhitva",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Ling bhedbhav ka ek udaharan do.",
+    "Secularism kya hai?",
+    "Jati ka rajneeti par asar likho."
    ]
   },
   {
@@ -150,7 +153,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Panchayat me mahilaon ka reservation?",
+       "options": [
+        "1/3",
+        "1/2",
+        "1/4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Secularism ka matlab?",
+       "options": [
+        "dharamnirapeksh",
+        "ek dharm",
+        "do dharm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Equal Remuneration Act kab?",
+       "options": [
+        "1976",
+        "1950",
+        "1991"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Communalism kya hai?",
+       "options": [
+        "dharm ke naam par rajneeti",
+        "shiksha",
+        "jati"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Mahilaon ke adhikar ka ek kanoon likho.",
+       "a": "Equal Remuneration Act, 1976."
+      },
+      {
+       "q": "Casteism ke 2 asar likho.",
+       "a": "Bhedbhav aur vote bank."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +236,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ling bhedbhav ke 5 kaaran likho aur samadhan batao.",
+       "a": "Shiksha, parampara, tankhwah, suraksha, jaagrukta."
+      },
+      {
+       "q": "Secularism Bharat me kaise kaam karta hai - 5 line.",
+       "a": "Koi rajya dharm nahi; sab dharmon ko samman."
+      }
+     ]
     }
    ]
   },

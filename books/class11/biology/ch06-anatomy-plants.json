@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: anatomy of flowering plants"
+    "Zaroori: anatomy of flowering plants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Meristematic uttak ke 3 prakar likho.",
+    "Xylem aur phloem ka kaam?",
+    "Annual rings kya batati hain?",
     "Ek dhaage ke paudhe (dhaniya) ka tana kaato aur lobe se dekho - uttak dikhte hain?"
    ]
   },
@@ -151,7 +154,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paani kis uttak se?",
+       "options": [
+        "xylem",
+        "phloem",
+        "cambium"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khana kis uttak se?",
+       "options": [
+        "phloem",
+        "xylem",
+        "cork"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cambium kahan?",
+       "options": [
+        "visthapit meristem",
+        "shirsh",
+        "adhaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sthayi uttak ka prakar?",
+       "options": [
+        "saral aur sanyukt",
+        "sirf saral",
+        "sirf sanyukt"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Annual rings se kya pata?",
+       "options": [
+        "umar",
+        "rang",
+        "bhaar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Uttak ki paribhasha likho.",
+       "a": "Saman koshikaon ka samooh jo vishesh kaam karta hai."
+      },
+      {
+       "q": "Sclerenchyma ke gun likho.",
+       "a": "Sakht deewar, ghan (dead) koshikayein."
+      },
+      {
+       "q": "Cork kya karta hai?",
+       "a": "Paani aur rog se raksha."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +250,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek podhe ke tane ka chhota transverse section banao aur bhaag likho.",
+       "a": "Apne shabdon me likho: Uttak (tissue) kya hai - saman koshikaon ka samooh. Vibhajan (meristematic) uttak: shirsh (apical), visthapit (lateral, cambium), aur adhaar (intercalary)."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Monocot aur dicot tana me 5 farak likho.",
+       "a": "Vascular bundles ka bichhav, cambium, pith, xylem ka aakar."
+      },
+      {
+       "q": "Secondary growth ka varnan karo (6 line).",
+       "a": "Cambium se naye xylem-phloem; tana mota."
+      }
+     ]
     }
    ]
   },

@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: upbhokta, shoshan, shikayat, ISI",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: upbhokta, shoshan, shikayat, ISI",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Upbhokta ke 3 adhikar likho.",
+    "Consumer court ke 3 sthar likho.",
+    "ISI chinh kya batata hai?"
    ]
   },
   {
@@ -154,7 +157,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Consumer Protection Act kab?",
+       "options": [
+        "2019",
+        "1986",
+        "2005"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ISI chinh kis liye?",
+       "options": [
+        "quality",
+        "daam",
+        "weight"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shikayat kahan?",
+       "options": [
+        "consumer court",
+        "thane",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Milaawat matlab?",
+       "options": [
+        "ghatiya milana",
+        "sasta",
+        "mehnga"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Upbhokta ka ek adhikar likho.",
+       "a": "Jaankari ka adhikar."
+      },
+      {
+       "q": "Bill kyun maangna chahiye?",
+       "a": "Shikayat aur suraksha ke liye."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -180,6 +240,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Upbhokta ke 6 adhikar likho.",
+       "a": "Suraksha, jaankari, chunav, sunwai, shikayat, shiksha."
+      },
+      {
+       "q": "Ek jaagruk upbhokta kaise bane - 5 line.",
+       "a": "Label padhna, bill maangna, shikayat karna, taulna, jaankari lena."
+      }
+     ]
     }
    ]
   },

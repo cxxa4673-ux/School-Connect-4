@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: plant kingdom"
+    "Zaroori: plant kingdom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Angiosperm aur gymnosperm me farak?",
+    "Bryophyte ko \"ubharte podhe\" kyun?",
+    "Algae ka mahatva likho?",
     "5 patte lo aur unke aakar/tanabind (veins) likho - monocot ya dicot?"
    ]
   },
@@ -159,7 +162,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Fern kis samooh me?",
+       "options": [
+        "Pteridophyte",
+        "Bryophyte",
+        "Algae"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pine kis samooh me?",
+       "options": [
+        "Gymnosperm",
+        "Angiosperm",
+        "Fungi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dicot aur monocot me farak?",
+       "options": [
+        "beej patti",
+        "phool ka rang",
+        "root (jad)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Algae kahan?",
+       "options": [
+        "jal",
+        "maru",
+        "pahaad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse vikasit podhe?",
+       "options": [
+        "Angiosperm",
+        "Gymnosperm",
+        "Pteridophyte"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Bryophyte ka ek udaharan likho.",
+       "a": "Moss (shaiv)."
+      },
+      {
+       "q": "Angiosperms ke 2 varga likho.",
+       "a": "Dicot aur monocot."
+      },
+      {
+       "q": "Algae ka arthik mahatva likho.",
+       "a": "Khaana, agar, dawa."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -190,6 +263,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne ghar ke 3 podhe - monocot ya dicot? Kaise pehchaana?",
+       "a": "Beej patti ki ginti se."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Podhon ke samooh ko kram me likho aur har ek ki visheshta batao.",
+       "a": "Algae, bryophyte, pteridophyte, gymnosperm, angiosperm."
+      },
+      {
+       "q": "Gymnosperm aur angiosperm me 5 farak likho.",
+       "a": "Beej khaal, phool, samvahan, vriddhi, vividhta."
+      }
+     ]
     }
    ]
   },

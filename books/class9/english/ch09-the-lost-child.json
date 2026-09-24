@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: lost, crowd, stranger, safety",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: lost, crowd, stranger, safety",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Bachcha mela me kya-kya maangta tha?",
+    "Kho jaane par uski halat kaisi hui?",
+    "Kahani ka sandesh kya hai?"
    ]
   },
   {
@@ -162,7 +165,55 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bachcha kahan kho gaya?",
+       "options": [
+        "mela",
+        "school",
+        "mandir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kho jaane par usne kya kiya?",
+       "options": [
+        "rona",
+        "muskurana",
+        "sona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka sandesh?",
+       "options": [
+        "suraksha aur pyaar",
+        "mithaai",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "\"Fair\" ka matlab likho.",
+       "a": "Mela."
+      },
+      {
+       "q": "Dayalu aadmi ne kya kiya?",
+       "a": "Madad ki, khaana/lakh khilauna offer kiya."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -193,6 +244,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Bachche ki bhaavna kaise badalti hai - 6 line likho.",
+       "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+      },
+      {
+       "q": "Is kahani se kya seekh milti hai - 5 line likho.",
+       "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+      }
+     ]
     }
    ]
   },

@@ -49,7 +49,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: classification of elements and periodicity in properties",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -73,8 +75,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: classification of elements and periodicity in properties",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Mendeleev ke aavart niyam likho.",
+    "Parmanu trijya ka trend kya hai?",
+    "Metalloid ke 2 naam likho?"
    ]
   },
   {
@@ -159,7 +162,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Modern table kis par?",
+       "options": [
+        "parmanu kramank",
+        "bhaar",
+        "rang"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse zyada vidyut-rinata?",
+       "options": [
+        "fluorine",
+        "oxygen",
+        "sodium"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Group 18 me kaun?",
+       "options": [
+        "noble gas",
+        "dhatu",
+        "adhatu"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parmanu trijya niche?",
+       "options": [
+        "badhti",
+        "ghatti",
+        "sthir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Silicon kaisa?",
+       "options": [
+        "metalloid",
+        "dhatu",
+        "adhatu"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ayanan urja ka matlab likho.",
+       "a": "Electron nikalne ke liye chahiye urja."
+      },
+      {
+       "q": "Noble gas ka ek gun likho.",
+       "a": "Bahut kam rasayanik kriya."
+      },
+      {
+       "q": "Lanthanide sanvahan kya hai?",
+       "a": "f-orbital ke kam parde (shielding) se trijya ka thoda ghatna."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -185,6 +258,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Aavart sarni ki ek chhoti copy banao (3 period tak).",
+       "a": "Apne shabdon me likho: Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha. Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke kaam se."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Parmanu trijya ka trend kyun hota hai - samjhao.",
+       "a": "Nucleus ka charge badhne se electron paas khinchta hai."
+      },
+      {
+       "q": "Kisi ek period ke 4 tatv likho aur unka dhatu/adhatu gun batao.",
+       "a": "Na (dhatu), Mg (dhatu), Al (dhatu), Si (metalloid), Cl (adhatu)."
+      },
+      {
+       "q": "Aavart sarni ka 2 upyog likho.",
+       "a": "Gun ka andaza, naye tatv ke gun."
+      }
+     ]
     }
    ]
   },

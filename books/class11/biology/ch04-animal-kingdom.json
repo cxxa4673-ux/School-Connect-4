@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: animal kingdom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: animal kingdom",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Arthropoda sabse bada sangh kyun?",
+    "Vertebrata ke 5 varga likho.",
+    "Coelom kya hai?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kainchua kis sangh me?",
+       "options": [
+        "Annelida",
+        "Mollusca",
+        "Arthropoda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Starfish kis sangh me?",
+       "options": [
+        "Echinodermata",
+        "Mollusca",
+        "Annelida"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse bada animal sangh?",
+       "options": [
+        "Arthropoda",
+        "Mollusca",
+        "Chordata"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Manushya kis varga me?",
+       "options": [
+        "Mammalia",
+        "Aves",
+        "Reptilia"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sponge kis sangh me?",
+       "options": [
+        "Porifera",
+        "Coelenterata",
+        "Annelida"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Vertebrata ke 5 varga likho.",
+       "a": "Pisces, Amphibia, Reptilia, Aves, Mammalia."
+      },
+      {
+       "q": "Coelom kya hai?",
+       "a": "Shareer ke andar ki khokhli jagah."
+      },
+      {
+       "q": "Arthropoda ke 2 gun likho.",
+       "a": "Jude hue pair (jointed legs), kitin kavach."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne kshetra ke 5 jaanwar likho aur unka sangh batao.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Animal kingdom ke vargikaran ka aadhar 5 bindu me likho.",
+       "a": "Koshika, tissue, coelom, symmetry, bhaag."
+      },
+      {
+       "q": "Machhli, mendhak, sarisrap, pakshi aur stanapayi me 5 farak likho.",
+       "a": "Shaans, tva, ank (eggs), hriday kaksh, tanap."
+      }
+     ]
     }
    ]
   },

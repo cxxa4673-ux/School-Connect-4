@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: mathematical reasoning",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: mathematical reasoning",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Statement kya hota hai?",
+    "Converse aur contrapositive me farak?",
+    "Truth table kya dikhata hai?"
    ]
   },
   {
@@ -155,7 +158,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"2 + 2 = 5\" kya hai?",
+       "options": [
+        "statement (asatya)",
+        "sawaal",
+        "aadesh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "p -> q ka converse?",
+       "options": [
+        "q -> p",
+        "~p -> ~q",
+        "~q -> ~p"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"aur\" ka chinh?",
+       "options": [
+        " aur ",
+        " ya ",
+        ">"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Negation me satya maan?",
+       "options": [
+        "palat jaata",
+        "same",
+        "gayab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Valid reasoning kis par nirbhar?",
+       "options": [
+        "roop",
+        "arth",
+        "lambai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Kaun sa vaakya statement nahi hai?",
+       "a": "\"Kripya baith jaiye\" - aadesh hai."
+      },
+      {
+       "q": "Contrapositive likho p -> q ke liye.",
+       "a": "~q -> ~p."
+      },
+      {
+       "q": "Truth table ka upyog likho.",
+       "a": "Sanyukta kathan ka satya maan batana."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -181,6 +254,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek jhoota tarka (fallacy) ka udaharan do.",
+       "a": "\"Sabhi pakshi udte hain; penguin pakshi hai; penguin udta hai\" - fallacy."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"Yadi baarish hogi to fasal achhi hogi\" ka converse, inverse aur contrapositive likho.",
+       "a": "Converse: fasal achhi to baarish; inverse: baarish nahi to fasal achhi nahi; contrapositive: fasal achhi nahi to baarish nahi."
+      },
+      {
+       "q": "Truth table banao p  aur  q aur p  ya  q ke liye.",
+       "a": "Aur ka arth: p  aur  q."
+      }
+     ]
     }
    ]
   },

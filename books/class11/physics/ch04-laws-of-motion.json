@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: laws of motion"
+    "Zaroori: laws of motion",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Teenon niyam ke ek-ek udaharan do.",
+    "Samveg sanrakshan kahan kaam aata hai?",
+    "Impulse kya hai?",
     "Ek kitaab ko miz par dhakelne ki koshish karo - kaun sa surface aasan laga? 5 line likho."
    ]
   },
@@ -156,7 +159,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "F = ma kaunsa niyam?",
+       "options": [
+        "doosra",
+        "pehla",
+        "teesra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samveg ka sutra?",
+       "options": [
+        "mv",
+        "ma",
+        "F/t"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gharshap kaisa bal?",
+       "options": [
+        "rukh (opposing)",
+        "sahayak",
+        "kendra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Impulse = ?",
+       "options": [
+        "F x t",
+        "m x v",
+        "F/t"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Raste ka mod (banking) kis liye?",
+       "options": [
+        "surakshit mudna",
+        "tez chalna",
+        "rukhna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "5 kg ki vastu par 20 N bal lagta hai - tvaran nikaalo; 4 s me veg kitni hogi?",
+       "a": "a = 4 m/s^2; v = at = 16 m/s."
+      },
+      {
+       "q": "Ek 1000 kg car 20 m/s se 50 m ki khadi (radius) par mudti hai - aavashyak bal nikaalo.",
+       "a": "F = mv^2/r = 1000 x 400/50 = 8000 N."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Jaedta ka ek udaharan do.",
+       "a": "Bus rukne par aage jhukna."
+      },
+      {
+       "q": "Weight aur mass me farak?",
+       "a": "Mass sthir, weight g par nirbhar."
+      },
+      {
+       "q": "Gharshap ke 2 prakar likho.",
+       "a": "Ragadee (static) aur saraek (kinetic)."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -182,6 +270,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Seat belt kyun pehnna chahiye - 4 line likho.",
+       "a": "Jaedta se bachav, samveg me turant badlav rokna."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "5 kg ki vastu par 20 N bal lagta hai - tvaran nikaalo; 4 s me veg kitni hogi?",
+       "a": "a = 4 m/s^2; v = at = 16 m/s."
+      },
+      {
+       "q": "Rocket kailase udta hai - teesre niyam se samjhao.",
+       "a": "Gas niche, rocket upar - pratikriya."
+      },
+      {
+       "q": "Ek 1000 kg car 20 m/s se 50 m ki khadi (radius) par mudti hai - aavashyak bal nikaalo.",
+       "a": "F = mv^2/r = 1000 x 400/50 = 8000 N."
+      }
+     ]
     }
    ]
   },

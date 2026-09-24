@@ -42,7 +42,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, kaam, oorja, shakti, saral yantra"
+    "Zaroori: Solved example, kaam, oorja, shakti, saral yantra",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -62,7 +63,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Kaam kab shunya hota hai?",
+    "Oorja sanrakshan niyam likho.",
+    "Shakti ka unit kya hai?",
     "Ek dhage aur spool se pulley banao. Isse kitaab utha kar dekho - kitna bal lagta hai? Simple pulley ka fayda likho."
    ]
   },
@@ -167,7 +170,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kaam ki unit?",
+       "options": [
+        "joule",
+        "watt",
+        "newton"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "KE ka formula?",
+       "options": [
+        "(1/2)mv^2",
+        "mgh",
+        "Fxs"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Power ka unit?",
+       "options": [
+        "watt",
+        "joule",
+        "newton"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaam shunya kab?",
+       "options": [
+        "bal lambavat ho",
+        "bal zyada ho",
+        "doori kam ho"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 watt = ?",
+       "options": [
+        "1 J/s",
+        "1 N/m",
+        "1 Jxm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "5 N bal se 3 m chalna - kaam?",
+       "a": "15 J."
+      },
+      {
+       "q": "5 kg vastu 4 m gire to PE se KE - antim veg nikaalo.",
+       "a": "PE = 200 J = KE -> (1/2)(5)v^2 = 200 -> v = sqrt(80) lagbhag 8.9 m/s."
+      },
+      {
+       "q": "100 W ka bulb 5 ghante - kitni oorja (kWh aur joule)?",
+       "a": "0.5 kWh = 1.8 x 10^6 J."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "5 N bal se 3 m chalna - kaam?",
+       "a": "15 J."
+      },
+      {
+       "q": "2 kg vastu 3 m/s se chal rahi - KE?",
+       "a": "(1/2)(2)(9) = 9 J."
+      },
+      {
+       "q": "Ek pulley ka ek fayda likho.",
+       "a": "Bal ki disha badal deta hai (upar kheench kar bojh uthana)."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -193,6 +285,38 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek mazdoor 50 kg bojh 3 m upar 10 s me uthaata hai. Kaam aur shakti nikaalo.",
+       "a": "W = 1500 J; P = 150 W."
+      },
+      {
+       "q": "Kyun oorja sanrakshan niyam itna zaroori hai - 4 line likho.",
+       "a": "Isse pata chalta hai ki oorja kahin se aati hai aur kahan jaati hai - engineering aur paryavaran me zaroori."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "5 kg vastu 4 m gire to PE se KE - antim veg nikaalo.",
+       "a": "PE = 200 J = KE -> (1/2)(5)v^2 = 200 -> v = sqrt(80) lagbhag 8.9 m/s."
+      },
+      {
+       "q": "100 W ka bulb 5 ghante - kitni oorja (kWh aur joule)?",
+       "a": "0.5 kWh = 1.8 x 10^6 J."
+      },
+      {
+       "q": "Saral yantra ke 4 prakar aur unke upyog likho.",
+       "a": "Jhukav tal - bojh chadhana; lever - bhaari uthana; pulley - disha badalna; wedge - kaatna."
+      }
+     ]
     }
    ]
   },

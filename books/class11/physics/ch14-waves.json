@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: waves"
+    "Zaroori: waves",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "v = f lambda ka matlab likho.",
+    "Node aur antinode kya hain?",
+    "Doppler prabhav ka ek udaharan do.",
     "Kisi khali kamre ya deewar ke saamne taali bajao - pratidhwani sunai di? 5 line likho."
    ]
   },
@@ -151,7 +154,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "v = ?",
+       "options": [
+        "f lambda",
+        "f/lambda",
+        "lambda/f"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dhwani kis tarah ki tarang?",
+       "options": [
+        "anupreshi",
+        "anuprasth",
+        "EM"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hawa me dhwani ki chaal?",
+       "options": [
+        "340 m/s",
+        "3 x 10^8",
+        "1500"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pratidhwani ke liye doori?",
+       "options": [
+        "17 m",
+        "5 m",
+        "100 m"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Beat frequency?",
+       "options": [
+        "f1 - f2",
+        "f1 + f2",
+        "f1/f2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek tarang ki aavritti 500 Hz aur tatkalamb 0.68 m hai - chaal nikaalo.",
+       "a": "v = 500 x 0.68 = 340 m/s."
+      },
+      {
+       "q": "Kampan tarang me node aur antinode ka varnan karo.",
+       "a": "Node - shant; antinode - adhiktam visthapan."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Tarang ke 2 prakar likho.",
+       "a": "Anupreshi aur anuprasth."
+      },
+      {
+       "q": "Thos me dhwani tez kyun?",
+       "a": "Anu paas-paas hote hain."
+      },
+      {
+       "q": "Doppler prabhav kya hai?",
+       "a": "Chaal ke karan aavritti me badlav."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +265,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Bus ke horn se Doppler prabhav samjhao - 4 line likho.",
+       "a": "Paas tez, door dheemi swar."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek tarang ki aavritti 500 Hz aur tatkalamb 0.68 m hai - chaal nikaalo.",
+       "a": "v = 500 x 0.68 = 340 m/s."
+      },
+      {
+       "q": "Kampan tarang me node aur antinode ka varnan karo.",
+       "a": "Node - shant; antinode - adhiktam visthapan."
+      },
+      {
+       "q": "Dhwani ke 3 upyog hamesha ke jeevan se likho.",
+       "a": "Baatchit, sangeet, sonar/ultrasound."
+      }
+     ]
     }
    ]
   },

@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: khanij, urja, renewable, solar"
+    "Zaroori: khanij, urja, renewable, solar",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Dhatvik aur adhatvik khanij me farak likho.",
+    "Naye urja srot ke 3 naam likho.",
+    "Urja bachane ke 2 tarike likho.",
     "Apne ghar me roz kitni bijli lagti hai (bulb/fan) - list banao. Ek solar panel kahan laga sakte ho?"
    ]
   },
@@ -161,7 +164,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Loha kahan milta hai?",
+       "options": [
+        "Jharkhand-Odisha",
+        "Kerala",
+        "Goa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Solar kis tarah ka srot?",
+       "options": [
+        "renewable",
+        "non-renewable",
+        "khanij"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Koyal kis liye?",
+       "options": [
+        "bijli",
+        "paani",
+        "khana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LED kis liye?",
+       "options": [
+        "bijli bachat",
+        "roshni kam",
+        "rang"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Open cast mining kya hai?",
+       "a": "Upar ki mitti hata kar khanij nikalna."
+      },
+      {
+       "q": "Biogas kya hai?",
+       "a": "Gobar/kaachre se bani gas."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -187,6 +247,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Khanij bachane ke 5 tarike likho.",
+       "a": "Dobara use (recycle), bachat, alternative, kanoon, jaagrukta."
+      },
+      {
+       "q": "Naye urja srot kyun zaroori hain - 5 line.",
+       "a": "Parmpragat srot khatm hone wale aur pradushit hain."
+      }
+     ]
     }
    ]
   },

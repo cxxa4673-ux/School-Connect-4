@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vector algebra",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: vector algebra",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Dot aur cross me farak?",
+    "Perpendicular hone ka test?",
+    "Direction cosines ka gun?"
    ]
   },
   {
@@ -146,7 +149,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Perpendicular ho to?",
+       "options": [
+        "a.b = 0",
+        "a.b = 1",
+        "axb = 0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unit vector?",
+       "options": [
+        "a/|a|",
+        "|a|a",
+        "a^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "l^2 + m^2 + n^2 = ?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cross product ka natija?",
+       "options": [
+        "vector",
+        "scalar",
+        "number"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dot product ka natija?",
+       "options": [
+        "scalar",
+        "vector",
+        "area"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "a = 2i + 3j, b = i - j - dot aur cross nikaalo.",
+       "a": "a.b = -1; a x b = -5k."
+      },
+      {
+       "q": "|a| nikaalo jab a = 3i + 4j.",
+       "a": "5."
+      },
+      {
+       "q": "Do vectors ka area (parallelogram) nikaalo.",
+       "a": "|a x b|."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Collinear vectors ka test.",
+       "a": "a = k b ya a x b = 0."
+      },
+      {
+       "q": "Work ka sutra vector me.",
+       "a": "W = F . d."
+      },
+      {
+       "q": "Direction cosines kya hain?",
+       "a": "Vector ke kon ke cosine."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +264,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek cricket ball ki chaal (speed + disha) ko vector me likho. 4 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "a = 2i + 3j, b = i - j - dot aur cross nikaalo.",
+       "a": "a.b = -1; a x b = -5k."
+      },
+      {
+       "q": "|a| nikaalo jab a = 3i + 4j.",
+       "a": "5."
+      },
+      {
+       "q": "Do vectors ka area (parallelogram) nikaalo.",
+       "a": "|a x b|."
+      }
+     ]
     }
    ]
   },

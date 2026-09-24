@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Silk Route, bandargah, Faxian, Xuanzang",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: Silk Route, bandargah, Faxian, Xuanzang",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Sone ka rasta kya tha?",
+    "Buddhism kin deshon me gaya?",
+    "Bharat ke 3 purane bandargah likho."
    ]
   },
   {
@@ -151,7 +154,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sone ka rasta kis liye?",
+       "options": [
+        "vyapar",
+        "yuddh",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Xuanzang kaun tha?",
+       "options": [
+        "payatri (Chinese)",
+        "shasak",
+        "vyapari"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shunya ki khoj?",
+       "options": [
+        "Bharat",
+        "Rome",
+        "China"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Muziris kaunsa?",
+       "options": [
+        "bandargah",
+        "kila",
+        "mandir"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Seal kis sabhyata ke milte hain?",
+       "a": "Harappan sabhyata."
+      },
+      {
+       "q": "Buddhism Japan kaise pahuncha?",
+       "a": "Bharat se, samudri/sthal raste, bhikshuon dwara."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +237,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Bharat aur duniya ke vyapar ke 5 point likho.",
+       "a": "Masale, kapda, ratna, sona, bandargah."
+      },
+      {
+       "q": "Bharat se kaun se vichaar baahar gaye - 5 line.",
+       "a": "Buddhism, ganit, shunya, ayurved, kala."
+      }
+     ]
     }
    ]
   },

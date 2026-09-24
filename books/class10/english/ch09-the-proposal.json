@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: proposal, satire, landowner, quarrel",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: proposal, satire, landowner, quarrel",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Lomov kyun aaya tha?",
+    "Jhagda kis par hua?",
+    "Natak ka mool bhav kya hai?"
    ]
   },
   {
@@ -145,7 +148,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lomov ka pesha?",
+       "options": [
+        "zameendaar",
+        "daktar",
+        "adhyapak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jhagda kis par?",
+       "options": [
+        "zameen",
+        "kutta",
+        "ghar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Natak ka lekhak?",
+       "options": [
+        "Chekhov",
+        "Shakespeare",
+        "Tagore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Natalya ne kya kiya?",
+       "options": [
+        "shaadi maan li",
+        "mana kar diya",
+        "ro di"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Natak ka vishay?",
+       "options": [
+        "chhoti baaton par ladai",
+        "yuddh",
+        "kheti"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Lomov kaise aaya tha?",
+       "a": "Formal kapde pehne, prastaav dene."
+      },
+      {
+       "q": "Chubukov ne kya kaha?",
+       "a": "Khushi se haan; phir jhagde me shaamil."
+      },
+      {
+       "q": "\"Oxen Meadows\" kya hai?",
+       "a": "Zameen ka tukda jispar jhagda hai."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -171,6 +244,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Chhote jhagde bade jhagde ban jaate hain - 5 line likho.",
+       "a": "Apne shabdon me likho: Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me. Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene."
+      },
+      {
+       "q": "\"Shaadi ek sauda nahi\" - 4 line.",
+       "a": "Apne shabdon me likho: Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me. Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Natak ka vyang (satire) kis par hai - 100 shabdon me likho.",
+       "a": "Dikhawa, chhoti baaton par ladai, shaadi ka sauda."
+      },
+      {
+       "q": "Natalya aur Lomov ka charitran likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
    ]
   },

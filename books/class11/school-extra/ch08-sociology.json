@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: sociology (samajshastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: sociology (samajshastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Sociology ka matlab?",
+    "Social change ke 2 kaaran likho.",
+    "Bharat ki vividhata kya hai?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sociology kis ka?",
+       "options": [
+        "samaj",
+        "paisa",
+        "mann"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parivar kis prakar ki sanstha?",
+       "options": [
+        "samajik",
+        "arthik",
+        "rajneetik"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Social change ka kaaran?",
+       "options": [
+        "shiksha aur shaharikaran",
+        "sirf paisa",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Survey kis liye?",
+       "options": [
+        "jaankari",
+        "paisa",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me kitni bhashayein?",
+       "options": [
+        "anek",
+        "1",
+        "2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Samajik sanstha ka ek udaharan.",
+       "a": "Parivar, school, dharm."
+      },
+      {
+       "q": "Sanskritikaran ka matlab likho.",
+       "a": "Ek samaj ka doosre se sanskriti lena."
+      },
+      {
+       "q": "Samajik samasya ka ek udaharan.",
+       "a": "Bhedbhav, gareebi."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne parivar ka ek riwaz likho jo aaj bhi chalta hai (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Samajik badlav ke 3 kaaran likho.",
+       "a": "Shiksha, shaharikaran, takaniki."
+      },
+      {
+       "q": "Bharat ki vividhata ka varnan likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Sociology ke 3 vidhiyaan likho.",
+       "a": "Survey, interview, observation."
+      }
+     ]
     }
    ]
   },

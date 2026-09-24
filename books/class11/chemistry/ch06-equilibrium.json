@@ -49,7 +49,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: equilibrium",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -73,8 +75,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: equilibrium",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Santulan par dono dar barabar kyun?",
+    "pH ka sutra likho.",
+    "Le Chatelier ka siddhant kya kehta hai?"
    ]
   },
   {
@@ -166,7 +169,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "pH 7 ka matlab?",
+       "options": [
+        "neutral",
+        "acid",
+        "base"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kw ka maan?",
+       "options": [
+        "10^-14",
+        "10^-7",
+        "14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dabav badhne par santulan?",
+       "options": [
+        "kam aayatan taraf",
+        "zyada aayatan taraf",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kp = Kc (RT)^?",
+       "options": [
+        "delta n",
+        "n",
+        "T"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Buffer ka kaam?",
+       "options": [
+        "pH sthir rakhna",
+        "taap badalna",
+        "gas banana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "0.001 M HCl ka pH nikaalo.",
+       "a": "[H+] = 10^-3, pH = 3."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Ulta kriya kya hai?",
+       "a": "Jo dono dishaon me chalti hai."
+      },
+      {
+       "q": "Thos padarth K me kyun nahi?",
+       "a": "Uska sankendran (concentration) sthir hota hai."
+      },
+      {
+       "q": "Antacid pH par kaise asar?",
+       "a": "Acid ko neutralise karta hai."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -192,6 +276,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Cheeni paani me ghulne par bhi santulan hota hai - kyun? 4 line likho.",
+       "a": "Saturated ghol me ghulna aur jama hona."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "0.001 M HCl ka pH nikaalo.",
+       "a": "[H+] = 10^-3, pH = 3."
+      },
+      {
+       "q": "Le Chatelier ke siddhant se samjhao ki N2 + 3H2 -> 2NH3 me dabav ka kya asar.",
+       "a": "Kam aayatan taraf - ammonia zyada banega."
+      },
+      {
+       "q": "Ka aur Kb ka sambandh likho.",
+       "a": "Ka x Kb = Kw."
+      }
+     ]
     }
    ]
   },

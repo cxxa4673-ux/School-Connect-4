@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: application of derivatives"
+    "Zaroori: application of derivatives",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Local aur absolute max me farak?",
+    "Second derivative test likho.",
+    "Tangent ka sutra likho?",
     "24 cm ka dhaaga se alag-alag aayat banao - sabse bada area kaun sa? 5 line."
    ]
   },
@@ -147,7 +150,92 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "f''(x) < 0 par?",
+       "options": [
+        "maximum",
+        "minimum",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Increasing ke liye?",
+       "options": [
+        "f' > 0",
+        "f' < 0",
+        "f' = 0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tangent ka slope?",
+       "options": [
+        "dy/dx",
+        "dx/dy",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Normal ka slope?",
+       "options": [
+        "-1/(dy/dx)",
+        "dy/dx",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Critical point kab?",
+       "options": [
+        "f' = 0",
+        "f'' = 0",
+        "f = 0"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek 10 cm ka taar se sabse bada varg banao - side nikaalo.",
+       "a": "Side = 2.5 cm."
+      },
+      {
+       "q": "V = (4/3) pi r^3 - dr/dt = 2 cm/s ho to dV/dt nikaalo.",
+       "a": "dV/dt = 4 pi r^2 x 2."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Maxima ka matlab likho.",
+       "a": "Aas-paas ke mukable sabse bada maan."
+      },
+      {
+       "q": "Ghatti falan ka test likho.",
+       "a": "f'(x) < 0."
+      },
+      {
+       "q": "Approximation ka sutra likho.",
+       "a": "dy = f'(x) dx."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -173,6 +261,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Ek box ka sabse bada ayatan kaise banega - soch kar likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "y = x^3 - 3x ka maxima/minima dhoondho.",
+       "a": "x = 1 min, x = -1 max."
+      },
+      {
+       "q": "Ek 10 cm ka taar se sabse bada varg banao - side nikaalo.",
+       "a": "Side = 2.5 cm."
+      },
+      {
+       "q": "V = (4/3) pi r^3 - dr/dt = 2 cm/s ho to dV/dt nikaalo.",
+       "a": "dV/dt = 4 pi r^2 x 2."
+      }
+     ]
     }
    ]
   },

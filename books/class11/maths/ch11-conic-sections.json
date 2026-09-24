@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: conic sections"
+    "Zaroori: conic sections",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Conic sections ke 4 naam likho.",
+    "Paravalay ka samikaran likho.",
+    "Eccentricity ka matlab?",
     "Torch ki roshni ko deewar par alag kon par girao - kaun sa aakar banta hai? 5 line."
    ]
   },
@@ -165,7 +168,96 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Vritt ki trijya 5, kendra origin - samikaran?",
+       "options": [
+        "x^2 + y^2 = 25",
+        "x^2 - y^2 = 25",
+        "y^2 = 20x"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paravalay ka e?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Deerghavritt ka e?",
+       "options": [
+        "e < 1",
+        "e = 1",
+        "e > 1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "y^2 = 8x me 4a?",
+       "options": [
+        "8",
+        "4",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Atiparavalay ki shaakhein?",
+       "options": [
+        "2",
+        "1",
+        "4"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Vritt x^2 + y^2 - 4x - 6y + 9 = 0 ka kendra aur trijya nikaalo.",
+       "a": "(x - 2)^2 + (y - 3)^2 = 4 -> kendra (2, 3), r = 2."
+      },
+      {
+       "q": "Paravalay y^2 = 16x ka focus aur nabhilamb nikaalo.",
+       "a": "a = 4, focus (4, 0), latus rectum 16."
+      },
+      {
+       "q": "Deerghavritt x^2/25 + y^2/9 = 1 ka e nikaalo.",
+       "a": "e = sqrt(1 - 9/25) = 4/5."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Vritt ka samikaran likho (kendra h, k).",
+       "a": "(x - h)^2 + (y - k)^2 = r^2."
+      },
+      {
+       "q": "Paravalay ka nabhilamb likho.",
+       "a": "4a."
+      },
+      {
+       "q": "Conic ke 4 prakar likho.",
+       "a": "Circle, parabola, ellipse, hyperbola."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -191,6 +283,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Conic sections ka real-life udaharan do.",
+       "a": "Upgrah ki kaksha (ellipse), car headlight (parabola)."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Vritt x^2 + y^2 - 4x - 6y + 9 = 0 ka kendra aur trijya nikaalo.",
+       "a": "(x - 2)^2 + (y - 3)^2 = 4 -> kendra (2, 3), r = 2."
+      },
+      {
+       "q": "Paravalay y^2 = 16x ka focus aur nabhilamb nikaalo.",
+       "a": "a = 4, focus (4, 0), latus rectum 16."
+      },
+      {
+       "q": "Deerghavritt x^2/25 + y^2/9 = 1 ka e nikaalo.",
+       "a": "e = sqrt(1 - 9/25) = 4/5."
+      }
+     ]
     }
    ]
   },

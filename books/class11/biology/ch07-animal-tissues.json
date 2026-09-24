@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: structural organisation in animals"
+    "Zaroori: structural organisation in animals",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -66,7 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Chaar mool uttak ke naam likho.",
+    "Rakt kaunsa uttak hai?",
+    "Cardiac muscle ki khaas baat?",
     "Apni kalai par naadi (pulse) dekho - 1 minute me kitni baar? 4 line."
    ]
   },
@@ -151,7 +154,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rakt kaunsa uttak?",
+       "options": [
+        "sanyojak",
+        "upkalay",
+        "manspeshi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kainchua ke kitne bhaag?",
+       "options": [
+        "bahut (segments)",
+        "2",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cardiac muscle kahan?",
+       "options": [
+        "hriday",
+        "aant",
+        "tva"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neuron ka kaam?",
+       "options": [
+        "sandesh bhejna",
+        "raksha",
+        "khaana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cartilage kya deta hai?",
+       "options": [
+        "sahayata aur lachilapan",
+        "rakt",
+        "urja"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Epithelial uttak ka kaam likho.",
+       "a": "Raksha, shoshan, sraav."
+      },
+      {
+       "q": "Striated muscle ka ek gun likho.",
+       "a": "Ichchha se chalta hai (voluntary)."
+      },
+      {
+       "q": "Kainchua kheti me kaise madad karta hai?",
+       "a": "Mitti ko urod (porous) aur upjaoo banata hai."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -177,6 +250,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Manav shareer ke 5 tantra likho aur kaam batao.",
+       "a": "Pachan, shaans, hriday-vahika, tantrika, asthi."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Jaanwaron ke 4 uttak aur unka kaam likho.",
+       "a": "Epithelial, connective, muscular, nervous."
+      },
+      {
+       "q": "Kainchua ka shaaririk varnan 6 line me likho.",
+       "a": "Segments, clitellum, setae."
+      }
+     ]
     }
    ]
   },

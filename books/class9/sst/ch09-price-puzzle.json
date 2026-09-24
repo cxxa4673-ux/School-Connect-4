@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: manga, purti, santulan daam, mehngai",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: manga, purti, santulan daam, mehngai",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Santulan daam kya hai?",
+    "Daam badhne ke 2 kaaran likho.",
+    "MSP kaun lete hain?"
    ]
   },
   {
@@ -154,7 +157,64 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Manga badhi to daam?",
+       "options": [
+        "badha",
+        "ghata",
+        "same"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Santulan daam par?",
+       "options": [
+        "manga = purti",
+        "manga > purti",
+        "purti > manga"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mehngai me rupee ki keemat?",
+       "options": [
+        "ghatti hai",
+        "badhti hai",
+        "same"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "MSP kis liye?",
+       "options": [
+        "kisan",
+        "vyapari",
+        "upbhokta"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Supply ka matlab?",
+       "a": "Bazaar me kitna maal hai."
+      },
+      {
+       "q": "Mausam daam par kaise asar dalta hai?",
+       "a": "Fasal kharab ho to purti kam, daam badhe."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -180,6 +240,20 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek udaharan se samjhao ki manga-purti se daam kaise badalta hai.",
+       "a": "Apne shabdon me likho: Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai. Manga badhne par daam badhta hai; purti badhne par daam ghatta hai."
+      },
+      {
+       "q": "Upbhokta ke 4 adhikaar likho.",
+       "a": "Sahi jaankari, surakshit vastu, shikayat, chunav."
+      }
+     ]
     }
    ]
   },

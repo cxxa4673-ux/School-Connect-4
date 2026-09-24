@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the ailing planet: the green movement's role",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -65,8 +67,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: the ailing planet: the green movement's role",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "\"Ailing planet\" ka matlab kya hai?",
+    "Green movement kya karta hai?",
+    "Sustainable development kya hai?"
    ]
   },
   {
@@ -146,7 +149,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Nani Palkhivala",
+        "Khushwant Singh",
+        "Gordon Cook"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prithvi ko kya kaha?",
+       "options": [
+        "beemar grah",
+        "sundar",
+        "khali"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sustainable development ka matlab?",
+       "options": [
+        "aane wali peedhi ke liye bachana",
+        "sab kharch karna",
+        "vriddhi rokna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Green movement kis liye?",
+       "options": [
+        "paryavaran",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jansankhya badhne se?",
+       "options": [
+        "paryavaran par dabav",
+        "faayda",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Bharat me 2 paryavaran kanoon likho.",
+       "a": "Environment Protection Act 1986; Forest Conservation Act 1980."
+      },
+      {
+       "q": "Paryavaran andolan ka ek udaharan do.",
+       "a": "Chipko andolan."
+      },
+      {
+       "q": "Hum paryavaran ko kaise bachayein (3 tarike)?",
+       "a": "Ped lagana, plastic kam, kachra alg."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -172,6 +245,30 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne mohalle me 3 paryavaran samashya likho aur unka samadhan batao.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "\"Hum prithvi ke uttaradhikari (custodian) hain, maalik nahi\" - 100 shabdon me likho.",
+       "a": "Apne shabdon me likho: Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain. Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm."
+      },
+      {
+       "q": "Green movement ke yogdan par 6 line likho.",
+       "a": "Jaagrukta, kanoon, jungle bachav."
+      }
+     ]
     }
    ]
   },

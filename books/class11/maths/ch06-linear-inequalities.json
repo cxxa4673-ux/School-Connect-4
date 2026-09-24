@@ -49,7 +49,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: linear inequalities",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -73,8 +75,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: linear inequalities",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Asamikaran ka chinh kab palatta hai?",
+    "|x| < 5 ka matlab?",
+    "Interval me khule-aur band bracket ka matlab?"
    ]
   },
   {
@@ -154,7 +157,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "3x + 5 < 11 me x?",
+       "options": [
+        "x < 2",
+        "x > 2",
+        "x = 2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rinatmak se guna karne par?",
+       "options": [
+        "chinh palatta",
+        "chinh same",
+        "hal nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "|x| < 4 ka matlab?",
+       "options": [
+        "-4 < x < 4",
+        "x < 4",
+        "x > -4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(2, 5] me 5 shaamil hai?",
+       "options": [
+        "haan",
+        "nahi",
+        "shayad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x >= 1 ka hal?",
+       "options": [
+        "[1, infinity)",
+        "(1, infinity)",
+        "(-infinity, 1]"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek dukaan 5000 rupaye me 25 rupaye prati kitaab bechkar labh chahti hai - kitni kitaabein bechne padengi?",
+       "a": "25n > 5000 -> n > 200."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Asamikaran aur samikaran me farak likho.",
+       "a": "Asamikaran me hal ka kshetra/antaral hota hai."
+      },
+      {
+       "q": "2x - 3 > 7 ka hal likho.",
+       "a": "x > 5."
+      },
+      {
+       "q": "Interval [0, 10) ka matlab?",
+       "a": "0 shaamil, 10 shaamil nahi."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -180,6 +264,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Budget ka ek asamikaran banao (jaise 3 pen + 2 copy <= 100).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Ek dukaan 5000 rupaye me 25 rupaye prati kitaab bechkar labh chahti hai - kitni kitaabein bechne padengi?",
+       "a": "25n > 5000 -> n > 200."
+      },
+      {
+       "q": "Asamikaran 5x - 3 <= 3x + 7 hal karo.",
+       "a": "2x <= 10 -> x <= 5."
+      },
+      {
+       "q": "Do chalar wale asamikaran x + y <= 5 ka graaf banao.",
+       "a": "Apne shabdon me likho: Asamikaran (inequality) me <, >, <=, >= ke chinh hote hain. Sankhya rekha par asamikaran ka hal dikhaya jaata hai - khule aur bharay bindu."
+      }
+     ]
     }
    ]
   },

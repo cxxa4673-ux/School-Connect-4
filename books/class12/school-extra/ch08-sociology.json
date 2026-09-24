@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: sociology (samajshastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: sociology (samajshastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Sanskritisation kya hai?",
+    "Shahar aur gaon me farak likho.",
+    "Samajik sudhar ke 2 naam likho."
    ]
   },
   {
@@ -140,7 +143,117 @@
   {
    "type": "exercise",
    "title": "Abhyas - board pattern",
-   "sections": []
+   "sections": [
+    {
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sanskritisation ka matlab?",
+       "options": [
+        "upar ki jaati ke riwaz",
+        "dharm badalna",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Demography kya hai?",
+       "options": [
+        "jansankhya ka adhyayan",
+        "bhoomi",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samajik sudharak ka ek naam.",
+       "options": [
+        "Raja Ram Mohan Roy",
+        "Napoleon",
+        "Darwin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vikas se visthapan?",
+       "options": [
+        "log jagah badalte",
+        "koi asar nahi",
+        "faayda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samajshastra kis ka?",
+       "options": [
+        "samaj",
+        "mann",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Jaati aur varg me farak.",
+       "a": "Janm vs aay."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Jaati aur varg me farak.",
+       "a": "Janm vs aay."
+      },
+      {
+       "q": "Ek samajik samasya likho.",
+       "a": "Gareebi ya bhedbhav."
+      },
+      {
+       "q": "Vivah ki 2 rasm likho.",
+       "a": "Apne kshetra ka udaharan likho."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Apne gaon/mohalle ka ek tyohaar likho - 5 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Bharat ki vividhata ka varnan likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Samajik parivartan ke 3 kaaran likho.",
+       "a": "Shiksha, shaharikaran, kanoon."
+      },
+      {
+       "q": "Samajik nyay ke liye 3 kadam likho.",
+       "a": "Shiksha, aarakshan, jaagrukta."
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "box",

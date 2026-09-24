@@ -45,7 +45,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (1)",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: economics (arthashastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -69,8 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Zaroori: economics (arthashastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+    "Micro aur macro me farak?",
+    "Demand ka niyam likho.",
+    "Elasticity kya batati hai?"
    ]
   },
   {
@@ -150,7 +153,77 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Demand ka niyam?",
+       "options": [
+        "keemat badhe to mangi ghate",
+        "mangi badhe",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Equilibrium kab?",
+       "options": [
+        "demand = supply",
+        "demand > supply",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Macro kis ke bare me?",
+       "options": [
+        "desh ki kul aay",
+        "ek vyakti",
+        "ek firm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sadhano ka seemit hona?",
+       "options": [
+        "central problem",
+        "koi problem nahi",
+        "sirf ameeri"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Utility ka matlab?",
+       "options": [
+        "santosh",
+        "keemat",
+        "kharach"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Arthashastra ki 3 kendriya samashyayein likho.",
+       "a": "Kya, kaise, kiske liye utpadan."
+      },
+      {
+       "q": "Opportunity cost kya hai?",
+       "a": "Ek chunav chhodne ki keemat."
+      },
+      {
+       "q": "Statistics ka ek upyog.",
+       "a": "Aankde samajhna."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -176,6 +249,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Mandi me 3 sabzi ki keemat likho - kis din badli? 5 line.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Demand ke 3 nirdharak (determinants) likho.",
+       "a": "Keemat, aay, swad."
+      },
+      {
+       "q": "Sadhano ke aavantan (allocation) ka mudda samjhao (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Ek mahine ka pocket money ka budget banao aur bachat likho.",
+       "a": "Apne shabdon me likho: Arthashastra - sadhano (resources) ka seemit hona aur chunav. Micro economics - vyakti, parivar aur firm ke faisle."
+      }
+     ]
     }
    ]
   },

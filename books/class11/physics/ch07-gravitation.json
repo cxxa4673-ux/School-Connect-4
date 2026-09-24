@@ -46,7 +46,8 @@
    "title": "Jaancho apne aap (1)",
    "items": [
     "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: gravitation"
+    "Zaroori: gravitation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
    ]
   },
   {
@@ -70,7 +71,9 @@
    "kind": "intext",
    "title": "Jaancho apne aap (2)",
    "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Kepler ke 3 niyam likho.",
+    "Palan veg kya hai?",
+    "Geosthir upgrah kya hai?",
     "Apni unchai uchhal note karo. Chand par kitni hoti? h ~ 1/g. 4 line."
    ]
   },
@@ -165,7 +168,88 @@
    "title": "Abhyas - board pattern",
    "sections": [
     {
-     "name": "Section A. Case / source adharit prashn",
+     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
+     "marks": "1",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "G ka maan?",
+       "options": [
+        "6.67 x 10^-11",
+        "9.8",
+        "3.14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dharti par g?",
+       "options": [
+        "9.8 m/s^2",
+        "1.6",
+        "11.2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kepler ka teesra niyam?",
+       "options": [
+        "T^2 ~ a^3",
+        "F = ma",
+        "v = u + at"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Palan veg?",
+       "options": [
+        "11.2 km/s",
+        "7.9 km/s",
+        "9.8 km/s"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Geosthir upgrah ka samay?",
+       "options": [
+        "24 ghante",
+        "12",
+        "48"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "Section B. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Dharti par palan veg ka sutra se maan nikaalo (M = 6 x 10^24 kg, R = 6.4 x 10^6 m).",
+       "a": "v = 11.2 km/s (lagbhag)."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "2",
+     "items": [
+      {
+       "q": "Gravitation bal kaisa bal hai?",
+       "a": "Aakarshan (attractive)."
+      },
+      {
+       "q": "Unchai par g kyun ghatta hai?",
+       "a": "Doori r badhne se."
+      },
+      {
+       "q": "Upgrah ki kul urja rinatmak kyun?",
+       "a": "Bandha rehne ke liye."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
      "marks": "4",
      "type": "case",
      "items": [
@@ -191,6 +275,34 @@
       }
      ],
      "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
+     "marks": "3-4",
+     "items": [
+      {
+       "q": "Chand par hamara bhaar kam kyun hota hai - 4 line likho.",
+       "a": "g kam hai, mass wahi."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Deergh uttariya prashn",
+     "marks": "5",
+     "items": [
+      {
+       "q": "Dharti par palan veg ka sutra se maan nikaalo (M = 6 x 10^24 kg, R = 6.4 x 10^6 m).",
+       "a": "v = 11.2 km/s (lagbhag)."
+      },
+      {
+       "q": "Kepler ke doosre niyam se samjhao ki upgrah ki chaal badalti kyun hai.",
+       "a": "Kendra ke paas tez, door dheemi."
+      },
+      {
+       "q": "Upgrah ke upyog 5 likho.",
+       "a": "Mausam, GPS, TV, internet, vaigyanik adhyayan."
+      }
+     ]
     }
    ]
   },
