@@ -26,6 +26,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { NCERTHub } from './NCERTHub';
+import { takeLibraryFocus } from '../../lib/libraryFocus';
 import { LibraryManage } from './LibraryManage';
 
 const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
@@ -67,7 +68,9 @@ const TYPE_CHIP: Record<string, string> = {
  */
 export const Library: React.FC = () => {
   const { currentUser, marketplaceItems } = useApp();
-  const [section, setSection] = useState<'ncert' | 'school'>('ncert');
+  // PYQ/syllabus se "Library me kholo" aaya ho to seedha usi chapter par khulo.
+  const focus = useMemo(() => takeLibraryFocus(), []);
+  const [section, setSection] = useState<'ncert' | 'school'>(focus ? 'school' : 'ncert');
   // Ek hi store: bundled editorial content + teacher/admin uploads. Isi ko
   // Study Repository bhi padhta hai — isliye yahan badlav poore app me dikhta
   // hai. (Hook hamesha chalega, tab ke andar nahi.)
@@ -117,7 +120,7 @@ export const Library: React.FC = () => {
       {section === 'ncert' ? (
         <NCERTHub />
       ) : (
-        <SchoolLibrary items={allItems} user={currentUser} />
+        <SchoolLibrary items={allItems} user={currentUser} initial={focus} />
       )}
     </div>
   );
@@ -126,15 +129,21 @@ export const Library: React.FC = () => {
 type SchoolLibraryProps = {
   items: ResourceItem[];
   user: { role?: string; standardClass?: string; targetExam?: string; institutionId?: string };
+  /** PYQ/syllabus se aaya hua focus (class/subject/chapter). */
+  initial?: { classLevel: number; subject: string; chapter: string } | null;
 };
 
-const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user }) => {
+const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) => {
   const classOptions = useMemo(() => libraryClassesFor(user), [user]);
-  const [classLevel, setClassLevel] = useState<number>(classOptions[0]?.value ?? 11);
+  const [classLevel, setClassLevel] = useState<number>(
+    initial && classOptions.some((c) => c.value === initial.classLevel)
+      ? initial.classLevel
+      : (classOptions[0]?.value ?? 11),
+  );
   const [subject, setSubject] = useState<SubjectName>(
     isSubject(user.standardClass || '') ? (user.standardClass as SubjectName) : SUBJECTS[0],
   );
-  const [chapter, setChapter] = useState<string>('');
+  const [chapter, setChapter] = useState<string>(initial?.chapter || '');
   const [shelf, setShelf] = useState<LibraryShelf>('All');
   const [selected, setSelected] = useState<ResourceItem | null>(null);
 

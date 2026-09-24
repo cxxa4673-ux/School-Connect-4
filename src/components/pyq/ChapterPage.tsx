@@ -21,6 +21,7 @@ import {
   bucketSeries,
 } from '../../lib/pyqStats';
 import { QuestionCard } from './QuestionCard';
+import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { StaggerList, StaggerItem } from '../ui/animations';
 import { Question, SubjectName } from '../../types';
 import {
@@ -553,6 +554,9 @@ export const ChapterPage: React.FC<{
             </button>
           </div>
         </div>
+
+        {/* Is chapter ka Library material — base Library me, yahan link */}
+        <ChapterLibraryStrip subject={subject} chapter={chapter} />
 
         {/* YOUR PROGRESS — label, year pills and reset share one row */}
         <div className="border-t border-slate-800 px-3 py-2.5 space-y-2">
