@@ -4,9 +4,12 @@ import { useApp } from '../../context/AppContext';
 import {
   computeSellerStats,
   fetchOrders,
+  fetchPayouts,
   fetchReviews,
   loadOrders,
+  loadPayouts,
   loadReviews,
+  payoutSummary,
   ratingForItem,
   saveOrders,
   sellerOrders,
@@ -23,11 +26,20 @@ import {
   Star,
   TrendingUp,
   Inbox,
+  CreditCard,
+  ShieldCheck,
 } from 'lucide-react';
+
+type GatewayStatus = {
+  ok?: boolean;
+  active: string;
+  gateways: { id: string; label: string; configured: boolean; publicKey?: string }[];
+};
 
 /**
  * Seller panel — teacher/admin apni books ki bikri, rating aur earning dekhte
- * hain. Manual (offline) payment par yahin se "Payment received" mark hota hai.
+ * hain. Manual (offline) payment par yahin se "Payment received" mark hota hai,
+ * aur kaunsa payment gateway live hai wo bhi yahin dikhta hai.
  */
 export const SellerPanel: React.FC = () => {
   const { currentUser, marketplaceItems, setCurrentView } = useApp();
@@ -38,15 +50,40 @@ export const SellerPanel: React.FC = () => {
   const [reviews, setReviews] = useState(() => loadReviews('seller'));
   const [refreshed, setRefreshed] = useState(false);
   const [notice, setNotice] = useState('');
+  const [gatewayStatus, setGatewayStatus] = useState<GatewayStatus | null>(null);
+  const [payouts, setPayouts] = useState(() => loadPayouts('seller'));
+
+  // Payment gateway ka status — kaunsa live hai (koi secret client tak nahi aata).
+  React.useEffect(() => {
+    let alive = true;
+    void (async () => {
+      try {
+        const res = await fetch('/api/payments/status');
+        if (!res.ok) return;
+        const data = (await res.json()) as GatewayStatus;
+        if (alive) setGatewayStatus(data);
+      } catch {
+        /* offline/local — panel bas gateway info ke bina chalega */
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   // Cloud se taaza orders/reviews (Supabase) — mil na mile, local se chalta hai.
   React.useEffect(() => {
     let alive = true;
     void (async () => {
-      const [remoteOrders, remoteReviews] = await Promise.all([fetchOrders(), fetchReviews()]);
+      const [remoteOrders, remoteReviews, remotePayouts] = await Promise.all([
+        fetchOrders(),
+        fetchReviews(),
+        fetchPayouts(),
+      ]);
       if (!alive) return;
       if (remoteOrders.length > 0) setOrders(remoteOrders);
       if (remoteReviews.length > 0) setReviews(remoteReviews);
+      if (remotePayouts.length > 0) setPayouts(remotePayouts);
       setRefreshed(true);
     })();
     return () => {
@@ -69,6 +106,7 @@ export const SellerPanel: React.FC = () => {
     () => computeSellerStats(orders, reviews, sellerId),
     [orders, reviews, sellerId],
   );
+  const payouts_summary = useMemo(() => payoutSummary(payouts), [payouts]);
 
   /** Offline/UPI payment aane par seller khud confirm karta hai. */
   const markPaid = (order: StoreOrder) => {
@@ -136,6 +174,17 @@ export const SellerPanel: React.FC = () => {
             hint={`${stats.ratingCount} rating`}
           />
         </div>
+        {/* Payout: kitna bhejna baaki hai, kitna bhej diya gaya */}
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+          <span className="uppercase tracking-wider text-slate-500">Payout</span>
+          <span className="px-2 py-0.5 rounded-md border border-amber-500/40 bg-amber-500/15 text-amber-300 font-semibold">
+            {formatPaise(payouts_summary.pendingPaise)} pending
+          </span>
+          <span className="px-2 py-0.5 rounded-md border border-slate-700 bg-slate-800/60 text-slate-300 font-semibold">
+            {formatPaise(payouts_summary.paidPaise)} bheja gaya
+          </span>
+        </p>
+
         {refreshed && (
           <p className="mt-2 text-[11px] text-slate-500">
             {myOrders.length === 0
@@ -144,6 +193,50 @@ export const SellerPanel: React.FC = () => {
           </p>
         )}
       </div>
+
+      {/* Payment gateway — kaun live hai. Keys lagane par checkout apne aap
+          chalu ho jata hai (kuch aur badalna nahi padta). */}
+      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
+        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-blue-300">
+          <CreditCard className="w-3.5 h-3.5" aria-hidden="true" />
+          Payment gateway
+        </h2>
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+          <span>Is waqt active:</span>
+          <span className="px-2 py-0.5 rounded-md border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 font-bold text-[11px]">
+            {gatewayStatus
+              ? gatewayStatus.active === 'manual'
+                ? 'Offline / manual settlement'
+                : gatewayStatus.active
+              : 'jaanch ho rahi hai…'}
+          </span>
+        </p>
+        <ul className="mt-2 space-y-1.5">
+          {(gatewayStatus?.gateways || []).map((g) => (
+            <li key={g.id} className="flex flex-wrap items-center gap-2 text-[11px] text-slate-300">
+              <ShieldCheck
+                className={`w-3.5 h-3.5 ${g.configured ? 'text-emerald-300' : 'text-slate-600'}`}
+                aria-hidden="true"
+              />
+              <span>{g.label}</span>
+              <span
+                className={`ml-auto px-2 py-0.5 rounded-md border text-[10px] font-bold ${
+                  g.configured
+                    ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                    : 'border-slate-700 bg-slate-800/60 text-slate-400'
+                }`}
+              >
+                {g.configured ? 'Live' : 'Configure nahi hai'}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-[10px] text-slate-500">
+          Offline mode me bhi bikri chalti hai: student order karta hai, aap yahan se
+          payment confirm karte ho. Online gateway ke keys server par lagte hi wahi
+          checkout student ko dikhne lagta hai — steps repo ki payment guide me hain.
+        </p>
+      </section>
 
       {notice && (
         <motion.p

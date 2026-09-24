@@ -234,3 +234,57 @@ describe('Seller panel', () => {
     expect(saved[0].status).toBe('paid');
   });
 });
+
+describe('Seller panel — payment gateway status', () => {
+  it('kaunsa gateway live hai wahi dikhata hai (keys lagne par apne aap update)', async () => {
+    state.currentUser = {
+      ...state.currentUser,
+      id: 'tea-1',
+      name: 'Ravi Sir',
+      role: 'teacher',
+    } as never;
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          ok: true,
+          active: 'manual',
+          gateways: [
+            { id: 'manual', label: 'Offline / manual settlement', configured: true },
+            {
+              id: 'razorpay',
+              label: 'Razorpay (UPI / Card / Netbanking)',
+              configured: false,
+            },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      ),
+    );
+    try {
+      render(<SellerPanel />);
+      // "Offline / manual settlement" do jagah dikhta hai: active chip + list.
+      await waitFor(() =>
+        expect(screen.getAllByText('Offline / manual settlement').length).toBeGreaterThan(0),
+      );
+      expect(screen.getByText('Razorpay (UPI / Card / Netbanking)')).toBeTruthy();
+      expect(screen.getByText('Live')).toBeTruthy();
+      expect(screen.getByText('Configure nahi hai')).toBeTruthy();
+      // Server ka jawab hi ye batata hai ki checkout dikhana hai ya offline.
+      expect(screen.getByText(/Is waqt active:/)).toBeTruthy();
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it('status fetch fail ho to panel chalta rehta hai (koi crash nahi)', async () => {
+    state.currentUser = { ...state.currentUser, id: 'tea-1', role: 'teacher' } as never;
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    try {
+      render(<SellerPanel />);
+      expect(screen.getByText('Meri Books / Bikri')).toBeTruthy();
+      await waitFor(() => expect(screen.getByText('Payment gateway')).toBeTruthy());
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+});

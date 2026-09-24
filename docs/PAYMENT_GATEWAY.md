@@ -66,6 +66,26 @@ paid → refunded                 (gateway.refund() jodne par)
 - `paid` hone par hi student ko access milta hai (`entitledItemIds`).
 - **Rating sirf paid order par** — ek order, ek rating (`canReview`).
 
+## Seller panel me kya dikhta hai
+
+`src/components/store/SellerPanel.tsx` (sidebar → **Meri Books / Bikri**):
+
+- **Kul bikri / aapki kamai** (platform fee ke baad), books, average rating
+- **Payout** — kitna pending, kitna bhej diya gaya (`payoutSummary`)
+- **Payment gateway** — `GET /api/payments/status` se: kaunsa gateway live hai
+  aur kaunsa configure nahi hua. Keys server par lagne ke baad yahi row
+  apne aap **Live** ho jati hai; checkout student ko wahi dikhta hai.
+- **Payment pending** list → "Payment received" se offline/UPI settlement
+
+## Book upload (link ke saath-saath)
+
+Library → **Upload / manage material** me:
+
+- **PDF upload karo** — file `/api/uploads` par jati hai (Firebase → Supabase
+  Storage fallback) aur usi ka URL item me save hota hai (PDF-only, 10MB tak).
+- **ya link paste karo** — Drive/website ka link bhi chalta hai.
+- Book Store me publish karte waqt wahi URL student ko milta hai.
+
 ## Database
 
 `supabase/dashboard_setup.sql` (aur `public/dashboard_setup.sql` sync ke baad):

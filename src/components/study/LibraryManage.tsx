@@ -4,7 +4,18 @@ import { ResourceItem, SubjectName } from '../../types';
 import { ncertChaptersFor } from '../../data/ncertBooks';
 import { isLibraryStaff } from '../../lib/libraryScope';
 import { publishChecklist } from '../../lib/storeScope';
-import { Pencil, Plus, Trash2, X, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { uploadBookFile, MAX_BOOK_BYTES } from '../../services/uploadService';
+import {
+  Pencil,
+  Plus,
+  Trash2,
+  X,
+  CheckCircle2,
+  AlertTriangle,
+  Upload,
+  Loader2,
+  Link2,
+} from 'lucide-react';
 
 const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 const CLASSES = [6, 7, 8, 9, 10, 11, 12];
@@ -78,6 +89,7 @@ export const LibraryManage: React.FC = () => {
 
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(defaultClass));
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const [uploading, setUploading] = useState(false);
 
   const chapters = useMemo(
     () => ncertChaptersFor(draft.classLevel, draft.subject),
@@ -93,6 +105,28 @@ export const LibraryManage: React.FC = () => {
   );
 
   if (!staff) return null;
+
+  /**
+   * PDF seedha upload karo (link ke saath-saath). File storage server par jati
+   * hai (`/api/uploads` → Firebase/Supabase Storage) aur wahi URL item me
+   * save ho jata hai — isliye student ko PDF app ke andar hi khulti hai.
+   */
+  const pickFile = async (file: File | null | undefined) => {
+    if (!file) return;
+    setUploading(true);
+    setMsg(null);
+    try {
+      const res = await uploadBookFile(file);
+      if (res.ok && res.url) {
+        setDraft((d) => ({ ...d, url: res.url as string }));
+        setMsg({ kind: 'ok', text: `PDF upload ho gayi: ${file.name}` });
+      } else {
+        setMsg({ kind: 'err', text: res.error || 'Upload fail ho gaya.' });
+      }
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const save = () => {
     const title = draft.title.trim();
@@ -272,31 +306,54 @@ export const LibraryManage: React.FC = () => {
           ))}
           <option value="__custom">Apna chapter likho…</option>
         </select>
-        {draft.chapter === '__custom' ? (
+        {draft.chapter === '__custom' && (
           <input
             value={draft.customChapter}
             onChange={(e) => setDraft({ ...draft, customChapter: e.target.value })}
             placeholder="Chapter ka naam"
             className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
           />
-        ) : (
-          <input
-            value={draft.url}
-            onChange={(e) => setDraft({ ...draft, url: e.target.value })}
-            placeholder="PDF / Drive / notes ka link"
-            className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-          />
         )}
       </div>
 
-      {draft.chapter === '__custom' && (
-        <input
-          value={draft.url}
-          onChange={(e) => setDraft({ ...draft, url: e.target.value })}
-          placeholder="PDF / Drive / notes ka link"
-          className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-        />
-      )}
+      {/* File: PDF seedha upload karo, ya link paste karo (dono chalte hain) */}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200 cursor-pointer hover:bg-slate-700 transition">
+            {uploading ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+            ) : (
+              <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+            {uploading ? 'Upload ho rahi hai…' : 'PDF upload karo'}
+            <input
+              type="file"
+              accept="application/pdf,.pdf"
+              aria-label="PDF file chuno"
+              className="hidden"
+              onChange={(e) => void pickFile(e.target.files?.[0])}
+            />
+          </label>
+          <span className="text-[10px] text-slate-500">
+            PDF, max {Math.round(MAX_BOOK_BYTES / (1024 * 1024))}MB
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Link2 className="w-3.5 h-3.5 text-slate-500 shrink-0" aria-hidden="true" />
+          <input
+            value={draft.url}
+            onChange={(e) => setDraft({ ...draft, url: e.target.value })}
+            placeholder="ya PDF / Drive ka link paste karo"
+            aria-label="PDF ya Drive link"
+            className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          />
+        </div>
+
+        {draft.url && (
+          <p className="text-[10px] text-emerald-300 truncate">File taiyar: {draft.url}</p>
+        )}
+      </div>
 
       <textarea
         value={draft.description}
