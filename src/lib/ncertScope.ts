@@ -48,3 +48,10 @@ export const ncertSubjectsFor = (
  *  the book opens inside School-Connect, not on the NCERT website. */
 export const ncertProxySrc = (url: string, page: number) =>
   '/api/ncert/book?src=' + encodeURIComponent(url) + '#page=' + page;
+
+/** Backup source: the same official PDF served by the Internet Archive's
+ *  Wayback Machine. ncert.nic.in is frequently down (or slow enough that the
+ *  request times out), so the reader falls back to this copy — exact same
+ *  official file, still rendered inside the app, never a site redirect. */
+export const ncertArchiveSrc = (url: string) =>
+  'https://web.archive.org/web/2024id_/' + url;

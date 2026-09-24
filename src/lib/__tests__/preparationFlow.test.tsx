@@ -211,6 +211,43 @@ describe("connected preparation workflows", () => {
     vi.unstubAllGlobals();
   });
 
+  it("proxy fail par Internet Archive ki official copy hi iframe me khulti hai", async () => {
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
+    );
+    // proxy dead (502), archive PDF de raha hai → wahi iframe me
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async (
+          src: string,
+        ): Promise<{
+          ok: boolean;
+          status?: number;
+          headers: { get: () => string };
+        }> =>
+          String(src).includes("web.archive.org")
+            ? { ok: true, headers: { get: () => "application/pdf" } }
+            : {
+                ok: false,
+                status: 502,
+                headers: { get: () => "application/json" },
+              },
+      ),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Chapter 3" }));
+    await waitFor(() =>
+      expect(
+        screen
+          .getByTitle("Physics XII · Part I Chapter 3")
+          .getAttribute("src"),
+      ).toContain("web.archive.org/web/2024id_/https://ncert.nic.in/textbook/pdf/leph103.pdf"),
+    );
+    vi.unstubAllGlobals();
+  });
+
   it("proxy fail hone par official NCERT PDF usi iframe me direct khulti hai", async () => {
     mount(<NCERTHub />);
     fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));

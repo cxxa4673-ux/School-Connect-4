@@ -1990,7 +1990,12 @@ app.get('/api/ncert/book', ncertBookLimiter, async (req: Request, res: Response)
     return;
   }
   try {
-    const upstream = await fetch(url.href, { redirect: 'follow' });
+    const upstream = await fetch(url.href, {
+      redirect: 'follow',
+      // NCERT aksar slow ya down rehta hai — latka hua request client ko
+      // hang kar deta tha (Cloudflare 502 timeout page). Jaldi fail karo.
+      signal: AbortSignal.timeout(8000),
+    });
     const ctype = upstream.headers.get('content-type') || '';
     if (!upstream.ok || !ctype.includes('pdf')) {
       res.status(502).json({

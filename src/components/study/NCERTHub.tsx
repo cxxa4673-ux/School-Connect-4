@@ -10,6 +10,7 @@ import {
   ncertClassesFor,
   ncertSubjectsFor,
   ncertProxySrc,
+  ncertArchiveSrc,
 } from '../../lib/ncertScope';
 import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, Bookmark } from 'lucide-react';
 
@@ -31,6 +32,23 @@ interface NCERTChapterData {
     explanation: string;
   }[];
 }
+
+/** Kya ye source sach me PDF de raha hai? Timeout ke saath, taaki koi bhi
+ *  latka hua source reader ko hang na kar de (Cloudflare 502 timeout page
+ *  isi wajah se aata tha). */
+const probePdf = async (src: string) => {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const res = await fetch(src, { signal: ctrl.signal });
+    const ct = res.headers.get('content-type') || '';
+    return res.ok && ct.includes('pdf');
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+};
 
 export const NCERTHub: React.FC = () => {
   const { triggerAIQuickPrompt, launchAIFormulaSheet, ncertResources, currentUser } = useApp();
@@ -92,21 +110,24 @@ export const NCERTHub: React.FC = () => {
       return;
     }
     const proxied = ncertProxySrc(official, 1);
+    const archived = ncertArchiveSrc(official);
     setPdfLoading(true);
     setPdfSrc('');
-    // Proxy pehle — server PDF stream kar paya to same-origin reader chalta
-    // hai. Nahi (jaise 502) to official NCERT file isi iframe me direct load
-    // hoti hai: book app ke andar hi khulti hai, website par jump nahi hota.
-    fetch(proxied)
-      .then((res) => {
-        const ct = res.headers.get('content-type') || '';
-        const ok = res.ok && ct.includes('pdf');
-        setPdfFallback(!ok);
-        setPdfSrc(ok ? proxied : `${official}#page=1`);
-      })
-      .catch(() => {
+    // Pehle apna proxy (deployment par same-origin stream + cache). Proxy
+    // 502/hang ho to Internet Archive ki official copy, warna seedhi NCERT
+    // file — teeno hi isi iframe me khulti hain, website par jump nahi hota.
+    // Har probe ka timeout hai taaki koi bhi source latka rahe to reader
+    // atka na rahe.
+    void probePdf(proxied)
+      .then(async (proxyOk) => {
+        if (proxyOk) {
+          setPdfFallback(false);
+          setPdfSrc(proxied);
+          return;
+        }
+        const archiveOk = await probePdf(archived);
         setPdfFallback(true);
-        setPdfSrc(`${official}#page=1`);
+        setPdfSrc(archiveOk ? archived : `${official}#page=1`);
       })
       .finally(() => setPdfLoading(false));
   };
