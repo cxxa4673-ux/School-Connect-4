@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 7,
+  "chapterTitle": "Cyber Safety and Digital Footprint",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Cyber Safety and Digital Footprint",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Cyber Safety and Digital Footprint (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Digital footprint - online chhoda nishan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Cyber Safety and Digital Footprint (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"digital footprint\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Cyber Safety and Digital Footprint (Computer / IT) - padho, samjho, karo.",
+    "Digital footprint - online chhoda nishan.",
+    "\"digital footprint\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Strong password aur 2-step verification."
+  },
+  {
+   "type": "p",
+   "text": "Personal photo aur pata share na karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Strong password aur 2-step verification. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Strong password aur 2-step verification.",
+    "Personal photo aur pata share na karo."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Url ke aage https aur lock dekho."
+  },
+  {
+   "type": "p",
+   "text": "Cyber crime ki report - cybercrime.gov.in."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Url ke aage https aur lock dekho. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"password\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Url ke aage https aur lock dekho.",
+    "Cyber crime ki report - cybercrime.gov.in.",
+    "\"password\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khatra",
+    "Bachav"
+   ],
+   "rows": [
+    [
+     "Password",
+     "2-step"
+    ],
+    [
+     "Photo share",
+     "privacy"
+    ],
+    [
+     "Fake site",
+     "https dekho"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Digital footprint kya hai?",
+    "Https kyun dekhte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Footprint audit",
+   "text": "Apni 5 online activities likho jo nishan chhodti hain."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "digital footprint",
+    "https",
+    "password",
+    "report"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Cyber Safety and Digital Footprint ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Digital footprint - online chhoda nishan",
+        "Ye baat paath me nahi aati",
+        "Iska Cyber Safety and Digital Footprint se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cyber Safety and Digital Footprint ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Strong password aur 2-step verification",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Cyber Safety and Digital Footprint ke bare me ek line likho.",
+       "a": "Digital footprint - online chhoda nishan"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: digital footprint"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Cyber Safety and Digital Footprint par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "tagline": "Board exam ke liye - First Flight (prose + poems) aur Footprints without Feet par apni writing, board tips aur answer key",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class10/english/ch01-letter-to-god.json",
+  "/home/user/School-Connect-4/books/class10/english/ch02-mandela-freedom.json",
+  "/home/user/School-Connect-4/books/class10/english/ch03-two-stories-flying.json",
+  "/home/user/School-Connect-4/books/class10/english/ch04-anne-frank.json",
+  "/home/user/School-Connect-4/books/class10/english/ch05-glimpses-of-india.json",
+  "/home/user/School-Connect-4/books/class10/english/ch06-mijbil-otter.json",
+  "/home/user/School-Connect-4/books/class10/english/ch07-madam-rides-bus.json",
+  "/home/user/School-Connect-4/books/class10/english/ch08-sermon-benares.json",
+  "/home/user/School-Connect-4/books/class10/english/ch09-the-proposal.json",
+  "/home/user/School-Connect-4/books/class10/english/ch10-poems-dust-snow-fire-ice.json",
+  "/home/user/School-Connect-4/books/class10/english/ch11-poems-tiger-wild-animals.json",
+  "/home/user/School-Connect-4/books/class10/english/ch12-poems-ball-amanda.json",
+  "/home/user/School-Connect-4/books/class10/english/ch13-poems-trees-fog.json",
+  "/home/user/School-Connect-4/books/class10/english/ch14-poems-custard-anne.json",
+  "/home/user/School-Connect-4/books/class10/english/ch15-triumph-of-surgery.json",
+  "/home/user/School-Connect-4/books/class10/english/ch16-thiefs-story.json",
+  "/home/user/School-Connect-4/books/class10/english/ch17-midnight-visitor-trust.json",
+  "/home/user/School-Connect-4/books/class10/english/ch18-footprints-scientist.json",
+  "/home/user/School-Connect-4/books/class10/english/ch19-necklace-hack-driver.json",
+  "/home/user/School-Connect-4/books/class10/english/ch20-bholi-book-earth.json",
+  "/home/user/School-Connect-4/books/class10/english/ch90-sample-paper.json",
+  "/home/user/School-Connect-4/books/class10/english/ch91-revision-sheet.json"
+ ],
+ "coverArt": "books/assets/senior-english-board.jpg",
+ "howToUse": "Prose aur poems ko pehle padho, phir \"Socho aur batao\" muh se karo. Characters ke naam aur theme ka chhota register banao - board me 5-6 mark ke answer wahin se likho. Answer key chapter ke ant me hai."
+}

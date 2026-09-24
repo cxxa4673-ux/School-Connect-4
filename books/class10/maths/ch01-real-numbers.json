@@ -1,0 +1,454 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Real Numbers",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Real Numbers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Euclid se HCF tak, aur aparimey sankhyaon ki khoj."
+  },
+  {
+   "type": "p",
+   "text": "Vastavik sankhya (real numbers) = parimey (rational) + aparimey (irrational). Parimey ko p/q (q != 0) me likha ja sakta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Euclid se HCF tak, aur aparimey sankhyaon ki khoj. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"parimey\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Euclid se HCF tak, aur aparimey sankhyaon ki khoj.",
+    "Vastavik sankhya (real numbers) = parimey (rational) + aparimey (irrational).",
+    "\"parimey\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Euclid ka vibhajan lemma: a = bq + r, jahan 0 <= r < b - isi se HCF nikaalte hain."
+  },
+  {
+   "type": "p",
+   "text": "Abhajya gunankhandan ki fundamental theorem: har poorn sankhya ko abhajya sankhyaon ke gunanphal ke roop me likha ja sakta hai (kram chhod kar)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Euclid ka vibhajan lemma: a = bq + r, jahan 0 <= r < b - isi se HCF nikaalte hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Euclid ka vibhajan lemma: a = bq + r, jahan 0 <= r < b - isi se HCF nikaalte hain.",
+    "Abhajya gunankhandan ki fundamental theorem: har poorn sankhya ko abhajya sankhyaon ke gunanphal ke roop me likha ja sakta hai (kram chhod kar)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "HCF x LCM = do sankhyaon ka gunanphal (do sankhyaon ke liye)."
+  },
+  {
+   "type": "p",
+   "text": "sqrt2 aparimey hai - proof contradiction se hota hai (maan lo p/q hai, phir virodh milta hai)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "HCF x LCM = do sankhyaon ka gunanphal (do sankhyaon ke liye). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"Euclid lemma\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "HCF x LCM = do sankhyaon ka gunanphal (do sankhyaon ke liye).",
+    "sqrt2 aparimey hai - proof contradiction se hota hai (maan lo p/q hai, phir virodh milta hai).",
+    "\"Euclid lemma\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me aksar: HCF/LCM nikaalo, sqrtp aparimey sabit karo, aur dashamlav ka vistaar parimey/aparimey batana."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "HCF nikaalo: 96 aur 404 (Euclid lemma se)",
+   "text": "404 = 96 x 4 + 20; 96 = 20 x 4 + 16; 20 = 16 x 1 + 4; 16 = 4 x 4 + 0 -> HCF = 4."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Prakar",
+    "Dashamlav"
+   ],
+   "rows": [
+    [
+     "3/8",
+     "parimey",
+     "0.375 (sant)"
+    ],
+    [
+     "1/7",
+     "parimey",
+     "0.142857... (asanta)"
+    ],
+    [
+     "sqrt5",
+     "aparimey",
+     "asanta, apaunravarti"
+    ],
+    [
+     "0.1010010001...",
+     "aparimey",
+     "asanta, apaunravarti"
+    ]
+   ],
+   "widths": [
+    170,
+    120,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Euclid lemma likho.",
+    "HCF x LCM ka sutra likho.",
+    "sqrt2 aparimey kyun hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "HCF hunt",
+   "text": "Do 3-ank wali sankhyaein lo. Euclid lemma se HCF aur phir LCM nikaalo. Kya HCF x LCM = gunanphal aaya?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "parimey",
+    "aparimey",
+    "Euclid lemma",
+    "LCM",
+    "HCF"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: aparimey ka proof hamesha contradiction se likho - 3 mark ka sawaal hai."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: parimey, aparimey, Euclid lemma, LCM, HCF.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "HCF(96,404)?",
+       "options": [
+        "4",
+        "8",
+        "2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "sqrt2 kaisi sankhya hai?",
+       "options": [
+        "aparimey",
+        "parimey",
+        "prakritik"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "1/7 ka dashamlav?",
+       "options": [
+        "asanta aavarti",
+        "sant",
+        "poorank"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "HCF x LCM = ?",
+       "options": [
+        "gunanphal",
+        "jod",
+        "antar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Fundamental theorem kis bare me?",
+       "options": [
+        "abhajya gunankhandan",
+        "LCM",
+        "HCF"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Euclid se HCF tak, aur aparimey sankhyaon ki khoj\nKathan II: Vastavik sankhya (real numbers) = parimey (rational) + aparimey (irrational)",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "12 aur 18 ka HCF aur LCM nikaalo.",
+       "a": "HCF = 6, LCM = 36.",
+       "marks": 2
+      },
+      {
+       "q": "0.375 ko p/q roop me likho.",
+       "a": "3/8.",
+       "marks": 2
+      },
+      {
+       "q": "Sidh karo: 3 + 2sqrt5 aparimey hai (mantra).",
+       "a": "Maan lo parimey hai - virodh milta hai.",
+       "marks": 2
+      },
+      {
+       "q": "Kya 6^n ka ant 0 aata hai? Kaaran.",
+       "a": "Nahi - 2 aur 5 ke abhajya gunankhand nahi hain.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 8,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"3/8\" aur \"1/7\" me do farak likho.",
+       "a": "3/8 - parimey; 1/7 - parimey",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Euclid se HCF tak, aur aparimey sankhyaon ki khoj",
+       "a": "Euclid se HCF tak, aur aparimey sankhyaon ki khoj",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Vastavik sankhya (real numbers) = parimey (rational) + aparimey...",
+       "a": "Vastavik sankhya (real numbers) = parimey (rational) + aparimey (irrational)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Parimey ko p/q (q != 0) me likha ja sakta hai",
+       "a": "Parimey ko p/q (q != 0) me likha ja sakta hai",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Euclid vibhajan lemma se 405 aur 2520 ka HCF nikaalo.",
+       "a": "2520 = 405 x 6 + 90; 405 = 90 x 4 + 45; 90 = 45 x 2 + 0 -> HCF = 45.",
+       "marks": 5
+      },
+      {
+       "q": "Sidh karo ki sqrt5 aparimey hai.",
+       "a": "Maan lo sqrt5 = p/q (sah-abhajya). 5q^2 = p^2 - isse 5 | p aur 5 | q - virodh.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Euclid se HCF tak, aur aparimey sankhyaon ki khoj Vastavik sankhya (real numbers) = parimey (rational) + aparimey (irrational). Parimey ko p/q (q != 0) me likha ja sakta hai",
+       "sub": [
+        {
+         "q": "Passage ke anusaar parimey ke baare me likha hai - do line me batao.",
+         "a": "Euclid se HCF tak, aur aparimey sankhyaon ki khoj",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Vastavik sankhya (real numbers) = parimey (rational) + aparimey (irrational)",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Parimey ko p/q (q != 0) me likha ja sakta hai",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 40,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "HCF(96,404)?",
+    "options": [
+     "4",
+     "8",
+     "2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "sqrt2 kaisi sankhya hai?",
+    "options": [
+     "aparimey",
+     "parimey",
+     "prakritik"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1/7 ka dashamlav?",
+    "options": [
+     "asanta aavarti",
+     "sant",
+     "poorank"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "HCF x LCM = ?",
+    "options": [
+     "gunanphal",
+     "jod",
+     "antar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Fundamental theorem kis bare me?",
+    "options": [
+     "abhajya gunankhandan",
+     "LCM",
+     "HCF"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "12 aur 18 ka HCF aur LCM nikaalo.",
+    "a": "HCF = 6, LCM = 36."
+   },
+   {
+    "q": "0.375 ko p/q roop me likho.",
+    "a": "3/8."
+   },
+   {
+    "q": "Sidh karo: 3 + 2sqrt5 aparimey hai (mantra).",
+    "a": "Maan lo parimey hai - virodh milta hai."
+   },
+   {
+    "q": "Kya 6^n ka ant 0 aata hai? Kaaran.",
+    "a": "Nahi - 2 aur 5 ke abhajya gunankhand nahi hain."
+   }
+  ],
+  "long": [
+   {
+    "q": "Euclid vibhajan lemma se 405 aur 2520 ka HCF nikaalo.",
+    "a": "2520 = 405 x 6 + 90; 405 = 90 x 4 + 45; 90 = 45 x 2 + 0 -> HCF = 45."
+   },
+   {
+    "q": "Sidh karo ki sqrt5 aparimey hai.",
+    "a": "Maan lo sqrt5 = p/q (sah-abhajya). 5q^2 = p^2 - isse 5 | p aur 5 | q - virodh."
+   },
+   {
+    "q": "Do sankhyaon ka HCF 6 aur LCM 36 hai. Ek sankhya 12 hai - doosri nikaalo.",
+    "a": "Doosri = (6 x 36)/12 = 18."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek mithai wala 420 ladoo aur 130 barfi ko barabar thaaliyon me baantna chahta hai. Kam se kam kitni thaaliyaan?",
+    "a": "HCF(420,130) = 10 thaaliyaan."
+   },
+   {
+    "q": "Sidh karo 7 x 11 x 13 + 13 ek bhajya sankhya hai.",
+    "a": "13 se saanjha gunankhand - 13(7x11+1) = 13 x 78."
+   }
+  ]
+ }
+}

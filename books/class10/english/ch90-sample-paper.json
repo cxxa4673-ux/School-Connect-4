@@ -1,0 +1,359 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "A Letter to God",
+  "level": "senior"
+ },
+ "chapterNo": 90,
+ "chapterTitle": "Sample Question Paper (board pattern)",
+ "slug": "ch90-sample-paper",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book par aadharit ek sample paper - board jaisa hi pattern, time 3 ghante, marks 70. Pehle bina dekhe likho, phir answer key se jaanch karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Paper ka pattern wahi hai jo board me aata hai - sections A se E tak.",
+    "Har prashn ke aage marks likhe hain; time bhi waise hi baanto (1 mark = 1.5 minute).",
+    "Answer key chapter-wise hai - pehle khud likho, phir mila lo.",
+    "Diagram, equation aur unit likhna kabhi mat chhodo."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Sample Question Paper (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Lencho ka pesha kya tha?",
+       "options": [
+        "kisan",
+        "daakiya",
+        "adhyapak"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Lencho ne kitne peso maange?",
+       "options": [
+        "100",
+        "70",
+        "50"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Karmchariyon ne kitna bheja?",
+       "options": [
+        "70",
+        "100",
+        "30"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Chitthi par kya likha tha?",
+       "options": [
+        "God",
+        "Lencho",
+        "Postmaster"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kahani ka mool bhav?",
+       "options": [
+        "aastha aur irony",
+        "paisa",
+        "mehnat"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Mandela ka desh?",
+       "options": [
+        "South Africa",
+        "Zimbabwe",
+        "Kenya"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Shapath kab li?",
+       "options": [
+        "10 May 1994",
+        "1990",
+        "1996"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Jail me kitne saal?",
+       "options": [
+        "27",
+        "17",
+        "37"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Apartheid ka matlab?",
+       "options": [
+        "rang-bhed",
+        "loktantra",
+        "vishwas"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Uski prerna kaun tha?",
+       "options": [
+        "sab azaadi ke sipahi",
+        "sirf parivar",
+        "sena"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Seagull kis tarah ka pakshi?",
+       "options": [
+        "samudri",
+        "pahaadi",
+        "tota"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pilot kis waqt udd raha tha?",
+       "options": [
+        "raat",
+        "subah",
+        "dopahar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kaale jahaaz ko kisne dekha?",
+       "options": [
+        "sirf pilot",
+        "sab",
+        "kisi ne nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pairi (eendhan) ka matlab?",
+       "options": [
+        "fuel",
+        "paani",
+        "khana"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Dono kahani ka vishay?",
+       "options": [
+        "himmat",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Anne kaise din me rehti thi?",
+       "options": [
+        "chhipi hui jagah",
+        "school",
+        "khet"
+       ],
+       "answer": 0,
+       "marks": 1
+      }
+     ],
+     "marks_each": 1,
+     "total": 16,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Lencho ki fasal kaise tabah hui?",
+       "a": "Toofani baarish se.",
+       "marks": 2
+      },
+      {
+       "q": "Lencho ka bhagwan par vishwas kaisa tha?",
+       "a": "Andha aur adig (unbreakable) vishwas.",
+       "marks": 2
+      },
+      {
+       "q": "Postmaster ne kya kiya?",
+       "a": "Chanda jama karke chitthi ka jawaab bheja.",
+       "marks": 2
+      },
+      {
+       "q": "Yeh kahani kaunsi irony dikhati hai?",
+       "a": "Lencho ne imaandar logon par chor ka ilzaam lagaya.",
+       "marks": 2
+      },
+      {
+       "q": "Yeh kahani kahaan ki hai?",
+       "a": "Latin America (Mexico jaisa) - sookhe kshetra.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "Mandela ki do sabse badi adhikar cheezein?",
+       "a": "Parivar aur desh ke log.",
+       "marks": 3
+      },
+      {
+       "q": "Sahsi ka Mandela ka matlab?",
+       "a": "Jeet ke liye darr ka samna karna.",
+       "marks": 3
+      },
+      {
+       "q": "Kisi ek azaadi sipahi ka naam likho aur unka yogdan batao.",
+       "a": "Mahatma Gandhi, Subhash Chandra Bose, Bhagat Singh (India); Martin Luther King (USA).",
+       "marks": 3
+      },
+      {
+       "q": "Loktantra me \"deshbhakti (patriotism)\" kya hai?",
+       "a": "Nafrat me kuchh nahi likha; desh ke saare logon ka vikas.",
+       "marks": 3
+      },
+      {
+       "q": "Maa pakshi ne kya kiya?",
+       "a": "Beta udne ko kaha / uske saamne khana lekar udi.",
+       "marks": 3
+      },
+      {
+       "q": "Black Aeroplane ka doosra naam?",
+       "a": "The Mystery of the Black Aeroplane.",
+       "marks": 3
+      },
+      {
+       "q": "Pilot ke liye kaala jahaaz kaun tha?",
+       "a": "Ek anjaani madadgar.",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 21,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Lencho ka charitran 100 shabdon me likho - mehnat, aastha aur saralta ke saath.",
+       "a": "Kisan, mehnati, bhagwan par vishwas, saral, gusse me ilzaam.",
+       "marks": 5
+      },
+      {
+       "q": "\"Aastha\" par ek anuchhed likho - Lencho ke vishwas se seekh lete hue.",
+       "a": "Aastha andar ki shakti hai; mushkil me sahara deti hai.",
+       "marks": 5
+      },
+      {
+       "q": "Yeh kahani kahaan ki hai?",
+       "a": "Latin America (Mexico jaisa) - sookhe kshetra.",
+       "marks": 5
+      }
+     ],
+     "marks_each": 5,
+     "total": 15,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "First Flight - Prose 1 Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas baarish ki zaroorat thi. Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi. Lencho ke paas khaane ke liye kuch nahi bacha - par usko apne \"bhagwan par...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar faith ke baare me likha hai - do line me batao.",
+         "a": "Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas baarish ki zaroorat thi",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Lencho ke paas khaane ke liye kuch nahi bacha - par usko apne \"bhagwan par vishwas\" tha",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "First Flight - Prose 2 10 May 1994 - Nelson Mandela ne South Africa ke pehle loktantrik (democratic) rashtrapati ke roop me shapath li. Samaroh me duniya ke 140 deshon ke neta aaye - \"rainbow gathering\" ban gayi. Mandela ko 27 saal jail me guzaar-ne...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar apartheid ke baare me likha hai - do line me batao.",
+         "a": "10 May 1994 - Nelson Mandela ne South Africa ke pehle loktantrik (democratic) rashtrapati ke roop me shapath li",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Samaroh me duniya ke 140 deshon ke neta aaye - \"rainbow gathering\" ban gayi",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Mandela ko 27 saal jail me guzaar-ne pade - azaadi lene ke liye",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 8,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 70
+  }
+ ]
+}

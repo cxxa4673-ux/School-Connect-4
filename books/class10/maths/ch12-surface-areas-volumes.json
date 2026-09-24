@@ -1,0 +1,458 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Surface Areas and Volumes",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Surface Areas and Volumes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ghan, belan, shanku aur goom - kshetrafal aur aayatan."
+  },
+  {
+   "type": "p",
+   "text": "Ghan (cube): kshetrafal 6a^2, aayatan a^3; dhanakaar (cuboid): 2(lb + bh + hl), aayatan lbh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Ghan, belan, shanku aur goom - kshetrafal aur aayatan. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"vakr kshetrafal\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ghan, belan, shanku aur goom - kshetrafal aur aayatan.",
+    "Ghan (cube): kshetrafal 6a^2, aayatan a^3; dhanakaar (cuboid): 2(lb + bh + hl), aayatan lbh.",
+    "\"vakr kshetrafal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Belan (cylinder): vakr kshetrafal 2pirh, kul 2pir(r + h), aayatan pir^2h."
+  },
+  {
+   "type": "p",
+   "text": "Shanku (cone): tirchhi unchai l = sqrt(r^2 + h^2); vakr kshetrafal pirl, kul pir(l + r), aayatan (1/3)pir^2h."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Belan (cylinder): vakr kshetrafal 2pirh, kul 2pir(r + h), aayatan pir^2h. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Belan (cylinder): vakr kshetrafal 2pirh, kul 2pir(r + h), aayatan pir^2h.",
+    "Shanku (cone): tirchhi unchai l = sqrt(r^2 + h^2); vakr kshetrafal pirl, kul pir(l + r), aayatan (1/3)pir^2h."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Goom (sphere): kshetrafal 4pir^2, aayatan (4/3)pir^3; ardha-goom (hemisphere): 3pir^2, (2/3)pir^3."
+  },
+  {
+   "type": "p",
+   "text": "Mila hua aakar (jaise shanku + belan, goom + belan) me hisse alag-alag jodo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Goom (sphere): kshetrafal 4pir^2, aayatan (4/3)pir^3; ardha-goom (hemisphere): 3pir^2,... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"belan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Goom (sphere): kshetrafal 4pir^2, aayatan (4/3)pir^3; ardha-goom (hemisphere): 3pir^2, (2/3)pir^3.",
+    "Mila hua aakar (jaise shanku + belan, goom + belan) me hisse alag-alag jodo.",
+    "\"belan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samroop aakar: agar r badal jaaye to aayatan r^3 ke anupat me badalta hai."
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: ek hi dhaatu (metal) ko pighla kar naya aakar - aayatan same rehta hai."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "7 cm trijya aur 10 cm unchai wale belan ka vakr kshetrafal nikaalo (pi = 22/7).",
+   "text": "CSA = 2pirh = 2 x (22/7) x 7 x 10 = 440 cm^2."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Kshetrafal",
+    "Aayatan"
+   ],
+   "rows": [
+    [
+     "Ghan",
+     "6a^2",
+     "a^3"
+    ],
+    [
+     "Belan",
+     "2pirh",
+     "pir^2h"
+    ],
+    [
+     "Shanku",
+     "pirl",
+     "(1/3)pir^2h"
+    ],
+    [
+     "Goom",
+     "4pir^2",
+     "(4/3)pir^3"
+    ]
+   ],
+   "widths": [
+    140,
+    150,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Belan ka vakr kshetrafal kya hai?",
+    "Goom ka aayatan sutra likho.",
+    "Shanku ki tirchhi unchai kaise nikaalte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Volume check",
+   "text": "Ek belan wala glass aur ek goom (ball) lo. Paani ke athavle (displacement) se aayatan nikaalo aur sutra se jaancho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vakr kshetrafal",
+    "aayatan",
+    "belan",
+    "shanku",
+    "goom"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pi ki value wahi use karo jo sawaal me di ho - warna answer match nahi karega."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: vakr kshetrafal, aayatan, belan, shanku, goom.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Ghan ka aayatan?",
+       "options": [
+        "a^3",
+        "6a^2",
+        "3a"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Goom ka kshetrafal?",
+       "options": [
+        "4pir^2",
+        "2pir",
+        "pir^2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Shanku ka aayatan?",
+       "options": [
+        "(1/3)pir^2h",
+        "pir^2h",
+        "(4/3)pir^3"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Belan ka vakr kshetrafal?",
+       "options": [
+        "2pirh",
+        "pir^2",
+        "2pir(r+h)"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Hemisphere ka aayatan?",
+       "options": [
+        "(2/3)pir^3",
+        "(4/3)pir^3",
+        "pir^3"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Ghan, belan, shanku aur goom - kshetrafal aur aayatan\nKathan II: Ghan (cube): kshetrafal 6a^2, aayatan a^3; dhanakaar (cuboid): 2(lb + bh + hl), aayatan...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Cube ka aayatan (a = 5 cm)?",
+       "a": "125 cm^3.",
+       "marks": 2
+      },
+      {
+       "q": "r = 7 cm, h = 10 cm ke belan ka aayatan?",
+       "a": "1540 cm^3.",
+       "marks": 2
+      },
+      {
+       "q": "Goom ka kshetrafal (r = 7)?",
+       "a": "4 x 22/7 x 49 = 616 cm^2.",
+       "marks": 2
+      },
+      {
+       "q": "l nikaalo jab r = 3, h = 4.",
+       "a": "l = 5.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 8,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Ghan\" aur \"Belan\" me do farak likho.",
+       "a": "Ghan - 6a^2; Belan - 2pirh",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ghan, belan, shanku aur goom - kshetrafal aur aayatan",
+       "a": "Ghan, belan, shanku aur goom - kshetrafal aur aayatan",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ghan (cube): kshetrafal 6a^2, aayatan a^3; dhanakaar (cuboid): 2(lb +...",
+       "a": "Ghan (cube): kshetrafal 6a^2, aayatan a^3; dhanakaar (cuboid): 2(lb + bh + hl), aayatan lbh",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Belan (cylinder): vakr kshetrafal 2pirh, kul 2pir(r + h), aayatan...",
+       "a": "Belan (cylinder): vakr kshetrafal 2pirh, kul 2pir(r + h), aayatan pir^2h",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "7 cm trijya ke belan me 10 cm paani hai. Ek 7 cm trijya ka goom (ball) daala jaata hai. Kitna paani badhega?",
+       "a": "Ball ka aayatan = (4/3)pir^3 = 1437 cm^3 (paani utna oopar aayega).",
+       "marks": 5
+      },
+      {
+       "q": "Ek 3 cm trijya aur 4 cm unchai ka shanku - vakr kshetrafal aur aayatan nikaalo.",
+       "a": "l = 5; CSA = pirl lagbhag 47 cm^2; V = (1/3)pi(9)(4) lagbhag 37.7 cm^3.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Ghan, belan, shanku aur goom - kshetrafal aur aayatan Ghan (cube): kshetrafal 6a^2, aayatan a^3; dhanakaar (cuboid): 2(lb + bh + hl), aayatan lbh. Belan (cylinder): vakr kshetrafal 2pirh, kul 2pir(r + h), aayatan pir^2h",
+       "sub": [
+        {
+         "q": "Passage ke anusaar vakr kshetrafal ke baare me likha hai - do line me batao.",
+         "a": "Ghan, belan, shanku aur goom - kshetrafal aur aayatan",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Ghan (cube): kshetrafal 6a^2, aayatan a^3; dhanakaar (cuboid): 2(lb + bh + hl), aayatan lbh",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Belan (cylinder): vakr kshetrafal 2pirh, kul 2pir(r + h), aayatan pir^2h",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 40,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Ghan ka aayatan?",
+    "options": [
+     "a^3",
+     "6a^2",
+     "3a"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Goom ka kshetrafal?",
+    "options": [
+     "4pir^2",
+     "2pir",
+     "pir^2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Shanku ka aayatan?",
+    "options": [
+     "(1/3)pir^2h",
+     "pir^2h",
+     "(4/3)pir^3"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Belan ka vakr kshetrafal?",
+    "options": [
+     "2pirh",
+     "pir^2",
+     "2pir(r+h)"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hemisphere ka aayatan?",
+    "options": [
+     "(2/3)pir^3",
+     "(4/3)pir^3",
+     "pir^3"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Cube ka aayatan (a = 5 cm)?",
+    "a": "125 cm^3."
+   },
+   {
+    "q": "r = 7 cm, h = 10 cm ke belan ka aayatan?",
+    "a": "1540 cm^3."
+   },
+   {
+    "q": "Goom ka kshetrafal (r = 7)?",
+    "a": "4 x 22/7 x 49 = 616 cm^2."
+   },
+   {
+    "q": "l nikaalo jab r = 3, h = 4.",
+    "a": "l = 5."
+   }
+  ],
+  "long": [
+   {
+    "q": "7 cm trijya ke belan me 10 cm paani hai. Ek 7 cm trijya ka goom (ball) daala jaata hai. Kitna paani badhega?",
+    "a": "Ball ka aayatan = (4/3)pir^3 = 1437 cm^3 (paani utna oopar aayega)."
+   },
+   {
+    "q": "Ek 3 cm trijya aur 4 cm unchai ka shanku - vakr kshetrafal aur aayatan nikaalo.",
+    "a": "l = 5; CSA = pirl lagbhag 47 cm^2; V = (1/3)pi(9)(4) lagbhag 37.7 cm^3."
+   },
+   {
+    "q": "21 cm vyas ke goom (sphere) ka aayatan nikaalo.",
+    "a": "r = 10.5; V = (4/3)(22/7)(10.5^3) lagbhag 4851 cm^3."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek 5 cm trijya ka gola (sphere) pighla kar 1 cm trijya ki goliyaan banaayi gayi. Kitni goliyaan banengi?",
+    "a": "Anupat = (5/1)^3 = 125 goliyaan."
+   },
+   {
+    "q": "Ek tanki belan aakar ki hai - r = 1.4 m, h = 5 m. Kitne litre paani?",
+    "a": "V = 30.8 m^3 = 30800 litre."
+   }
+  ]
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 3,
+  "chapterTitle": "Subhashitarasam Pitva Jivanam Saphalm Kuru (Subhashit)",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Subhashitarasam Pitva Jivanam Saphalm Kuru (Subhashit)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Subhashitarasam Pitva Jivanam Saphalm Kuru (Subhashit) - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Subhashitarasam Pitva Jivanam Saphalm Kuru (Subhashit) - shabd-arth, subhashit aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"subhashitam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Subhashitarasam Pitva Jivanam Saphalm Kuru (Subhashit) - shabd-arth, subhashit aur abhyas.",
+    "\"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo.",
+    "\"subhashitam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Achhi baatein jeevan ko sudhaarti hain."
+  },
+  {
+   "type": "p",
+   "text": "Subhashit se niti aur buddhi milti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Achhi baatein jeevan ko sudhaarti hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Achhi baatein jeevan ko sudhaarti hain.",
+    "Subhashit se niti aur buddhi milti hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shabd - pitva (pi kar), saphalm (safal), kuru (karo)."
+  },
+  {
+   "type": "p",
+   "text": "Roz ek subhashit padho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Shabd - pitva (pi kar), saphalm (safal), kuru (karo). - ise apne shabdon me samjhao.",
+    "\"paphalam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Shabd - pitva (pi kar), saphalm (safal), kuru (karo).",
+    "\"paphalam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: niti, subhashit aur jeevan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "subhashitam",
+     "achhi baat"
+    ],
+    [
+     "rasam",
+     "ras"
+    ],
+    [
+     "pitva",
+     "pi kar"
+    ],
+    [
+     "saphalam",
+     "safal"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Subhashit ka ras kya hai?",
+    "\"Kuru\" ka arth?",
+    "Ek subhashit likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Subhashit wall",
+   "text": "Ek subhashit likh kar chipkao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "subhashitam",
+    "rasam",
+    "paphalam",
+    "jivanam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "subhashitam ka matlab kya hai?",
+       "options": [
+        "subhashitam - achhi baat",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo. Achhi baatein jeevan ko sudhaarti hain."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo. Achhi baatein jeevan ko sudhaarti hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: \"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo. Achhi baatein jeevan ko sudhaarti hain."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo. Achhi baatein jeevan ko sudhaarti hain."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz ek subhashit yaad karo."
+  }
+ ]
+}

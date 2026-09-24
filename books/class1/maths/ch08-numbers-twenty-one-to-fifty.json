@@ -1,0 +1,225 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Numbers from Twenty-one to Fifty",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Numbers from Twenty-one to Fifty",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bees, ikees, bais...! Ab hum 50 tak ginenge. Dahai banane se ginti aasan ho jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Har baar 10 gin kar ek jhund bana lo. Teen jhund aur 4 alag ka matlab hai 34 - teen dahai aur chaar ikai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Dahai banane se ginti aasan ho jaati hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"dahai (tens)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Dahai banane se ginti aasan ho jaati hai.",
+    "Har baar 10 gin kar ek jhund bana lo.",
+    "\"dahai (tens)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "objects",
+   "shape": "flower",
+   "count": 10,
+   "caption": "10 phool = ek dahai. Aise 3 jhund banao to 30 ban jaayenge."
+  },
+  {
+   "type": "numberline",
+   "from": 20,
+   "to": 50,
+   "step": 5,
+   "caption": "5-5 ke jhund me ginti: 20, 25, 30, 35, 40, 45, 50."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Number",
+    "Dahai",
+    "Ikai",
+    "Aise bhi likh sakte hain"
+   ],
+   "widths": [
+    80,
+    70,
+    70,
+    263
+   ],
+   "rows": [
+    [
+     "24",
+     "2",
+     "4",
+     "20 + 4"
+    ],
+    [
+     "37",
+     "3",
+     "7",
+     "30 + 7"
+    ],
+    [
+     "45",
+     "4",
+     "5",
+     "40 + 5"
+    ],
+    [
+     "50",
+     "5",
+     "0",
+     "50 + 0"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "\"37\" kya hota hai?"
+   ],
+   "answers": [
+    "3"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "29 ke baad kaun sa number aata hai?",
+    "40 me kitni dahaiyan hain?",
+    "Sabse bada number kaun: 27, 43, 35?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bindi jhund",
+   "text": "Kagaz par 30 bindi lagao - 10 ki teen lines me. Phir 7 aur lagao. Bolo: 30 + 7 = 37."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "Kagaz par 30 bindi lagao - 10 ki teen lines me. - ise apne shabdon me samjhao.",
+    "\"jhund (group)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kagaz par 30 bindi lagao - 10 ki teen lines me.",
+    "\"jhund (group)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "dahai (tens)",
+    "ikai (ones)",
+    "jhund (group)",
+    "bees se pachaas"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "30 + 5 = ?",
+       "options": [
+        "25",
+        "35",
+        "45"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "49 ke baad kaun sa number aata hai?",
+       "options": [
+        "48",
+        "50",
+        "51"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Sabse bada number kaun hai?",
+       "options": [
+        "28",
+        "41",
+        "39"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Likho",
+     "items": [
+      {
+       "q": "28, 29, ___, ___ (aage ke numbers likho)",
+       "a": "30, 31"
+      },
+      {
+       "q": "45, 44, ___, ___ (peeche ke numbers likho)",
+       "a": "43, 42"
+      },
+      {
+       "q": "35 me dahai aur ikai likho.",
+       "a": "Dahai 3, ikai 5."
+      },
+      {
+       "q": "20 + 9 = ___",
+       "a": "29"
+      },
+      {
+       "q": "40 + 3 = ___",
+       "a": "43"
+      }
+     ]
+    },
+    {
+     "name": "C. Sochne wala",
+     "items": [
+      {
+       "q": "Kitne me 4 dahaiyan aur 6 ikaiyan hoti hain?",
+       "a": "46 me."
+      },
+      {
+       "q": "Tumhari class me kitne bachche hain? Unko 10-10 ke jhund me baanto.",
+       "a": "Jawaab class ke hisaab se; jaise 32 = 3 jhund + 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "10 ka jhund banao to ginti aasan ho jaati hai. 34 ka matlab 3 dahai + 4 ikai."
+  }
+ ]
+}

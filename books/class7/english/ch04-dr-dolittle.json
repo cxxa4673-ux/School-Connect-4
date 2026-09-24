@@ -1,0 +1,186 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "Animals, Birds and Dr Dolittle (Unit 2: Wit and Humour)",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Animals, Birds and Dr Dolittle (Unit 2: Wit and Humour)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Doctor jo jaanwaron ki bhasha samajhta tha - kamaal ka doctor!"
+  },
+  {
+   "type": "p",
+   "text": "Dr Dolittle was a kind doctor in a small town. He kept many pets - a parrot, a duck, a dog and a cat."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-parrot-peacock.jpg",
+   "caption": "Tota aur mor - rangeen pakshi.",
+   "frac": 0.74
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.1",
+   "items": [
+    "Doctor jo jaanwaron ki bhasha samajhta tha - kamaal ka doctor! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"veterinary\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Doctor jo jaanwaron ki bhasha samajhta tha - kamaal ka doctor!",
+    "Dr Dolittle was a kind doctor in a small town.",
+    "\"veterinary\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "His parrot Polynesia taught him the language of animals."
+  },
+  {
+   "type": "p",
+   "text": "Soon animals from everywhere came to him: a horse with a loose shoe, a cow with a cough, a squirrel with a hurt tail."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.2",
+   "items": [
+    "His parrot Polynesia taught him the language of animals. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "His parrot Polynesia taught him the language of animals.",
+    "Soon animals from everywhere came to him: a horse with a loose shoe, a cow with a cough, a squirrel with a hurt tail."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "People stopped coming because his house was full of animals. \"I will become an animal doctor,\" he said."
+  },
+  {
+   "type": "p",
+   "text": "He travelled to far lands to help animals in trouble and had funny, wonderful adventures."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.3",
+   "items": [
+    "People stopped coming because his house was full of animals. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kind\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "People stopped coming because his house was full of animals.",
+    "People stopped coming because his house was full of animals.",
+    "\"kind\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Children loved him because he listened - to people and to animals."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dr Dolittle kaisa doctor tha?",
+    "Usne jaanwaron ki bhasha kaise seekhi?",
+    "Log uske ghar kyun aana band kar diye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Animal voice",
+   "text": "Do jaanwar chuno aur unki 5 baatein likho jo wo \"kaise\" bolenge (jaise kutta: bhookh, khelna, darr)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "veterinary",
+    "language",
+    "kind",
+    "adventure"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The parrot was named ___",
+       "options": [
+        "Polynesia",
+        "Polly",
+        "Dodo"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dr Dolittle became an ___ doctor.",
+       "options": [
+        "animal",
+        "eye",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He listened to ___",
+       "options": [
+        "people and animals",
+        "only people",
+        "only birds"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What did Polynesia teach the doctor?",
+       "a": "The language of animals."
+      },
+      {
+       "q": "Why did people stop visiting him?",
+       "a": "His house was full of animals."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 5 lines about a pet or animal you would like to talk to.",
+       "a": "Apne shabdon me likho: Dr Dolittle was a kind doctor in a small town. He kept many pets - a parrot, a duck, a dog and a cat. His parrot Polynesia taught him the language of animals."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sunna seekho - jaanwar bhi bolte hain, apni bhasha me."
+  }
+ ]
+}

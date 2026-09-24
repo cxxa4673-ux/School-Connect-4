@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 6,
+  "chapterTitle": "Human Body Systems",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Human Body Systems",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Human Body Systems (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Sharir kai tantra (systems) se milkar bana hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Human Body Systems (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"tantra\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Human Body Systems (GK) - padho, samjho, karo.",
+    "Sharir kai tantra (systems) se milkar bana hai.",
+    "\"tantra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pachan tantra (digestive) - khana pachana."
+  },
+  {
+   "type": "p",
+   "text": "Shwasan tantra (respiratory) - saans lena."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "Pachan tantra (digestive) - khana pachana. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Pachan tantra (digestive) - khana pachana.",
+    "Shwasan tantra (respiratory) - saans lena."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rakt sanchar (circulatory) - khoon ka dauran."
+  },
+  {
+   "type": "p",
+   "text": "Asthi (skeleton) aur manspeshiyan (muscles) chalna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "Rakt sanchar (circulatory) - khoon ka dauran. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"shwasan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Rakt sanchar (circulatory) - khoon ka dauran.",
+    "Asthi (skeleton) aur manspeshiyan (muscles) chalna.",
+    "\"shwasan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tantra",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Pachan",
+     "khana pachana"
+    ],
+    [
+     "Shwasan",
+     "saans"
+    ],
+    [
+     "Rakt sanchar",
+     "khoon"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Khana kahan pachta hai?",
+    "Saans kis se lete hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "System chart",
+   "text": "5 ang aur unka kaam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tantra",
+    "pachan",
+    "shwasan",
+    "asthi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Human Body Systems ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Sharir kai tantra (systems) se milkar bana hai",
+        "Ye baat paath me nahi aati",
+        "Iska Human Body Systems se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Human Body Systems ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Pachan tantra (digestive) - khana pachana",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Human Body Systems ke bare me ek line likho.",
+       "a": "Sharir kai tantra (systems) se milkar bana hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: tantra"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Human Body Systems par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

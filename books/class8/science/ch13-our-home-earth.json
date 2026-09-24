@@ -1,0 +1,214 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 13,
+  "chapterTitle": "Our Home: Earth, a Unique Life Sustaining Planet",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Our Home: Earth, a Unique Life Sustaining Planet",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hamari prithvi - sirf yahan hi zindagi hai, kyun?"
+  },
+  {
+   "type": "p",
+   "text": "Prithvi suraj se teesre sthan par hai - na bahut garam, na bahut thandi (goldilocks zone)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Hamari prithvi - sirf yahan hi zindagi hai, kyun? - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"atmosphere\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Hamari prithvi - sirf yahan hi zindagi hai, kyun?",
+    "Prithvi suraj se teesre sthan par hai - na bahut garam, na bahut thandi (goldilocks zone).",
+    "\"atmosphere\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vayumandal (atmosphere) ki parat: troposphere, stratosphere, mesosphere, thermosphere, exosphere."
+  },
+  {
+   "type": "p",
+   "text": "Vayumandal humein UV kirranon se bachaata hai (ozone parat) aur meteor se bachaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Vayumandal (atmosphere) ki parat: troposphere, stratosphere, mesosphere, thermosphere,... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Vayumandal (atmosphere) ki parat: troposphere, stratosphere, mesosphere, thermosphere, exosphere.",
+    "Vayumandal humein UV kirranon se bachaata hai (ozone parat) aur meteor se bachaata hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Paani hi jeevan ka aadhar hai - 71% prithvi par paani, par meetha paani sirf 3%."
+  },
+  {
+   "type": "p",
+   "text": "Greenhouse gases (CO2, methane) prithvi ko garam rakhte hain - par zyada hone se global warming."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Paani hi jeevan ka aadhar hai - 71% prithvi par paani, par meetha paani sirf 3%. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"greenhouse effect\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Paani hi jeevan ka aadhar hai - 71% prithvi par paani, par meetha paani sirf 3%.",
+    "Greenhouse gases (CO2, methane) prithvi ko garam rakhte hain - par zyada hone se global warming.",
+    "\"greenhouse effect\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ka jhukkar (tilt) 23.5° hai - isi se mausam aur ritu badalte hain."
+  },
+  {
+   "type": "p",
+   "text": "Bachav: plastic kam karo, paani bachao, ped lagao, bijli bachao - hamari prithvi hamari zimmedari."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Parat",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Troposphere",
+     "yahan badal aur hawa"
+    ],
+    [
+     "Stratosphere",
+     "ozone parat"
+    ],
+    [
+     "Mesosphere",
+     "meteor jalte hain"
+    ],
+    [
+     "Thermosphere",
+     "satellite aur aurora"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Prithvi par jeevan kyun hai? (2 karan likho)",
+    "Ozone parat ka kaam kya hai?",
+    "Greenhouse effect kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water audit",
+   "text": "Ghar me 1 din ka paani ka kharch likho. Kahan kam kar sakte ho? 5 tarike likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "atmosphere",
+    "ozone",
+    "greenhouse effect",
+    "global warming",
+    "tilt"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Prithvi suraj se kaun se sthan par?",
+       "options": [
+        "teesre",
+        "pehle",
+        "doosre"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ozone parat kis parat me hai?",
+       "options": [
+        "stratosphere",
+        "troposphere",
+        "mesosphere"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prithvi ka tilt kitna?",
+       "options": [
+        "23.5°",
+        "45°",
+        "90°"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Meetha paani kitna pratishat hai?",
+       "a": "Lagbhag 3%."
+      },
+      {
+       "q": "Ek greenhouse gas ka naam likho.",
+       "a": "Carbon dioxide."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Prithvi ko bachaane ke 5 kaam likho jo tu aaj se kar sakta hai.",
+       "a": "Plastic kam, paani bachao, ped lagao, bijli bachao, kachra alag karo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Prithvi ek hi hai - ise sambhal kar rakho."
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "Computer Generations and Types",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Computer Generations and Types",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Computer Generations and Types (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Pehli peedhi (generation) me vacuum tube the - bade aur garam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Computer Generations and Types (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"generation\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Computer Generations and Types (Computer / IT) - padho, samjho, karo.",
+    "Pehli peedhi (generation) me vacuum tube the - bade aur garam.",
+    "\"generation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Doosri - transistor, teesri - IC, chothi - microprocessor."
+  },
+  {
+   "type": "p",
+   "text": "Paanchvi peedhi - AI aur parallel processing."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Doosri - transistor, teesri - IC, chothi - microprocessor. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Doosri - transistor, teesri - IC, chothi - microprocessor.",
+    "Paanchvi peedhi - AI aur parallel processing."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aakar ke hisaab se - micro, mini, mainframe, super."
+  },
+  {
+   "type": "p",
+   "text": "Super computer sabse tez - mausam aur space research."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "Aakar ke hisaab se - micro, mini, mainframe, super. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"microprocessor\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aakar ke hisaab se - micro, mini, mainframe, super.",
+    "Super computer sabse tez - mausam aur space research.",
+    "\"microprocessor\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Peedhi",
+    "Taknik"
+   ],
+   "rows": [
+    [
+     "1st",
+     "vacuum tube"
+    ],
+    [
+     "2nd",
+     "transistor"
+    ],
+    [
+     "3rd",
+     "IC"
+    ],
+    [
+     "4th",
+     "microprocessor"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pehli peedhi me kya tha?",
+    "Super computer kahan use hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Generation chart",
+   "text": "5 peedhiyon ka chart banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "generation",
+    "transistor",
+    "microprocessor",
+    "super computer"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Computer Generations and Types ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Pehli peedhi (generation) me vacuum tube the - bade aur garam",
+        "Ye baat paath me nahi aati",
+        "Iska Computer Generations and Types se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Computer Generations and Types ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Doosri - transistor, teesri - IC, chothi - microprocessor",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Computer Generations and Types ke bare me ek line likho.",
+       "a": "Pehli peedhi (generation) me vacuum tube the - bade aur garam"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: generation"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Computer Generations and Types par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

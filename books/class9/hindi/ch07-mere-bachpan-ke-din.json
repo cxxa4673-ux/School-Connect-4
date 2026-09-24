@@ -1,0 +1,381 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 7,
+  "chapterTitle": "Mere Bachpan ke Din (Rekhachitr)",
+  "level": "secondary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Mere Bachpan ke Din (Rekhachitr)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mere Bachpan ke Din (Rekhachitr) - rekhachitr | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Mahadevi Verma apne bachpan ka varnan karti hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Mere Bachpan ke Din (Rekhachitr) - rekhachitr | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bachpan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mere Bachpan ke Din (Rekhachitr) - rekhachitr | bhav-arth, shabd aur abhyas.",
+    "Mahadevi Verma apne bachpan ka varnan karti hain.",
+    "\"bachpan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachpan me swatantrata, khel aur jigyasa."
+  },
+  {
+   "type": "p",
+   "text": "Ladkiyon ki shiksha ki sthiti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Bachpan me swatantrata, khel aur jigyasa. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Bachpan me swatantrata, khel aur jigyasa."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samay ka badlav aur bachpan ki girah."
+  },
+  {
+   "type": "p",
+   "text": "Rekhachitr (memoir) ki bhasha aur bhav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Samay ka badlav aur bachpan ki girah. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"shiksha\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Samay ka badlav aur bachpan ki girah.",
+    "Rekhachitr (memoir) ki bhasha aur bhav.",
+    "\"shiksha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: smriti, shiksha aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Rekhachitr",
+     "memoir"
+    ],
+    [
+     "Jigyasa",
+     "curiosity"
+    ],
+    [
+     "Sthiti",
+     "condition"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhika ka bachpan kaisa tha?",
+    "Shiksha ki sthiti kaisi thi?",
+    "Lekhika ki bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My childhood",
+   "text": "Apne bachpan ki 5 yaadein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bachpan",
+    "smriti",
+    "shiksha",
+    "lekhika"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: lekhika ki bhasha aur bhav alag likho."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: bachpan, smriti, shiksha, lekhika.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Mahadevi Verma apne bachpan ka varnan karti hain",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Bachpan me swatantrata, khel aur jigyasa",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Mere Bachpan ke Din (Rekhachitr) - rekhachitr | bhav-arth, shabd aur abhyas\nKathan II: Mahadevi Verma apne bachpan ka varnan karti hain",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Bachpan me swatantrata, khel aur jigyasa\nKathan II: Jigyasa - condition",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Jigyasa curiosity hai)",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Samay ka badlav aur bachpan ki girah\nKathan II: Rekhachitr (memoir) ki bhasha aur bhav",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Vishay: smriti, shiksha aur samaj\nKathan II: Rekhachitr - curiosity",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Rekhachitr memoir hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 2,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Rekhachitr\" aur \"Jigyasa\" me do farak likho.",
+       "a": "Rekhachitr - memoir; Jigyasa - curiosity",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Mere Bachpan ke Din (Rekhachitr) - rekhachitr | bhav-arth, shabd aur...",
+       "a": "Mere Bachpan ke Din (Rekhachitr) - rekhachitr | bhav-arth, shabd aur abhyas",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Mahadevi Verma apne bachpan ka varnan karti hain",
+       "a": "Mahadevi Verma apne bachpan ka varnan karti hain",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Bachpan me swatantrata, khel aur jigyasa",
+       "a": "Bachpan me swatantrata, khel aur jigyasa",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Mahadevi Verma apne bachpan ka varnan karti hain. Bachpan me swatantrata, khel aur jigyasa.",
+       "marks": 5
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Mahadevi Verma apne bachpan ka varnan karti hain. Bachpan me swatantrata, khel aur jigyasa.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Mere Bachpan ke Din (Rekhachitr) - rekhachitr | bhav-arth, shabd aur abhyas Mahadevi Verma apne bachpan ka varnan karti hain. Bachpan me swatantrata, khel aur jigyasa",
+       "sub": [
+        {
+         "q": "Passage ke anusaar bachpan ke baare me likha hai - do line me batao.",
+         "a": "Mere Bachpan ke Din (Rekhachitr) - rekhachitr | bhav-arth, shabd aur abhyas",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Mahadevi Verma apne bachpan ka varnan karti hain",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Bachpan me swatantrata, khel aur jigyasa",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 34,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Is paath ka mool vishay?",
+    "options": [
+     "Mahadevi Verma apne bachpan ka varnan karti hain",
+     "khel",
+     "vyapar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Lekhak/kavi ka sandesh?",
+    "options": [
+     "Bachpan me swatantrata, khel aur jigyasa",
+     "maza",
+     "dhan"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [],
+  "long": [
+   {
+    "q": "Ek shabd ka arth likho.",
+    "a": "Apne shabdon me likho: Mahadevi Verma apne bachpan ka varnan karti hain. Bachpan me swatantrata, khel aur jigyasa."
+   },
+   {
+    "q": "Paath ka ek pramukh bindu likho.",
+    "a": "Apne shabdon me likho: Mahadevi Verma apne bachpan ka varnan karti hain. Bachpan me swatantrata, khel aur jigyasa."
+   },
+   {
+    "q": "Paath ka saar 6-8 line me likho.",
+    "a": "Saar: Mahadevi Verma apne bachpan ka varnan karti hain. Bachpan me swatantrata, khel aur jigyasa."
+   },
+   {
+    "q": "Ise aaj ke samaj se jodo (5 line).",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Is vishay par apna anubhav ya vichaar likho.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 10,
+  "chapterTitle": "Resources and Their Conservation",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Resources and Their Conservation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Resources and Their Conservation (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Sansadhan (resources) - prakriti ke uphaar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "Resources and Their Conservation (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sansadhan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Resources and Their Conservation (GK) - padho, samjho, karo.",
+    "Sansadhan (resources) - prakriti ke uphaar.",
+    "\"sansadhan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Navikarniya (renewable) - suraj, hawa, paani."
+  },
+  {
+   "type": "p",
+   "text": "Anavikarniya (non-renewable) - koyla, petroleum."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "Navikarniya (renewable) - suraj, hawa, paani. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Navikarniya (renewable) - suraj, hawa, paani.",
+    "Anavikarniya (non-renewable) - koyla, petroleum."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anavikarniya khatam ho sakte hain - bachat zaroori."
+  },
+  {
+   "type": "p",
+   "text": "3R aur navikarniya urja ka istemal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "Anavikarniya khatam ho sakte hain - bachat zaroori. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"koyla\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Anavikarniya khatam ho sakte hain - bachat zaroori.",
+    "3R aur navikarniya urja ka istemal.",
+    "\"koyla\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Renewable",
+     "suraj, hawa"
+    ],
+    [
+     "Non-renewable",
+     "koyla, tel"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Navikarniya ke 4 udaharan?",
+    "Bachat kyun zaroori?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Resource audit",
+   "text": "Ghar me 5 urja ke srot likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sansadhan",
+    "renewable",
+    "koyla",
+    "urja"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Resources and Their Conservation ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Sansadhan (resources) - prakriti ke uphaar",
+        "Ye baat paath me nahi aati",
+        "Iska Resources and Their Conservation se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Resources and Their Conservation ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Navikarniya (renewable) - suraj, hawa, paani",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Resources and Their Conservation ke bare me ek line likho.",
+       "a": "Sansadhan (resources) - prakriti ke uphaar"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: sansadhan"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Resources and Their Conservation par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

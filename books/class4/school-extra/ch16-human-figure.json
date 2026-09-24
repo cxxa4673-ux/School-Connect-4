@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 16,
+  "chapterTitle": "Human Figure Drawing",
+  "level": "primary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Human Figure Drawing",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Human Figure Drawing (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Manushya ka chitr proportion se banta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.1",
+   "items": [
+    "Human Figure Drawing (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"figure\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Human Figure Drawing (Drawing) - padho, samjho, karo.",
+    "Manushya ka chitr proportion se banta hai.",
+    "\"figure\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sir ke aakaar ko nap (measure) banaya jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Chalne wala figure - ek pair aage."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.2",
+   "items": [
+    "Sir ke aakaar ko nap (measure) banaya jaata hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Sir ke aakaar ko nap (measure) banaya jaata hai.",
+    "Chalne wala figure - ek pair aage."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Haath-pair ki rekha seedhi rakho."
+  },
+  {
+   "type": "p",
+   "text": "Chehre me aankh, naak, muh - halke se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.3",
+   "items": [
+    "Haath-pair ki rekha seedhi rakho. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"chehra\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Haath-pair ki rekha seedhi rakho.",
+    "Chehre me aankh, naak, muh - halke se.",
+    "\"chehra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Anupat"
+   ],
+   "rows": [
+    [
+     "Sir",
+     "1 bhag"
+    ],
+    [
+     "Dhad",
+     "3 bhag"
+    ],
+    [
+     "Pair",
+     "4 bhag"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sir ka aakaar kaise napo?",
+    "Chalne wala figure kaise?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Figure sketch",
+   "text": "Ek dost ka outline banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "figure",
+    "proportion",
+    "chehra",
+    "aakaar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Human Figure Drawing ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Manushya ka chitr proportion se banta hai",
+        "Ye baat paath me nahi aati",
+        "Iska Human Figure Drawing se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Human Figure Drawing ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Sir ke aakaar ko nap (measure) banaya jaata hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Human Figure Drawing ke bare me ek line likho.",
+       "a": "Manushya ka chitr proportion se banta hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: figure"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Human Figure Drawing par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

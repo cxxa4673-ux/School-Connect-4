@@ -1,0 +1,426 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "Poems: A Tiger in the Zoo, How to Tell Wild Animals",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Poems: A Tiger in the Zoo, How to Tell Wild Animals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Poems"
+  },
+  {
+   "type": "p",
+   "text": "\"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\" par chal nahi sakta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "First Flight - Poems \"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai -... - ise apne shabdon me samjhao.",
+    "\"freedom\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "First Flight - Poems \"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\" par chal nahi sakta.",
+    "\"freedom\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak hai."
+  },
+  {
+   "type": "p",
+   "text": "Uski asli duniya jungle hai - wahan wo dar (terror) banata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak hai.",
+    "Uski asli duniya jungle hai - wahan wo dar (terror) banata hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sandesh: jaanwar ko pinjre me rakhna unse unki azaadi chhinna hai."
+  },
+  {
+   "type": "p",
+   "text": "\"How to Tell Wild Animals\" - Carolyn Wells: hasya kavita - kavita me jaanwar pehchaane ke mazedaar tarike."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "Sandesh: jaanwar ko pinjre me rakhna unse unki azaadi chhinna hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"humour\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sandesh: jaanwar ko pinjre me rakhna unse unki azaadi chhinna hai.",
+    "\"How to Tell Wild Animals\" - Carolyn Wells: hasya kavita - kavita me jaanwar pehchaane ke mazedaar tarike.",
+    "\"humour\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sher, tapir, leopard, bear, hyena, crocodile, chameleon - sab ka mazedaar varnan."
+  },
+  {
+   "type": "p",
+   "text": "Hasi ke pichhe ek sandesh - jaanwar ko door se dekhna behtar hai."
+  },
+  {
+   "type": "p",
+   "text": "Dono poems \"animals aur freedom\" par baat karti hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Kavi",
+    "Vishay"
+   ],
+   "rows": [
+    [
+     "A Tiger in the Zoo",
+     "Leslie Norris",
+     "azaadi aur pinjra"
+    ],
+    [
+     "How to Tell Wild Animals",
+     "Carolyn Wells",
+     "hasya varnan"
+    ]
+   ],
+   "widths": [
+    190,
+    140,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pinjre ka sher kaisa lagta hai?",
+    "Kavi jaanwar ki pehchaan kaise karate hain?",
+    "Dono kavitaon ka vishay kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Zoo visit",
+   "text": "Kisi zoo ya national park ki yaad likho - kis jaanwar ko dekhkar kya laga (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "freedom",
+    "captivity",
+    "humour",
+    "wildlife"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: poems me kavi ka naam + symbol - dono likho."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: freedom, captivity, humour, wildlife.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "\"A Tiger in the Zoo\" ka kavi?",
+       "options": [
+        "Leslie Norris",
+        "Carolyn Wells",
+        "Frost"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pinjre me sher kaisa?",
+       "options": [
+        "chup-chaap",
+        "hasta",
+        "gaata"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Sher ki asli jagah?",
+       "options": [
+        "jungle",
+        "zoo",
+        "ghar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "\"How to Tell Wild Animals\" kaisi kavita?",
+       "options": [
+        "hasya",
+        "gehri",
+        "dukh"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Dono ka vishay?",
+       "options": [
+        "jaanwar aur azaadi",
+        "khel",
+        "kheti"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: \"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\"...\nKathan II: Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Pinjre ka sher kya sochta hai?",
+       "a": "Azaadi ki raat aur jungle ki yaad.",
+       "marks": 2
+      },
+      {
+       "q": "Hasya kavita me kaunsa jaanwar hai?",
+       "a": "Sher, leopard, bear, crocodile, chameleon.",
+       "marks": 2
+      },
+      {
+       "q": "Kavita ka sandesh?",
+       "a": "Jaanwar ko azaad rakho.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"A Tiger in the Zoo\" aur \"How to Tell Wild Animals\" me do farak likho.",
+       "a": "A Tiger in the Zoo - Leslie Norris; How to Tell Wild Animals - Carolyn Wells",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: \"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai -...",
+       "a": "\"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\" par chal nahi sakta",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon...",
+       "a": "Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Uski asli duniya jungle hai - wahan wo dar (terror) banata hai",
+       "a": "Uski asli duniya jungle hai - wahan wo dar (terror) banata hai",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "\"Tiger in the Zoo\" ka bhavarth 100 shabdon me likho.",
+       "a": "Pinjde ka dukh, azaadi ki chah.",
+       "marks": 5
+      },
+      {
+       "q": "Hasya kavita ka maza kaise badhta hai - 6 line.",
+       "a": "Rhyme, exaggeration, comparison.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "First Flight - Poems \"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\" par chal nahi sakta. Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak hai. Uski asli duniya jungle hai...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar freedom ke baare me likha hai - do line me batao.",
+         "a": "\"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\" par chal nahi sakta",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak hai",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Uski asli duniya jungle hai - wahan wo dar (terror) banata hai",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "\"A Tiger in the Zoo\" ka kavi?",
+    "options": [
+     "Leslie Norris",
+     "Carolyn Wells",
+     "Frost"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Pinjre me sher kaisa?",
+    "options": [
+     "chup-chaap",
+     "hasta",
+     "gaata"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sher ki asli jagah?",
+    "options": [
+     "jungle",
+     "zoo",
+     "ghar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "\"How to Tell Wild Animals\" kaisi kavita?",
+    "options": [
+     "hasya",
+     "gehri",
+     "dukh"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dono ka vishay?",
+    "options": [
+     "jaanwar aur azaadi",
+     "khel",
+     "kheti"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Pinjre ka sher kya sochta hai?",
+    "a": "Azaadi ki raat aur jungle ki yaad."
+   },
+   {
+    "q": "Hasya kavita me kaunsa jaanwar hai?",
+    "a": "Sher, leopard, bear, crocodile, chameleon."
+   },
+   {
+    "q": "Kavita ka sandesh?",
+    "a": "Jaanwar ko azaad rakho."
+   }
+  ],
+  "long": [
+   {
+    "q": "\"Tiger in the Zoo\" ka bhavarth 100 shabdon me likho.",
+    "a": "Pinjde ka dukh, azaadi ki chah."
+   },
+   {
+    "q": "Hasya kavita ka maza kaise badhta hai - 6 line.",
+    "a": "Rhyme, exaggeration, comparison."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Jaanwar ke samman par 5 line likho.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   },
+   {
+    "q": "Apni 4-line hasya kavita likho.",
+    "a": "Apne shabdon me likho: \"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\" par chal nahi sakta. Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak hai."
+   }
+  ]
+ }
+}

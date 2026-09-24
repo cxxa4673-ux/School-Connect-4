@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 18,
+  "chapterTitle": "Chunauti Himalaya ki (Yatra-vritant)",
+  "level": "middle"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Chunauti Himalaya ki (Yatra-vritant)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chunauti Himalaya ki (Yatra-vritant) - yatra-vritant | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Himalaya par chadhne ka safar - chunauti (challenge) aur sahas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.1",
+   "items": [
+    "Chunauti Himalaya ki (Yatra-vritant) - yatra-vritant | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"himalaya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chunauti Himalaya ki (Yatra-vritant) - yatra-vritant | bhav-arth, shabd aur abhyas.",
+    "Himalaya par chadhne ka safar - chunauti (challenge) aur sahas.",
+    "\"himalaya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Unchai (height), thand aur kam oxygen."
+  },
+  {
+   "type": "p",
+   "text": "Teamwork aur vishwas ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.2",
+   "items": [
+    "Unchai (height), thand aur kam oxygen. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Unchai (height), thand aur kam oxygen.",
+    "Teamwork aur vishwas ka mahatva."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pahadi log aur unki mehnat - sherpa."
+  },
+  {
+   "type": "p",
+   "text": "Prakriti ka saundarya aur uski savdhani."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.3",
+   "items": [
+    "Pahadi log aur unki mehnat - sherpa. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sahas\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Pahadi log aur unki mehnat - sherpa.",
+    "Prakriti ka saundarya aur uski savdhani.",
+    "\"sahas\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Asafalta se bhi seekh - phir se koshish."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sahas, anushasan (discipline) aur prakriti prem."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chunauti",
+     "challenge"
+    ],
+    [
+     "Unchai",
+     "height"
+    ],
+    [
+     "Anushasan",
+     "discipline"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Himalaya par chadhna kaisa lagta hai?",
+    "Teamwork ka mahatva?",
+    "Asafalta se kya seekh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Goal climb",
+   "text": "Ek bada lakshya likho aur uske 4 kadam."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "himalaya",
+    "chunauti",
+    "sahas",
+    "team",
+    "prakriti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Himalaya kaisa hai?",
+       "options": [
+        "uncha aur thanda",
+        "chhota",
+        "garm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unchai par kya hota hai?",
+       "options": [
+        "oxygen kam",
+        "chai zyada",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Teamwork se kya milta hai?",
+       "options": [
+        "safalta",
+        "jhagda",
+        "darr"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Anushasan ka matlab likho.",
+       "a": "Niyam ka palan."
+      },
+      {
+       "q": "Sherpa kaun hote hain?",
+       "a": "Pahadi madadgar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Himalaya ki yatra ka varnan 6 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Safalta ke liye 4 niyam likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni kisi mushkil yatra ka varnan likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: yatra-vritant me sthaan, samay aur anubhav likho."
+  }
+ ]
+}

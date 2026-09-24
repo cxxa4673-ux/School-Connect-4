@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Jhula (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Jhula (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jhula (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "p",
+   "text": "Bachche jhule (swing) par jhoolte hain."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/story-swing.jpg",
+   "caption": "Jhule par jhoolti bacchi aur dadi.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Jhula (Kavita) - kavita | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"jhula\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Jhula (Kavita) - kavita | padho, samjho aur khush ho jao.",
+    "Bachche jhule (swing) par jhoolte hain.",
+    "\"jhula\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
+  },
+  {
+   "type": "p",
+   "text": "Jhule par baith kar bachche gaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Jhula upar-neeche jaata hai - pavan (wind) ka sahara. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Jhula upar-neeche jaata hai - pavan (wind) ka sahara.",
+    "Jhule par baith kar bachche gaate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kavita me aanand aur hansi."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: khel aur khushi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "\"khushi\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "\"khushi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Jhula",
+     "swing"
+    ],
+    [
+     "Pavan",
+     "hawaa"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Jhula kis cheez ka hota hai?",
+    "Jhule par kaun baithta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Swing fun",
+   "text": "Aaj jhule par jhoolo aur likho kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jhula",
+    "khel",
+    "khushi",
+    "pavan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Bachche jhule (swing) par jhoolte hain. Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Bachche jhule (swing) par jhoolte hain. Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Bachche jhule (swing) par jhoolte hain. Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ko gaakar padho - maza aayega."
+  }
+ ]
+}

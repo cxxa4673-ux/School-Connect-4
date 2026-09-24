@@ -1,0 +1,426 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 10,
+  "chapterTitle": "Cell Cycle and Cell Division",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Cell Cycle and Cell Division",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Cell Cycle and Cell Division - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "Cell Cycle and Cell Division - NCERT base, apni writing, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"cell cycle and cell division\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Cell Cycle and Cell Division - NCERT base, apni writing, board pattern me.",
+    "Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase.",
+    "\"cell cycle and cell division\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "S-phase me DNA ka dublikaran (replication) hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Mitosis: samaveshi (equational) vibhajan - 4 charan: prophase, metaphase, anaphase, telophase."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "S-phase me DNA ka dublikaran (replication) hota hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "S-phase me DNA ka dublikaran (replication) hota hai.",
+    "S-phase me DNA ka dublikaran (replication) hota hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mitosis se shareer ki vriddhi aur ghaav bhar jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Meiosis: ardh-vibhajan (reductional) - do baar vibhajan, 4 haploid koshikayein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "Mitosis se shareer ki vriddhi aur ghaav bhar jaate hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"cell cycle and cell division\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mitosis se shareer ki vriddhi aur ghaav bhar jaate hain.",
+    "Meiosis: ardh-vibhajan (reductional) - do baar vibhajan, 4 haploid koshikayein.",
+    "\"cell cycle and cell division\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Meiosis me anuvanshik vividhta (variation) badhti hai - crossing over se."
+  },
+  {
+   "type": "p",
+   "text": "Chiasmata aur crossing over ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Kendra ki vibhajan ke chakra aur unki visheshtayein."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "G1",
+     "koshika badhti hai"
+    ],
+    [
+     "S",
+     "DNA dublikaran"
+    ],
+    [
+     "G2",
+     "taiyari"
+    ],
+    [
+     "M",
+     "vibhajan"
+    ]
+   ],
+   "widths": [
+    130,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Cell cycle ke charan likho.",
+    "Mitosis aur meiosis me farak?",
+    "Crossing over kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cell division model",
+   "text": "Dhaage/chalk se mitosis ke 4 charan banao aur photo/khich kar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cell cycle and cell division"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: mitosis ke charan aur meiosis ke 2 vibhajan - diagram ke saath yaad karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: cell cycle and cell division.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "DNA dublikaran kis me?",
+       "options": [
+        "S phase",
+        "G1",
+        "M"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Meiosis se kitni koshikayein?",
+       "options": [
+        "4",
+        "2",
+        "8"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Mitosis ka kaam?",
+       "options": [
+        "vriddhi",
+        "janan koshika",
+        "vividhta"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Crossing over kis me?",
+       "options": [
+        "meiosis",
+        "mitosis",
+        "interphase"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Anaphase me kya?",
+       "options": [
+        "chromosome alag",
+        "DNA ban",
+        "nucleus ban"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Cell Cycle and Cell Division - NCERT base, apni writing, board pattern me\nKathan II: Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Cell cycle ka matlab likho.",
+       "a": "Ek vibhajan se agle tak ka samay.",
+       "marks": 2
+      },
+      {
+       "q": "Haploid aur diploid me farak.",
+       "a": "n aur 2n chromosome.",
+       "marks": 2
+      },
+      {
+       "q": "Meiosis ka mahatva likho.",
+       "a": "Vividhta aur ardh chromosome.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"G1\" aur \"S\" me do farak likho.",
+       "a": "G1 - koshika badhti hai; S - DNA dublikaran",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: S-phase me DNA ka dublikaran (replication) hota hai",
+       "a": "S-phase me DNA ka dublikaran (replication) hota hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Cell Cycle and Cell Division - NCERT base, apni writing, board...",
+       "a": "Cell Cycle and Cell Division - NCERT base, apni writing, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase",
+       "a": "Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Cell Cycle and Cell Division - NCERT base, apni writing, board pattern me Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase. S-phase me DNA ka dublikaran (replication) hota hai",
+       "sub": [
+        {
+         "q": "Passage ke anusaar cell cycle and cell division ke baare me likha hai - do line me batao.",
+         "a": "Cell Cycle and Cell Division - NCERT base, apni writing, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "S-phase me DNA ka dublikaran (replication) hota hai",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Mitosis ke chaar charan likho.",
+       "a": "Prophase, metaphase, anaphase, telophase.",
+       "marks": 5
+      },
+      {
+       "q": "Mitosis aur meiosis me 5 farak likho.",
+       "a": "Vibhajan ki baar, chromosome, koshikayein, mahatva.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "DNA dublikaran kis me?",
+    "options": [
+     "S phase",
+     "G1",
+     "M"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Meiosis se kitni koshikayein?",
+    "options": [
+     "4",
+     "2",
+     "8"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mitosis ka kaam?",
+    "options": [
+     "vriddhi",
+     "janan koshika",
+     "vividhta"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Crossing over kis me?",
+    "options": [
+     "meiosis",
+     "mitosis",
+     "interphase"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Anaphase me kya?",
+    "options": [
+     "chromosome alag",
+     "DNA ban",
+     "nucleus ban"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Cell cycle ka matlab likho.",
+    "a": "Ek vibhajan se agle tak ka samay."
+   },
+   {
+    "q": "Haploid aur diploid me farak.",
+    "a": "n aur 2n chromosome."
+   },
+   {
+    "q": "Meiosis ka mahatva likho.",
+    "a": "Vividhta aur ardh chromosome."
+   }
+  ],
+  "long": [
+   {
+    "q": "Mitosis ke chaar charan likho.",
+    "a": "Prophase, metaphase, anaphase, telophase."
+   },
+   {
+    "q": "Mitosis aur meiosis me 5 farak likho.",
+    "a": "Vibhajan ki baar, chromosome, koshikayein, mahatva."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Paudhon me mitosis kahan tez hota hai?",
+    "a": "Shirsh meristem aur kalika me."
+   }
+  ]
+ }
+}

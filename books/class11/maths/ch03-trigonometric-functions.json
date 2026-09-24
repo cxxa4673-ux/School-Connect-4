@@ -1,0 +1,437 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "Trigonometric Functions",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Trigonometric Functions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Trigonometric Functions - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Kona (angle) radian aur degree me; 180° = pi radian."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Trigonometric Functions - concept, formula aur solved examples ke saath. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"trigonometric functions\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Trigonometric Functions - concept, formula aur solved examples ke saath.",
+    "Kona (angle) radian aur degree me; 180° = pi radian.",
+    "\"trigonometric functions\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot."
+  },
+  {
+   "type": "p",
+   "text": "Chakra (unit circle) se kisi bhi kone ke trigonometrik phalan define hote hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec,... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot.",
+    "Chakra (unit circle) se kisi bhi kone ke trigonometrik phalan define hote hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mool teenon: sin^2(theta) + cos^2(theta) = 1; 1 + tan^2 = sec^2; 1 + cot^2 = cosec^2."
+  },
+  {
+   "type": "p",
+   "text": "Yog aur antar ke sutra: sin(A + B), cos(A - B), tan(A + B)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Mool teenon: sin^2(theta) + cos^2(theta) = 1; 1 + tan^2 = sec^2; 1 + cot^2 = cosec^2. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"trigonometric functions\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mool teenon: sin^2(theta) + cos^2(theta) = 1; 1 + tan^2 = sec^2; 1 + cot^2 = cosec^2.",
+    "Yog aur antar ke sutra: sin(A + B), cos(A - B), tan(A + B).",
+    "\"trigonometric functions\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Do-gun (double) aur aadhe (half) kone ke sutra: sin 2A = 2 sin A cos A; cos 2A = cos^2 A - sin^2 A."
+  },
+  {
+   "type": "p",
+   "text": "Trigonometric samikaran ke samanya hal: sin theta = sin alpha -> theta = n pi + (-1)^n alpha."
+  },
+  {
+   "type": "p",
+   "text": "Sine aur cosine ka graaf - aayam 1, tatkalamb 2 pi."
+  },
+  {
+   "type": "p",
+   "text": "Ghat (period) aur samanta (even-odd) gun: cos even, sin odd."
+  },
+  {
+   "type": "p",
+   "text": "Rozana upyog: imarat ki unchai, pahaad, samudri jahaz, aur survey."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sutra",
+    "Roop"
+   ],
+   "rows": [
+    [
+     "Sin^2 + Cos^2",
+     "= 1"
+    ],
+    [
+     "Sin 2A",
+     "= 2 sin A cos A"
+    ],
+    [
+     "Cos 2A",
+     "= cos^2 A - sin^2 A"
+    ],
+    [
+     "Tan(A + B)",
+     "= (tan A + tan B)/(1 - tan A tan B)"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "180° kitne radian?",
+    "Sin^2 + cos^2 ka maan?",
+    "Sin 2A ka sutra likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Height hunt",
+   "text": "Apne school ke gate se ek unchai (flag pole) ka kona andaza karo - tan se unchai nikaalo. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "trigonometric functions"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen mool identity aur 2A ke sutra - trigonometry ki reedh."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: trigonometric functions.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "180° = ?",
+       "options": [
+        "pi radian",
+        "2 pi",
+        "pi/2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "sin^2 + cos^2?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "sin 2A = ?",
+       "options": [
+        "2 sin A cos A",
+        "sin A + cos A",
+        "cos^2 A"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "tan theta ka period?",
+       "options": [
+        "pi",
+        "2 pi",
+        "pi/2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "cos ka graaf kaisa?",
+       "options": [
+        "even",
+        "odd",
+        "na even na odd"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Trigonometric Functions - concept, formula aur solved examples ke saath\nKathan II: Kona (angle) radian aur degree me; 180° = pi radian",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Radian aur degree ka sambandh likho.",
+       "a": "180° = pi radian.",
+       "marks": 2
+      },
+      {
+       "q": "1 + tan^2 theta = ?",
+       "a": "sec^2 theta.",
+       "marks": 2
+      },
+      {
+       "q": "sin 90° aur cos 0° ka maan?",
+       "a": "Dono 1.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Sin^2 + Cos^2\" aur \"Sin 2A\" me do farak likho.",
+       "a": "Sin^2 + Cos^2 - = 1; Sin 2A - = 2 sin A cos A",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Trigonometric samikaran ke samanya hal: sin theta = sin alpha ->...",
+       "a": "Trigonometric samikaran ke samanya hal: sin theta = sin alpha -> theta = n pi + (-1)^n alpha",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Trigonometric Functions - concept, formula aur solved examples ke...",
+       "a": "Trigonometric Functions - concept, formula aur solved examples ke saath",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kona (angle) radian aur degree me; 180° = pi radian",
+       "a": "Kona (angle) radian aur degree me; 180° = pi radian",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Agar sin theta = 3/5 ho to cos theta aur tan theta nikaalo (pratham chaturth me).",
+       "a": "cos = 4/5, tan = 3/4.",
+       "marks": 5
+      },
+      {
+       "q": "sin 75° ka maan nikaalo.",
+       "a": "sin(45 + 30) = (sqrt6 + sqrt2)/4 lagbhag 0.966.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Trigonometric Functions - concept, formula aur solved examples ke saath Kona (angle) radian aur degree me; 180° = pi radian. Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot",
+       "sub": [
+        {
+         "q": "Passage ke anusaar trigonometric functions ke baare me likha hai - do line me batao.",
+         "a": "Trigonometric Functions - concept, formula aur solved examples ke saath",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Kona (angle) radian aur degree me; 180° = pi radian",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "180° = ?",
+    "options": [
+     "pi radian",
+     "2 pi",
+     "pi/2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "sin^2 + cos^2?",
+    "options": [
+     "1",
+     "0",
+     "2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "sin 2A = ?",
+    "options": [
+     "2 sin A cos A",
+     "sin A + cos A",
+     "cos^2 A"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "tan theta ka period?",
+    "options": [
+     "pi",
+     "2 pi",
+     "pi/2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "cos ka graaf kaisa?",
+    "options": [
+     "even",
+     "odd",
+     "na even na odd"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Radian aur degree ka sambandh likho.",
+    "a": "180° = pi radian."
+   },
+   {
+    "q": "1 + tan^2 theta = ?",
+    "a": "sec^2 theta."
+   },
+   {
+    "q": "sin 90° aur cos 0° ka maan?",
+    "a": "Dono 1."
+   }
+  ],
+  "long": [
+   {
+    "q": "Agar sin theta = 3/5 ho to cos theta aur tan theta nikaalo (pratham chaturth me).",
+    "a": "cos = 4/5, tan = 3/4."
+   },
+   {
+    "q": "sin 75° ka maan nikaalo.",
+    "a": "sin(45 + 30) = (sqrt6 + sqrt2)/4 lagbhag 0.966."
+   },
+   {
+    "q": "Ek 30 m unchai ke mubarak (tower) ka shikhar 60° par dikhta hai kitni door se? ",
+    "a": "tan 60 = 30/d -> d = 30/sqrt3 = 10 sqrt3 lagbhag 17.3 m."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Sin aur cos ka graaf ek saath banao.",
+    "a": "Apne shabdon me likho: Kona (angle) radian aur degree me; 180° = pi radian. Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot."
+   }
+  ]
+ }
+}

@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Science",
+  "chapterNo": 5,
+  "chapterTitle": "Changes Around Us: Physical and Chemical",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Changes Around Us: Physical and Chemical",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Barf pighalna aur doodh khatta hona - dono change, par alag!"
+  },
+  {
+   "type": "p",
+   "text": "Bhautik parivartan (physical change) me padarth ka roop badalta hai, par uska banaavat nahi - barf pighalna, paani ubalna, kagaz phatna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Barf pighalna aur doodh khatta hona - dono change, par alag! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bhautik (physical)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Barf pighalna aur doodh khatta hona - dono change, par alag!",
+    "Bhautik parivartan (physical change) me padarth ka roop badalta hai, par uska banaavat nahi - barf pighalna, paani ubalna, kagaz phatna.",
+    "\"bhautik (physical)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik parivartan (chemical change) me naya padarth banta hai - doodh khatta hona, loha jang lagna, kagaz jalna."
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik parivartan ke sanket: roop, rang, gandh me badlav; gas nikalna; ushma/roshni milna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Rasayanik parivartan (chemical change) me naya padarth banta hai - doodh khatta hona,... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Rasayanik parivartan (chemical change) me naya padarth banta hai - doodh khatta hona, loha jang lagna, kagaz jalna.",
+    "Rasayanik parivartan ke sanket: roop, rang, gandh me badlav; gas nikalna; ushma/roshni milna."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik parivartan aksar palat nahi sakta (irreversible); bhautik parivartan palat sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Aam ka pakna, khana pachna, malaai se makkhan - sabhi changes ka apna mahatva hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Rasayanik parivartan aksar palat nahi sakta (irreversible); bhautik parivartan palat... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"parivartan (change)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Rasayanik parivartan aksar palat nahi sakta (irreversible); bhautik parivartan palat sakta hai.",
+    "Aam ka pakna, khana pachna, malaai se makkhan - sabhi changes ka apna mahatva hai.",
+    "\"parivartan (change)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Parivartan",
+    "Palat sakta?",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Bhautik",
+     "haan",
+     "barf pighalna"
+    ],
+    [
+     "Rasayanik",
+     "aksar nahi",
+     "kagaz jalna"
+    ]
+   ],
+   "widths": [
+    150,
+    140,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bhautik aur rasayanik parivartan me kya farak hai?",
+    "Kagaz jalna kaun sa parivartan hai?",
+    "Kya doodh jamna palat sakta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Change list",
+   "text": "Ek din me hote 10 changes ki list banao aur unhe bhautik/rasayanik me baanto."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhautik (physical)",
+    "rasayanik (chemical)",
+    "parivartan (change)",
+    "irreversible"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Barf pighalna kaun sa parivartan?",
+       "options": [
+        "bhautik",
+        "rasayanik",
+        "dono"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Loha jang lagna kaun sa parivartan?",
+       "options": [
+        "rasayanik",
+        "bhautik",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rasayanik parivartan me kya banta hai?",
+       "options": [
+        "naya padarth",
+        "wahi padarth",
+        "sirf rang"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do bhautik parivartan ke udaharan likho.",
+       "a": "Barf pighalna, kagaz phatna."
+      },
+      {
+       "q": "Do rasayanik parivartan ke udaharan likho.",
+       "a": "Kagaz jalna, doodh khatta hona."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ghar me roz hone wale 4 rasayanik parivartan likho aur unke sanket batao.",
+       "a": "Rasayanik ka arth: aksar nahi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Naya padarth bane to rasayanik; sirf roop badle to bhautik."
+  }
+ ]
+}

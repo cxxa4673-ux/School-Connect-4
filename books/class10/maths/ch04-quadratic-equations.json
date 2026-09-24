@@ -1,0 +1,451 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Quadratic Equations",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Quadratic Equations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "ax^2 + bx + c = 0 - trick se sutra tak."
+  },
+  {
+   "type": "p",
+   "text": "Dviaat samikaran ka roop: ax^2 + bx + c = 0 (a != 0); ghaat 2 tak hi chalar ho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.1",
+   "items": [
+    "ax^2 + bx + c = 0 - trick se sutra tak. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"dviaat samikaran\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "ax^2 + bx + c = 0 - trick se sutra tak.",
+    "Dviaat samikaran ka roop: ax^2 + bx + c = 0 (a != 0); ghaat 2 tak hi chalar ho.",
+    "\"dviaat samikaran\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hal ke tarike: gunankhandan (splitting middle term), poorna varg banana, aur shreedharacharya sutra."
+  },
+  {
+   "type": "p",
+   "text": "Shreedharacharya: x = [-b +/- sqrt(b^2 - 4ac)] / 2a."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.2",
+   "items": [
+    "Hal ke tarike: gunankhandan (splitting middle term), poorna varg banana, aur... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Hal ke tarike: gunankhandan (splitting middle term), poorna varg banana, aur shreedharacharya sutra.",
+    "Shreedharacharya: x = [-b +/- sqrt(b^2 - 4ac)] / 2a."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vivikhtak (discriminant) D = b^2 - 4ac: D > 0 - do anokhe mul; D = 0 - do barabar mul; D < 0 - koi vastavik mul nahi."
+  },
+  {
+   "type": "p",
+   "text": "Mul ka sambandh: sum = -b/a, product = c/a."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.3",
+   "items": [
+    "Vivikhtak (discriminant) D = b^2 - 4ac: D > 0 - do anokhe mul; D = 0 - do barabar mul; D... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"shreedharacharya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vivikhtak (discriminant) D = b^2 - 4ac: D > 0 - do anokhe mul; D = 0 - do barabar mul; D < 0 - koi vastavik mul nahi.",
+    "Mul ka sambandh: sum = -b/a, product = c/a.",
+    "\"shreedharacharya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shabd samasyaein: kshetrafal, chaal-samay, umar aur kaam-percentage wali samasyaein."
+  },
+  {
+   "type": "p",
+   "text": "Board tip: samikaran banane ke baad check karo ki hal samasya me sambhav hai ya nahi (negative umar nahi hoti)."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "x^2 - 7x + 12 = 0 hal karo.",
+   "text": "Splitting: x^2 - 3x - 4x + 12 = 0 -> x(x-3) - 4(x-3) = 0 -> (x-3)(x-4) = 0 -> x = 3, 4."
+  },
+  {
+   "type": "table",
+   "head": [
+    "D = b^2 - 4ac",
+    "Mul ka prakar"
+   ],
+   "rows": [
+    [
+     "D > 0",
+     "do anokhe vastavik mul"
+    ],
+    [
+     "D = 0",
+     "do barabar mul"
+    ],
+    [
+     "D < 0",
+     "vastavik mul nahi"
+    ],
+    [
+     "D poorna varg",
+     "parimey mul"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Shreedharacharya sutra likho.",
+    "D ka matlab kya hai?",
+    "Mul ka sum kaise nikaalte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sutra practice",
+   "text": "x^2 + 5x + 6 = 0 aur 2x^2 - 7x + 3 = 0 dono sutra se hal karo. Answers phir gunankhandan se jaancho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dviaat samikaran",
+    "vivikhtak",
+    "shreedharacharya",
+    "mul"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: word problem me samikaran banane ke baad \"sambhav\" check karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: dviaat samikaran, vivikhtak, shreedharacharya, mul.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "x^2 - 9 = 0 ke mul?",
+       "options": [
+        "+/-3",
+        "3",
+        "9"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "D = 0 ka matlab?",
+       "options": [
+        "barabar mul",
+        "koi mul nahi",
+        "do anokhe mul"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "x^2 - 5x + 6 ka sum?",
+       "options": [
+        "5",
+        "-5",
+        "6"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "2x^2 + 3x + 1 ke mul?",
+       "options": [
+        "-1, -0.5",
+        "1, 0.5",
+        "-1, 0.5"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "D = ?",
+       "options": [
+        "b^2 - 4ac",
+        "b^2 + 4ac",
+        "2a/b"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: ax^2 + bx + c = 0 - trick se sutra tak\nKathan II: Dviaat samikaran ka roop: ax^2 + bx + c = 0 (a != 0); ghaat 2 tak hi chalar ho",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "x^2 - 4x + 4 = 0 ke mul likho.",
+       "a": "2, 2 (D = 0).",
+       "marks": 2
+      },
+      {
+       "q": "Sum 7 aur product 12 wale mul likho.",
+       "a": "3 aur 4.",
+       "marks": 2
+      },
+      {
+       "q": "x^2 + 2x + 5 ka D nikaalo.",
+       "a": "4 - 20 = -16 (mul nahi).",
+       "marks": 2
+      },
+      {
+       "q": "D < 0 par kya hota hai?",
+       "a": "Vastavik mul nahi hote.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 8,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"D > 0\" aur \"D = 0\" me do farak likho.",
+       "a": "D > 0 - do anokhe vastavik mul; D = 0 - do barabar mul",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Dviaat samikaran ka roop: ax^2 + bx + c = 0 (a != 0); ghaat 2 tak hi...",
+       "a": "Dviaat samikaran ka roop: ax^2 + bx + c = 0 (a != 0); ghaat 2 tak hi chalar ho",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Board tip: samikaran banane ke baad check karo ki hal samasya me...",
+       "a": "Board tip: samikaran banane ke baad check karo ki hal samasya me sambhav hai ya nahi (negative umar nahi hoti)",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Board tip: word problem me samikaran banane ke baad \"sambhav\" check...",
+       "a": "Board tip: word problem me samikaran banane ke baad \"sambhav\" check karo",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "2x^2 - 5x + 3 = 0 sutra se hal karo.",
+       "a": "D = 25 - 24 = 1; x = (5 +/- 1)/4 -> x = 3/2, 1.",
+       "marks": 5
+      },
+      {
+       "q": "Ek aayat ki lambai uski chaurai se 3 m zyada hai aur area 40 m^2 hai. Maap nikaalo.",
+       "a": "x(x + 3) = 40 -> x = 5, lambai 8 m.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "ax^2 + bx + c = 0 - trick se sutra tak Dviaat samikaran ka roop: ax^2 + bx + c = 0 (a != 0); ghaat 2 tak hi chalar ho. Hal ke tarike: gunankhandan (splitting middle term), poorna varg banana, aur shreedharacharya sutra",
+       "sub": [
+        {
+         "q": "Passage ke anusaar dviaat samikaran ke baare me likha hai - do line me batao.",
+         "a": "ax^2 + bx + c = 0 - trick se sutra tak",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Dviaat samikaran ka roop: ax^2 + bx + c = 0 (a != 0); ghaat 2 tak hi chalar ho",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Hal ke tarike: gunankhandan (splitting middle term), poorna varg banana, aur shreedharacharya sutra",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 40,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "x^2 - 9 = 0 ke mul?",
+    "options": [
+     "+/-3",
+     "3",
+     "9"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "D = 0 ka matlab?",
+    "options": [
+     "barabar mul",
+     "koi mul nahi",
+     "do anokhe mul"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "x^2 - 5x + 6 ka sum?",
+    "options": [
+     "5",
+     "-5",
+     "6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2x^2 + 3x + 1 ke mul?",
+    "options": [
+     "-1, -0.5",
+     "1, 0.5",
+     "-1, 0.5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "D = ?",
+    "options": [
+     "b^2 - 4ac",
+     "b^2 + 4ac",
+     "2a/b"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "x^2 - 4x + 4 = 0 ke mul likho.",
+    "a": "2, 2 (D = 0)."
+   },
+   {
+    "q": "Sum 7 aur product 12 wale mul likho.",
+    "a": "3 aur 4."
+   },
+   {
+    "q": "x^2 + 2x + 5 ka D nikaalo.",
+    "a": "4 - 20 = -16 (mul nahi)."
+   },
+   {
+    "q": "D < 0 par kya hota hai?",
+    "a": "Vastavik mul nahi hote."
+   }
+  ],
+  "long": [
+   {
+    "q": "2x^2 - 5x + 3 = 0 sutra se hal karo.",
+    "a": "D = 25 - 24 = 1; x = (5 +/- 1)/4 -> x = 3/2, 1."
+   },
+   {
+    "q": "Ek aayat ki lambai uski chaurai se 3 m zyada hai aur area 40 m^2 hai. Maap nikaalo.",
+    "a": "x(x + 3) = 40 -> x = 5, lambai 8 m."
+   },
+   {
+    "q": "Do sankhyaon ka jod 27 aur gunanphal 182 hai. Sankhyaein nikaalo.",
+    "a": "x^2 - 27x + 182 = 0 -> x = 13, 14."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek train 360 km ki doori saman chaal se chalti hai. Agar chaal 5 km/h zyada hoti to 1 ghanta kam lagta. Chaal nikaalo.",
+    "a": "360/x - 360/(x+5) = 1 -> x^2 + 5x - 1800 = 0 -> x = 40 km/h."
+   },
+   {
+    "q": "Kya aisa dviaat samikaran bana sakte ho jiske mul vastavik na ho? Udaharan likho.",
+    "a": "Haan - x^2 + x + 1 = 0 (D = -3)."
+   }
+  ]
+ }
+}

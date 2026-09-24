@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 7,
+  "chapterTitle": "Mat Baandho (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Mat Baandho (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mat Baandho (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Mat baandho\" - bandhan (bondage) se azaadi ka sandesh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Mat Baandho (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bandhan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mat Baandho (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "\"Mat baandho\" - bandhan (bondage) se azaadi ka sandesh.",
+    "\"bandhan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Riti-riwaz aur andhvishwas ka virodh."
+  },
+  {
+   "type": "p",
+   "text": "Mann ko bandhna nahi chahiye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Riti-riwaz aur andhvishwas ka virodh. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Riti-riwaz aur andhvishwas ka virodh."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Swatantrata - soch ki azaadi."
+  },
+  {
+   "type": "p",
+   "text": "Kavi yuvaon ko aage badhne ki prerna deta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Kavi yuvaon ko aage badhne ki prerna deta hai. - ise apne shabdon me samjhao.",
+    "\"soch\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kavi yuvaon ko aage badhne ki prerna deta hai.",
+    "\"soch\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: swatantrata aur samajik sudhar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bandhan",
+     "bondage"
+    ],
+    [
+     "Riti-riwaz",
+     "customs"
+    ],
+    [
+     "Sudhar",
+     "reform"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Mat baandho\" ka aashay?",
+    "Kaunse bandhan buri hain?",
+    "Kavita ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Open mind",
+   "text": "Ek nayi cheez seekhne ka plan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bandhan",
+    "azaadi",
+    "soch",
+    "sudhar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "\"Mat baandho\" - bandhan (bondage) se azaadi ka sandesh",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Riti-riwaz aur andhvishwas ka virodh",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Mat baandho\" - bandhan (bondage) se azaadi ka sandesh. Riti-riwaz aur andhvishwas ka virodh."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: \"Mat baandho\" - bandhan (bondage) se azaadi ka sandesh. Riti-riwaz aur andhvishwas ka virodh."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: \"Mat baandho\" - bandhan (bondage) se azaadi ka sandesh. Riti-riwaz aur andhvishwas ka virodh."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka mool bhav ek line me likho."
+  }
+ ]
+}

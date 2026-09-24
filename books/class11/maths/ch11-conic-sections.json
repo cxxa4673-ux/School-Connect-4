@@ -1,0 +1,443 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Conic Sections",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Conic Sections",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Conic Sections - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Shanku (cone) ko kaatne se vritt (circle), paravalay (parabola), deerghavritt (ellipse) aur atiparavalay (hyperbola) bante hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Conic Sections - concept, formula aur solved examples ke saath. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"conic sections\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Conic Sections - concept, formula aur solved examples ke saath.",
+    "Shanku (cone) ko kaatne se vritt (circle), paravalay (parabola), deerghavritt (ellipse) aur atiparavalay (hyperbola) bante hain.",
+    "\"conic sections\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vritt: (x - h)^2 + (y - k)^2 = r^2; kendra (h, k), trijya r."
+  },
+  {
+   "type": "p",
+   "text": "Paravalay: y^2 = 4ax; nabhilamb (latus rectum) = 4a."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "Vritt: (x - h)^2 + (y - k)^2 = r^2; kendra (h, k), trijya r. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Vritt: (x - h)^2 + (y - k)^2 = r^2; kendra (h, k), trijya r.",
+    "Paravalay: y^2 = 4ax; nabhilamb (latus rectum) = 4a."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Deerghavritt: x^2/a^2 + y^2/b^2 = 1; uchchatam (eccentricity) e < 1."
+  },
+  {
+   "type": "p",
+   "text": "Atiparavalay: x^2/a^2 - y^2/b^2 = 1; e > 1."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "Deerghavritt: x^2/a^2 + y^2/b^2 = 1; uchchatam (eccentricity) e < 1. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"conic sections\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Deerghavritt: x^2/a^2 + y^2/b^2 = 1; uchchatam (eccentricity) e < 1.",
+    "Atiparavalay: x^2/a^2 - y^2/b^2 = 1; e > 1.",
+    "\"conic sections\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Niyantrika (directrix) aur nabhilamb (focus) se conic ki paribhasha."
+  },
+  {
+   "type": "p",
+   "text": "Uchchatam (eccentricity) e: vritt 0, paravalay 1, deerghavritt 0 < e < 1, atiparavalay e > 1."
+  },
+  {
+   "type": "p",
+   "text": "Nabhilamb (latus rectum) ki lambai 2b^2/a (deerghavritt) aur 4a (paravalay)."
+  },
+  {
+   "type": "p",
+   "text": "Atiparavalay ke do shaakh (branches) hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: upgrah ki kaksha, telescope, sarveshan (searchlight) aur saatellite dish."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Conic",
+    "Samikaran",
+    "e"
+   ],
+   "rows": [
+    [
+     "Vritt",
+     "x^2 + y^2 = r^2",
+     "0"
+    ],
+    [
+     "Paravalay",
+     "y^2 = 4ax",
+     "1"
+    ],
+    [
+     "Deerghavritt",
+     "x^2/a^2 + y^2/b^2 = 1",
+     "< 1"
+    ],
+    [
+     "Atiparavalay",
+     "x^2/a^2 - y^2/b^2 = 1",
+     "> 1"
+    ]
+   ],
+   "widths": [
+    160,
+    220,
+    123
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Conic sections ke 4 naam likho.",
+    "Paravalay ka samikaran likho.",
+    "Eccentricity ka matlab?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shadow conic",
+   "text": "Torch ki roshni ko deewar par alag kon par girao - kaun sa aakar banta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "conic sections"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chaar conic ke samikaran + eccentricity - table bana kar yaad karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: conic sections.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Vritt ki trijya 5, kendra origin - samikaran?",
+       "options": [
+        "x^2 + y^2 = 25",
+        "x^2 - y^2 = 25",
+        "y^2 = 20x"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Paravalay ka e?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Deerghavritt ka e?",
+       "options": [
+        "e < 1",
+        "e = 1",
+        "e > 1"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "y^2 = 8x me 4a?",
+       "options": [
+        "8",
+        "4",
+        "2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Atiparavalay ki shaakhein?",
+       "options": [
+        "2",
+        "1",
+        "4"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Conic Sections - concept, formula aur solved examples ke saath\nKathan II: Shanku (cone) ko kaatne se vritt (circle), paravalay (parabola), deerghavritt (ellipse)...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Vritt ka samikaran likho (kendra h, k).",
+       "a": "(x - h)^2 + (y - k)^2 = r^2.",
+       "marks": 2
+      },
+      {
+       "q": "Paravalay ka nabhilamb likho.",
+       "a": "4a.",
+       "marks": 2
+      },
+      {
+       "q": "Conic ke 4 prakar likho.",
+       "a": "Circle, parabola, ellipse, hyperbola.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Vritt\" aur \"Paravalay\" me do farak likho.",
+       "a": "Vritt - x^2 + y^2 = r^2; Paravalay - y^2 = 4ax",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Board tip: chaar conic ke samikaran + eccentricity - table bana kar...",
+       "a": "Board tip: chaar conic ke samikaran + eccentricity - table bana kar yaad karo",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Conic Sections - concept, formula aur solved examples ke saath",
+       "a": "Conic Sections - concept, formula aur solved examples ke saath",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Shanku (cone) ko kaatne se vritt (circle), paravalay (parabola),...",
+       "a": "Shanku (cone) ko kaatne se vritt (circle), paravalay (parabola), deerghavritt (ellipse) aur atiparavalay (hyperbola) bante hain",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Vritt x^2 + y^2 - 4x - 6y + 9 = 0 ka kendra aur trijya nikaalo.",
+       "a": "(x - 2)^2 + (y - 3)^2 = 4 -> kendra (2, 3), r = 2.",
+       "marks": 5
+      },
+      {
+       "q": "Paravalay y^2 = 16x ka focus aur nabhilamb nikaalo.",
+       "a": "a = 4, focus (4, 0), latus rectum 16.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Conic Sections - concept, formula aur solved examples ke saath Shanku (cone) ko kaatne se vritt (circle), paravalay (parabola), deerghavritt (ellipse) aur atiparavalay (hyperbola) bante hain. Vritt: (x - h)^2 + (y - k)^2 = r^2; kendra (h, k), trijya r",
+       "sub": [
+        {
+         "q": "Passage ke anusaar conic sections ke baare me likha hai - do line me batao.",
+         "a": "Conic Sections - concept, formula aur solved examples ke saath",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Shanku (cone) ko kaatne se vritt (circle), paravalay (parabola), deerghavritt (ellipse) aur atiparavalay (hyperbola) bante hain",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Vritt: (x - h)^2 + (y - k)^2 = r^2; kendra (h, k), trijya r",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Vritt ki trijya 5, kendra origin - samikaran?",
+    "options": [
+     "x^2 + y^2 = 25",
+     "x^2 - y^2 = 25",
+     "y^2 = 20x"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Paravalay ka e?",
+    "options": [
+     "1",
+     "0",
+     "2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Deerghavritt ka e?",
+    "options": [
+     "e < 1",
+     "e = 1",
+     "e > 1"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "y^2 = 8x me 4a?",
+    "options": [
+     "8",
+     "4",
+     "2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Atiparavalay ki shaakhein?",
+    "options": [
+     "2",
+     "1",
+     "4"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Vritt ka samikaran likho (kendra h, k).",
+    "a": "(x - h)^2 + (y - k)^2 = r^2."
+   },
+   {
+    "q": "Paravalay ka nabhilamb likho.",
+    "a": "4a."
+   },
+   {
+    "q": "Conic ke 4 prakar likho.",
+    "a": "Circle, parabola, ellipse, hyperbola."
+   }
+  ],
+  "long": [
+   {
+    "q": "Vritt x^2 + y^2 - 4x - 6y + 9 = 0 ka kendra aur trijya nikaalo.",
+    "a": "(x - 2)^2 + (y - 3)^2 = 4 -> kendra (2, 3), r = 2."
+   },
+   {
+    "q": "Paravalay y^2 = 16x ka focus aur nabhilamb nikaalo.",
+    "a": "a = 4, focus (4, 0), latus rectum 16."
+   },
+   {
+    "q": "Deerghavritt x^2/25 + y^2/9 = 1 ka e nikaalo.",
+    "a": "e = sqrt(1 - 9/25) = 4/5."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Conic sections ka real-life udaharan do.",
+    "a": "Upgrah ki kaksha (ellipse), car headlight (parabola)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Numbers from One to Nine",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Numbers from One to Nine",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek, do, teen... saat, aath, nau! Chalo chitron ko ginte hain aur numbers likhna seekhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Jab hum cheezein ginte hain to har cheez ke liye ek number likhte hain. Ginti hamesha 1 se shuru hoti hai. Dhyaan se dekho, phir bolo kitne?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Chalo chitron ko ginte hain aur numbers likhna seekhte hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"ginti (counting)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chalo chitron ko ginte hain aur numbers likhna seekhte hain.",
+    "Jab hum cheezein ginte hain to har cheez ke liye ek number likhte hain.",
+    "\"ginti (counting)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "objects",
+   "shape": "apple",
+   "count": 3,
+   "caption": "Kitne aam hain? Ungli rakhkar gino - ek, do, teen."
+  },
+  {
+   "type": "objects",
+   "shape": "ball",
+   "count": 5,
+   "caption": "Kitni gend hain? Ginti karke box me likho."
+  },
+  {
+   "type": "numberline",
+   "from": 0,
+   "to": 9,
+   "step": 1,
+   "caption": "Number line par har number apni jagah par khada hai. Saath wale number ko \"padosi number\" kehte hain."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "4 ke baad kaun sa number aata hai?",
+    "7 se pehle kaun sa number aata hai?",
+    "Tumhare ek haath me kitni ungliyan hain?"
+   ]
+  },
+  {
+   "type": "image",
+   "path": "books/assets/class1-maths-counting.jpg",
+   "frac": 0.66,
+   "caption": "Bachche chitron ko gin rahe hain. Tum bhi apne khilone gino!"
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ginti ka khel",
+   "text": "Apne khilone ya pencil ke 9 dande lein. Ek-ek karke rakho aur zor se bolo: 1, 2, 3... 9."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Apne khilone ya pencil ke 9 dande lein. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Apne khilone ya pencil ke 9 dande lein.",
+    "Ek-ek karke rakho aur zor se bolo: 1, 2, 3..."
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "ginti (counting)",
+    "number",
+    "aage (after)",
+    "peeche (before)",
+    "padosi number"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "5 ke baad kaun sa number aata hai?",
+       "options": [
+        "4",
+        "6",
+        "7"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Sabse chhota number kaun hai?",
+       "options": [
+        "1",
+        "0",
+        "9"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Ek haath me kitni ungliyan hoti hain?",
+       "options": [
+        "3",
+        "4",
+        "5"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "3 aur 5 ke beech kaun sa number aata hai?",
+       "a": "4."
+      },
+      {
+       "q": "9 se pehle kaun sa number aata hai?",
+       "a": "8."
+      },
+      {
+       "q": "6 ke aage ka number likho.",
+       "a": "7."
+      }
+     ]
+    },
+    {
+     "name": "C. Kar ke dekho",
+     "items": [
+      "Apni kitaab ke 7 chitron par ungli rakh kar ginti karo.",
+      "Ghar me 8 choti cheezein dhoondo aur gino."
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ginti hamesha 1 se shuru hoti hai. Har number ka ek aage aur ek peeche wala padosi hota hai."
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Finding Common Ground",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Finding Common Ground",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "HCF aur LCM - saanjhi jamin dhoondhna!"
+  },
+  {
+   "type": "p",
+   "text": "HCF (Maha Samapvavartak) do ya zyada sankhyaon ka sabse bada saanjha gunankhand hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "HCF aur LCM - saanjhi jamin dhoondhna! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"HCF\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "HCF aur LCM - saanjhi jamin dhoondhna!",
+    "HCF (Maha Samapvavartak) do ya zyada sankhyaon ka sabse bada saanjha gunankhand hota hai.",
+    "\"HCF\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "LCM (Laghutam Samapvavartya) sabse chhota saanjha gune hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Abhajya gunankhandan (prime factorisation) se dono nikalte hain: 24 = 2^3 x 3, 36 = 2^2 x 3^2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "LCM (Laghutam Samapvavartya) sabse chhota saanjha gune hota hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "LCM (Laghutam Samapvavartya) sabse chhota saanjha gune hota hai.",
+    "Abhajya gunankhandan (prime factorisation) se dono nikalte hain: 24 = 2^3 x 3, 36 = 2^2 x 3^2."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "HCF = saanjhe gunankhand ki sabse chhoti ghaat; LCM = saare gunankhand ki sabse badi ghaat."
+  },
+  {
+   "type": "p",
+   "text": "HCF x LCM = pehli sankhya x doosri sankhya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "HCF = saanjhe gunankhand ki sabse chhoti ghaat; LCM = saare gunankhand ki sabse badi... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"abhajya gunankhand\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "HCF = saanjhe gunankhand ki sabse chhoti ghaat; LCM = saare gunankhand ki sabse badi ghaat.",
+    "HCF x LCM = pehli sankhya x doosri sankhya.",
+    "\"abhajya gunankhand\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "HCF",
+    "LCM"
+   ],
+   "rows": [
+    [
+     "12, 18",
+     "6",
+     "36"
+    ],
+    [
+     "24, 36",
+     "12",
+     "72"
+    ],
+    [
+     "15, 25",
+     "5",
+     "75"
+    ]
+   ],
+   "widths": [
+    150,
+    130,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "HCF ka matlab kya hai?",
+    "LCM ka matlab kya hai?",
+    "12 aur 16 ka HCF batao."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tile the floor",
+   "text": "Ek 12 m x 16 m kamre me sabse bade barabar square tiles lagane hain - kitne bade? (HCF se nikaalo.)"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "HCF",
+    "LCM",
+    "abhajya gunankhand",
+    "saanjha (common)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "18 aur 24 ka HCF?",
+       "options": [
+        "6",
+        "12",
+        "3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "9 aur 12 ka LCM?",
+       "options": [
+        "36",
+        "24",
+        "48"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "HCF x LCM = ?",
+       "options": [
+        "dono sankhyaon ka gunan",
+        "jod",
+        "farak"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "20 aur 30 ka LCM batao.",
+       "a": "60."
+      },
+      {
+       "q": "Do coprime numbers ka HCF kya hota hai?",
+       "a": "1."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Do ghantiyan 8 minute aur 12 minute par bajti hain. Kitne minute baad dono saath bajengi?",
+       "a": "LCM = 24 minute."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Baantna = HCF, milna = LCM."
+  }
+ ]
+}

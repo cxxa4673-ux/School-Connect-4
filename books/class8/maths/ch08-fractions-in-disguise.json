@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Fractions in Disguise",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Fractions in Disguise",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bhinn ke roop - dashamlav, pratishat aur anupat!"
+  },
+  {
+   "type": "p",
+   "text": "Ek hi cheez alag roop me likhi ja sakti hai: 1/2 = 0.5 = 50% = 1:1..."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Bhinn ke roop - dashamlav, pratishat aur anupat! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bhinn (fraction)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bhinn ke roop - dashamlav, pratishat aur anupat!",
+    "Ek hi cheez alag roop me likhi ja sakti hai: 1/2 = 0.5 = 50% = 1:1...",
+    "\"bhinn (fraction)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bhinn se dashamlav: ansh ko har se bhaag do. 3/4 = 0.75."
+  },
+  {
+   "type": "p",
+   "text": "Dashamlav se bhinn: 0.6 = 6/10 = 3/5."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "Bhinn se dashamlav: ansh ko har se bhaag do. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bhinn se dashamlav: ansh ko har se bhaag do.",
+    "Dashamlav se bhinn: 0.6 = 6/10 = 3/5."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pratishat se bhinn: 45% = 45/100 = 9/20."
+  },
+  {
+   "type": "p",
+   "text": "Sanketik bhinn (mixed) ko visham bhinn me badlo: 2 1/2 = 5/2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "Pratishat se bhinn: 45% = 45/100 = 9/20. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"pratishat (percent)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Pratishat se bhinn: 45% = 45/100 = 9/20.",
+    "Sanketik bhinn (mixed) ko visham bhinn me badlo: 2 1/2 = 5/2.",
+    "\"pratishat (percent)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bhinn ki tulna: har samaan karke ya dashamlav me badal kar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhinn",
+    "Dashamlav",
+    "Pratishat"
+   ],
+   "rows": [
+    [
+     "1/4",
+     "0.25",
+     "25%"
+    ],
+    [
+     "2/5",
+     "0.4",
+     "40%"
+    ],
+    [
+     "7/10",
+     "0.7",
+     "70%"
+    ],
+    [
+     "9/20",
+     "0.45",
+     "45%"
+    ]
+   ],
+   "widths": [
+    140,
+    140,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "3/5 ko pratishat me likho.",
+    "0.75 ko bhinn me badlo.",
+    "2 1/3 ko visham bhinn me likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fraction wall",
+   "text": "15 bhinn ko dashamlav aur pratishat me badal kar table banao. Sabse paar dur - kaun sa bada hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhinn (fraction)",
+    "dashamlav (decimal)",
+    "pratishat (percent)",
+    "tulna (compare)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "3/8 ka dashamlav?",
+       "options": [
+        "0.375",
+        "0.38",
+        "0.3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "0.9 ko pratishat me?",
+       "options": [
+        "90%",
+        "9%",
+        "0.9%"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "60% ko saral bhinn me?",
+       "options": [
+        "3/5",
+        "6/10",
+        "2/5"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "1/8 ko pratishat me likho.",
+       "a": "12.5%."
+      },
+      {
+       "q": "7/4 ko mishrit bhinn me likho.",
+       "a": "1 3/4."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek class me 40 me se 24 ladkiyan hain. Anupat, bhinn, dashamlav aur pratishat me likho.",
+       "a": "24:16 = 3:2; 3/5; 0.6; 60%."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bhinn, dashamlav, pratishat - teenon ek hi cheez bataate hain."
+  }
+ ]
+}

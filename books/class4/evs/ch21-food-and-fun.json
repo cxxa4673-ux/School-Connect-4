@@ -1,0 +1,175 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 21,
+  "chapterTitle": "Food and Fun",
+  "level": "primary"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "Food and Fun",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "School me mid-day meal - sab milkar khate hain, maza bhi, sehat bhi!"
+  },
+  {
+   "type": "p",
+   "text": "Kuch schoolon me bachchon ko dopahar ka khaana milta hai - mid day meal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 21.1",
+   "items": [
+    "School me mid-day meal - sab milkar khate hain, maza bhi, sehat bhi! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"mid-day meal\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "School me mid-day meal - sab milkar khate hain, maza bhi, sehat bhi!",
+    "Kuch schoolon me bachchon ko dopahar ka khaana milta hai - mid day meal.",
+    "\"mid-day meal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Is khaane se bachche bhookh ke karan padhai nahi chhodte aur unhe poshan milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Khaana bachche milkar khate hain, haath dhokar, aur bina barbaad kiye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 21.2",
+   "items": [
+    "Is khaane se bachche bhookh ke karan padhai nahi chhodte aur unhe poshan milta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Is khaane se bachche bhookh ke karan padhai nahi chhodte aur unhe poshan milta hai.",
+    "Is khaane se bachche bhookh ke karan padhai nahi chhodte aur unhe poshan milta hai."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Khaane se pehle haath dhona.",
+    "Plate me utna hi lena jitna kha sako.",
+    "Khaana barbaad karna nahi.",
+    "Khaane ke baad plate apni jagah rakhna."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "School me khaana kab milta hai?",
+    "Khaana milkar khane se kya faayda hai?",
+    "Khaana barbaad kyun nahi karna chahiye?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 21.3",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: Khaane se pehle haath dhona..",
+    "\"share\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Khaane se pehle haath dhona.",
+    "\"share\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Khaana diary",
+   "text": "Ek hafte me school me kya khaya - likho. Kis din ka khaana sabse achha laga?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mid-day meal",
+    "poshan (nutrition)",
+    "share",
+    "barbaad (waste)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "School me khaana kis samay milta hai?",
+       "options": [
+        "dopahar",
+        "subah",
+        "raat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khaana milkar khane se kya hota hai?",
+       "options": [
+        "aapas me pyaar",
+        "jaldi bhookh",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khaane se pehle kya karein?",
+       "options": [
+        "haath dhoyein",
+        "khel kar aayein",
+        "so jaayein"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Mid-day meal ka faayda batao.",
+       "a": "Bachche bhookh se school nahi chhodte."
+      },
+      {
+       "q": "Khaana kaise lena chahiye?",
+       "a": "Jitna kha sako utna hi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "School me khaane ka varnan 4 line me likho.",
+       "a": "Apne shabdon me likho: Kuch schoolon me bachchon ko dopahar ka khaana milta hai - mid day meal. Is khaane se bachche bhookh ke karan padhai nahi chhodte aur unhe poshan milta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Khaana barbaad karna mehnat ka apmaan hai."
+  }
+ ]
+}

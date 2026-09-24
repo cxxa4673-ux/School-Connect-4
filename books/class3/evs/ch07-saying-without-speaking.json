@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 7,
+  "chapterTitle": "Saying without Speaking",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Saying without Speaking",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bina bol kar bhi baat hoti hai - chehre se, haath se, aankhon se!"
+  },
+  {
+   "type": "p",
+   "text": "Jab hum haste hain, gussa karte hain ya dar jaate hain, humara chehra bolta hai. Isse \"bina bole kehna\" kehte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Bina bol kar bhi baat hoti hai - chehre se, haath se, aankhon se! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"chehra (face)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bina bol kar bhi baat hoti hai - chehre se, haath se, aankhon se!",
+    "Jab hum haste hain, gussa karte hain ya dar jaate hain, humara chehra bolta hai.",
+    "\"chehra (face)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kuch log haath se ishaare karte hain (sign language) aur kuch aankhon se bhi baat kar lete hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chehra / ishaara",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Muskurahat",
+     "khushi"
+    ],
+    [
+     "Aankhon me paani",
+     "udaasi ya dukh"
+    ],
+    [
+     "Bhaunhein chadhana",
+     "gussa ya hairani"
+    ],
+    [
+     "Sar hilana",
+     "haan"
+    ],
+    [
+     "Sar side me hilana",
+     "na"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Kuch log haath se ishaare karte hain (sign language) aur kuch aankhon se bhi baat kar... - ise apne shabdon me samjhao.",
+    "\"Aankhon me paani\" kya hota hai?"
+   ],
+   "answers": [
+    "Kuch log haath se ishaare karte hain (sign language) aur kuch aankhon se bhi baat kar lete hain.",
+    "udaasi ya dukh"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kabhi tum bina bole kaise batate ho ki tum khush ho?",
+    "Nacheez log haath se kaise baat karte hain?",
+    "Kisi ke chehre se kaise pata chalega ki wo dukhi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mime khel",
+   "text": "Bina bol kar class ko dikhao: khush, dukhi, thaka, bhookha. Dost pehchanein. Har baar 10 second."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Bina bol kar class ko dikhao: khush, dukhi, thaka, bhookha. - ise apne shabdon me samjhao.",
+    "\"bhav (expression)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bina bol kar class ko dikhao: khush, dukhi, thaka, bhookha.",
+    "\"bhav (expression)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chehra (face)",
+    "ishaara (gesture)",
+    "bhav (expression)",
+    "sign language"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Muskurahat kis baat ka ishaara hai?",
+       "options": [
+        "khushi",
+        "gussa",
+        "dar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bina bole baat karne ko kya kehte hain?",
+       "options": [
+        "ishaara",
+        "chillaana",
+        "gaana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gussa chehre par kaise dikhta hai?",
+       "options": [
+        "bhaunhein chadhti hain",
+        "muskurahat",
+        "so jana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do ishaare batao jo tum roz karte ho.",
+       "a": "Sar hilana, haath uthana."
+      },
+      {
+       "q": "Dukhi dost ko kaise pata karoge?",
+       "a": "Uske chehre aur aawaz se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek aisi ghatna likho jab tumne kisi ke chehre se uski baat samajh li.",
+       "a": "Apne shabdon me likho: Jab hum haste hain, gussa karte hain ya dar jaate hain, humara chehra bolta hai. Isse \"bina bole kehna\" kehte hain. Kuch log haath se ishaare karte hain (sign language) aur kuch aankhon se bhi baat kar lete hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Logon ke chehre padho - kabhi kabhi ye shabdon se zyada bolta hai."
+  }
+ ]
+}

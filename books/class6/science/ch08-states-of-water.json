@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Science",
+  "chapterNo": 8,
+  "chapterTitle": "A Journey through States of Water",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "A Journey through States of Water",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paani ka safar - barf, paani aur bhaap!"
+  },
+  {
+   "type": "p",
+   "text": "Paani teen avastha me hota hai: thos (barf), dravia (paani) aur gas (bhaap)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Paani ka safar - barf, paani aur bhaap! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"avastha\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Paani ka safar - barf, paani aur bhaap!",
+    "Paani teen avastha me hota hai: thos (barf), dravia (paani) aur gas (bhaap).",
+    "\"avastha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghalna (melting): thos se dravia - barf 0 °C par pighalti hai."
+  },
+  {
+   "type": "p",
+   "text": "Vashpeekaran (evaporation): dravia se gas - chhote kan hawa me ud jaate hain; kapde sukhna isi se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "Ghalna (melting): thos se dravia - barf 0 °C par pighalti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ghalna (melting): thos se dravia - barf 0 °C par pighalti hai.",
+    "Vashpeekaran (evaporation): dravia se gas - chhote kan hawa me ud jaate hain; kapde sukhna isi se."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sandran (condensation): gas se dravia - thandi botal ke bahar paani ki boondein."
+  },
+  {
+   "type": "p",
+   "text": "Sankshepan (freezing): dravia se thos - freezer me paani barf ban jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "Sandran (condensation): gas se dravia - thandi botal ke bahar paani ki boondein. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sandran\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sandran (condensation): gas se dravia - thandi botal ke bahar paani ki boondein.",
+    "Sankshepan (freezing): dravia se thos - freezer me paani barf ban jaata hai.",
+    "\"sandran\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Water cycle: samundar se bhaap, badal, barish, nadi, phir samundar - yehi chakra chalta rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vaspeekaran garmi aur hawa se tez hota hai - isliye dhoop me kapde jaldi sookhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Paani bachao: brush karte waqt tap band karo, paani ki balti use karo."
+  },
+  {
+   "type": "diagram",
+   "name": "energy_profiles",
+   "caption": "Paani ki avastha ka safar - pighalna, vashpeekaran, sandran."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Avastha",
+    "Aakar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Thos",
+     "nishchit",
+     "barf"
+    ],
+    [
+     "Dravia",
+     "patra ke hisaab se",
+     "paani"
+    ],
+    [
+     "Gas",
+     "patra bhar",
+     "bhaap"
+    ]
+   ],
+   "widths": [
+    140,
+    170,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paani ki teen avastha likho.",
+    "Vashpeekaran kya hai?",
+    "Botal ke bahar boondein kyun aati hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water cycle model",
+   "text": "Ek band jar me thoda paani daalo aur dhoop me rakho - bhaap aur boondein dekho. Water cycle ka chitra banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "avastha",
+    "vashpeekaran",
+    "sandran",
+    "water cycle"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Barf pighalne ka taapman?",
+       "options": [
+        "0 °C",
+        "100 °C",
+        "37 °C"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kapde sukhna kis process se?",
+       "options": [
+        "vashpeekaran",
+        "sandran",
+        "sankshepan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Badal banna kis se?",
+       "options": [
+        "sandran",
+        "pighalna",
+        "jalna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Gas se dravia banane ka naam.",
+       "a": "Sandran (condensation)."
+      },
+      {
+       "q": "Ek tarika paani bachane ka.",
+       "a": "Tap band karna / balti ka istemaal."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Water cycle ka chitra banao aur 5 padav likho.",
+       "a": "Vashpeekaran, sandran, varsha, bahav, samundar me wapasi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Paani ka safar kabhi rukta nahi - water cycle."
+  }
+ ]
+}

@@ -1,0 +1,443 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 10,
+  "chapterTitle": "Sound Waves: Characteristics and Applications",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Sound Waves: Characteristics and Applications",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Awaaz ka safar - tarang, aavritti aur pratidhwani."
+  },
+  {
+   "type": "p",
+   "text": "Sound ek yantrik tarang (mechanical wave) hai jo madhyam (hawa, paani, thos) me chalti hai; nirvayat (vacuum) me nahi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "Awaaz ka safar - tarang, aavritti aur pratidhwani. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"tarang\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Awaaz ka safar - tarang, aavritti aur pratidhwani.",
+    "Sound ek yantrik tarang (mechanical wave) hai jo madhyam (hawa, paani, thos) me chalti hai; nirvayat (vacuum) me nahi.",
+    "\"tarang\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aavritti (frequency) Hz me - shruti (audible) range 20 Hz se 20,000 Hz."
+  },
+  {
+   "type": "p",
+   "text": "Infrasonic (< 20 Hz) aur ultrasonic (> 20,000 Hz) - bat ke bachche ultrasonic sunte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "Aavritti (frequency) Hz me - shruti (audible) range 20 Hz se 20,000 Hz. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Aavritti (frequency) Hz me - shruti (audible) range 20 Hz se 20,000 Hz.",
+    "Infrasonic (< 20 Hz) aur ultrasonic (> 20,000 Hz) - bat ke bachche ultrasonic sunte hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sound ki chaal hawa me ~343 m/s, paani me ~1500 m/s, loha me ~5000 m/s."
+  },
+  {
+   "type": "p",
+   "text": "Pratidhwani (echo): sound ko ja kar wapas aane me 0.1 s se zyada lage - isliye 17 m se zyada doori chahiye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "Sound ki chaal hawa me ~343 m/s, paani me ~1500 m/s, loha me ~5000 m/s. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"echo\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sound ki chaal hawa me ~343 m/s, paani me ~1500 m/s, loha me ~5000 m/s.",
+    "Pratidhwani (echo): sound ko ja kar wapas aane me 0.1 s se zyada lage - isliye 17 m se zyada doori chahiye.",
+    "\"echo\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Awaaz ke gun: uchchata (pitch - aavritti se), pravartan (loudness - aamplitude se), gunvatta (timbre)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: sonar (samundar ki gehrai), chaikitsik ultravigyan (ultrasound), aur bat ka navigation."
+  },
+  {
+   "type": "p",
+   "text": "Pradushan: 80 dB se zyada awaaz kaan ke liye hanikarak."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Matlab",
+    "Unit"
+   ],
+   "rows": [
+    [
+     "Aavritti",
+     "ek second me kampan",
+     "hertz"
+    ],
+    [
+     "Aayam (amplitude)",
+     "tarang ki unchai",
+     "meter"
+    ],
+    [
+     "Tarangadhaiv (wavelength)",
+     "do shikhar ka antar",
+     "meter"
+    ],
+    [
+     "Chaal",
+     "tarang x aavritti",
+     "m/s"
+    ]
+   ],
+   "widths": [
+    170,
+    160,
+    133
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sound nirvayat me kyun nahi chalti?",
+    "Audible range kya hai?",
+    "Echo ke liye 0.1 s ka niyam kya batata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Echo test",
+   "text": "Kisi khali kamre ya pahadi ke paas taali baja kar pratidhwani suno. Samay naap kar doori nikaalo (d = v x t / 2)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tarang",
+    "aavritti",
+    "echo",
+    "sonar",
+    "decibel"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sound ke liye madhyam zaroori hai - nirvayat me khamoshi."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: tarang, aavritti, echo, sonar, decibel.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Sound kis me nahi chalti?",
+       "options": [
+        "nirvayat",
+        "paani",
+        "loha"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ultrasonic ki range?",
+       "options": [
+        "20,000 Hz se upar",
+        "20 Hz se neeche",
+        "20-20,000"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Hawa me sound ki chaal?",
+       "options": [
+        "343 m/s",
+        "1500 m/s",
+        "3 m/s"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pitch kis se?",
+       "options": [
+        "aavritti",
+        "aayam",
+        "chaal"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Sonar kis liye?",
+       "options": [
+        "gehrai naapna",
+        "bijli",
+        "garmi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Pratidhwani (echo): sound ko ja kar wapas aane me 0.1 s se zyada lage - isliye 17 m se...\nKaaran (R): Awaaz ke gun: uchchata (pitch - aavritti se), pravartan (loudness - aamplitude se),...",
+       "options": [
+        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
+        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
+       "marks": 1,
+       "kind": "ar"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Sound ki chaal sabse tez kis me?",
+       "a": "Thos (loha) me.",
+       "marks": 2
+      },
+      {
+       "q": "Echo ke liye kam se kam doori?",
+       "a": "17 m (approx).",
+       "marks": 2
+      },
+      {
+       "q": "Decibel kis liye?",
+       "a": "Awaaz ki tezai naapne ke liye.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Aavritti\" aur \"Aayam (amplitude)\" me do farak likho.",
+       "a": "Aavritti - ek second me kampan; Aayam (amplitude) - tarang ki unchai",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Pratidhwani (echo): sound ko ja kar wapas aane me 0.1 s se zyada lage...",
+       "a": "Pratidhwani (echo): sound ko ja kar wapas aane me 0.1 s se zyada lage - isliye 17 m se zyada doori chahiye",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Awaaz ka safar - tarang, aavritti aur pratidhwani",
+       "a": "Awaaz ka safar - tarang, aavritti aur pratidhwani",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Sound ek yantrik tarang (mechanical wave) hai jo madhyam (hawa,...",
+       "a": "Sound ek yantrik tarang (mechanical wave) hai jo madhyam (hawa, paani, thos) me chalti hai; nirvayat (vacuum) me nahi",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Sound ki 4 khaas baatein likho.",
+       "a": "Mechanical wave, madhyam chahiye, 343 m/s hawa me, 20-20000 Hz shruti.",
+       "marks": 5
+      },
+      {
+       "q": "Ek vyakti 1.5 s baad echo sunta hai. Doori nikaalo (v = 343 m/s).",
+       "a": "d = 343 x 1.5 / 2 lagbhag 257 m.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Awaaz ka safar - tarang, aavritti aur pratidhwani Sound ek yantrik tarang (mechanical wave) hai jo madhyam (hawa, paani, thos) me chalti hai; nirvayat (vacuum) me nahi. Aavritti (frequency) Hz me - shruti (audible) range 20 Hz se 20,000 Hz",
+       "sub": [
+        {
+         "q": "Passage ke anusaar tarang ke baare me likha hai - do line me batao.",
+         "a": "Awaaz ka safar - tarang, aavritti aur pratidhwani",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Sound ek yantrik tarang (mechanical wave) hai jo madhyam (hawa, paani, thos) me chalti hai; nirvayat (vacuum) me nahi",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Aavritti (frequency) Hz me - shruti (audible) range 20 Hz se 20,000 Hz",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Sound kis me nahi chalti?",
+    "options": [
+     "nirvayat",
+     "paani",
+     "loha"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ultrasonic ki range?",
+    "options": [
+     "20,000 Hz se upar",
+     "20 Hz se neeche",
+     "20-20,000"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hawa me sound ki chaal?",
+    "options": [
+     "343 m/s",
+     "1500 m/s",
+     "3 m/s"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Pitch kis se?",
+    "options": [
+     "aavritti",
+     "aayam",
+     "chaal"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sonar kis liye?",
+    "options": [
+     "gehrai naapna",
+     "bijli",
+     "garmi"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Sound ki chaal sabse tez kis me?",
+    "a": "Thos (loha) me."
+   },
+   {
+    "q": "Echo ke liye kam se kam doori?",
+    "a": "17 m (approx)."
+   },
+   {
+    "q": "Decibel kis liye?",
+    "a": "Awaaz ki tezai naapne ke liye."
+   }
+  ],
+  "long": [
+   {
+    "q": "Sound ki 4 khaas baatein likho.",
+    "a": "Mechanical wave, madhyam chahiye, 343 m/s hawa me, 20-20000 Hz shruti."
+   },
+   {
+    "q": "Ek vyakti 1.5 s baad echo sunta hai. Doori nikaalo (v = 343 m/s).",
+    "a": "d = 343 x 1.5 / 2 lagbhag 257 m."
+   },
+   {
+    "q": "Sonar kaise kaam karta hai - 5 line likho.",
+    "a": "Ultrasound bhejte hain, pratidhwani ka samay naapte hain, d = vt/2 se gehrai."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek school me 100 dB ka shor hai. Kya yeh surakshit hai? Kaaran likho.",
+    "a": "Nahi - 80 dB se zyada shor kaan ki sunne ki shakti kam kar deta hai."
+   },
+   {
+    "q": "Kyun ultrasonic se saafai hoti hai? 4 line likho.",
+    "a": "Ultrasonic tarang geeli gandagi ko hila kar alag kar deti hai - jaise jewellery cleaning."
+   }
+  ]
+ }
+}

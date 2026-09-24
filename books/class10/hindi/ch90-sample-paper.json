@@ -1,0 +1,359 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Surdas - Pad",
+  "level": "secondary"
+ },
+ "chapterNo": 90,
+ "chapterTitle": "Sample Question Paper (board pattern)",
+ "slug": "ch90-sample-paper",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book par aadharit ek sample paper - board jaisa hi pattern, time 3 ghante, marks 70. Pehle bina dekhe likho, phir answer key se jaanch karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Paper ka pattern wahi hai jo board me aata hai - sections A se E tak.",
+    "Har prashn ke aage marks likhe hain; time bhi waise hi baanto (1 mark = 1.5 minute).",
+    "Answer key chapter-wise hai - pehle khud likho, phir mila lo.",
+    "Diagram, equation aur unit likhna kabhi mat chhodo."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Sample Question Paper (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Surdas ke pad - Krishna bhakti aur bal leela",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Gwalon ke roop me Krishna ki maa Yashoda ko shikayat",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka...",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Parshuram ka krodh aur Ram ka dhairya",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Dev ke savaiye - shringar aur ritikal ki kavita",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Dev ke prem aur vivah ke varnan",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Prasad ki kavita - atm-kathan (self statement)",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Kavi ka virakt (detached) bhav aur dukh",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Nirala ki do kavitayein - utsah aur virah",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "\"Utsah\" - yuvaon ko aage badhne ki prerna",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Nagarjun ki kavitayein - bachche ki muskan aur fasal",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "\"Danturit muskan\" - masoom muskan ka chitr",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Mathur ki kavita - chhaya ko chhune ki manahi",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Smriti (memory) aur dukh ka sambandh",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Rituraj ki kavita - kanyadaan aur vivah ki bhaavna",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Pita ki bhaavna aur beti ka bhavishya",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0,
+       "marks": 1
+      }
+     ],
+     "marks_each": 1,
+     "total": 16,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
+      },
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
+      },
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Dev ke savaiye - shringar aur ritikal ki kavita. Dev ke prem aur vivah ke varnan.",
+       "marks": 2
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Dev ke savaiye - shringar aur ritikal ki kavita. Dev ke prem aur vivah ke varnan.",
+       "marks": 2
+      },
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Nirala ki do kavitayein - utsah aur virah. \"Utsah\" - yuvaon ko aage badhne ki prerna.",
+       "marks": 3
+      },
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 3
+      },
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 3
+      },
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Mathur ki kavita - chhaya ko chhune ki manahi. Smriti (memory) aur dukh ka sambandh.",
+       "marks": 3
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Mathur ki kavita - chhaya ko chhune ki manahi. Smriti (memory) aur dukh ka sambandh.",
+       "marks": 3
+      },
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 3
+      },
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 21,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Surdas ke pad - Krishna bhakti aur bal leela. Gwalon ke roop me Krishna ki maa Yashoda ko shikayat.",
+       "marks": 5
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Surdas ke pad - Krishna bhakti aur bal leela. Gwalon ke roop me Krishna ki maa Yashoda ko shikayat.",
+       "marks": 5
+      },
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Surdas ke pad - Krishna bhakti aur bal leela. Gwalon ke roop me Krishna ki maa Yashoda ko shikayat.",
+       "marks": 5
+      }
+     ],
+     "marks_each": 5,
+     "total": 15,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Surdas - Pad - pad | bhav-arth, shabd aur board-style abhyas Surdas ke pad - Krishna bhakti aur bal leela. Gwalon ke roop me Krishna ki maa Yashoda ko shikayat",
+       "sub": [
+        {
+         "q": "Passage ke anusaar surdas ke baare me likha hai - do line me batao.",
+         "a": "Surdas - Pad - pad | bhav-arth, shabd aur board-style abhyas",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Surdas ke pad - Krishna bhakti aur bal leela",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Gwalon ke roop me Krishna ki maa Yashoda ko shikayat",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd aur board-style abhyas Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya",
+       "sub": [
+        {
+         "q": "Passage ke anusaar tulsidas ke baare me likha hai - do line me batao.",
+         "a": "Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd aur board-style abhyas",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Parshuram ka krodh aur Ram ka dhairya",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 8,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 70
+  }
+ ]
+}

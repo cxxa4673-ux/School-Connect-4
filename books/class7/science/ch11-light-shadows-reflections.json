@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Science",
+  "chapterNo": 11,
+  "chapterTitle": "Light: Shadows and Reflections",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Light: Shadows and Reflections",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Roshni seedhi chalti hai - chhaya aur pratibimb bana deti hai!"
+  },
+  {
+   "type": "p",
+   "text": "Roshni seedhi rekha me chalti hai (rectilinear propagation) - isliye chhaya banti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Roshni seedhi chalti hai - chhaya aur pratibimb bana deti hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"chhaya (shadow)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Roshni seedhi chalti hai - chhaya aur pratibimb bana deti hai!",
+    "Roshni seedhi rekha me chalti hai (rectilinear propagation) - isliye chhaya banti hai.",
+    "\"chhaya (shadow)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chhaya ke prakar: sanku-chhaya (umbra, bilkul kaali) aur upachhaya (penumbra, halki)."
+  },
+  {
+   "type": "p",
+   "text": "Pratibimb (reflection) ke niyam: aapatti kona = paravartan kona; aapatti kiran, paravartan kiran aur abhilamb ek hi tal me hote hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "Chhaya ke prakar: sanku-chhaya (umbra, bilkul kaali) aur upachhaya (penumbra, halki). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Chhaya ke prakar: sanku-chhaya (umbra, bilkul kaali) aur upachhaya (penumbra, halki).",
+    "Pratibimb (reflection) ke niyam: aapatti kona = paravartan kona; aapatti kiran, paravartan kiran aur abhilamb ek hi tal me hote hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samtal darpan (plane mirror) me pratibimb seedha, barabar aur paschim-rasta (lateral inversion) hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Gol darpan: avatal (concave) - andar dhansaa hua; uttal (convex) - bahar ubhaa hua. Avatal darpan bada aur asli pratibimb bana sakta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "Samtal darpan (plane mirror) me pratibimb seedha, barabar aur paschim-rasta (lateral... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"aapatti kona\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Samtal darpan (plane mirror) me pratibimb seedha, barabar aur paschim-rasta (lateral inversion) hota hai.",
+    "Gol darpan: avatal (concave) - andar dhansaa hua; uttal (convex) - bahar ubhaa hua.",
+    "\"aapatti kona\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Safed roshni 7 rangon se banti hai - prism se alag dikhte hain; rainbow isi ka udaharan hai."
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Chhaya aur pratibimb - roshni ke niyam se bante hain."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chhaya kaise banti hai?",
+    "Pratibimb ke niyam likho.",
+    "Samtal darpan me pratibimb kaisa hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mirror writing",
+   "text": "Kagaz par apna naam likho aur aine me dekho. Phir kagaz ko ulta kar ke likho - dono ek jaise dikhenge?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chhaya (shadow)",
+    "pratibimb (reflection)",
+    "aapatti kona",
+    "lateral inversion"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Roshni kaise chalti hai?",
+       "options": [
+        "seedhi rekha me",
+        "tedhi",
+        "gol"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aapatti kona = ?",
+       "options": [
+        "paravartan kona",
+        "90°",
+        "180°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rainbow me kitne rang?",
+       "options": [
+        "7",
+        "5",
+        "3"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Umbra aur penumbra me farak batao.",
+       "a": "Umbra bilkul kaali chhaya, penumbra halki chhaya."
+      },
+      {
+       "q": "Avatal darpan kaisa hota hai?",
+       "a": "Andar dhansaa hua (concave)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek experiment likho jisme chhaya ki lambai badalti dikhe (torch aur pencil se). 5 line.",
+       "a": "Torch paas laane par chhaya badi, door le jaane par chhoti."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Roshni seedhi chalti hai - isi se chhaya aur pratibimb bante hain."
+  }
+ ]
+}

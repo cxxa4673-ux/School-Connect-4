@@ -1,0 +1,30 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "tagline": "Class 2 Hindi (Rimjhim 2) - 15 paath (kavita aur kahani), aasan bhasha aur abhyas",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class2/hindi/ch01-unt-chala.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch02-bhalu-football.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch03-myau-myau.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch04-adhik-balwan.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch05-dost-ki-madad.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch06-bahut-hua.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch07-meri-kitab.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch08-titli-kali.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch09-bulbul.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch10-mithi-sarangi.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch11-tesu-raja.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch12-bas-ke-neeche-bagh.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch13-suraj-jaldi-aana.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch14-natkhat-chuha.json",
+  "/home/user/School-Connect-4/books/class2/hindi/ch15-ekki-dokki.json"
+ ],
+ "coverArt": "books/assets/hindi-cover.jpg",
+ "howToUse": "Paath ko zor se padho, naye shabd likho, phir sawaalon ke uttar muh se bolo aur likho."
+}

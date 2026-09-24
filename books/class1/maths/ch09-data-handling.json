@@ -1,0 +1,196 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Data Handling",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Data Handling",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kis fal ko sabse zyada bachche pasand karte hain? Ginti karke pata karte hain!"
+  },
+  {
+   "type": "p",
+   "text": "Jab hum jaankari ikattha karte hain aur ginte hain, use data kehte hain. Ginti ke baad sabse zyada aur sabse kam saaf dikh jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Kis fal ko sabse zyada bachche pasand karte hain? - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"data\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kis fal ko sabse zyada bachche pasand karte hain?",
+    "Jab hum jaankari ikattha karte hain aur ginte hain, use data kehte hain.",
+    "\"data\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Fal (fruit)",
+    "Kitne bachche",
+    "Nishaan"
+   ],
+   "widths": [
+    140,
+    120,
+    223
+   ],
+   "rows": [
+    [
+     "Aam",
+     "6",
+     "||||| |"
+    ],
+    [
+     "Kela",
+     "3",
+     "|||"
+    ],
+    [
+     "Seb",
+     "4",
+     "||||"
+    ],
+    [
+     "Angoor",
+     "2",
+     "||"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sabse zyada bachche kaun sa fal pasand karte hain?",
+    "Sabse kam kitne bachche pasand karte hain?",
+    "Aam aur seb milakar kitne bachche hain?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "\"Kela\" kya hota hai?"
+   ],
+   "answers": [
+    "3"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class ka survey",
+   "text": "Apni class ke 10 dost se poocho: aam, kela ya seb? Har jawaab par ek nishaan lagao. Phir gino - kaun jeeta?"
+  },
+  {
+   "type": "image",
+   "path": "books/assets/class1-maths-counting.jpg",
+   "frac": 0.62,
+   "caption": "Chitra me cheezein gino, phir table banao: kitni gend, kitne phool, kitne phool-patti?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Apni class ke 10 dost se poocho: aam, kela ya seb? - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sabse zyada\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Apni class ke 10 dost se poocho: aam, kela ya seb?",
+    "Har jawaab par ek nishaan lagao.",
+    "\"sabse zyada\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "data",
+    "ginti karna",
+    "sabse zyada",
+    "sabse kam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Table me sabse zyada kitne bachche aam pasand karte hain?",
+       "options": [
+        "3",
+        "4",
+        "6"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Sabse kam kaun sa fal hai?",
+       "options": [
+        "angoor",
+        "kela",
+        "seb"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kela aur angoor milakar kitne bachche?",
+       "options": [
+        "5",
+        "6",
+        "7"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ghar me kapdon ke rang gin kar likho.",
+       "a": "Jawaab ghar ke hisaab se - kitne rang, kitne kapde."
+      },
+      {
+       "q": "Sabse zyada kaun sa rang dikha?",
+       "a": "Jo rang sabse zyada baar gina gaya."
+      }
+     ]
+    },
+    {
+     "name": "C. Kar ke dekho",
+     "items": [
+      "Apne 8 khilone ke rang gino aur table banao.",
+      "Poora hafta dekho: sabse zyada baarish kaun se din hui?"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Data = jaankari. Ginti karke hum sabse zyada aur sabse kam turant bata sakte hain."
+  }
+ ]
+}

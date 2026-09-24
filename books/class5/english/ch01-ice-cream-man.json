@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "Ice-cream Man",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Ice-cream Man",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Garmi me \"ice-cream, ice-cream\" ki awaaz sunte hi paon ruk jaate hain!"
+  },
+  {
+   "type": "p",
+   "text": "When the sun is bright and the day is hot,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Garmi me \"ice-cream, ice-cream\" ki awaaz sunte hi paon ruk jaate hain! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"ice-cream\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Garmi me \"ice-cream, ice-cream\" ki awaaz sunte hi paon ruk jaate hain!",
+    "When the sun is bright and the day is hot,",
+    "\"ice-cream\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "a little bell rings down our street."
+  },
+  {
+   "type": "p",
+   "text": "The ice-cream man with his cart so neat"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "a little bell rings down our street. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "a little bell rings down our street.",
+    "The ice-cream man with his cart so neat"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "stops near our gate at the corner spot."
+  },
+  {
+   "type": "p",
+   "text": "Mango, vanilla, orange, rose -"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "stops near our gate at the corner spot. - ise apne shabdon me samjhao.",
+    "\"flavour\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "stops near our gate at the corner spot.",
+    "\"flavour\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "he calls out names in a singing way."
+  },
+  {
+   "type": "p",
+   "text": "One small coin and a happy face,"
+  },
+  {
+   "type": "p",
+   "text": "cold sweet joy on a summer day!"
+  },
+  {
+   "type": "h2",
+   "text": "New words"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "cart - thela",
+    "corner - kona",
+    "coin - sikka",
+    "joy - khushi"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ice-cream wala kaise bulata hai?",
+    "Kavita me kaun-kaun se flavour hain?",
+    "Garmi me thanda khaane ka maza kyun alag hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ice-cream survey",
+   "text": "Apne 10 dost se poochho - pasandida flavour kaunsa hai? Tally marks se gino aur sabse popular flavour likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ice-cream",
+    "cart",
+    "flavour",
+    "summer"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The ice-cream man comes in the ___",
+       "options": [
+        "summer",
+        "winter",
+        "rain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He calls out flavours in a ___ way.",
+       "options": [
+        "singing",
+        "angry",
+        "sleepy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The joy of ice-cream comes on a ___ day.",
+       "options": [
+        "summer",
+        "rainy",
+        "cold"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Write any three flavours from the poem.",
+       "a": "Mango, vanilla, orange/rose."
+      },
+      {
+       "q": "What does the ice-cream man carry?",
+       "a": "A neat cart."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write a 4-line poem about your favourite food.",
+       "a": "Apne shabdon me likho: When the sun is bright and the day is hot, a little bell rings down our street."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Thandi cheezein khaane ke baad paani piyo."
+  }
+ ]
+}

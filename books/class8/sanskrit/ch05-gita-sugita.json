@@ -1,0 +1,213 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 5,
+  "chapterTitle": "Gita Sugita Kartavya (Gita)",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Gita Sugita Kartavya (Gita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gita Sugita Kartavya (Gita) - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Gita Sugita Kartavya (Gita) - shabd-arth, subhashit aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gita\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Gita Sugita Kartavya (Gita) - shabd-arth, subhashit aur abhyas.",
+    "\"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye.",
+    "\"gita\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gita me karm (action) ka updesh - nishkam karm."
+  },
+  {
+   "type": "p",
+   "text": "Karm karo, phal ki chinta mat karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Gita me karm (action) ka updesh - nishkam karm. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Gita me karm (action) ka updesh - nishkam karm.",
+    "Karm karo, phal ki chinta mat karo."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shabd - gita, sugita (achhi tarah gai), kartavya (karna chahiye)."
+  },
+  {
+   "type": "p",
+   "text": "Gita se dhairya aur kartavya bodh milta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Shabd - gita, sugita (achhi tarah gai), kartavya (karna chahiye). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kartavyam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Shabd - gita, sugita (achhi tarah gai), kartavya (karna chahiye).",
+    "Gita se dhairya aur kartavya bodh milta hai.",
+    "\"kartavyam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: Gita, karm aur darshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "gita",
+     "Gita"
+    ],
+    [
+     "sugita",
+     "achhi tarah gai"
+    ],
+    [
+     "kartavya",
+     "karna chahiye"
+    ],
+    [
+     "karmah",
+     "karm"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Gita ka updesh kya hai?",
+    "\"Sugita\" ka arth?",
+    "Nishkam karm kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Karma card",
+   "text": "Aaj ke 3 karm likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gita",
+    "karmah",
+    "kartavyam",
+    "nishkamah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "gita ka matlab kya hai?",
+       "options": [
+        "gita - Gita",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye. Gita me karm (action) ka updesh - nishkam karm."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye. Gita me karm (action) ka updesh - nishkam karm."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: \"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye. Gita me karm (action) ka updesh - nishkam karm."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye. Gita me karm (action) ka updesh - nishkam karm."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: Gita ka ek shlok yaad karo."
+  }
+ ]
+}

@@ -1,0 +1,434 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 3,
+  "chapterTitle": "Motion in a Plane",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Motion in a Plane",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Motion in a Plane - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Motion in a Plane - concept + numerical, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"motion in a plane\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Motion in a Plane - concept + numerical, board pattern me.",
+    "Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan.",
+    "\"motion in a plane\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vector jodne ka niyam: triangle aur parallelogram law."
+  },
+  {
+   "type": "p",
+   "text": "Vector ko components me baanto: A = Ax i + Ay j; Ax = A cos(theta), Ay = A sin(theta)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Vector jodne ka niyam: triangle aur parallelogram law. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Vector jodne ka niyam: triangle aur parallelogram law.",
+    "Vector ko components me baanto: A = Ax i + Ay j; Ax = A cos(theta), Ay = A sin(theta)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Scalar (dot) product: A.B = AB cos(theta) - kaam nikaalne me."
+  },
+  {
+   "type": "p",
+   "text": "Vector (cross) product: A x B = AB sin(theta) - bal-ghurn (torque) me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Scalar (dot) product: A.B = AB cos(theta) - kaam nikaalne me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"motion in a plane\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Scalar (dot) product: A.B = AB cos(theta) - kaam nikaalne me.",
+    "Vector (cross) product: A x B = AB sin(theta) - bal-ghurn (torque) me.",
+    "\"motion in a plane\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Projectile motion: x-aksh me samaan veg (u cos theta), y-aksh me tvaran g (niche)."
+  },
+  {
+   "type": "p",
+   "text": "Projectile: udaan samay T = 2u sin(theta)/g; adhiktam unchai H = u^2 sin^2(theta)/2g; paris (range) R = u^2 sin 2theta / g."
+  },
+  {
+   "type": "p",
+   "text": "Adhiktam paris 45° par milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vritt gati (circular motion): konak (angular) veg = 2 x pi / T; kendraabhimukhi (centripetal) tvaran = v^2 / r."
+  },
+  {
+   "type": "p",
+   "text": "Kandraabhimukhi bal kendra ki taraf lagta hai - iske bina vastu seedhi chali jaayegi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Projectile samay",
+     "T = 2u sin(theta)/g"
+    ],
+    [
+     "Adhiktam unchai",
+     "H = u^2 sin^2(theta)/2g"
+    ],
+    [
+     "Paris (range)",
+     "R = u^2 sin(2 theta)/g"
+    ],
+    [
+     "Kendraabhimukhi tvaran",
+     "a = v^2 / r"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Projectile me horizontal veg kyun sthir rehta hai?",
+    "45° par paris adhiktam kyun?",
+    "Kendraabhimukhi bal ka kaam kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Throw and observe",
+   "text": "Ek gend ko alag konon par uchhaalo (30°, 45°, 60°) - kaun sabse door jaati hai? 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "motion in a plane"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: projectile ke teen sutra (T, H, R) aur vector product - numerical me pakke karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: motion in a plane.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Paris ka sutra?",
+       "options": [
+        "u^2 sin 2theta/g",
+        "u^2/g",
+        "2u/g"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Adhiktam paris ke liye kona?",
+       "options": [
+        "45°",
+        "30°",
+        "60°"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Projectile me horizontal tvaran?",
+       "options": [
+        "0",
+        "g",
+        "u"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "A x B kis liye?",
+       "options": [
+        "torque",
+        "kaam",
+        "koi nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kendraabhimukhi tvaran?",
+       "options": [
+        "v^2/r",
+        "v/r",
+        "vr"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Motion in a Plane - concept + numerical, board pattern me\nKathan II: Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Vector ke 2 components likho.",
+       "a": "Ax = A cos theta, Ay = A sin theta.",
+       "marks": 2
+      },
+      {
+       "q": "Dot product ka sutra?",
+       "a": "AB cos theta.",
+       "marks": 2
+      },
+      {
+       "q": "Vritt gati me bal kis taraf?",
+       "a": "Kendra ki taraf.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Projectile samay\" aur \"Adhiktam unchai\" me do farak likho.",
+       "a": "Projectile samay - T = 2u sin(theta)/g; Adhiktam unchai - H = u^2 sin^2(theta)/2g",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Motion in a Plane - concept + numerical, board pattern me",
+       "a": "Motion in a Plane - concept + numerical, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile...",
+       "a": "Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Vector jodne ka niyam: triangle aur parallelogram law",
+       "a": "Vector jodne ka niyam: triangle aur parallelogram law",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Motion in a Plane - concept + numerical, board pattern me Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan. Vector jodne ka niyam: triangle aur parallelogram law",
+       "sub": [
+        {
+         "q": "Passage ke anusaar motion in a plane ke baare me likha hai - do line me batao.",
+         "a": "Motion in a Plane - concept + numerical, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Vector jodne ka niyam: triangle aur parallelogram law",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek ball 20 m/s se 30° par uchhaali gayi. Udaan samay, unchai aur paris nikaalo (g = 10).",
+       "a": "T = 2 s, H = 5 m, R = 20 sqrt(3) = 34.6 m.",
+       "marks": 5
+      },
+      {
+       "q": "Kyun 45° par paris adhiktam hota hai - samjhao.",
+       "a": "sin 2theta max = 1 jab 2theta = 90°, isliye theta = 45°.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Paris ka sutra?",
+    "options": [
+     "u^2 sin 2theta/g",
+     "u^2/g",
+     "2u/g"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Adhiktam paris ke liye kona?",
+    "options": [
+     "45°",
+     "30°",
+     "60°"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Projectile me horizontal tvaran?",
+    "options": [
+     "0",
+     "g",
+     "u"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A x B kis liye?",
+    "options": [
+     "torque",
+     "kaam",
+     "koi nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kendraabhimukhi tvaran?",
+    "options": [
+     "v^2/r",
+     "v/r",
+     "vr"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Vector ke 2 components likho.",
+    "a": "Ax = A cos theta, Ay = A sin theta."
+   },
+   {
+    "q": "Dot product ka sutra?",
+    "a": "AB cos theta."
+   },
+   {
+    "q": "Vritt gati me bal kis taraf?",
+    "a": "Kendra ki taraf."
+   }
+  ],
+  "long": [
+   {
+    "q": "Ek ball 20 m/s se 30° par uchhaali gayi. Udaan samay, unchai aur paris nikaalo (g = 10).",
+    "a": "T = 2 s, H = 5 m, R = 20 sqrt(3) = 34.6 m."
+   },
+   {
+    "q": "Kyun 45° par paris adhiktam hota hai - samjhao.",
+    "a": "sin 2theta max = 1 jab 2theta = 90°, isliye theta = 45°."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Cricket me sixer maarna kaunsa kona hai - 2 line likho.",
+    "a": "Apne shabdon me likho: Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan. Vector jodne ka niyam: triangle aur parallelogram law."
+   }
+  ]
+ }
+}

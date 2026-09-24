@@ -1,0 +1,154 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Do Bailon ki Katha (Kahani)",
+  "level": "secondary"
+ },
+ "chapterNo": 91,
+ "chapterTitle": "Revision Sheet aur Exam Tips",
+ "slug": "ch91-revision-sheet",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+  },
+  {
+   "type": "h2",
+   "text": "Chapter-wise mudde"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.1",
+   "items": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Do Bailon ki Katha (Kahani): poora paath",
+    "Lhasa ki Or (Yatra-vritant): poora paath",
+    "Upbhoktavad ki Sanskriti (Nibandh): poora paath",
+    "Sanwle Sapno ki Yaad (Sansmaran): poora paath",
+    "Nana Saheb ki Putri Devi Maina ko Bhasm kar Diya Gaya (Kavita): poora paath",
+    "Premchand ke Phate Joote (Vyang): poora paath",
+    "Mere Bachpan ke Din (Rekhachitr): poora paath",
+    "Ek Kutta aur Ek Maina (Kavita): poora paath",
+    "Sakhiyan evam Sabad (Kabir): poora paath",
+    "Vaakh (Laldyad): poora paath",
+    "Savaiye (Raskhan): poora paath",
+    "Kaidi aur Kokila (Kavita): poora paath",
+    "Gram Shri (Kavita): poora paath",
+    "Chandra Gahna se Lautati Ber (Kavita): poora paath",
+    "Megh Aaye (Kavita): poora paath",
+    "Yamaraj ki Disha (Kavita): poora paath",
+    "Bachche Kaam par ja Rahe Hain (Kavita): poora paath",
+    "Is Jal Pralay Mein (Nibandh - Kritika): poora paath",
+    "Mere Sang ki Auratein (Nibandh - Kritika): poora paath",
+    "Reedh ki Haddi (Ekanki - Kritika): poora paath",
+    "Maati Wali (Kahani - Kritika): poora paath",
+    "Kis Tarah Aakhir Zinda Hoon (Kavita - Kritika): poora paath"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Zaroori shabd / terms"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.2",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: Do Bailon ki Katha (Kahani): poora paath."
+   ],
+   "answers": [
+    "Do Bailon ki Katha (Kahani): poora paath"
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "1857",
+    "aasha",
+    "aatma",
+    "aavashyakta",
+    "adhikar",
+    "alankar",
+    "aurat",
+    "azaadi",
+    "bachche",
+    "bachpan",
+    "bail",
+    "balidan",
+    "barish",
+    "bhaav",
+    "bhakti",
+    "chidiya",
+    "chintan",
+    "chitran",
+    "dahej",
+    "daya",
+    "disha",
+    "dosti",
+    "ekanki",
+    "gaon",
+    "jeevan",
+    "kaam",
+    "kabir",
+    "kaidi",
+    "kalpana",
+    "karuna",
+    "khet",
+    "kisan",
+    "kokila",
+    "krishna",
+    "kutta",
+    "laldyad",
+    "lekhika",
+    "lhasa",
+    "maati",
+    "maina",
+    "megh",
+    "mrityu",
+    "nana saheb",
+    "pahad",
+    "parivar",
+    "parsai",
+    "prakriti",
+    "premchand",
+    "raskhan",
+    "saadgi",
+    "sabad",
+    "sahitya",
+    "sakhi",
+    "samaj",
+    "samman",
+    "sangharsh",
+    "sanyam",
+    "savaiya",
+    "shaam",
+    "shiksha"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Pehle woh chapters karo jinke marks zyada hain (board ki unit-wise weightage book ke aage likhi hai).",
+    "Har chapter ke \"Board ki drishti se\" box ko ek baar zaroor padho - usme wahi galtiyan likhi hain jo marks katati hain.",
+    "Numerical me formula, substitution, unit - teeno likho.",
+    "Answer ki bhasha saaf rakho; heading aur points me likhne se examiner ko marks dene me aasani hoti hai."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "The Other Side of Zero",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "The Other Side of Zero",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Zero ke us paar bhi sankhyayein hain - negative numbers!"
+  },
+  {
+   "type": "p",
+   "text": "Seetak (temperature) -5°C, jaamin par -20, ya karz (loan) -500 rupaye. Ye sab negative sankhyayein hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "Zero ke us paar bhi sankhyayein hain - negative numbers! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"negative\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Zero ke us paar bhi sankhyayein hain - negative numbers!",
+    "Seetak (temperature) -5°C, jaamin par -20, ya karz (loan) -500 rupaye.",
+    "\"negative\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Number line par zero ke daayein positive aur baayein negative sankhyayein hoti hain."
+  },
+  {
+   "type": "p",
+   "text": "Negative sankhya aage - ka matlab hai ulti disha. Lift me -1 ka matlab hai ek manzil neeche."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "Number line par zero ke daayein positive aur baayein negative sankhyayein hoti hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Number line par zero ke daayein positive aur baayein negative sankhyayein hoti hain.",
+    "Negative sankhya aage - ka matlab hai ulti disha."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Do negative numbers me jo zero se door hai wo chhota hota hai: -7 < -3."
+  },
+  {
+   "type": "numberline",
+   "from": -10,
+   "to": 10,
+   "step": 5,
+   "caption": "Zero ke dono taraf - negative aur positive sankhyayein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "Do negative numbers me jo zero se door hai wo chhota hota hai: -7 < -3. - ise apne shabdon me samjhao.",
+    "\"number line\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Do negative numbers me jo zero se door hai wo chhota hota hai: -7 < -3.",
+    "\"number line\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Sankhya"
+   ],
+   "rows": [
+    [
+     "Sardi me taapman",
+     "-5°C"
+    ],
+    [
+     "Karz",
+     "-500 rupaye"
+    ],
+    [
+     "Lift me neeche",
+     "-1 manzil"
+    ],
+    [
+     "Samundar se niche",
+     "-20 m"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Negative sankhya kab kaam aati hai?",
+    "-3 aur -7 me kaun chhota hai?",
+    "Number line par negative kis taraf hote hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Temperature diary",
+   "text": "Ek hafte tak roz ka taapman likho. Sabse kam aur sabse zyada wala din batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "negative",
+    "positive",
+    "number line",
+    "taapman (temperature)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "-7 aur -3 me kaun bada hai?",
+       "options": [
+        "-3",
+        "-7",
+        "barabar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Zero ke daayein kya hota hai?",
+       "options": [
+        "positive",
+        "negative",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "-5°C ka matlab?",
+       "options": [
+        "paanch degree thanda",
+        "paanch degree garam",
+        "paanch degree barabar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Number line par -4 aur 4 ke beech kya hai?",
+       "a": "Zero."
+      },
+      {
+       "q": "-10 se 10 tak ke negative numbers likho.",
+       "a": "-1 se -10."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek bank ke hisaab me 500 rupaye karz hai. Number line par isse kaise dikhaoge? Agar 300 rupaye jama kar diye to naya balance kya hoga?",
+       "a": "-500; naya balance -200 rupaye."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Negative sankhya ulti disha batati hai - zero se door = chhoti."
+  }
+ ]
+}

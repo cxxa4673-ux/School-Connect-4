@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "Hamara Bharat - Incredible India!",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Hamara Bharat - Incredible India!",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 5 - Culture and Tradition"
+  },
+  {
+   "type": "p",
+   "text": "Bharat ek aashcharya desh hai - pahad, nadiyaan, samundar, registan aur hare khet."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Unit 5 - Culture and Tradition Bharat ek aashcharya desh hai - pahad, nadiyaan, samundar,... - ise apne shabdon me samjhao.",
+    "\"vividhta\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Unit 5 - Culture and Tradition Bharat ek aashcharya desh hai - pahad, nadiyaan, samundar, registan aur hare khet.",
+    "\"vividhta\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Yahan 22 bhashaein aur 1000 se zyada boliyaan hain; har rajya ka apna khana, kapde aur tyohaar."
+  },
+  {
+   "type": "p",
+   "text": "Tyohaar: Diwali, Holi, Pongal, Bihu, Onam, Eid, Christmas - sab miljul kar manate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Yahan 22 bhashaein aur 1000 se zyada boliyaan hain; har rajya ka apna khana, kapde aur... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Yahan 22 bhashaein aur 1000 se zyada boliyaan hain; har rajya ka apna khana, kapde aur tyohaar.",
+    "Tyohaar: Diwali, Holi, Pongal, Bihu, Onam, Eid, Christmas - sab miljul kar manate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki khoj: shunya, ayurved, yoga, aur duniya ka pehla vishwavidyalaya (Nalanda)."
+  },
+  {
+   "type": "p",
+   "text": "Aaj Bharat chandrayaan, mangalyaan, UPI aur IT me aage hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Bharat ki khoj: shunya, ayurved, yoga, aur duniya ka pehla vishwavidyalaya (Nalanda). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sanjhi sanskriti\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bharat ki khoj: shunya, ayurved, yoga, aur duniya ka pehla vishwavidyalaya (Nalanda).",
+    "Aaj Bharat chandrayaan, mangalyaan, UPI aur IT me aage hai.",
+    "\"sanjhi sanskriti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hamein \"Unity in Diversity\" par garv hai - alag hokar bhi ek."
+  },
+  {
+   "type": "p",
+   "text": "Practise karo: har tyohaar me sabko shaamil karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Bhasha",
+     "22 + 1000 boliyaan"
+    ],
+    [
+     "Tyohaar",
+     "Diwali, Onam, Eid, Christmas"
+    ],
+    [
+     "Vigyan",
+     "shunya, Chandrayaan"
+    ],
+    [
+     "Khana",
+     "har rajya ka juda"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bharat me kitni bhashaein hain?",
+    "Do tyohaar likho jo sab manate hain.",
+    "Bharat ki 2 khoj likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My India",
+   "text": "Apne rajya ka ek tyohaar, ek khana aur ek bhasha likho. Chitra banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vividhta",
+    "tyohaar",
+    "sanjhi sanskriti",
+    "garv"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bharat me kitni bhashaein (official)?",
+       "options": [
+        "22",
+        "10",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Duniya ka pehla vishwavidyalaya?",
+       "options": [
+        "Nalanda",
+        "Oxford",
+        "Taxila"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Unity in diversity\" ka matlab?",
+       "options": [
+        "alag hokar bhi ek",
+        "sab ek jaise",
+        "koi alag nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Shunya ki khoj kis desh me hui?",
+       "a": "Bharat."
+      },
+      {
+       "q": "Do bharatiya tyohaar likho.",
+       "a": "Diwali, Holi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne rajya ka parichay 6 line me likho (bhasha, khana, tyohaar, ek jagah).",
+       "a": "Bhasha ka arth: 22 + 1000 boliyaan."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Alag-alag hokar bhi hum ek Bharat hain."
+  }
+ ]
+}

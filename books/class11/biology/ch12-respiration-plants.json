@@ -1,0 +1,427 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 12,
+  "chapterTitle": "Respiration in Plants",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Respiration in Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Respiration in Plants - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Respiration in Plants - NCERT base, apni writing, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"respiration in plants\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Respiration in Plants - NCERT base, apni writing, board pattern me.",
+    "Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana.",
+    "\"respiration in plants\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina)."
+  },
+  {
+   "type": "p",
+   "text": "Glycolysis: cytoplasm me - glucose se 2 pyruvate; ATP ka shuddh labh 2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina).",
+    "Glycolysis: cytoplasm me - glucose se 2 pyruvate; ATP ka shuddh labh 2."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Krebs chakra (mitochondria): pyruvate se CO2, ATP, NADH."
+  },
+  {
+   "type": "p",
+   "text": "ETC (electron transport chain): NADH se ATP - oxidative phosphorylation."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Krebs chakra (mitochondria): pyruvate se CO2, ATP, NADH. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"respiration in plants\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Krebs chakra (mitochondria): pyruvate se CO2, ATP, NADH.",
+    "ETC (electron transport chain): NADH se ATP - oxidative phosphorylation.",
+    "\"respiration in plants\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anaerobi shaans (fermentation): yeast me alcohol, muscle me lactic acid."
+  },
+  {
+   "type": "p",
+   "text": "Shaans gunank (RQ) = uchchhalit CO2 / grahan O2."
+  },
+  {
+   "type": "p",
+   "text": "Podhon me shaans 24 ghante hoti hai - din me photosynthesis tez chalti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Sthal",
+    "Utpad"
+   ],
+   "rows": [
+    [
+     "Glycolysis",
+     "cytoplasm",
+     "pyruvate + ATP"
+    ],
+    [
+     "Krebs",
+     "mitochondria",
+     "CO2 + NADH"
+    ],
+    [
+     "ETC",
+     "mitochondria",
+     "ATP + paani"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Shaans ka samikaran likho.",
+    "Glycolysis kahan hoti hai?",
+    "RQ kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Yeast test",
+   "text": "Cheeni paani me yeast mila kar 1 ghante rakho - bubbles aaye? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "respiration in plants"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: glycolysis, Krebs aur ETC - teenon charan aur unke sthal yaad rakho."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: respiration in plants.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Shaans ka mukhya utpad?",
+       "options": [
+        "ATP",
+        "glucose",
+        "CO2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Glycolysis kahan?",
+       "options": [
+        "cytoplasm",
+        "mitochondria",
+        "chloroplast"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Anaerobi shaans me muscle me?",
+       "options": [
+        "lactic acid",
+        "alcohol",
+        "CO2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Krebs chakra kahan?",
+       "options": [
+        "mitochondria",
+        "cytoplasm",
+        "nucleus"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "RQ = ?",
+       "options": [
+        "CO2/O2",
+        "O2/CO2",
+        "ATP/ADP"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Respiration in Plants - NCERT base, apni writing, board pattern me\nKathan II: Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Aerobic aur anaerobic me farak likho.",
+       "a": "O2 ki maujoodgi aur utpad.",
+       "marks": 2
+      },
+      {
+       "q": "Fermentation ka ek upyog likho.",
+       "a": "Dahi, bread, sharaab banaana.",
+       "marks": 2
+      },
+      {
+       "q": "ETC ka kaam kya hai?",
+       "a": "NADH se ATP banana.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Glycolysis\" aur \"Krebs\" me do farak likho.",
+       "a": "Glycolysis - cytoplasm; Krebs - mitochondria",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Respiration in Plants - NCERT base, apni writing, board pattern me",
+       "a": "Respiration in Plants - NCERT base, apni writing, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana",
+       "a": "Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina)",
+       "a": "Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina)",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Respiration in Plants - NCERT base, apni writing, board pattern me Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana. Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar respiration in plants ke baare me likha hai - do line me batao.",
+         "a": "Respiration in Plants - NCERT base, apni writing, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Shaans ke 3 charan likho (sthal ke saath).",
+       "a": "Glycolysis, Krebs, ETC.",
+       "marks": 5
+      },
+      {
+       "q": "Din me podhe shaans karte hain - phir bhi oxygen kyun dete hain?",
+       "a": "Photosynthesis ki dar shaans se zyada hoti hai.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Shaans ka mukhya utpad?",
+    "options": [
+     "ATP",
+     "glucose",
+     "CO2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Glycolysis kahan?",
+    "options": [
+     "cytoplasm",
+     "mitochondria",
+     "chloroplast"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Anaerobi shaans me muscle me?",
+    "options": [
+     "lactic acid",
+     "alcohol",
+     "CO2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Krebs chakra kahan?",
+    "options": [
+     "mitochondria",
+     "cytoplasm",
+     "nucleus"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "RQ = ?",
+    "options": [
+     "CO2/O2",
+     "O2/CO2",
+     "ATP/ADP"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Aerobic aur anaerobic me farak likho.",
+    "a": "O2 ki maujoodgi aur utpad."
+   },
+   {
+    "q": "Fermentation ka ek upyog likho.",
+    "a": "Dahi, bread, sharaab banaana."
+   },
+   {
+    "q": "ETC ka kaam kya hai?",
+    "a": "NADH se ATP banana."
+   }
+  ],
+  "long": [
+   {
+    "q": "Shaans ke 3 charan likho (sthal ke saath).",
+    "a": "Glycolysis, Krebs, ETC."
+   },
+   {
+    "q": "Din me podhe shaans karte hain - phir bhi oxygen kyun dete hain?",
+    "a": "Photosynthesis ki dar shaans se zyada hoti hai."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Bhaagte samay manspeshi me jalan kyun hoti hai?",
+    "a": "Lactic acid ke karan."
+   }
+  ]
+ }
+}

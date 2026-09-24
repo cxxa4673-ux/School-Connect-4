@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 8,
+  "chapterTitle": "A Treat for Mosquitoes",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "A Treat for Mosquitoes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Machhardani ke liye \"treat\" - ruka hua paani!"
+  },
+  {
+   "type": "p",
+   "text": "Machhar ruke hue paani me ande dete hain - purana tyre, ghamela, cooler, tanki."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Machhardani ke liye \"treat\" - ruka hua paani! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"machhar (mosquito)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Machhardani ke liye \"treat\" - ruka hua paani!",
+    "Machhar ruke hue paani me ande dete hain - purana tyre, ghamela, cooler, tanki.",
+    "\"machhar (mosquito)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Machhar ke kaatne se malaria, dengue aur chikungunya failte hain."
+  },
+  {
+   "type": "p",
+   "text": "Bachaav: paani jama na hone do, machhardani lagao, poore bazu dhakne wale kapde pehno."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "Machhar ke kaatne se malaria, dengue aur chikungunya failte hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Machhar ke kaatne se malaria, dengue aur chikungunya failte hain.",
+    "Bachaav: paani jama na hone do, machhardani lagao, poore bazu dhakne wale kapde pehno."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bimari",
+    "Kis se"
+   ],
+   "rows": [
+    [
+     "Malaria",
+     "Anopheles machhar"
+    ],
+    [
+     "Dengue",
+     "Aedes machhar"
+    ],
+    [
+     "Chikungunya",
+     "Aedes machhar"
+    ],
+    [
+     "Typhoid",
+     "ganda paani/khana"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Machhar ande kahan dete hain?",
+    "Malaria kis se hota hai?",
+    "Machhar se bachne ke tarike kya hain?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "\"Chikungunya\" kya hota hai?",
+    "\"dengue\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aedes machhar",
+    "\"dengue\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mosquito hunt",
+   "text": "Ghar aur school ke aas-paas 5 jagah dhoondo jahan paani ruka ho. Family ke saath saaf karwao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "machhar (mosquito)",
+    "malaria",
+    "dengue",
+    "bachaav (prevention)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Machhar ande kahan dete hain?",
+       "options": [
+        "ruke paani me",
+        "sookhi mitti me",
+        "hawa me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Malaria kis se failta hai?",
+       "options": [
+        "machhar",
+        "makhi",
+        "cheenti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dengue ka machhar kab kaatta hai?",
+       "options": [
+        "din me",
+        "sirf raat me",
+        "kabhi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Machhar se bachne ke do tarike likho.",
+       "a": "Paani na jama hone do; machhardani lagao."
+      },
+      {
+       "q": "Bukhar aane par kya karna chahiye?",
+       "a": "Doctor se dikhao, paani peeyo, aaram karo."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ilaake me 3 jagah batao jahan paani jama hota hai aur unhe kaise theek karenge.",
+       "a": "Apne shabdon me likho: Machhar ruke hue paani me ande dete hain - purana tyre, ghamela, cooler, tanki. Machhar ke kaatne se malaria, dengue aur chikungunya failte hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ruka paani = machhar ka ghar. Har hafte paani khaali karo."
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Real Numbers",
+  "level": "senior"
+ },
+ "chapterNo": 91,
+ "chapterTitle": "Revision Sheet aur Exam Tips",
+ "slug": "ch91-revision-sheet",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+  },
+  {
+   "type": "h2",
+   "text": "Chapter-wise mudde"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.1",
+   "items": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Real Numbers: Solved example",
+    "Polynomials: Solved example",
+    "Pair of Linear Equations in Two Variables: Solved example",
+    "Quadratic Equations: Solved example",
+    "Arithmetic Progressions: Solved example",
+    "Triangles: poora paath",
+    "Coordinate Geometry: Solved example",
+    "Introduction to Trigonometry: poora paath",
+    "Some Applications of Trigonometry: Solved example",
+    "Circles: poora paath",
+    "Areas Related to Circles: Solved example",
+    "Surface Areas and Volumes: Solved example",
+    "Statistics: Solved example",
+    "Probability: poora paath"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Zaroori shabd / terms"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.2",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: Real Numbers: Solved example."
+   ],
+   "answers": [
+    "Real Numbers: Solved example"
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "BPT",
+    "Euclid lemma",
+    "HCF",
+    "LCM",
+    "Pythagoras",
+    "aayatan",
+    "anukool parinaam",
+    "aparimey",
+    "avasan kon",
+    "bahulyak varg",
+    "bahupad",
+    "belan",
+    "chhap",
+    "cos",
+    "doori sutra",
+    "dviaat samikaran",
+    "ghaat",
+    "goom",
+    "gunankhand",
+    "jya",
+    "kone",
+    "kshetrafal",
+    "line of sight",
+    "mean",
+    "median",
+    "mode",
+    "mul",
+    "nirdeshank",
+    "nth pad",
+    "pado ka jod",
+    "parabola",
+    "parimey",
+    "pratisthapan",
+    "purak ghatna",
+    "raikhiya samikaran",
+    "saarv antar",
+    "samanantar shreni",
+    "samantar rekhayein",
+    "samanupat",
+    "samnbhavna",
+    "samroop",
+    "sarv-samika",
+    "shanku",
+    "shreedharacharya",
+    "shunyak",
+    "sin",
+    "sparsh bindu",
+    "sparsh rekha",
+    "taash",
+    "tan",
+    "trijya",
+    "ttriya-khand",
+    "unchaai kon",
+    "vakr kshetrafal",
+    "varg-chinh",
+    "vibhajan sutra",
+    "vilopan",
+    "vivikhtak",
+    "vritt",
+    "vritt-khand"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Pehle woh chapters karo jinke marks zyada hain (board ki unit-wise weightage book ke aage likhi hai).",
+    "Har chapter ke \"Board ki drishti se\" box ko ek baar zaroor padho - usme wahi galtiyan likhi hain jo marks katati hain.",
+    "Numerical me formula, substitution, unit - teeno likho.",
+    "Answer ki bhasha saaf rakho; heading aur points me likhne se examiner ko marks dene me aasani hoti hai."
+   ]
+  }
+ ]
+}

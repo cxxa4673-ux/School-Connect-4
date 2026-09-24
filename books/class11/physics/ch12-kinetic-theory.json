@@ -1,0 +1,430 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 12,
+  "chapterTitle": "Kinetic Theory",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Kinetic Theory",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kinetic Theory - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Gais ke anu (molecules) nirantar gatishil hote hain - yahi dabav aur taap banate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Kinetic Theory - concept + numerical, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kinetic theory\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kinetic Theory - concept + numerical, board pattern me.",
+    "Gais ke anu (molecules) nirantar gatishil hote hain - yahi dabav aur taap banate hain.",
+    "\"kinetic theory\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K)."
+  },
+  {
+   "type": "p",
+   "text": "Boyle ka niyam: T sthir par P V = sthir. Charles: P sthir par V ~ T."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K).",
+    "Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gais ke anu ki ausat gati urja = (3/2) k T - taap hi yeh tay karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Varg-mool (rms) chaal: v_rms = sqrt(3 R T / M); ausat chaal thodi kam hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Gais ke anu ki ausat gati urja = (3/2) k T - taap hi yeh tay karti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kinetic theory\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Gais ke anu ki ausat gati urja = (3/2) k T - taap hi yeh tay karti hai.",
+    "Varg-mool (rms) chaal: v_rms = sqrt(3 R T / M); ausat chaal thodi kam hoti hai.",
+    "\"kinetic theory\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dalton ka aanshik (partial) dabav niyam: P = P1 + P2 + ..."
+  },
+  {
+   "type": "p",
+   "text": "Mean free path - anu ek takraav se doosre tak kitna chalta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishesh (specific) ooshma gais ke liye: Cp - Cv = R (Mayer ka sambandh)."
+  },
+  {
+   "type": "p",
+   "text": "Cp/Cv = gamma; ek-parmanu (monatomic) gais ke liye gamma = 1.67, dviparmanu ke liye 1.4."
+  },
+  {
+   "type": "p",
+   "text": "Svabhavik (real) gais ka vya??pan (deviation) uchch dabav aur nich taap par zyada."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gais",
+    "gamma"
+   ],
+   "rows": [
+    [
+     "Ek-parmanu (He)",
+     "1.67"
+    ],
+    [
+     "Dviparmanu (O2)",
+     "1.4"
+    ],
+    [
+     "Bahuparmanu (CO2)",
+     "1.3"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aadarsh gais samikaran likho.",
+    "rms chaal ka sutra?",
+    "Cp - Cv = ?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Balloon heat",
+   "text": "Ek gubbaara fridge me aur ek sooraj me rakho - 10 min baad aayatan tulna karo. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kinetic theory"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: PV = nRT aur v_rms - dono numerical me pakke karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: kinetic theory.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "R ka maan?",
+       "options": [
+        "8.314",
+        "9.8",
+        "3.14"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "PV = nRT kaunsa niyam?",
+       "options": [
+        "aadarsh gais",
+        "Boyle",
+        "Charles"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Monatomic gamma?",
+       "options": [
+        "1.67",
+        "1.4",
+        "1.3"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Gati urja = ?",
+       "options": [
+        "3/2 kT",
+        "kT",
+        "2kT"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Charles niyam me?",
+       "options": [
+        "V ~ T",
+        "P ~ V",
+        "T ~ P"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Kinetic Theory - concept + numerical, board pattern me\nKathan II: Gais ke anu (molecules) nirantar gatishil hote hain - yahi dabav aur taap banate hain",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Boyle ka niyam likho.",
+       "a": "T sthir par P V = sthir.",
+       "marks": 2
+      },
+      {
+       "q": "Mean free path kya hai?",
+       "a": "Do takraav ke beech ausat doori.",
+       "marks": 2
+      },
+      {
+       "q": "Real gas ideal se kyun hatta hai?",
+       "a": "Anu ka aayatan aur aakarshan bal.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Ek-parmanu (He)\" aur \"Dviparmanu (O2)\" me do farak likho.",
+       "a": "Ek-parmanu (He) - 1.67; Dviparmanu (O2) - 1.4",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K)",
+       "a": "Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kinetic Theory - concept + numerical, board pattern me",
+       "a": "Kinetic Theory - concept + numerical, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Gais ke anu (molecules) nirantar gatishil hote hain - yahi dabav aur...",
+       "a": "Gais ke anu (molecules) nirantar gatishil hote hain - yahi dabav aur taap banate hain",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Kinetic Theory - concept + numerical, board pattern me Gais ke anu (molecules) nirantar gatishil hote hain - yahi dabav aur taap banate hain. Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar kinetic theory ke baare me likha hai - do line me batao.",
+         "a": "Kinetic Theory - concept + numerical, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Gais ke anu (molecules) nirantar gatishil hote hain - yahi dabav aur taap banate hain",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "0.5 mol gais 300 K par 2 litre me hai - dabav nikaalo (R = 8.314).",
+       "a": "P = nRT/V = 0.5 x 8.314 x 300 / 0.002 = 623,550 Pa lagbhag 6.2 x 10^5 Pa.",
+       "marks": 5
+      },
+      {
+       "q": "Taap badhne par anu ki chaal kaise badalti hai - samjhao.",
+       "a": "v_rms ~ sqrt(T).",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "R ka maan?",
+    "options": [
+     "8.314",
+     "9.8",
+     "3.14"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "PV = nRT kaunsa niyam?",
+    "options": [
+     "aadarsh gais",
+     "Boyle",
+     "Charles"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Monatomic gamma?",
+    "options": [
+     "1.67",
+     "1.4",
+     "1.3"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Gati urja = ?",
+    "options": [
+     "3/2 kT",
+     "kT",
+     "2kT"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Charles niyam me?",
+    "options": [
+     "V ~ T",
+     "P ~ V",
+     "T ~ P"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Boyle ka niyam likho.",
+    "a": "T sthir par P V = sthir."
+   },
+   {
+    "q": "Mean free path kya hai?",
+    "a": "Do takraav ke beech ausat doori."
+   },
+   {
+    "q": "Real gas ideal se kyun hatta hai?",
+    "a": "Anu ka aayatan aur aakarshan bal."
+   }
+  ],
+  "long": [
+   {
+    "q": "0.5 mol gais 300 K par 2 litre me hai - dabav nikaalo (R = 8.314).",
+    "a": "P = nRT/V = 0.5 x 8.314 x 300 / 0.002 = 623,550 Pa lagbhag 6.2 x 10^5 Pa."
+   },
+   {
+    "q": "Taap badhne par anu ki chaal kaise badalti hai - samjhao.",
+    "a": "v_rms ~ sqrt(T)."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Tin (3) gais ke naam likho jo hamare jeevan me kaam aate hain.",
+    "a": "Oxygen, nitrogen, CO2."
+   }
+  ]
+ }
+}

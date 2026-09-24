@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "Numbers Tell Us Things (Number Play)",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Numbers Tell Us Things (Number Play)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aankde bolte hain - data ko padho, grap banao!"
+  },
+  {
+   "type": "p",
+   "text": "Data jama karne ke baad usse sawaalon ke jawaab milte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Aankde bolte hain - data ko padho, grap banao! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"data\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aankde bolte hain - data ko padho, grap banao!",
+    "Data jama karne ke baad usse sawaalon ke jawaab milte hain.",
+    "\"data\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pictograph me chitra se sankhya dikhate hain; bar graph me patti ki unchai se."
+  },
+  {
+   "type": "p",
+   "text": "Mean (ausat) = saare aankdon ka jod / aankdon ki sankhya. Median = beech wala aankda. Mode = sabse zyada baar aane wala."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "Pictograph me chitra se sankhya dikhate hain; bar graph me patti ki unchai se. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Pictograph me chitra se sankhya dikhate hain; bar graph me patti ki unchai se.",
+    "Mean (ausat) = saare aankdon ka jod / aankdon ki sankhya."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jeev-vividhta, vaayu tatha mausam ka data har jagah istemaal hota hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aankde",
+    "Mean",
+    "Median"
+   ],
+   "rows": [
+    [
+     "2, 4, 6, 8, 10",
+     "6",
+     "6"
+    ],
+    [
+     "3, 5, 7, 9",
+     "6",
+     "6"
+    ],
+    [
+     "10, 20, 30",
+     "20",
+     "20"
+    ]
+   ],
+   "widths": [
+    200,
+    140,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "Jeev-vividhta, vaayu tatha mausam ka data har jagah istemaal hota hai. - ise apne shabdon me samjhao.",
+    "\"10, 20, 30\" kya hota hai?",
+    "\"median\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Jeev-vividhta, vaayu tatha mausam ka data har jagah istemaal hota hai.",
+    "20",
+    "\"median\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mean kaise nikaalte hain?",
+    "Median aur mode me kya farak hai?",
+    "Bar graph me kya dikhate hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class survey",
+   "text": "Class me 20 bachchon ke joote ka size poochho. Mean, median aur mode nikaalo aur bar graph banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "data",
+    "mean",
+    "median",
+    "mode"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "4, 6, 8, 10 ka mean?",
+       "options": [
+        "7",
+        "6",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2, 3, 3, 5, 7 ka mode?",
+       "options": [
+        "3",
+        "5",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Median nikaalne ke liye kya karte hain?",
+       "options": [
+        "aankdon ko kram me lagate hain",
+        "jodte hain",
+        "ginate hain"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Mean nikaalne ka formula likho.",
+       "a": "Saare aankdon ka jod / aankdon ki sankhya."
+      },
+      {
+       "q": "5, 7, 9, 11, 13 ka median?",
+       "a": "9."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek hafte ka apna paani peene ka data likho aur mean nikaalo.",
+       "a": "Apne shabdon me likho: Data jama karne ke baad usse sawaalon ke jawaab milte hain. Pictograph me chitra se sankhya dikhate hain; bar graph me patti ki unchai se."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Data jhooth nahi bolta - par use sahi tarike se padho."
+  }
+ ]
+}

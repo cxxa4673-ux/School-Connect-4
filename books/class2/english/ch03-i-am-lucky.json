@@ -1,0 +1,220 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "I am Lucky!",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "I am Lucky!",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Main lucky hoon kyunki mere paas do aankhein, do kaan, do haath hain - aur ek pyaara parivaar!"
+  },
+  {
+   "type": "p",
+   "text": "I am lucky, I can see"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Main lucky hoon kyunki mere paas do aankhein, do kaan, do haath hain - aur ek pyaara... - ise apne shabdon me samjhao.",
+    "\"lucky\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Main lucky hoon kyunki mere paas do aankhein, do kaan, do haath hain - aur ek pyaara parivaar!",
+    "\"lucky\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "the sun, the moon, the tall green tree."
+  },
+  {
+   "type": "p",
+   "text": "I am lucky, I can hear"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "the sun, the moon, the tall green tree. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "the sun, the moon, the tall green tree."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "my mother’s voice so soft and clear."
+  },
+  {
+   "type": "p",
+   "text": "I am lucky, I can run"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "my mother’s voice so soft and clear. - ise apne shabdon me samjhao.",
+    "\"hear\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "my mother’s voice so soft and clear.",
+    "\"hear\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "and play with friends in the sun."
+  },
+  {
+   "type": "p",
+   "text": "Thank you, God, for all I have -"
+  },
+  {
+   "type": "p",
+   "text": "my home, my food, my loving family."
+  },
+  {
+   "type": "h2",
+   "text": "Body parts we use"
+  },
+  {
+   "type": "table",
+   "head": [
+    "I use my...",
+    "to..."
+   ],
+   "rows": [
+    [
+     "eyes",
+     "see"
+    ],
+    [
+     "ears",
+     "hear"
+    ],
+    [
+     "nose",
+     "smell"
+    ],
+    [
+     "hands",
+     "hold and clap"
+    ],
+    [
+     "legs",
+     "run and jump"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aankhon se hum kya karte hain?",
+    "Kaano se kya karte hain?",
+    "Tum kis cheez ke liye thankful ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Thank you note",
+   "text": "Kagaz par likho: \"I am lucky because ___.\" Teen cheezein likho aur drawing banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lucky",
+    "see",
+    "hear",
+    "family",
+    "thankful"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "We see with our ___",
+       "options": [
+        "ears",
+        "eyes",
+        "nose"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "We hear with our ___",
+       "options": [
+        "ears",
+        "eyes",
+        "hands"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The poem thanks for the ___",
+       "options": [
+        "family",
+        "car",
+        "mobile"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What can the child hear?",
+       "a": "His mother’s voice."
+      },
+      {
+       "q": "Write one line about your family.",
+       "a": "My family loves me (accept similar)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write three things you are lucky to have.",
+       "a": "Food, home, family (accept any three)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jo humare paas hai uske liye shukriya kehna - yahi khushi hai."
+  }
+ ]
+}

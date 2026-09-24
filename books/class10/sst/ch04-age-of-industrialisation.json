@@ -1,0 +1,408 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 4,
+  "chapterTitle": "The Age of Industrialisation",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The Age of Industrialisation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part A - History"
+  },
+  {
+   "type": "p",
+   "text": "Industrialisation se karkhane bane aur utpadan tez badha - pehle Britain me (18ve sadi ke ant me)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.1",
+   "items": [
+    "Part A - History Industrialisation se karkhane bane aur utpadan tez badha - pehle Britain... - ise apne shabdon me samjhao.",
+    "\"industrialisation\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Part A - History Industrialisation se karkhane bane aur utpadan tez badha - pehle Britain me (18ve sadi ke ant me).",
+    "\"industrialisation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 1850 tak kapda udyog (textile) ka bada kendra tha - Surat, Dhaka, Masulipatnam."
+  },
+  {
+   "type": "p",
+   "text": "Angrezi kanoon ne Bharatiya kapda mahanga kiya aur British kapde ko sasta - gharelu udyog tabah hoe."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.2",
+   "items": [
+    "Bharat me 1850 tak kapda udyog (textile) ka bada kendra tha - Surat, Dhaka, Masulipatnam. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bharat me 1850 tak kapda udyog (textile) ka bada kendra tha - Surat, Dhaka, Masulipatnam.",
+    "Angrezi kanoon ne Bharatiya kapda mahanga kiya aur British kapde ko sasta - gharelu udyog tabah hoe."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me pehli cotton mill 1854 me Mumbai me lagi; 1860 ke baad Tata, Birla jaise udyog aaye."
+  },
+  {
+   "type": "p",
+   "text": "19ve sadi me Britain me kaam ki sthiti kharab thi - chhote bachche karkhane me kaam karte; kanoon se sudhar aaya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.3",
+   "items": [
+    "Bharat me pehli cotton mill 1854 me Mumbai me lagi; 1860 ke baad Tata, Birla jaise udyog... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gomastha\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bharat me pehli cotton mill 1854 me Mumbai me lagi; 1860 ke baad Tata, Birla jaise udyog aaye.",
+    "19ve sadi me Britain me kaam ki sthiti kharab thi - chhote bachche karkhane me kaam karte; kanoon se sudhar aaya.",
+    "\"gomastha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me gomastha (agents), weavers aur shramik - teenon angrezi vyapari ke jaal me phanse."
+  },
+  {
+   "type": "p",
+   "text": "Swadeshi andolan (1905) ne Bharatiya udyog ko phir se madad di."
+  },
+  {
+   "type": "p",
+   "text": "Ye daur batata hai: tech aati hai, par kaam ki sthiti aur nagrik ke adhikar bhi dekho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Varsh",
+    "Ghatna",
+    "Asar"
+   ],
+   "rows": [
+    [
+     "1854",
+     "pehli cotton mill",
+     "Bharat me udyog"
+    ],
+    [
+     "1860s",
+     "Tata/Birla",
+     "naye udyog"
+    ],
+    [
+     "1905",
+     "Swadeshi",
+     "desi udyog ko madad"
+    ]
+   ],
+   "widths": [
+    120,
+    180,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Industrialisation ke 2 fayde likho.",
+    "Bharatiya kapda udyog kaise tabah hua?",
+    "Swadeshi andolan ka asar kya tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Product check",
+   "text": "Apne ghar ke 10 samaan dekho - kitne \"Made in India\" hain? Table banao aur 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "industrialisation",
+    "textile",
+    "gomastha",
+    "Swadeshi",
+    "mill"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: \"pehli mill\", \"1905 Swadeshi\" aur \"gomastha\" - teen point pakke."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: industrialisation, textile, gomastha, Swadeshi, mill.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Pehli cotton mill kab lagi?",
+       "options": [
+        "1854",
+        "1905",
+        "1860"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Gomastha kaun tha?",
+       "options": [
+        "angrezi agent",
+        "kisan",
+        "mazdoor"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Swadeshi andolan kis saal?",
+       "options": [
+        "1905",
+        "1854",
+        "1919"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Britain me industrialisation kab?",
+       "options": [
+        "18ve sadi ant",
+        "1905",
+        "1500"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Industrialisation se karkhane bane aur utpadan tez badha - pehle Britain me (18ve sadi ke...\nKathan II: Bharat me 1850 tak kapda udyog (textile) ka bada kendra tha - Surat, Dhaka, Masulipatnam",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Angrezi kanoon ne Bharatiya kapda mahanga kiya aur British kapde ko sasta - gharelu udyog...\nKathan II: 1860s - Swadeshi",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (1860s Tata/Birla hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Karkhane kis liye kaam aate hain?",
+       "a": "Zyada utpadan aur kam samay me kaam.",
+       "marks": 2
+      },
+      {
+       "q": "Bharat me udyog ke do kendra likho.",
+       "a": "Mumbai, Ahmedabad.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"1854\" aur \"1860s\" me do farak likho.",
+       "a": "1854 - pehli cotton mill; 1860s - Tata/Birla",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Industrialisation se karkhane bane aur utpadan tez badha - pehle...",
+       "a": "Industrialisation se karkhane bane aur utpadan tez badha - pehle Britain me (18ve sadi ke ant me)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Bharat me 1850 tak kapda udyog (textile) ka bada kendra tha - Surat,...",
+       "a": "Bharat me 1850 tak kapda udyog (textile) ka bada kendra tha - Surat, Dhaka, Masulipatnam",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Angrezi kanoon ne Bharatiya kapda mahanga kiya aur British kapde ko...",
+       "a": "Angrezi kanoon ne Bharatiya kapda mahanga kiya aur British kapde ko sasta - gharelu udyog tabah hoe",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Bharatiya kapda udyog ke patan ke 4 kaaran likho.",
+       "a": "Mahanga taar (tax), mugabal, machine, kanoon.",
+       "marks": 5
+      },
+      {
+       "q": "Industrialisation ke samajik asar 5 line me likho.",
+       "a": "Sheher badna, mazdoor varg, kaam ki sthiti, shiksha, andolan.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Part A - History Industrialisation se karkhane bane aur utpadan tez badha - pehle Britain me (18ve sadi ke ant me). Bharat me 1850 tak kapda udyog (textile) ka bada kendra tha - Surat, Dhaka, Masulipatnam. Angrezi kanoon ne Bharatiya kapda...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar industrialisation ke baare me likha hai - do line me batao.",
+         "a": "Industrialisation se karkhane bane aur utpadan tez badha - pehle Britain me (18ve sadi ke ant me)",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Bharat me 1850 tak kapda udyog (textile) ka bada kendra tha - Surat, Dhaka, Masulipatnam",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Angrezi kanoon ne Bharatiya kapda mahanga kiya aur British kapde ko sasta - gharelu udyog tabah hoe",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Pehli cotton mill kab lagi?",
+    "options": [
+     "1854",
+     "1905",
+     "1860"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Gomastha kaun tha?",
+    "options": [
+     "angrezi agent",
+     "kisan",
+     "mazdoor"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Swadeshi andolan kis saal?",
+    "options": [
+     "1905",
+     "1854",
+     "1919"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Britain me industrialisation kab?",
+    "options": [
+     "18ve sadi ant",
+     "1905",
+     "1500"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Karkhane kis liye kaam aate hain?",
+    "a": "Zyada utpadan aur kam samay me kaam."
+   },
+   {
+    "q": "Bharat me udyog ke do kendra likho.",
+    "a": "Mumbai, Ahmedabad."
+   }
+  ],
+  "long": [
+   {
+    "q": "Bharatiya kapda udyog ke patan ke 4 kaaran likho.",
+    "a": "Mahanga taar (tax), mugabal, machine, kanoon."
+   },
+   {
+    "q": "Industrialisation ke samajik asar 5 line me likho.",
+    "a": "Sheher badna, mazdoor varg, kaam ki sthiti, shiksha, andolan."
+   }
+  ],
+  "hots": []
+ }
+}

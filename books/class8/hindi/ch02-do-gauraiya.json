@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Do Gauraiya (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Do Gauraiya (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Do Gauraiya (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Do gauraiya (sparrows) ki kahani - dosti aur swatantrata."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Do Gauraiya (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gauraiya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Do Gauraiya (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
+    "Do gauraiya (sparrows) ki kahani - dosti aur swatantrata.",
+    "\"gauraiya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pinjre ki suvidha aur khule aakash ki azaadi."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron ke bhi bhaav hote hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Pinjre ki suvidha aur khule aakash ki azaadi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Pinjre ki suvidha aur khule aakash ki azaadi.",
+    "Jaanvaron ke bhi bhaav hote hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bandi (captivity) me dukh."
+  },
+  {
+   "type": "p",
+   "text": "Manushya ka jaanvaron ke prati vyavhaar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Manushya ka jaanvaron ke prati vyavhaar. - ise apne shabdon me samjhao.",
+    "\"azaadi\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Manushya ka jaanvaron ke prati vyavhaar.",
+    "\"azaadi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: azaadi, daya aur samajh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Gauraiya",
+     "sparrow"
+    ],
+    [
+     "Bandi",
+     "captivity"
+    ],
+    [
+     "Azaadi",
+     "freedom"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Do gauraiya kaisi thi?",
+    "Pinjre me kya hua?",
+    "Kahani ki seekh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bird home",
+   "text": "Ek pakshi ke ghoensle ka chitr banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gauraiya",
+    "pinjra",
+    "azaadi",
+    "dosti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Do gauraiya (sparrows) ki kahani - dosti aur swatantrata",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Pinjre ki suvidha aur khule aakash ki azaadi",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Do gauraiya (sparrows) ki kahani - dosti aur swatantrata. Pinjre ki suvidha aur khule aakash ki azaadi."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Do gauraiya (sparrows) ki kahani - dosti aur swatantrata. Pinjre ki suvidha aur khule aakash ki azaadi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Do gauraiya (sparrows) ki kahani - dosti aur swatantrata. Pinjre ki suvidha aur khule aakash ki azaadi."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: pakshiyon ke bhav (emotions) likho."
+  }
+ ]
+}

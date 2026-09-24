@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "A Trip to Bhopal",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "A Trip to Bhopal",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "School trip! Bus, ticket, khana, samay - poora hisaab!"
+  },
+  {
+   "type": "p",
+   "text": "Ek school ke bachche Bhopal ghaye. Bus me 52 bachche aur 4 teacher the."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Bus, ticket, khana, samay - poora hisaab! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"yatra (trip)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bus, ticket, khana, samay - poora hisaab!",
+    "Ek school ke bachche Bhopal ghaye.",
+    "\"yatra (trip)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ticket ka hisaab, khane ka hisaab, aur samay ka hisaab - sab sochna padta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhopal me unhe Sanchi, Bhojpur, Van Vihar aur taiyari (boat) dekhne gaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Ticket ka hisaab, khane ka hisaab, aur samay ka hisaab - sab sochna padta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ticket ka hisaab, khane ka hisaab, aur samay ka hisaab - sab sochna padta hai.",
+    "Bhopal me unhe Sanchi, Bhojpur, Van Vihar aur taiyari (boat) dekhne gaye."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kya",
+    "Kitna"
+   ],
+   "rows": [
+    [
+     "Ek ticket",
+     "20 rupaye"
+    ],
+    [
+     "52 bachche + 4 teacher",
+     "56 log"
+    ],
+    [
+     "Ek boat me baithte hain",
+     "8 log"
+    ],
+    [
+     "Kitni boat chahiye",
+     "7 boat"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "56 logon ke liye kitni boat chahiye?",
+    "Sab ticket ka kharcha kitna hua?",
+    "Bhopal me kya-kya dekhne layak hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "\"Ek boat me baithte hain\" kya hota hai?",
+    "\"kharcha (expense)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "8 log",
+    "\"kharcha (expense)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trip plan",
+   "text": "Apni class ke liye ek trip plan banao - kitne bachche, ticket ka daam, khane ka kharcha, kul kitna."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "yatra (trip)",
+    "ticket",
+    "kharcha (expense)",
+    "hisaab (calculation)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "8 log ek boat me. 24 logon ke liye kitni boat?",
+       "options": [
+        "3",
+        "4",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek ticket 20 rupaye. 10 ticket ka kitna?",
+       "options": [
+        "200",
+        "20",
+        "2000"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "52 + 4 = ?",
+       "options": [
+        "56",
+        "54",
+        "58"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "56 logon ke liye 7 boat kyun?",
+       "a": "Kyunki 8 x 7 = 56."
+      },
+      {
+       "q": "4 boat me kitne log baith sakte hain?",
+       "a": "32 log."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Class trip me 100 bachche aur 5 teacher hain. Har bus me 35 log aate hain. Kitni bus chahiye?",
+       "a": "105 / 35 = 3 bus."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Yatra me hisaab lagana zaroori hai - warna kharcha badh jaata hai."
+  }
+ ]
+}

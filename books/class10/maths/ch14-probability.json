@@ -1,0 +1,445 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 14,
+  "chapterTitle": "Probability",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Probability",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sambhavna - \"kitne chances?\" ka ganit."
+  },
+  {
+   "type": "p",
+   "text": "Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar prayog kiya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Sambhavna - \"kitne chances?\" ka ganit. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"samnbhavna\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sambhavna - \"kitne chances?\" ka ganit.",
+    "Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar prayog kiya.",
+    "\"samnbhavna\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Saidhantik (theoretical) samnbhavna = anukool parinaam / kul parinaam."
+  },
+  {
+   "type": "p",
+   "text": "0 <= P(E) <= 1; P(E) + P(not E) = 1 - isse ulta sawaal aasan ho jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "Saidhantik (theoretical) samnbhavna = anukool parinaam / kul parinaam. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Saidhantik (theoretical) samnbhavna = anukool parinaam / kul parinaam.",
+    "0 <= P(E) <= 1; P(E) + P(not E) = 1 - isse ulta sawaal aasan ho jaata hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sikka (coin): P(head) = 1/2; paasa (die): har number ka 1/6; taash (cards): 52 patte, 4 rang."
+  },
+  {
+   "type": "p",
+   "text": "Taash ke patte: 26 laal (heart, diamond), 26 kaale (spade, club); 12 mukhya patte (face cards), 4 ikka."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Sikka (coin): P(head) = 1/2; paasa (die): har number ka 1/6; taash (cards): 52 patte, 4... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"purak ghatna\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sikka (coin): P(head) = 1/2; paasa (die): har number ka 1/6; taash (cards): 52 patte, 4 rang.",
+    "Taash ke patte: 26 laal (heart, diamond), 26 kaale (spade, club); 12 mukhya patte (face cards), 4 ikka.",
+    "\"purak ghatna\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghatnaayein: nishchit (P = 1), asambhav (P = 0), aur purak (complementary) ghatnaayein."
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: \"kam se kam ek\", \"dono\" aur \"ya\" wale sawaal - inme gutne (counting) soch-samajh kar karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prayog",
+    "Kul parinaam"
+   ],
+   "rows": [
+    [
+     "Ek sikka",
+     "2"
+    ],
+    [
+     "Do sikke",
+     "4"
+    ],
+    [
+     "Ek paasa",
+     "6"
+    ],
+    [
+     "Do paase",
+     "36"
+    ],
+    [
+     "Taash ke patte",
+     "52"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Samnbhavna ki range likho.",
+    "P(E) + P(not E) = ?",
+    "Ek paase par 7 aane ki samnbhavna?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dice experiment",
+   "text": "Ek paasa 30 baar uchhaalo aur 1-6 ki baar likho. Experimental samnbhavna nikaalo aur 1/6 se tulo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "samnbhavna",
+    "anukool parinaam",
+    "purak ghatna",
+    "taash"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: \"kam se kam ek\" ke sawaal me 1 - P(none) use karo - time bachta hai."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: samnbhavna, anukool parinaam, purak ghatna, taash.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Ek sikka - P(head)?",
+       "options": [
+        "1/2",
+        "1",
+        "0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ek paasa par 7 ki samnbhavna?",
+       "options": [
+        "0",
+        "1/6",
+        "1"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Taash me laal patte?",
+       "options": [
+        "26",
+        "13",
+        "52"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "P(E) + P(not E) = ?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Do sikke - dono head ki samnbhavna?",
+       "options": [
+        "1/4",
+        "1/2",
+        "1/3"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Sambhavna - \"kitne chances?\" ka ganit\nKathan II: Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar prayog kiya",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Do paase uchhaalne par kul parinaam?",
+       "a": "36.",
+       "marks": 2
+      },
+      {
+       "q": "Ek paase par asam sankhya aane ki samnbhavna?",
+       "a": "3/6 = 1/2.",
+       "marks": 2
+      },
+      {
+       "q": "Kya samnbhavna 1.5 ho sakti hai?",
+       "a": "Nahi - 0 se 1 ke beech hi.",
+       "marks": 2
+      },
+      {
+       "q": "Taash me ikka (ace) ki samnbhavna?",
+       "a": "4/52 = 1/13.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 8,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Ek sikka\" aur \"Do sikke\" me do farak likho.",
+       "a": "Ek sikka - 2; Do sikke - 4",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Sambhavna - \"kitne chances?\" ka ganit",
+       "a": "Sambhavna - \"kitne chances?\" ka ganit",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar...",
+       "a": "Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar prayog kiya",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Saidhantik (theoretical) samnbhavna = anukool parinaam / kul parinaam",
+       "a": "Saidhantik (theoretical) samnbhavna = anukool parinaam / kul parinaam",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek thaili me 3 laal, 5 neeli aur 2 hari gend hain. Ek gend nikala jaata hai - laal, neeli, hari ki samnbhavna nikaalo.",
+       "a": "Kul 10; P(laal) = 3/10, P(neeli) = 5/10 = 1/2, P(hari) = 2/10 = 1/5.",
+       "marks": 5
+      },
+      {
+       "q": "Do sikke ek saath uchhaale jaate hain - kam se kam ek head ki samnbhavna?",
+       "a": "P = 3/4 (HH, HT, TH).",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Sambhavna - \"kitne chances?\" ka ganit Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar prayog kiya. Saidhantik (theoretical) samnbhavna = anukool parinaam / kul parinaam",
+       "sub": [
+        {
+         "q": "Passage ke anusaar samnbhavna ke baare me likha hai - do line me batao.",
+         "a": "Sambhavna - \"kitne chances?\" ka ganit",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar prayog kiya",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Saidhantik (theoretical) samnbhavna = anukool parinaam / kul parinaam",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 40,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Ek sikka - P(head)?",
+    "options": [
+     "1/2",
+     "1",
+     "0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ek paasa par 7 ki samnbhavna?",
+    "options": [
+     "0",
+     "1/6",
+     "1"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Taash me laal patte?",
+    "options": [
+     "26",
+     "13",
+     "52"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "P(E) + P(not E) = ?",
+    "options": [
+     "1",
+     "0",
+     "2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Do sikke - dono head ki samnbhavna?",
+    "options": [
+     "1/4",
+     "1/2",
+     "1/3"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Do paase uchhaalne par kul parinaam?",
+    "a": "36."
+   },
+   {
+    "q": "Ek paase par asam sankhya aane ki samnbhavna?",
+    "a": "3/6 = 1/2."
+   },
+   {
+    "q": "Kya samnbhavna 1.5 ho sakti hai?",
+    "a": "Nahi - 0 se 1 ke beech hi."
+   },
+   {
+    "q": "Taash me ikka (ace) ki samnbhavna?",
+    "a": "4/52 = 1/13."
+   }
+  ],
+  "long": [
+   {
+    "q": "Ek thaili me 3 laal, 5 neeli aur 2 hari gend hain. Ek gend nikala jaata hai - laal, neeli, hari ki samnbhavna nikaalo.",
+    "a": "Kul 10; P(laal) = 3/10, P(neeli) = 5/10 = 1/2, P(hari) = 2/10 = 1/5."
+   },
+   {
+    "q": "Do sikke ek saath uchhaale jaate hain - kam se kam ek head ki samnbhavna?",
+    "a": "P = 3/4 (HH, HT, TH)."
+   },
+   {
+    "q": "52 patton ki gaddi se ek patta nikala jaata hai - (a) ikka, (b) laal, (c) mukhya patta ki samnbhavna likho.",
+    "a": "(a) 1/13, (b) 1/2, (c) 12/52 = 3/13."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek factory ke 1000 bulb me 30 kharab hain. Ek bulb nikalne par kharab nikalne ki samnbhavna? Achha nikalne ki?",
+    "a": "P(kharab) = 0.03; P(achha) = 0.97."
+   },
+   {
+    "q": "Kyun experimental samnbhavna theoretical se alag ho sakti hai? 4 line likho.",
+    "a": "Prayogon ki sankhya kam hone par parinaam asamaan (uneven) ho jaate hain; zyada prayog se theoretical ke paas aate hain."
+   }
+  ]
+ }
+}

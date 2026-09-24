@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 3,
+  "chapterTitle": "Kirmich ki Gend (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Kirmich ki Gend (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kirmich ki Gend (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kirmich (school) me bachchon ne gend kho di - phir nayi gend bana li."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Kirmich ki Gend (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kirmich\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kirmich ki Gend (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
+    "Kirmich (school) me bachchon ne gend kho di - phir nayi gend bana li.",
+    "\"kirmich\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani gend kachre me se nahi mili, to bachchon ne khud banayi."
+  },
+  {
+   "type": "p",
+   "text": "Khel me vyavastha (system) aur sahyog (cooperation) ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Purani gend kachre me se nahi mili, to bachchon ne khud banayi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Purani gend kachre me se nahi mili, to bachchon ne khud banayi.",
+    "Khel me vyavastha (system) aur sahyog (cooperation) ka mahatva."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nayi gend banane me sansadhan (purane kapde, taar) ka upyog."
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ne milkar kaam kiya - team spirit."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Nayi gend banane me sansadhan (purane kapde, taar) ka upyog. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gend\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Nayi gend banane me sansadhan (purane kapde, taar) ka upyog.",
+    "Bachchon ne milkar kaam kiya - team spirit.",
+    "\"gend\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nuksaan (loss) ke baad haar na maanna."
+  },
+  {
+   "type": "p",
+   "text": "Atm-nirbhar (self-reliant) hone ki seekh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Gend",
+     "ball"
+    ],
+    [
+     "Sahyog",
+     "mil kar kaam"
+    ],
+    [
+     "Sansadhan",
+     "samagri"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Gend kaise kho gayi?",
+    "Bachchon ne nayi gend kaise banayi?",
+    "Kahani se kya seekha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make a toy",
+   "text": "Ek purani cheez se khel ka saamaan banao aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kirmich",
+    "sahyog",
+    "gend",
+    "sansadhan",
+    "khel"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bachchon ne kya banaya?",
+       "options": [
+        "nayi gend",
+        "bat",
+        "kite"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gend banane me kya use hua?",
+       "options": [
+        "purane kapde",
+        "lakdi",
+        "patthar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ki seekh?",
+       "options": [
+        "mil kar kaam karo",
+        "jhagda karo",
+        "ro do"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sahyog ka matlab likho.",
+       "a": "Mil kar kaam karna."
+      },
+      {
+       "q": "Nuksaan ke baad kya karna chahiye?",
+       "a": "Himmat se kuch naya banao."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Bachchon ne gend kaise banayi - 5 line me likho.",
+       "a": "Gend ka arth: ball."
+      },
+      {
+       "q": "Atm-nirbhar hone ka ek udaharan likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Purani cheez se ek naya khel ka saamaan banao (maata-pita ki madad se).",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ke charan (steps) number lagakar likho."
+  }
+ ]
+}

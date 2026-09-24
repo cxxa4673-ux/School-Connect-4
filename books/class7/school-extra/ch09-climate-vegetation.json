@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 9,
+  "chapterTitle": "India: Climate, Natural Vegetation and Wildlife",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "India: Climate, Natural Vegetation and Wildlife",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "India: Climate, Natural Vegetation and Wildlife (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ka mausam monsoon par nirbhar hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "India: Climate, Natural Vegetation and Wildlife (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"monsoon\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "India: Climate, Natural Vegetation and Wildlife (GK) - padho, samjho, karo.",
+    "Bharat ka mausam monsoon par nirbhar hai.",
+    "\"monsoon\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Monsoon ki hawayein samudra se barish laati hain."
+  },
+  {
+   "type": "p",
+   "text": "Van ke prakar - sada-bahar,patjhad, mangrove."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Monsoon ki hawayein samudra se barish laati hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Monsoon ki hawayein samudra se barish laati hain.",
+    "Van ke prakar - sada-bahar,patjhad, mangrove."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vanya jeevan - bagh, hathi, hiran, mor."
+  },
+  {
+   "type": "p",
+   "text": "Van katne se mausam aur jeev prabhavit hote hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Vanya jeevan - bagh, hathi, hiran, mor. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"mangrove\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vanya jeevan - bagh, hathi, hiran, mor.",
+    "Van katne se mausam aur jeev prabhavit hote hain.",
+    "\"mangrove\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Van",
+    "Kshetra"
+   ],
+   "rows": [
+    [
+     "Sada-bahar",
+     "Kerala"
+    ],
+    [
+     "Patjhad",
+     "Madhya Pradesh"
+    ],
+    [
+     "Mangrove",
+     "Sundarban"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Monsoon kaise aata hai?",
+    "Mangrove van kahan hote hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Climate diary",
+   "text": "7 din ka mausam aur barish likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "monsoon",
+    "van",
+    "mangrove",
+    "vanya jeevan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "India: Climate, Natural Vegetation and Wildlife ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Bharat ka mausam monsoon par nirbhar hai",
+        "Ye baat paath me nahi aati",
+        "Iska India: Climate, Natural Vegetation and Wildlife se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "India: Climate, Natural Vegetation and Wildlife ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Monsoon ki hawayein samudra se barish laati hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "India: Climate, Natural Vegetation and Wildlife ke bare me ek line likho.",
+       "a": "Bharat ka mausam monsoon par nirbhar hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: monsoon"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "India: Climate, Natural Vegetation and Wildlife par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

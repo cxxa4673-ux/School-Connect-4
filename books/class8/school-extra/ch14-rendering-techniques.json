@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 14,
+  "chapterTitle": "Drawing and Rendering Techniques",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Drawing and Rendering Techniques",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Drawing and Rendering Techniques (Art Education) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Rendering - chitr me 3D prabhav (effect)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Drawing and Rendering Techniques (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"rendering\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Drawing and Rendering Techniques (Art Education) - padho, samjho, karo.",
+    "Rendering - chitr me 3D prabhav (effect).",
+    "\"rendering\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Light source decide karo - uske hisaab se shade."
+  },
+  {
+   "type": "p",
+   "text": "Gehra-chhaya (shadow) se vastu ubharti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "Light source decide karo - uske hisaab se shade. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Light source decide karo - uske hisaab se shade.",
+    "Gehra-chhaya (shadow) se vastu ubharti hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Blending se mulayam (smooth) roop."
+  },
+  {
+   "type": "p",
+   "text": "Ek chitr me 2-3 technique ka mel."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Blending se mulayam (smooth) roop. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"shadow\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Blending se mulayam (smooth) roop.",
+    "Ek chitr me 2-3 technique ka mel.",
+    "\"shadow\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Technique",
+    "Effect"
+   ],
+   "rows": [
+    [
+     "Hatching",
+     "rekha"
+    ],
+    [
+     "Blending",
+     "smooth"
+    ],
+    [
+     "Stippling",
+     "bindu"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rendering kya hai?",
+    "Light source kaise decide karein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Render a shape",
+   "text": "Ek gola gehra-chhaya ke saath banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rendering",
+    "light source",
+    "shadow",
+    "blending"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Drawing and Rendering Techniques ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Rendering - chitr me 3D prabhav (effect)",
+        "Ye baat paath me nahi aati",
+        "Iska Drawing and Rendering Techniques se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Drawing and Rendering Techniques ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Light source decide karo - uske hisaab se shade",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Drawing and Rendering Techniques ke bare me ek line likho.",
+       "a": "Rendering - chitr me 3D prabhav (effect)"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: rendering"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Drawing and Rendering Techniques par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

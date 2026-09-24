@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 16,
+  "chapterTitle": "Who will do this Work?",
+  "level": "primary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Who will do this Work?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ghar ka kachra kaun uthata hai, sauchalay kaun saaf karta hai - socha hai?"
+  },
+  {
+   "type": "p",
+   "text": "Bahut se log aisa kaam karte hain jise hum dekhte hi nahi - safai karmachari, kachra uthane wale, mali, dhobi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.1",
+   "items": [
+    "Ghar ka kachra kaun uthata hai, sauchalay kaun saaf karta hai - socha hai? - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"safai (cleaning)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ghar ka kachra kaun uthata hai, sauchalay kaun saaf karta hai - socha hai?",
+    "Bahut se log aisa kaam karte hain jise hum dekhte hi nahi - safai karmachari, kachra uthane wale, mali, dhobi.",
+    "\"safai (cleaning)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ye kaam samman ke saath hona chahiye, aur unko surakshit saadhan milne chahiye - dastane, mask, boots."
+  },
+  {
+   "type": "p",
+   "text": "Bhed-bhav galat hai: kisi ka kaam usko chhota ya bada nahi banata."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.2",
+   "items": [
+    "Ye kaam samman ke saath hona chahiye, aur unko surakshit saadhan milne chahiye - dastane,... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ye kaam samman ke saath hona chahiye, aur unko surakshit saadhan milne chahiye - dastane, mask, boots.",
+    "Bhed-bhav galat hai: kisi ka kaam usko chhota ya bada nahi banata."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Zaroori saadhan"
+   ],
+   "rows": [
+    [
+     "Safai",
+     "dastane, mask, boots"
+    ],
+    [
+     "Kachra uthana",
+     "gaadi, dastane"
+    ],
+    [
+     "Bagiche ka kaam",
+     "auzaar, topi"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ghar ka kachra kaun uthata hai?",
+    "Safai karmachari ko kaun se saadhan chahiye?",
+    "Kisi ka kaam dekh kar kaisa bartav karna chahiye?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.3",
+   "items": [
+    "\"Bagiche ka kaam\" kya hota hai?",
+    "\"saadhan (equipment)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "auzaar, topi",
+    "\"saadhan (equipment)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Respect work",
+   "text": "Apne school me 5 logon ka naam likho jo safai/khana/dekhbhal ka kaam karte hain. Unko \"dhanyavaad\" bolo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "safai (cleaning)",
+    "samman (respect)",
+    "saadhan (equipment)",
+    "bhed-bhav (discrimination)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Safai karmachari ko kya chahiye?",
+       "options": [
+        "surakshit saadhan",
+        "kuch nahi",
+        "sirf jhadoo"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kisi ka kaam dekh kar hamein ___ karna chahiye.",
+       "options": [
+        "samman",
+        "mazak",
+        "hansna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhed-bhav kaisa hota hai?",
+       "options": [
+        "galat",
+        "theek",
+        "zaroori"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do kaam likho jo sab ke liye zaroori hain.",
+       "a": "Safai aur kachra uthana."
+      },
+      {
+       "q": "Surakshit kaam ke liye kya zaroori hai?",
+       "a": "Dastane, mask, training, samman."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Sab kaam barabar\" par 4 line likho.",
+       "a": "Apne shabdon me likho: Bahut se log aisa kaam karte hain jise hum dekhte hi nahi - safai karmachari, kachra uthane wale, mali, dhobi. Ye kaam samman ke saath hona chahiye, aur unko surakshit saadhan milne chahiye - dastane, mask, boots."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har kaam karne wale ka samman karo."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "tagline": "Class 12 Biology - NCERT base par apni writing, diagrams aur board pattern answers",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class12/biology/ch01-sexual-reproduction-plants.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch02-human-reproduction.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch03-reproductive-health.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch04-inheritance-variation.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch05-molecular-inheritance.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch06-evolution.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch07-human-health-disease.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch08-microbes-welfare.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch09-biotech-principles.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch10-biotech-applications.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch11-organisms-populations.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch12-ecosystem.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch13-biodiversity.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch90-sample-paper.json",
+  "/home/user/School-Connect-4/books/class12/biology/ch91-revision-sheet.json"
+ ],
+ "coverArt": "books/assets/senior-science-lab.jpg",
+ "howToUse": "Diagram ko haath se banao - board me diagram ke poore marks milte hain. Har chapter ka ek page \"key words\" banao; answer key se apna uttar milao."
+}

@@ -1,0 +1,39 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "tagline": "Aas-paas ki duniya, paudhe-janwar, paani-khaana aur humare kaam - Looking Around ke adhyay, apni writing me",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class3/evs/ch01-poonams-day-out.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch02-the-plant-fairy.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch03-water-o-water.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch04-our-first-school.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch05-chhotus-house.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch06-foods-we-eat.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch07-saying-without-speaking.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch08-flying-high.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch09-its-raining.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch10-what-is-cooking.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch11-from-here-to-there.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch12-work-we-do.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch13-sharing-our-feelings.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch14-the-story-of-food.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch15-making-pots.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch16-games-we-play.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch17-here-comes-a-letter.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch18-a-house-like-this.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch19-our-friends-animals.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch20-drop-by-drop.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch21-families-can-be-different.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch22-left-right.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch23-a-beautiful-cloth.json",
+  "/home/user/School-Connect-4/books/class3/evs/ch24-web-of-life.json"
+ ],
+ "coverArt": "books/assets/class1-english-playing.jpg",
+ "howToUse": "EVS me sabse zaroori hai \"dekh kar seekhna\". Har chapter ke baad bachche ko baahar le jaao - 10 minute ka observation kaafi hai. \"Socho aur batao\" muh se karo, phir \"Abhyas\" likho. Answer key chapter ke ant me hai."
+}

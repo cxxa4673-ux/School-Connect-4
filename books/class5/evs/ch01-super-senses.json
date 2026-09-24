@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 1,
+  "chapterTitle": "Super Senses",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Super Senses",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kutton ki sunghne ki taakat, cheenti ke nishaan, machhli ki hilchal - janwaron ke jaadu!"
+  },
+  {
+   "type": "p",
+   "text": "Janwaron ke paas aise senses hote hain jo maano insaan se zyada tez hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Kutton ki sunghne ki taakat, cheenti ke nishaan, machhli ki hilchal - janwaron ke jaadu! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sense - indriyan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kutton ki sunghne ki taakat, cheenti ke nishaan, machhli ki hilchal - janwaron ke jaadu!",
+    "Janwaron ke paas aise senses hote hain jo maano insaan se zyada tez hain.",
+    "\"sense - indriyan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kutta 400 guna tez soongh sakta hai. Cheenti khushboo ke nishaan (pheromone) se raasta dhoondhti hai."
+  },
+  {
+   "type": "p",
+   "text": "Machhliyan paani ki halki hilchal bhi mehsoos kar leti hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Kutta 400 guna tez soongh sakta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Kutta 400 guna tez soongh sakta hai.",
+    "Cheenti khushboo ke nishaan (pheromone) se raasta dhoondhti hai."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Janwar",
+    "Super sense"
+   ],
+   "rows": [
+    [
+     "Kutta",
+     "tez sunghna"
+    ],
+    [
+     "Cheenti",
+     "khushboo se raasta"
+    ],
+    [
+     "Machhli",
+     "paani ki hilchal"
+    ],
+    [
+     "Chamgadar",
+     "awaaz se raasta (echolocation)"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kutta kitna tez sungh sakta hai?",
+    "Cheenti raasta kaise dhoondhti hai?",
+    "Tumhare paas kaun sa sense sabse tez hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "\"Machhli\" kya hota hai?",
+    "\"nishaan (mark)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "paani ki hilchal",
+    "\"nishaan (mark)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Smell trail",
+   "text": "Kagaz par ek rasta banao aur us par 5 khushboo wali cheezein rakho (nimbu, sabun, phool). Aankh band karke pehchaano."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sense - indriyan",
+    "sunghna (smell)",
+    "nishaan (mark)",
+    "super"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Cheenti kis se raasta dhoondhti hai?",
+       "options": [
+        "khushboo ke nishaan se",
+        "dekhkar",
+        "sun kar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chamgadar kis se raasta dhoondhta hai?",
+       "options": [
+        "awaaz se",
+        "rang se",
+        "chhune se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Machhli kaun si cheez mehsoos karti hai?",
+       "options": [
+        "paani ki hilchal",
+        "hawa",
+        "mitti"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek janwar ka naam batao jiske kaan bahut tez hain.",
+       "a": "Kutta ya cheeta."
+      },
+      {
+       "q": "Kutte kya-kya soongh kar pehchaante hain?",
+       "a": "Khaana, khatra aur apne maalik ki khushboo."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kisi ek janwar ke 3 super senses likho.",
+       "a": "Apne shabdon me likho: Janwaron ke paas aise senses hote hain jo maano insaan se zyada tez hain. Kutta 400 guna tez soongh sakta hai. Cheenti khushboo ke nishaan (pheromone) se raasta dhoondhti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Janwaron ki taakat unke senses me hoti hai - unhe samjho, daro mat."
+  }
+ ]
+}

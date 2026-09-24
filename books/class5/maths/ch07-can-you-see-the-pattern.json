@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Can You See the Pattern?",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Can You See the Pattern?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "1, 4, 9, 16 - ye kya pattern hai? Agla number kya hoga?"
+  },
+  {
+   "type": "p",
+   "text": "Pattern har jagah hai - floor ke tiles me, kapde me, numbers me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "1, 4, 9, 16 - ye kya pattern hai? - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"pattern\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "1, 4, 9, 16 - ye kya pattern hai?",
+    "Pattern har jagah hai - floor ke tiles me, kapde me, numbers me.",
+    "\"pattern\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1, 4, 9, 16, 25 - ye square numbers hain (1x1, 2x2, 3x3...)."
+  },
+  {
+   "type": "p",
+   "text": "1, 3, 6, 10 - ye triangular numbers hain (har baar ek zyada jodte jaate hain)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "1, 4, 9, 16, 25 - ye square numbers hain (1x1, 2x2, 3x3...). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "1, 4, 9, 16, 25 - ye square numbers hain (1x1, 2x2, 3x3...).",
+    "1, 3, 6, 10 - ye triangular numbers hain (har baar ek zyada jodte jaate hain)."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pattern",
+    "Agla number"
+   ],
+   "rows": [
+    [
+     "2, 4, 8, 16, ?",
+     "32"
+    ],
+    [
+     "1, 4, 9, 16, ?",
+     "25"
+    ],
+    [
+     "1, 2, 4, 7, 11, ?",
+     "16"
+    ],
+    [
+     "5, 10, 15, 20, ?",
+     "25"
+    ]
+   ],
+   "widths": [
+    220,
+    263
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "2, 4, 6, 8... ka agla number?",
+    "Square numbers kin cheezon se bante hain?",
+    "Tumhare aas-paas kahan pattern dikhta hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "\"1, 2, 4, 7, 11, ?\" kya hota hai?",
+    "\"kram (sequence)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "16",
+    "\"kram (sequence)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pattern maker",
+   "text": "Kagaz par apna pattern banao - circle, triangle, square. 3 baar dohrao aur dost se agla batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pattern",
+    "square number",
+    "kram (sequence)",
+    "dohrana (repeat)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1, 4, 9, 16, ? ka agla?",
+       "options": [
+        "25",
+        "20",
+        "24"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1, 3, 6, 10, ? ka agla?",
+       "options": [
+        "15",
+        "13",
+        "14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2, 4, 8, 16, ? ka agla?",
+       "options": [
+        "32",
+        "24",
+        "30"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "100 ka square number kya hai?",
+       "a": "10,000."
+      },
+      {
+       "q": "Ek pattern likho jisme har baar 3 jodte hain.",
+       "a": "3, 6, 9, 12, 15."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apni pasand ka ek number pattern banao (10 numbers) aur aage ke 3 number likho.",
+       "a": "Apne shabdon me likho: Pattern har jagah hai - floor ke tiles me, kapde me, numbers me. 1, 4, 9, 16, 25 - ye square numbers hain (1x1, 2x2, 3x3...)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Pattern pakadne ke liye dekho - kitna joda, ghataya ya guna ja raha hai."
+  }
+ ]
+}

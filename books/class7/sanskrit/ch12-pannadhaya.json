@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 12,
+  "chapterTitle": "Viramggana Pannadhaya (Veerangana)",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Viramggana Pannadhaya (Veerangana)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Viramggana Pannadhaya (Veerangana) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Pannadhaya - veerangana ki kahani."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Viramggana Pannadhaya (Veerangana) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"viramggana\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Viramggana Pannadhaya (Veerangana) - shabd-arth, vakya aur abhyas.",
+    "Pannadhaya - veerangana ki kahani.",
+    "\"viramggana\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Desh aur dharma ke liye balidan."
+  },
+  {
+   "type": "p",
+   "text": "Sahas aur atm-samman ka prateek."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Desh aur dharma ke liye balidan. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Desh aur dharma ke liye balidan.",
+    "Sahas aur atm-samman ka prateek."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shabd - viramggana (veerangana), balidanam (balidan)."
+  },
+  {
+   "type": "p",
+   "text": "Itihas se prerna lo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Shabd - viramggana (veerangana), balidanam (balidan). - ise apne shabdon me samjhao.",
+    "\"sahasam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Shabd - viramggana (veerangana), balidanam (balidan).",
+    "\"sahasam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: itihas, sahas aur samarpan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "viramggana",
+     "veerangana"
+    ],
+    [
+     "balidanam",
+     "balidan"
+    ],
+    [
+     "sahasam",
+     "sahas"
+    ],
+    [
+     "dharmah",
+     "dharm"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pannadhaya kaun thi?",
+    "Unka balidan kaisa tha?",
+    "Hum unse kya seekhte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hero note",
+   "text": "Ek veerangana par 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "viramggana",
+    "balidanam",
+    "sahasam",
+    "samarpanam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "viramggana ka matlab kya hai?",
+       "options": [
+        "viramggana - veerangana",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "Pannadhaya - veerangana ki kahani",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Pannadhaya - veerangana ki kahani. Desh aur dharma ke liye balidan."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Pannadhaya - veerangana ki kahani. Desh aur dharma ke liye balidan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: Pannadhaya - veerangana ki kahani. Desh aur dharma ke liye balidan."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Pannadhaya - veerangana ki kahani. Desh aur dharma ke liye balidan."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: veerangana ke bare me 5 line Hinglish me likho."
+  }
+ ]
+}

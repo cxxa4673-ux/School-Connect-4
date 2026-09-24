@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 18,
+  "chapterTitle": "He is My Brother",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "He is My Brother",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek ladka jise log alag kehte hain - par wo uske bhai jaisa hi hai!"
+  },
+  {
+   "type": "p",
+   "text": "There is a boy in our class called Imran. He walks with a stick."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.1",
+   "items": [
+    "Ek ladka jise log alag kehte hain - par wo uske bhai jaisa hi hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"brother\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek ladka jise log alag kehte hain - par wo uske bhai jaisa hi hai!",
+    "There is a boy in our class called Imran.",
+    "\"brother\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Some children said, \"He cannot run.\" Some said, \"He cannot play.\""
+  },
+  {
+   "type": "p",
+   "text": "One day our ball rolled into the road. Imran called out, \"Stop! Car!\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.2",
+   "items": [
+    "Some children said, \"He cannot run.\" Some said, \"He cannot play.\" One day our ball rolled... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Some children said, \"He cannot run.\" Some said, \"He cannot play.\" One day our ball rolled into the road."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "The car braked. Everyone was safe."
+  },
+  {
+   "type": "p",
+   "text": "That day we learnt: Imran sees and hears what we often miss."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.3",
+   "items": [
+    "That day we learnt: Imran sees and hears what we often miss. - ise apne shabdon me samjhao.",
+    "\"safe\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "That day we learnt: Imran sees and hears what we often miss.",
+    "\"safe\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Now Imran is our team captain. He plans the game and we play."
+  },
+  {
+   "type": "p",
+   "text": "\"He is my brother,\" said my friend Rahul. \"And my brother too,\" I said."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Imran kis cheez ki madad se chalta hai?",
+    "Imran ne kaun sa khatra dekha?",
+    "Aaj Imran team ka kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Help, not pity",
+   "text": "Aise dost ke liye 3 kaam likho jinme tum uska sahara ban sakte ho - bag uthana, class me jagah banana, dhyan se sunna."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "brother",
+    "stick",
+    "safe",
+    "captain",
+    "care"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Imran walks with a ___",
+       "options": [
+        "stick",
+        "bicycle",
+        "rope"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What did Imran see?",
+       "options": [
+        "a car coming",
+        "a bird",
+        "a flower"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Imran is now the team’s ___",
+       "options": [
+        "captain",
+        "coach",
+        "guest"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What wrong things did some children say?",
+       "a": "That Imran cannot run or play."
+      },
+      {
+       "q": "What did the class learn?",
+       "a": "That Imran notices things others miss."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write three ways to include every child in games.",
+       "a": "Change the rules; give everyone a role; cheer for all."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har insaan me koi khaas baat hoti hai - sabko saath lo."
+  }
+ ]
+}

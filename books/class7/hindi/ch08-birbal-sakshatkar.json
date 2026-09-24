@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 8,
+  "chapterTitle": "Birbal Maharaj se Sakshatkar (Natak)",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Birbal Maharaj se Sakshatkar (Natak)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Birbal Maharaj se Sakshatkar (Natak) - natak | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Birbal ke jeevan par aadharit sakshatkar (interview) natak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Birbal Maharaj se Sakshatkar (Natak) - natak | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"birbal\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Birbal Maharaj se Sakshatkar (Natak) - natak | bhav-arth, shabd aur abhyas.",
+    "Birbal ke jeevan par aadharit sakshatkar (interview) natak.",
+    "\"birbal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Birbal ki buddhi aur sahas."
+  },
+  {
+   "type": "p",
+   "text": "Akbar ke darbar me nau-ratna - Birbal pramukh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "Akbar ke darbar me nau-ratna - Birbal pramukh. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Akbar ke darbar me nau-ratna - Birbal pramukh."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mazedaar sawaal-jawaab aur chaturai."
+  },
+  {
+   "type": "p",
+   "text": "Natak me patra aur samvad ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "Mazedaar sawaal-jawaab aur chaturai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sakshatkar\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mazedaar sawaal-jawaab aur chaturai.",
+    "Natak me patra aur samvad ka mahatva.",
+    "\"sakshatkar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: buddhi, hasya aur itihaas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sakshatkar",
+     "interview"
+    ],
+    [
+     "Nau-ratna",
+     "nau darbari"
+    ],
+    [
+     "Chaturai",
+     "cleverness"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Birbal kaun the?",
+    "Wo kis baat me mashhoor the?",
+    "Natak ka andaaz kaisa hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Interview play",
+   "text": "Dost ka ek sakshatkar banao aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "birbal",
+    "akbar",
+    "sakshatkar",
+    "natak"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Birbal kis ke darbar me?",
+       "options": [
+        "Akbar",
+        "Shah Jahan",
+        "Babur"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Birbal ka gun?",
+       "options": [
+        "buddhi",
+        "shakti",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Natak ka matlab likho.",
+       "a": "Drama."
+      },
+      {
+       "q": "Sakshatkar me kya hota hai?",
+       "a": "Prashn-uttar ke roop me baat."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Birbal ki ek chaturai ka kissa likho (6 line).",
+       "a": "Chaturai ka arth: cleverness."
+      },
+      {
+       "q": "Natak aur kahani me farak likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek sawaal banao jiska jawaab chatur ho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: natak me patra aur stage direction likho."
+  }
+ ]
+}

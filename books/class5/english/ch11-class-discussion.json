@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "Class Discussion",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Class Discussion",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Class me discussion - sabki baat sunna bhi zaroori hai!"
+  },
+  {
+   "type": "p",
+   "text": "On Monday the teacher said, \"Today we will talk about our school garden. What should we grow?\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Class me discussion - sabki baat sunna bhi zaroori hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"discussion\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Class me discussion - sabki baat sunna bhi zaroori hai!",
+    "On Monday the teacher said, \"Today we will talk about our school garden.",
+    "\"discussion\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ravi shouted, \"Flowers!\" before anyone else could speak."
+  },
+  {
+   "type": "p",
+   "text": "Meena said, \"I want vegetables - tomato and brinjal.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "Ravi shouted, \"Flowers!\" before anyone else could speak. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ravi shouted, \"Flowers!\" before anyone else could speak.",
+    "Meena said, \"I want vegetables - tomato and brinjal.\""
+   ]
+  },
+  {
+   "type": "p",
+   "text": "The teacher smiled and said, \"Ravi, let us hear others too.\""
+  },
+  {
+   "type": "p",
+   "text": "One by one children spoke - sunshine flowers, spinach, mint, even a sunflower."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "The teacher smiled and said, \"Ravi, let us hear others too.\" One by one children spoke -... - ise apne shabdon me samjhao.",
+    "\"vote\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "The teacher smiled and said, \"Ravi, let us hear others too.\" One by one children spoke - sunshine flowers, spinach, mint, even a sunflower.",
+    "\"vote\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Then the class voted and decided to grow mint, tomato and sunflowers together."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaun",
+    "Sujhav"
+   ],
+   "rows": [
+    [
+     "Ravi",
+     "phool"
+    ],
+    [
+     "Meena",
+     "sabzi"
+    ],
+    [
+     "Ali",
+     "pudina"
+    ],
+    [
+     "Sara",
+     "surajmukhi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Discussion me pehle kya karna chahiye?",
+    "Teacher ne Ravi ko kya samjhaya?",
+    "Class ne milkar kya faisla kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Talk circle",
+   "text": "Class me ek topic lo (jaise morning assembly ke liye idea). Ek-ek karke bolo, sab suno, phir vote karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "discussion",
+    "listen - sunna",
+    "vote",
+    "decide - faisla"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "In a discussion we must first ___",
+       "options": [
+        "listen",
+        "shout",
+        "run"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The class decided to grow ___",
+       "options": [
+        "mint, tomato and sunflowers",
+        "only flowers",
+        "nothing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A decision is taken by ___",
+       "options": [
+        "voting together",
+        "one child",
+        "the wind"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What did the teacher want to talk about?",
+       "a": "What to grow in the school garden."
+      },
+      {
+       "q": "Why is listening important?",
+       "a": "It shows respect and brings better ideas."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 5 lines about a discussion you had with your friends.",
+       "a": "Apne shabdon me likho: On Monday the teacher said, \"Today we will talk about our school garden. What should we grow?\" Ravi shouted, \"Flowers!\" before anyone else could speak."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bolo bhi, suno bhi - tabhi baat aage badhti hai."
+  }
+ ]
+}

@@ -1,0 +1,413 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 11,
+  "chapterTitle": "Manufacturing Industries",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Manufacturing Industries",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "p",
+   "text": "Vinirman (manufacturing) kachcha maal ko tayyar maal me badalta hai - jaise kapas se kapda, loha se machine."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Part B - Geography Vinirman (manufacturing) kachcha maal ko tayyar maal me badalta hai -... - ise apne shabdon me samjhao.",
+    "\"vinirman\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Part B - Geography Vinirman (manufacturing) kachcha maal ko tayyar maal me badalta hai - jaise kapas se kapda, loha se machine.",
+    "\"vinirman\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vinirman krishi se behtar hai - isse rozgaar, vyapar aur vikas badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Sthaan (location) ke kaarak: kachcha maal, bijli, paani, sadaq, bazaar aur shram."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "Vinirman krishi se behtar hai - isse rozgaar, vyapar aur vikas badhta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Vinirman krishi se behtar hai - isse rozgaar, vyapar aur vikas badhta hai.",
+    "Sthaan (location) ke kaarak: kachcha maal, bijli, paani, sadaq, bazaar aur shram."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me udyog: loha-ispat (Jamshedpur, Bhilai), sutti kapda (Mumbai, Ahmedabad), patsan (Kolkata), cheeni (UP, Maharashtra), information technology (Bengaluru, Hyderabad)."
+  },
+  {
+   "type": "p",
+   "text": "Pradushan: hawa, paani, dhuaan aur dhwani - udyog se paryavaran par asar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "Bharat me udyog: loha-ispat (Jamshedpur, Bhilai), sutti kapda (Mumbai, Ahmedabad), patsan... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"MSME\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bharat me udyog: loha-ispat (Jamshedpur, Bhilai), sutti kapda (Mumbai, Ahmedabad), patsan (Kolkata), cheeni (UP, Maharashtra), information technology (Bengaluru, Hyderabad).",
+    "Pradushan: hawa, paani, dhuaan aur dhwani - udyog se paryavaran par asar.",
+    "\"MSME\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachav: scrubber, water treatment plant, aur NTPC jaisa \"green\" udyog."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me MSME aur \"Make in India\" se udyog badh rahe hain."
+  },
+  {
+   "type": "p",
+   "text": "IT aur pharma Bharat ke naye udyog - sabse tez badhne wale kshetra."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Udyog",
+    "Kahan",
+    "Kya"
+   ],
+   "rows": [
+    [
+     "Loha-ispat",
+     "Jamshedpur, Bhilai",
+     "rail, auzaar"
+    ],
+    [
+     "Sutti kapda",
+     "Mumbai, Ahmedabad",
+     "kapde"
+    ],
+    [
+     "IT",
+     "Bengaluru, Hyderabad",
+     "software"
+    ],
+    [
+     "Cheeni",
+     "UP, Maharashtra",
+     "chini"
+    ]
+   ],
+   "widths": [
+    150,
+    190,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vinirman ke 2 fayde likho.",
+    "Udyog ke sthaan ke 3 kaarak likho.",
+    "Pradushan rokne ke 2 tarike likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Factory trail",
+   "text": "Apne ghar ka koi ek tayyar saamaan lo (soap, shirt) aur uske banne ke 5 kadam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vinirman",
+    "pradushan",
+    "MSME",
+    "IT",
+    "location"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: udyog ke kendra aur pradushan ke upay yaad rakho."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: vinirman, pradushan, MSME, location.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "IT ka kendra?",
+       "options": [
+        "Bengaluru",
+        "Kanpur",
+        "Surat"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Sutti kapda kis sheher me?",
+       "options": [
+        "Mumbai",
+        "Bhilai",
+        "Kolkata"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Scrubber kya rokta hai?",
+       "options": [
+        "hawa pradushan",
+        "paani",
+        "dhwani"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "MSME ka matlab?",
+       "options": [
+        "chhote udyog",
+        "bade udyog",
+        "kheti"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Vinirman (manufacturing) kachcha maal ko tayyar maal me badalta hai - jaise kapas se...\nKathan II: Vinirman krishi se behtar hai - isse rozgaar, vyapar aur vikas badhta hai",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Sthaan (location) ke kaarak: kachcha maal, bijli, paani, sadaq, bazaar aur shram\nKathan II: Sutti kapda - Bengaluru, Hyderabad",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Sutti kapda Mumbai, Ahmedabad hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Udyog ke sthaan ke 2 kaarak likho.",
+       "a": "Kachcha maal aur bazaar.",
+       "marks": 2
+      },
+      {
+       "q": "Pradushan ke 3 prakar likho.",
+       "a": "Hawa, paani, dhwani.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Loha-ispat\" aur \"Sutti kapda\" me do farak likho.",
+       "a": "Loha-ispat - Jamshedpur, Bhilai; Sutti kapda - Mumbai, Ahmedabad",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Vinirman (manufacturing) kachcha maal ko tayyar maal me badalta hai -...",
+       "a": "Vinirman (manufacturing) kachcha maal ko tayyar maal me badalta hai - jaise kapas se kapda, loha se machine",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Vinirman krishi se behtar hai - isse rozgaar, vyapar aur vikas badhta...",
+       "a": "Vinirman krishi se behtar hai - isse rozgaar, vyapar aur vikas badhta hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Sthaan (location) ke kaarak: kachcha maal, bijli, paani, sadaq,...",
+       "a": "Sthaan (location) ke kaarak: kachcha maal, bijli, paani, sadaq, bazaar aur shram",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Udyog se hone wale pradushan aur unke samadhan likho (5 line).",
+       "a": "Scrubber, treatment plant, tree belt, waste management.",
+       "marks": 5
+      },
+      {
+       "q": "\"Make in India\" ka udyog par kya asar hai - 5 line.",
+       "a": "Bharat me udyog badhna, rozgaar, technology.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Part B - Geography Vinirman (manufacturing) kachcha maal ko tayyar maal me badalta hai - jaise kapas se kapda, loha se machine. Vinirman krishi se behtar hai - isse rozgaar, vyapar aur vikas badhta hai. Sthaan (location) ke kaarak: kachcha maal,...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar vinirman ke baare me likha hai - do line me batao.",
+         "a": "Vinirman (manufacturing) kachcha maal ko tayyar maal me badalta hai - jaise kapas se kapda, loha se machine",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Vinirman krishi se behtar hai - isse rozgaar, vyapar aur vikas badhta hai",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Sthaan (location) ke kaarak: kachcha maal, bijli, paani, sadaq, bazaar aur shram",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "IT ka kendra?",
+    "options": [
+     "Bengaluru",
+     "Kanpur",
+     "Surat"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sutti kapda kis sheher me?",
+    "options": [
+     "Mumbai",
+     "Bhilai",
+     "Kolkata"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Scrubber kya rokta hai?",
+    "options": [
+     "hawa pradushan",
+     "paani",
+     "dhwani"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "MSME ka matlab?",
+    "options": [
+     "chhote udyog",
+     "bade udyog",
+     "kheti"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Udyog ke sthaan ke 2 kaarak likho.",
+    "a": "Kachcha maal aur bazaar."
+   },
+   {
+    "q": "Pradushan ke 3 prakar likho.",
+    "a": "Hawa, paani, dhwani."
+   }
+  ],
+  "long": [
+   {
+    "q": "Udyog se hone wale pradushan aur unke samadhan likho (5 line).",
+    "a": "Scrubber, treatment plant, tree belt, waste management."
+   },
+   {
+    "q": "\"Make in India\" ka udyog par kya asar hai - 5 line.",
+    "a": "Bharat me udyog badhna, rozgaar, technology."
+   }
+  ],
+  "hots": []
+ }
+}

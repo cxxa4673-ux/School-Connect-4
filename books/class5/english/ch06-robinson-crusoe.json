@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "Robinson Crusoe Discovers a Footprint",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Robinson Crusoe Discovers a Footprint",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Samundar ke kinare ek pair ka nishaan - Crusoe ke hosh ud gaye!"
+  },
+  {
+   "type": "p",
+   "text": "Robinson Crusoe was alone on an island after his ship was lost."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Samundar ke kinare ek pair ka nishaan - Crusoe ke hosh ud gaye! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"island - dweep\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Samundar ke kinare ek pair ka nishaan - Crusoe ke hosh ud gaye!",
+    "Robinson Crusoe was alone on an island after his ship was lost.",
+    "\"island - dweep\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "He built a small hut, kept goats and grew a little corn."
+  },
+  {
+   "type": "p",
+   "text": "One evening he walked on the beach and stopped - there was a clear footprint in the sand!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "He built a small hut, kept goats and grew a little corn. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "He built a small hut, kept goats and grew a little corn.",
+    "One evening he walked on the beach and stopped - there was a clear footprint in the sand!"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "It was bigger than his own foot. Crusoe looked around, but there was no one."
+  },
+  {
+   "type": "p",
+   "text": "He ran home and stayed inside for two days. His own shadow scared him."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "It was bigger than his own foot. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"courage - himmat\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "It was bigger than his own foot.",
+    "Crusoe looked around, but there was no one.",
+    "\"courage - himmat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Slowly he gathered courage. \"I must be careful,\" he said, \"but I must also be brave.\""
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Crusoe ka jahaz kahan gaya?",
+    "Rait me kya nishaan tha?",
+    "Crusoe ne himmat kaise bandhi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Footprint maths",
+   "text": "Kagaz par apne pair ka nishaan banao. Phir 3 doosron ke pair naapo. Sabse bada aur chhota kaun?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "island - dweep",
+    "footprint - pair ka nishaan",
+    "courage - himmat",
+    "beach"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Crusoe was alone on an ___",
+       "options": [
+        "island",
+        "ship",
+        "mountain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He saw a ___ in the sand.",
+       "options": [
+        "footprint",
+        "boat",
+        "tree"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The footprint was ___ than his own.",
+       "options": [
+        "bigger",
+        "smaller",
+        "same"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Who did Crusoe see on the beach?",
+       "a": "No one - only a footprint."
+      },
+      {
+       "q": "What did he decide?",
+       "a": "To be careful but brave, and not hide forever."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "What would you do if you were alone on an island? Write 5 lines.",
+       "a": "Apne shabdon me likho: Robinson Crusoe was alone on an island after his ship was lost. He built a small hut, kept goats and grew a little corn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Darr lage to saans lo, socho, aur himmat se aage badho."
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Sets",
+  "level": "senior"
+ },
+ "chapterNo": 90,
+ "chapterTitle": "Sample Question Paper (board pattern)",
+ "slug": "ch90-sample-paper",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book par aadharit ek sample paper - board jaisa hi pattern, time 3 ghante, marks 80. Pehle bina dekhe likho, phir answer key se jaanch karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Paper ka pattern wahi hai jo board me aata hai - sections A se E tak.",
+    "Har prashn ke aage marks likhe hain; time bhi waise hi baanto (1 mark = 1.5 minute).",
+    "Answer key chapter-wise hai - pehle khud likho, phir mila lo.",
+    "Diagram, equation aur unit likhna kabhi mat chhodo."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Sample Question Paper (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "A = {1,2,3} ke upasamooh kitne?",
+       "options": [
+        "8",
+        "6",
+        "3"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "A  U  B me kaun tattv?",
+       "options": [
+        "dono ke",
+        "saanjhe",
+        "koi nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Empty set ka chinh?",
+       "options": [
+        "phi",
+        "U",
+        "N"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "A - B ka matlab?",
+       "options": [
+        "A me par B me nahi",
+        "B me par A me nahi",
+        "dono ke"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Cardinal sankhya batati hai?",
+       "options": [
+        "tattv ki ginti",
+        "samooh ka rang",
+        "tattv ka bhaar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "R = {(1,2),(2,3)} kis prakar?",
+       "options": [
+        "sankraman",
+        "svararthi",
+        "sammit"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "f(x) = x^2 ka praant (real)?",
+       "options": [
+        "sab real",
+        "sirf dhanatmak",
+        "sirf 0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "(f o g)(x) = ?",
+       "options": [
+        "f(g(x))",
+        "g(f(x))",
+        "f(x) g(x)"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ekek phalan me har y ke liye?",
+       "options": [
+        "max ek x",
+        "do x",
+        "koi x nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Identity phalan?",
+       "options": [
+        "f(x) = x",
+        "f(x) = 1",
+        "f(x) = 0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "180° = ?",
+       "options": [
+        "pi radian",
+        "2 pi",
+        "pi/2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "sin^2 + cos^2?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "sin 2A = ?",
+       "options": [
+        "2 sin A cos A",
+        "sin A + cos A",
+        "cos^2 A"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "tan theta ka period?",
+       "options": [
+        "pi",
+        "2 pi",
+        "pi/2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "cos ka graaf kaisa?",
+       "options": [
+        "even",
+        "odd",
+        "na even na odd"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pehla charan?",
+       "options": [
+        "base case",
+        "induction step",
+        "nishkarsh"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "1 + 2 + ... + n = ?",
+       "options": [
+        "n(n+1)/2",
+        "n^2",
+        "2n"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Induction kis par lagu?",
+       "options": [
+        "sab n  in  N",
+        "sirf n = 1",
+        "sirf aseemit"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Base case ke liye n = ?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "n^3 + 2n kis se vibhajya?",
+       "options": [
+        "3",
+        "2",
+        "5"
+       ],
+       "answer": 0,
+       "marks": 1
+      }
+     ],
+     "marks_each": 1,
+     "total": 20,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Roster aur set-builder me farak likho.",
+       "a": "Roster me tattv likhe jaate hain; set-builder me niyam.",
+       "marks": 2
+      },
+      {
+       "q": "n(A) = 12, n(B) = 15, n(A  N  B) = 5 ho to n(A  U  B)?",
+       "a": "12 + 15 - 5 = 22.",
+       "marks": 2
+      },
+      {
+       "q": "Complement ka udaharan do.",
+       "a": "U = 1..10 me A = even, to A' = odd.",
+       "marks": 2
+      },
+      {
+       "q": "Venn aarekh mein A  N  B ko shade karo.",
+       "a": "A  N  B ka arth: saanjhe tattv.",
+       "marks": 2
+      },
+      {
+       "q": "Domain aur range me farak likho.",
+       "a": "Domain = input, range = output.",
+       "marks": 2
+      },
+      {
+       "q": "A x B me kitne jode jab n(A) = 3, n(B) = 2?",
+       "a": "6 jode.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "f(x) = x^3 ka graaf banao.",
+       "a": "Apne shabdon me likho: Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b). Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}.",
+       "marks": 3
+      },
+      {
+       "q": "Radian aur degree ka sambandh likho.",
+       "a": "180° = pi radian.",
+       "marks": 3
+      },
+      {
+       "q": "1 + tan^2 theta = ?",
+       "a": "sec^2 theta.",
+       "marks": 3
+      },
+      {
+       "q": "sin 90° aur cos 0° ka maan?",
+       "a": "Dono 1.",
+       "marks": 3
+      },
+      {
+       "q": "Sin aur cos ka graaf ek saath banao.",
+       "a": "Apne shabdon me likho: Kona (angle) radian aur degree me; 180° = pi radian. Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot.",
+       "marks": 3
+      },
+      {
+       "q": "Induction step me kya maana jaata hai?",
+       "a": "n = k ke liye satya.",
+       "marks": 3
+      },
+      {
+       "q": "2^n > n kis n ke liye satya?",
+       "a": "Sab prakritik n ke liye.",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 21,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek class me 40 bachche hain - 25 cricket khelte hain, 20 badminton, 10 dono. Kitne koi khel nahi khelte?",
+       "a": "n(A  U  B) = 25 + 20 - 10 = 35; koi khel nahi = 5.",
+       "marks": 5
+      },
+      {
+       "q": "Shakti (power) samooh ka udaharan do A = {a, b} ke liye.",
+       "a": "phi, {a}, {b}, {a, b} - 4 upasamooh.",
+       "marks": 5
+      },
+      {
+       "q": "Venn aarekh mein A  N  B ko shade karo.",
+       "a": "A  N  B ka arth: saanjhe tattv.",
+       "marks": 5
+      }
+     ],
+     "marks_each": 5,
+     "total": 15,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Sets - concept, formula aur solved examples ke saath Samooh (set) vastuon ka sankalan hai - jaise {1, 2, 3} ya varnamaala ke swar. Nirupan (roster) vidhi: {1, 2, 3}; gun-dharm (set-builder) vidhi: {x : x ek sam prakritik sankhya}",
+       "sub": [
+        {
+         "q": "Passage ke anusaar sets ke baare me likha hai - do line me batao.",
+         "a": "Sets - concept, formula aur solved examples ke saath",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Samooh (set) vastuon ka sankalan hai - jaise {1, 2, 3} ya varnamaala ke swar",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Nirupan (roster) vidhi: {1, 2, 3}; gun-dharm (set-builder) vidhi: {x : x ek sam prakritik sankhya}",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Relations and Functions - concept, formula aur solved examples ke saath Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b). Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}",
+       "sub": [
+        {
+         "q": "Passage ke anusaar relations and functions ke baare me likha hai - do line me batao.",
+         "a": "Relations and Functions - concept, formula aur solved examples ke saath",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b)",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Trigonometric Functions - concept, formula aur solved examples ke saath Kona (angle) radian aur degree me; 180° = pi radian. Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot",
+       "sub": [
+        {
+         "q": "Passage ke anusaar trigonometric functions ke baare me likha hai - do line me batao.",
+         "a": "Trigonometric Functions - concept, formula aur solved examples ke saath",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Kona (angle) radian aur degree me; 180° = pi radian",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 12,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 80
+  }
+ ]
+}

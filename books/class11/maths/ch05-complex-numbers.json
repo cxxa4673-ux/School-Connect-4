@@ -1,0 +1,433 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "Complex Numbers and Quadratic Equations",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Complex Numbers and Quadratic Equations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Complex Numbers and Quadratic Equations - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Complex Numbers and Quadratic Equations - concept, formula aur solved examples ke saath. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Complex Numbers and Quadratic Equations - concept, formula aur solved examples ke saath.",
+    "Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1."
+  },
+  {
+   "type": "p",
+   "text": "Do complex sankhya barabar hote hain jab dono bhaag barabar ho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1.",
+    "Do complex sankhya barabar hote hain jab dono bhaag barabar ho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sanhyoj (conjugate) z = a - ib; gunanphal z z = a^2 + b^2 (vaastavik)."
+  },
+  {
+   "type": "p",
+   "text": "Modulus |z| = sqrt(a^2 + b^2) - Argand samooh (plane) me doori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Sanhyoj (conjugate) z = a - ib; gunanphal z z = a^2 + b^2 (vaastavik). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Sanhyoj (conjugate) z = a - ib; gunanphal z z = a^2 + b^2 (vaastavik).",
+    "Modulus |z| = sqrt(a^2 + b^2) - Argand samooh (plane) me doori."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jod, ghata, guna aur bhaag (denominator ka conjugate se guna)."
+  },
+  {
+   "type": "p",
+   "text": "Dvighat (quadratic) samikaran ax^2 + bx + c = 0 ka vivaachak D = b^2 - 4ac."
+  },
+  {
+   "type": "p",
+   "text": "D > 0 - do vaastavik shunyak; D = 0 - do barabar shunyak; D < 0 - complex shunyak."
+  },
+  {
+   "type": "p",
+   "text": "Mool (roots) ka sutra: x = (-b +/- sqrt(D)) / 2a."
+  },
+  {
+   "type": "p",
+   "text": "Mool aur gunank (coefficients) ka sambandh: jod = -b/a, guna = c/a."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bijli ke circuit, tarang (wave) aur vibration ke ganit me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "D = b^2 - 4ac",
+    "Mool ka prakar"
+   ],
+   "rows": [
+    [
+     "D > 0",
+     "do vaastavik aur alag"
+    ],
+    [
+     "D = 0",
+     "do barabar vaastavik"
+    ],
+    [
+     "D < 0",
+     "complex sanhyoj"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "i^2 kitna hota hai?",
+    "Discriminant kya batata hai?",
+    "Modulus ka sutra likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Complex art",
+   "text": "Argand samooh par 4 complex sankhya plot karo aur unka aakar dekho. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "complex numbers and quadratic equations"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: D ke teen sthitiyan aur modulus ke numerical - bahut common."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: complex numbers and quadratic equations.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "i^2 = ?",
+       "options": [
+        "-1",
+        "1",
+        "0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "|3 + 4i| = ?",
+       "options": [
+        "5",
+        "7",
+        "25"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "D = 0 ho to mool?",
+       "options": [
+        "barabar",
+        "alag",
+        "complex"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "z = 2 - 3i ka conjugate?",
+       "options": [
+        "2 + 3i",
+        "2 - 3i",
+        "-2 + 3i"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Mool ka jod?",
+       "options": [
+        "-b/a",
+        "c/a",
+        "-c/a"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Complex Numbers and Quadratic Equations - concept, formula aur solved examples ke saath\nKathan II: Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Complex sankhya ka udaharan do.",
+       "a": "3 + 4i.",
+       "marks": 2
+      },
+      {
+       "q": "x^2 + 1 = 0 ke mool likho.",
+       "a": "x = +/- i.",
+       "marks": 2
+      },
+      {
+       "q": "Mool ka gunanphal likho.",
+       "a": "c/a.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"D > 0\" aur \"D = 0\" me do farak likho.",
+       "a": "D > 0 - do vaastavik aur alag; D = 0 - do barabar vaastavik",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Dvighat (quadratic) samikaran ax^2 + bx + c = 0 ka vivaachak D = b^2...",
+       "a": "Dvighat (quadratic) samikaran ax^2 + bx + c = 0 ka vivaachak D = b^2 - 4ac",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Complex Numbers and Quadratic Equations - concept, formula aur solved...",
+       "a": "Complex Numbers and Quadratic Equations - concept, formula aur solved examples ke saath",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik...",
+       "a": "Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "(2 + 3i)(1 - 4i) ka maan nikaalo.",
+       "a": "14 - 5i.",
+       "marks": 5
+      },
+      {
+       "q": "x^2 - 5x + 6 = 0 ke mool nikaalo aur unka jod batao.",
+       "a": "2 aur 3; jod 5.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Complex Numbers and Quadratic Equations - concept, formula aur solved examples ke saath Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag. i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1",
+       "sub": [
+        {
+         "q": "Passage ke anusaar complex numbers and quadratic equations ke baare me likha hai - do line me batao.",
+         "a": "Complex Numbers and Quadratic Equations - concept, formula aur solved examples ke saath",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "i^2 = ?",
+    "options": [
+     "-1",
+     "1",
+     "0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "|3 + 4i| = ?",
+    "options": [
+     "5",
+     "7",
+     "25"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "D = 0 ho to mool?",
+    "options": [
+     "barabar",
+     "alag",
+     "complex"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "z = 2 - 3i ka conjugate?",
+    "options": [
+     "2 + 3i",
+     "2 - 3i",
+     "-2 + 3i"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mool ka jod?",
+    "options": [
+     "-b/a",
+     "c/a",
+     "-c/a"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Complex sankhya ka udaharan do.",
+    "a": "3 + 4i."
+   },
+   {
+    "q": "x^2 + 1 = 0 ke mool likho.",
+    "a": "x = +/- i."
+   },
+   {
+    "q": "Mool ka gunanphal likho.",
+    "a": "c/a."
+   }
+  ],
+  "long": [
+   {
+    "q": "(2 + 3i)(1 - 4i) ka maan nikaalo.",
+    "a": "14 - 5i."
+   },
+   {
+    "q": "x^2 - 5x + 6 = 0 ke mool nikaalo aur unka jod batao.",
+    "a": "2 aur 3; jod 5."
+   },
+   {
+    "q": "x^2 + x + 1 = 0 ke mool nikaalo.",
+    "a": "D = -3 -> x = (-1 +/- i sqrt3)/2."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Argand samooh me 3 + 4i ko plot karo.",
+    "a": "Apne shabdon me likho: Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag. i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1."
+   }
+  ]
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "A Little Turtle",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "A Little Turtle",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek chhoti kachhua hai. Dheere chalti hai par haar nahi maanti."
+  },
+  {
+   "type": "p",
+   "text": "A little turtle, slow and small,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Dheere chalti hai par haar nahi maanti. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"turtle (kachhua)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Dheere chalti hai par haar nahi maanti.",
+    "A little turtle, slow and small,",
+    "\"turtle (kachhua)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "carries his house along."
+  },
+  {
+   "type": "p",
+   "text": "He goes for a walk"
+  },
+  {
+   "type": "p",
+   "text": "and sings a little song."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "He goes for a walk and sings a little song. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "He goes for a walk and sings a little song."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Then he climbs a rock,"
+  },
+  {
+   "type": "p",
+   "text": "and slides down with a bump!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Then he climbs a rock, and slides down with a bump! - ise apne shabdon me samjhao.",
+    "\"carry\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Then he climbs a rock, and slides down with a bump!",
+    "\"carry\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "He is not fast, but he is happy"
+  },
+  {
+   "type": "p",
+   "text": "as he takes a little jump."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kachhua kya apne saath le kar chalta hai?",
+    "Kachhua tez chalta hai ya dheere?",
+    "Wo kya gaa raha hai?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "turtle (kachhua)",
+    "slow",
+    "carry",
+    "rock",
+    "bump",
+    "jump"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Turtle talk"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Turtle is slow. Rabbit is fast.",
+    "Fast ka ulta slow. Bolo: A car is fast. A snail is slow."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fun",
+   "title": "Mazedaar baat",
+   "text": "Kachhua ke ghar ko \"shell\" kehte hain. Kuch kachhue 100 saal se zyada jeete hain!"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The turtle carries his ___ along.",
+       "options": [
+        "house",
+        "bag",
+        "ball"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The turtle is very ___",
+       "options": [
+        "slow",
+        "fast",
+        "big"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The turtle slides down from a ___",
+       "options": [
+        "rock",
+        "tree",
+        "cloud"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What is the opposite of slow?",
+       "a": "Fast."
+      },
+      {
+       "q": "Why is the turtle happy?",
+       "a": "Because it sings and plays - being slow does not make it sad."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write two slow animals and two fast animals.",
+       "a": "Slow: turtle, snail. Fast: rabbit, horse."
+      },
+      {
+       "q": "Draw a turtle and colour its shell.",
+       "a": "Any colourful drawing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Dheere chalna koi kamzori nahi - apni raftaar se aage badho."
+  }
+ ]
+}

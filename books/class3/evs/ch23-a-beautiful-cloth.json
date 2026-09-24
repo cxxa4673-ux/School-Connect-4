@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 23,
+  "chapterTitle": "A Beautiful Cloth",
+  "level": "primary"
+ },
+ "chapterNo": 23,
+ "chapterTitle": "A Beautiful Cloth",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kapda kaise banta hai? Rui se dhaga, dhage se kapda, phir rang!"
+  },
+  {
+   "type": "p",
+   "text": "Kapde rui, resham (silk), oon (wool) ya kachha tel (nylon) se bante hain. Pehle dhaga banta hai, phir bunakar (weaver) use bun kar kapda banata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 23.1",
+   "items": [
+    "Rui se dhaga, dhage se kapda, phir rang! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kapda (cloth)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Rui se dhaga, dhage se kapda, phir rang!",
+    "Kapde rui, resham (silk), oon (wool) ya kachha tel (nylon) se bante hain.",
+    "\"kapda (cloth)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Rui se dhaga - kaat-kaat kar.",
+    "Bunkar handloom ya machine par dhage bun kar kapda banata hai.",
+    "Phir rang aur chhapa (print) karte hain.",
+    "Tailor kapde kat kar kurta, shirt, saree banata hai."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kapda kis se banta hai?",
+    "Bunkar kya karta hai?",
+    "Tumhare kapde kaun banata hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 23.2",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: Rui se dhaga - kaat-kaat kar.."
+   ],
+   "answers": [
+    "Rui se dhaga - kaat-kaat kar."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bunai khel",
+   "text": "Kapde ki peeli pattiyan kat kar ek chhoti chatai bun kar banao. Dekho dhaga kaise kapda banta hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kapda (cloth)",
+    "dhaga (thread)",
+    "bunkar (weaver)",
+    "bunai (weaving)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kapda kis se banta hai?",
+       "options": [
+        "dhage se",
+        "patthar se",
+        "mitT se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bunakar kya banata hai?",
+       "options": [
+        "kapda",
+        "khana",
+        "ghar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rui se kya banta hai?",
+       "options": [
+        "dhaga",
+        "kagaz",
+        "glass"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do kapdon ke naam likho jo oon se bante hain.",
+       "a": "Sweater aur shawl."
+      },
+      {
+       "q": "Rang kaam kaise aata hai?",
+       "a": "Kapde ko sundar banane ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kapde banne ka safar 4 kadam me likho.",
+       "a": "Rui/dhaga -> bunai -> kapda -> rang -> silai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 23.3",
+   "items": [
+    "Kapde ki peeli pattiyan kat kar ek chhoti chatai bun kar banao. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bunkar (weaver)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kapde ki peeli pattiyan kat kar ek chhoti chatai bun kar banao.",
+    "Dekho dhaga kaise kapda banta hai.",
+    "\"bunkar (weaver)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kapda mehnat se banta hai - kapdon ki kadar karo."
+  }
+ ]
+}

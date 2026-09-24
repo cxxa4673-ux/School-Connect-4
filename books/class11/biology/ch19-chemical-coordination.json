@@ -1,0 +1,428 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 19,
+  "chapterTitle": "Chemical Coordination and Integration",
+  "level": "senior"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Chemical Coordination and Integration",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chemical Coordination and Integration - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 19.1",
+   "items": [
+    "Chemical Coordination and Integration - NCERT base, apni writing, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Chemical Coordination and Integration - NCERT base, apni writing, board pattern me.",
+    "Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hypothalamus aur pituitary (pradhan granthi) - baaki granthiyon ko niyantrit karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Thyroid: thyroxin - metabolism; iodine ki kami se goitre."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 19.2",
+   "items": [
+    "Hypothalamus aur pituitary (pradhan granthi) - baaki granthiyon ko niyantrit karti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Hypothalamus aur pituitary (pradhan granthi) - baaki granthiyon ko niyantrit karti hai.",
+    "Thyroid: thyroxin - metabolism; iodine ki kami se goitre."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Parathyroid: calcium ka santulan; adrenal: emergency (adrenalin) - \"fight or flight\"."
+  },
+  {
+   "type": "p",
+   "text": "Pancreas: insulin (sugar kam) aur glucagon (sugar badh)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 19.3",
+   "items": [
+    "Parathyroid: calcium ka santulan; adrenal: emergency (adrenalin) - \"fight or flight\". - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Parathyroid: calcium ka santulan; adrenal: emergency (adrenalin) - \"fight or flight\".",
+    "Pancreas: insulin (sugar kam) aur glucagon (sugar badh)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Testis (testosterone) aur ovary (estrogen, progesterone) - janan aur gun."
+  },
+  {
+   "type": "p",
+   "text": "Hormone ki kami ya adhikta se rog: diabetes, goitre, dwarfism, gigantism."
+  },
+  {
+   "type": "p",
+   "text": "Antahsravi aur tantrika (nervous) tantra ka saath - coordination ke liye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Granthi",
+    "Hormon",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Thyroid",
+     "thyroxin",
+     "metabolism"
+    ],
+    [
+     "Pancreas",
+     "insulin",
+     "sugar kam"
+    ],
+    [
+     "Adrenal",
+     "adrenalin",
+     "emergency"
+    ],
+    [
+     "Pituitary",
+     "growth hormone",
+     "vriddhi"
+    ]
+   ],
+   "widths": [
+    150,
+    170,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hormone kya hai?",
+    "Insulin aur glucagon me farak?",
+    "Goitre kis ki kami se hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hormone chart",
+   "text": "Antahsravi granthiyon ka chart banao - naam, hormon, kaam."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chemical coordination and integration"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: granthi-hormon-rog ki table - board me har saal."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: chemical coordination and integration.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Insulin kis granthi se?",
+       "options": [
+        "pancreas",
+        "thyroid",
+        "adrenal"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Emergency ka hormon?",
+       "options": [
+        "adrenalin",
+        "insulin",
+        "thyroxin"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Goitre kis ki kami se?",
+       "options": [
+        "iodine",
+        "iron",
+        "calcium"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pradhan granthi kaun?",
+       "options": [
+        "pituitary",
+        "thyroid",
+        "ovary"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Diabetes kis hormon se?",
+       "options": [
+        "insulin",
+        "glucagon",
+        "thyroxin"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Chemical Coordination and Integration - NCERT base, apni writing, board pattern me\nKathan II: Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Hormone ki 2 visheshtayein likho.",
+       "a": "Khun me jaate hain; kam matra me kaam.",
+       "marks": 2
+      },
+      {
+       "q": "Growth hormone kis se?",
+       "a": "Pituitary se.",
+       "marks": 2
+      },
+      {
+       "q": "Testosterone ka kaam likho.",
+       "a": "Purush ke janan gun aur manspeshi vriddhi.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Thyroid\" aur \"Pancreas\" me do farak likho.",
+       "a": "Thyroid - thyroxin; Pancreas - insulin",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Chemical Coordination and Integration - NCERT base, apni writing,...",
+       "a": "Chemical Coordination and Integration - NCERT base, apni writing, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me...",
+       "a": "Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Hypothalamus aur pituitary (pradhan granthi) - baaki granthiyon ko...",
+       "a": "Hypothalamus aur pituitary (pradhan granthi) - baaki granthiyon ko niyantrit karti hai",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Chemical Coordination and Integration - NCERT base, apni writing, board pattern me Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain. Hypothalamus aur pituitary (pradhan granthi) - baaki granthiyon ko niyantrit karti hai",
+       "sub": [
+        {
+         "q": "Passage ke anusaar chemical coordination and integration ke baare me likha hai - do line me batao.",
+         "a": "Chemical Coordination and Integration - NCERT base, apni writing, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Hypothalamus aur pituitary (pradhan granthi) - baaki granthiyon ko niyantrit karti hai",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Mukhya antahsravai granthiyan aur unke hormon likho (6 line).",
+       "a": "Pituitary, thyroid, parathyroid, adrenal, pancreas, testis/ovary.",
+       "marks": 5
+      },
+      {
+       "q": "Hormone ki kami se hone wale 4 rog likho.",
+       "a": "Diabetes, goitre, dwarfism, anaemia (kuch).",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Insulin kis granthi se?",
+    "options": [
+     "pancreas",
+     "thyroid",
+     "adrenal"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Emergency ka hormon?",
+    "options": [
+     "adrenalin",
+     "insulin",
+     "thyroxin"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Goitre kis ki kami se?",
+    "options": [
+     "iodine",
+     "iron",
+     "calcium"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Pradhan granthi kaun?",
+    "options": [
+     "pituitary",
+     "thyroid",
+     "ovary"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Diabetes kis hormon se?",
+    "options": [
+     "insulin",
+     "glucagon",
+     "thyroxin"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Hormone ki 2 visheshtayein likho.",
+    "a": "Khun me jaate hain; kam matra me kaam."
+   },
+   {
+    "q": "Growth hormone kis se?",
+    "a": "Pituitary se."
+   },
+   {
+    "q": "Testosterone ka kaam likho.",
+    "a": "Purush ke janan gun aur manspeshi vriddhi."
+   }
+  ],
+  "long": [
+   {
+    "q": "Mukhya antahsravai granthiyan aur unke hormon likho (6 line).",
+    "a": "Pituitary, thyroid, parathyroid, adrenal, pancreas, testis/ovary."
+   },
+   {
+    "q": "Hormone ki kami se hone wale 4 rog likho.",
+    "a": "Diabetes, goitre, dwarfism, anaemia (kuch)."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Stress ke samay sharir me kya hota hai - 5 line likho.",
+    "a": "Adrenalin se dhadkan aur shaans tez."
+   }
+  ]
+ }
+}

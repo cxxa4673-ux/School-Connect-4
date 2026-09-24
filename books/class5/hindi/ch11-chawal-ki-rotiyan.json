@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 11,
+  "chapterTitle": "Chawal ki Rotiyan (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Chawal ki Rotiyan (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chawal ki Rotiyan (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Chawal (rice) se rotiyan banane ki koshish - aur bhookh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Chawal ki Rotiyan (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"chawal\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chawal ki Rotiyan (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
+    "Chawal (rice) se rotiyan banane ki koshish - aur bhookh.",
+    "\"chawal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nayi cheez try karne ka sahas (courage)."
+  },
+  {
+   "type": "p",
+   "text": "Asafalta (failure) se seekh milti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "Nayi cheez try karne ka sahas (courage). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Nayi cheez try karne ka sahas (courage).",
+    "Asafalta (failure) se seekh milti hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bhookh me samajh (common sense) kaam aati hai."
+  },
+  {
+   "type": "p",
+   "text": "Parivar ka saath aur hasi-mazak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "Bhookh me samajh (common sense) kaam aati hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bhookh\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bhookh me samajh (common sense) kaam aati hai.",
+    "Parivar ka saath aur hasi-mazak.",
+    "\"bhookh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khaana banana ek kala bhi hai."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka bhav: prayas aur hasya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chawal",
+     "rice"
+    ],
+    [
+     "Prayas",
+     "koshish"
+    ],
+    [
+     "Asafalta",
+     "failure"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chawal se roti ban paayi?",
+    "Asafalta se kya seekha?",
+    "Kahani ka hasya kahan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kitchen help",
+   "text": "Aaj ek dish banane me madad karo aur recipe likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chawal",
+    "roti",
+    "bhookh",
+    "prayas",
+    "hasya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chawal se kya banana chaha?",
+       "options": [
+        "roti",
+        "kheer",
+        "halwa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Asafalta se kya milta hai?",
+       "options": [
+        "seekh",
+        "nuksaan",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khaana banana kaisa kaam?",
+       "options": [
+        "kala",
+        "bhaari",
+        "bekaar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Prayas ka matlab likho.",
+       "a": "Koshish."
+      },
+      {
+       "q": "Nayi cheez try karna kaisa?",
+       "a": "Achha, seekhne ko milta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Chawal (rice) se rotiyan banane ki koshish - aur bhookh. Nayi cheez try karne ka sahas (courage)."
+      },
+      {
+       "q": "Khaana banana seekhne ke 4 fayde likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me ek nayi dish banane me madad karo - likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: hasya wale answers me seedha karan likho."
+  }
+ ]
+}

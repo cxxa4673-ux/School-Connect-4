@@ -1,0 +1,386 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 14,
+  "chapterTitle": "Health & PE: First Aid and CPR Basics",
+  "level": "secondary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Health & PE: First Aid and CPR Basics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Health & PE: First Aid and CPR Basics (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "First aid ke 3 P - preserve, prevent, promote."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Health & PE: First Aid and CPR Basics (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"cpr\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Health & PE: First Aid and CPR Basics (Health & PE) - padho, samjho, karo.",
+    "First aid ke 3 P - preserve, prevent, promote.",
+    "\"cpr\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "CPR - 30 chest compression : 2 rescue breath (trained person)."
+  },
+  {
+   "type": "p",
+   "text": "Chot me RICE; jalan me thanda paani."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "CPR - 30 chest compression : 2 rescue breath (trained person). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "CPR - 30 chest compression : 2 rescue breath (trained person).",
+    "Chot me RICE; jalan me thanda paani."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Behosh vyakti ko karvat (recovery position)."
+  },
+  {
+   "type": "p",
+   "text": "112 par turant call karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Behosh vyakti ko karvat (recovery position). - ise apne shabdon me samjhao.",
+    "\"recovery position\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Behosh vyakti ko karvat (recovery position).",
+    "\"recovery position\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Turant karo"
+   ],
+   "rows": [
+    [
+     "Behosh",
+     "112 + position"
+    ],
+    [
+     "Chot",
+     "RICE"
+    ],
+    [
+     "Jalan",
+     "thanda paani"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "CPR kab diya jaata hai?",
+    "Recovery position kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Emergency drill",
+   "text": "Ghar me emergency drill karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cpr",
+    "compression",
+    "recovery position",
+    "112"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: cpr, compression, recovery position, 112.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Health & PE: First Aid and CPR Basics ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "First aid ke 3 P - preserve, prevent, promote",
+        "Ye baat paath me nahi aati",
+        "Iska Health & PE: First Aid and CPR Basics se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Health & PE: First Aid and CPR Basics ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "CPR - 30 chest compression : 2 rescue breath (trained person)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Health & PE: First Aid and CPR Basics (Health & PE) - padho, samjho, karo\nKathan II: First aid ke 3 P - preserve, prevent, promote",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: CPR - 30 chest compression : 2 rescue breath (trained person)\nKathan II: Chot - thanda paani",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Chot RICE hai)",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Behosh vyakti ko karvat (recovery position)\nKathan II: Behosh - 112 + position",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Chot - RICE\nKathan II: Behosh - RICE",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Behosh 112 + position hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Health & PE: First Aid and CPR Basics ke bare me ek line likho.",
+       "a": "First aid ke 3 P - preserve, prevent, promote",
+       "marks": 2
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: cpr",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Behosh\" aur \"Chot\" me do farak likho.",
+       "a": "Behosh - 112 + position; Chot - RICE",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Health & PE: First Aid and CPR Basics (Health & PE) - padho, samjho,...",
+       "a": "Health & PE: First Aid and CPR Basics (Health & PE) - padho, samjho, karo",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: First aid ke 3 P - preserve, prevent, promote",
+       "a": "First aid ke 3 P - preserve, prevent, promote",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: CPR - 30 chest compression : 2 rescue breath (trained person)",
+       "a": "CPR - 30 chest compression : 2 rescue breath (trained person)",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Health & PE: First Aid and CPR Basics par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 5
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Health & PE: First Aid and CPR Basics (Health & PE) - padho, samjho, karo First aid ke 3 P - preserve, prevent, promote. CPR - 30 chest compression : 2 rescue breath (trained person)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar cpr ke baare me likha hai - do line me batao.",
+         "a": "Health & PE: First Aid and CPR Basics (Health & PE) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "First aid ke 3 P - preserve, prevent, promote",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "CPR - 30 chest compression : 2 rescue breath (trained person)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Health & PE: First Aid and CPR Basics ke bare me kaun sa kathan sahi hai?",
+    "options": [
+     "First aid ke 3 P - preserve, prevent, promote",
+     "Ye baat paath me nahi aati",
+     "Iska Health & PE: First Aid and CPR Basics se koi sambandh nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Health & PE: First Aid and CPR Basics ke bare me kaun si baat yaad rakhni chahiye?",
+    "options": [
+     "CPR - 30 chest compression : 2 rescue breath (trained person)",
+     "Koi baat yaad rakhne layak nahi",
+     "Sirf khelne ke liye padhna hai"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Health & PE: First Aid and CPR Basics ke bare me ek line likho.",
+    "a": "First aid ke 3 P - preserve, prevent, promote"
+   },
+   {
+    "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+    "a": "Ek zaroori shabd: cpr"
+   }
+  ],
+  "long": [
+   {
+    "q": "Health & PE: First Aid and CPR Basics par 5 line likho - kya, kaise aur kyun.",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   },
+   {
+    "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   },
+   {
+    "q": "Apne parivar ko is paath ki 2 baat batao.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

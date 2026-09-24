@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Social Science",
+  "chapterNo": 8,
+  "chapterTitle": "Banks and the Magic of Finance",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Banks and the Magic of Finance",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bank - paisa rakhne aur badhane ki jagah!"
+  },
+  {
+   "type": "p",
+   "text": "Bank me log paisa jama (deposit) karte hain aur zarurat par nikalte hain. Bank us paise ka byaaj deti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Bank - paisa rakhne aur badhane ki jagah! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bank\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bank - paisa rakhne aur badhane ki jagah!",
+    "Bank me log paisa jama (deposit) karte hain aur zarurat par nikalte hain.",
+    "\"bank\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachat khate (savings account), chaalu khate (current account), FD aur RD jaise khate hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Bank karz (loan) bhi deti hai - kisan, dukan, ghar aur padhai ke liye. Karz par byaaj dena padta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "Bachat khate (savings account), chaalu khate (current account), FD aur RD jaise khate... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bachat khate (savings account), chaalu khate (current account), FD aur RD jaise khate hote hain.",
+    "Bank karz (loan) bhi deti hai - kisan, dukan, ghar aur padhai ke liye."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me bade bank: SBI, PNB, HDFC, ICICI. Reserve Bank of India (RBI) sab bankon ka prabandhan karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Bank bina: post office, self-help group (SHG), microfinance aur UPI wallet bhi paisa sambhalte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "Bharat me bade bank: SBI, PNB, HDFC, ICICI. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"byaaj (interest)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bharat me bade bank: SBI, PNB, HDFC, ICICI.",
+    "Reserve Bank of India (RBI) sab bankon ka prabandhan karti hai.",
+    "\"byaaj (interest)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Financial literacy: paise ki pehchaan, bachat, budget aur dhyan se kharch. ATM se paisa nikalta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Jama (deposit)",
+     "paisa bank me daalna"
+    ],
+    [
+     "Byaaj (interest)",
+     "paisa badhne ka daam"
+    ],
+    [
+     "Karz (loan)",
+     "udhaar liya paisa"
+    ],
+    [
+     "ATM",
+     "paisa nikalne ki machine"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bank me paisa rakhne ka faayda kya hai?",
+    "Byaaj kya hota hai?",
+    "RBI kya kaam karti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My budget",
+   "text": "Apni 100 rupaye ki jeb kharch (pocket money) ka budget banao - kitna bachao, kitna kharch."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bank",
+    "jama (deposit)",
+    "byaaj (interest)",
+    "bachat (saving)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bank jama paise par kya deti hai?",
+       "options": [
+        "byaaj",
+        "karz",
+        "tax"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "RBI ka kaam?",
+       "options": [
+        "bankon ka prabandhan",
+        "khana banana",
+        "school chalana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ATM kis liye hai?",
+       "options": [
+        "paisa nikalna",
+        "khana",
+        "kapde"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do bachat ke tarike likho.",
+       "a": "Gullak aur bank khata."
+      },
+      {
+       "q": "Karz me kya dena padta hai?",
+       "a": "Byaaj ke saath paisa wapas karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Bachat kyun zaroori hai?\" par 5 line likho.",
+       "a": "Apne shabdon me likho: Bank me log paisa jama (deposit) karte hain aur zarurat par nikalte hain. Bank us paise ka byaaj deti hai. Bachat khate (savings account), chaalu khate (current account), FD aur RD jaise khate hote hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Thoda-thoda bachao - bada fund banta hai."
+  }
+ ]
+}

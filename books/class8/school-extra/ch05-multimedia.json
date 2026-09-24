@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 5,
+  "chapterTitle": "Multimedia and Presentation",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Multimedia and Presentation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Multimedia and Presentation (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Multimedia - text, image, audio, video ka mel."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Multimedia and Presentation (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"multimedia\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Multimedia and Presentation (Computer / IT) - padho, samjho, karo.",
+    "Multimedia - text, image, audio, video ka mel.",
+    "\"multimedia\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Presentation software - PowerPoint."
+  },
+  {
+   "type": "p",
+   "text": "Slide me heading, bullet aur chitr rakho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Presentation software - PowerPoint. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Presentation software - PowerPoint.",
+    "Slide me heading, bullet aur chitr rakho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Animation aur transition se effect."
+  },
+  {
+   "type": "p",
+   "text": "Kam shabd, bada font - acid rule."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Animation aur transition se effect. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"animation\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Animation aur transition se effect.",
+    "Kam shabd, bada font - acid rule.",
+    "\"animation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Element",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Text",
+     "heading"
+    ],
+    [
+     "Image",
+     "photo"
+    ],
+    [
+     "Audio",
+     "music"
+    ],
+    [
+     "Video",
+     "clip"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Multimedia ke 4 element?",
+    "Slide me kitne shabd?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make slides",
+   "text": "5 slide ka presentation banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "multimedia",
+    "slide",
+    "animation",
+    "transition"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Multimedia and Presentation ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Multimedia - text, image, audio, video ka mel",
+        "Ye baat paath me nahi aati",
+        "Iska Multimedia and Presentation se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Multimedia and Presentation ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Presentation software - PowerPoint",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Multimedia and Presentation ke bare me ek line likho.",
+       "a": "Multimedia - text, image, audio, video ka mel"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: multimedia"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Multimedia and Presentation par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,439 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "I am Up and Down, and Round and Round",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "I am Up and Down, and Round and Round",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chalna, mudna aur symmetric - transformations aur circles."
+  },
+  {
+   "type": "p",
+   "text": "Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Chalna, mudna aur symmetric - transformations aur circles. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"translation\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chalna, mudna aur symmetric - transformations aur circles.",
+    "Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai.",
+    "\"translation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna)."
+  },
+  {
+   "type": "p",
+   "text": "Rotation ke kendra aur kona (angle) nikaalna - 90, 180, 270, 360 degrees."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna).",
+    "Rotation ke kendra aur kona (angle) nikaalna - 90, 180, 270, 360 degrees."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Symmetric (symmetry) - jal rekha (mirror line) par aakar ek jaisa dikhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vritt (circle): kendra, trijya (r), vyas (2r), jya (chord) aur sparsh rekha (tangent)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Symmetric (symmetry) - jal rekha (mirror line) par aakar ek jaisa dikhta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"rotation\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Symmetric (symmetry) - jal rekha (mirror line) par aakar ek jaisa dikhta hai.",
+    "Vritt (circle): kendra, trijya (r), vyas (2r), jya (chord) aur sparsh rekha (tangent).",
+    "\"rotation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vritt ke gun: barabar jya barabar kendra se doori rakhti hain; tangent sparsh bindu par trijya ke lambavat."
+  },
+  {
+   "type": "p",
+   "text": "Vritt ka paridhi = 2 x pi x r; kshetrafal = pi x r x r."
+  },
+  {
+   "type": "p",
+   "text": "Rozana: jhoola (up-down), pankha (round-round), pahiye (rotation) - sab yahi hai."
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Vritt ke bhaag aur transformation ka aakar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Transformation",
+    "Parinam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Translation",
+     "sarakna",
+     "bus chalti hai"
+    ],
+    [
+     "Reflection",
+     "palatna",
+     "darpan"
+    ],
+    [
+     "Rotation",
+     "mudna",
+     "ghadi ki sui"
+    ]
+   ],
+   "widths": [
+    160,
+    130,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Translation aur rotation me farak likho.",
+    "Tangent kya hoti hai?",
+    "Vritt ka paridhi ka sutra likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Symmetry hunt",
+   "text": "Apne ghar ke 10 samaan me jal-symmetry dhoondho (butterfly, darpan, kitab). Har ek me kitni jal rekha hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "translation",
+    "reflection",
+    "rotation",
+    "symmetry",
+    "tangent"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har hilna, mudna aur palatna - geometry hai."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: translation, reflection, rotation, symmetry, tangent.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Ghar par pankha?",
+       "options": [
+        "rotation",
+        "translation",
+        "reflection"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Vritt me vyas = ?",
+       "options": [
+        "2r",
+        "r",
+        "r/2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Tangent vritt ko kaise chhooti hai?",
+       "options": [
+        "ek bindu",
+        "do bindu",
+        "teen"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Vritt ka kshetrafal?",
+       "options": [
+        "pi r^2",
+        "2 pi r",
+        "pi d"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "90° rotation kitne degrees?",
+       "options": [
+        "90",
+        "180",
+        "360"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Chalna, mudna aur symmetric - transformations aur circles\nKathan II: Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Ek samkon chaturbhuj ki kitni jal rekha?",
+       "a": "2 (square ke).",
+       "marks": 2
+      },
+      {
+       "q": "r = 7 cm to kshetrafal?",
+       "a": "154 cm^2.",
+       "marks": 2
+      },
+      {
+       "q": "Ek udaharan jal symmetry ka.",
+       "a": "Butterfly, kitab, darpan.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Translation\" aur \"Reflection\" me do farak likho.",
+       "a": "Translation - sarakna; Reflection - palatna",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Chalna, mudna aur symmetric - transformations aur circles",
+       "a": "Chalna, mudna aur symmetric - transformations aur circles",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Gati (transformation) se aakar badalta hai - par aakar (shape) wahi...",
+       "a": "Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Translations (sarakna), reflections (darpan me palatna) aur rotations...",
+       "a": "Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna)",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Vritt ke 5 bhaag likho aur unka kaam batao.",
+       "a": "Kendra, trijya, vyas, jya, tangent.",
+       "marks": 5
+      },
+      {
+       "q": "Ek aakar banao jisme rotation symmetry 4 ho. Kaun sa aakar hai?",
+       "a": "Square (ya swastik jaisa aakar).",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Chalna, mudna aur symmetric - transformations aur circles Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai. Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar translation ke baare me likha hai - do line me batao.",
+         "a": "Chalna, mudna aur symmetric - transformations aur circles",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Ghar par pankha?",
+    "options": [
+     "rotation",
+     "translation",
+     "reflection"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vritt me vyas = ?",
+    "options": [
+     "2r",
+     "r",
+     "r/2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Tangent vritt ko kaise chhooti hai?",
+    "options": [
+     "ek bindu",
+     "do bindu",
+     "teen"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vritt ka kshetrafal?",
+    "options": [
+     "pi r^2",
+     "2 pi r",
+     "pi d"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "90° rotation kitne degrees?",
+    "options": [
+     "90",
+     "180",
+     "360"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Ek samkon chaturbhuj ki kitni jal rekha?",
+    "a": "2 (square ke)."
+   },
+   {
+    "q": "r = 7 cm to kshetrafal?",
+    "a": "154 cm^2."
+   },
+   {
+    "q": "Ek udaharan jal symmetry ka.",
+    "a": "Butterfly, kitab, darpan."
+   }
+  ],
+  "long": [
+   {
+    "q": "Vritt ke 5 bhaag likho aur unka kaam batao.",
+    "a": "Kendra, trijya, vyas, jya, tangent."
+   },
+   {
+    "q": "Ek aakar banao jisme rotation symmetry 4 ho. Kaun sa aakar hai?",
+    "a": "Square (ya swastik jaisa aakar)."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek pahiye ka vyas 42 cm hai. 1 km me kitne chakkar?",
+    "a": "Paridhi = 132 cm = 1.32 m; 1000/1.32 lagbhag 758 chakkar."
+   },
+   {
+    "q": "Darpan me likha shabd palta kyun dikhta hai - 4 line likho.",
+    "a": "Reflection me bayen aur daayen badal jaate hain."
+   }
+  ]
+ }
+}

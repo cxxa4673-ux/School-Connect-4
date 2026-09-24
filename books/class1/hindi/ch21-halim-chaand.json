@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 21,
+  "chapterTitle": "Halim Chala Chaand Par (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "Halim Chala Chaand Par (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Halim Chala Chaand Par (Kahani) - kahani | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "p",
+   "text": "Halim chaand (moon) par jaane ki sochta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 21.1",
+   "items": [
+    "Halim Chala Chaand Par (Kahani) - kahani | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"halim\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Halim Chala Chaand Par (Kahani) - kahani | padho, samjho aur khush ho jao.",
+    "Halim chaand (moon) par jaane ki sochta hai.",
+    "\"halim\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sapne bade ho to rasta milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Mehnat aur vidya (knowledge) se sapne poore."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 21.2",
+   "items": [
+    "Sapne bade ho to rasta milta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Sapne bade ho to rasta milta hai.",
+    "Mehnat aur vidya (knowledge) se sapne poore."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chaand par pehla kadam - vigyan ka chamatkar."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sapna, vigyan aur mehnat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 21.3",
+   "items": [
+    "Chaand par pehla kadam - vigyan ka chamatkar. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sapna\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chaand par pehla kadam - vigyan ka chamatkar.",
+    "Vishay: sapna, vigyan aur mehnat.",
+    "\"sapna\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chaand",
+     "moon"
+    ],
+    [
+     "Vigyan",
+     "science"
+    ],
+    [
+     "Vidya",
+     "knowledge"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Halim kya chahta tha?",
+    "Chaand par kaun gaya tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Moon dream",
+   "text": "Chaand par jaane ke liye 3 cheezein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "halim",
+    "chaand",
+    "sapna",
+    "vigyan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Halim chaand (moon) par jaane ki sochta hai. Sapne bade ho to rasta milta hai."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Halim chaand (moon) par jaane ki sochta hai. Sapne bade ho to rasta milta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Halim chaand (moon) par jaane ki sochta hai. Sapne bade ho to rasta milta hai."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: sapne wale answers me \"kaise\" likho."
+  }
+ ]
+}

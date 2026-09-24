@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 20,
+  "chapterTitle": "Who Will be Ningthou?",
+  "level": "primary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Who Will be Ningthou?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Raja poochhta hai - mera uttaradhikari kaun banega?"
+  },
+  {
+   "type": "p",
+   "text": "Long ago in Manipur there was a wise king called Ningthou. He had three sons."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 20.1",
+   "items": [
+    "Raja poochhta hai - mera uttaradhikari kaun banega? - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"king - raja\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Raja poochhta hai - mera uttaradhikari kaun banega?",
+    "Long ago in Manipur there was a wise king called Ningthou.",
+    "\"king - raja\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "The king grew old and thought, \"Who will rule after me?\""
+  },
+  {
+   "type": "p",
+   "text": "He called his sons and gave each a grain of rice. \"Keep it safely for one year,\" he said."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 20.2",
+   "items": [
+    "The king grew old and thought, \"Who will rule after me?\" He called his sons and gave each... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "The king grew old and thought, \"Who will rule after me?\" He called his sons and gave each a grain of rice.",
+    "\"Keep it safely for one year,\" he said."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "The first son put it in a golden box. The second tied it in silk."
+  },
+  {
+   "type": "p",
+   "text": "The third son planted it in the field; it grew into a plant with many new grains."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 20.3",
+   "items": [
+    "The first son put it in a golden box. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"grow - ugana\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "The first son put it in a golden box.",
+    "The third son planted it in the field; it grew into a plant with many new grains.",
+    "\"grow - ugana\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "After one year the third son came with a whole basket of rice and said, \"Your grain has become many.\""
+  },
+  {
+   "type": "p",
+   "text": "The king smiled and made him the next Ningthou - for a good ruler grows what he is given."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Raja ne beton ko kya diya?",
+    "Teen beton ne kya-kya kiya?",
+    "Raja ne kaun se beton ko chuna aur kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Grow a grain",
+   "text": "Ek chana ya moong 10 din tak geeli ruii me rakho aur roz likho - kitna badla."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "king - raja",
+    "grain - dana",
+    "grow - ugana",
+    "wise - samajhdar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The king had ___ sons.",
+       "options": [
+        "three",
+        "two",
+        "five"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The third son ___ the grain.",
+       "options": [
+        "planted",
+        "packed",
+        "lost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The next Ningthou was the son who ___",
+       "options": [
+        "grew the grain",
+        "boxed it",
+        "sold it"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why did the king give a grain of rice?",
+       "a": "To test which son could think and grow."
+      },
+      {
+       "q": "What is the message of the story?",
+       "a": "A good leader grows and shares what he is given."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "If you were given one seed, what would you do with it? 4 lines.",
+       "a": "Apne shabdon me likho: Long ago in Manipur there was a wise king called Ningthou. He had three sons. The king grew old and thought, \"Who will rule after me?\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jo mila hai usko badhao aur baanto."
+  }
+ ]
+}

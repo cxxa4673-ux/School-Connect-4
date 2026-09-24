@@ -1,0 +1,150 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "IT Basics: Computer System and Peripherals",
+  "level": "secondary"
+ },
+ "chapterNo": 91,
+ "chapterTitle": "Revision Sheet aur Exam Tips",
+ "slug": "ch91-revision-sheet",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+  },
+  {
+   "type": "h2",
+   "text": "Chapter-wise mudde"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.1",
+   "items": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "IT Basics: Computer System and Peripherals: poora paath",
+    "Operating System and File Management: poora paath",
+    "Word Processing: Professional Documents: poora paath",
+    "Spreadsheet: Formulas, Functions and Charts: poora paath",
+    "Database Basics and DBMS: poora paath",
+    "Web Basics: HTML and Web Design: poora paath",
+    "Employability Skills: Communication: poora paath",
+    "Employability Skills: Self-management and Entrepreneurship: poora paath",
+    "Cyber Security and Digital Wellbeing: poora paath",
+    "Art: Drawing from Observation: poora paath",
+    "Art: Painting Techniques: poora paath",
+    "Art: Indian Art Heritage and Appreciation: poora paath",
+    "Physical Education: Fitness and Training: poora paath",
+    "Health: Nutrition and Lifestyle Diseases: poora paath",
+    "Health: First Aid and Emergency Care: poora paath",
+    "Health: Mental Health and Stress Management: poora paath",
+    "Physical Education: Team Games and Rules: poora paath",
+    "Physical Education: Adventure and Recreation: poora paath"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Zaroori shabd / terms"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.2",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: IT Basics: Computer System and Peripherals: poora paath."
+   ],
+   "answers": [
+    "IT Basics: Computer System and Peripherals: poora paath"
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "ajanta",
+    "antivirus",
+    "backup",
+    "bmi",
+    "body",
+    "burn",
+    "chart",
+    "communication",
+    "conservation",
+    "counsellor",
+    "countif",
+    "cpr",
+    "cpu",
+    "database",
+    "detox",
+    "driver",
+    "dry brush",
+    "entrepreneur",
+    "extension",
+    "feedback",
+    "fibre",
+    "filter",
+    "fitness",
+    "gear",
+    "gesture",
+    "html",
+    "hydration",
+    "hyperlink",
+    "invasion",
+    "journaling",
+    "lakshan",
+    "layering",
+    "listening",
+    "malware",
+    "mughal",
+    "negative space",
+    "nutrient",
+    "observation",
+    "overload",
+    "path",
+    "peripheral",
+    "phishing",
+    "primary key",
+    "rafting",
+    "recovery",
+    "recreation",
+    "reference",
+    "resume",
+    "rice",
+    "rotation",
+    "saanp",
+    "scoring",
+    "screening",
+    "self-management",
+    "sketchbook",
+    "skill",
+    "smart goal",
+    "sportsmanship",
+    "sql",
+    "storage"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Pehle woh chapters karo jinke marks zyada hain (board ki unit-wise weightage book ke aage likhi hai).",
+    "Har chapter ke \"Board ki drishti se\" box ko ek baar zaroor padho - usme wahi galtiyan likhi hain jo marks katati hain.",
+    "Numerical me formula, substitution, unit - teeno likho.",
+    "Answer ki bhasha saaf rakho; heading aur points me likhne se examiner ko marks dene me aasani hoti hai."
+   ]
+  }
+ ]
+}

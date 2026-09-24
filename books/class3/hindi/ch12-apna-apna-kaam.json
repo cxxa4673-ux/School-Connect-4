@@ -1,0 +1,200 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 12,
+  "chapterTitle": "Apna-Apna Kaam (Nibandh)",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Apna-Apna Kaam (Nibandh)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Apna-Apna Kaam (Nibandh) - nibandh | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Apna kaam khud karna - aatm-nirbharta (self-reliance)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Apna-Apna Kaam (Nibandh) - nibandh | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kaam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Apna-Apna Kaam (Nibandh) - nibandh | padho, samjho aur abhyas karo.",
+    "Apna kaam khud karna - aatm-nirbharta (self-reliance).",
+    "\"kaam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Har vyakti ka apna kaam aur zimmedari."
+  },
+  {
+   "type": "p",
+   "text": "Kaam chhota-bada nahi hota."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Har vyakti ka apna kaam aur zimmedari. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Har vyakti ka apna kaam aur zimmedari."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shram (labour) ka samman."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: aatm-nirbharta, shram aur zimmedari."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Vishay: aatm-nirbharta, shram aur zimmedari. - ise apne shabdon me samjhao.",
+    "\"shram\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vishay: aatm-nirbharta, shram aur zimmedari.",
+    "\"shram\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Aatm-nirbharta",
+     "self-reliance"
+    ],
+    [
+     "Zimmedari",
+     "duty"
+    ],
+    [
+     "Shram",
+     "labour"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Apna kaam khud karna kyun zaroori?",
+    "Kaam ka samman kaise karein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My chores",
+   "text": "Apne 3 kaam likho aur aaj poore karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kaam",
+    "atm-nirbharta",
+    "shram",
+    "zimmedari"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Apna kaam khud karne se kya milta hai?",
+       "options": [
+        "atm-vishwas",
+        "aalas",
+        "darr"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shram ka matlab?",
+       "options": [
+        "mehnat",
+        "aaram",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek kaam likho jo tum khud karte ho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Kaam karte samay kya pehne?",
+       "a": "Aaramdayak kapde."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne kaam khud karne par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Ek din ka apna kaam-chart likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek hafta apna kaam khud karo aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz ek naya kaam khud karo."
+  }
+ ]
+}

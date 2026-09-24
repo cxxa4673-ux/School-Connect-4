@@ -1,0 +1,431 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Determinants",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Determinants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Determinants - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Sarunik (determinant) - varg matrix se ek sankhya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.1",
+   "items": [
+    "Determinants - board pattern: formula + method + solved example. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"determinants\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Determinants - board pattern: formula + method + solved example.",
+    "Sarunik (determinant) - varg matrix se ek sankhya.",
+    "\"determinants\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "2x2 ka sarunik = ad - bc."
+  },
+  {
+   "type": "p",
+   "text": "3x3 ka sarunik - pehli pankti se expansion (asaar/cofactor)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.2",
+   "items": [
+    "3x3 ka sarunik - pehli pankti se expansion (asaar/cofactor). - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "3x3 ka sarunik - pehli pankti se expansion (asaar/cofactor)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sarunik ke gun: |A'| = |A|, |AB| = |A||B|, |kA| = k^n |A|."
+  },
+  {
+   "type": "p",
+   "text": "Sarunik ke gun se area nikaalna - triangle ka kshetrafal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.3",
+   "items": [
+    "Sarunik ke gun: |A'| = |A|, |AB| = |A||B|, |kA| = k^n |A|. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"determinants\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sarunik ke gun: |A'| = |A|, |AB| = |A||B|, |kA| = k^n |A|.",
+    "Sarunik ke gun se area nikaalna - triangle ka kshetrafal.",
+    "\"determinants\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Adjoint (sahayak) aur vyutkram (inverse) matrix: A^-1 = adj A / |A|."
+  },
+  {
+   "type": "p",
+   "text": "Vyutkram tabhi jab |A| != 0 (asinkular matrix)."
+  },
+  {
+   "type": "p",
+   "text": "Cramer ke niyam se samikaran hal karna."
+  },
+  {
+   "type": "p",
+   "text": "Rekhik samikaran (linear equations) ka hal matrix method se."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: geometry me area, economics me aur network analysis."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "2x2",
+     "ad - bc"
+    ],
+    [
+     "Inverse",
+     "adj A / |A|"
+    ],
+    [
+     "|AB|",
+     "|A||B|"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Inverse kab hoga?",
+    "|AB| ka sutra?",
+    "Triangle ka area sarunik se kaise?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Area check",
+   "text": "Ek kaagaz par triangle banao, bindu likho, area nikalo aur naapo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "determinants"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: inverse aur area ke sawaal - numerical me pakke karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: determinants.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "2x2 determinant?",
+       "options": [
+        "ad - bc",
+        "ab - cd",
+        "a + d"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "A^-1 = ?",
+       "options": [
+        "adj A / |A|",
+        "adj A x |A|",
+        "|A| / adj A"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "|AB| = ?",
+       "options": [
+        "|A||B|",
+        "|A| + |B|",
+        "0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Inverse ke liye |A| kaisa?",
+       "options": [
+        "!= 0",
+        "= 0",
+        "> 0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "|kA| = ?",
+       "options": [
+        "k^n |A|",
+        "k|A|",
+        "|A|"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Determinants - board pattern: formula + method + solved example\nKathan II: Sarunik (determinant) - varg matrix se ek sankhya",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Singular matrix kya hai?",
+       "a": "Jiska |A| = 0.",
+       "marks": 2
+      },
+      {
+       "q": "Adjoint kya hai?",
+       "a": "Cofactor matrix ka transpose.",
+       "marks": 2
+      },
+      {
+       "q": "Cramer niyam me kya nikaalta hai?",
+       "a": "x, y, z ke maan.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"2x2\" aur \"Inverse\" me do farak likho.",
+       "a": "2x2 - ad - bc; Inverse - adj A / |A|",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Cramer ke niyam se samikaran hal karna",
+       "a": "Cramer ke niyam se samikaran hal karna",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Rekhik samikaran (linear equations) ka hal matrix method se",
+       "a": "Rekhik samikaran (linear equations) ka hal matrix method se",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Determinants - board pattern: formula + method + solved example",
+       "a": "Determinants - board pattern: formula + method + solved example",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "|A| = 4 aur |B| = 3 to |AB| nikaalo.",
+       "a": "12.",
+       "marks": 5
+      },
+      {
+       "q": "Triangle ke shirsh (1,2), (3,4), (5,6) - area nikaalo.",
+       "a": "Sarunik = 0, so area 0 (collinear).",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Determinants - board pattern: formula + method + solved example Sarunik (determinant) - varg matrix se ek sankhya. 3x3 ka sarunik - pehli pankti se expansion (asaar/cofactor)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar determinants ke baare me likha hai - do line me batao.",
+         "a": "Determinants - board pattern: formula + method + solved example",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Sarunik (determinant) - varg matrix se ek sankhya",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "3x3 ka sarunik - pehli pankti se expansion (asaar/cofactor)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "2x2 determinant?",
+    "options": [
+     "ad - bc",
+     "ab - cd",
+     "a + d"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A^-1 = ?",
+    "options": [
+     "adj A / |A|",
+     "adj A x |A|",
+     "|A| / adj A"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "|AB| = ?",
+    "options": [
+     "|A||B|",
+     "|A| + |B|",
+     "0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Inverse ke liye |A| kaisa?",
+    "options": [
+     "!= 0",
+     "= 0",
+     "> 0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "|kA| = ?",
+    "options": [
+     "k^n |A|",
+     "k|A|",
+     "|A|"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Singular matrix kya hai?",
+    "a": "Jiska |A| = 0."
+   },
+   {
+    "q": "Adjoint kya hai?",
+    "a": "Cofactor matrix ka transpose."
+   },
+   {
+    "q": "Cramer niyam me kya nikaalta hai?",
+    "a": "x, y, z ke maan."
+   }
+  ],
+  "long": [
+   {
+    "q": "|A| = 4 aur |B| = 3 to |AB| nikaalo.",
+    "a": "12."
+   },
+   {
+    "q": "Triangle ke shirsh (1,2), (3,4), (5,6) - area nikaalo.",
+    "a": "Sarunik = 0, so area 0 (collinear)."
+   },
+   {
+    "q": "A = [[2,3],[1,4]] ka inverse nikaalo.",
+    "a": "A^-1 = 1/5 [[4,-3],[-1,2]]."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Kisi 3 binduon se triangle ka area sarunik se nikaalo.",
+    "a": "Apne shabdon me likho: Sarunik (determinant) - varg matrix se ek sankhya. 2x2 ka sarunik = ad - bc."
+   }
+  ]
+ }
+}

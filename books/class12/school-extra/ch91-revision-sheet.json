@@ -1,0 +1,91 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 1,
+  "chapterTitle": "Accountancy (Lekhashastra)",
+  "level": "senior"
+ },
+ "chapterNo": 91,
+ "chapterTitle": "Revision Sheet aur Exam Tips",
+ "slug": "ch91-revision-sheet",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+  },
+  {
+   "type": "h2",
+   "text": "Chapter-wise mudde"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.1",
+   "items": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Accountancy (Lekhashastra): poora paath",
+    "Business Studies: poora paath",
+    "Economics (Arthashastra): poora paath",
+    "Geography (Bhugol): poora paath",
+    "History (Itihaas): poora paath",
+    "Political Science (Rajnitishastra): poora paath",
+    "Psychology (Manovigyan): poora paath",
+    "Sociology (Samajshastra): poora paath",
+    "Physical Education (Sharirik Shiksha): poora paath",
+    "Computer Science / Informatics Practices: poora paath"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Zaroori shabd / terms"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.2",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: Accountancy (Lekhashastra): poora paath."
+   ],
+   "answers": [
+    "Accountancy (Lekhashastra): poora paath"
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "accountancy (lekhashastra)",
+    "business studies",
+    "economics (arthashastra)",
+    "geography (bhugol)",
+    "history (itihaas)",
+    "physical education (sharirik shiksha)",
+    "political science (rajnitishastra)",
+    "psychology (manovigyan)",
+    "sociology (samajshastra)"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Pehle woh chapters karo jinke marks zyada hain (board ki unit-wise weightage book ke aage likhi hai).",
+    "Har chapter ke \"Board ki drishti se\" box ko ek baar zaroor padho - usme wahi galtiyan likhi hain jo marks katati hain.",
+    "Numerical me formula, substitution, unit - teeno likho.",
+    "Answer ki bhasha saaf rakho; heading aur points me likhne se examiner ko marks dene me aasani hoti hai."
+   ]
+  }
+ ]
+}

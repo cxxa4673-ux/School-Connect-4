@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 13,
+  "chapterTitle": "Varnochcharana Shiksha (Uchcharan ke Sthaan)",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Varnochcharana Shiksha (Uchcharan ke Sthaan)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Varnochcharana Shiksha (Uchcharan ke Sthaan) - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya, nasikya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Varnochcharana Shiksha (Uchcharan ke Sthaan) - shabd-arth, subhashit aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kanthya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Varnochcharana Shiksha (Uchcharan ke Sthaan) - shabd-arth, subhashit aur abhyas.",
+    "Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya, nasikya.",
+    "\"kanthya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"Ka\" kanth se, \"cha\" talav se, \"ta\" murdhanya se."
+  },
+  {
+   "type": "p",
+   "text": "\"Pa\" oshth se, \"ma\" nasik se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "\"Ka\" kanth se, \"cha\" talav se, \"ta\" murdhanya se. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "\"Ka\" kanth se, \"cha\" talav se, \"ta\" murdhanya se."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sahi sthaan se uchcharan - sahi ucharan."
+  },
+  {
+   "type": "p",
+   "text": "Abhyas: 15 shabd sthaan ke saath likho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Sahi sthaan se uchcharan - sahi ucharan. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"murdhanya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sahi sthaan se uchcharan - sahi ucharan.",
+    "Abhyas: 15 shabd sthaan ke saath likho.",
+    "\"murdhanya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: shiksha aur uchcharan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Varna",
+    "Sthaan"
+   ],
+   "rows": [
+    [
+     "ka",
+     "kanth"
+    ],
+    [
+     "cha",
+     "talav"
+    ],
+    [
+     "ta",
+     "murdhanya"
+    ],
+    [
+     "pa",
+     "oshth"
+    ],
+    [
+     "ma",
+     "nasik"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Uchcharan ke kitne sthaan?",
+    "\"Ma\" kahan se bolte hain?",
+    "5 shabd likho sthaan ke saath?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Station chart",
+   "text": "Uchcharan sthaan ka chart banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kanthya",
+    "talavya",
+    "murdhanya",
+    "oshthya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "kanthya ka matlab kya hai?",
+       "options": [
+        "Uchcharan sthaan - kanthya, talavya, murdhanya, dantya,...",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya, nasikya. \"Ka\" kanth se, \"cha\" talav se, \"ta\" murdhanya se."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya, nasikya. \"Ka\" kanth se, \"cha\" talav se, \"ta\" murdhanya se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya, nasikya. \"Ka\" kanth se, \"cha\" talav se, \"ta\" murdhanya se."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya, nasikya. \"Ka\" kanth se, \"cha\" talav se, \"ta\" murdhanya se."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: table banao - varna aur sthaan."
+  }
+ ]
+}

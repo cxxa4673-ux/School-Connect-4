@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 3,
+  "chapterTitle": "Pehli Boond (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Pehli Boond (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pehli Boond (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Barish ki pehli boond ka sundar varnan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Pehli Boond (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"boond\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Pehli Boond (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Barish ki pehli boond ka sundar varnan.",
+    "\"boond\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sookhi dharti par boond ka jaadu - hariyali."
+  },
+  {
+   "type": "p",
+   "text": "Kisan ki khushi aur fasal ki aasha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Sookhi dharti par boond ka jaadu - hariyali. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Sookhi dharti par boond ka jaadu - hariyali.",
+    "Kisan ki khushi aur fasal ki aasha."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jal chakra - barish, nadi, samudra, badal."
+  },
+  {
+   "type": "p",
+   "text": "Boond ki keemat - jal sanrakshan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Jal chakra - barish, nadi, samudra, badal. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"dharti\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Jal chakra - barish, nadi, samudra, badal.",
+    "Boond ki keemat - jal sanrakshan.",
+    "\"dharti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: prakriti prem aur aasha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Boond",
+     "drop"
+    ],
+    [
+     "Hariyali",
+     "greenery"
+    ],
+    [
+     "Chakra",
+     "cycle"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pehli boond par kya hota hai?",
+    "Jal chakra samjhao?",
+    "Jal sanrakshan kyun zaroori?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rain watch",
+   "text": "Barish me khidki se 5 cheezein dekho aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "boond",
+    "barish",
+    "dharti",
+    "kisan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pehli boond kahan girti hai?",
+       "options": [
+        "sookhi dharti",
+        "nadi",
+        "samudra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mitti ki khushbu kya batati hai?",
+       "options": [
+        "barish aayi",
+        "garmi",
+        "thand"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Jal chakra kya hai?",
+       "a": "Paani ka chakra."
+      },
+      {
+       "q": "Kavi ke chitr ka ek udaharan likho.",
+       "a": "Hariyali/boond."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 6 line me likho.",
+       "a": "Saar: Barish ki pehli boond ka sundar varnan. Sookhi dharti par boond ka jaadu - hariyali."
+      },
+      {
+       "q": "Barish ke baad ka varnan 5 line me likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Barish ke din ka ek anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ke chitr (imagery) pehchan kar likho."
+  }
+ ]
+}

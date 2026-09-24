@@ -1,0 +1,443 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "Pair of Linear Equations in Two Variables",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Pair of Linear Equations in Two Variables",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Do rekhayein, ek hal - graphical se algebraic tak."
+  },
+  {
+   "type": "p",
+   "text": "Do chalar wale do raikhiya samikaran ka solution wo (x, y) hai jo donon ko santusht kare."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Do rekhayein, ek hal - graphical se algebraic tak. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"raikhiya samikaran\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Do rekhayein, ek hal - graphical se algebraic tak.",
+    "Do chalar wale do raikhiya samikaran ka solution wo (x, y) hai jo donon ko santusht kare.",
+    "\"raikhiya samikaran\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Graph me har samikaran ek seedhi rekha hai; solution unka kaatne ka bindu hai."
+  },
+  {
+   "type": "p",
+   "text": "Teen sambhavnayein: ek anokha hal (kaatt-ti rekhayein), koi hal nahi (samantar), anant hal (ek hi rekha)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Graph me har samikaran ek seedhi rekha hai; solution unka kaatne ka bindu hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Graph me har samikaran ek seedhi rekha hai; solution unka kaatne ka bindu hai.",
+    "Graph me har samikaran ek seedhi rekha hai; solution unka kaatne ka bindu hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Algebraic tarike: pratisthapan (substitution), vilopan (elimination) aur vajra-gunan (cross-multiplication)."
+  },
+  {
+   "type": "p",
+   "text": "Sharton me: a1/a2 != b1/b2 -> ek hal; a1/a2 = b1/b2 != c1/c2 -> koi hal nahi; a1/a2 = b1/b2 = c1/c2 -> anant hal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Algebraic tarike: pratisthapan (substitution), vilopan (elimination) aur vajra-gunan... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"vilopan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Algebraic tarike: pratisthapan (substitution), vilopan (elimination) aur vajra-gunan (cross-multiplication).",
+    "Sharton me: a1/a2 != b1/b2 -> ek hal; a1/a2 = b1/b2 != c1/c2 -> koi hal nahi; a1/a2 = b1/b2 = c1/c2 -> anant hal.",
+    "\"vilopan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shabd samasyaein: umar, number ke ankon, kaam-samay aur doori-chaal wali samasyaein aam hain."
+  },
+  {
+   "type": "p",
+   "text": "Board tip: samikaran banane se pehle chalar ka matlab likho - marks milte hain."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "2x + 3y = 12 aur x - y = 1 hal karo (elimination se).",
+   "text": "x = 1 + y rakho: 2(1+y) + 3y = 12 -> 2 + 5y = 12 -> y = 2, x = 3. Jawab: (3, 2)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shart",
+    "Graph",
+    "Hal"
+   ],
+   "rows": [
+    [
+     "a1/a2 != b1/b2",
+     "kaatt-ti rekhayein",
+     "ek anokha hal"
+    ],
+    [
+     "a1/a2 = b1/b2 != c1/c2",
+     "samantar",
+     "koi hal nahi"
+    ],
+    [
+     "a1/a2 = b1/b2 = c1/c2",
+     "ek hi rekha",
+     "anant hal"
+    ]
+   ],
+   "widths": [
+    200,
+    130,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Graph me solution kahan milta hai?",
+    "Vilopan vidhi kya hai?",
+    "Kab koi hal nahi hota?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Graph jodi",
+   "text": "x + y = 5 aur x - y = 1 ka graaf banao. Kaun se bindu par mili? Hal likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "raikhiya samikaran",
+    "pratisthapan",
+    "vilopan",
+    "samantar rekhayein"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: graph ke saath shart wali table likho - full marks."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: raikhiya samikaran, pratisthapan, vilopan, samantar rekhayein.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "x + y = 4, x - y = 2 ka hal?",
+       "options": [
+        "(3,1)",
+        "(2,2)",
+        "(0,4)"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Samantar rekhayein ka hal?",
+       "options": [
+        "koi nahi",
+        "ek",
+        "anant"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "a1/a2 = b1/b2 = c1/c2 ka matlab?",
+       "options": [
+        "anant hal",
+        "koi hal nahi",
+        "ek hal"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "2x + y = 7, y = 1 to x?",
+       "options": [
+        "3",
+        "4",
+        "2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Do samikaran ka hal kaise jaanchein?",
+       "options": [
+        "dono me rakh kar",
+        "guna kar",
+        "jod kar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Do rekhayein, ek hal - graphical se algebraic tak\nKathan II: Do chalar wale do raikhiya samikaran ka solution wo (x, y) hai jo donon ko santusht kare",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Vilopan vidhi ka ek step likho.",
+       "a": "Ek chalar ko hatane ke liye samikaran jodo/ghatao.",
+       "marks": 2
+      },
+      {
+       "q": "Kya x + y = 5 aur 2x + 2y = 10 ka hal hai?",
+       "a": "Anant hal (ek hi rekha).",
+       "marks": 2
+      },
+      {
+       "q": "Kaam-samay wali samasya me kya rakhte hain?",
+       "a": "Kaam ki dar (1/x per day).",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"a1/a2 != b1/b2\" aur \"a1/a2 = b1/b2 != c1/c2\" me do farak likho.",
+       "a": "a1/a2 != b1/b2 - kaatt-ti rekhayein; a1/a2 = b1/b2 != c1/c2 - samantar",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Do chalar wale do raikhiya samikaran ka solution wo (x, y) hai jo...",
+       "a": "Do chalar wale do raikhiya samikaran ka solution wo (x, y) hai jo donon ko santusht kare",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Graph me har samikaran ek seedhi rekha hai; solution unka kaatne ka...",
+       "a": "Graph me har samikaran ek seedhi rekha hai; solution unka kaatne ka bindu hai",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Board tip: samikaran banane se pehle chalar ka matlab likho - marks...",
+       "a": "Board tip: samikaran banane se pehle chalar ka matlab likho - marks milte hain",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Do sankhyaon ka jod 20 aur antar 4 hai - samikaran bana kar hal karo.",
+       "a": "x + y = 20, x - y = 4 -> x = 12, y = 8.",
+       "marks": 5
+      },
+      {
+       "q": "Pita ki umar beta se 3 guna hai; 5 saal baad 2 guna. Umar nikaalo.",
+       "a": "x = 3y; x + 5 = 2(y + 5) -> y = 5, x = 15.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Do rekhayein, ek hal - graphical se algebraic tak Do chalar wale do raikhiya samikaran ka solution wo (x, y) hai jo donon ko santusht kare. Graph me har samikaran ek seedhi rekha hai; solution unka kaatne ka bindu hai",
+       "sub": [
+        {
+         "q": "Passage ke anusaar raikhiya samikaran ke baare me likha hai - do line me batao.",
+         "a": "Do rekhayein, ek hal - graphical se algebraic tak",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Do chalar wale do raikhiya samikaran ka solution wo (x, y) hai jo donon ko santusht kare",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Graph me har samikaran ek seedhi rekha hai; solution unka kaatne ka bindu hai",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "x + y = 4, x - y = 2 ka hal?",
+    "options": [
+     "(3,1)",
+     "(2,2)",
+     "(0,4)"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Samantar rekhayein ka hal?",
+    "options": [
+     "koi nahi",
+     "ek",
+     "anant"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "a1/a2 = b1/b2 = c1/c2 ka matlab?",
+    "options": [
+     "anant hal",
+     "koi hal nahi",
+     "ek hal"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2x + y = 7, y = 1 to x?",
+    "options": [
+     "3",
+     "4",
+     "2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Do samikaran ka hal kaise jaanchein?",
+    "options": [
+     "dono me rakh kar",
+     "guna kar",
+     "jod kar"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Vilopan vidhi ka ek step likho.",
+    "a": "Ek chalar ko hatane ke liye samikaran jodo/ghatao."
+   },
+   {
+    "q": "Kya x + y = 5 aur 2x + 2y = 10 ka hal hai?",
+    "a": "Anant hal (ek hi rekha)."
+   },
+   {
+    "q": "Kaam-samay wali samasya me kya rakhte hain?",
+    "a": "Kaam ki dar (1/x per day)."
+   }
+  ],
+  "long": [
+   {
+    "q": "Do sankhyaon ka jod 20 aur antar 4 hai - samikaran bana kar hal karo.",
+    "a": "x + y = 20, x - y = 4 -> x = 12, y = 8."
+   },
+   {
+    "q": "Pita ki umar beta se 3 guna hai; 5 saal baad 2 guna. Umar nikaalo.",
+    "a": "x = 3y; x + 5 = 2(y + 5) -> y = 5, x = 15."
+   },
+   {
+    "q": "2x + 3y = 11, 2x - 4y = -24 ko vilopan se hal karo.",
+    "a": "Ghatane par 7y = 35 -> y = 5; x = -2. Hal (-2, 5)."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek boat 2 ghante me 20 km dhaara ke saath aur 2 ghante me 12 km dhaara ke viruddh jaati hai. Boat aur dhaara ki chaal nikaalo.",
+    "a": "x + y = 10, x - y = 6 -> x = 8 km/h, y = 2 km/h."
+   },
+   {
+    "q": "Ek dukaan me 3 pencil aur 2 copy 70 rupaye; 2 pencil aur 3 copy 80 rupaye. Daam nikaalo.",
+    "a": "3p + 2c = 70; 2p + 3c = 80 -> p = 10, c = 20."
+   }
+  ]
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 3,
+  "chapterTitle": "Ek Aashirwad (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Ek Aashirwad (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek Aashirwad (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Aashirwad (blessing) ki shakti ki kavita."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Ek Aashirwad (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"aashirwad\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek Aashirwad (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Aashirwad (blessing) ki shakti ki kavita.",
+    "\"aashirwad\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bado ka aashirwad aur uska prabhav."
+  },
+  {
+   "type": "p",
+   "text": "Sneh (affection) aur satkarma (good deeds)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Bado ka aashirwad aur uska prabhav. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bado ka aashirwad aur uska prabhav.",
+    "Sneh (affection) aur satkarma (good deeds)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bhagya aur purusharth (effort) ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Mann ki shuddhta se sab milta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Bhagya aur purusharth (effort) ka mel. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"purusharth\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bhagya aur purusharth (effort) ka mel.",
+    "Mann ki shuddhta se sab milta hai.",
+    "\"purusharth\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bhala karo, bhala pao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Aashirwad",
+     "blessing"
+    ],
+    [
+     "Purusharth",
+     "effort"
+    ],
+    [
+     "Shuddhta",
+     "purity"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aashirwad kisse mila?",
+    "Uska kya prabhav hua?",
+    "Kavita ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Good deed",
+   "text": "Aaj ek bhala kaam karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aashirwad",
+    "sneh",
+    "purusharth",
+    "bhagya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Aashirwad (blessing) ki shakti ki kavita",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Bado ka aashirwad aur uska prabhav",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Aashirwad (blessing) ki shakti ki kavita. Bado ka aashirwad aur uska prabhav."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Aashirwad (blessing) ki shakti ki kavita. Bado ka aashirwad aur uska prabhav."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Aashirwad (blessing) ki shakti ki kavita. Bado ka aashirwad aur uska prabhav."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: naitik (moral) wale answers me udaharan do."
+  }
+ ]
+}

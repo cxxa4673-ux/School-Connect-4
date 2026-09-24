@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 10,
+  "chapterTitle": "MS Word Basics",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "MS Word Basics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "MS Word Basics (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Word me patra, kahani aur project likhte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "MS Word Basics (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"word\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "MS Word Basics (Computer) - padho, samjho, karo.",
+    "Word me patra, kahani aur project likhte hain.",
+    "\"word\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Title bar, ribbon aur page dikhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bold, Italic, Underline se format."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "Title bar, ribbon aur page dikhta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Title bar, ribbon aur page dikhta hai.",
+    "Bold, Italic, Underline se format."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bullets aur numbering se list banti hai."
+  },
+  {
+   "type": "p",
+   "text": "Ctrl+S se save, Ctrl+P se print."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "Bullets aur numbering se list banti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bullet\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bullets aur numbering se list banti hai.",
+    "Ctrl+S se save, Ctrl+P se print.",
+    "\"bullet\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Shortcut"
+   ],
+   "rows": [
+    [
+     "Save",
+     "Ctrl+S"
+    ],
+    [
+     "Print",
+     "Ctrl+P"
+    ],
+    [
+     "Copy",
+     "Ctrl+C"
+    ],
+    [
+     "Paste",
+     "Ctrl+V"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ribbon kya hai?",
+    "Bullets ka kaam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Type a letter",
+   "text": "Word me 8 line ka patra likho aur save karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "word",
+    "ribbon",
+    "bullet",
+    "print"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "MS Word Basics ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Word me patra, kahani aur project likhte hain",
+        "Ye baat paath me nahi aati",
+        "Iska MS Word Basics se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "MS Word Basics ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Title bar, ribbon aur page dikhta hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "MS Word Basics ke bare me ek line likho.",
+       "a": "Word me patra, kahani aur project likhte hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: word"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "MS Word Basics par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

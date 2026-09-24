@@ -1,0 +1,210 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 6,
+  "chapterTitle": "Pressure, Winds, Storms and Cyclones",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Pressure, Winds, Storms and Cyclones",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hawa ka daba, toofan ka janm aur bachav ke niyam!"
+  },
+  {
+   "type": "p",
+   "text": "Pressure = bal / kshetrafal; kasai sandal (chappal) ka patla strap zyada pressure deta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Hawa ka daba, toofan ka janm aur bachav ke niyam! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"pressure\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Hawa ka daba, toofan ka janm aur bachav ke niyam!",
+    "Pressure = bal / kshetrafal; kasai sandal (chappal) ka patla strap zyada pressure deta hai.",
+    "\"pressure\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hawa ka daba (atmospheric pressure) sab taraf se lagta hai - isi se straw se paani peete hain."
+  },
+  {
+   "type": "p",
+   "text": "Garam hawa halki hoti hai aur upar jaati hai - wahan kam daba banta hai; thandi hawa wahan daudti hai = hawa (wind)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "Hawa ka daba (atmospheric pressure) sab taraf se lagta hai - isi se straw se paani peete... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Hawa ka daba (atmospheric pressure) sab taraf se lagta hai - isi se straw se paani peete hain.",
+    "Garam hawa halki hoti hai aur upar jaati hai - wahan kam daba banta hai; thandi hawa wahan daudti hai = hawa (wind)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Monsoon: samundar ki hawa zameen ki taraf - barish laati hai."
+  },
+  {
+   "type": "p",
+   "text": "Cyclone: garam samudra ke upar bana kam daba ka kendra; hawa chakkar me ghoomti hai. Kendra me shant \"aankh\" hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "Monsoon: samundar ki hawa zameen ki taraf - barish laati hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"monsoon\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Monsoon: samundar ki hawa zameen ki taraf - barish laati hai.",
+    "Cyclone: garam samudra ke upar bana kam daba ka kendra; hawa chakkar me ghoomti hai.",
+    "\"monsoon\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Warning: Doppler radar, satellite, INSAT; NDRF aur sarkar pehle se khabardar karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Bachav: pakke ghar me raho, khidki band karo, bijli ke taar se door, purane ped ke neeche mat khade ho, radio suno."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Pressure ka rishta"
+   ],
+   "rows": [
+    [
+     "Tez nok wali chhui",
+     "chhota area - zyada pressure"
+    ],
+    [
+     "Chappal ka lamba strap",
+     "bada area - kam pressure"
+    ],
+    [
+     "Straw",
+     "andar kam daba - paani chadhta hai"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pressure ka formula likho.",
+    "Wind kaise banta hai?",
+    "Cyclone aane par kya karna chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Straw test",
+   "text": "Ek glass paani me straw daalo aur peeyo. Ab straw ki tip par ungli rakh kar nikaalo - paani kyun ruka? Samjho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pressure",
+    "atmospheric pressure",
+    "monsoon",
+    "cyclone",
+    "Doppler radar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pressure = ?",
+       "options": [
+        "bal / kshetrafal",
+        "bal x kshetrafal",
+        "kshetrafal / bal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cyclone ke kendra ko kya kehte hain?",
+       "options": [
+        "aankh",
+        "dil",
+        "kona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cyclone ki khabar kis se?",
+       "options": [
+        "satellite aur radar",
+        "radio se",
+        "kitaab se"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Wind kaise banta hai?",
+       "a": "Garam hawa upar jaati hai, thandi hawa us jagah aati hai."
+      },
+      {
+       "q": "Cyclone me sabse tez hawa kahan?",
+       "a": "Aankh ke charon taraf."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Toofan ke waqt ghar me kya-kya karoge - 5 point likho.",
+       "a": "Khidki band, bijli ke taar se door, radio suno, paani aur torch rakho, sarkar ki khabar maano."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Hawa ka daba samjho - toofan se bachav karo."
+  }
+ ]
+}

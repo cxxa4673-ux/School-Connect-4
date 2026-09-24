@@ -1,0 +1,217 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 13,
+  "chapterTitle": "Sankhyaganana Nanu Sarala (Ginti)",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Sankhyaganana Nanu Sarala (Ginti)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sankhyaganana Nanu Sarala (Ginti) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit me ginti - ekah, dvau, trayah, chatvarah..."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Sankhyaganana Nanu Sarala (Ginti) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sankhya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sankhyaganana Nanu Sarala (Ginti) - shabd-arth, vakya aur abhyas.",
+    "Sanskrit me ginti - ekah, dvau, trayah, chatvarah...",
+    "\"sankhya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha."
+  },
+  {
+   "type": "p",
+   "text": "Ginti se vakyabhyas - \"mama dvau hastau\" (mere do haath)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha.",
+    "Ginti se vakyabhyas - \"mama dvau hastau\" (mere do haath)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ginti khel-khel me yaad hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Sankhyaganana saral hai - shabd ka arth \"ginti\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Ginti khel-khel me yaad hoti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"dvau\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ginti khel-khel me yaad hoti hai.",
+    "Sankhyaganana saral hai - shabd ka arth \"ginti\".",
+    "\"dvau\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sankhya aur abhyas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "ekah",
+     "ek"
+    ],
+    [
+     "dvau",
+     "do"
+    ],
+    [
+     "trayah",
+     "teen"
+    ],
+    [
+     "chatvarah",
+     "chaar"
+    ],
+    [
+     "pancha",
+     "paanch"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sanskrit me paanch ko kya kehte hain?",
+    "Ek se paanch tak likho?",
+    "Ginti kis kaam aati hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Count Sanskrit",
+   "text": "1 se 10 tak Sanskrit me ginti bolo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sankhya",
+    "ekah",
+    "dvau",
+    "trayah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "sankhya ka matlab kya hai?",
+       "options": [
+        "Sanskrit me ginti - ekah, dvau, trayah, chatvarah",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta,...",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Sanskrit me ginti - ekah, dvau, trayah, chatvarah... 1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Sanskrit me ginti - ekah, dvau, trayah, chatvarah... 1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: Sanskrit me ginti - ekah, dvau, trayah, chatvarah... 1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Sanskrit me ginti - ekah, dvau, trayah, chatvarah... 1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 1 se 10 tak Sanskrit ginti bolo."
+  }
+ ]
+}

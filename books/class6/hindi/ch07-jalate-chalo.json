@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 7,
+  "chapterTitle": "Jalate Chalo (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Jalate Chalo (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jalate Chalo (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Jalate chalo\" - andhere ko door karne ka sandesh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Jalate Chalo (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"deepak\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Jalate Chalo (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "\"Jalate chalo\" - andhere ko door karne ka sandesh.",
+    "\"deepak\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gyaan ka deepak roshni deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Andhkar - agyaan ka pratik."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Gyaan ka deepak roshni deta hai. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Gyaan ka deepak roshni deta hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mehnat aur lagan se rasta roshan hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavi yuvaon ko aage badhne ki prerna deta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Mehnat aur lagan se rasta roshan hota hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"andhkar\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mehnat aur lagan se rasta roshan hota hai.",
+    "Kavi yuvaon ko aage badhne ki prerna deta hai.",
+    "\"andhkar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: prerna, gyaan aur parishram."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Jalate chalo",
+     "roshni karo"
+    ],
+    [
+     "Andhkar",
+     "darkness"
+    ],
+    [
+     "Prerna",
+     "inspiration"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Jalate chalo\" ka aashay?",
+    "Gyaan ka deepak kaise jagta hai?",
+    "Kavita ka mool bhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Motivation diary",
+   "text": "Roz ek prerna wala vaakya likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "deepak",
+    "gyaan",
+    "andhkar",
+    "prerna"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita me kya jalana hai?",
+       "options": [
+        "gyaan ka deepak",
+        "khana",
+        "patjhad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Andhkar kis ka pratik?",
+       "options": [
+        "agyaan",
+        "roshni",
+        "khushi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Prerna ka matlab likho.",
+       "a": "Hosla dena."
+      },
+      {
+       "q": "Gyaan kaise badhta hai?",
+       "a": "Padhai aur mehnat se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 6 line me likho.",
+       "a": "Saar: \"Jalate chalo\" - andhere ko door karne ka sandesh. Gyaan ka deepak roshni deta hai."
+      },
+      {
+       "q": "Mehnat se kya badalta hai - 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek prerna wala vaakya likho jo tumhe aage badhata hai.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka mool bhav ek line me likho."
+  }
+ ]
+}

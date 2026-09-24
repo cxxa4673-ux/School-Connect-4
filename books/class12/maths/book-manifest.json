@@ -1,0 +1,30 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "tagline": "Class 12 Mathematics - formula tables, step-by-step method aur solved numericals",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class12/maths/ch01-relations-functions.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch02-inverse-trig.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch03-matrices.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch04-determinants.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch05-continuity-differentiability.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch06-application-derivatives.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch07-integrals.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch08-application-integrals.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch09-differential-equations.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch10-vector-algebra.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch11-three-dimensional-geometry.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch12-linear-programming.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch13-probability.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch90-sample-paper.json",
+  "/home/user/School-Connect-4/books/class12/maths/ch91-revision-sheet.json"
+ ],
+ "coverArt": "books/assets/senior-maths-board.jpg",
+ "howToUse": "Formula box yaad karo, phir solved example ka step khud likho. Graph wale chapters me graph banana kabhi na chhodo; answer key se apna hal milao."
+}

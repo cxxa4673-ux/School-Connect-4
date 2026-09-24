@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "My Elder Brother",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "My Elder Brother",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bhaiya bade hain, isliye hamesha gyaan dete hain - par kaam bhi karte hain!"
+  },
+  {
+   "type": "p",
+   "text": "My elder brother is two years older than me. He thinks he knows everything."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Bhaiya bade hain, isliye hamesha gyaan dete hain - par kaam bhi karte hain! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"elder - bada\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bhaiya bade hain, isliye hamesha gyaan dete hain - par kaam bhi karte hain!",
+    "Bhaiya bade hain, isliye hamesha gyaan dete hain - par kaam bhi karte hain!",
+    "\"elder - bada\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "When I ride my cycle too fast, he shouts, \"Slow down!\" When I eat only chips, he says, \"Eat your dal.\""
+  },
+  {
+   "type": "p",
+   "text": "One evening I fell off my cycle and hurt my knee. He ran to me, carried me home and washed my wound."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "When I ride my cycle too fast, he shouts, \"Slow down!\" When I eat only chips, he says,... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "When I ride my cycle too fast, he shouts, \"Slow down!\" When I eat only chips, he says, \"Eat your dal.\" One evening I fell off my cycle and hurt my knee.",
+    "He ran to me, carried me home and washed my wound."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "He gave me water and sat with me until I stopped crying."
+  },
+  {
+   "type": "p",
+   "text": "That night I understood - his words are not scolding, they are care."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "He gave me water and sat with me until I stopped crying. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"wound - zakhm\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "He gave me water and sat with me until I stopped crying.",
+    "That night I understood - his words are not scolding, they are care.",
+    "\"wound - zakhm\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bhaiya kis baat par tokte hain?",
+    "Girne par bhaiya ne kya kiya?",
+    "Bade bhai-behen ki baatein sunni chahiye? Kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sibling story",
+   "text": "Apne bhai-behen/dost ke saath hui ek achhi baat likho - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "elder - bada",
+    "care - parwah",
+    "wound - zakhm",
+    "advice - salah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Elder brother is ___ years older.",
+       "options": [
+        "two",
+        "five",
+        "ten"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He helped the narrator when he fell from the ___",
+       "options": [
+        "cycle",
+        "tree",
+        "roof"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "His words were actually ___",
+       "options": [
+        "care",
+        "fun",
+        "anger"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why did the brother shout \"slow down\"?",
+       "a": "He was worried the child would fall."
+      },
+      {
+       "q": "What did the narrator understand?",
+       "a": "That his brother cares for him."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines about someone elder who takes care of you.",
+       "a": "Apne shabdon me likho: My elder brother is two years older than me. He thinks he knows everything. When I ride my cycle too fast, he shouts, \"Slow down!\" When I eat only chips, he says, \"Eat your dal.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bade log tokte hain kyunki wo pyaar karte hain."
+  }
+ ]
+}

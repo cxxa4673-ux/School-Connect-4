@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 17,
+  "chapterTitle": "Craft: Paper and Fabric",
+  "level": "middle"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Craft: Paper and Fabric",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Craft: Paper and Fabric (Art Education) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Kaagaz mod kar (origami) aakaar banate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.1",
+   "items": [
+    "Craft: Paper and Fabric (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"origami\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Craft: Paper and Fabric (Art Education) - padho, samjho, karo.",
+    "Kaagaz mod kar (origami) aakaar banate hain.",
+    "\"origami\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Fabric painting kapde par design."
+  },
+  {
+   "type": "p",
+   "text": "Tie and dye me baandh kar rang bharte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.2",
+   "items": [
+    "Fabric painting kapde par design. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Fabric painting kapde par design.",
+    "Tie and dye me baandh kar rang bharte hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Block printing me chhapa (block) se chhapai."
+  },
+  {
+   "type": "p",
+   "text": "Handmade craft ke liye sabra zaroori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.3",
+   "items": [
+    "Block printing me chhapa (block) se chhapai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"tie dye\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Block printing me chhapa (block) se chhapai.",
+    "Handmade craft ke liye sabra zaroori.",
+    "\"tie dye\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Craft",
+    "Saman"
+   ],
+   "rows": [
+    [
+     "Origami",
+     "kaagaz"
+    ],
+    [
+     "Tie dye",
+     "kapda, rang"
+    ],
+    [
+     "Block",
+     "lakdi block"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Origami kya hai?",
+    "Tie and dye kaise karte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Craft item",
+   "text": "Ek origami aakaar ya fabric design banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "origami",
+    "fabric",
+    "tie dye",
+    "block print"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Craft: Paper and Fabric ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Kaagaz mod kar (origami) aakaar banate hain",
+        "Ye baat paath me nahi aati",
+        "Iska Craft: Paper and Fabric se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Craft: Paper and Fabric ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Fabric painting kapde par design",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Craft: Paper and Fabric ke bare me ek line likho.",
+       "a": "Kaagaz mod kar (origami) aakaar banate hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: origami"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Craft: Paper and Fabric par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

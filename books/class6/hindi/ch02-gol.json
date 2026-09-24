@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Gol (Sansmaran)",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Gol (Sansmaran)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gol (Sansmaran) - sansmaran | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Lekhak apne bachpan ka \"gol\" khel yaad karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Gol (Sansmaran) - sansmaran | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gol\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Gol (Sansmaran) - sansmaran | bhav-arth, shabd aur abhyas.",
+    "Lekhak apne bachpan ka \"gol\" khel yaad karte hain.",
+    "\"gol\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khel ke niyam simple par anand bharpoor."
+  },
+  {
+   "type": "p",
+   "text": "Gaon aur shahar ke khelon me farak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Khel ke niyam simple par anand bharpoor. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Khel ke niyam simple par anand bharpoor.",
+    "Gaon aur shahar ke khelon me farak."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khel se sharirik aur mansik vikas hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Aaj mobile ne khelon ki jagah le li - chintaa."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Khel se sharirik aur mansik vikas hota hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"niyam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Khel se sharirik aur mansik vikas hota hai.",
+    "Aaj mobile ne khelon ki jagah le li - chintaa.",
+    "\"niyam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: smriti, khel aur swasthya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sansmaran",
+     "yaadein"
+    ],
+    [
+     "Niyam",
+     "rule"
+    ],
+    [
+     "Anand",
+     "khushi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Gol khel kaisa tha?",
+    "Aaj ke khelon me kya badla?",
+    "Khel se kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Play day",
+   "text": "Ek purana khel doston ke saath khelo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gol",
+    "khel",
+    "niyam",
+    "swasthya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kya yaad karte hain?",
+       "options": [
+        "bachpan ka khel",
+        "school",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khel me kya zaroori?",
+       "options": [
+        "niyam",
+        "paisa",
+        "naam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Khel ka mahatva likho.",
+       "a": "Swasthya aur khushi."
+      },
+      {
+       "q": "Gaon ka ek khel likho.",
+       "a": "Gilli-danda, kabaddi, pitti."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne bachpan ka ek khel 6 line me likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Khel aur padhai me santulan par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek din mobile bina khelo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: sansmaran me samay ke kram (pehle, phir, aakhir) ka dhyan rakho."
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 9,
+  "chapterTitle": "Inside a Computer: Hardware and Software",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Inside a Computer: Hardware and Software",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Inside a Computer: Hardware and Software (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Hardware - computer ke dikhne wale hisse (monitor, keyboard)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Inside a Computer: Hardware and Software (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"hardware\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Inside a Computer: Hardware and Software (Computer) - padho, samjho, karo.",
+    "Hardware - computer ke dikhne wale hisse (monitor, keyboard).",
+    "\"hardware\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Software - chalane wale program (Paint, Word)."
+  },
+  {
+   "type": "p",
+   "text": "Hardware ke bina software nahi chalta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Software - chalane wale program (Paint, Word). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Software - chalane wale program (Paint, Word).",
+    "Hardware ke bina software nahi chalta."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Software ke bina hardware bekaar hai."
+  },
+  {
+   "type": "p",
+   "text": "Dono milkar computer banate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Software ke bina hardware bekaar hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"monitor\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Software ke bina hardware bekaar hai.",
+    "Dono milkar computer banate hain.",
+    "\"monitor\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Hardware",
+     "monitor, mouse"
+    ],
+    [
+     "Software",
+     "Paint, Word"
+    ],
+    [
+     "Both",
+     "computer"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hardware kya hai?",
+    "Software ka udaharan do?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sort list",
+   "text": "5 hardware aur 5 software ke naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "hardware",
+    "software",
+    "monitor",
+    "program"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Inside a Computer: Hardware and Software ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Hardware - computer ke dikhne wale hisse (monitor, keyboard)",
+        "Ye baat paath me nahi aati",
+        "Iska Inside a Computer: Hardware and Software se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Inside a Computer: Hardware and Software ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Software - chalane wale program (Paint, Word)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Inside a Computer: Hardware and Software ke bare me ek line likho.",
+       "a": "Hardware - computer ke dikhne wale hisse (monitor, keyboard)"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: hardware"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Inside a Computer: Hardware and Software par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

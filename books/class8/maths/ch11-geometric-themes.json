@@ -1,0 +1,221 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Exploring Some Geometric Themes",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Exploring Some Geometric Themes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Fractal, net aur 3D aakar - geometry ke naye kone!"
+  },
+  {
+   "type": "p",
+   "text": "Fractal wo aakar hai jo har baar chhote paimane par wahi dohraata hai - jaise Sierpinski triangle aur Koch snowflake."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Fractal, net aur 3D aakar - geometry ke naye kone! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"fractal\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Fractal, net aur 3D aakar - geometry ke naye kone!",
+    "Fractal wo aakar hai jo har baar chhote paimane par wahi dohraata hai - jaise Sierpinski triangle aur Koch snowflake.",
+    "\"fractal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "3D thos aakar ke prakar: ghan (cube), dhanakaar (cuboid), belan (cylinder), shanku (cone), goom (sphere), peeramid."
+  },
+  {
+   "type": "p",
+   "text": "Net (jaal) matlab 2D kaagaz par 3D aakar ka khula roop - isse dabba banta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "3D thos aakar ke prakar: ghan (cube), dhanakaar (cuboid), belan (cylinder), shanku... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "3D thos aakar ke prakar: ghan (cube), dhanakaar (cuboid), belan (cylinder), shanku (cone), goom (sphere), peeramid.",
+    "Net (jaal) matlab 2D kaagaz par 3D aakar ka khula roop - isse dabba banta hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "3D aakar ki 3 drishya (views): sammukh (front), paksh (side) aur upari (top)."
+  },
+  {
+   "type": "p",
+   "text": "Fractal ka istemaal computer graphics, antenna aur chikitsa me hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "3D aakar ki 3 drishya (views): sammukh (front), paksh (side) aur upari (top). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"3D aakar\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "3D aakar ki 3 drishya (views): sammukh (front), paksh (side) aur upari (top).",
+    "Fractal ka istemaal computer graphics, antenna aur chikitsa me hota hai.",
+    "\"3D aakar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Euler ka sutra: kono - kinare + chehre = 2 (jaise cube: 8 - 12 + 6 = 2)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Chehre",
+    "Kinare",
+    "Kone"
+   ],
+   "rows": [
+    [
+     "Ghan (cube)",
+     "6",
+     "12",
+     "8"
+    ],
+    [
+     "Belan (cylinder)",
+     "3",
+     "2",
+     "0"
+    ],
+    [
+     "Shanku (cone)",
+     "2",
+     "1",
+     "1"
+    ],
+    [
+     "Peeramid (square)",
+     "5",
+     "8",
+     "5"
+    ]
+   ],
+   "widths": [
+    150,
+    110,
+    110,
+    113
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Fractal kya hai?",
+    "Net kya hota hai?",
+    "Euler ka sutra likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Build a box",
+   "text": "Ek kagaz par cube ka net banao, kaato aur mod kar cube banao. Kono, kinare aur chehre gino."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "fractal",
+    "net (jaal)",
+    "3D aakar",
+    "Euler sutra"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Cube ke kitne kinare?",
+       "options": [
+        "12",
+        "8",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Euler sutra?",
+       "options": [
+        "V - E + F = 2",
+        "V + E + F = 2",
+        "V x E = F"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Koch snowflake kya hai?",
+       "options": [
+        "fractal",
+        "kon",
+        "belan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Belan me kitne kone hote hain?",
+       "a": "0."
+      },
+      {
+       "q": "Net kis kaam aata hai?",
+       "a": "3D aakar banane ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek cuboid (dabba) ka net banao aur likho uske 6 chehre kaun-kaun se hain.",
+       "a": "Apne shabdon me likho: Fractal wo aakar hai jo har baar chhote paimane par wahi dohraata hai - jaise Sierpinski triangle aur Koch snowflake. 3D thos aakar ke prakar: ghan (cube), dhanakaar (cuboid), belan (cylinder), shanku (cone), goom (sphere), peeramid."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "3D aakar ko samajhne ke liye net banao aur mod kar dekho."
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Swadesh (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Swadesh (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Swadesh (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Swadesh (apna desh) ke liye kavi ka prem."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Swadesh (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"swadesh\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Swadesh (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Swadesh (apna desh) ke liye kavi ka prem.",
+    "\"swadesh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki mitti, nadi aur logon ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Desh ki seva aur balidan ka bhav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Bharat ki mitti, nadi aur logon ka varnan. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bharat ki mitti, nadi aur logon ka varnan.",
+    "Desh ki seva aur balidan ka bhav."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Videsh me rah kar bhi desh ki yaad."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me ras aur alankar (simile, metaphor) ka prayog."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "Videsh me rah kar bhi desh ki yaad. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"mitti\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Videsh me rah kar bhi desh ki yaad.",
+    "Kavita me ras aur alankar (simile, metaphor) ka prayog.",
+    "\"mitti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: rashtra prem aur kartavya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Swadesh",
+     "apna desh"
+    ],
+    [
+     "Balidan",
+     "tyag"
+    ],
+    [
+     "Alankar",
+     "ornament of speech"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavi swadesh ko kya kehte hain?",
+    "Desh ke liye kya kar sakte hain?",
+    "Alankar ka ek udaharan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Patriot diary",
+   "text": "Desh ke liye 3 kaam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "swadesh",
+    "desh",
+    "mitti",
+    "balidan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Swadesh (apna desh) ke liye kavi ka prem",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Bharat ki mitti, nadi aur logon ka varnan",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Swadesh (apna desh) ke liye kavi ka prem. Bharat ki mitti, nadi aur logon ka varnan."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Swadesh (apna desh) ke liye kavi ka prem. Bharat ki mitti, nadi aur logon ka varnan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Swadesh (apna desh) ke liye kavi ka prem. Bharat ki mitti, nadi aur logon ka varnan."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka ras aur alankar alag likho."
+  }
+ ]
+}

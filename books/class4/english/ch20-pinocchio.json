@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 20,
+  "chapterTitle": "Pinocchio",
+  "level": "primary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Pinocchio",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Lakdi ka puthla jo jhooth bolne par lamba hota gaya - Pinocchio!"
+  },
+  {
+   "type": "p",
+   "text": "A woodcarver named Geppetto made a puppet of wood and called him Pinocchio."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 20.1",
+   "items": [
+    "Lakdi ka puthla jo jhooth bolne par lamba hota gaya - Pinocchio! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"puppet\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Lakdi ka puthla jo jhooth bolne par lamba hota gaya - Pinocchio!",
+    "A woodcarver named Geppetto made a puppet of wood and called him Pinocchio.",
+    "\"puppet\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "That night a fairy gave the puppet life. \"Be good,\" she said, \"and one day you will be a real boy.\""
+  },
+  {
+   "type": "p",
+   "text": "But Pinocchio loved to play. He ran away from school to see a puppet show."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 20.2",
+   "items": [
+    "That night a fairy gave the puppet life. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "That night a fairy gave the puppet life.",
+    "\"Be good,\" she said, \"and one day you will be a real boy.\" But Pinocchio loved to play."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "He told lies to Geppetto. Every time he lied, his nose grew longer!"
+  },
+  {
+   "type": "p",
+   "text": "After many troubles he helped Geppetto when a big fish swallowed the old man."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 20.3",
+   "items": [
+    "Every time he lied, his nose grew longer! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"truth\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Every time he lied, his nose grew longer!",
+    "After many troubles he helped Geppetto when a big fish swallowed the old man.",
+    "\"truth\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "The fairy saw his good heart. She made him a real boy at last."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Geppetto ne Pinocchio ko kis cheez se banaya?",
+    "Jhooth bolne par kya hota tha?",
+    "Pinocchio dobara achha kaise bana?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Truth chart",
+   "text": "Ek hafte tak likho - tumne roz sach bola ya jhooth. Sach bolne par kaisa laga?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "puppet",
+    "fairy",
+    "truth",
+    "brave"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pinocchio was made of ___",
+       "options": [
+        "wood",
+        "steel",
+        "clay"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "When Pinocchio lied his ___ grew longer.",
+       "options": [
+        "nose",
+        "hair",
+        "ears"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who made Pinocchio a real boy?",
+       "options": [
+        "the fairy",
+        "Geppetto",
+        "the fish"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why did the fairy help Pinocchio?",
+       "a": "Because he was brave and kind."
+      },
+      {
+       "q": "What happened when he lied?",
+       "a": "His nose grew longer."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 5 lines about a time you told the truth even when it was hard.",
+       "a": "Apne shabdon me likho: A woodcarver named Geppetto made a puppet of wood and called him Pinocchio. That night a fairy gave the puppet life. \"Be good,\" she said, \"and one day you will be a real boy.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sach bolne se sab tum par bharosa karte hain."
+  }
+ ]
+}

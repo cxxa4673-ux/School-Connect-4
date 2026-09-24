@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Working with Fractions",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Working with Fractions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bhinn ka guna, bhaag aur tulana - sab aasan!"
+  },
+  {
+   "type": "p",
+   "text": "Bhinn ke prakar: uchit, visham aur mishrit. 7/3 = 2 1/3."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Bhinn ka guna, bhaag aur tulana - sab aasan! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bhinn (fraction)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bhinn ka guna, bhaag aur tulana - sab aasan!",
+    "Bhinn ke prakar: uchit, visham aur mishrit.",
+    "\"bhinn (fraction)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bhinnon ka guna: ansh x ansh, har x har. 2/3 x 4/5 = 8/15."
+  },
+  {
+   "type": "p",
+   "text": "Bhinnon ka bhaag: pehli bhinn x doosri ka ulta. 2/3 ÷ 4/5 = 2/3 x 5/4 = 10/12 = 5/6."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "Bhinnon ka guna: ansh x ansh, har x har. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bhinnon ka guna: ansh x ansh, har x har.",
+    "Bhinnon ka bhaag: pehli bhinn x doosri ka ulta."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tulana ke liye har samaan karo: 2/3 aur 3/5 ko 15 har wali bhinn banao - 10/15 aur 9/15, yaani 2/3 bada."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankriya",
+    "Tarika"
+   ],
+   "rows": [
+    [
+     "Jod/Ghatav",
+     "har barabar karo"
+    ],
+    [
+     "Guna",
+     "ansh x ansh, har x har"
+    ],
+    [
+     "Bhaag",
+     "doosri bhinn ko ulta karke guna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "Tulana ke liye har samaan karo: 2/3 aur 3/5 ko 15 har wali bhinn banao - 10/15 aur 9/15,... - ise apne shabdon me samjhao.",
+    "\"Bhaag\" kya hota hai?",
+    "\"bhaag (divide)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Tulana ke liye har samaan karo: 2/3 aur 3/5 ko 15 har wali bhinn banao - 10/15 aur 9/15, yaani 2/3 bada.",
+    "doosri bhinn ko ulta karke guna",
+    "\"bhaag (divide)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "2/3 x 3/4 kitna hoga?",
+    "Bhinn ka bhaag kaise karte hain?",
+    "2/5 aur 3/7 me kaun bada hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fraction recipes",
+   "text": "Ek recipe aadhe hisse me banani hai - jo samaan 1 1/2 cup thi, ab kitni hogi? 3 cheezein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhinn (fraction)",
+    "guna (multiply)",
+    "bhaag (divide)",
+    "mishrit (mixed)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "2/5 x 3/4 = ?",
+       "options": [
+        "6/20",
+        "5/9",
+        "6/9"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "3/4 ÷ 1/2 = ?",
+       "options": [
+        "3/2",
+        "3/8",
+        "2/3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 1/2 kaisi bhinn hai?",
+       "options": [
+        "mishrit",
+        "uchit",
+        "visham"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "4/5 ko dashamlav me badlo.",
+       "a": "0.8."
+      },
+      {
+       "q": "5/6 aur 7/9 me kaun bada hai?",
+       "a": "5/6 (15/18 > 14/18)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek tanki ka 2/5 hissa pehle din aur 1/3 hissa doosre din bhara. Kul kitna bhara? Bacha kitna?",
+       "a": "11/15 bhara, 4/15 bacha."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bhaag me doosri bhinn palat jaati hai - ye mat bhoolna."
+  }
+ ]
+}

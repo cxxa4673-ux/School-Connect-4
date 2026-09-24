@@ -1,0 +1,145 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 1,
+  "chapterTitle": "Exploring: Entering the World of Secondary Science",
+  "level": "senior"
+ },
+ "chapterNo": 91,
+ "chapterTitle": "Revision Sheet aur Exam Tips",
+ "slug": "ch91-revision-sheet",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+  },
+  {
+   "type": "h2",
+   "text": "Chapter-wise mudde"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.1",
+   "items": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Exploring: Entering the World of Secondary Science: Vaigyanik vidhi ka ek udaharan",
+    "Cell: The Building Block of Life: poora paath",
+    "Tissues in Action: poora paath",
+    "Describing Motion Around Us: Solved example",
+    "Exploring Mixtures and their Separation: poora paath",
+    "How Forces Affect Motion: Solved example",
+    "Work, Energy and Simple Machines: Solved example",
+    "Journey Inside the Atom: poora paath",
+    "Atomic Foundation of Matter: Solved example",
+    "Sound Waves: Characteristics and Applications: poora paath",
+    "Reproduction: How Life Continues: poora paath",
+    "Patterns in Life: Diversity and Classification: poora paath",
+    "Earth as a System: Energy, Matter, and Life: poora paath"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Zaroori shabd / terms"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.2",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: Exploring: Entering the World of Secondary Science: Vaigyanik vidhi ka."
+   ],
+   "answers": [
+    "Exploring: Entering the World of Secondary Science: Vaigyanik vidhi ka ek udaharan"
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Avogadro sankhya",
+    "Newton ke niyam",
+    "SI unit",
+    "aavritti",
+    "atom",
+    "bal",
+    "bhumandal",
+    "binomial",
+    "cell",
+    "chaal",
+    "chakra",
+    "chloroplast",
+    "chromatography",
+    "cytoplasm",
+    "decibel",
+    "echo",
+    "electron",
+    "epithelial",
+    "fertilisation",
+    "gati",
+    "hypothesis",
+    "ion",
+    "isotope",
+    "jadatva",
+    "jalmandal",
+    "jeevmandal",
+    "kaam",
+    "kingdom",
+    "mitochondria",
+    "mixture",
+    "mol",
+    "molar mass",
+    "neuron",
+    "neutron",
+    "nucleus",
+    "observation",
+    "oorja",
+    "phloem",
+    "pollination",
+    "prajanan",
+    "proton",
+    "puberty",
+    "pulley",
+    "sanrakshan",
+    "santulan",
+    "sanveg",
+    "saral yantra",
+    "scientific method",
+    "shakti",
+    "shudh padarth",
+    "sonar",
+    "suspension",
+    "tarang",
+    "tissue",
+    "tvaran",
+    "utpadan",
+    "valence",
+    "vargikaran",
+    "vayumandal",
+    "veg"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Pehle woh chapters karo jinke marks zyada hain (board ki unit-wise weightage book ke aage likhi hai).",
+    "Har chapter ke \"Board ki drishti se\" box ko ek baar zaroor padho - usme wahi galtiyan likhi hain jo marks katati hain.",
+    "Numerical me formula, substitution, unit - teeno likho.",
+    "Answer ki bhasha saaf rakho; heading aur points me likhne se examiner ko marks dene me aasani hoti hai."
+   ]
+  }
+ ]
+}

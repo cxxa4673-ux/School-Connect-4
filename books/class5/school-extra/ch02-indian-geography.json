@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 2,
+  "chapterTitle": "Indian Geography",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Indian Geography",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Indian Geography (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Uttar me Himalaya - sabse uncha pahad."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Indian Geography (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"himalaya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Indian Geography (GK) - padho, samjho, karo.",
+    "Uttar me Himalaya - sabse uncha pahad.",
+    "\"himalaya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Himalaya se nadiyan nikalta hain - Ganga, Yamuna."
+  },
+  {
+   "type": "p",
+   "text": "Dakshin me plateau (pathar ka maidan)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Himalaya se nadiyan nikalta hain - Ganga, Yamuna. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Himalaya se nadiyan nikalta hain - Ganga, Yamuna.",
+    "Dakshin me plateau (pathar ka maidan)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pashchim me Thar registan, purv me Brahmaputra maidan."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki jeev-vividhata (biodiversity) anokhi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Pashchim me Thar registan, purv me Brahmaputra maidan. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"registan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Pashchim me Thar registan, purv me Brahmaputra maidan.",
+    "Bharat ki jeev-vividhata (biodiversity) anokhi.",
+    "\"registan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Pahad",
+     "Himalaya"
+    ],
+    [
+     "Maidan",
+     "Ganga"
+    ],
+    [
+     "Registan",
+     "Thar"
+    ],
+    [
+     "Tat",
+     "samudra"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Himalaya kahan hai?",
+    "Registan kahan hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Relief map",
+   "text": "Bharat ke bhag likho (pahad, maidan, registan)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "himalaya",
+    "plateau",
+    "registan",
+    "maidan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Indian Geography ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Uttar me Himalaya - sabse uncha pahad",
+        "Ye baat paath me nahi aati",
+        "Iska Indian Geography se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Indian Geography ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Himalaya se nadiyan nikalta hain - Ganga, Yamuna",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Indian Geography ke bare me ek line likho.",
+       "a": "Uttar me Himalaya - sabse uncha pahad"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: himalaya"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Indian Geography par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

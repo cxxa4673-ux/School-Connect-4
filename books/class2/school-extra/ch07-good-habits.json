@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 7,
+  "chapterTitle": "Good Habits",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Good Habits",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Good Habits (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Subah jaldi uthna aur daant saaf karna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Good Habits (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"saaf\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Good Habits (GK) - padho, samjho, karo.",
+    "Subah jaldi uthna aur daant saaf karna.",
+    "\"saaf\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khaane se pehle haath dhona."
+  },
+  {
+   "type": "p",
+   "text": "Roz nahana aur saaf kapde pehnna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Roz nahana aur saaf kapde pehnna. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Roz nahana aur saaf kapde pehnna."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nakhoon chhote rakhna aur baal saaf."
+  },
+  {
+   "type": "p",
+   "text": "Tim par khana, padhna aur sona."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Nakhoon chhote rakhna aur baal saaf. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"aadat\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Nakhoon chhote rakhna aur baal saaf.",
+    "Tim par khana, padhna aur sona.",
+    "\"aadat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samay",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Subah",
+     "brush, nahana"
+    ],
+    [
+     "School",
+     "padhna"
+    ],
+    [
+     "Raat",
+     "jaldi sona"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Subah kaun-kaun se kaam karte ho?",
+    "Safai se kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Habit chart",
+   "text": "Apne 5 good habits likho aur roz tick karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "saaf",
+    "subah",
+    "aadat",
+    "swasthya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Good Habits ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Subah jaldi uthna aur daant saaf karna",
+        "Ye baat paath me nahi aati",
+        "Iska Good Habits se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Good Habits ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Khaane se pehle haath dhona",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Good Habits ke bare me ek line likho.",
+       "a": "Subah jaldi uthna aur daant saaf karna"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: saaf"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Good Habits par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

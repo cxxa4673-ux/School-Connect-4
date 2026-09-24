@@ -1,0 +1,429 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Differential Equations",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Differential Equations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Differential Equations - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Avyavart samikaran (differential equation) - derivative wala samikaran."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Differential Equations - board pattern: formula + method + solved example. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"differential equations\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Differential Equations - board pattern: formula + method + solved example.",
+    "Avyavart samikaran (differential equation) - derivative wala samikaran.",
+    "\"differential equations\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Koti (order) - sabse zyada derivative ki koti; ghaat (degree) - us derivative ki ghaat."
+  },
+  {
+   "type": "p",
+   "text": "Samanya hal (general solution) - arbitrary constants ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Koti (order) - sabse zyada derivative ki koti; ghaat (degree) - us derivative ki ghaat. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Koti (order) - sabse zyada derivative ki koti; ghaat (degree) - us derivative ki ghaat.",
+    "Samanya hal (general solution) - arbitrary constants ke saath."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishisht hal (particular solution) - constants ke maan milne par."
+  },
+  {
+   "type": "p",
+   "text": "Chal (variable) alag karne wali vidhi (separation of variables)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Vishisht hal (particular solution) - constants ke maan milne par. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"differential equations\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vishisht hal (particular solution) - constants ke maan milne par.",
+    "Chal (variable) alag karne wali vidhi (separation of variables).",
+    "\"differential equations\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samghati (homogeneous) samikaran - y = vx rakh kar hal."
+  },
+  {
+   "type": "p",
+   "text": "Rekhik (linear) samikaran: dy/dx + Py = Q; IF = e^(int P dx)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me ganit ka itihaas - yeh adhyay hamari parampara se jodta hai."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: jansankhya vriddhi, radioactive kshaya, cooling, aur circuit."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Vidhi"
+   ],
+   "rows": [
+    [
+     "Variable separable",
+     "alag karo aur integrate"
+    ],
+    [
+     "Linear",
+     "IF = e^(int P dx)"
+    ],
+    [
+     "Homogeneous",
+     "y = vx rakho"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Order aur degree me farak?",
+    "IF ka sutra?",
+    "General aur particular hal me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cooling curve",
+   "text": "Garam paani ka taap 5 min me naapo - thanda hone ki chaal likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "differential equations"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: linear aur variable separable ke sawaal - board me har baar."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: differential equations.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "dy/dx + Py = Q me IF?",
+       "options": [
+        "e^(int P dx)",
+        "int Q dx",
+        "P Q"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Order ka matlab?",
+       "options": [
+        "sabse zyada derivative ki koti",
+        "ghaat",
+        "degree"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Variable separable me?",
+       "options": [
+        "variables alag",
+        "koi change nahi",
+        "y = vx"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Homogeneous me kya rakhein?",
+       "options": [
+        "y = vx",
+        "y = x + v",
+        "y = 0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "General solution me?",
+       "options": [
+        "arbitrary constant",
+        "koi constant nahi",
+        "ek hi hal"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Differential Equations - board pattern: formula + method + solved example\nKathan II: Avyavart samikaran (differential equation) - derivative wala samikaran",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Degree kya hai?",
+       "a": "Sabse zyada derivative ki ghaat (power).",
+       "marks": 2
+      },
+      {
+       "q": "Particular solution kab milta hai?",
+       "a": "Initial condition dene par.",
+       "marks": 2
+      },
+      {
+       "q": "Ek upyog likho.",
+       "a": "Jansankhya vriddhi ka model.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Variable separable\" aur \"Linear\" me do farak likho.",
+       "a": "Variable separable - alag karo aur integrate; Linear - IF = e^(int P dx)",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Avyavart samikaran (differential equation) - derivative wala samikaran",
+       "a": "Avyavart samikaran (differential equation) - derivative wala samikaran",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Samghati (homogeneous) samikaran - y = vx rakh kar hal",
+       "a": "Samghati (homogeneous) samikaran - y = vx rakh kar hal",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Rekhik (linear) samikaran: dy/dx + Py = Q; IF = e^(int P dx)",
+       "a": "Rekhik (linear) samikaran: dy/dx + Py = Q; IF = e^(int P dx)",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "dy/dx = 2x hal karo.",
+       "a": "y = x^2 + C.",
+       "marks": 5
+      },
+      {
+       "q": "dy/dx + y = 1 hal karo.",
+       "a": "IF = e^x; y = 1 + C e^-x.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Differential Equations - board pattern: formula + method + solved example Avyavart samikaran (differential equation) - derivative wala samikaran. Koti (order) - sabse zyada derivative ki koti; ghaat (degree) - us derivative ki ghaat",
+       "sub": [
+        {
+         "q": "Passage ke anusaar differential equations ke baare me likha hai - do line me batao.",
+         "a": "Differential Equations - board pattern: formula + method + solved example",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Avyavart samikaran (differential equation) - derivative wala samikaran",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Koti (order) - sabse zyada derivative ki koti; ghaat (degree) - us derivative ki ghaat",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "dy/dx + Py = Q me IF?",
+    "options": [
+     "e^(int P dx)",
+     "int Q dx",
+     "P Q"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Order ka matlab?",
+    "options": [
+     "sabse zyada derivative ki koti",
+     "ghaat",
+     "degree"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Variable separable me?",
+    "options": [
+     "variables alag",
+     "koi change nahi",
+     "y = vx"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Homogeneous me kya rakhein?",
+    "options": [
+     "y = vx",
+     "y = x + v",
+     "y = 0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "General solution me?",
+    "options": [
+     "arbitrary constant",
+     "koi constant nahi",
+     "ek hi hal"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Degree kya hai?",
+    "a": "Sabse zyada derivative ki ghaat (power)."
+   },
+   {
+    "q": "Particular solution kab milta hai?",
+    "a": "Initial condition dene par."
+   },
+   {
+    "q": "Ek upyog likho.",
+    "a": "Jansankhya vriddhi ka model."
+   }
+  ],
+  "long": [
+   {
+    "q": "dy/dx = 2x hal karo.",
+    "a": "y = x^2 + C."
+   },
+   {
+    "q": "dy/dx + y = 1 hal karo.",
+    "a": "IF = e^x; y = 1 + C e^-x."
+   },
+   {
+    "q": "Radioactive kshaya ka samikaran likho aur hal karo.",
+    "a": "dN/dt = -kN; N = N0 e^-kt."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Aryabhata ka ek ganit yogdan likho - 3 line.",
+    "a": "Shunya, pi ka maan, sine tables."
+   }
+  ]
+ }
+}

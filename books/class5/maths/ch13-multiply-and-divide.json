@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Mathematics",
+  "chapterNo": 13,
+  "chapterTitle": "Ways to Multiply and Divide",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Ways to Multiply and Divide",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Guna aur bhaag ke shortcut - bade number bhi aasan!"
+  },
+  {
+   "type": "p",
+   "text": "Guna karne ke liye number ko toda ja sakta hai: 25 x 12 = 25 x 10 + 25 x 2 = 250 + 50 = 300."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Guna aur bhaag ke shortcut - bade number bhi aasan! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"guna (multiply)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Guna aur bhaag ke shortcut - bade number bhi aasan!",
+    "Guna karne ke liye number ko toda ja sakta hai: 25 x 12 = 25 x 10 + 25 x 2 = 250 + 50 = 300.",
+    "\"guna (multiply)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bhaag me baar-baar ghatana nahi karna - table ya todne ka tarika use karo."
+  },
+  {
+   "type": "p",
+   "text": "Bhaag ka jawaab = bhagphal (quotient) + shesh (remainder)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Bhaag me baar-baar ghatana nahi karna - table ya todne ka tarika use karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bhaag me baar-baar ghatana nahi karna - table ya todne ka tarika use karo.",
+    "Bhaag ka jawaab = bhagphal (quotient) + shesh (remainder)."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sawaal",
+    "Todne ka tarika",
+    "Jawaab"
+   ],
+   "rows": [
+    [
+     "25 x 12",
+     "25 x 10 + 25 x 2",
+     "300"
+    ],
+    [
+     "99 x 5",
+     "100 x 5 - 5",
+     "495"
+    ],
+    [
+     "144 / 12",
+     "12 x 12",
+     "12"
+    ],
+    [
+     "125 / 5",
+     "25 x 5",
+     "25"
+    ]
+   ],
+   "widths": [
+    120,
+    200,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "25 x 12 ka aasan tarika batao.",
+    "Bhaag me shesh kya hota hai?",
+    "99 x 7 jaldi kaise nikaloge?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "\"144 / 12\" kya hota hai?",
+    "\"bhagphal (quotient)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "12 x 12",
+    "\"bhagphal (quotient)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Quick maths",
+   "text": "5 aise gune banao jinme 100 ke aas-paas ke numbers hon (99, 101, 98) aur jaldi jawaab nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "guna (multiply)",
+    "bhaag (divide)",
+    "bhagphal (quotient)",
+    "shesh (remainder)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "99 x 6 = ?",
+       "options": [
+        "594",
+        "606",
+        "5940"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "150 / 5 = ?",
+       "options": [
+        "30",
+        "25",
+        "35"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "17 x 3 = 51, to 51 / 3 = ?",
+       "options": [
+        "17",
+        "3",
+        "51"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "25 x 16 ka tarika batao aur jawaab likho.",
+       "a": "25 x 16 = 400."
+      },
+      {
+       "q": "Shesh kab hota hai?",
+       "a": "Jab number poora-poora baant na sake."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek dukan me 1 din me 125 toffee bikti hain. 8 din me kitni? Bhaag se check karo.",
+       "a": "1000 toffees; har din 125."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Guna ka ulta bhaag hai - jawaab check kar sakte ho."
+  }
+ ]
+}

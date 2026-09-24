@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 15,
+  "chapterTitle": "Bharat (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Bharat (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bharat (Kavita) - kavita | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki sundarta aur vividhata (diversity)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.1",
+   "items": [
+    "Bharat (Kavita) - kavita | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bharat\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bharat (Kavita) - kavita | padho, samjho aur abhyas karo.",
+    "Bharat ki sundarta aur vividhata (diversity).",
+    "\"bharat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Himalaya, Ganga, samudra, registan - sab Bharat me."
+  },
+  {
+   "type": "p",
+   "text": "Anek bhasha, tyohaar aur khaan-paan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.2",
+   "items": [
+    "Himalaya, Ganga, samudra, registan - sab Bharat me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Himalaya, Ganga, samudra, registan - sab Bharat me.",
+    "Anek bhasha, tyohaar aur khaan-paan."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sabhi Bharatiya bhai-behen - ekta."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: desh prem, vividhata aur ekta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.3",
+   "items": [
+    "Sabhi Bharatiya bhai-behen - ekta. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"ganga\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sabhi Bharatiya bhai-behen - ekta.",
+    "Vishay: desh prem, vividhata aur ekta.",
+    "\"ganga\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthaan",
+    "Vishesta"
+   ],
+   "rows": [
+    [
+     "Himalaya",
+     "sabse uncha pahad"
+    ],
+    [
+     "Ganga",
+     "pavitra nadi"
+    ],
+    [
+     "Thar",
+     "registan"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bharat me kya-kya hai?",
+    "Ekta kaise dikhti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "India map",
+   "text": "Bharat ka naksha banao aur rashtrapati ke sthaan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bharat",
+    "himalaya",
+    "ganga",
+    "ekta"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Himalaya kaisa hai?",
+       "options": [
+        "sabse uncha",
+        "chhota",
+        "samudra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me kitni bhashayein?",
+       "options": [
+        "anek",
+        "ek",
+        "do"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek rashtra-prateek likho.",
+       "a": "Tiranga."
+      },
+      {
+       "q": "Ek tyohaar ka naam likho.",
+       "a": "Diwali, Holi, Id."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Bharat ki sundarta par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Ekta par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Bharat ka naksha banao aur 3 sthaan likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ko bhaav ke saath padho."
+  }
+ ]
+}

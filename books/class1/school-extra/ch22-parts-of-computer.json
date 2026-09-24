@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 22,
+  "chapterTitle": "Parts of a Computer",
+  "level": "primary"
+ },
+ "chapterNo": 22,
+ "chapterTitle": "Parts of a Computer",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Parts of a Computer (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Monitor - TV jaisa screen."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 22.1",
+   "items": [
+    "Parts of a Computer (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "\"monitor\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Parts of a Computer (Computer) - padho, samjho, karo.",
+    "\"monitor\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Keyboard - buttons wala, likhne ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Mouse - chhota, arrow chalane ke liye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 22.2",
+   "items": [
+    "Keyboard - buttons wala, likhne ke liye. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Keyboard - buttons wala, likhne ke liye.",
+    "Mouse - chhota, arrow chalane ke liye."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "CPU - computer ka dimaag."
+  },
+  {
+   "type": "p",
+   "text": "Printer - kaagaz par chhapna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 22.3",
+   "items": [
+    "\"mouse\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "\"mouse\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Pehchan"
+   ],
+   "rows": [
+    [
+     "Monitor",
+     "screen"
+    ],
+    [
+     "Keyboard",
+     "buttons"
+    ],
+    [
+     "Mouse",
+     "chhota"
+    ],
+    [
+     "CPU",
+     "box"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Likhne ke liye kaun sa hissa?",
+    "Dimaag kise kehte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Label parts",
+   "text": "Computer ke hisso ke naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "monitor",
+    "keyboard",
+    "mouse",
+    "cpu",
+    "printer"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Parts of a Computer ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Monitor - TV jaisa screen",
+        "Ye baat paath me nahi aati",
+        "Iska Parts of a Computer se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parts of a Computer ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Keyboard - buttons wala, likhne ke liye",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Parts of a Computer ke bare me ek line likho.",
+       "a": "Monitor - TV jaisa screen"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: monitor"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Parts of a Computer par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

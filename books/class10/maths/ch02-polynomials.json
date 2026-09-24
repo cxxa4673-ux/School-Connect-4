@@ -1,0 +1,458 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Polynomials",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Polynomials",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bahupad ke shunyak, gunankhand aur graaf."
+  },
+  {
+   "type": "p",
+   "text": "Bahupad (polynomial) me chalar (variable) ki ghaat poorn sankhya hoti hai - jaise 2x^2 - 5x + 3."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Bahupad ke shunyak, gunankhand aur graaf. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bahupad\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bahupad ke shunyak, gunankhand aur graaf.",
+    "Bahupad (polynomial) me chalar (variable) ki ghaat poorn sankhya hoti hai - jaise 2x^2 - 5x + 3.",
+    "\"bahupad\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghaat (degree) ke aadhar par: raikhiya (1), dviaat (2), trighaat (3)."
+  },
+  {
+   "type": "p",
+   "text": "Shunyak (zeroes) wo maan hain jahan bahupad 0 ho jaata hai - graaf x-aksh ko wahin kaatta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Ghaat (degree) ke aadhar par: raikhiya (1), dviaat (2), trighaat (3). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ghaat (degree) ke aadhar par: raikhiya (1), dviaat (2), trighaat (3).",
+    "Shunyak (zeroes) wo maan hain jahan bahupad 0 ho jaata hai - graaf x-aksh ko wahin kaatta hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shunyak aur gunank: ax^2 + bx + c ke liye sum = -b/a, product = c/a."
+  },
+  {
+   "type": "p",
+   "text": "Gunankhand pramey: agar p(x) ka shunyak k hai to (x - k), p(x) ka gunankhand hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Shunyak aur gunank: ax^2 + bx + c ke liye sum = -b/a, product = c/a. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gunankhand\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Shunyak aur gunank: ax^2 + bx + c ke liye sum = -b/a, product = c/a.",
+    "Gunankhand pramey: agar p(x) ka shunyak k hai to (x - k), p(x) ka gunankhand hai.",
+    "\"gunankhand\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Raikhiya bahupad ka graaf seedhi rekha hoti hai; dviaat ka parabola (U ya nar (na) shape)."
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: zeroes nikaalna, zeroes aur coefficients ka sambandh, aur graaf padhna."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "p(x) = x^2 - 5x + 6 ke zeroes nikaalo aur sambandh jaancho.",
+   "text": "x^2 - 5x + 6 = (x - 2)(x - 3) -> zeroes 2 aur 3. Sum = 5 = -(-5)/1, product = 6 = 6/1. Sahi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bahupad",
+    "Ghaat",
+    "Shunyak"
+   ],
+   "rows": [
+    [
+     "2x + 5",
+     "1",
+     "x = -5/2"
+    ],
+    [
+     "x^2 - 9",
+     "2",
+     "+/-3"
+    ],
+    [
+     "x^3 - 8",
+     "3",
+     "2"
+    ],
+    [
+     "x^2 + 4",
+     "2",
+     "koi vastavik nahi"
+    ]
+   ],
+   "widths": [
+    150,
+    100,
+    203
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ghaat kya hoti hai?",
+    "Dviaat bahupad ke shunyak ka sum formula likho.",
+    "Graaf se zeroes kaise pata karte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Graph draw",
+   "text": "y = x^2 - 4 ka graaf banao (x = -3 se 3). Graaf kitne baar x-aksh ko kaatta hai? Zeroes likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bahupad",
+    "shunyak",
+    "gunankhand",
+    "parabola",
+    "ghaat"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: zeroes aur coefficient ka table yaad rakho - 1 mark guaranteed."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: bahupad, shunyak, gunankhand, parabola, ghaat.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "x^2 - 5x + 6 ke zeroes?",
+       "options": [
+        "2, 3",
+        "1, 6",
+        "-2, -3"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Sum of zeroes -b/a me a kya hai?",
+       "options": [
+        "x^2 ka gunank",
+        "x ka gunank",
+        "sthir pad"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "x^2 + 4 ke zeroes?",
+       "options": [
+        "koi vastavik nahi",
+        "2, 2",
+        "4, -4"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Raikhiya bahupad ka graaf?",
+       "options": [
+        "seedhi rekha",
+        "parabola",
+        "vritt"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "3 ghaat ke bahupad me shunyak kitne?",
+       "options": [
+        "3 tak",
+        "1",
+        "2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Bahupad ke shunyak, gunankhand aur graaf\nKathan II: Bahupad (polynomial) me chalar (variable) ki ghaat poorn sankhya hoti hai - jaise 2x^2 -...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "2x^2 - 8 ke zeroes nikaalo.",
+       "a": "+/-2.",
+       "marks": 2
+      },
+      {
+       "q": "Zeroes 3, -2 ka dviaat bahupad likho.",
+       "a": "x^2 - x - 6.",
+       "marks": 2
+      },
+      {
+       "q": "Gunankhand pramey likho.",
+       "a": "Agar p(k) = 0 to (x-k) gunankhand hai.",
+       "marks": 2
+      },
+      {
+       "q": "Parabola kis bahupad ka graaf hai?",
+       "a": "Dviaat (quadratic).",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 8,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"2x + 5\" aur \"x^2 - 9\" me do farak likho.",
+       "a": "2x + 5 - 1; x^2 - 9 - 2",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Bahupad ke shunyak, gunankhand aur graaf",
+       "a": "Bahupad ke shunyak, gunankhand aur graaf",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Bahupad (polynomial) me chalar (variable) ki ghaat poorn sankhya hoti...",
+       "a": "Bahupad (polynomial) me chalar (variable) ki ghaat poorn sankhya hoti hai - jaise 2x^2 - 5x + 3",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ghaat (degree) ke aadhar par: raikhiya (1), dviaat (2), trighaat (3)",
+       "a": "Ghaat (degree) ke aadhar par: raikhiya (1), dviaat (2), trighaat (3)",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "p(x) = x^2 - 7x + 10 ke zeroes nikaalo aur sambandh jaancho.",
+       "a": "Zeroes 5, 2; sum 7 = 7/1; product 10 = 10/1.",
+       "marks": 5
+      },
+      {
+       "q": "Ek dviaat bahupad likho jiske zeroes 1/2 aur -1/3 hain.",
+       "a": "Sum = 1/6, product = -1/6; p(x) = 6x^2 - x - 1.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Bahupad ke shunyak, gunankhand aur graaf Bahupad (polynomial) me chalar (variable) ki ghaat poorn sankhya hoti hai - jaise 2x^2 - 5x + 3. Ghaat (degree) ke aadhar par: raikhiya (1), dviaat (2), trighaat (3)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar bahupad ke baare me likha hai - do line me batao.",
+         "a": "Bahupad ke shunyak, gunankhand aur graaf",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Bahupad (polynomial) me chalar (variable) ki ghaat poorn sankhya hoti hai - jaise 2x^2 - 5x + 3",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Ghaat (degree) ke aadhar par: raikhiya (1), dviaat (2), trighaat (3)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 40,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "x^2 - 5x + 6 ke zeroes?",
+    "options": [
+     "2, 3",
+     "1, 6",
+     "-2, -3"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sum of zeroes -b/a me a kya hai?",
+    "options": [
+     "x^2 ka gunank",
+     "x ka gunank",
+     "sthir pad"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "x^2 + 4 ke zeroes?",
+    "options": [
+     "koi vastavik nahi",
+     "2, 2",
+     "4, -4"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Raikhiya bahupad ka graaf?",
+    "options": [
+     "seedhi rekha",
+     "parabola",
+     "vritt"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "3 ghaat ke bahupad me shunyak kitne?",
+    "options": [
+     "3 tak",
+     "1",
+     "2"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "2x^2 - 8 ke zeroes nikaalo.",
+    "a": "+/-2."
+   },
+   {
+    "q": "Zeroes 3, -2 ka dviaat bahupad likho.",
+    "a": "x^2 - x - 6."
+   },
+   {
+    "q": "Gunankhand pramey likho.",
+    "a": "Agar p(k) = 0 to (x-k) gunankhand hai."
+   },
+   {
+    "q": "Parabola kis bahupad ka graaf hai?",
+    "a": "Dviaat (quadratic)."
+   }
+  ],
+  "long": [
+   {
+    "q": "p(x) = x^2 - 7x + 10 ke zeroes nikaalo aur sambandh jaancho.",
+    "a": "Zeroes 5, 2; sum 7 = 7/1; product 10 = 10/1."
+   },
+   {
+    "q": "Ek dviaat bahupad likho jiske zeroes 1/2 aur -1/3 hain.",
+    "a": "Sum = 1/6, product = -1/6; p(x) = 6x^2 - x - 1."
+   },
+   {
+    "q": "y = x^2 - 3x - 4 ka graaf kaise dikhega - batao aur zeroes likho.",
+    "a": "Parabola; zeroes 4 aur -1."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek parabola x-aksh ko (-2, 0) aur (5, 0) par kaatta hai. Bahupad aur uske gunank likho.",
+    "a": "Zeroes -2, 5; p(x) = x^2 - 3x - 10 (ya k guna)."
+   },
+   {
+    "q": "Kya aisa dviaat bahupad ho sakta hai jiske ek bhi vastavik shunyak na ho? Udaharan do.",
+    "a": "Haan - x^2 + 1."
+   }
+  ]
+ }
+}

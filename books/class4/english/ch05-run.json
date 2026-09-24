@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "Run!",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Run!",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Daudo - hawa se pehle, apne sapno ki taraf!"
+  },
+  {
+   "type": "p",
+   "text": "Run in the morning, run in the noon,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Daudo - hawa se pehle, apne sapno ki taraf! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"run\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Daudo - hawa se pehle, apne sapno ki taraf!",
+    "Run in the morning, run in the noon,",
+    "\"run\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "run with the wind and the big silver moon."
+  },
+  {
+   "type": "p",
+   "text": "Run on the sand, run on the grass,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "run with the wind and the big silver moon. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "run with the wind and the big silver moon.",
+    "Run on the sand, run on the grass,"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "run like a deer when the drums pass."
+  },
+  {
+   "type": "p",
+   "text": "Run with a smile, run in a race,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "run like a deer when the drums pass. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"healthy\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "run like a deer when the drums pass.",
+    "Run with a smile, run in a race,",
+    "\"healthy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "the world is a hill and you are on top!"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "noon - dopahar",
+    "wind - hawa",
+    "deer - hiran",
+    "race - daud"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kahan-kahan daudne ko kaha gaya hai?",
+    "Daudte samay muh par kya hona chahiye?",
+    "Khel-kood se kya faayda hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Run and count",
+   "text": "Roz subah 5 minute daud aur apni saans gino. Ek hafte tak likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "run",
+    "race",
+    "healthy",
+    "smile"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The poem asks us to run like a ___",
+       "options": [
+        "deer",
+        "frog",
+        "cat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We should run with a ___",
+       "options": [
+        "smile",
+        "bag",
+        "book"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Running keeps us ___",
+       "options": [
+        "healthy",
+        "lazy",
+        "sad"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "When does the poem ask us to run?",
+       "a": "In the morning and at noon."
+      },
+      {
+       "q": "What does running do for our body?",
+       "a": "It keeps us fit and strong."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write about a game you play that makes you run. 4 lines.",
+       "a": "Apne shabdon me likho: Run in the morning, run in the noon, run with the wind and the big silver moon."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Roz khelo aur daudo - sehat banati hai."
+  }
+ ]
+}

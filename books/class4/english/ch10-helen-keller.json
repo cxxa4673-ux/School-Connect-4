@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "Helen Keller",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Helen Keller",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek ladki jo dekh aur sun nahi sakti thi - phir bhi duniya ko sikha gayi!"
+  },
+  {
+   "type": "p",
+   "text": "Helen Keller was born in America in 1880. She was a healthy baby."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "Ek ladki jo dekh aur sun nahi sakti thi - phir bhi duniya ko sikha gayi! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"deaf\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek ladki jo dekh aur sun nahi sakti thi - phir bhi duniya ko sikha gayi!",
+    "Helen Keller was born in America in 1880.",
+    "\"deaf\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "When she was two, she fell very ill. After that she could not see or hear."
+  },
+  {
+   "type": "p",
+   "text": "She wanted to talk but could not. Sometimes she cried in anger."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "When she was two, she fell very ill. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "When she was two, she fell very ill.",
+    "After that she could not see or hear."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "When Helen was seven, a teacher named Anne Sullivan came to her house."
+  },
+  {
+   "type": "p",
+   "text": "One day Miss Sullivan put Helen's hand under a cool stream and spelled W-A-T-E-R on her palm."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "When Helen was seven, a teacher named Anne Sullivan came to her house. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"teacher\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "When Helen was seven, a teacher named Anne Sullivan came to her house.",
+    "One day Miss Sullivan put Helen's hand under a cool stream and spelled W-A-T-E-R on her palm.",
+    "\"teacher\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Suddenly Helen understood - everything has a name!"
+  },
+  {
+   "type": "p",
+   "text": "She learnt to read with her fingers, to write and even to speak. She went to college and wrote books."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Helen ko kaun si taklif thi?",
+    "Anne Sullivan ne use kaise samjhaya?",
+    "Helen ne bade hokar kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Finger spelling",
+   "text": "Dost ki hatheli par ungli se 5 shabd likho. Wo pehchaanta hai ya nahi - dekho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "deaf",
+    "blind",
+    "teacher",
+    "courage"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Helen Keller was born in ___",
+       "options": [
+        "America",
+        "England",
+        "India"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Helen's teacher was ___",
+       "options": [
+        "Anne Sullivan",
+        "Mary",
+        "Alice"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Helen learnt words by ___",
+       "options": [
+        "touch",
+        "hearing",
+        "seeing"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why could Helen not see or hear?",
+       "a": "She fell very ill when she was two."
+      },
+      {
+       "q": "What did Helen become?",
+       "a": "A writer and the first deaf-blind college graduate."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "What can we learn from Helen Keller? Write 4 lines.",
+       "a": "Courage and hard work never give up."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Himmat aur mehnat se badi mushkil bhi paar hoti hai."
+  }
+ ]
+}

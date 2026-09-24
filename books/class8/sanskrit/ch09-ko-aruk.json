@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 9,
+  "chapterTitle": "Ko aruk? (Ayurveda)",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Ko aruk? (Ayurveda)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ko aruk? (Ayurveda) - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Ko aruk?\" - kaun bimari se mukta hai? (Ayurveda ka prashn)"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "(Ayurveda) - shabd-arth, subhashit aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"aruk\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "(Ayurveda) - shabd-arth, subhashit aur abhyas.",
+    "\"Ko aruk?\" - kaun bimari se mukta hai?",
+    "\"aruk\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Swasthya ke liye santulit aahar aur dincharya."
+  },
+  {
+   "type": "p",
+   "text": "Ayurveda me pathya (hita wala aahar) ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Swasthya ke liye santulit aahar aur dincharya. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Swasthya ke liye santulit aahar aur dincharya.",
+    "Ayurveda me pathya (hita wala aahar) ka mahatva."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shabd - aruk (rog-mukt), aushadham (dawa), pathyam (hita)."
+  },
+  {
+   "type": "p",
+   "text": "Swasthya hi sabse bada dhan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Shabd - aruk (rog-mukt), aushadham (dawa), pathyam (hita). - ise apne shabdon me samjhao.",
+    "\"pathyam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Shabd - aruk (rog-mukt), aushadham (dawa), pathyam (hita).",
+    "\"pathyam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: swasthya, dincharya aur Ayurveda."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "ko",
+     "kaun"
+    ],
+    [
+     "aruk",
+     "rog-mukt"
+    ],
+    [
+     "aushadham",
+     "dawa"
+    ],
+    [
+     "pathyam",
+     "hita"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Ko aruk\" ka arth?",
+    "Swasthya ke liye kya zaroori?",
+    "Ayurveda kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Health vow",
+   "text": "Swasthya ka ek niyam likho aur apnao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aruk",
+    "aushadham",
+    "pathyam",
+    "swasthyam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "aruk ka matlab kya hai?",
+       "options": [
+        "aruk - rog-mukt",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Ko aruk?\" - kaun bimari se mukta hai? (Ayurveda ka prashn) Swasthya ke liye santulit aahar aur dincharya."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Ko aruk?\" - kaun bimari se mukta hai? (Ayurveda ka prashn) Swasthya ke liye santulit aahar aur dincharya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: \"Ko aruk?\" - kaun bimari se mukta hai? (Ayurveda ka prashn) Swasthya ke liye santulit aahar aur dincharya."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Ko aruk?\" - kaun bimari se mukta hai? (Ayurveda ka prashn) Swasthya ke liye santulit aahar aur dincharya."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: swasthya ke 5 niyam Sanskrit me likho."
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 18,
+  "chapterTitle": "Around the World",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Around the World",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "80 din me poora duniya - kitabein bhi kar sakti hain itna safar!"
+  },
+  {
+   "type": "p",
+   "text": "Mr Phileas Fogg made a bet with his friends: he said he could travel around the world in eighty days."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.1",
+   "items": [
+    "80 din me poora duniya - kitabein bhi kar sakti hain itna safar! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"travel\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "80 din me poora duniya - kitabein bhi kar sakti hain itna safar!",
+    "Mr Phileas Fogg made a bet with his friends: he said he could travel around the world in eighty days.",
+    "\"travel\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "He took only a small bag and his servant, Passepartout."
+  },
+  {
+   "type": "p",
+   "text": "They went by train, by ship and by elephant - through Egypt, India, Japan and America."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.2",
+   "items": [
+    "He took only a small bag and his servant, Passepartout. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "He took only a small bag and his servant, Passepartout.",
+    "They went by train, by ship and by elephant - through Egypt, India, Japan and America."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "In India they saved a young woman, Aouda, from danger, and she joined them."
+  },
+  {
+   "type": "p",
+   "text": "A storm at sea and a missed train made them late. Fogg thought he had lost the bet."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.3",
+   "items": [
+    "In India they saved a young woman, Aouda, from danger, and she joined them. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"ship\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "In India they saved a young woman, Aouda, from danger, and she joined them.",
+    "A storm at sea and a missed train made them late.",
+    "\"ship\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "But when he reached London, he had arrived a day early - because he had travelled east and gained time."
+  },
+  {
+   "type": "p",
+   "text": "He won the bet and also found a new family in Aouda and Passepartout."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Fogg ne kitne din ka shart lagaya?",
+    "Kaun-kaun saath tha?",
+    "Wo ek din pehle kaise pahuncha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My 80-day plan",
+   "text": "Socho tum duniya ka safar kar rahe ho. 5 jagah likho jahan jaoge aur kaun sa transport use karoge."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "travel",
+    "bet - shart",
+    "ship",
+    "around - chaaron taraf"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Fogg said he would travel around the world in ___ days.",
+       "options": [
+        "eighty",
+        "eight",
+        "eighteen"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "In India they travelled on an ___",
+       "options": [
+        "elephant",
+        "horse",
+        "camel only"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fogg won because he gained ___",
+       "options": [
+        "a day",
+        "money",
+        "a ship"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Who travelled with Fogg?",
+       "a": "His servant Passepartout, and later Aouda."
+      },
+      {
+       "q": "How did travelling east help Fogg?",
+       "a": "He gained a day because of time differences."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 5 lines about a journey you would like to make.",
+       "a": "Apne shabdon me likho: Mr Phileas Fogg made a bet with his friends: he said he could travel around the world in eighty days. He took only a small bag and his servant, Passepartout."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Duniya badi hai - ghoomne ke liye taiyari aur himmat chahiye."
+  }
+ ]
+}

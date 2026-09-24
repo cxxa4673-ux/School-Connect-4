@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "Topsy-turvy Land",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Topsy-turvy Land",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ulta-pulta desh - jahan sab kuch ulta hota hai!"
+  },
+  {
+   "type": "p",
+   "text": "The people walk upon their heads,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Ulta-pulta desh - jahan sab kuch ulta hota hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"topsy-turvy\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ulta-pulta desh - jahan sab kuch ulta hota hai!",
+    "The people walk upon their heads,",
+    "\"topsy-turvy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "and sleep in beds on the wall,"
+  },
+  {
+   "type": "p",
+   "text": "the sun comes up when the moon goes down"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "and sleep in beds on the wall, the sun comes up when the moon goes down - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "and sleep in beds on the wall, the sun comes up when the moon goes down"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "in that funny land of all."
+  },
+  {
+   "type": "p",
+   "text": "There birds swim and fishes fly,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "There birds swim and fishes fly, - ise apne shabdon me samjhao.",
+    "\"upside down\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "There birds swim and fishes fly,",
+    "\"upside down\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "and the cows wear shiny shoes,"
+  },
+  {
+   "type": "p",
+   "text": "the children sit in the sky at night"
+  },
+  {
+   "type": "p",
+   "text": "and the teacher learns from you!"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "topsy-turvy - ulta-pulta",
+    "shiny - chamakdar",
+    "learn - seekhna",
+    "funny - mazedaar"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Us desh me log kaise chalte hain?",
+    "Machhliyan kya karti hain?",
+    "Agar tum ulti duniya banao to kya-kya badloge?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Upside-down page",
+   "text": "Ek chhota paragraph likho aur uske neeche usi ko ulta likho. Dost ko padhne ko do."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "topsy-turvy",
+    "imagination",
+    "upside down",
+    "funny"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "In the poem people walk on their ___",
+       "options": [
+        "heads",
+        "toes",
+        "hands"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "In that land, fishes ___",
+       "options": [
+        "fly",
+        "swim in trees",
+        "sing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The poem is full of ___",
+       "options": [
+        "imagination",
+        "history",
+        "numbers"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What do the cows wear?",
+       "a": "Shiny shoes."
+      },
+      {
+       "q": "Who learns from the children?",
+       "a": "The teacher."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 funny lines about your own topsy-turvy land.",
+       "a": "Apne shabdon me likho: The people walk upon their heads, and sleep in beds on the wall,"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kalpana se chhoti cheez bhi mazedaar ban jaati hai."
+  }
+ ]
+}

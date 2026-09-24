@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 8,
+  "chapterTitle": "Ve Din Bhi Kya Din The (Sansmaran)",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Ve Din Bhi Kya Din The (Sansmaran)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ve Din Bhi Kya Din The (Sansmaran) - sansmaran | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Lekhak apne bachpan ke dino ko yaad karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Ve Din Bhi Kya Din The (Sansmaran) - sansmaran | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"yaadein\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ve Din Bhi Kya Din The (Sansmaran) - sansmaran | bhav-arth, shabd aur abhyas.",
+    "Lekhak apne bachpan ke dino ko yaad karte hain.",
+    "\"yaadein\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Us samay ke khel, skool aur dost."
+  },
+  {
+   "type": "p",
+   "text": "Purane dino ki saadgi (simplicity) aur aanand."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "Us samay ke khel, skool aur dost. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Us samay ke khel, skool aur dost.",
+    "Purane dino ki saadgi (simplicity) aur aanand."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aaj aur kal me farak - technology ka aana."
+  },
+  {
+   "type": "p",
+   "text": "Yaadein (memories) jeevan ka khazana hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "Aaj aur kal me farak - technology ka aana. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"saadgi\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aaj aur kal me farak - technology ka aana.",
+    "Yaadein (memories) jeevan ka khazana hain.",
+    "\"saadgi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachpan ke anubhav aage kaam aate hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: smriti (memory) aur samay ka badlav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sansmaran",
+     "yaadein"
+    ],
+    [
+     "Saadgi",
+     "saralta"
+    ],
+    [
+     "Smriti",
+     "memory"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhak ko kya yaad aata hai?",
+    "Aaj aur kal me farak?",
+    "Yaadein kyun zaroori?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Memory lane",
+   "text": "Apni 5 sabse achhi yaadein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "yaadein",
+    "bachpan",
+    "saadgi",
+    "samay",
+    "khel"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sansmaran ka matlab?",
+       "options": [
+        "yaadein",
+        "kahani",
+        "geet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Purane dinon me kya tha?",
+       "options": [
+        "aapas ka pyaar",
+        "mobile",
+        "TV"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Saadgi ka matlab?",
+       "options": [
+        "saralta",
+        "mehngai",
+        "bheed"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Bachpan ke do khel likho.",
+       "a": "Pitti, chhupanchhupai, kabaddi."
+      },
+      {
+       "q": "Yaadein kya hoti hain?",
+       "a": "Purani baatein/ghatnayein."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne bachpan ki 5 yaadein likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Purane aur naye samay me 4 farak likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne maata-pita se unke bachpan ke bare me poochh kar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: yaadein likhte samay kram (order) ka dhyan rakho."
+  }
+ ]
+}

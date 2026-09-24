@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 1,
+  "chapterTitle": "Going to School",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Going to School",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kisi bachche ko school jaane me 2 minute, kisi ko naav se, kisi ko pahadi raste se!"
+  },
+  {
+   "type": "p",
+   "text": "Alag-alag jagahon ke bachche alag tarike se school pahunchte hain. Assam me kuch bachche naav (boat) se school jaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Kisi bachche ko school jaane me 2 minute, kisi ko naav se, kisi ko pahadi raste se! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"safar (journey)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kisi bachche ko school jaane me 2 minute, kisi ko naav se, kisi ko pahadi raste se!",
+    "Alag-alag jagahon ke bachche alag tarike se school pahunchte hain.",
+    "\"safar (journey)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ladakh me pahadi raaste aur patle pul hote hain. Kerala me kaayal (backwater) ke upar patla pul."
+  },
+  {
+   "type": "p",
+   "text": "Rajasthan me registaan ke raste hain - kuch bachche paidal 5 km chalte hain, kuch cycle se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Ladakh me pahadi raaste aur patle pul hote hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ladakh me pahadi raaste aur patle pul hote hain.",
+    "Kerala me kaayal (backwater) ke upar patla pul."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jagah",
+    "School kaise jaate hain"
+   ],
+   "rows": [
+    [
+     "Assam (naav wala ilaaka)",
+     "naav se"
+    ],
+    [
+     "Ladakh",
+     "pahadi raaste, paidal"
+    ],
+    [
+     "Kerala",
+     "kaayal par patla pul"
+    ],
+    [
+     "Rajasthan",
+     "paidal ya oont gaadi se"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tum school kaise jaate ho?",
+    "Kisi ko school jaane me zyada waqt lagta hai - kyun?",
+    "Naav se school jaana kaisa hoga?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "\"Kerala\" kya hota hai?",
+    "\"pul (bridge)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "kaayal par patla pul",
+    "\"pul (bridge)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "School ka rasta",
+   "text": "Apne ghar se school tak ka rasta likho - kitne mod, kaun si cheezein raste me dikhti hain. Chitra banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "safar (journey)",
+    "naav (boat)",
+    "pul (bridge)",
+    "paidal (on foot)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Assam ke kuch bachche school kaise jaate hain?",
+       "options": [
+        "naav se",
+        "train se",
+        "cycle se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladakh me raste kaise hote hain?",
+       "options": [
+        "pahadi",
+        "chikne",
+        "samtal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "School jaane ka sabse aam tarika?",
+       "options": [
+        "paidal",
+        "hawai jahaz",
+        "ship"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do jagahon ke naam likho jahan naav se school jaate hain.",
+       "a": "Assam aur Kerala."
+      },
+      {
+       "q": "Paidal school jaane ka faayda batao.",
+       "a": "Sehat achhi hoti hai, rasta yaad rehta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne school aane ke raaste ka varnan 4 line me likho.",
+       "a": "Apne shabdon me likho: Alag-alag jagahon ke bachche alag tarike se school pahunchte hain. Assam me kuch bachche naav (boat) se school jaate hain. Ladakh me pahadi raaste aur patle pul hote hain. Kerala me kaayal (backwater) ke upar patla pul."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "School jaane ka raasta chahe mushkil ho - padhai se raasta aasan banta hai."
+  }
+ ]
+}

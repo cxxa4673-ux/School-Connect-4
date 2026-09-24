@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 1,
+  "chapterTitle": "Poonam’s Day Out",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Poonam’s Day Out",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poonam chhat par gayi aur wahan usne dekha - chhipkali, makkhi, chidiya! Aao janwar dhoondte hain."
+  },
+  {
+   "type": "p",
+   "text": "Poonam ke ghar ki chhat par ek chhota bagicha tha. Subah wahan titli, chidiya aur ek chhipkali dikhi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Poonam chhat par gayi aur wahan usne dekha - chhipkali, makkhi, chidiya! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"chhat (roof)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Poonam chhat par gayi aur wahan usne dekha - chhipkali, makkhi, chidiya!",
+    "Poonam ke ghar ki chhat par ek chhota bagicha tha.",
+    "\"chhat (roof)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Poonam ne ek table banaya - kaun udta hai, kaun chalta hai, kaun rengta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Janwar",
+    "Kaise chalta hai",
+    "Kahan rehta hai"
+   ],
+   "rows": [
+    [
+     "Chidiya",
+     "udti hai",
+     "ped par"
+    ],
+    [
+     "Chhipkali",
+     "rengti hai",
+     "deewar par"
+    ],
+    [
+     "Kutta",
+     "daudta hai",
+     "ghar"
+    ],
+    [
+     "Machhli",
+     "tairti hai",
+     "paani me"
+    ],
+    [
+     "Cheenti",
+     "chalti hai",
+     "zameen me"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Poonam ne ek table banaya - kaun udta hai, kaun chalta hai, kaun rengta hai. - ise apne shabdon me samjhao.",
+    "\"Chhipkali\" kya hota hai?"
+   ],
+   "answers": [
+    "Poonam ne ek table banaya - kaun udta hai, kaun chalta hai, kaun rengta hai.",
+    "rengti hai"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Poonam ne chhat par kya-kya dekha?",
+    "Kaun sa janwar rengta hai?",
+    "Machhli kahan rehti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bahar jao aur dekho",
+   "text": "School ke aangan me 10 minute baitho. Kitne janwar dikhe? Naam likho aur batao kaun udta, daudta ya rengta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "School ke aangan me 10 minute baitho. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"rengna (crawl)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "School ke aangan me 10 minute baitho.",
+    "Naam likho aur batao kaun udta, daudta ya rengta hai.",
+    "\"rengna (crawl)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chhat (roof)",
+    "udhna (fly)",
+    "rengna (crawl)",
+    "tairna (swim)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kutta kaise chalta hai?",
+       "options": [
+        "udta",
+        "daudta",
+        "rengta"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Machhli kahan rehti hai?",
+       "options": [
+        "paani me",
+        "ped par",
+        "zameen me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chidiya kahan rehti hai?",
+       "options": [
+        "ped par",
+        "paani me",
+        "zameen me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do janwar batao jo udte hain.",
+       "a": "Chidiya aur titli."
+      },
+      {
+       "q": "Chhipkali kaise chalti hai?",
+       "a": "Rengti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ghar ke aas-paas 5 janwar ke naam likho aur unke rehne ki jagah batao.",
+       "a": "Apne shabdon me likho: Poonam ke ghar ki chhat par ek chhota bagicha tha. Subah wahan titli, chidiya aur ek chhipkali dikhi. Poonam ne ek table banaya - kaun udta hai, kaun chalta hai, kaun rengta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Janwar humare aas-paas hi rehte hain - dhyaan se dekho to duniya jeevant lagti hai."
+  }
+ ]
+}

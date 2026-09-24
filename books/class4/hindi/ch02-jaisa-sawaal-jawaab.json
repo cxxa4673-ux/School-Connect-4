@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Jaisa Sawaal Waisa Jawaab (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Jaisa Sawaal Waisa Jawaab (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jaisa Sawaal Waisa Jawaab (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kahani me saadhu ke sawaal ka chatur jawaab diya jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Jaisa Sawaal Waisa Jawaab (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"saadhu\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Jaisa Sawaal Waisa Jawaab (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
+    "Kahani me saadhu ke sawaal ka chatur jawaab diya jaata hai.",
+    "\"saadhu\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Har sawaal ka jawaab usi tarah dena chahiye - \"jaisa sawaal waisa jawaab\"."
+  },
+  {
+   "type": "p",
+   "text": "Buddhi (wisdom) se bade se bada sawaal hal ho jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Har sawaal ka jawaab usi tarah dena chahiye - \"jaisa sawaal waisa jawaab\". - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Har sawaal ka jawaab usi tarah dena chahiye - \"jaisa sawaal waisa jawaab\".",
+    "Buddhi (wisdom) se bade se bada sawaal hal ho jaata hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Saadhu aur sainik (soldier) ke beech ki baatcheet."
+  },
+  {
+   "type": "p",
+   "text": "Chunauti (challenge) me bharna nahi, shant rehna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Saadhu aur sainik (soldier) ke beech ki baatcheet. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"jawaab\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Saadhu aur sainik (soldier) ke beech ki baatcheet.",
+    "Chunauti (challenge) me bharna nahi, shant rehna.",
+    "\"jawaab\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sawaal sunne ke baad sochna - phir jawab dena."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka mool bhav: chatur (clever) se hi samasya hal hoti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Saadhu",
+     "tapsvi"
+    ],
+    [
+     "Chatur",
+     "buddhiman"
+    ],
+    [
+     "Sawaal",
+     "prashn"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Saadhu ne kya poochha?",
+    "Jawaab chatur kaisa tha?",
+    "Kahani se seekh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Thinking quiz",
+   "text": "5 paheliyon ke sawaal likho aur unke jawaab soche."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "saadhu",
+    "chatur",
+    "jawaab",
+    "sawaal",
+    "buddhi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kis ne sawaal poochha?",
+       "options": [
+        "saadhu",
+        "sainik",
+        "raja"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jawaab dene wala kaun?",
+       "options": [
+        "sainik",
+        "saadhu",
+        "bachcha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ki seekh?",
+       "options": [
+        "soch kar jawaab do",
+        "jaldi karo",
+        "bhaag jao"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Jaisa sawaal waisa jawaab\" ka matlab likho.",
+       "a": "Sawaal ke hisaab se jawaab."
+      },
+      {
+       "q": "Kahani ke ek patra ka naam likho.",
+       "a": "Saadhu / sainik."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Kahani me saadhu ke sawaal ka chatur jawaab diya jaata hai. Har sawaal ka jawaab usi tarah dena chahiye - \"jaisa sawaal waisa jawaab\"."
+      },
+      {
+       "q": "Ek aisa sawaal likho jiska jawaab sochna pade.",
+       "a": "Sawaal ka arth: prashn."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Dost se ek paheli ka sawaal poochho aur uska jawaab likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ka saar apne shabdon me likho - yaad rehta hai."
+  }
+ ]
+}

@@ -1,0 +1,438 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 3,
+  "chapterTitle": "Classification of Elements and Periodicity in Properties",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Classification of Elements and Periodicity in Properties",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Classification of Elements and Periodicity in Properties - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Classification of Elements and Periodicity in Properties - concept, formula aur board... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Classification of Elements and Periodicity in Properties - concept, formula aur board pattern me sawaal.",
+    "Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke kaam se."
+  },
+  {
+   "type": "p",
+   "text": "Saata (periods) 7 aur samooh (groups) 18; p-block, s-block, d-block aur f-block me baant."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke kaam se.",
+    "Saata (periods) 7 aur samooh (groups) 18; p-block, s-block, d-block aur f-block me baant."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aavart gun (periodic properties): parmanu trijya, ayanan (ionisation) enthalpi, electron gain enthalpi, vidyut-rinata."
+  },
+  {
+   "type": "p",
+   "text": "Parmanu trijya: jaate-jaate (left se right) ghatti hai, niche badhti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Aavart gun (periodic properties): parmanu trijya, ayanan (ionisation) enthalpi, electron... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Aavart gun (periodic properties): parmanu trijya, ayanan (ionisation) enthalpi, electron gain enthalpi, vidyut-rinata.",
+    "Parmanu trijya: jaate-jaate (left se right) ghatti hai, niche badhti hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ayanan urja: jaate-jaate badhti, niche ghatti hai - helium sabse zyada."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut-rinata (electronegativity): fluorine sabse zyada (4.0)."
+  },
+  {
+   "type": "p",
+   "text": "Dhatu (metal), adhatu (non-metal) aur up-dhatu (metalloid) ke gun."
+  },
+  {
+   "type": "p",
+   "text": "Aavart pravrittiyaan: oksaid ki prakriti, hydride, aur hydroxide ki khasiyat."
+  },
+  {
+   "type": "p",
+   "text": "Anomaly (vilakshan vyaavhaar): d-block me trijya ka bada badlav nahi; lanthanide sanvahan (contraction)."
+  },
+  {
+   "type": "p",
+   "text": "Practical upyog: sulfur, chlorine, argon, aur metalloid silicon ke roop."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Left se right",
+    "Upar se neeche"
+   ],
+   "rows": [
+    [
+     "Parmanu trijya",
+     "ghatti",
+     "badhti"
+    ],
+    [
+     "Ayanan urja",
+     "badhti",
+     "ghatti"
+    ],
+    [
+     "Vidyut-rinata",
+     "badhti",
+     "ghatti"
+    ]
+   ],
+   "widths": [
+    180,
+    150,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mendeleev ke aavart niyam likho.",
+    "Parmanu trijya ka trend kya hai?",
+    "Metalloid ke 2 naam likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Periodic hunt",
+   "text": "Aavart sarni se 5 tatv chuno jo hamare jeevan me kaam aate hain - naam aur upyog likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "classification of elements and periodicity in properties"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen trend (trijya, ayanan, vidyut-rinata) aur unke kaaran - pakke."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Modern table kis par?",
+       "options": [
+        "parmanu kramank",
+        "bhaar",
+        "rang"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Sabse zyada vidyut-rinata?",
+       "options": [
+        "fluorine",
+        "oxygen",
+        "sodium"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Group 18 me kaun?",
+       "options": [
+        "noble gas",
+        "dhatu",
+        "adhatu"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Parmanu trijya niche?",
+       "options": [
+        "badhti",
+        "ghatti",
+        "sthir"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Silicon kaisa?",
+       "options": [
+        "metalloid",
+        "dhatu",
+        "adhatu"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Classification of Elements and Periodicity in Properties - concept, formula aur board...\nKathan II: Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Ayanan urja ka matlab likho.",
+       "a": "Electron nikalne ke liye chahiye urja.",
+       "marks": 2
+      },
+      {
+       "q": "Noble gas ka ek gun likho.",
+       "a": "Bahut kam rasayanik kriya.",
+       "marks": 2
+      },
+      {
+       "q": "Lanthanide sanvahan kya hai?",
+       "a": "f-orbital ke kam parde (shielding) se trijya ka thoda ghatna.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Parmanu trijya\" aur \"Ayanan urja\" me do farak likho.",
+       "a": "Parmanu trijya - ghatti; Ayanan urja - badhti",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Classification of Elements and Periodicity in Properties - concept,...",
+       "a": "Classification of Elements and Periodicity in Properties - concept, formula aur board pattern me sawaal",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par...",
+       "a": "Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Modern aavart sarni (periodic table) parmanu kramank (atomic number)...",
+       "a": "Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke kaam se",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Classification of Elements and Periodicity in Properties - concept, formula aur board pattern me sawaal Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha. Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke kaam se",
+       "sub": [
+        {
+         "q": "Passage ke anusaar Classification of Elements and Periodicity in Properties ke baare me likha hai - do line me batao.",
+         "a": "Classification of Elements and Periodicity in Properties - concept, formula aur board pattern me sawaal",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke kaam se",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Parmanu trijya ka trend kyun hota hai - samjhao.",
+       "a": "Nucleus ka charge badhne se electron paas khinchta hai.",
+       "marks": 5
+      },
+      {
+       "q": "Kisi ek period ke 4 tatv likho aur unka dhatu/adhatu gun batao.",
+       "a": "Na (dhatu), Mg (dhatu), Al (dhatu), Si (metalloid), Cl (adhatu).",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Modern table kis par?",
+    "options": [
+     "parmanu kramank",
+     "bhaar",
+     "rang"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sabse zyada vidyut-rinata?",
+    "options": [
+     "fluorine",
+     "oxygen",
+     "sodium"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Group 18 me kaun?",
+    "options": [
+     "noble gas",
+     "dhatu",
+     "adhatu"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Parmanu trijya niche?",
+    "options": [
+     "badhti",
+     "ghatti",
+     "sthir"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Silicon kaisa?",
+    "options": [
+     "metalloid",
+     "dhatu",
+     "adhatu"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Ayanan urja ka matlab likho.",
+    "a": "Electron nikalne ke liye chahiye urja."
+   },
+   {
+    "q": "Noble gas ka ek gun likho.",
+    "a": "Bahut kam rasayanik kriya."
+   },
+   {
+    "q": "Lanthanide sanvahan kya hai?",
+    "a": "f-orbital ke kam parde (shielding) se trijya ka thoda ghatna."
+   }
+  ],
+  "long": [
+   {
+    "q": "Parmanu trijya ka trend kyun hota hai - samjhao.",
+    "a": "Nucleus ka charge badhne se electron paas khinchta hai."
+   },
+   {
+    "q": "Kisi ek period ke 4 tatv likho aur unka dhatu/adhatu gun batao.",
+    "a": "Na (dhatu), Mg (dhatu), Al (dhatu), Si (metalloid), Cl (adhatu)."
+   },
+   {
+    "q": "Aavart sarni ka 2 upyog likho.",
+    "a": "Gun ka andaza, naye tatv ke gun."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Aavart sarni ki ek chhoti copy banao (3 period tak).",
+    "a": "Apne shabdon me likho: Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha. Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke kaam se."
+   }
+  ]
+ }
+}

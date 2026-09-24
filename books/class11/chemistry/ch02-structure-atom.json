@@ -1,0 +1,446 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 2,
+  "chapterTitle": "Structure of Atom",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Structure of Atom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Structure of Atom - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Structure of Atom - concept, formula aur board pattern me sawaal. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"structure of atom\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Structure of Atom - concept, formula aur board pattern me sawaal.",
+    "Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui.",
+    "\"structure of atom\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Electron: J.J. Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se charge 1.602 x 10^-19 C."
+  },
+  {
+   "type": "p",
+   "text": "Proton: Goldstein (1886) aur Rutherford; neutron: Chadwick (1932)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se charge 1.602 x 10^-19 C. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se charge 1.602 x 10^-19 C.",
+    "Proton: Goldstein (1886) aur Rutherford; neutron: Chadwick (1932)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rutherford ka alpha-scattering pramey: parmanu ka bahut chhota kendra (nucleus) dhanatmak, baaki khaali."
+  },
+  {
+   "type": "p",
+   "text": "Bohr ka model: electron keval nishchit urja kach (shell) me chalte hain; urja ka oochna ya nichli kach me aana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Rutherford ka alpha-scattering pramey: parmanu ka bahut chhota kendra (nucleus)... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"structure of atom\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Rutherford ka alpha-scattering pramey: parmanu ka bahut chhota kendra (nucleus) dhanatmak, baaki khaali.",
+    "Bohr ka model: electron keval nishchit urja kach (shell) me chalte hain; urja ka oochna ya nichli kach me aana.",
+    "\"structure of atom\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bohr ke aavart kaal, chakra ki trijya aur urja ke sutra; hydrogen ke liye energy levels negative."
+  },
+  {
+   "type": "p",
+   "text": "Parimanik (quantum) sankhyein: n (kach), l (upkach), m (disha), s (chakra)."
+  },
+  {
+   "type": "p",
+   "text": "Orbital: 1s, 2s, 2p, 3s... Aufbau siddhant ke hisaab se injan (filling) hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Hund ke niyam: ek hi upkach me pehle alag-alag orbital me single electron bharo."
+  },
+  {
+   "type": "p",
+   "text": "Paul ka apvarg (exclusion) siddhant: 4 parimanik sankhya ek jaisi nahi ho sakti - 2 electron ek orbital me."
+  },
+  {
+   "type": "p",
+   "text": "Heisenberg ka anishchitata (uncertainty) siddhant: sthiti aur samveg dono sateek nahi - orbital ki soch achhi."
+  },
+  {
+   "type": "p",
+   "text": "Electronic vinyas (configuration) aur aavart sarni (periodic table) ka sambandh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Parimanik sankhya",
+    "Kya batati hai"
+   ],
+   "rows": [
+    [
+     "n",
+     "kach (shell) aur aakar"
+    ],
+    [
+     "l",
+     "upkach (s, p, d)"
+    ],
+    [
+     "m",
+     "orbital ki disha"
+    ],
+    [
+     "s",
+     "chakra (+1/2, -1/2)"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rutherford ke model ki 2 kamiyan likho.",
+    "Hund ka niyam kya hai?",
+    "Orbital aur orbit me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Spectrum fun",
+   "text": "Ek prism ya CD se sooraj ki roshni ka rang dekho - kis-kis rang ki patti banti hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "structure of atom"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: parimanik sankhya aur electronic vinyas - chemistry ka pehla adhyay."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: structure of atom.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Neutron kisne khoja?",
+       "options": [
+        "Chadwick",
+        "Bohr",
+        "Dalton"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "2p me l ka maan?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ek orbital me max electron?",
+       "options": [
+        "2",
+        "6",
+        "8"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Heisenberg siddhant?",
+       "options": [
+        "anishchitata",
+        "apvarg",
+        "Aufbau"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "s-orbital ka aakar?",
+       "options": [
+        "gol",
+        "dumbbell",
+        "chaturbhuj"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Structure of Atom - concept, formula aur board pattern me sawaal\nKathan II: Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Bohr ka pahla siddhant likho.",
+       "a": "Electron keval nishchit urja kach me chalte hain.",
+       "marks": 2
+      },
+      {
+       "q": "Aufbau siddhant kya kehta hai?",
+       "a": "Kam urja wala orbital pehle bharta hai.",
+       "marks": 2
+      },
+      {
+       "q": "Pauli siddhant likho.",
+       "a": "Do electron ki chaaron sankhya same nahi.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"n\" aur \"l\" me do farak likho.",
+       "a": "n - kach (shell) aur aakar; l - upkach (s, p, d)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Structure of Atom - concept, formula aur board pattern me sawaal",
+       "a": "Structure of Atom - concept, formula aur board pattern me sawaal",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Dalton se Rutherford tak - parmanu ke andar electron, proton aur...",
+       "a": "Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se...",
+       "a": "Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se charge 1.602 x 10^-19 C",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Structure of Atom - concept, formula aur board pattern me sawaal Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui. Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se charge 1.602 x 10^-19 C",
+       "sub": [
+        {
+         "q": "Passage ke anusaar structure of atom ke baare me likha hai - do line me batao.",
+         "a": "Structure of Atom - concept, formula aur board pattern me sawaal",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se charge 1.602 x 10^-19 C",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Bohr model ki 2 upabdhiyaan aur 2 seemayein likho.",
+       "a": "Hydrogen ka spectrum samjhaya; par bahu-electron aur Zeeman prabhav nahi.",
+       "marks": 5
+      },
+      {
+       "q": "Na (11) aur Cl (17) ka electronic vinyas likho.",
+       "a": "Na: 2,8,1; Cl: 2,8,7.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Neutron kisne khoja?",
+    "options": [
+     "Chadwick",
+     "Bohr",
+     "Dalton"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2p me l ka maan?",
+    "options": [
+     "1",
+     "0",
+     "2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ek orbital me max electron?",
+    "options": [
+     "2",
+     "6",
+     "8"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Heisenberg siddhant?",
+    "options": [
+     "anishchitata",
+     "apvarg",
+     "Aufbau"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "s-orbital ka aakar?",
+    "options": [
+     "gol",
+     "dumbbell",
+     "chaturbhuj"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Bohr ka pahla siddhant likho.",
+    "a": "Electron keval nishchit urja kach me chalte hain."
+   },
+   {
+    "q": "Aufbau siddhant kya kehta hai?",
+    "a": "Kam urja wala orbital pehle bharta hai."
+   },
+   {
+    "q": "Pauli siddhant likho.",
+    "a": "Do electron ki chaaron sankhya same nahi."
+   }
+  ],
+  "long": [
+   {
+    "q": "Bohr model ki 2 upabdhiyaan aur 2 seemayein likho.",
+    "a": "Hydrogen ka spectrum samjhaya; par bahu-electron aur Zeeman prabhav nahi."
+   },
+   {
+    "q": "Na (11) aur Cl (17) ka electronic vinyas likho.",
+    "a": "Na: 2,8,1; Cl: 2,8,7."
+   },
+   {
+    "q": "n = 2 ke liye kitne orbital aur kitne electron?",
+    "a": "4 orbital (2s + 3 p) -> 8 electron."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Atom ka diagram banao aur bhaag ka naam likho.",
+    "a": "Nucleus, electron, kach."
+   }
+  ]
+ }
+}

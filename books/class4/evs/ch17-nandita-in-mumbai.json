@@ -1,0 +1,170 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 17,
+  "chapterTitle": "Nandita in Mumbai",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Nandita in Mumbai",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nandita gaon se Mumbai aayi - bade shehar me naya ghar, naya school!"
+  },
+  {
+   "type": "p",
+   "text": "Nandita apne mama ke yahan aayi. Unka ghar chhota tha par saaf tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.1",
+   "items": [
+    "Nandita gaon se Mumbai aayi - bade shehar me naya ghar, naya school! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"shehar (city)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Nandita gaon se Mumbai aayi - bade shehar me naya ghar, naya school!",
+    "Nandita apne mama ke yahan aayi.",
+    "\"shehar (city)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mumbai me oonchi imaaratein hain aur gaadiyan tez chalti hain."
+  },
+  {
+   "type": "p",
+   "text": "Usne seekha: shehar me address yaad rakhna zaroori hai, aur signal par rukna chahiye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.2",
+   "items": [
+    "Mumbai me oonchi imaaratein hain aur gaadiyan tez chalti hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Mumbai me oonchi imaaratein hain aur gaadiyan tez chalti hain.",
+    "Usne seekha: shehar me address yaad rakhna zaroori hai, aur signal par rukna chahiye."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nandita ko school me naye dost mil gaye. Ab wo Mumbai me khush hai."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nandita kahan aayi?",
+    "Shehar me kis cheez ka dhyaan rakhna chahiye?",
+    "Nandita ko naye dost kaise mile?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.3",
+   "items": [
+    "Nandita ko school me naye dost mil gaye. - ise apne shabdon me samjhao.",
+    "\"address\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Nandita ko school me naye dost mil gaye.",
+    "\"address\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shehar vs gaon",
+   "text": "Shehar aur gaon ke 4-4 farak likho (ghar, transport, bheed, hawa)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "shehar (city)",
+    "imaarat (building)",
+    "address",
+    "signal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Nandita kahan aayi?",
+       "options": [
+        "Mumbai",
+        "Delhi",
+        "Kolkata"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shehar me gaadiyan kaisi chalti hain?",
+       "options": [
+        "tez aur zyada",
+        "dheere",
+        "nahi chalti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shehar me address kyun yaad rakhna chahiye?",
+       "options": [
+        "kho na jaayein",
+        "sajne ke liye",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Shehar me raste kaise hote hain?",
+       "a": "Bade, chaudi, zyada gaadiyan."
+      },
+      {
+       "q": "Nandita ka ghar kaisa tha?",
+       "a": "Chhota par saaf."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Shehar aur gaon me 3 farak likho.",
+       "a": "Bheed, imaaratein, gaadiyan vs khet, shaant, kachche ghar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Naya shehar kuch bhi ho - himmat se sab seekh jaate hain."
+  }
+ ]
+}

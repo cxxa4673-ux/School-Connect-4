@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Data Handling and Presentation",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Data Handling and Presentation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Data ko jama karo, table banao, grap se sach dikhao!"
+  },
+  {
+   "type": "p",
+   "text": "Data matlab jama ki hui jaankari - jaise class ke bachchon ki height, pasandida khel, mausam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.1",
+   "items": [
+    "Data ko jama karo, table banao, grap se sach dikhao! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"data\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Data ko jama karo, table banao, grap se sach dikhao!",
+    "Data matlab jama ki hui jaankari - jaise class ke bachchon ki height, pasandida khel, mausam.",
+    "\"data\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tally marks se ginti aasan hoti hai: 4 lakeerein aur 5th tirchi (iiii/)."
+  },
+  {
+   "type": "p",
+   "text": "Data ko dikhane ke tarike: table, pictograph (chitra se), bar graph, line graph."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.2",
+   "items": [
+    "Tally marks se ginti aasan hoti hai: 4 lakeerein aur 5th tirchi (iiii/). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Tally marks se ginti aasan hoti hai: 4 lakeerein aur 5th tirchi (iiii/).",
+    "Data ko dikhane ke tarike: table, pictograph (chitra se), bar graph, line graph."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bar graph me har bar ki unchai sankhya batati hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pasandida mausam",
+    "Bachche",
+    "Tally"
+   ],
+   "rows": [
+    [
+     "Garmi",
+     "12",
+     "iiii / iiii / ii"
+    ],
+    [
+     "Baarish",
+     "9",
+     "iiii / iiii"
+    ],
+    [
+     "Sardi",
+     "6",
+     "iiii / i"
+    ],
+    [
+     "Sab",
+     "3",
+     "iii"
+    ]
+   ],
+   "widths": [
+    180,
+    120,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.3",
+   "items": [
+    "Bar graph me har bar ki unchai sankhya batati hai. - ise apne shabdon me samjhao.",
+    "\"Sardi\" kya hota hai?",
+    "\"bar graph\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bar graph me har bar ki unchai sankhya batati hai.",
+    "6",
+    "\"bar graph\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sabse zyada bachche kaun sa mausam pasand karte hain?",
+    "Tally me 5 kaise likhte hain?",
+    "Bar graph ka faayda kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class data",
+   "text": "Apni class ke 20 bachchon se unka joota ka size poochho. Table aur bar graph banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "data",
+    "tally marks",
+    "bar graph",
+    "pictograph"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tally me 5 ko kaise likhte hain?",
+       "options": [
+        "iiii /",
+        "iiiii",
+        "v"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse zyada wali bar kya batati hai?",
+       "options": [
+        "sabse zyada",
+        "sabse kam",
+        "barabar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Data ka matlab?",
+       "options": [
+        "jama ki jaankari",
+        "kahani",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Table aur graph me kya farak hai?",
+       "a": "Table me number, graph me shakal me dikhate hain."
+      },
+      {
+       "q": "Pictograph me kya use karte hain?",
+       "a": "Chitra/symbol se sankhya dikhate hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apni class ke 15 bachchon se pasandida phal poochho aur bar graph banao.",
+       "a": "Apne shabdon me likho: Data matlab jama ki hui jaankari - jaise class ke bachchon ki height, pasandida khel, mausam. Tally marks se ginti aasan hoti hai: 4 lakeerein aur 5th tirchi (iiii/)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Data bolta hai - graph se sach turant dikh jaata hai."
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 13,
+  "chapterTitle": "India and the World-I (1900 BCE-1200 CE)",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "India and the World-I (1900 BCE-1200 CE)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bharat ka duniya se jod - vyapar, vichaar aur safar!"
+  },
+  {
+   "type": "p",
+   "text": "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Bharat ka duniya se jod - vyapar, vichaar aur safar! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"Silk Route\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bharat ka duniya se jod - vyapar, vichaar aur safar!",
+    "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se.",
+    "\"Silk Route\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut."
+  },
+  {
+   "type": "p",
+   "text": "Roman samrajya se vyapar: masale, kapda, ratna jaate; sona, kaanch aate."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut.",
+    "Roman samrajya se vyapar: masale, kapda, ratna jaate; sona, kaanch aate."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sone ka rasta (Silk Route) se Bharat ka vyapar China, Persia aur Europe tak pahuncha."
+  },
+  {
+   "type": "p",
+   "text": "Buddhism China, Japan, Korea aur Sri Lanka tak pahuncha; kaee yatri (Faxian, Xuanzang) Bharat aaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Sone ka rasta (Silk Route) se Bharat ka vyapar China, Persia aur Europe tak pahuncha. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"Faxian\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sone ka rasta (Silk Route) se Bharat ka vyapar China, Persia aur Europe tak pahuncha.",
+    "Buddhism China, Japan, Korea aur Sri Lanka tak pahuncha; kaee yatri (Faxian, Xuanzang) Bharat aaye.",
+    "\"Faxian\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hindu-shahi aur rajya ke raste se kala, ganit aur vidya bhi phaili - shunya, dashamlav paddhati."
+  },
+  {
+   "type": "p",
+   "text": "Bandargah: Tamralipti, Bharuch, Muziris, Korkai - samudri vyapar ke kendra."
+  },
+  {
+   "type": "p",
+   "text": "Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Bharat se gaya",
+    "Bharat me aaya"
+   ],
+   "rows": [
+    [
+     "Vyapar",
+     "masale, kapda, ratna",
+     "sona, kaanch, ghoda"
+    ],
+    [
+     "Dharm",
+     "Buddhism",
+     "Sufi vichaar"
+    ],
+    [
+     "Vidya",
+     "shunya, ganit",
+     "vartmaan ghyan (astronomy)"
+    ]
+   ],
+   "widths": [
+    130,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sone ka rasta kya tha?",
+    "Buddhism kin deshon me gaya?",
+    "Bharat ke 3 purane bandargah likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trade map",
+   "text": "Ek duniya ka naksha banao aur usme 5 vyapar rasta (Silk Route, samudri rasta) record karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Silk Route",
+    "bandargah",
+    "Faxian",
+    "Xuanzang",
+    "shunya"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bharat sada se duniya se juda raha - vyapar aur vichaar se."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: Silk Route, bandargah, Faxian, Xuanzang, shunya.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Sone ka rasta kis liye?",
+       "options": [
+        "vyapar",
+        "yuddh",
+        "khel"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Xuanzang kaun tha?",
+       "options": [
+        "payatri (Chinese)",
+        "shasak",
+        "vyapari"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Shunya ki khoj?",
+       "options": [
+        "Bharat",
+        "Rome",
+        "China"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Muziris kaunsa?",
+       "options": [
+        "bandargah",
+        "kila",
+        "mandir"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Bharat ka duniya se jod - vyapar, vichaar aur safar!\nKathan II: 1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut\nKathan II: Dharm - shunya, ganit",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Dharm Buddhism hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Seal kis sabhyata ke milte hain?",
+       "a": "Harappan sabhyata.",
+       "marks": 2
+      },
+      {
+       "q": "Buddhism Japan kaise pahuncha?",
+       "a": "Bharat se, samudri/sthal raste, bhikshuon dwara.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Vyapar\" aur \"Dharm\" me do farak likho.",
+       "a": "Vyapar - masale, kapda, ratna; Dharm - Buddhism",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Bharat ka duniya se jod - vyapar, vichaar aur safar!",
+       "a": "Bharat ka duniya se jod - vyapar, vichaar aur safar!",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: 1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha -...",
+       "a": "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka...",
+       "a": "Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Bharat aur duniya ke vyapar ke 5 point likho.",
+       "a": "Masale, kapda, ratna, sona, bandargah.",
+       "marks": 5
+      },
+      {
+       "q": "Bharat se kaun se vichaar baahar gaye - 5 line.",
+       "a": "Buddhism, ganit, shunya, ayurved, kala.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Bharat ka duniya se jod - vyapar, vichaar aur safar! 1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se. Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut",
+       "sub": [
+        {
+         "q": "Passage ke anusaar Silk Route ke baare me likha hai - do line me batao.",
+         "a": "Bharat ka duniya se jod - vyapar, vichaar aur safar!",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Sone ka rasta kis liye?",
+    "options": [
+     "vyapar",
+     "yuddh",
+     "khel"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Xuanzang kaun tha?",
+    "options": [
+     "payatri (Chinese)",
+     "shasak",
+     "vyapari"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Shunya ki khoj?",
+    "options": [
+     "Bharat",
+     "Rome",
+     "China"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Muziris kaunsa?",
+    "options": [
+     "bandargah",
+     "kila",
+     "mandir"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Seal kis sabhyata ke milte hain?",
+    "a": "Harappan sabhyata."
+   },
+   {
+    "q": "Buddhism Japan kaise pahuncha?",
+    "a": "Bharat se, samudri/sthal raste, bhikshuon dwara."
+   }
+  ],
+  "long": [
+   {
+    "q": "Bharat aur duniya ke vyapar ke 5 point likho.",
+    "a": "Masale, kapda, ratna, sona, bandargah."
+   },
+   {
+    "q": "Bharat se kaun se vichaar baahar gaye - 5 line.",
+    "a": "Buddhism, ganit, shunya, ayurved, kala."
+   }
+  ],
+  "hots": []
+ }
+}

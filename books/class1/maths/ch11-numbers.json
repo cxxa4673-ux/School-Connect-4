@@ -1,0 +1,227 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Numbers",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Numbers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chalisa, pachaas, saath... ab hum 50 se 100 tak pahunchenge. Bade numbers bhi aasan lagenge!"
+  },
+  {
+   "type": "p",
+   "text": "50 ke baad bhi ginti isi tarah chalti hai - 10-10 ke jhund banate jao. 5 jhund aur 6 alag ka matlab 56. Saikda 100 hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "ab hum 50 se 100 tak pahunchenge. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"pachaas se sau\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "ab hum 50 se 100 tak pahunchenge.",
+    "Bade numbers bhi aasan lagenge!",
+    "\"pachaas se sau\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "objects",
+   "shape": "star",
+   "count": 10,
+   "caption": "Ek dahai = 10. Aise 10 jhund = 100 sitare. Sau!"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Number",
+    "Dahai",
+    "Ikai",
+    "Shabdon me"
+   ],
+   "widths": [
+    80,
+    70,
+    70,
+    263
+   ],
+   "rows": [
+    [
+     "56",
+     "5",
+     "6",
+     "chhappan"
+    ],
+    [
+     "70",
+     "7",
+     "0",
+     "sattar"
+    ],
+    [
+     "89",
+     "8",
+     "9",
+     "navaasi"
+    ],
+    [
+     "100",
+     "10",
+     "0",
+     "sau"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "\"70\" kya hota hai?"
+   ],
+   "answers": [
+    "7"
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "1 se 9 tak ke numbers ek anka wale hote hain.",
+    "10 se 99 tak do anka wale.",
+    "100 teen anka wala pehla number hai."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "99 ke baad kaun sa number aata hai?",
+    "75 me kitni dahaiyan hain?",
+    "Sabse bada do anka wala number kaun hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: 1 se 9 tak ke numbers ek anka wale hote hain..",
+    "\"do anka\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "1 se 9 tak ke numbers ek anka wale hote hain.",
+    "\"do anka\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sau tak ginti",
+   "text": "Apne dost ke saath baari-baari 100 tak ginti karo. Ek-ek number bolo. Kahan galti hui, wahan phir se shuru karo."
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "pachaas se sau",
+    "ek anka",
+    "do anka",
+    "teen anka",
+    "sau"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "99 ke baad kaun sa number aata hai?",
+       "options": [
+        "98",
+        "100",
+        "101"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "100 me kitne anka hote hain?",
+       "options": [
+        "1",
+        "2",
+        "3"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "70 me kaun sa anka ikai ka hai?",
+       "options": [
+        "7",
+        "0",
+        "10"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Likho",
+     "items": [
+      {
+       "q": "78, 79, ___, ___",
+       "a": "80, 81"
+      },
+      {
+       "q": "90, 89, ___, ___",
+       "a": "88, 87"
+      },
+      {
+       "q": "60 + 5 = ___",
+       "a": "65"
+      },
+      {
+       "q": "80 + 9 = ___",
+       "a": "89"
+      },
+      {
+       "q": "100 - 1 = ___",
+       "a": "99"
+      }
+     ]
+    },
+    {
+     "name": "C. Sochne wala",
+     "items": [
+      {
+       "q": "Time lo aur 1 se 100 tak saare numbers likho.",
+       "a": "Poori ginti - likhne me practice hoti hai."
+      },
+      {
+       "q": "Sabse bada number banao: 3, 7, 9 anko se (har anka ek baar).",
+       "a": "973."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "100 = 10 dahaiyan. 99 sau se ek kam hai. Do anka wale numbers me dahai aur ikai hoti hai."
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 1,
+  "chapterTitle": "Exploring: Entering the World of Secondary Science",
+  "level": "senior"
+ },
+ "chapterNo": 90,
+ "chapterTitle": "Sample Question Paper (board pattern)",
+ "slug": "ch90-sample-paper",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book par aadharit ek sample paper - board jaisa hi pattern, time 3 ghante, marks 80. Pehle bina dekhe likho, phir answer key se jaanch karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Paper ka pattern wahi hai jo board me aata hai - sections A se E tak.",
+    "Har prashn ke aage marks likhe hain; time bhi waise hi baanto (1 mark = 1.5 minute).",
+    "Answer key chapter-wise hai - pehle khud likho, phir mila lo.",
+    "Diagram, equation aur unit likhna kabhi mat chhodo."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Sample Question Paper (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Lambai ki SI unit?",
+       "options": [
+        "meter",
+        "kilogram",
+        "second"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Test karne layak andaaza?",
+       "options": [
+        "hypothesis",
+        "law",
+        "theory"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Lab me pehna chahiye?",
+       "options": [
+        "apron aur goggles",
+        "chappal",
+        "topi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Samay naapne ka yantra?",
+       "options": [
+        "stopwatch",
+        "scale",
+        "balance"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Science ka pehla kadam?",
+       "options": [
+        "nirikshan",
+        "nateeja",
+        "sidhant"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Nirdesh kendra?",
+       "options": [
+        "nucleus",
+        "cytoplasm",
+        "vacuole"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Oorja banta hai?",
+       "options": [
+        "mitochondria",
+        "ribosome",
+        "nucleus"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Cell wall kahan?",
+       "options": [
+        "paudha cell",
+        "jantu cell",
+        "dono"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "DNA kahan hota hai?",
+       "options": [
+        "chromosome",
+        "cytoplasm",
+        "vacuole"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Prokaryotic cell me?",
+       "options": [
+        "nucleus nahi",
+        "dono",
+        "do nucleus"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Paani le jaane wala tissue?",
+       "options": [
+        "xylem",
+        "phloem",
+        "parenchyma"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Blood kaun sa tissue?",
+       "options": [
+        "connective",
+        "epithelial",
+        "muscular"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Hriday ki muscle?",
+       "options": [
+        "cardiac",
+        "streakit",
+        "smooth"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Badhne wala paudha tissue?",
+       "options": [
+        "meristem",
+        "sclerenchyma",
+        "phloem"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Nervous tissue ki ikai?",
+       "options": [
+        "neuron",
+        "nephron",
+        "corpuscle"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Chaal ka unit?",
+       "options": [
+        "m/s",
+        "m",
+        "s"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "v = u + at me a kya?",
+       "options": [
+        "tvaran",
+        "chaal",
+        "doori"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Visthapan ka unit?",
+       "options": [
+        "meter",
+        "m/s",
+        "m/s^2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Samay-sthan graaf ka dhalan?",
+       "options": [
+        "chaal",
+        "tvaran",
+        "doori"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ek vartul ka aadha chakkar (r = 7) - doori?",
+       "options": [
+        "22 m",
+        "14 m",
+        "44 m"
+       ],
+       "answer": 0,
+       "marks": 1
+      }
+     ],
+     "marks_each": 1,
+     "total": 20,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Theory kya hoti hai?",
+       "a": "Bahut baar test ki gayi explanation.",
+       "marks": 2
+      },
+      {
+       "q": "Kaun si rashi kilogram me naapte hain?",
+       "a": "Dravyaman.",
+       "marks": 2
+      },
+      {
+       "q": "Variable kya hai?",
+       "a": "Wo cheez jo experiment me badalti hai.",
+       "marks": 2
+      },
+      {
+       "q": "Ek bachcha kehta hai \"ped raat me saans lete hain\". Isse kaise test karoge?",
+       "a": "Do paudhe - din aur raat me CO2/O2 naapo (ya patta test), baaki conditions same rakho.",
+       "marks": 2
+      },
+      {
+       "q": "Cell theory likho.",
+       "a": "Sab jeev cellon se bane hain aur naya cell purane se banta hai.",
+       "marks": 2
+      },
+      {
+       "q": "Ribosome kya banata hai?",
+       "a": "Protein.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "Ek pathar aur ek patta - dono me cell hain? Kaaran likho.",
+       "a": "Patte me cell hain (jeevit); pathar nirjeev hai - usme cell nahi.",
+       "marks": 3
+      },
+      {
+       "q": "Sclerenchyma ka kya kaam hai?",
+       "a": "Paudhe ko mazbooti dena.",
+       "marks": 3
+      },
+      {
+       "q": "Tendon aur ligament me farak likho.",
+       "a": "Tendon muscle-haddi jodta hai; ligament haddi-haddi.",
+       "marks": 3
+      },
+      {
+       "q": "Voluntary muscle kya hai?",
+       "a": "Jise hum apni marzi se hilate hain - jaise haath.",
+       "marks": 3
+      },
+      {
+       "q": "Ek vyakti ki twacha jal gayi. Kaun sa tissue prabhavit hua?",
+       "a": "Epithelial tissue - skin.",
+       "marks": 3
+      },
+      {
+       "q": "Kyun paudhe zameen se khade reh sakte hain? 4 line likho.",
+       "a": "Sclerenchyma aur xylem ki mazbooti aur cell wall ke karan.",
+       "marks": 3
+      },
+      {
+       "q": "10 s me 100 m chalne wali chaal?",
+       "a": "10 m/s.",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 21,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Apna ek chhota experiment design karo: sawaal, hypothesis, tarika aur nateeja likho.",
+       "a": "Apne shabdon me likho: Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence). Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho.",
+       "marks": 5
+      },
+      {
+       "q": "Kyun baar-baar test karna zaroori hai - 5 line likho.",
+       "a": "Isse nateeja pakka hota hai, galti pakdi jaati hai, aur doosre bhi jaanch sakte hain.",
+       "marks": 5
+      },
+      {
+       "q": "Ek bachcha kehta hai \"ped raat me saans lete hain\". Isse kaise test karoge?",
+       "a": "Do paudhe - din aur raat me CO2/O2 naapo (ya patta test), baaki conditions same rakho.",
+       "marks": 5
+      }
+     ],
+     "marks_each": 5,
+     "total": 15,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Secondary science me swagat - ab hum kaise sochte hain, wahi seekhenge Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence). Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar observation ke baare me likha hai - do line me batao.",
+         "a": "Secondary science me swagat - ab hum kaise sochte hain, wahi seekhenge",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence)",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Itni chhoti ki aankh se na dikhe - par poori zindagi isi se Cell jeevan ki sabse chhoti ikai hai - sab jeev ek ya zyada cellon se bane hain. Cell theory: sab jeev cellon se bane hain; naya cell purane cell se hi banta hai",
+       "sub": [
+        {
+         "q": "Passage ke anusaar cell ke baare me likha hai - do line me batao.",
+         "a": "Itni chhoti ki aankh se na dikhe - par poori zindagi isi se",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Cell jeevan ki sabse chhoti ikai hai - sab jeev ek ya zyada cellon se bane hain",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Cell theory: sab jeev cellon se bane hain; naya cell purane cell se hi banta hai",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Ek jaise cellon ka samooh - tissue aur unka kaam Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai. Paudha tissue: meristem (badhne wala), parenchyma (bharne wala), collenchyma (lacheelapan), sclerenchyma (mazboot), xylem (paani), phloem (khana)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar tissue ke baare me likha hai - do line me batao.",
+         "a": "Ek jaise cellon ka samooh - tissue aur unka kaam",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Paudha tissue: meristem (badhne wala), parenchyma (bharne wala), collenchyma (lacheelapan), sclerenchyma (mazboot), xylem (paani), phloem (khana)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 12,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 80
+  }
+ ]
+}

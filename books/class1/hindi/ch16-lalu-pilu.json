@@ -1,0 +1,200 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 16,
+  "chapterTitle": "Lalu aur Pilu (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Lalu aur Pilu (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Lalu aur Pilu (Kahani) - kahani | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "p",
+   "text": "Lalu aur Pilu - do mitra (friends)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.1",
+   "items": [
+    "Lalu aur Pilu (Kahani) - kahani | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"lalu\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Lalu aur Pilu (Kahani) - kahani | padho, samjho aur khush ho jao.",
+    "Lalu aur Pilu - do mitra (friends).",
+    "\"lalu\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dono mil kar khelte aur seekhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Ek doosre ki madad karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.2",
+   "items": [
+    "Dono mil kar khelte aur seekhte hain. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Dono mil kar khelte aur seekhte hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dosti me vishwas zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: dosti, madad aur vishwas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.3",
+   "items": [
+    "Vishay: dosti, madad aur vishwas. - ise apne shabdon me samjhao.",
+    "\"dosti\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vishay: dosti, madad aur vishwas.",
+    "\"dosti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Mitra",
+     "friend"
+    ],
+    [
+     "Vishwas",
+     "trust"
+    ],
+    [
+     "Madad",
+     "help"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lalu aur Pilu kaise the?",
+    "Doston me kya hona chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Friendship band",
+   "text": "Dost ke liye ek card banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lalu",
+    "pilu",
+    "dosti",
+    "vishwas"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Lalu aur Pilu - do mitra (friends). Dono mil kar khelte aur seekhte hain."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Lalu aur Pilu - do mitra (friends). Dono mil kar khelte aur seekhte hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Lalu aur Pilu - do mitra (friends). Dono mil kar khelte aur seekhte hain."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: \"dost\" par 2 line likho."
+  }
+ ]
+}

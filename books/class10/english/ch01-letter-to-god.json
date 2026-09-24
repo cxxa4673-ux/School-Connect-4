@@ -1,0 +1,436 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "A Letter to God",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "A Letter to God",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 1"
+  },
+  {
+   "type": "p",
+   "text": "Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas baarish ki zaroorat thi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "First Flight - Prose 1 Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas... - ise apne shabdon me samjhao.",
+    "\"faith\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "First Flight - Prose 1 Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas baarish ki zaroorat thi.",
+    "\"faith\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi."
+  },
+  {
+   "type": "p",
+   "text": "Lencho ke paas khaane ke liye kuch nahi bacha - par usko apne \"bhagwan par vishwas\" tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi.",
+    "Lencho ke paas khaane ke liye kuch nahi bacha - par usko apne \"bhagwan par vishwas\" tha."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Usne bhagwan ko chitthi likhi - 100 peso maangne ke liye. Patra par \"God\" likha aur daakiye ko diya."
+  },
+  {
+   "type": "p",
+   "text": "Post office ke karmchariyon ne yeh chitthi padhi - wo hairan rah gaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "Usne bhagwan ko chitthi likhi - 100 peso maangne ke liye. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"honesty\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Usne bhagwan ko chitthi likhi - 100 peso maangne ke liye.",
+    "Patra par \"God\" likha aur daakiye ko diya.",
+    "\"honesty\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sab ne mil kar 70 peso jama kiye aur wapas Lencho ko bheja."
+  },
+  {
+   "type": "p",
+   "text": "Lencho ne paisa gina - 70 hi the. Usne kaha, \"Bhagwan galti nahi karte, bache 30 peso daakiya ne chura liye.\""
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - aastha (faith) kabhi nahi tootti, aur imaandaari bhi zaroori hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaav",
+    "Varnan"
+   ],
+   "rows": [
+    [
+     "Aastha",
+     "bhagwan par adig vishwas"
+    ],
+    [
+     "Saralta",
+     "chitthi likhna - God ko address"
+    ],
+    [
+     "Irony",
+     "imaandar par chor ka ilzaam"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lencho ne bhagwan ko chitthi kyun likhi?",
+    "Post office ke logon ne kya kiya?",
+    "Lencho ne daakiye par ilzaam kyun lagaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Faith talk",
+   "text": "Apni zindagi ki ek ghadi likho jab tumhe kisi ki madad bina maange mili. 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "faith",
+    "hope",
+    "honesty",
+    "irony",
+    "Lencho"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Lencho ki aastha aur ant ki irony - 5 mark ka favourite sawaal."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: faith, hope, honesty, irony, Lencho.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Lencho ka pesha kya tha?",
+       "options": [
+        "kisan",
+        "daakiya",
+        "adhyapak"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Lencho ne kitne peso maange?",
+       "options": [
+        "100",
+        "70",
+        "50"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Karmchariyon ne kitna bheja?",
+       "options": [
+        "70",
+        "100",
+        "30"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Chitthi par kya likha tha?",
+       "options": [
+        "God",
+        "Lencho",
+        "Postmaster"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kahani ka mool bhav?",
+       "options": [
+        "aastha aur irony",
+        "paisa",
+        "mehnat"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas baarish ki zaroorat thi\nKathan II: Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Lencho ki fasal kaise tabah hui?",
+       "a": "Toofani baarish se.",
+       "marks": 2
+      },
+      {
+       "q": "Lencho ka bhagwan par vishwas kaisa tha?",
+       "a": "Andha aur adig (unbreakable) vishwas.",
+       "marks": 2
+      },
+      {
+       "q": "Postmaster ne kya kiya?",
+       "a": "Chanda jama karke chitthi ka jawaab bheja.",
+       "marks": 2
+      },
+      {
+       "q": "Yeh kahani kaunsi irony dikhati hai?",
+       "a": "Lencho ne imaandar logon par chor ka ilzaam lagaya.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 8,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Aastha\" aur \"Saralta\" me do farak likho.",
+       "a": "Aastha - bhagwan par adig vishwas; Saralta - chitthi likhna - God ko address",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas baarish...",
+       "a": "Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas baarish ki zaroorat thi",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi",
+       "a": "Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Lencho ke paas khaane ke liye kuch nahi bacha - par usko apne...",
+       "a": "Lencho ke paas khaane ke liye kuch nahi bacha - par usko apne \"bhagwan par vishwas\" tha",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Lencho ka charitran 100 shabdon me likho - mehnat, aastha aur saralta ke saath.",
+       "a": "Kisan, mehnati, bhagwan par vishwas, saral, gusse me ilzaam.",
+       "marks": 5
+      },
+      {
+       "q": "\"Aastha\" par ek anuchhed likho - Lencho ke vishwas se seekh lete hue.",
+       "a": "Aastha andar ki shakti hai; mushkil me sahara deti hai.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "First Flight - Prose 1 Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas baarish ki zaroorat thi. Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi. Lencho ke paas khaane ke liye kuch nahi bacha - par usko apne \"bhagwan par...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar faith ke baare me likha hai - do line me batao.",
+         "a": "Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas baarish ki zaroorat thi",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Lencho ke paas khaane ke liye kuch nahi bacha - par usko apne \"bhagwan par vishwas\" tha",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 40,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Lencho ka pesha kya tha?",
+    "options": [
+     "kisan",
+     "daakiya",
+     "adhyapak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Lencho ne kitne peso maange?",
+    "options": [
+     "100",
+     "70",
+     "50"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Karmchariyon ne kitna bheja?",
+    "options": [
+     "70",
+     "100",
+     "30"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Chitthi par kya likha tha?",
+    "options": [
+     "God",
+     "Lencho",
+     "Postmaster"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kahani ka mool bhav?",
+    "options": [
+     "aastha aur irony",
+     "paisa",
+     "mehnat"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Lencho ki fasal kaise tabah hui?",
+    "a": "Toofani baarish se."
+   },
+   {
+    "q": "Lencho ka bhagwan par vishwas kaisa tha?",
+    "a": "Andha aur adig (unbreakable) vishwas."
+   },
+   {
+    "q": "Postmaster ne kya kiya?",
+    "a": "Chanda jama karke chitthi ka jawaab bheja."
+   },
+   {
+    "q": "Yeh kahani kaunsi irony dikhati hai?",
+    "a": "Lencho ne imaandar logon par chor ka ilzaam lagaya."
+   }
+  ],
+  "long": [
+   {
+    "q": "Lencho ka charitran 100 shabdon me likho - mehnat, aastha aur saralta ke saath.",
+    "a": "Kisan, mehnati, bhagwan par vishwas, saral, gusse me ilzaam."
+   },
+   {
+    "q": "\"Aastha\" par ek anuchhed likho - Lencho ke vishwas se seekh lete hue.",
+    "a": "Aastha andar ki shakti hai; mushkil me sahara deti hai."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Yeh kahani kahaan ki hai?",
+    "a": "Latin America (Mexico jaisa) - sookhe kshetra."
+   },
+   {
+    "q": "Irony (vyang) kya hai? Is kahani me ek udaharan do.",
+    "a": "Jab vachan se ulta arth nikle - daakiye par chor ka ilzaam."
+   }
+  ]
+ }
+}

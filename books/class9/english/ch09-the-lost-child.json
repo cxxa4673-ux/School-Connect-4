@@ -1,0 +1,405 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "The Lost Child | A Day in the Fair",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "The Lost Child | A Day in the Fair",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 9"
+  },
+  {
+   "type": "lead",
+   "text": "Mela me kho jaane wale bachche ki kahani - Mulk Raj Anand."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Unit 9 Mela me kho jaane wale bachche ki kahani - Mulk Raj Anand. - ise apne shabdon me samjhao.",
+    "\"lost\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Unit 9 Mela me kho jaane wale bachche ki kahani - Mulk Raj Anand.",
+    "\"lost\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya."
+  },
+  {
+   "type": "p",
+   "text": "Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya.",
+    "Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bheed me wo apne maa-baap se alag ho jaata hai - usse darr aur rona aata hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek dayalu aadmi usse poochhta hai: kya chahiye? Wo ab gubbare aur mithaai bhool chuka hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Bheed me wo apne maa-baap se alag ho jaata hai - usse darr aur rona aata hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"stranger\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bheed me wo apne maa-baap se alag ho jaata hai - usse darr aur rona aata hai.",
+    "Ek dayalu aadmi usse poochhta hai: kya chahiye?",
+    "\"stranger\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mool bhav: suraksha aur maa-baap ka pyaar har cheez se badhkar hai."
+  },
+  {
+   "type": "p",
+   "text": "Language focus: simple past tense, \"he wanted\", \"he had lost\"."
+  },
+  {
+   "type": "p",
+   "text": "Hamein bheed me savdhani rakhni chahiye aur bade ki baat maanni chahiye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "fair",
+     "mela"
+    ],
+    [
+     "crowd",
+     "bheed"
+    ],
+    [
+     "lost",
+     "kho jaana"
+    ],
+    [
+     "stranger",
+     "ajnabi"
+    ],
+    [
+     "safe",
+     "surakshit"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachcha mela me kya-kya maangta tha?",
+    "Kho jaane par uski halat kaisi hui?",
+    "Kahani ka sandesh kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Safety list",
+   "text": "Bheed wale sthaan par kho na jaane ke liye 5 niyam likho aur apne parivar ko batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lost",
+    "crowd",
+    "stranger",
+    "safety",
+    "comfort"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bheed me bade ka haath pakde rakho - suraksha pehle."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: lost, crowd, stranger, safety, comfort.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Bachcha kahan kho gaya?",
+       "options": [
+        "mela",
+        "school",
+        "mandir"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kho jaane par usne kya kiya?",
+       "options": [
+        "rona",
+        "muskurana",
+        "sona"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kahani ka sandesh?",
+       "options": [
+        "suraksha aur pyaar",
+        "mithaai",
+        "khel"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Mela me kho jaane wale bachche ki kahani - Mulk Raj Anand\nKathan II: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain\nKathan II: crowd - kho jaana",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (crowd bheed hai)",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Ek dayalu aadmi usse poochhta hai: kya chahiye?\nKathan II: Wo ab gubbare aur mithaai bhool chuka hai",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "\"Fair\" ka matlab likho.",
+       "a": "Mela.",
+       "marks": 2
+      },
+      {
+       "q": "Dayalu aadmi ne kya kiya?",
+       "a": "Madad ki, khaana/lakh khilauna offer kiya.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"fair\" aur \"crowd\" me do farak likho.",
+       "a": "fair - mela; crowd - bheed",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Mela me kho jaane wale bachche ki kahani - Mulk Raj Anand",
+       "a": "Mela me kho jaane wale bachche ki kahani - Mulk Raj Anand",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me...",
+       "a": "Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap...",
+       "a": "Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Bachche ki bhaavna kaise badalti hai - 6 line likho.",
+       "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain.",
+       "marks": 5
+      },
+      {
+       "q": "Is kahani se kya seekh milti hai - 5 line likho.",
+       "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Unit 9 Mela me kho jaane wale bachche ki kahani - Mulk Raj Anand. Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain",
+       "sub": [
+        {
+         "q": "Passage ke anusaar lost ke baare me likha hai - do line me batao.",
+         "a": "Mela me kho jaane wale bachche ki kahani - Mulk Raj Anand",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Bachcha kahan kho gaya?",
+    "options": [
+     "mela",
+     "school",
+     "mandir"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kho jaane par usne kya kiya?",
+    "options": [
+     "rona",
+     "muskurana",
+     "sona"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kahani ka sandesh?",
+    "options": [
+     "suraksha aur pyaar",
+     "mithaai",
+     "khel"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "\"Fair\" ka matlab likho.",
+    "a": "Mela."
+   },
+   {
+    "q": "Dayalu aadmi ne kya kiya?",
+    "a": "Madad ki, khaana/lakh khilauna offer kiya."
+   }
+  ],
+  "long": [
+   {
+    "q": "Bachche ki bhaavna kaise badalti hai - 6 line likho.",
+    "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+   },
+   {
+    "q": "Is kahani se kya seekh milti hai - 5 line likho.",
+    "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+   }
+  ],
+  "hots": []
+ }
+}

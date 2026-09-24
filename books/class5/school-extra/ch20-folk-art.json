@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 20,
+  "chapterTitle": "Folk Art and Rangoli",
+  "level": "primary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Folk Art and Rangoli",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Folk Art and Rangoli (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me anek lok-kala (folk art) hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 20.1",
+   "items": [
+    "Folk Art and Rangoli (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"lok-kala\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Folk Art and Rangoli (Drawing) - padho, samjho, karo.",
+    "Bharat me anek lok-kala (folk art) hain.",
+    "\"lok-kala\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Madhubani (Bihar) - gehra rang aur pattern."
+  },
+  {
+   "type": "p",
+   "text": "Warli (Maharashtra) - safed rekha, kaala background."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 20.2",
+   "items": [
+    "Madhubani (Bihar) - gehra rang aur pattern. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Madhubani (Bihar) - gehra rang aur pattern.",
+    "Warli (Maharashtra) - safed rekha, kaala background."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rangoli, alpana aur kolam zameen par bante hain."
+  },
+  {
+   "type": "p",
+   "text": "Lok-kala hamari sanskriti ki pehchaan hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 20.3",
+   "items": [
+    "Rangoli, alpana aur kolam zameen par bante hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"warli\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Rangoli, alpana aur kolam zameen par bante hain.",
+    "Lok-kala hamari sanskriti ki pehchaan hai.",
+    "\"warli\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kala",
+    "Rajya"
+   ],
+   "rows": [
+    [
+     "Madhubani",
+     "Bihar"
+    ],
+    [
+     "Warli",
+     "Maharashtra"
+    ],
+    [
+     "Rangoli",
+     "poore desh"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Madhubani kahan ki kala?",
+    "Warli me kaun se rang?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Folk pattern",
+   "text": "Madhubani style ka pattern banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lok-kala",
+    "madhubani",
+    "warli",
+    "rangoli"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Folk Art and Rangoli ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Bharat me anek lok-kala (folk art) hain",
+        "Ye baat paath me nahi aati",
+        "Iska Folk Art and Rangoli se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Folk Art and Rangoli ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Madhubani (Bihar) - gehra rang aur pattern",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Folk Art and Rangoli ke bare me ek line likho.",
+       "a": "Bharat me anek lok-kala (folk art) hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: lok-kala"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Folk Art and Rangoli par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

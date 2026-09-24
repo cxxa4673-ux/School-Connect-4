@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Where to Look From",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Where to Look From",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek hi cheez ko upar se dekho to kuch, saamne se dekho to kuch! Nazariya badalne se chitra badalta hai."
+  },
+  {
+   "type": "p",
+   "text": "Jab hum kisi cheez ko saamne (front), upar (top) ya side se dekhte hain to alag-alag chitra banta hai. Isi ko \"view\" kehte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Ek hi cheez ko upar se dekho to kuch, saamne se dekho to kuch! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"front view\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek hi cheez ko upar se dekho to kuch, saamne se dekho to kuch!",
+    "Nazariya badalne se chitra badalta hai.",
+    "\"front view\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Saamne se (front view)",
+    "Upar se (top view)"
+   ],
+   "rows": [
+    [
+     "Glass",
+     "lamba rectangle",
+     "gol circle"
+    ],
+    [
+     "Pencil",
+     "patali lambi line",
+     "chhota circle"
+    ],
+    [
+     "Bottle",
+     "lambi shakal + neck",
+     "gol"
+    ],
+    [
+     "Book",
+     "rectangle",
+     "rectangle"
+    ]
+   ],
+   "widths": [
+    130,
+    190,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ek balti ka top view kaisa hoga?",
+    "Ghadi ka front view kaise dikhta hai?",
+    "Kis cheez ka top view aur front view same hote hain?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "\"Pencil\" kya hota hai?"
+   ],
+   "answers": [
+    "patali lambi line"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Jao, dekho aur banao",
+   "text": "Ek glass, ek pencil aur ek kitaab ko saamne se dekho aur upar se dekho. Dono chitra banao aur likho kaunsa view hai."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/class1-maths-counting.jpg",
+   "caption": "Chitra dekho aur batao: kaun sa saman upar se aur kaun sa saamne se dikh raha hai?",
+   "frac": 0.62
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "Ek glass, ek pencil aur ek kitaab ko saamne se dekho aur upar se dekho. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"side view\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek glass, ek pencil aur ek kitaab ko saamne se dekho aur upar se dekho.",
+    "Dono chitra banao aur likho kaunsa view hai.",
+    "\"side view\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "front view",
+    "top view",
+    "side view",
+    "shape"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Glass ka top view kaisa hota hai?",
+       "options": [
+        "gol",
+        "chaura",
+        "teen kona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek glass ko upar se dekhne par:",
+       "options": [
+        "circle",
+        "line",
+        "rectangle"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kis cheez ka front aur top view same hoga?",
+       "options": [
+        "cube",
+        "glass",
+        "pencil"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek chapati ka top view batao.",
+       "a": "Gol circle."
+      },
+      {
+       "q": "Pencil ka front view batao.",
+       "a": "Ek patali lambi line."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne school bag ka front view aur top view likho.",
+       "a": "Front: rectangle with pockets; Top: rectangle/lamba chaura."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek aisi cheez batao jiska top view circle ho par front view rectangle.",
+       "a": "Glass / bottle / balti."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Same cheez, alag view - kaam ke hisaab se view chuno."
+  }
+ ]
+}

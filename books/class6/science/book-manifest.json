@@ -1,0 +1,27 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Science",
+  "tagline": "NCERT Curiosity 6 ke 12 adhyayon par apni writing - sawaal, activity aur abhyas ke saath",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class6/science/ch01-wonderful-world-of-science.json",
+  "/home/user/School-Connect-4/books/class6/science/ch02-diversity-living-world.json",
+  "/home/user/School-Connect-4/books/class6/science/ch03-mindful-eating.json",
+  "/home/user/School-Connect-4/books/class6/science/ch04-exploring-magnets.json",
+  "/home/user/School-Connect-4/books/class6/science/ch05-measurement-length-motion.json",
+  "/home/user/School-Connect-4/books/class6/science/ch06-materials-around-us.json",
+  "/home/user/School-Connect-4/books/class6/science/ch07-temperature.json",
+  "/home/user/School-Connect-4/books/class6/science/ch08-states-of-water.json",
+  "/home/user/School-Connect-4/books/class6/science/ch09-separation-methods.json",
+  "/home/user/School-Connect-4/books/class6/science/ch10-living-creatures.json",
+  "/home/user/School-Connect-4/books/class6/science/ch11-natures-treasures.json",
+  "/home/user/School-Connect-4/books/class6/science/ch12-beyond-earth.json"
+ ],
+ "coverArt": "books/assets/middle-science-lab.jpg",
+ "howToUse": "Har chapter me pehle concept padho, phir \"Socho aur batao\" muh se karo, phir activity karo. Abhyas likho aur answer key se jaancho. Diagram apne haath se banao - yaad rakhne me madad milegi."
+}

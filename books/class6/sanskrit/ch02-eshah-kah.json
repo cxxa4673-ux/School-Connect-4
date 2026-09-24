@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 2,
+  "chapterTitle": "Eshah Kah? Esha Ka? Etat Kim? (Pronouns)",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Eshah Kah? Esha Ka? Etat Kim? (Pronouns)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Eshah Kah? Esha Ka? Etat Kim? (Pronouns) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Eshah kah?\" - ye kaun? (pullng - masculine)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "(Pronouns) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
+    "\"eshah\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "(Pronouns) - shabd-arth, vakya aur abhyas.",
+    "\"eshah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"Esha ka?\" - ye kaun? (stri-ling - feminine)."
+  },
+  {
+   "type": "p",
+   "text": "\"Etat kim?\" - ye kya hai? (napunsak - neuter)."
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit me ling (gender) ke hisaab se shabd badalte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Sanskrit me ling (gender) ke hisaab se shabd badalte hain. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Sanskrit me ling (gender) ke hisaab se shabd badalte hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Udaharan: eshah balakah (ye ladka), esha balika (ye ladki)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sarvanam (pronoun) aur ling."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Udaharan: eshah balakah (ye ladka), esha balika (ye ladki). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"etat\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Udaharan: eshah balakah (ye ladka), esha balika (ye ladki).",
+    "Vishay: sarvanam (pronoun) aur ling.",
+    "\"etat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "eshah",
+     "ye (pullng)"
+    ],
+    [
+     "esha",
+     "ye (striling)"
+    ],
+    [
+     "etat",
+     "ye (napunsak)"
+    ],
+    [
+     "kah / ka / kim",
+     "kaun / kya"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pullng me \"ye kaun\" kaise kehte hain?",
+    "Ling kitne prakar ke hote hain?",
+    "Ek udaharan likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Point and say",
+   "text": "Kaksha ki 5 cheezein Sanskrit me bolo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "eshah",
+    "esha",
+    "etat",
+    "ling"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "eshah ka matlab kya hai?",
+       "options": [
+        "eshah - ye (pullng)",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "\"Eshah kah?\" - ye kaun? (pullng - masculine)",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Eshah kah?\" - ye kaun? (pullng - masculine). \"Esha ka?\" - ye kaun? (stri-ling - feminine)."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Eshah kah?\" - ye kaun? (pullng - masculine). \"Esha ka?\" - ye kaun? (stri-ling - feminine)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: \"Eshah kah?\" - ye kaun? (pullng - masculine). \"Esha ka?\" - ye kaun? (stri-ling - feminine)."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Eshah kah?\" - ye kaun? (pullng - masculine). \"Esha ka?\" - ye kaun? (stri-ling - feminine)."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: ling ke hisaab se shabd jodo - galti kam hogi."
+  }
+ ]
+}

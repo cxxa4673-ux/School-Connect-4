@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Shapes and Angles",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Shapes and Angles",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kitab ki kil aur ghadi ki suiyan - dono me angle banta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Do lakeerein ek jagah milti hain to banta hai kona (angle). Kone ko degree me naapte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Kitab ki kil aur ghadi ki suiyan - dono me angle banta hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kona (angle)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kitab ki kil aur ghadi ki suiyan - dono me angle banta hai!",
+    "Do lakeerein ek jagah milti hain to banta hai kona (angle).",
+    "\"kona (angle)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Square ke chaaron kone 90 degree ke hote hain. Triangle ke teenon kone milakar 180 degree hote hain."
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Rectangle, square, triangle aur circle - inke kone alag-alag hote hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Square ke chaaron kone 90 degree ke hote hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Square ke chaaron kone 90 degree ke hote hain.",
+    "Triangle ke teenon kone milakar 180 degree hote hain."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Angle",
+    "Degree",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Right angle",
+     "90",
+     "kitab ka kona"
+    ],
+    [
+     "Straight angle",
+     "180",
+     "seedhi lakeer"
+    ],
+    [
+     "Full turn",
+     "360",
+     "pura chakkar"
+    ]
+   ],
+   "widths": [
+    180,
+    130,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Blackboard ka kona kitne degree ka hai?",
+    "Ghadi ki suiyan 12 aur 3 par ho to kitne degree ka kona?",
+    "Kone naapne ka auzaar kya hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "\"Full turn\" kya hota hai?",
+    "\"right angle\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "360",
+    "\"right angle\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Angle hunt",
+   "text": "Kamre me 5 cheezein dhoondo jinme right angle ho (kitab, table, darwaza, almari, tile)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kona (angle)",
+    "degree",
+    "right angle",
+    "bhuja (side)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Square ke ek kone ka angle?",
+       "options": [
+        "90 degree",
+        "60 degree",
+        "180 degree"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Triangle ke teenon kone milakar?",
+       "options": [
+        "180 degree",
+        "90 degree",
+        "360 degree"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek pura chakkar kitne degree ka?",
+       "options": [
+        "360",
+        "180",
+        "90"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do cheezein batao jahan right angle dikhta hai.",
+       "a": "Kitab ka kona, darwaze ka kona."
+      },
+      {
+       "q": "Seedhi lakeer par kitne degree ka kona banta hai?",
+       "a": "180 degree."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne naam ke akshar me kitne right angle hain - likho aur gino (jaise L, T, E).",
+       "a": "Right angle ka arth: 90."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kona naapne ke liye kagaz ki do pattiyan chipka kar \"angle tester\" banao."
+  }
+ ]
+}

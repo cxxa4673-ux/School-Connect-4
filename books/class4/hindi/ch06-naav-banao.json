@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 6,
+  "chapterTitle": "Naav Banao Naav Banao (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Naav Banao Naav Banao (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Naav Banao Naav Banao (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me bachche naav (boat) banane ki baat karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Naav Banao Naav Banao (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"naav\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Naav Banao Naav Banao (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Kavita me bachche naav (boat) banane ki baat karte hain.",
+    "\"naav\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaagaz, lakdi ya patte se naav banane ka tarika."
+  },
+  {
+   "type": "p",
+   "text": "Paani me naav chalane ka anand (fun) aur vigyan (float-sink)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "Kaagaz, lakdi ya patte se naav banane ka tarika. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Kaagaz, lakdi ya patte se naav banane ka tarika.",
+    "Paani me naav chalane ka anand (fun) aur vigyan (float-sink)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mehnat aur kalpana se chhoti cheez bhi sundar banti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me lay (rhythm) aur repetition - \"naav banao, naav banao\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "Mehnat aur kalpana se chhoti cheez bhi sundar banti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kaagaz\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mehnat aur kalpana se chhoti cheez bhi sundar banti hai.",
+    "Kavita me lay (rhythm) aur repetition - \"naav banao, naav banao\".",
+    "\"kaagaz\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khel-khel me seekhna ka idea."
+  },
+  {
+   "type": "p",
+   "text": "Paani ke saath savdhani (safety) bhi zaroori."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Naav",
+     "boat"
+    ],
+    [
+     "Lay",
+     "sur"
+    ],
+    [
+     "Sahaj",
+     "aasaan"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Naav kisse banate hain?",
+    "Naav paani me kaise tairti hai?",
+    "Kavita ka bhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Boat race",
+   "text": "Kaagaz ki 3 naav banao aur paani ki tanki me chalao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "naav",
+    "paani",
+    "kaagaz",
+    "khel",
+    "lay"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Naav kisse banti hai?",
+       "options": [
+        "kaagaz/lakdi",
+        "mitti",
+        "kapda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Naav kin chalti hai?",
+       "options": [
+        "paani",
+        "hawa",
+        "raste"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita me kya dohraate hain?",
+       "options": [
+        "naav banao",
+        "khel khelo",
+        "so jao"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Naav ka matlab likho.",
+       "a": "Paani me chalne wala saadhan."
+      },
+      {
+       "q": "Paani me savdhani ke 2 niyam likho.",
+       "a": "Dhire chalo, bade ke saath jao."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kaagaz ki naav banane ka tarika 5 line me likho.",
+       "a": "Naav ka arth: boat."
+      },
+      {
+       "q": "Kavita ka saar likho (5 line).",
+       "a": "Saar: Kavita me bachche naav (boat) banane ki baat karte hain. Kaagaz, lakdi ya patte se naav banane ka tarika."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek kaagaz ki naav banao aur paani me chalao - likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka lay pakad kar padho - maza aayega."
+  }
+ ]
+}

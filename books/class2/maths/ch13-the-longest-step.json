@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "chapterNo": 13,
+  "chapterTitle": "The Longest Step",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "The Longest Step",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kad Kon? Ek kadam, do kadam - kamre ki lambai naapo!"
+  },
+  {
+   "type": "p",
+   "text": "Lambai naapne ke liye kadam, haath ya scale use karte hain. Scale par centimetre (cm) aur metre (m) likha hota hai. 1 metre = 100 cm."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Ek kadam, do kadam - kamre ki lambai naapo! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"lambai (length)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek kadam, do kadam - kamre ki lambai naapo!",
+    "Lambai naapne ke liye kadam, haath ya scale use karte hain.",
+    "\"lambai (length)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Naapne ka tarika",
+    "Kahan use",
+    "Andaaza"
+   ],
+   "rows": [
+    [
+     "Kadam (step)",
+     "kamre ki lambai",
+     "1 kadam = 40 cm ke aas-paas"
+    ],
+    [
+     "Haath ka span",
+     "mez, kitaab",
+     "1 span = 20 cm ke aas-paas"
+    ],
+    [
+     "Scale (cm)",
+     "pencil, dibba",
+     "chhoti cheezein"
+    ],
+    [
+     "Metre tape",
+     "darwaza, deewar",
+     "badi cheezein"
+    ]
+   ],
+   "widths": [
+    150,
+    170,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ek kadam me kitne centimetre hote hain?",
+    "Kitaab ki lambai kaise naapoge?",
+    "1 metre me kitne cm hote hain?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "\"Haath ka span\" kya hota hai?"
+   ],
+   "answers": [
+    "mez, kitaab"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kadam se naapo",
+   "text": "Apne kamre ki lambai kadam se naapo. Phir dost ke kadam se naapo. Kya dono jawaab same aaye? Kyun nahi?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lambai (length)",
+    "kadam (step)",
+    "centimetre (cm)",
+    "metre (m)",
+    "span"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 metre me kitne cm hote hain?",
+       "options": [
+        "10",
+        "100",
+        "1000"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Pencil naapne ke liye kaun sa tool?",
+       "options": [
+        "scale",
+        "balti",
+        "ghadi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Darwaza kis se naapenge?",
+       "options": [
+        "metre tape",
+        "chammach",
+        "kadam ka pata nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do cheezein batao jo 1 metre se lambi hain.",
+       "a": "Darwaza aur mez."
+      },
+      {
+       "q": "Ek cheez batao jo 10 cm se chhoti hai.",
+       "a": "Rubber / pencil ka tukda."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Tumhare kadam se class ki lambai naapo aur likho.",
+       "a": "Jaise 12 kadam = 4.8 metre ke aas-paas."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Bina scale, kaise pata karoge ki deewar 2 metre hai?",
+       "a": "Kadam ya span se naap kar - 5 kadam = 2 metre."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Apne kamre ki lambai kadam se naapo. - ise apne shabdon me samjhao.",
+    "\"centimetre (cm)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Apne kamre ki lambai kadam se naapo.",
+    "\"centimetre (cm)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "1 metre = 100 cm. Badi cheez metre me, chhoti cm me naapte hain."
+  }
+ ]
+}

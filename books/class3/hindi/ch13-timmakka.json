@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Pedon ki Amma - Timmakka (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Pedon ki Amma - Timmakka (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pedon ki Amma - Timmakka (Kahani) - kahani | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Timmakka - pedon ki amma kahlane wali mahila."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Pedon ki Amma - Timmakka (Kahani) - kahani | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"timmakka\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Pedon ki Amma - Timmakka (Kahani) - kahani | padho, samjho aur abhyas karo.",
+    "Timmakka - pedon ki amma kahlane wali mahila.",
+    "\"timmakka\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Unhone saikdon ped lagaye aur unki dekhbhal ki."
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran ke liye unka yogdan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Unhone saikdon ped lagaye aur unki dekhbhal ki. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Unhone saikdon ped lagaye aur unki dekhbhal ki.",
+    "Paryavaran ke liye unka yogdan."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek vyakti bhi badlav la sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: paryavaran, seva aur prerna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Ek vyakti bhi badlav la sakta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"paryavaran\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek vyakti bhi badlav la sakta hai.",
+    "Vishay: paryavaran, seva aur prerna.",
+    "\"paryavaran\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Dekhbhal",
+     "care"
+    ],
+    [
+     "Yogdan",
+     "contribution"
+    ],
+    [
+     "Prerna",
+     "inspiration"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Timmakka ne kya kiya?",
+    "Unhe kya naam mila?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tree diary",
+   "text": "Ek ped ka 5 din ka record likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "timmakka",
+    "ped",
+    "paryavaran",
+    "seva"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Timmakka ko kya kehte hain?",
+       "options": [
+        "pedon ki amma",
+        "phool raani",
+        "jal devi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unhone kya lagaye?",
+       "options": [
+        "ped",
+        "ghan",
+        "mandir"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek vyakti badlav kaise la sakta hai?",
+       "a": "Apne kaam se."
+      },
+      {
+       "q": "Paryavaran ke 2 fayde likho.",
+       "a": "Hawa saaf, barish."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Timmakka ki kahani 5 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Paryavaran bachane ke 4 upay likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek ped lagao aur uska naam rakho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: prerna wale logon ke naam yaad karo."
+  }
+ ]
+}

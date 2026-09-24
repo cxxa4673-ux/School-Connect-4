@@ -1,0 +1,438 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 10,
+  "chapterTitle": "Thermal Properties of Matter",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Thermal Properties of Matter",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Thermal Properties of Matter - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Taap (temperature) aur ooshma (heat) alag hain - taap kinetik urja ka maap, ooshma urja ka."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "Thermal Properties of Matter - concept + numerical, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"thermal properties of matter\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Thermal Properties of Matter - concept + numerical, board pattern me.",
+    "Taap (temperature) aur ooshma (heat) alag hain - taap kinetik urja ka maap, ooshma urja ka.",
+    "\"thermal properties of matter\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Taap ke 3 skel: Celsius, Fahrenheit, Kelvin; K = C + 273.15."
+  },
+  {
+   "type": "p",
+   "text": "Praman (thermal expansion): lambai L = L0(1 + alpha delta T); aayatan V = V0(1 + gamma delta T); gamma = 3 alpha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "Taap ke 3 skel: Celsius, Fahrenheit, Kelvin; K = C + 273.15. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Taap ke 3 skel: Celsius, Fahrenheit, Kelvin; K = C + 273.15.",
+    "Praman (thermal expansion): lambai L = L0(1 + alpha delta T); aayatan V = V0(1 + gamma delta T); gamma = 3 alpha."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C par rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Ooshma dhairya (heat capacity) S = m s; vishesh ooshma (specific heat) s = Q/(m delta T)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"thermal properties of matter\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C par rehta hai.",
+    "Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C par rehta hai.",
+    "\"thermal properties of matter\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pani ka specific heat sabse zyada - isliye gaadi ka radiator me paani."
+  },
+  {
+   "type": "p",
+   "text": "Galti (change of state): pighalna (latent heat of fusion) aur ubalna (latent heat of vaporisation)."
+  },
+  {
+   "type": "p",
+   "text": "Baf (steam) me zyada urja hoti hai - isliye baf se jalan zyada hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Ooshma sanchalan (conduction, convection, radiation): conduction thos me, convection drav me, radiation bina maddhyam."
+  },
+  {
+   "type": "p",
+   "text": "Kirchhoff, Newton ke thanda hone ke niyam: thanda hone ki dar (rate) taap antar par nirbhar."
+  },
+  {
+   "type": "p",
+   "text": "Stefan ka niyam: viksarit urja E = sigma T^4 - bhautik (black body) se."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Vistar",
+     "L = L0 (1 + alpha delta T)"
+    ],
+    [
+     "Vishesh ooshma",
+     "Q = m s delta T"
+    ],
+    [
+     "Latent ooshma",
+     "Q = m L"
+    ],
+    [
+     "Stefan niyam",
+     "E = sigma T^4"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Taap aur ooshma me farak likho.",
+    "Latent ooshma kya hai?",
+    "Stefan ka niyam likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cooling test",
+   "text": "Ek gilas garm paani me taap lega (thermometer/andaza) har 2 minute - 10 minute tak. Graaf banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "thermal properties of matter"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Q = ms delta T aur Q = mL ke numerical + taap badalna - pakke."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: thermal properties of matter.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "K = C + ?",
+       "options": [
+        "273.15",
+        "100",
+        "32"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pani ka specific heat?",
+       "options": [
+        "sabse zyada",
+        "kam",
+        "zero"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Boiling me ooshma kahan lagti hai?",
+       "options": [
+        "latent",
+        "sensitive",
+        "kinetic"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Conduction kahan?",
+       "options": [
+        "thos",
+        "drav",
+        "vaccum"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Stefan niyam me ghaat?",
+       "options": [
+        "4",
+        "2",
+        "3"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C...\nKaaran (R): Ooshma dhairya (heat capacity) S = m s; vishesh ooshma (specific heat) s = Q/(m delta T)",
+       "options": [
+        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
+        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
+       "marks": 1,
+       "kind": "ar"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Anomalous vistar kya hai?",
+       "a": "Pani 4°C par sabse ghana.",
+       "marks": 2
+      },
+      {
+       "q": "Baf se jalan kyun zyada?",
+       "a": "Latent ooshma chhupi hoti hai.",
+       "marks": 2
+      },
+      {
+       "q": "Bhautik (black body) kya hai?",
+       "a": "Jo poori ooshma sookh le.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Vistar\" aur \"Vishesh ooshma\" me do farak likho.",
+       "a": "Vistar - L = L0 (1 + alpha delta T); Vishesh ooshma - Q = m s delta T",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam -...",
+       "a": "Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C par rehta hai",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Pani ka specific heat sabse zyada - isliye gaadi ka radiator me paani",
+       "a": "Pani ka specific heat sabse zyada - isliye gaadi ka radiator me paani",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Baf (steam) me zyada urja hoti hai - isliye baf se jalan zyada hoti...",
+       "a": "Baf (steam) me zyada urja hoti hai - isliye baf se jalan zyada hoti hai",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Thermal Properties of Matter - concept + numerical, board pattern me Taap (temperature) aur ooshma (heat) alag hain - taap kinetik urja ka maap, ooshma urja ka. Taap ke 3 skel: Celsius, Fahrenheit, Kelvin; K = C + 273.15",
+       "sub": [
+        {
+         "q": "Passage ke anusaar thermal properties of matter ke baare me likha hai - do line me batao.",
+         "a": "Thermal Properties of Matter - concept + numerical, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Taap (temperature) aur ooshma (heat) alag hain - taap kinetik urja ka maap, ooshma urja ka",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Taap ke 3 skel: Celsius, Fahrenheit, Kelvin; K = C + 273.15",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "2 kg paani ko 20°C se 80°C karne me kitni ooshma chahiye (s = 4200 J/kg°C)?",
+       "a": "Q = 2 x 4200 x 60 = 504000 J.",
+       "marks": 5
+      },
+      {
+       "q": "Ooshma sanchalan ke 3 tarike likho aur ek-ek udaharan do.",
+       "a": "Conduction - loha; convection - hawa; radiation - sooraj.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "K = C + ?",
+    "options": [
+     "273.15",
+     "100",
+     "32"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Pani ka specific heat?",
+    "options": [
+     "sabse zyada",
+     "kam",
+     "zero"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Boiling me ooshma kahan lagti hai?",
+    "options": [
+     "latent",
+     "sensitive",
+     "kinetic"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Conduction kahan?",
+    "options": [
+     "thos",
+     "drav",
+     "vaccum"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Stefan niyam me ghaat?",
+    "options": [
+     "4",
+     "2",
+     "3"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Anomalous vistar kya hai?",
+    "a": "Pani 4°C par sabse ghana."
+   },
+   {
+    "q": "Baf se jalan kyun zyada?",
+    "a": "Latent ooshma chhupi hoti hai."
+   },
+   {
+    "q": "Bhautik (black body) kya hai?",
+    "a": "Jo poori ooshma sookh le."
+   }
+  ],
+  "long": [
+   {
+    "q": "2 kg paani ko 20°C se 80°C karne me kitni ooshma chahiye (s = 4200 J/kg°C)?",
+    "a": "Q = 2 x 4200 x 60 = 504000 J."
+   },
+   {
+    "q": "Ooshma sanchalan ke 3 tarike likho aur ek-ek udaharan do.",
+    "a": "Conduction - loha; convection - hawa; radiation - sooraj."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Sardi me ooni kapde garmi kyun rakhte hain - 4 line likho.",
+    "a": "Hawa ko phansa kar conduction rokta hai."
+   }
+  ]
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Three Days to See (Unit 1)",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Three Days to See (Unit 1)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aankhein ho to duniya kitni rangeen lagti hai - ek anokha soch!"
+  },
+  {
+   "type": "p",
+   "text": "The writer imagines: if she got only three days to see the world, what would she look at?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Aankhein ho to duniya kitni rangeen lagti hai - ek anokha soch! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sight\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aankhein ho to duniya kitni rangeen lagti hai - ek anokha soch!",
+    "The writer imagines: if she got only three days to see the world, what would she look at?",
+    "\"sight\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "On the first day she would look at the faces of her family and friends - their smiles and kindness."
+  },
+  {
+   "type": "p",
+   "text": "On the second day she would see the world of nature - sunrise, birds, leaves, the sea."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "On the first day she would look at the faces of her family and friends - their smiles and... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "On the first day she would look at the faces of her family and friends - their smiles and kindness.",
+    "On the second day she would see the world of nature - sunrise, birds, leaves, the sea."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "On the third day she would watch daily life - streets, shops, markets and people at work."
+  },
+  {
+   "type": "p",
+   "text": "Her message is simple: we rarely notice what we already have."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "On the third day she would watch daily life - streets, shops, markets and people at work. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"notice\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "On the third day she would watch daily life - streets, shops, markets and people at work.",
+    "Her message is simple: we rarely notice what we already have.",
+    "\"notice\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "She asks us to look at everything as if we would soon lose our sight."
+  },
+  {
+   "type": "p",
+   "text": "Then every ordinary day becomes a precious gift."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhak ne teen din me kya-kya dekhna chuna?",
+    "Uska sandesh kya hai?",
+    "Tum teen din ka samay kaise use karoge?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Look closely day",
+   "text": "Ek din apne ghar-school ke raste me 10 cheezein dhyan se dekho jo pehle nahi dekhi. Likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sight",
+    "precious",
+    "notice",
+    "grateful"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "On the first day she would look at ___",
+       "options": [
+        "faces of dear ones",
+        "the sea",
+        "shops"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "She would watch ordinary daily life on the ___ day.",
+       "options": [
+        "third",
+        "first",
+        "second"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Her message is to be ___ for what we have.",
+       "options": [
+        "grateful",
+        "angry",
+        "sad"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What does the writer mean by \"three days to see\"?",
+       "a": "She imagines the value of sight if it were limited."
+      },
+      {
+       "q": "Why should we value our senses?",
+       "a": "They let us enjoy and understand the world every moment."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "If you had three days to hear, what would you listen to? 5 lines.",
+       "a": "Apne shabdon me likho: The writer imagines: if she got only three days to see the world, what would she look at? On the first day she would look at the faces of her family and friends - their smiles and kindness."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jo tumhare paas hai, use dhyan se dekho - wahi daulat hai."
+  }
+ ]
+}

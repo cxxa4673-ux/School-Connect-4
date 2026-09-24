@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 8,
+  "chapterTitle": "Chuho! Myau So Rahi Hai (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Chuho! Myau So Rahi Hai (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chuho! Myau So Rahi Hai (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "p",
+   "text": "Chuha (mouse) aur billi (cat) ki kahani."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Myau So Rahi Hai (Kavita) - kavita | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"chuha\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Myau So Rahi Hai (Kavita) - kavita | padho, samjho aur khush ho jao.",
+    "Chuha (mouse) aur billi (cat) ki kahani.",
+    "\"chuha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Billi so rahi hai - chuhe mazedaar khel khelte hain."
+  },
+  {
+   "type": "p",
+   "text": "Billi jaage to chuhe bhaagte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "Billi so rahi hai - chuhe mazedaar khel khelte hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Billi so rahi hai - chuhe mazedaar khel khelte hain.",
+    "Billi jaage to chuhe bhaagte hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chhoti si kahani me hasya (humour)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: hasya aur jaanvar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "Chhoti si kahani me hasya (humour). - ise apne shabdon me samjhao.",
+    "\"hasya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chhoti si kahani me hasya (humour).",
+    "\"hasya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chuha",
+     "mouse"
+    ],
+    [
+     "Billi",
+     "cat"
+    ],
+    [
+     "Hasya",
+     "humour"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Billi kya kar rahi thi?",
+    "Chuhe kya kar rahe the?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Animal sounds",
+   "text": "5 jaanvaron ki aawaz likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chuha",
+    "billi",
+    "hasya",
+    "khel"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Chuha (mouse) aur billi (cat) ki kahani. Billi so rahi hai - chuhe mazedaar khel khelte hain."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Chuha (mouse) aur billi (cat) ki kahani. Billi so rahi hai - chuhe mazedaar khel khelte hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Chuha (mouse) aur billi (cat) ki kahani. Billi so rahi hai - chuhe mazedaar khel khelte hain."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: jaanvaron ki aawaz nakal karke dekho."
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 8,
+  "chapterTitle": "Environment and Pollution",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Environment and Pollution",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Environment and Pollution (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Pradushan (pollution) - hawa, paani, mitti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Environment and Pollution (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"pradushan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Environment and Pollution (GK) - padho, samjho, karo.",
+    "Pradushan (pollution) - hawa, paani, mitti.",
+    "\"pradushan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Factory aur gaadiyon ka dhuan hawa kharab karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Plastic nadi aur mitti ko ganda karta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "Factory aur gaadiyon ka dhuan hawa kharab karta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Factory aur gaadiyon ka dhuan hawa kharab karta hai.",
+    "Plastic nadi aur mitti ko ganda karta hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "3R - Reduce, Reuse, Recycle."
+  },
+  {
+   "type": "p",
+   "text": "Ped lagao - paryavaran bachao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "\"recycle\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "\"recycle\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pradushan",
+    "Kaaran"
+   ],
+   "rows": [
+    [
+     "Hawa",
+     "dhuan"
+    ],
+    [
+     "Paani",
+     "kachra"
+    ],
+    [
+     "Mitti",
+     "plastic"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pradushan ke prakar?",
+    "Plastic kyun bura?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Waste sort",
+   "text": "Ghar ka kachra sukha-geela alag karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pradushan",
+    "plastic",
+    "recycle",
+    "paryavaran"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Environment and Pollution ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Pradushan (pollution) - hawa, paani, mitti",
+        "Ye baat paath me nahi aati",
+        "Iska Environment and Pollution se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Environment and Pollution ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Factory aur gaadiyon ka dhuan hawa kharab karta hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Environment and Pollution ke bare me ek line likho.",
+       "a": "Pradushan (pollution) - hawa, paani, mitti"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: pradushan"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Environment and Pollution par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

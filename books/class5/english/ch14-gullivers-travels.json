@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "Gulliver's Travels",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Gulliver's Travels",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gulliver ko sainkdon chhote log pakad lete hain - jo uski hatheli me khade hote hain!"
+  },
+  {
+   "type": "p",
+   "text": "Gulliver was a ship's doctor. A storm broke his ship and he swam to a strange shore."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Gulliver ko sainkdon chhote log pakad lete hain - jo uski hatheli me khade hote hain! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"travel - yatra\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Gulliver ko sainkdon chhote log pakad lete hain - jo uski hatheli me khade hote hain!",
+    "A storm broke his ship and he swam to a strange shore.",
+    "\"travel - yatra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "He slept on the beach. When he woke up, he was tied with thin strings!"
+  },
+  {
+   "type": "p",
+   "text": "Tiny people, no bigger than his finger, stood all around him."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "When he woke up, he was tied with thin strings! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "When he woke up, he was tied with thin strings!",
+    "Tiny people, no bigger than his finger, stood all around him."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "He was in Lilliput, a land of very small people."
+  },
+  {
+   "type": "p",
+   "text": "At first they were afraid. Gulliver promised to help them and did not hurt anybody."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "He was in Lilliput, a land of very small people. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"tiny - bahut chhota\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "He was in Lilliput, a land of very small people.",
+    "Gulliver promised to help them and did not hurt anybody.",
+    "\"tiny - bahut chhota\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "He helped them in their work and even carried their biggest ship on his shoulder."
+  },
+  {
+   "type": "p",
+   "text": "The little people called him \"Man-Mountain\" and became his friends."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Gulliver tair kar kahan pahuncha?",
+    "Chhote logon ne uske saath kya kiya?",
+    "Gulliver ne unki madad kaise ki?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mini world",
+   "text": "Kagaz par 5 chhote log banao aur unki kahani 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "travel - yatra",
+    "storm - toofan",
+    "tiny - bahut chhota",
+    "kind - dayalu"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Gulliver was a ship's ___",
+       "options": [
+        "doctor",
+        "cook",
+        "captain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The tiny people lived in ___",
+       "options": [
+        "Lilliput",
+        "London",
+        "Lahore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "They called Gulliver ___",
+       "options": [
+        "Man-Mountain",
+        "Big-Man",
+        "King"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "How did Gulliver reach the strange land?",
+       "a": "He swam after his ship broke in a storm."
+      },
+      {
+       "q": "Why did the tiny people begin to like him?",
+       "a": "He was kind and helpful."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Imagine you reach a land of tiny people. What will you do? 4 lines.",
+       "a": "Apne shabdon me likho: Gulliver was a ship's doctor. A storm broke his ship and he swam to a strange shore. He slept on the beach. When he woke up, he was tied with thin strings!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bade ho ya chhote - vinamr aur madadgar sab ko pasand aate hain."
+  }
+ ]
+}

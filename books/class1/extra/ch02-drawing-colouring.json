@@ -1,0 +1,213 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Fun & Skills (GK + Drawing + Rhymes + Computers)",
+  "chapterNo": 2,
+  "chapterTitle": "Chatur Pencil: Drawing & Colouring",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Chatur Pencil: Drawing & Colouring",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek pencil, ek rubber, kuch rang - aur meri puri duniya taiyar!"
+  },
+  {
+   "type": "h2",
+   "text": "Lines banate hain"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Ek pencil, ek rubber, kuch rang - aur meri puri duniya taiyar! - ise apne shabdon me samjhao.",
+    "\"line\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek pencil, ek rubber, kuch rang - aur meri puri duniya taiyar!",
+    "\"line\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Seedhi line (straight) - |",
+    "Tirchi line (slanting) - /",
+    "Gol line (curve) - )",
+    "Lahradaar line (zigzag) - ^^^"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Shape se banti hai tasveer"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: Seedhi line (straight) - |."
+   ],
+   "answers": [
+    "Seedhi line (straight) - |"
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ghar = triangle (chhat) + square (deewar)",
+    "Sooraj = gol + lakeerein (kiran)",
+    "Ped = rectangle (tana) + gol (patta)",
+    "Patang = diamond + tirchi line (dori)",
+    "Machhli = oval + triangle (poonch)"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Step by step: machhli banao"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: Ghar = triangle (chhat) + square (deewar).",
+    "\"rang\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ghar = triangle (chhat) + square (deewar)",
+    "\"rang\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1. Oval banao (machhli ka shareer)."
+  },
+  {
+   "type": "p",
+   "text": "2. Saamne chhota gol banao (aankh)."
+  },
+  {
+   "type": "p",
+   "text": "3. Peeche triangle lagao (poonch)."
+  },
+  {
+   "type": "p",
+   "text": "4. Upar-niche fins ke liye chhote triangle."
+  },
+  {
+   "type": "p",
+   "text": "5. Rang bharo - peela, laal, neela."
+  },
+  {
+   "type": "h2",
+   "text": "Rang bharne ke niyam"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Andar hi rang bharo - bahar nikal gaya to tasveer gandi lagegi.",
+    "Halke rang pehle, gehra rang baad me.",
+    "Ek hi taraf se rang bharo (upar se niche ya baayein se daayein)."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Machhli banane me kaun kaun se shape lagte hain?",
+    "Aas-paas ki ek cheez dekho aur batao usme kaun sa shape hai.",
+    "Rang bharne me kya dhyaan rakhenge?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shape picture",
+   "text": "Bade shape jod kar ek tasveer banao - ghar + ped + sooraj + machhli. Phir rang bharo. Kaksha me dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "line",
+    "shape",
+    "rang",
+    "colouring"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ghar ki chhat kis shape ki hoti hai?",
+       "options": [
+        "triangle",
+        "circle",
+        "square"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sooraj ka shape?",
+       "options": [
+        "gol",
+        "square",
+        "triangle"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rang bharte samay andar bharo - bahar nahi. Kyun?",
+       "options": [
+        "taaki tasveer saaf lage",
+        "taaki rang kam lage",
+        "taaki jaldi ho"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do lines ke naam likho.",
+       "a": "Seedhi aur tirchi/gol."
+      },
+      {
+       "q": "Machhli banane ke 3 shape batao.",
+       "a": "Oval, gol, triangle."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apni pasand ki kisi cheez ka chitra banao aur likho usme kaun se shape hain.",
+       "a": "Apne shabdon me likho: 1. Oval banao (machhli ka shareer). 2. Saamne chhota gol banao (aankh)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Rang bharna seekhne se pehle lines khoobsurat banao - aaram se, dheere."
+  }
+ ]
+}

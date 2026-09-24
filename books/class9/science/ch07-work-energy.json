@@ -1,0 +1,449 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 7,
+  "chapterTitle": "Work, Energy and Simple Machines",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Work, Energy and Simple Machines",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kaam, oorja aur saral yantra - rozana ka physics."
+  },
+  {
+   "type": "p",
+   "text": "Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W = F x s; unit joule (J)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Kaam, oorja aur saral yantra - rozana ka physics. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kaam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kaam, oorja aur saral yantra - rozana ka physics.",
+    "Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W = F x s; unit joule (J).",
+    "\"kaam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Agar bal aur visthapan lambavat (90°) hon to kaam shunya - jaise sir par bojh utha kar chalna."
+  },
+  {
+   "type": "p",
+   "text": "Oorja (energy) kaam karne ki khamta hai; prakar - gatij (kinetic), sthitij (potential), rasayanik, taap, praksh, vidyut."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Agar bal aur visthapan lambavat (90°) hon to kaam shunya - jaise sir par bojh utha kar... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Agar bal aur visthapan lambavat (90°) hon to kaam shunya - jaise sir par bojh utha kar chalna.",
+    "Oorja (energy) kaam karne ki khamta hai; prakar - gatij (kinetic), sthitij (potential), rasayanik, taap, praksh, vidyut."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gatij oorja KE = (1/2)mv^2; sthitij oorja PE = mgh."
+  },
+  {
+   "type": "p",
+   "text": "Oorja sanrakshan niyam: oorja banti ya khatam nahi hoti, sirf roop badalti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Gatij oorja KE = (1/2)mv^2; sthitij oorja PE = mgh. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"shakti\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Gatij oorja KE = (1/2)mv^2; sthitij oorja PE = mgh.",
+    "Oorja sanrakshan niyam: oorja banti ya khatam nahi hoti, sirf roop badalti hai.",
+    "\"shakti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shakti (power) = kaam/samay; unit watt (W), 1 W = 1 J/s."
+  },
+  {
+   "type": "p",
+   "text": "Saral yantra: jhukav tal (inclined plane), lever, pulley, wedge aur wheel-axle - bal ya disha badalte hain, oorja nahi banate."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "10 kg vastu 5 m upar uthane me kitna kaam? (g = 10 m/s^2)",
+   "text": "W = mgh = 10 x 10 x 5 = 500 J."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Unit"
+   ],
+   "rows": [
+    [
+     "Kaam",
+     "F x s",
+     "joule"
+    ],
+    [
+     "Gatij oorja",
+     "(1/2)mv^2",
+     "joule"
+    ],
+    [
+     "Sthitij oorja",
+     "mgh",
+     "joule"
+    ],
+    [
+     "Shakti",
+     "W/t",
+     "watt"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kaam kab shunya hota hai?",
+    "Oorja sanrakshan niyam likho.",
+    "Shakti ka unit kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pulley banao",
+   "text": "Ek dhage aur spool se pulley banao. Isse kitaab utha kar dekho - kitna bal lagta hai? Simple pulley ka fayda likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kaam",
+    "oorja",
+    "shakti",
+    "saral yantra",
+    "pulley"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kaam aur oorja ek doosre se jude hain - bina oorja kaam nahi."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: kaam, oorja, shakti, saral yantra, pulley.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Kaam ki unit?",
+       "options": [
+        "joule",
+        "watt",
+        "newton"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "KE ka formula?",
+       "options": [
+        "(1/2)mv^2",
+        "mgh",
+        "Fxs"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Power ka unit?",
+       "options": [
+        "watt",
+        "joule",
+        "newton"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kaam shunya kab?",
+       "options": [
+        "bal lambavat ho",
+        "bal zyada ho",
+        "doori kam ho"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "1 watt = ?",
+       "options": [
+        "1 J/s",
+        "1 N/m",
+        "1 Jxm"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Kaam, oorja aur saral yantra - rozana ka physics\nKathan II: Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W = F x s; unit joule (J)",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "5 N bal se 3 m chalna - kaam?",
+       "a": "15 J.",
+       "marks": 2
+      },
+      {
+       "q": "2 kg vastu 3 m/s se chal rahi - KE?",
+       "a": "(1/2)(2)(9) = 9 J.",
+       "marks": 2
+      },
+      {
+       "q": "Ek pulley ka ek fayda likho.",
+       "a": "Bal ki disha badal deta hai (upar kheench kar bojh uthana).",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Kaam\" aur \"Gatij oorja\" me do farak likho.",
+       "a": "Kaam - F x s; Gatij oorja - (1/2)mv^2",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kaam, oorja aur saral yantra - rozana ka physics",
+       "a": "Kaam, oorja aur saral yantra - rozana ka physics",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W =...",
+       "a": "Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W = F x s; unit joule (J)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Agar bal aur visthapan lambavat (90°) hon to kaam shunya - jaise sir...",
+       "a": "Agar bal aur visthapan lambavat (90°) hon to kaam shunya - jaise sir par bojh utha kar chalna",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "5 kg vastu 4 m gire to PE se KE - antim veg nikaalo.",
+       "a": "PE = 200 J = KE -> (1/2)(5)v^2 = 200 -> v = sqrt(80) lagbhag 8.9 m/s.",
+       "marks": 5
+      },
+      {
+       "q": "100 W ka bulb 5 ghante - kitni oorja (kWh aur joule)?",
+       "a": "0.5 kWh = 1.8 x 10^6 J.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Kaam, oorja aur saral yantra - rozana ka physics Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W = F x s; unit joule (J). Agar bal aur visthapan lambavat (90°) hon to kaam shunya - jaise sir par bojh utha kar chalna",
+       "sub": [
+        {
+         "q": "Passage ke anusaar kaam ke baare me likha hai - do line me batao.",
+         "a": "Kaam, oorja aur saral yantra - rozana ka physics",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W = F x s; unit joule (J)",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Agar bal aur visthapan lambavat (90°) hon to kaam shunya - jaise sir par bojh utha kar chalna",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Kaam ki unit?",
+    "options": [
+     "joule",
+     "watt",
+     "newton"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "KE ka formula?",
+    "options": [
+     "(1/2)mv^2",
+     "mgh",
+     "Fxs"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Power ka unit?",
+    "options": [
+     "watt",
+     "joule",
+     "newton"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kaam shunya kab?",
+    "options": [
+     "bal lambavat ho",
+     "bal zyada ho",
+     "doori kam ho"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1 watt = ?",
+    "options": [
+     "1 J/s",
+     "1 N/m",
+     "1 Jxm"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "5 N bal se 3 m chalna - kaam?",
+    "a": "15 J."
+   },
+   {
+    "q": "2 kg vastu 3 m/s se chal rahi - KE?",
+    "a": "(1/2)(2)(9) = 9 J."
+   },
+   {
+    "q": "Ek pulley ka ek fayda likho.",
+    "a": "Bal ki disha badal deta hai (upar kheench kar bojh uthana)."
+   }
+  ],
+  "long": [
+   {
+    "q": "5 kg vastu 4 m gire to PE se KE - antim veg nikaalo.",
+    "a": "PE = 200 J = KE -> (1/2)(5)v^2 = 200 -> v = sqrt(80) lagbhag 8.9 m/s."
+   },
+   {
+    "q": "100 W ka bulb 5 ghante - kitni oorja (kWh aur joule)?",
+    "a": "0.5 kWh = 1.8 x 10^6 J."
+   },
+   {
+    "q": "Saral yantra ke 4 prakar aur unke upyog likho.",
+    "a": "Jhukav tal - bojh chadhana; lever - bhaari uthana; pulley - disha badalna; wedge - kaatna."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek mazdoor 50 kg bojh 3 m upar 10 s me uthaata hai. Kaam aur shakti nikaalo.",
+    "a": "W = 1500 J; P = 150 W."
+   },
+   {
+    "q": "Kyun oorja sanrakshan niyam itna zaroori hai - 4 line likho.",
+    "a": "Isse pata chalta hai ki oorja kahin se aati hai aur kahan jaati hai - engineering aur paryavaran me zaroori."
+   }
+  ]
+ }
+}

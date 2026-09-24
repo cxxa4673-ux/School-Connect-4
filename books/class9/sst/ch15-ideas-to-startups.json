@@ -1,0 +1,413 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 15,
+  "chapterTitle": "From Ideas to Startups",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "From Ideas to Startups",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vichaar se ustaad - startup kaise banta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.1",
+   "items": [
+    "Vichaar se ustaad - startup kaise banta hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"startup\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vichaar se ustaad - startup kaise banta hai!",
+    "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai.",
+    "\"startup\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari."
+  },
+  {
+   "type": "p",
+   "text": "Entrepreneur wo hota hai jo jokhim (risk) le kar naya kaam shuru karta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.2",
+   "items": [
+    "Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari.",
+    "Entrepreneur wo hota hai jo jokhim (risk) le kar naya kaam shuru karta hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Udaharan: Amul (sahakari), Infosys, Zomato, Ola, Paper Boat, Chai Point - aur gaon ke chhote startup."
+  },
+  {
+   "type": "p",
+   "text": "Business plan: kya bechna, kisko, kitne daam par, kitna kharch, aur kitna labh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.3",
+   "items": [
+    "Udaharan: Amul (sahakari), Infosys, Zomato, Ola, Paper Boat, Chai Point - aur gaon ke... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"business plan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Udaharan: Amul (sahakari), Infosys, Zomato, Ola, Paper Boat, Chai Point - aur gaon ke chhote startup.",
+    "Business plan: kya bechna, kisko, kitne daam par, kitna kharch, aur kitna labh.",
+    "\"business plan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me \"Make in India\", MSME aur Standup India startups ko madad dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Digital India ne UPI, mobile aur internet se chhote vyapariyon ko bazaar diya."
+  },
+  {
+   "type": "p",
+   "text": "Creative destruction: purani takneek ki jagah nayi kareeb - jaise taxi ki jagah app cab."
+  },
+  {
+   "type": "p",
+   "text": "Fail hona bhi seekhna hai - phir sudhaar kar aage badho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaarak",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Vichaar",
+     "naya product"
+    ],
+    [
+     "Punji",
+     "paisa, mashin"
+    ],
+    [
+     "Shram",
+     "team ka kaam"
+    ],
+    [
+     "Bazaar",
+     "grahak kaun"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Startup kya hota hai?",
+    "Business plan me kya likha jaata hai?",
+    "Make in India kya karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My startup",
+   "text": "Ek chhota startup socho (jaise school ke liye tiffin service). Business plan 6 point me likho - grahak, daam, kharch, labh."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "startup",
+    "entrepreneur",
+    "business plan",
+    "MSME",
+    "Make in India"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vichaar chhota ho ya bada - mehnat se hi bada hota hai."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: startup, entrepreneur, business plan, MSME, Make in India.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Risk kaun leta hai?",
+       "options": [
+        "entrepreneur",
+        "grahak",
+        "sarkar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Amul kis tarah ka?",
+       "options": [
+        "sahakari",
+        "private",
+        "sarkari"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "MSME kis liye?",
+       "options": [
+        "chhote udyog",
+        "kheti",
+        "school"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Creative destruction ka matlab?",
+       "options": [
+        "purana hata, naya lao",
+        "tod-phod",
+        "naya kar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Vichaar se ustaad - startup kaise banta hai!\nKathan II: Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki...\nKathan II: Punji - team ka kaam",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Punji paisa, mashin hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Kaarak ke 3 naam likho.",
+       "a": "Punji, shram, vichaar.",
+       "marks": 2
+      },
+      {
+       "q": "UPI ne vyapar me kya badla?",
+       "a": "Digital payment aasan kiya.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Vichaar\" aur \"Punji\" me do farak likho.",
+       "a": "Vichaar - naya product; Punji - paisa, mashin",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Vichaar se ustaad - startup kaise banta hai!",
+       "a": "Vichaar se ustaad - startup kaise banta hai!",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur...",
+       "a": "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji),...",
+       "a": "Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek startup ki kahani likho (10 line) - vichaar se safalta tak.",
+       "a": "Vichaar ka arth: naya product.",
+       "marks": 5
+      },
+      {
+       "q": "Startup ke 4 jokhim (risks) likho aur unka samadhan batao.",
+       "a": "Paisa kam - loan; grahak kam - prachar; takneek - seekho; muqabla - naya suvidha.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Vichaar se ustaad - startup kaise banta hai! Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai. Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari",
+       "sub": [
+        {
+         "q": "Passage ke anusaar startup ke baare me likha hai - do line me batao.",
+         "a": "Vichaar se ustaad - startup kaise banta hai!",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Risk kaun leta hai?",
+    "options": [
+     "entrepreneur",
+     "grahak",
+     "sarkar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Amul kis tarah ka?",
+    "options": [
+     "sahakari",
+     "private",
+     "sarkari"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "MSME kis liye?",
+    "options": [
+     "chhote udyog",
+     "kheti",
+     "school"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Creative destruction ka matlab?",
+    "options": [
+     "purana hata, naya lao",
+     "tod-phod",
+     "naya kar"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Kaarak ke 3 naam likho.",
+    "a": "Punji, shram, vichaar."
+   },
+   {
+    "q": "UPI ne vyapar me kya badla?",
+    "a": "Digital payment aasan kiya."
+   }
+  ],
+  "long": [
+   {
+    "q": "Ek startup ki kahani likho (10 line) - vichaar se safalta tak.",
+    "a": "Vichaar ka arth: naya product."
+   },
+   {
+    "q": "Startup ke 4 jokhim (risks) likho aur unka samadhan batao.",
+    "a": "Paisa kam - loan; grahak kam - prachar; takneek - seekho; muqabla - naya suvidha."
+   }
+  ],
+  "hots": []
+ }
+}

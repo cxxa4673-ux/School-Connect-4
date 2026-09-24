@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 13,
+  "chapterTitle": "Environmental Conservation",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Environmental Conservation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Environmental Conservation (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran ke 4 mandal - jal, vaayu, bhoomi, jeev."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Environmental Conservation (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"paryavaran\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Environmental Conservation (GK) - padho, samjho, karo.",
+    "Paryavaran ke 4 mandal - jal, vaayu, bhoomi, jeev.",
+    "\"paryavaran\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pradushan aur jalvayu parivartan (climate change)."
+  },
+  {
+   "type": "p",
+   "text": "Van sanrakshan aur van mahotsav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Pradushan aur jalvayu parivartan (climate change). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Pradushan aur jalvayu parivartan (climate change).",
+    "Van sanrakshan aur van mahotsav."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jal sanrakshan aur rainwater harvesting."
+  },
+  {
+   "type": "p",
+   "text": "Navikarniya urja - suraj, hawa, biogas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Jal sanrakshan aur rainwater harvesting. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"navikarniya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Jal sanrakshan aur rainwater harvesting.",
+    "Navikarniya urja - suraj, hawa, biogas.",
+    "\"navikarniya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samaysya",
+    "Samadhan"
+   ],
+   "rows": [
+    [
+     "Pradushan",
+     "3R"
+    ],
+    [
+     "Van katna",
+     "van mahotsav"
+    ],
+    [
+     "Paani",
+     "sangrah"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paryavaran ke 4 mandal?",
+    "Jalvayu parivartan kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Green pledge",
+   "text": "Paryavaran bachane ke 5 kadam likho aur apnao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paryavaran",
+    "sanrakshan",
+    "navikarniya",
+    "jalvayu"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Environmental Conservation ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Paryavaran ke 4 mandal - jal, vaayu, bhoomi, jeev",
+        "Ye baat paath me nahi aati",
+        "Iska Environmental Conservation se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Environmental Conservation ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Pradushan aur jalvayu parivartan (climate change)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Environmental Conservation ke bare me ek line likho.",
+       "a": "Paryavaran ke 4 mandal - jal, vaayu, bhoomi, jeev"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: paryavaran"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Environmental Conservation par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

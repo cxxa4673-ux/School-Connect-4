@@ -1,0 +1,217 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "Harvest Hymn",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Harvest Hymn",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 4 - Environment"
+  },
+  {
+   "type": "lead",
+   "text": "Kavita - fasal ka tyohaar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Unit 4 - Environment Kavita - fasal ka tyohaar. - ise apne shabdon me samjhao.",
+    "\"harvest\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Unit 4 - Environment Kavita - fasal ka tyohaar.",
+    "\"harvest\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"Golden fields are bending low,\nFarmers sing and home they go.\""
+  },
+  {
+   "type": "p",
+   "text": "Gehoon ki baaliyan jhuk rahi hain, hawa me khusboo hai, kheton me hulchul hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "\"Golden fields are bending low,\nFarmers sing and home they go.\" Gehoon ki baaliyan jhuk... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "\"Golden fields are bending low,\nFarmers sing and home they go.\" Gehoon ki baaliyan jhuk rahi hain, hawa me khusboo hai, kheton me hulchul hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachche anaj ki baaliyan chunte hain, maa aangan me anaaj sokhne ke liye bichhati hai."
+  },
+  {
+   "type": "p",
+   "text": "Gaon me dhol baje, log gud-gud gaayen, sab ek doosre ko anaj baantte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "Bachche anaj ki baaliyan chunte hain, maa aangan me anaaj sokhne ke liye bichhati hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"annadata\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bachche anaj ki baaliyan chunte hain, maa aangan me anaaj sokhne ke liye bichhati hai.",
+    "Gaon me dhol baje, log gud-gud gaayen, sab ek doosre ko anaj baantte hain.",
+    "\"annadata\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Yeh gaana sirf khushi ka nahi - mehnat ke samman ka hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me poos-parv, makar sankranti, bihu, onam - yeh sab fasal ke tyohaar hain."
+  },
+  {
+   "type": "p",
+   "text": "Hamara riwaaj: \"annadata sukhi bhava\" - ann dene wala sukh paaye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavya shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "hymn",
+     "stuti, gaayan"
+    ],
+    [
+     "harvest",
+     "fasal"
+    ],
+    [
+     "golden",
+     "sunehri"
+    ],
+    [
+     "bending low",
+     "jhukti hui"
+    ]
+   ],
+   "widths": [
+    160,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me kya jhuk raha hai?",
+    "Gaon me kya hota hai?",
+    "Fasal ka tyohaar tumhare ghar me kaise manate hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Harvest day",
+   "text": "Apne gaon/ghar ke fasal tyohaar ke bare me 6 line likho - khaane, kapde, geet kya hote hain?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "harvest",
+    "hymn",
+    "annadata",
+    "fasal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita ka vishay?",
+       "options": [
+        "fasal",
+        "barish",
+        "pahad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaon me kaun baja?",
+       "options": [
+        "dhol",
+        "piano",
+        "veena"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Annadata\" ka matlab?",
+       "options": [
+        "ann dene wala",
+        "anaj bechne wala",
+        "kisan ka beta"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Kavita me kis cheez ki khushbu hai?",
+       "a": "Gehoon ki baaliyon ki."
+      },
+      {
+       "q": "Ek fasal tyohaar ka naam likho.",
+       "a": "Makar Sankranti / Bihu / Onam."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kisan ke jeevan ka 5 kaam likho (boai se katai tak).",
+       "a": "Hal chalana, boai, paani, nirai, katai."
+      },
+      {
+       "q": "Apni 4 line ki \"fasal\" kavita likho.",
+       "a": "Apne shabdon me likho: \"Golden fields are bending low,\nFarmers sing and home they go.\" Gehoon ki baaliyan jhuk rahi hain, hawa me khusboo hai, kheton me hulchul hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kisan ka pasina hamari thaali me hai."
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Yoga - A Way of Life",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Yoga - A Way of Life",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 4 - Sports and Wellness"
+  },
+  {
+   "type": "p",
+   "text": "Yoga shabd Sanskrit ke \"yuj\" se aaya hai - matlab judna; sharir, saans aur mann ka judna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Unit 4 - Sports and Wellness Yoga shabd Sanskrit ke \"yuj\" se aaya hai - matlab judna;... - ise apne shabdon me samjhao.",
+    "\"yoga\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Unit 4 - Sports and Wellness Yoga shabd Sanskrit ke \"yuj\" se aaya hai - matlab judna; sharir, saans aur mann ka judna.",
+    "\"yoga\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Yoga ke 3 mukhya ang: aasan (postures), pranayam (saans ka niyantran) aur dhyan (meditation)."
+  },
+  {
+   "type": "p",
+   "text": "Aasan se sharir ki lachilapan aur taakat badhti hai - jaise tadasan, bhujangasan, vrikshasan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Yoga ke 3 mukhya ang: aasan (postures), pranayam (saans ka niyantran) aur dhyan... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Yoga ke 3 mukhya ang: aasan (postures), pranayam (saans ka niyantran) aur dhyan (meditation).",
+    "Aasan se sharir ki lachilapan aur taakat badhti hai - jaise tadasan, bhujangasan, vrikshasan."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pranayam se saans aur dhyan ki ekagrata badhti hai - anulom-vilom, kapalbhati."
+  },
+  {
+   "type": "p",
+   "text": "21 June ko antarrashtriya yoga diwas manaya jaata hai - 2015 se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Pranayam se saans aur dhyan ki ekagrata badhti hai - anulom-vilom, kapalbhati. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"pranayam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Pranayam se saans aur dhyan ki ekagrata badhti hai - anulom-vilom, kapalbhati.",
+    "21 June ko antarrashtriya yoga diwas manaya jaata hai - 2015 se.",
+    "\"pranayam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Yoga se tanav (stress) kam hota hai, neend achhi hoti hai aur padhai me dhyan badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Subah khali pet yoga karo, aaram se aur apni khamta ke hisaab se."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ang",
+    "Udaharan",
+    "Fayda"
+   ],
+   "rows": [
+    [
+     "Aasan",
+     "tadasan, bhujangasan",
+     "taakat, lachilapan"
+    ],
+    [
+     "Pranayam",
+     "anulom-vilom",
+     "saans, dhyan"
+    ],
+    [
+     "Dhyan",
+     "shant baithna",
+     "mann shant"
+    ]
+   ],
+   "widths": [
+    140,
+    180,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Yoga shabd ka matlab kya hai?",
+    "Pranayam ke 2 udaharan do.",
+    "Yoga diwas kab manate hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Yoga log",
+   "text": "Ek hafta tak roz 10 minute yoga karo (tadasan, anulom-vilom). Roz ka anubhav 2 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "yoga",
+    "aasan",
+    "pranayam",
+    "dhyan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Yoga ka matlab?",
+       "options": [
+        "judna",
+        "daudna",
+        "koodna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anulom-vilom kya hai?",
+       "options": [
+        "pranayam",
+        "aasan",
+        "dhyan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yoga diwas?",
+       "options": [
+        "21 June",
+        "5 June",
+        "1 May"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Yoga ke 3 ang likho.",
+       "a": "Aasan, pranayam, dhyan."
+      },
+      {
+       "q": "Yoga ke 2 fayde likho.",
+       "a": "Tanav kam, dhyan badhta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apna din ka yoga plan likho (10 minute) - 5 aasan ke naam.",
+       "a": "Aasan ka arth: tadasan, bhujangasan."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Yoga roz karo - sharir aur mann dono swasth."
+  }
+ ]
+}

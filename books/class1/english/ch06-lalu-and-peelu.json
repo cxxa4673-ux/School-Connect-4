@@ -1,0 +1,213 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "Lalu and Peelu",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Lalu and Peelu",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Lalu hai laal rang ka, Peelu hai peela. Dono bhai hamesha saath khelte hain."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/class1-english-playing.jpg",
+   "frac": 0.56,
+   "caption": "Lalu aur Peelu - do tota, ek laal ek peela."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Lalu hai laal rang ka, Peelu hai peela. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"parrot (tota)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Lalu hai laal rang ka, Peelu hai peela.",
+    "Dono bhai hamesha saath khelte hain.",
+    "\"parrot (tota)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Lalu and Peelu were two little parrots."
+  },
+  {
+   "type": "p",
+   "text": "Lalu was red. Peelu was yellow."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "Lalu and Peelu were two little parrots. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Lalu and Peelu were two little parrots."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "They lived in a big green tree."
+  },
+  {
+   "type": "p",
+   "text": "Every morning they flew to the mango tree."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "They lived in a big green tree. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"yellow\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "They lived in a big green tree.",
+    "Every morning they flew to the mango tree.",
+    "\"yellow\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Lalu liked sweet mangoes. Peelu liked ripe bananas."
+  },
+  {
+   "type": "p",
+   "text": "One day it rained. The two parrots sat close and sang."
+  },
+  {
+   "type": "p",
+   "text": "The rain stopped and the sun came out."
+  },
+  {
+   "type": "p",
+   "text": "A rainbow smiled in the sky - red and yellow!"
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lalu ka rang kya tha?",
+    "Dono tota kahan rehte the?",
+    "Baarish ke baad aasman me kya dikha?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "parrot (tota)",
+    "red",
+    "yellow",
+    "rain",
+    "rainbow"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Colours time"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Red - laal",
+    "Yellow - peela",
+    "Name three red things: apple, tomato, rose.",
+    "Name three yellow things: banana, mango, sun."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rang dhoondo",
+   "text": "Class me 5 laal aur 5 peeli cheezein dhoondo. Phir unke naam bolo: red box, yellow pencil."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lalu was ___ is colour.",
+       "options": [
+        "red",
+        "green",
+        "blue"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The parrots lived in a ___ tree.",
+       "options": [
+        "green",
+        "dry",
+        "small"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "After the rain, they saw a ___",
+       "options": [
+        "robot",
+        "rainbow",
+        "rocket"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What did Lalu like to eat?",
+       "a": "Sweet mangoes."
+      },
+      {
+       "q": "What did Peelu like to eat?",
+       "a": "Ripe bananas."
+      },
+      {
+       "q": "How did the parrots feel in the rain?",
+       "a": "They sat close together and sang - they felt cosy."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write two red things and two yellow things.",
+       "a": "Red: apple, rose. Yellow: banana, mango."
+      },
+      {
+       "q": "Write one line: The two parrots were ___.",
+       "a": "The two parrots were friends."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Red = laal, Yellow = peela. Dost ke saath sab mausam achhe lagte hain."
+  }
+ ]
+}

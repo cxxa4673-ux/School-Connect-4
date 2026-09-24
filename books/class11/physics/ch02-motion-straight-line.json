@@ -1,0 +1,430 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 2,
+  "chapterTitle": "Motion in a Straight Line",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Motion in a Straight Line",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Motion in a Straight Line - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Motion in a Straight Line - concept + numerical, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"motion in a straight line\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Motion in a Straight Line - concept + numerical, board pattern me.",
+    "Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle.",
+    "\"motion in a straight line\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector)."
+  },
+  {
+   "type": "p",
+   "text": "Chaal (speed) = duri / samay; veg (velocity) = visthapan / samay."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector).",
+    "Chaal (speed) = duri / samay; veg (velocity) = visthapan / samay."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ausat veg = kul visthapan / kul samay; tatkalik (instantaneous) veg = chhote samay me veg."
+  },
+  {
+   "type": "p",
+   "text": "Tvaran (acceleration) = veg me badlav / samay. Yadi veg ghat rahi ho to tvaran rit (opposite) me hota hai (retardation)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Ausat veg = kul visthapan / kul samay; tatkalik (instantaneous) veg = chhote samay me veg. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"motion in a straight line\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ausat veg = kul visthapan / kul samay; tatkalik (instantaneous) veg = chhote samay me veg.",
+    "Tvaran (acceleration) = veg me badlav / samay.",
+    "\"motion in a straight line\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek samaan tvaran ke samikaran: v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as."
+  },
+  {
+   "type": "p",
+   "text": "Swatantra patan (free fall): tvaran g (9.8 m/s^2) - niche ki taraf."
+  },
+  {
+   "type": "p",
+   "text": "Graaf: veg-samay graaf ki dhalan (slope) = tvaran; sthaan-samay graaf ki dhalan = veg; graaf ke neeche ka kshetrafal = duri."
+  },
+  {
+   "type": "p",
+   "text": "Vardhatmak dhalan (increasing slope) = tvaran; rit dhalan = mandan."
+  },
+  {
+   "type": "p",
+   "text": "Chaar graaf seekho: sthir veg (seedhi rekha), sthir tvaran (parabola), nirantar mandan, vaapas aana (do-disha yaatra)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samikaran",
+    "Kahan kaam aata hai"
+   ],
+   "rows": [
+    [
+     "v = u + at",
+     "veg nikaalna"
+    ],
+    [
+     "s = ut + 1/2 at^2",
+     "duri nikaalna"
+    ],
+    [
+     "v^2 = u^2 + 2as",
+     "jab samay na ho"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Duri aur visthapan me farak likho.",
+    "Sthir veg ka graaf kaisa hota hai?",
+    "Free fall me tvaran kitna hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Walking speed",
+   "text": "10 m ki doori chalo aur samay naapo. Apni ausat chaal m/s me nikaalo - 3 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "motion in a straight line"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen samikaran (v, s, v^2) aur graaf ki dhalan - har numerical me kaam aate hain."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: motion in a straight line.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Visthapan kaisa rashi?",
+       "options": [
+        "vector",
+        "scalar",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "v = u + at me a kya?",
+       "options": [
+        "tvaran",
+        "duri",
+        "samay"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Free fall me tvaran?",
+       "options": [
+        "9.8 m/s^2",
+        "0",
+        "19.6"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Stheen (velocity-time) graaf ki dhalan?",
+       "options": [
+        "tvaran",
+        "veg",
+        "duri"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Graaf ke neeche ka kshetrafal?",
+       "options": [
+        "duri",
+        "tvaran",
+        "samay"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Motion in a Straight Line - concept + numerical, board pattern me\nKathan II: Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Visthapan 0 ho sakta hai jab duri na ho?",
+       "a": "Nahi - duri 0 ho to visthapan bhi 0.",
+       "marks": 2
+      },
+      {
+       "q": "Ausat veg ka sutra likho.",
+       "a": "Visthapan / samay.",
+       "marks": 2
+      },
+      {
+       "q": "Retardation kya hai?",
+       "a": "Veg ka ghatna - tvaran rit me.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"v = u + at\" aur \"s = ut + 1/2 at^2\" me do farak likho.",
+       "a": "v = u + at - veg nikaalna; s = ut + 1/2 at^2 - duri nikaalna",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Ek samaan tvaran ke samikaran: v = u + at; s = ut + (1/2)at^2; v^2 =...",
+       "a": "Ek samaan tvaran ke samikaran: v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Board tip: teen samikaran (v, s, v^2) aur graaf ki dhalan - har...",
+       "a": "Board tip: teen samikaran (v, s, v^2) aur graaf ki dhalan - har numerical me kaam aate hain",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Motion in a Straight Line - concept + numerical, board pattern me",
+       "a": "Motion in a Straight Line - concept + numerical, board pattern me",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Motion in a Straight Line - concept + numerical, board pattern me Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle. Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar motion in a straight line ke baare me likha hai - do line me batao.",
+         "a": "Motion in a Straight Line - concept + numerical, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek car 20 m/s se chalti hai aur 5 s me ruk jaati hai - mandan nikaalo.",
+       "a": "a = (0 - 20)/5 = -4 m/s^2 (mandan 4 m/s^2).",
+       "marks": 5
+      },
+      {
+       "q": "Ek gend 20 m/s se upar uchhaali gayi - kitni unchai tak jaayegi? (g = 10 m/s^2)",
+       "a": "h = u^2/2g = 400/20 = 20 m.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Visthapan kaisa rashi?",
+    "options": [
+     "vector",
+     "scalar",
+     "kuch nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "v = u + at me a kya?",
+    "options": [
+     "tvaran",
+     "duri",
+     "samay"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Free fall me tvaran?",
+    "options": [
+     "9.8 m/s^2",
+     "0",
+     "19.6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Stheen (velocity-time) graaf ki dhalan?",
+    "options": [
+     "tvaran",
+     "veg",
+     "duri"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Graaf ke neeche ka kshetrafal?",
+    "options": [
+     "duri",
+     "tvaran",
+     "samay"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Visthapan 0 ho sakta hai jab duri na ho?",
+    "a": "Nahi - duri 0 ho to visthapan bhi 0."
+   },
+   {
+    "q": "Ausat veg ka sutra likho.",
+    "a": "Visthapan / samay."
+   },
+   {
+    "q": "Retardation kya hai?",
+    "a": "Veg ka ghatna - tvaran rit me."
+   }
+  ],
+  "long": [
+   {
+    "q": "Ek car 20 m/s se chalti hai aur 5 s me ruk jaati hai - mandan nikaalo.",
+    "a": "a = (0 - 20)/5 = -4 m/s^2 (mandan 4 m/s^2)."
+   },
+   {
+    "q": "Ek gend 20 m/s se upar uchhaali gayi - kitni unchai tak jaayegi? (g = 10 m/s^2)",
+    "a": "h = u^2/2g = 400/20 = 20 m."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Car ka veg-samay graaf banao jisme 0-5 s tvaran aur 5-10 s sthir veg ho.",
+    "a": "Apne shabdon me likho: Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle. Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector)."
+   }
+  ]
+ }
+}

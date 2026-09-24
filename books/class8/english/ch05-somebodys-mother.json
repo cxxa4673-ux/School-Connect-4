@@ -1,0 +1,224 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "Somebody's Mother",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Somebody's Mother",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 2 - Values and Dispositions"
+  },
+  {
+   "type": "lead",
+   "text": "Kavita - ek boodhi maa aur ek chhote ladke ki mulakat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Unit 2 - Values and Dispositions Kavita - ek boodhi maa aur ek chhote ladke ki mulakat. - ise apne shabdon me samjhao.",
+    "\"poem\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Unit 2 - Values and Dispositions Kavita - ek boodhi maa aur ek chhote ladke ki mulakat.",
+    "\"poem\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"The woman was old and ragged and gray,\nAnd bent with the chill of the winter day.\""
+  },
+  {
+   "type": "p",
+   "text": "Sardi ki shaam, bheegti sadak par ek boodhi maa kaanpti khadi thi - log aa-ja rahe the, koi nahi ruka."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "\"The woman was old and ragged and gray,\nAnd bent with the chill of the winter day.\" Sardi... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "\"The woman was old and ragged and gray,\nAnd bent with the chill of the winter day.\" Sardi ki shaam, bheegti sadak par ek boodhi maa kaanpti khadi thi - log aa-ja rahe the, koi nahi ruka."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek chhota ladka aage badha, usne maa ka haath pakda aur seedhe raaste par chhoda - \"Aao, chaliye, ghar door nahi.\""
+  },
+  {
+   "type": "p",
+   "text": "Us din woh aurat ghar pahunchi thi, aur ladke gave se kuch is tarah kaha tha - \"Aaj uske liye prarthana karo, beta.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Ek chhota ladka aage badha, usne maa ka haath pakda aur seedhe raaste par chhoda - \"Aao,... - ise apne shabdon me samjhao.",
+    "\"bless\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek chhota ladka aage badha, usne maa ka haath pakda aur seedhe raaste par chhoda - \"Aao, chaliye, ghar door nahi.\" Us din woh aurat ghar pahunchi thi, aur ladke gave se kuch is tarah kaha tha - \"Aaj...",
+    "\"bless\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghar pahunchkar boodhi maa ne bola - \"Bhagwan us ladke ko salaamat rakkhe, mera beta door hai, par aaj ek beta mila.\""
+  },
+  {
+   "type": "p",
+   "text": "Kavita ka saar: doosron ke liye chhota sa kaam bhi bada hissa hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Isi bhav se apni madad ke amal ko aadat banao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavya bhasha",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "ragged and gray",
+     "phate-purane kapde, safed baal"
+    ],
+    [
+     "trembling",
+     "kaanpti hui"
+    ],
+    [
+     "bless",
+     "aashirwaad dena"
+    ],
+    [
+     "prayer",
+     "prarthana"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Boodhi maa ka kya haal tha?",
+    "Ladke ne kya kiya?",
+    "Maa ne ladke ke liye kya kaha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Help diary",
+   "text": "Ek hafte tak har din kisi ki chhoti madad karo (paani dena, bag uthana, rashta dena). 7 line ka diary likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "poem",
+    "rhyme",
+    "bless",
+    "kindness"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Boodhi maa kis mausam me thi?",
+       "options": [
+        "sardi",
+        "garmi",
+        "barsaat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kisne maa ki madad ki?",
+       "options": [
+        "chhota ladka",
+        "police",
+        "dukandar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ka saar?",
+       "options": [
+        "madad karna",
+        "daulat",
+        "padhai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Kavita me \"gray\" kis ke liye use hua?",
+       "a": "Boodhi maa ke safed baal."
+      },
+      {
+       "q": "\"Bless\" ka matlab likho.",
+       "a": "Aashirwaad dena."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apni kavita ki 4 line likho - kis ki madad par.",
+       "a": "Apne shabdon me likho: \"The woman was old and ragged and gray,\nAnd bent with the chill of the winter day.\" Sardi ki shaam, bheegti sadak par ek boodhi maa kaanpti khadi thi - log aa-ja rahe the, koi nahi ruka."
+      },
+      {
+       "q": "Kavita ke 3 rhyme jode dhoondho.",
+       "a": "day-gray; old-cold; way-stay (any correct pair from text)."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "\"Chhoti madad bada badlav\" - 5 line me likho.",
+       "a": "Apne shabdon me likho: \"The woman was old and ragged and gray,\nAnd bent with the chill of the winter day.\" Sardi ki shaam, bheegti sadak par ek boodhi maa kaanpti khadi thi - log aa-ja rahe the, koi nahi ruka."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bhalaayi chhoti nahi hoti - dil se dekho."
+  }
+ ]
+}

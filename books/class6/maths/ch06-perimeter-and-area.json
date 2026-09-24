@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "Perimeter and Area",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Perimeter and Area",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ghera aur jagah - dono naapne ke tarike!"
+  },
+  {
+   "type": "p",
+   "text": "Kisi aakar ke chaaron taraf ka ghera uski perimeter (parimap) kehlata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Ghera aur jagah - dono naapne ke tarike! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"perimeter (parimap)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ghera aur jagah - dono naapne ke tarike!",
+    "Kisi aakar ke chaaron taraf ka ghera uski perimeter (parimap) kehlata hai.",
+    "\"perimeter (parimap)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Andar ghere hue sthaan ko area (kshetrafal) kehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Rectangle: perimeter = 2 x (lambai + chaurai), area = lambai x chaurai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "Andar ghere hue sthaan ko area (kshetrafal) kehte hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Andar ghere hue sthaan ko area (kshetrafal) kehte hain.",
+    "Rectangle: perimeter = 2 x (lambai + chaurai), area = lambai x chaurai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Square: perimeter = 4 x bhuja, area = bhuja x bhuja."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Perimeter",
+    "Area"
+   ],
+   "rows": [
+    [
+     "Square (bhuja 5 cm)",
+     "20 cm",
+     "25 sq cm"
+    ],
+    [
+     "Rectangle 8 x 3 cm",
+     "22 cm",
+     "24 sq cm"
+    ],
+    [
+     "Rectangle 10 x 4 cm",
+     "28 cm",
+     "40 sq cm"
+    ]
+   ],
+   "widths": [
+    200,
+    130,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "Square: perimeter = 4 x bhuja, area = bhuja x bhuja. - ise apne shabdon me samjhao.",
+    "\"Rectangle 10 x 4 cm\" kya hota hai?",
+    "\"bhuja (side)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Square: perimeter = 4 x bhuja, area = bhuja x bhuja.",
+    "28 cm",
+    "\"bhuja (side)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Perimeter ka formula batao.",
+    "Area kis unit me naapte hain?",
+    "5 cm bhuja ke square ka area?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Measure my room",
+   "text": "Apne kamre ya class ki lambai-chaurai naapo. Perimeter aur area nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "perimeter (parimap)",
+    "area (kshetrafal)",
+    "bhuja (side)",
+    "sq unit"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "5 cm bhuja ke square ka area?",
+       "options": [
+        "25 sq cm",
+        "20 sq cm",
+        "10 sq cm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "8 x 3 cm rectangle ka perimeter?",
+       "options": [
+        "22 cm",
+        "24 cm",
+        "11 cm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Area kis me naapte hain?",
+       "options": [
+        "square units",
+        "cm",
+        "kg"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "7 m x 4 m khet ka area batao.",
+       "a": "28 sq m."
+      },
+      {
+       "q": "7 m x 4 m khet ka perimeter batao.",
+       "a": "22 m."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek aayatakar bagiche ki lambai 15 m aur chaurai 10 m hai. Uske chaaron taraf 2 baar taar lagana hai - kitna taar chahiye? Area bhi likho.",
+       "a": "Perimeter 50 m; 100 m taar; area 150 sq m."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Perimeter = ghere ki lambai, Area = andar ki jagah."
+  }
+ ]
+}

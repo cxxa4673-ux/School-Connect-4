@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 4,
+  "chapterTitle": "Spreadsheet: Formulas and Charts",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Spreadsheet: Formulas and Charts",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Spreadsheet: Formulas and Charts (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Formula \"=\" se shuru hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.1",
+   "items": [
+    "Spreadsheet: Formulas and Charts (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "\"sum\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Spreadsheet: Formulas and Charts (Computer / IT) - padho, samjho, karo.",
+    "\"sum\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "SUM, AVERAGE, MAX, MIN, COUNT aam functions."
+  },
+  {
+   "type": "p",
+   "text": "Cell reference (A1, B2) se formula chalta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.2",
+   "items": [
+    "SUM, AVERAGE, MAX, MIN, COUNT aam functions. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "SUM, AVERAGE, MAX, MIN, COUNT aam functions.",
+    "Cell reference (A1, B2) se formula chalta hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sort se data kram me lagta hai."
+  },
+  {
+   "type": "p",
+   "text": "Chart se data ka chitr - bar, pie, line."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.3",
+   "items": [
+    "Sort se data kram me lagta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sort\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sort se data kram me lagta hai.",
+    "Chart se data ka chitr - bar, pie, line.",
+    "\"sort\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Function",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "SUM",
+     "jod"
+    ],
+    [
+     "COUNT",
+     "ginti"
+    ],
+    [
+     "MAX",
+     "sabse bada"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "MAX aur MIN ka farak?",
+    "Pie chart kahan achha lagta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Result sheet",
+   "text": "10 students ke marks ka sheet banao aur average nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sum",
+    "average",
+    "sort",
+    "chart"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Spreadsheet: Formulas and Charts ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Formula \"=\" se shuru hota hai",
+        "Ye baat paath me nahi aati",
+        "Iska Spreadsheet: Formulas and Charts se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Spreadsheet: Formulas and Charts ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "SUM, AVERAGE, MAX, MIN, COUNT aam functions",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Spreadsheet: Formulas and Charts ke bare me ek line likho.",
+       "a": "Formula \"=\" se shuru hota hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: sum"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Spreadsheet: Formulas and Charts par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

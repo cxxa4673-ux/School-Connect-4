@@ -1,0 +1,359 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 1,
+  "chapterTitle": "Units and Measurements",
+  "level": "senior"
+ },
+ "chapterNo": 90,
+ "chapterTitle": "Sample Question Paper (board pattern)",
+ "slug": "ch90-sample-paper",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book par aadharit ek sample paper - board jaisa hi pattern, time 3 ghante, marks 70. Pehle bina dekhe likho, phir answer key se jaanch karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Paper ka pattern wahi hai jo board me aata hai - sections A se E tak.",
+    "Har prashn ke aage marks likhe hain; time bhi waise hi baanto (1 mark = 1.5 minute).",
+    "Answer key chapter-wise hai - pehle khud likho, phir mila lo.",
+    "Diagram, equation aur unit likhna kabhi mat chhodo."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Sample Question Paper (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "SI me mool rashiyein kitni?",
+       "options": [
+        "7",
+        "5",
+        "9"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Bal ka dimensional formula?",
+       "options": [
+        "[M L T-2]",
+        "[M L2 T-2]",
+        "[L T-1]"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "1 micro = ?",
+       "options": [
+        "10^-6",
+        "10^-3",
+        "10^6"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "2.50 me significant figures?",
+       "options": [
+        "3",
+        "2",
+        "4"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Dimensional analysis se kya nahi pata chalta?",
+       "options": [
+        "sankhyaatmak maan",
+        "sutra ki jaanch",
+        "rashiyon ka sambandh"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Visthapan kaisa rashi?",
+       "options": [
+        "vector",
+        "scalar",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "v = u + at me a kya?",
+       "options": [
+        "tvaran",
+        "duri",
+        "samay"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Free fall me tvaran?",
+       "options": [
+        "9.8 m/s^2",
+        "0",
+        "19.6"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Stheen (velocity-time) graaf ki dhalan?",
+       "options": [
+        "tvaran",
+        "veg",
+        "duri"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Graaf ke neeche ka kshetrafal?",
+       "options": [
+        "duri",
+        "tvaran",
+        "samay"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Paris ka sutra?",
+       "options": [
+        "u^2 sin 2theta/g",
+        "u^2/g",
+        "2u/g"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Adhiktam paris ke liye kona?",
+       "options": [
+        "45°",
+        "30°",
+        "60°"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Projectile me horizontal tvaran?",
+       "options": [
+        "0",
+        "g",
+        "u"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "A x B kis liye?",
+       "options": [
+        "torque",
+        "kaam",
+        "koi nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kendraabhimukhi tvaran?",
+       "options": [
+        "v^2/r",
+        "v/r",
+        "vr"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "F = ma kaunsa niyam?",
+       "options": [
+        "doosra",
+        "pehla",
+        "teesra"
+       ],
+       "answer": 0,
+       "marks": 1
+      }
+     ],
+     "marks_each": 1,
+     "total": 16,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Napu ke prakar likho.",
+       "a": "Vyavasthit, yadrichh, vyaktigat (gross).",
+       "marks": 2
+      },
+      {
+       "q": "Sarthak ankh ke 3 niyam likho.",
+       "a": "Non-zero sab sarthak; zero ke niyam; guna/division me kam ankh.",
+       "marks": 2
+      },
+      {
+       "q": "1 light year kitne metre?",
+       "a": "9.46 x 10^15 m.",
+       "marks": 2
+      },
+      {
+       "q": "Naput (error) kam karne ke 2 tarike likho.",
+       "a": "Kaee baar maap lo aur ausat (mean) lo; sahi yantra chuno.",
+       "marks": 2
+      },
+      {
+       "q": "Visthapan 0 ho sakta hai jab duri na ho?",
+       "a": "Nahi - duri 0 ho to visthapan bhi 0.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "Car ka veg-samay graaf banao jisme 0-5 s tvaran aur 5-10 s sthir veg ho.",
+       "a": "Apne shabdon me likho: Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle. Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector).",
+       "marks": 3
+      },
+      {
+       "q": "Vector ke 2 components likho.",
+       "a": "Ax = A cos theta, Ay = A sin theta.",
+       "marks": 3
+      },
+      {
+       "q": "Dot product ka sutra?",
+       "a": "AB cos theta.",
+       "marks": 3
+      },
+      {
+       "q": "Vritt gati me bal kis taraf?",
+       "a": "Kendra ki taraf.",
+       "marks": 3
+      },
+      {
+       "q": "Cricket me sixer maarna kaunsa kona hai - 2 line likho.",
+       "a": "Apne shabdon me likho: Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan. Vector jodne ka niyam: triangle aur parallelogram law.",
+       "marks": 3
+      },
+      {
+       "q": "Jaedta ka ek udaharan do.",
+       "a": "Bus rukne par aage jhukna.",
+       "marks": 3
+      },
+      {
+       "q": "Weight aur mass me farak?",
+       "a": "Mass sthir, weight g par nirbhar.",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 21,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Units and Measurements - concept + numerical, board pattern me Maap ke liye ek ittefaqee (standard) rashi (unit) chahiye - isi ko SI system kehte hain. SI me 7 mool rashiyein (base quantities): length (metre), mass (kg), time (second), current (ampere), temperature (kelvin), amount (mole),...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar units and measurements ke baare me likha hai - do line me batao.",
+         "a": "Units and Measurements - concept + numerical, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Maap ke liye ek ittefaqee (standard) rashi (unit) chahiye - isi ko SI system kehte hain",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "SI me 7 mool rashiyein (base quantities): length (metre), mass (kg), time (second), current (ampere), temperature (kelvin), amount (mole), luminous intensity (candela)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Motion in a Straight Line - concept + numerical, board pattern me Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle. Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar motion in a straight line ke baare me likha hai - do line me batao.",
+         "a": "Motion in a Straight Line - concept + numerical, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 8,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek car 20 m/s se chalti hai aur 5 s me ruk jaati hai - mandan nikaalo.",
+       "a": "a = (0 - 20)/5 = -4 m/s^2 (mandan 4 m/s^2).",
+       "marks": 5
+      },
+      {
+       "q": "Ek gend 20 m/s se upar uchhaali gayi - kitni unchai tak jaayegi? (g = 10 m/s^2)",
+       "a": "h = u^2/2g = 400/20 = 20 m.",
+       "marks": 5
+      },
+      {
+       "q": "Car ka veg-samay graaf banao jisme 0-5 s tvaran aur 5-10 s sthir veg ho.",
+       "a": "Apne shabdon me likho: Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle. Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector).",
+       "marks": 5
+      }
+     ],
+     "marks_each": 5,
+     "total": 15,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 70
+  }
+ ]
+}

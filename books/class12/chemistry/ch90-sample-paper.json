@@ -1,0 +1,359 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 1,
+  "chapterTitle": "Solutions",
+  "level": "senior"
+ },
+ "chapterNo": 90,
+ "chapterTitle": "Sample Question Paper (board pattern)",
+ "slug": "ch90-sample-paper",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book par aadharit ek sample paper - board jaisa hi pattern, time 3 ghante, marks 70. Pehle bina dekhe likho, phir answer key se jaanch karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Paper ka pattern wahi hai jo board me aata hai - sections A se E tak.",
+    "Har prashn ke aage marks likhe hain; time bhi waise hi baanto (1 mark = 1.5 minute).",
+    "Answer key chapter-wise hai - pehle khud likho, phir mila lo.",
+    "Diagram, equation aur unit likhna kabhi mat chhodo."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Sample Question Paper (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Molarta ki ikai?",
+       "options": [
+        "mol/L",
+        "mol/kg",
+        "g/L"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Raoult niyam?",
+       "options": [
+        "p = p0 x",
+        "pV = nRT",
+        "PV = k"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kaunsa colligative gun nahi?",
+       "options": [
+        "vaashp dabav",
+        "nritya",
+        "himank"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "i ka maan NaCl ke liye?",
+       "options": [
+        "2",
+        "1",
+        "0.5"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Osmotic dabav ka sutra?",
+       "options": [
+        "C R T",
+        "P V",
+        "m K"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "1 F kitna coulomb?",
+       "options": [
+        "96500",
+        "1000",
+        "9.65"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Nernst samikaran me 298 K par?",
+       "options": [
+        "0.059/n",
+        "n/0.059",
+        "RT"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "dG = ?",
+       "options": [
+        "-nFE",
+        "nFE",
+        "FE"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Lead storage battery me?",
+       "options": [
+        "H2SO4",
+        "HCl",
+        "NaOH"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Galvanization me?",
+       "options": [
+        "zinc ki parat",
+        "paint",
+        "plastic"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pratham order ka t1/2?",
+       "options": [
+        "0.693/k",
+        "k/0.693",
+        "2k"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Rate ka unit zero order me?",
+       "options": [
+        "mol L-1 s-1",
+        "s-1",
+        "mol"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ea ka matlab?",
+       "options": [
+        "activation urja",
+        "energy absorbed",
+        "electrode"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Arrhenius me k?",
+       "options": [
+        "A e^(-Ea/RT)",
+        "A + Ea",
+        "RT/Ea"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Taap badhne par rate?",
+       "options": [
+        "badhta",
+        "ghatta",
+        "same"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Transition element ki shreni?",
+       "options": [
+        "d",
+        "s",
+        "p"
+       ],
+       "answer": 0,
+       "marks": 1
+      }
+     ],
+     "marks_each": 1,
+     "total": 16,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Anaadarsh vilayan kya hai?",
+       "a": "Jo Raoult niyam ka paalan nahi karte.",
+       "marks": 2
+      },
+      {
+       "q": "Himank giraavat ka upyog.",
+       "a": "Sadak par namak daalna.",
+       "marks": 2
+      },
+      {
+       "q": "ppm ka matlab likho.",
+       "a": "Parts per million.",
+       "marks": 2
+      },
+      {
+       "q": "Nimbu ka achaar me namak kyun - 4 line.",
+       "a": "Osmosis aur kharaapan roknna.",
+       "marks": 2
+      },
+      {
+       "q": "Electrode potential kya hai?",
+       "a": "Electrode par vibhav ka vikas.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "Mobile ki battery charge hone me kya hota hai - 4 line.",
+       "a": "Electrolysis aur ion ka bahav.",
+       "marks": 3
+      },
+      {
+       "q": "Order aur molecularity me farak.",
+       "a": "Order prabandh (experimental), molecularity ganit.",
+       "marks": 3
+      },
+      {
+       "q": "Catalyst rate kaise badhata hai?",
+       "a": "Ea kam karta hai.",
+       "marks": 3
+      },
+      {
+       "q": "Rate ka matlab likho.",
+       "a": "Ekank samay me sadrata ka parivartan.",
+       "marks": 3
+      },
+      {
+       "q": "Fridge me khaana kyun rakhate hain - 4 line.",
+       "a": "Rate dheemi hoti hai.",
+       "marks": 3
+      },
+      {
+       "q": "Transition element ka matlab likho.",
+       "a": "d-shell adhura bhara hua.",
+       "marks": 3
+      },
+      {
+       "q": "Lanthanide sankuchan ka kaaran.",
+       "a": "Nucleus ka aavesh badhna aur 4f ka kamzor parichhan.",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 21,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Solutions - board pattern: concept + equation + numerical Vilayan (solution) = vilayak (solvent) + vilay (solute); do ya zyada padarth ka sammishran. Sammishran ke prakar: thos, drav aur gas me vilayan; 9 prakar ke vilayan",
+       "sub": [
+        {
+         "q": "Passage ke anusaar solutions ke baare me likha hai - do line me batao.",
+         "a": "Solutions - board pattern: concept + equation + numerical",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Vilayan (solution) = vilayak (solvent) + vilay (solute); do ya zyada padarth ka sammishran",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Sammishran ke prakar: thos, drav aur gas me vilayan; 9 prakar ke vilayan",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Electrochemistry - board pattern: concept + equation + numerical Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh. Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar electrochemistry ke baare me likha hai - do line me batao.",
+         "a": "Electrochemistry - board pattern: concept + equation + numerical",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 8,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Nimbu ka achaar me namak kyun - 4 line.",
+       "a": "Osmosis aur kharaapan roknna.",
+       "marks": 5
+      },
+      {
+       "q": "2 A dhaara 30 minute - aavesh q nikaalo.",
+       "a": "Q = 2 x 1800 = 3600 C.",
+       "marks": 5
+      },
+      {
+       "q": "E0(cell) = 1.1 V, n = 2 - delta G nikaalo.",
+       "a": "dG = -2 x 96500 x 1.1 = -212 kJ/mol.",
+       "marks": 5
+      }
+     ],
+     "marks_each": 5,
+     "total": 15,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 70
+  }
+ ]
+}

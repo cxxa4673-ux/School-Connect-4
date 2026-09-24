@@ -1,0 +1,444 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 7,
+  "chapterTitle": "Gravitation",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Gravitation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gravitation - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Gravitation - concept + numerical, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gravitation\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Gravitation - concept + numerical, board pattern me.",
+    "Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2.",
+    "\"gravitation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gravitation bal hamesha aakarshan (attractive) hota hai aur \"dairgye ke varg\" (inverse square) par nirbhar."
+  },
+  {
+   "type": "p",
+   "text": "Gravitation tvaran g = GM/R^2; dharti par 9.8 m/s^2, chand par lagbhag 1.6 m/s^2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Gravitation bal hamesha aakarshan (attractive) hota hai aur \"dairgye ke varg\" (inverse... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Gravitation bal hamesha aakarshan (attractive) hota hai aur \"dairgye ke varg\" (inverse square) par nirbhar.",
+    "Gravitation tvaran g = GM/R^2; dharti par 9.8 m/s^2, chand par lagbhag 1.6 m/s^2."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "g unchai (h) par ghatta hai: g_h = g (1 - 2h/R); gehrai (depth) par bhi ghatta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kepler ke 3 niyam: (1) orbits elliptic, (2) barabar samay me barabar kshetrafal, (3) T^2 ~ a^3."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "g unchai (h) par ghatta hai: g_h = g (1 - 2h/R); gehrai (depth) par bhi ghatta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gravitation\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "g unchai (h) par ghatta hai: g_h = g (1 - 2h/R); gehrai (depth) par bhi ghatta hai.",
+    "Kepler ke 3 niyam: (1) orbits elliptic, (2) barabar samay me barabar kshetrafal, (3) T^2 ~ a^3.",
+    "\"gravitation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Palan (escape) veg v_e = sqrt(2GM/R) = 11.2 km/s dharti ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Upgrah (satellite) ki orbital chaal v = sqrt(GM/r); geosthir (geostationary) upgrah 24 ghante me pura chakkar."
+  },
+  {
+   "type": "p",
+   "text": "Upgrah ki ku (total) urja rinatmak (negative) hoti hai - isi liye bandha rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhare (weightlessness) ka anubhav orbit me - free fall ki haalat."
+  },
+  {
+   "type": "p",
+   "text": "Practical: GPS, mausam upgrah, TV telecast - sab isi niyam par."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Maaryaad (value)"
+   ],
+   "rows": [
+    [
+     "Gravitation bal",
+     "G m1 m2 / r^2",
+     "aakarshan"
+    ],
+    [
+     "g (dharti)",
+     "GM/R^2",
+     "9.8 m/s^2"
+    ],
+    [
+     "Palan veg",
+     "sqrt(2gR)",
+     "11.2 km/s"
+    ],
+    [
+     "Orbital veg",
+     "sqrt(GM/r)",
+     "7.9 km/s (naya)"
+    ]
+   ],
+   "widths": [
+    170,
+    180,
+    133
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kepler ke 3 niyam likho.",
+    "Palan veg kya hai?",
+    "Geosthir upgrah kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Jump measure",
+   "text": "Apni unchai uchhal note karo. Chand par kitni hoti? h ~ 1/g. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gravitation"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: g ka maan, palan veg aur Kepler ke niyam - sabse zyada poochhe jaate hain."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: gravitation.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "G ka maan?",
+       "options": [
+        "6.67 x 10^-11",
+        "9.8",
+        "3.14"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Dharti par g?",
+       "options": [
+        "9.8 m/s^2",
+        "1.6",
+        "11.2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kepler ka teesra niyam?",
+       "options": [
+        "T^2 ~ a^3",
+        "F = ma",
+        "v = u + at"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Palan veg?",
+       "options": [
+        "11.2 km/s",
+        "7.9 km/s",
+        "9.8 km/s"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Geosthir upgrah ka samay?",
+       "options": [
+        "24 ghante",
+        "12",
+        "48"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Gravitation - concept + numerical, board pattern me\nKathan II: Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Gravitation bal kaisa bal hai?",
+       "a": "Aakarshan (attractive).",
+       "marks": 2
+      },
+      {
+       "q": "Unchai par g kyun ghatta hai?",
+       "a": "Doori r badhne se.",
+       "marks": 2
+      },
+      {
+       "q": "Upgrah ki kul urja rinatmak kyun?",
+       "a": "Bandha rehne ke liye.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Gravitation bal\" aur \"g (dharti)\" me do farak likho.",
+       "a": "Gravitation bal - G m1 m2 / r^2; g (dharti) - GM/R^2",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Gravitation - concept + numerical, board pattern me",
+       "a": "Gravitation - concept + numerical, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N...",
+       "a": "Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Gravitation bal hamesha aakarshan (attractive) hota hai aur \"dairgye...",
+       "a": "Gravitation bal hamesha aakarshan (attractive) hota hai aur \"dairgye ke varg\" (inverse square) par nirbhar",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Gravitation - concept + numerical, board pattern me Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2. Gravitation bal hamesha aakarshan (attractive) hota hai aur \"dairgye ke varg\" (inverse square) par nirbhar",
+       "sub": [
+        {
+         "q": "Passage ke anusaar gravitation ke baare me likha hai - do line me batao.",
+         "a": "Gravitation - concept + numerical, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Gravitation bal hamesha aakarshan (attractive) hota hai aur \"dairgye ke varg\" (inverse square) par nirbhar",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Dharti par palan veg ka sutra se maan nikaalo (M = 6 x 10^24 kg, R = 6.4 x 10^6 m).",
+       "a": "v = 11.2 km/s (lagbhag).",
+       "marks": 5
+      },
+      {
+       "q": "Kepler ke doosre niyam se samjhao ki upgrah ki chaal badalti kyun hai.",
+       "a": "Kendra ke paas tez, door dheemi.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "G ka maan?",
+    "options": [
+     "6.67 x 10^-11",
+     "9.8",
+     "3.14"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dharti par g?",
+    "options": [
+     "9.8 m/s^2",
+     "1.6",
+     "11.2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kepler ka teesra niyam?",
+    "options": [
+     "T^2 ~ a^3",
+     "F = ma",
+     "v = u + at"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Palan veg?",
+    "options": [
+     "11.2 km/s",
+     "7.9 km/s",
+     "9.8 km/s"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Geosthir upgrah ka samay?",
+    "options": [
+     "24 ghante",
+     "12",
+     "48"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Gravitation bal kaisa bal hai?",
+    "a": "Aakarshan (attractive)."
+   },
+   {
+    "q": "Unchai par g kyun ghatta hai?",
+    "a": "Doori r badhne se."
+   },
+   {
+    "q": "Upgrah ki kul urja rinatmak kyun?",
+    "a": "Bandha rehne ke liye."
+   }
+  ],
+  "long": [
+   {
+    "q": "Dharti par palan veg ka sutra se maan nikaalo (M = 6 x 10^24 kg, R = 6.4 x 10^6 m).",
+    "a": "v = 11.2 km/s (lagbhag)."
+   },
+   {
+    "q": "Kepler ke doosre niyam se samjhao ki upgrah ki chaal badalti kyun hai.",
+    "a": "Kendra ke paas tez, door dheemi."
+   },
+   {
+    "q": "Upgrah ke upyog 5 likho.",
+    "a": "Mausam, GPS, TV, internet, vaigyanik adhyayan."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Chand par hamara bhaar kam kyun hota hai - 4 line likho.",
+    "a": "g kam hai, mass wahi."
+   }
+  ]
+ }
+}

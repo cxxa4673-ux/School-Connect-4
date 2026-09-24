@@ -1,0 +1,27 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "tagline": "Class 12 Chemistry - NCERT base par apni writing, reactions, equations aur board tips",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class12/chemistry/ch01-solutions.json",
+  "/home/user/School-Connect-4/books/class12/chemistry/ch02-electrochemistry.json",
+  "/home/user/School-Connect-4/books/class12/chemistry/ch03-chemical-kinetics.json",
+  "/home/user/School-Connect-4/books/class12/chemistry/ch04-d-f-block.json",
+  "/home/user/School-Connect-4/books/class12/chemistry/ch05-coordination-compounds.json",
+  "/home/user/School-Connect-4/books/class12/chemistry/ch06-haloalkanes.json",
+  "/home/user/School-Connect-4/books/class12/chemistry/ch07-alcohols-phenols-ethers.json",
+  "/home/user/School-Connect-4/books/class12/chemistry/ch08-aldehydes-ketones-acids.json",
+  "/home/user/School-Connect-4/books/class12/chemistry/ch09-amines.json",
+  "/home/user/School-Connect-4/books/class12/chemistry/ch10-biomolecules.json",
+  "/home/user/School-Connect-4/books/class12/chemistry/ch90-sample-paper.json",
+  "/home/user/School-Connect-4/books/class12/chemistry/ch91-revision-sheet.json"
+ ],
+ "coverArt": "books/assets/senior-science-lab.jpg",
+ "howToUse": "Reaction yaad karne se pehle mechanism samjho - likh kar dohrao. Numerical me unit aur sarthak ankon (significant figures) ka dhyan rakho; board tip box revision ke liye hai."
+}

@@ -1,0 +1,429 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Vector Algebra",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Vector Algebra",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vector Algebra - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf magnitude."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "Vector Algebra - board pattern: formula + method + solved example. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"vector algebra\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vector Algebra - board pattern: formula + method + solved example.",
+    "Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf magnitude.",
+    "\"vector algebra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi (collinear)."
+  },
+  {
+   "type": "p",
+   "text": "Sadish ka jod (triangle aur parallelogram niyam)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi (collinear). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi (collinear).",
+    "Sadish ka jod (triangle aur parallelogram niyam)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghatak (components): a = a1 i + a2 j + a3 k."
+  },
+  {
+   "type": "p",
+   "text": "Disha-kosain (direction cosines) - l, m, n; l^2 + m^2 + n^2 = 1."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "Ghatak (components): a = a1 i + a2 j + a3 k. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"vector algebra\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ghatak (components): a = a1 i + a2 j + a3 k.",
+    "Disha-kosain (direction cosines) - l, m, n; l^2 + m^2 + n^2 = 1.",
+    "\"vector algebra\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bindu gunan (dot product): a.b = |a||b| cos theta; kaam W = F.d."
+  },
+  {
+   "type": "p",
+   "text": "Cross gunan (a x b) = |a||b| sin theta n; area nikaalne me."
+  },
+  {
+   "type": "p",
+   "text": "Do vectors lambavat (perpendicular) ho to a.b = 0; samrekhi ho to a x b = 0."
+  },
+  {
+   "type": "p",
+   "text": "Sadish ka prayog: geometry (area, volume) aur physics (force, velocity)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gunan",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Dot",
+     "|a||b| cos theta"
+    ],
+    [
+     "Cross",
+     "|a||b| sin theta"
+    ],
+    [
+     "Unit vector",
+     "a/|a|"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dot aur cross me farak?",
+    "Perpendicular hone ka test?",
+    "Direction cosines ka gun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Vector walk",
+   "text": "Ghar se school tak ki disha aur doori ko vector banao (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vector algebra"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dot/cross ke numerical aur direction cosines - board me pakke."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: vector algebra.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Perpendicular ho to?",
+       "options": [
+        "a.b = 0",
+        "a.b = 1",
+        "axb = 0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Unit vector?",
+       "options": [
+        "a/|a|",
+        "|a|a",
+        "a^2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "l^2 + m^2 + n^2 = ?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Cross product ka natija?",
+       "options": [
+        "vector",
+        "scalar",
+        "number"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Dot product ka natija?",
+       "options": [
+        "scalar",
+        "vector",
+        "area"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Vector Algebra - board pattern: formula + method + solved example\nKathan II: Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf magnitude",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Collinear vectors ka test.",
+       "a": "a = k b ya a x b = 0.",
+       "marks": 2
+      },
+      {
+       "q": "Work ka sutra vector me.",
+       "a": "W = F . d.",
+       "marks": 2
+      },
+      {
+       "q": "Direction cosines kya hain?",
+       "a": "Vector ke kon ke cosine.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Dot\" aur \"Cross\" me do farak likho.",
+       "a": "Dot - |a||b| cos theta; Cross - |a||b| sin theta",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Vector Algebra - board pattern: formula + method + solved example",
+       "a": "Vector Algebra - board pattern: formula + method + solved example",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf...",
+       "a": "Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf magnitude",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi...",
+       "a": "Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi (collinear)",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "a = 2i + 3j, b = i - j - dot aur cross nikaalo.",
+       "a": "a.b = -1; a x b = -5k.",
+       "marks": 5
+      },
+      {
+       "q": "|a| nikaalo jab a = 3i + 4j.",
+       "a": "5.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Vector Algebra - board pattern: formula + method + solved example Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf magnitude. Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi (collinear)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar vector algebra ke baare me likha hai - do line me batao.",
+         "a": "Vector Algebra - board pattern: formula + method + solved example",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf magnitude",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi (collinear)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Perpendicular ho to?",
+    "options": [
+     "a.b = 0",
+     "a.b = 1",
+     "axb = 0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Unit vector?",
+    "options": [
+     "a/|a|",
+     "|a|a",
+     "a^2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "l^2 + m^2 + n^2 = ?",
+    "options": [
+     "1",
+     "0",
+     "2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Cross product ka natija?",
+    "options": [
+     "vector",
+     "scalar",
+     "number"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dot product ka natija?",
+    "options": [
+     "scalar",
+     "vector",
+     "area"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Collinear vectors ka test.",
+    "a": "a = k b ya a x b = 0."
+   },
+   {
+    "q": "Work ka sutra vector me.",
+    "a": "W = F . d."
+   },
+   {
+    "q": "Direction cosines kya hain?",
+    "a": "Vector ke kon ke cosine."
+   }
+  ],
+  "long": [
+   {
+    "q": "a = 2i + 3j, b = i - j - dot aur cross nikaalo.",
+    "a": "a.b = -1; a x b = -5k."
+   },
+   {
+    "q": "|a| nikaalo jab a = 3i + 4j.",
+    "a": "5."
+   },
+   {
+    "q": "Do vectors ka area (parallelogram) nikaalo.",
+    "a": "|a x b|."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek cricket ball ki chaal (speed + disha) ko vector me likho. 4 line.",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   }
+  ]
+ }
+}

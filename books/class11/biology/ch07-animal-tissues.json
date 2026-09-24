@@ -1,0 +1,422 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 7,
+  "chapterTitle": "Structural Organisation in Animals",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Structural Organisation in Animals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Structural Organisation in Animals - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi (muscular), tantrika (nervous)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Structural Organisation in Animals - NCERT base, apni writing, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Structural Organisation in Animals - NCERT base, apni writing, board pattern me.",
+    "Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi (muscular), tantrika (nervous)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan (absorption), sraav (secretion)."
+  },
+  {
+   "type": "p",
+   "text": "Sanyojak uttak: kasth (bone), upastiy (cartilage), rakt (blood), vasa (adipose)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan (absorption), sraav... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan (absorption), sraav (secretion).",
+    "Sanyojak uttak: kasth (bone), upastiy (cartilage), rakt (blood), vasa (adipose)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Manspeshi uttak: rekhadar (striated), chikna (smooth), hriday (cardiac)."
+  },
+  {
+   "type": "p",
+   "text": "Tantrika uttak: neuron - tantu (dendrite), aayu (axon), synapse."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Manspeshi uttak: rekhadar (striated), chikna (smooth), hriday (cardiac). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Manspeshi uttak: rekhadar (striated), chikna (smooth), hriday (cardiac).",
+    "Tantrika uttak: neuron - tantu (dendrite), aayu (axon), synapse."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kainchua (earthworm) ka adhyayan - shareer ke bhaag, kheti me upyog."
+  },
+  {
+   "type": "p",
+   "text": "Mendhak (frog) ka adhyayan - shaans, hriday, pachan tantra."
+  },
+  {
+   "type": "p",
+   "text": "Jaivik tantra (organ system) - ek saath milkar kaam karte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Uttak",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Epithelial",
+     "tva (skin)"
+    ],
+    [
+     "Connective",
+     "rakt, asthi"
+    ],
+    [
+     "Muscular",
+     "manspeshi"
+    ],
+    [
+     "Nervous",
+     "neuron"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chaar mool uttak ke naam likho.",
+    "Rakt kaunsa uttak hai?",
+    "Cardiac muscle ki khaas baat?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pulse check",
+   "text": "Apni kalai par naadi (pulse) dekho - 1 minute me kitni baar? 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "structural organisation in animals"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chaar uttak + unke udaharan - sabse zyada poochha jaata hai."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: structural organisation in animals.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Rakt kaunsa uttak?",
+       "options": [
+        "sanyojak",
+        "upkalay",
+        "manspeshi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kainchua ke kitne bhaag?",
+       "options": [
+        "bahut (segments)",
+        "2",
+        "5"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Cardiac muscle kahan?",
+       "options": [
+        "hriday",
+        "aant",
+        "tva"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Neuron ka kaam?",
+       "options": [
+        "sandesh bhejna",
+        "raksha",
+        "khaana"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Cartilage kya deta hai?",
+       "options": [
+        "sahayata aur lachilapan",
+        "rakt",
+        "urja"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Structural Organisation in Animals - NCERT base, apni writing, board pattern me\nKathan II: Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Epithelial uttak ka kaam likho.",
+       "a": "Raksha, shoshan, sraav.",
+       "marks": 2
+      },
+      {
+       "q": "Striated muscle ka ek gun likho.",
+       "a": "Ichchha se chalta hai (voluntary).",
+       "marks": 2
+      },
+      {
+       "q": "Kainchua kheti me kaise madad karta hai?",
+       "a": "Mitti ko urod (porous) aur upjaoo banata hai.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Epithelial\" aur \"Connective\" me do farak likho.",
+       "a": "Epithelial - tva (skin); Connective - rakt, asthi",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Structural Organisation in Animals - NCERT base, apni writing, board...",
+       "a": "Structural Organisation in Animals - NCERT base, apni writing, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak...",
+       "a": "Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi (muscular), tantrika (nervous)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan...",
+       "a": "Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan (absorption), sraav (secretion)",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Structural Organisation in Animals - NCERT base, apni writing, board pattern me Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi (muscular), tantrika (nervous). Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan (absorption), sraav (secretion)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar structural organisation in animals ke baare me likha hai - do line me batao.",
+         "a": "Structural Organisation in Animals - NCERT base, apni writing, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi (muscular), tantrika (nervous)",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan (absorption), sraav (secretion)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Jaanwaron ke 4 uttak aur unka kaam likho.",
+       "a": "Epithelial, connective, muscular, nervous.",
+       "marks": 5
+      },
+      {
+       "q": "Kainchua ka shaaririk varnan 6 line me likho.",
+       "a": "Segments, clitellum, setae.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Rakt kaunsa uttak?",
+    "options": [
+     "sanyojak",
+     "upkalay",
+     "manspeshi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kainchua ke kitne bhaag?",
+    "options": [
+     "bahut (segments)",
+     "2",
+     "5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Cardiac muscle kahan?",
+    "options": [
+     "hriday",
+     "aant",
+     "tva"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Neuron ka kaam?",
+    "options": [
+     "sandesh bhejna",
+     "raksha",
+     "khaana"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Cartilage kya deta hai?",
+    "options": [
+     "sahayata aur lachilapan",
+     "rakt",
+     "urja"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Epithelial uttak ka kaam likho.",
+    "a": "Raksha, shoshan, sraav."
+   },
+   {
+    "q": "Striated muscle ka ek gun likho.",
+    "a": "Ichchha se chalta hai (voluntary)."
+   },
+   {
+    "q": "Kainchua kheti me kaise madad karta hai?",
+    "a": "Mitti ko urod (porous) aur upjaoo banata hai."
+   }
+  ],
+  "long": [
+   {
+    "q": "Jaanwaron ke 4 uttak aur unka kaam likho.",
+    "a": "Epithelial, connective, muscular, nervous."
+   },
+   {
+    "q": "Kainchua ka shaaririk varnan 6 line me likho.",
+    "a": "Segments, clitellum, setae."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Manav shareer ke 5 tantra likho aur kaam batao.",
+    "a": "Pachan, shaans, hriday-vahika, tantrika, asthi."
+   }
+  ]
+ }
+}

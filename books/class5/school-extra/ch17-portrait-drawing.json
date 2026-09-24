@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 17,
+  "chapterTitle": "Portrait Drawing",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Portrait Drawing",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Portrait Drawing (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Portrait me chehra aur uski bhaavna hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.1",
+   "items": [
+    "Portrait Drawing (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"portrait\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Portrait Drawing (Drawing) - padho, samjho, karo.",
+    "Portrait me chehra aur uski bhaavna hoti hai.",
+    "\"portrait\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chehre ka anupat - aankh, naak, muh."
+  },
+  {
+   "type": "p",
+   "text": "Aankh chehre ke beech me hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.2",
+   "items": [
+    "Chehre ka anupat - aankh, naak, muh. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Chehre ka anupat - aankh, naak, muh.",
+    "Aankh chehre ke beech me hoti hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Baal aur kaan aant me banao."
+  },
+  {
+   "type": "p",
+   "text": "Bhaavna (expression) se chitr jeevan bharti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.3",
+   "items": [
+    "Bhaavna (expression) se chitr jeevan bharti hai. - ise apne shabdon me samjhao.",
+    "\"aankh\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bhaavna (expression) se chitr jeevan bharti hai.",
+    "\"aankh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Sthaan"
+   ],
+   "rows": [
+    [
+     "Aankh",
+     "beech me"
+    ],
+    [
+     "Naak",
+     "aankh ke neeche"
+    ],
+    [
+     "Muh",
+     "naak ke neeche"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aankh kahan hoti hai?",
+    "Expression kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Portrait",
+   "text": "Dost ya apna portrait banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "portrait",
+    "chehra",
+    "aankh",
+    "expression"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Portrait Drawing ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Portrait me chehra aur uski bhaavna hoti hai",
+        "Ye baat paath me nahi aati",
+        "Iska Portrait Drawing se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Portrait Drawing ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Chehre ka anupat - aankh, naak, muh",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Portrait Drawing ke bare me ek line likho.",
+       "a": "Portrait me chehra aur uski bhaavna hoti hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: portrait"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Portrait Drawing par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

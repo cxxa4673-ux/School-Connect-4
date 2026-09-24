@@ -1,0 +1,388 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 14,
+  "chapterTitle": "Health: Nutrition and Lifestyle Diseases",
+  "level": "secondary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Health: Nutrition and Lifestyle Diseases",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Health: Nutrition and Lifestyle Diseases (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Macro aur micro nutrient ka farak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Health: Nutrition and Lifestyle Diseases (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"nutrient\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Health: Nutrition and Lifestyle Diseases (Health & PE) - padho, samjho, karo.",
+    "Macro aur micro nutrient ka farak.",
+    "\"nutrient\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai protein."
+  },
+  {
+   "type": "p",
+   "text": "Asantulit aahar se diabetes, obesity, hypertension."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai protein. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai protein.",
+    "Asantulit aahar se diabetes, obesity, hypertension."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pani (hydration) aur fibre ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Screening (jaanch) se bimari pehle pakdi jaati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Pani (hydration) aur fibre ka mahatva. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"fibre\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Pani (hydration) aur fibre ka mahatva.",
+    "Screening (jaanch) se bimari pehle pakdi jaati hai.",
+    "\"fibre\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Problem",
+    "Bachav"
+   ],
+   "rows": [
+    [
+     "Obesity",
+     "vyayam"
+    ],
+    [
+     "Diabetes",
+     "kam cheeni"
+    ],
+    [
+     "Anaemia",
+     "iron rich food"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hydration kyun zaroori?",
+    "Santulit thali kaise banti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Diet plan",
+   "text": "Apna 1 din ka santulit diet plan banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nutrient",
+    "hydration",
+    "fibre",
+    "screening"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: nutrient, hydration, fibre, screening.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Health: Nutrition and Lifestyle Diseases ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Macro aur micro nutrient ka farak",
+        "Ye baat paath me nahi aati",
+        "Iska Health: Nutrition and Lifestyle Diseases se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Health: Nutrition and Lifestyle Diseases ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai...",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Health: Nutrition and Lifestyle Diseases (Health & PE) - padho, samjho, karo\nKathan II: Macro aur micro nutrient ka farak",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai protein\nKathan II: Diabetes - iron rich food",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Diabetes kam cheeni hai)",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Pani (hydration) aur fibre ka mahatva\nKathan II: Screening (jaanch) se bimari pehle pakdi jaati hai",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Obesity - vyayam\nKathan II: Obesity - kam cheeni",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Obesity vyayam hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Health: Nutrition and Lifestyle Diseases ke bare me ek line likho.",
+       "a": "Macro aur micro nutrient ka farak",
+       "marks": 2
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: nutrient",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Obesity\" aur \"Diabetes\" me do farak likho.",
+       "a": "Obesity - vyayam; Diabetes - kam cheeni",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Health: Nutrition and Lifestyle Diseases (Health & PE) - padho,...",
+       "a": "Health: Nutrition and Lifestyle Diseases (Health & PE) - padho, samjho, karo",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Macro aur micro nutrient ka farak",
+       "a": "Macro aur micro nutrient ka farak",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai protein",
+       "a": "Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai protein",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Health: Nutrition and Lifestyle Diseases par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 5
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Health: Nutrition and Lifestyle Diseases (Health & PE) - padho, samjho, karo Macro aur micro nutrient ka farak. Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai protein",
+       "sub": [
+        {
+         "q": "Passage ke anusaar nutrient ke baare me likha hai - do line me batao.",
+         "a": "Health: Nutrition and Lifestyle Diseases (Health & PE) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Macro aur micro nutrient ka farak",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai protein",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Health: Nutrition and Lifestyle Diseases ke bare me kaun sa kathan sahi hai?",
+    "options": [
+     "Macro aur micro nutrient ka farak",
+     "Ye baat paath me nahi aati",
+     "Iska Health: Nutrition and Lifestyle Diseases se koi sambandh nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Health: Nutrition and Lifestyle Diseases ke bare me kaun si baat yaad rakhni chahiye?",
+    "options": [
+     "Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai...",
+     "Koi baat yaad rakhne layak nahi",
+     "Sirf khelne ke liye padhna hai"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Health: Nutrition and Lifestyle Diseases ke bare me ek line likho.",
+    "a": "Macro aur micro nutrient ka farak"
+   },
+   {
+    "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+    "a": "Ek zaroori shabd: nutrient"
+   }
+  ],
+  "long": [
+   {
+    "q": "Health: Nutrition and Lifestyle Diseases par 5 line likho - kya, kaise aur kyun.",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   },
+   {
+    "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   },
+   {
+    "q": "Apne parivar ko is paath ki 2 baat batao.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

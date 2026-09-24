@@ -1,0 +1,28 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "tagline": "Class 8 Hindi (Malhar 8) - 10 paath + vyakaran aur rachna, saral bhasha me bhav-arth aur abhyas",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class8/hindi/ch01-swadesh.json",
+  "/home/user/School-Connect-4/books/class8/hindi/ch02-do-gauraiya.json",
+  "/home/user/School-Connect-4/books/class8/hindi/ch03-ek-aashirwad.json",
+  "/home/user/School-Connect-4/books/class8/hindi/ch04-haridwar.json",
+  "/home/user/School-Connect-4/books/class8/hindi/ch05-kabir-ke-dohe.json",
+  "/home/user/School-Connect-4/books/class8/hindi/ch06-tokri-bhar-mitti.json",
+  "/home/user/School-Connect-4/books/class8/hindi/ch07-mat-baandho.json",
+  "/home/user/School-Connect-4/books/class8/hindi/ch08-naye-mehman.json",
+  "/home/user/School-Connect-4/books/class8/hindi/ch09-aadmi-ka-anupat.json",
+  "/home/user/School-Connect-4/books/class8/hindi/ch10-tarun-ke-swapna.json",
+  "/home/user/School-Connect-4/books/class8/hindi/ch11-vyakaran.json",
+  "/home/user/School-Connect-4/books/class8/hindi/ch12-muhavare-lokoktiyan.json",
+  "/home/user/School-Connect-4/books/class8/hindi/ch13-rachna-pathan-abhyas.json"
+ ],
+ "coverArt": "books/assets/hindi-middle-cover.jpg",
+ "howToUse": "Paath padho, shabd-arth likho, phir vyakaran aur rachna ke abhyas karo. Poora uttar apne shabdon me likho."
+}

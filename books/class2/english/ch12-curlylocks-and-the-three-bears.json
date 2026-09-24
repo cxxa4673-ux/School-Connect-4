@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Curlylocks and the Three Bears",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Curlylocks and the Three Bears",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek chhoti ladki Jungle me ghar dhoondhne pahunchi - teen bhaalu ka ghar!"
+  },
+  {
+   "type": "p",
+   "text": "Curlylocks was a little girl with lovely curls."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Ek chhoti ladki Jungle me ghar dhoondhne pahunchi - teen bhaalu ka ghar! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"curly\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek chhoti ladki Jungle me ghar dhoondhne pahunchi - teen bhaalu ka ghar!",
+    "Curlylocks was a little girl with lovely curls.",
+    "\"curly\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "One day she walked into the forest and found a house."
+  },
+  {
+   "type": "p",
+   "text": "The door was open. On the table were three bowls of porridge."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "One day she walked into the forest and found a house. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "One day she walked into the forest and found a house.",
+    "On the table were three bowls of porridge."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "She tasted the big bowl - too hot! The middle bowl - too cold!"
+  },
+  {
+   "type": "p",
+   "text": "The little bowl was just right, so she ate it all."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "She tasted the big bowl - too hot! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"porridge\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "She tasted the big bowl - too hot!",
+    "The little bowl was just right, so she ate it all.",
+    "\"porridge\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Then she sat on a chair and broke it. Then she slept on a small bed."
+  },
+  {
+   "type": "p",
+   "text": "The three bears came home. \"Someone has eaten my porridge!\" they said."
+  },
+  {
+   "type": "p",
+   "text": "Curlylocks woke up, jumped out of the window and ran home."
+  },
+  {
+   "type": "p",
+   "text": "She never went into a house without asking again."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Curlylocks ne kaun sa porridge khaya?",
+    "Usne kursi ka kya kiya?",
+    "Bhaalu ghar aakar kya bole?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Three bears drama",
+   "text": "Teen dost bhaalu banein aur ek Curlylocks. Kahani ka natak karo. Aakhir me bolo: \"I will ask first!\""
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "curly",
+    "forest",
+    "porridge",
+    "bears",
+    "window"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "There were ___ bowls of porridge.",
+       "options": [
+        "two",
+        "three",
+        "four"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The little bowl was ___",
+       "options": [
+        "just right",
+        "too hot",
+        "too cold"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Curlylocks ran away through the ___",
+       "options": [
+        "window",
+        "door",
+        "roof"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why did Curlylocks enter the house?",
+       "a": "Because the door was open and she was tired and hungry."
+      },
+      {
+       "q": "What should she have done instead?",
+       "a": "She should have knocked and asked."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write two rules for visiting a friend’s house.",
+       "a": "Knock before entering; ask before taking anything."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kisi ke ghar me bina poochhe mat jao - pehle darwaza khatkhato."
+  }
+ ]
+}

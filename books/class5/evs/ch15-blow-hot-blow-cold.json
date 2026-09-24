@@ -1,0 +1,160 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 15,
+  "chapterTitle": "Blow Hot, Blow Cold",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Blow Hot, Blow Cold",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Haath par phoonk maaro - garam lagta hai. Chhata se phoonk maaro - thanda!"
+  },
+  {
+   "type": "p",
+   "text": "Muh se hawa nikaalne par wo garam hoti hai, par jeebh ke paas se jaldi nikalne par thandi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.1",
+   "items": [
+    "Haath par phoonk maaro - garam lagta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"garam (hot)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Haath par phoonk maaro - garam lagta hai.",
+    "Chhata se phoonk maaro - thanda!",
+    "\"garam (hot)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Paani bhaap (steam) ban kar uth jaata hai - isse thanda hone ka kaam hota hai, jaise matke me paani thanda rehta hai."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Haath par phoonk kaisi lagti hai?",
+    "Matke ka paani thanda kyun hota hai?",
+    "Garam-thanda kis tarah mehsoos hota hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.2",
+   "items": [
+    "Paani bhaap (steam) ban kar uth jaata hai - isse thanda hone ka kaam hota hai, jaise... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Paani bhaap (steam) ban kar uth jaata hai - isse thanda hone ka kaam hota hai, jaise matke me paani thanda rehta hai."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Blow test",
+   "text": "Do baar apne haath par phoonk maaro - ek baar muh se, ek baar chote muh se dheere. Kya farak laga - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "garam (hot)",
+    "thanda (cold)",
+    "bhaap (steam)",
+    "hawa (air)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Matke ka paani thanda kyun?",
+       "options": [
+        "bhaap banti rehti hai",
+        "mitti thandi hai",
+        "paani kam"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Muh se hawa nikaalne par haath par kaisa lagta hai?",
+       "options": [
+        "garam",
+        "thanda",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Garam paani se ___ banti hai.",
+       "options": [
+        "bhaap",
+        "barf",
+        "tel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Chhata se phoonk marne par kya mehsoos hota hai?",
+       "a": "Thanda."
+      },
+      {
+       "q": "Ek tarika likho jisse khana jaldi thanda ho.",
+       "a": "Chhote hisson me rakho / chhata se phoonk."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Garmi me thanda rakhne ke 4 tarike likho (paani, ghar, kapde).",
+       "a": "Apne shabdon me likho: Muh se hawa nikaalne par wo garam hoti hai, par jeebh ke paas se jaldi nikalne par thandi. Paani bhaap (steam) ban kar uth jaata hai - isse thanda hone ka kaam hota hai, jaise matke me paani thanda rehta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.3",
+   "items": [
+    "Do baar apne haath par phoonk maaro - ek baar muh se, ek baar chote muh se dheere. - ise apne shabdon me samjhao.",
+    "\"bhaap (steam)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Do baar apne haath par phoonk maaro - ek baar muh se, ek baar chote muh se dheere.",
+    "\"bhaap (steam)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Hawa aur bhaap - dono thanda-garam ka khel karte hain."
+  }
+ ]
+}

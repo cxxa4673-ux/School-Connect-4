@@ -1,0 +1,213 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 8,
+  "chapterTitle": "Sattriya aur Bihu Nritya (Nibandh)",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Sattriya aur Bihu Nritya (Nibandh)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sattriya aur Bihu Nritya (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Sattriya nritya (Assam) ka parichay - Srimanta Sankardeva se juda."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Sattriya aur Bihu Nritya (Nibandh) - nibandh | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sattriya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sattriya aur Bihu Nritya (Nibandh) - nibandh | bhav-arth, shabd aur abhyas.",
+    "Sattriya nritya (Assam) ka parichay - Srimanta Sankardeva se juda.",
+    "\"sattriya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bihu nritya - Bihu tyohaar ka nritya, khushi aur ekta."
+  },
+  {
+   "type": "p",
+   "text": "Nritya me mudra, taal aur bhav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "Bihu nritya - Bihu tyohaar ka nritya, khushi aur ekta. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bihu nritya - Bihu tyohaar ka nritya, khushi aur ekta.",
+    "Nritya me mudra, taal aur bhav."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke anya nritya - Bharatanatyam, Kathak, Odissi, Manipuri."
+  },
+  {
+   "type": "p",
+   "text": "Kala ka sanrakshan aur yuvaon ka yogdan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "Bharat ke anya nritya - Bharatanatyam, Kathak, Odissi, Manipuri. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"nritya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bharat ke anya nritya - Bharatanatyam, Kathak, Odissi, Manipuri.",
+    "Kala ka sanrakshan aur yuvaon ka yogdan.",
+    "\"nritya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sanskriti, kala aur ekta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nritya",
+    "Rajya"
+   ],
+   "rows": [
+    [
+     "Sattriya",
+     "Assam"
+    ],
+    [
+     "Kathak",
+     "Uttar Pradesh"
+    ],
+    [
+     "Odissi",
+     "Odisha"
+    ],
+    [
+     "Manipuri",
+     "Manipur"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sattriya kahan ka nritya?",
+    "Bihu kis tyohaar se juda?",
+    "Nritya se kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dance watch",
+   "text": "Ek classical nritya dekho aur uski visheshata likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sattriya",
+    "bihu",
+    "nritya",
+    "sanskriti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bihu kis rajya ka?",
+       "options": [
+        "Assam",
+        "Odisha",
+        "Punjab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sattriya kis se juda?",
+       "options": [
+        "Sankardeva",
+        "Tansen",
+        "Mirabai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Mudra ka matlab likho.",
+       "a": "Haath ke sanket."
+      },
+      {
+       "q": "Ek classical nritya ka naam likho.",
+       "a": "Bharatanatyam."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Bihu nritya par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Kala ke sanrakshan ke 4 kadam likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek classical nritya ka video dekho aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: nritya ke naam aur rajya yaad karo - matching me kaam aayega."
+  }
+ ]
+}

@@ -1,0 +1,443 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "The World of Numbers",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "The World of Numbers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sankhyaon ki duniya - aparimey, vargmul aur dashamlav."
+  },
+  {
+   "type": "p",
+   "text": "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Sankhyaon ki duniya - aparimey, vargmul aur dashamlav. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"parimey\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sankhyaon ki duniya - aparimey, vargmul aur dashamlav.",
+    "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey.",
+    "\"parimey\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike."
+  },
+  {
+   "type": "p",
+   "text": "Vargmul (sqrt) aur ghanmul (cbrt) - sqrt ka matlab wo sankhya jiska varg diya ho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike.",
+    "Vargmul (sqrt) aur ghanmul (cbrt) - sqrt ka matlab wo sankhya jiska varg diya ho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aparimey sankhya (irrational): sqrt2, sqrt3, pi - inhe p/q me nahi likh sakte."
+  },
+  {
+   "type": "p",
+   "text": "Dashamlav (decimal) parimey ke sant ya aavarti hote hain; aparimey asanta aur apaunravarti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Aparimey sankhya (irrational): sqrt2, sqrt3, pi - inhe p/q me nahi likh sakte. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"vargmul\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aparimey sankhya (irrational): sqrt2, sqrt3, pi - inhe p/q me nahi likh sakte.",
+    "Dashamlav (decimal) parimey ke sant ya aavarti hote hain; aparimey asanta aur apaunravarti.",
+    "\"vargmul\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vigyanik sankhyankan (scientific notation): bade/small numbers - 3.4 x 10^5."
+  },
+  {
+   "type": "p",
+   "text": "Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Prakar",
+    "Kaaran"
+   ],
+   "rows": [
+    [
+     "3/4",
+     "parimey",
+     "p/q roop"
+    ],
+    [
+     "sqrt7",
+     "aparimey",
+     "p/q nahi"
+    ],
+    [
+     "0.25",
+     "parimey",
+     "25/100"
+    ],
+    [
+     "pi",
+     "aparimey",
+     "asanta, apaunravarti"
+    ]
+   ],
+   "widths": [
+    140,
+    130,
+    213
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Parimey aur aparimey me farak likho.",
+    "sqrt2 aparimey kyun hai?",
+    "Scientific notation ka ek udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Number line",
+   "text": "Sankhya rekha par sqrt2 (1.414) aur sqrt3 (1.732) ka sthan banao - 1 se 2 ke beech kidhar?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "parimey",
+    "aparimey",
+    "vargmul",
+    "scientific notation"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sankhyaon ke prakar alag pehchaano - tabhi sawaal aasan hote hain."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: parimey, aparimey, vargmul, scientific notation.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "sqrt81?",
+       "options": [
+        "9",
+        "8",
+        "18"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "pi kaunsa?",
+       "options": [
+        "aparimey",
+        "parimey",
+        "poorn"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "0.333... kis roop me?",
+       "options": [
+        "1/3",
+        "3/10",
+        "33/100"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "2^5?",
+       "options": [
+        "32",
+        "10",
+        "25"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "sqrt ka ulta?",
+       "options": [
+        "varg",
+        "ghan",
+        "jod"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Sankhyaon ki duniya - aparimey, vargmul aur dashamlav\nKathan II: Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "144 ka vargmul likho.",
+       "a": "12.",
+       "marks": 2
+      },
+      {
+       "q": "27 ka ghanmul likho.",
+       "a": "3.",
+       "marks": 2
+      },
+      {
+       "q": "5/8 ko dashamlav me likho.",
+       "a": "0.625.",
+       "marks": 2
+      },
+      {
+       "q": "Ek aparimey sankhya likho.",
+       "a": "sqrt5.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 8,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"3/4\" aur \"sqrt7\" me do farak likho.",
+       "a": "3/4 - parimey; sqrt7 - aparimey",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Sankhyaon ki duniya - aparimey, vargmul aur dashamlav",
+       "a": "Sankhyaon ki duniya - aparimey, vargmul aur dashamlav",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q)...",
+       "a": "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade...",
+       "a": "HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Sidh karo ki sqrt3 aparimey hai (mantra ke saath).",
+       "a": "Maan lo p/q - 3q^2 = p^2 se virodh.",
+       "marks": 5
+      },
+      {
+       "q": "2^3 x 2^4 ko saral karo aur niyam likho.",
+       "a": "2^7 = 128; a^m x a^n = a^(m+n).",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Sankhyaon ki duniya - aparimey, vargmul aur dashamlav Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey. HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike",
+       "sub": [
+        {
+         "q": "Passage ke anusaar parimey ke baare me likha hai - do line me batao.",
+         "a": "Sankhyaon ki duniya - aparimey, vargmul aur dashamlav",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 40,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "sqrt81?",
+    "options": [
+     "9",
+     "8",
+     "18"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "pi kaunsa?",
+    "options": [
+     "aparimey",
+     "parimey",
+     "poorn"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "0.333... kis roop me?",
+    "options": [
+     "1/3",
+     "3/10",
+     "33/100"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2^5?",
+    "options": [
+     "32",
+     "10",
+     "25"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "sqrt ka ulta?",
+    "options": [
+     "varg",
+     "ghan",
+     "jod"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "144 ka vargmul likho.",
+    "a": "12."
+   },
+   {
+    "q": "27 ka ghanmul likho.",
+    "a": "3."
+   },
+   {
+    "q": "5/8 ko dashamlav me likho.",
+    "a": "0.625."
+   },
+   {
+    "q": "Ek aparimey sankhya likho.",
+    "a": "sqrt5."
+   }
+  ],
+  "long": [
+   {
+    "q": "Sidh karo ki sqrt3 aparimey hai (mantra ke saath).",
+    "a": "Maan lo p/q - 3q^2 = p^2 se virodh."
+   },
+   {
+    "q": "2^3 x 2^4 ko saral karo aur niyam likho.",
+    "a": "2^7 = 128; a^m x a^n = a^(m+n)."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek computer 1 GB = 2^30 byte batata hai. Ise approx likho.",
+    "a": "2^30 = 1,073,741,824 byte (lagbhag 107 crore)."
+   },
+   {
+    "q": "Kyun pi aparimey hai - 4 line likho.",
+    "a": "Iski dashamlav ginti khatam nahi hoti aur dohrai nahi jaati."
+   }
+  ]
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Aam ki Kahani (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Aam ki Kahani (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aam ki Kahani (Kahani) - kahani | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "p",
+   "text": "Ek bachcha aam (mango) ka ped ugata hai."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-monkey.jpg",
+   "caption": "Bandar aur gilhari - ped par mazedaar khel.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Aam ki Kahani (Kahani) - kahani | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"aam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aam ki Kahani (Kahani) - kahani | padho, samjho aur khush ho jao.",
+    "Ek bachcha aam (mango) ka ped ugata hai.",
+    "\"aam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Beej (seed) se paudha aur paudhe se ped."
+  },
+  {
+   "type": "p",
+   "text": "Dhairya (patience) se ped bada hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Beej (seed) se paudha aur paudhe se ped. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Beej (seed) se paudha aur paudhe se ped.",
+    "Dhairya (patience) se ped bada hota hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aam mitha (sweet) hota hai - sabko khush karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: prakriti, dhairya aur mehnat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Aam mitha (sweet) hota hai - sabko khush karta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"beej\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aam mitha (sweet) hota hai - sabko khush karta hai.",
+    "Vishay: prakriti, dhairya aur mehnat.",
+    "\"beej\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Beej",
+     "seed"
+    ],
+    [
+     "Paudha",
+     "small plant"
+    ],
+    [
+     "Dhairya",
+     "sabra"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aam kaise banta hai?",
+    "Ped bada hone me kitna samay lagta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mango seed",
+   "text": "Ek aam ka beej gaam me lagao aur dekho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aam",
+    "ped",
+    "beej",
+    "paudha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Ek bachcha aam (mango) ka ped ugata hai. Beej (seed) se paudha aur paudhe se ped."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Ek bachcha aam (mango) ka ped ugata hai. Beej (seed) se paudha aur paudhe se ped."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Ek bachcha aam (mango) ka ped ugata hai. Beej (seed) se paudha aur paudhe se ped."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: chhote vaakya likho - galti kam hogi."
+  }
+ ]
+}

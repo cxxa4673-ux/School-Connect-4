@@ -1,0 +1,217 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Waiting for the Rain",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Waiting for the Rain",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 4 - Environment"
+  },
+  {
+   "type": "lead",
+   "text": "Kavita - barish ke intezaar me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Unit 4 - Environment Kavita - barish ke intezaar me. - ise apne shabdon me samjhao.",
+    "\"drought\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Unit 4 - Environment Kavita - barish ke intezaar me.",
+    "\"drought\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"The sky is grey, the earth is dry,\nWe pray for clouds that pass us by.\""
+  },
+  {
+   "type": "p",
+   "text": "Gaon ki zameen tars rahi hai, kuan sookha hai, paudhe murjhaye hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "\"The sky is grey, the earth is dry,\nWe pray for clouds that pass us by.\" Gaon ki zameen... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "\"The sky is grey, the earth is dry,\nWe pray for clouds that pass us by.\" Gaon ki zameen tars rahi hai, kuan sookha hai, paudhe murjhaye hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachche aakash ko dekhte hain, kheton me kachre (kaam) ruk gaya hai."
+  },
+  {
+   "type": "p",
+   "text": "Achanak kaali badal aayi - pehli boond giri, mitti ki khushbu uthi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Bachche aakash ko dekhte hain, kheton me kachre (kaam) ruk gaya hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"shower\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bachche aakash ko dekhte hain, kheton me kachre (kaam) ruk gaya hai.",
+    "Achanak kaali badal aayi - pehli boond giri, mitti ki khushbu uthi.",
+    "\"shower\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sab bhaag kar bahar aa gaye, mor ne pankh phailaye, mendhak ne geet gaaya."
+  },
+  {
+   "type": "p",
+   "text": "Kavita ka bhav: barish sirf mausam nahi, jeevan ka vaada hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me mansoon hamare aatma (jeevan) ka aadhar hai - isliye paani bachana zaroori hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavya shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "drought",
+     "sukha"
+    ],
+    [
+     "monsoon",
+     "mansoon"
+    ],
+    [
+     "parched",
+     "sookhi"
+    ],
+    [
+     "shower",
+     "boond-baandhi"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me zameen kaisi dikhayi gayi hai?",
+    "Pehli boond par kya hua?",
+    "Mansooon ka kaam kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cloud watch",
+   "text": "Ek hafte tak roz aakash ka rang aur mausam likho. Kab barish aayi? Table banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "drought",
+    "monsoon",
+    "shower",
+    "jal sanchay"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita me aakash ka rang?",
+       "options": [
+        "grey",
+        "blue",
+        "red"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pehli boond se kya uthi?",
+       "options": [
+        "mitti ki khusbu",
+        "dhool",
+        "garmi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mansoon kis mahine aata hai (Bharat me)?",
+       "options": [
+        "June-September",
+        "December",
+        "February"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Drought\" ka matlab likho.",
+       "a": "Sukha."
+      },
+      {
+       "q": "Ek barish ka geet ya kavita ki 2 line likho.",
+       "a": "Apne shabdon me likho: \"The sky is grey, the earth is dry,\nWe pray for clouds that pass us by.\" Gaon ki zameen tars rahi hai, kuan sookha hai, paudhe murjhaye hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Barish ke 4 fayde likho.",
+       "a": "Fasal, paani, thand, mitti ki nami."
+      },
+      {
+       "q": "Jal sanchay ke 5 tarike likho.",
+       "a": "Talab, gaddha, chhajja (roof water), tanki, ped lagana."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Barish ka paani bachao - kal ki fasal bachaoge."
+  }
+ ]
+}

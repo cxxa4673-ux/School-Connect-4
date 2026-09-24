@@ -1,0 +1,430 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Madam Rides the Bus",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Madam Rides the Bus",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 7"
+  },
+  {
+   "type": "p",
+   "text": "Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "First Flight - Prose 7 Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar... - ise apne shabdon me samjhao.",
+    "\"curiosity\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "First Flight - Prose 7 Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi.",
+    "\"curiosity\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
+  },
+  {
+   "type": "p",
+   "text": "Bus me usne duniya dekhi - khete, nadi, pahaad, aur musafiron ki baatein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi.",
+    "Bus me usne duniya dekhi - khete, nadi, pahaad, aur musafiron ki baatein."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek budhi aurat ne usse \"Madam\" kaha - Valli ko bura laga."
+  },
+  {
+   "type": "p",
+   "text": "Wapas aate hue dekha - ek gauv (cow) bus ke aage aakar mar gaya. Uska mann udaas ho gaya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Ek budhi aurat ne usse \"Madam\" kaha - Valli ko bura laga. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"freedom\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek budhi aurat ne usse \"Madam\" kaha - Valli ko bura laga.",
+    "Wapas aate hue dekha - ek gauv (cow) bus ke aage aakar mar gaya.",
+    "\"freedom\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Valli ghar pahunchi aur maa ko kuchh nahi bataya."
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - bachche ki pehli azaadi aur anubhav ki keemat."
+  },
+  {
+   "type": "p",
+   "text": "Yeh chapter board me \"growing up aur curiosity\" ke liye padha jaata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Valli ka bhav"
+   ],
+   "rows": [
+    [
+     "Bus me chadhna",
+     "khushi"
+    ],
+    [
+     "Duniya dekhna",
+     "hairani"
+    ],
+    [
+     "\"Madam\" sunna",
+     "gussa"
+    ],
+    [
+     "Gauv ki maut",
+     "dukh"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Valli ki icchha kya thi?",
+    "Usne paise kaise jama kiye?",
+    "Ant me wo udaas kyun hui?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "First trip",
+   "text": "Apni pehli bus/rail yatra yaad karo aur 6 line me likho - kya dekha, kya mehsoos hua."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "curiosity",
+    "journey",
+    "freedom",
+    "sensitivity"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Valli ke charitran ke gun likhna na bhoolo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: curiosity, journey, freedom, sensitivity.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Valli ki umar?",
+       "options": [
+        "8",
+        "5",
+        "12"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Usne kya jama kiya?",
+       "options": [
+        "kiraya",
+        "mithai",
+        "kitaab"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Budhi aurat ne kya kaha?",
+       "options": [
+        "Madam",
+        "Mem sahab",
+        "Didi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Raste me kya mara?",
+       "options": [
+        "gauv",
+        "kutta",
+        "bail"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Valli ki maa ko bataya?",
+       "options": [
+        "nahi",
+        "haan",
+        "aadha"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi\nKathan II: Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Valli ne apna plan kaise banaya?",
+       "a": "Paise jama, samay tay, bus ka rasta jaan liya.",
+       "marks": 2
+      },
+      {
+       "q": "Conductor ne kya kaha?",
+       "a": "Ticket diya aur madad ki.",
+       "marks": 2
+      },
+      {
+       "q": "Valli ki sabse badi seekh?",
+       "a": "Duniya dekhne ki khushi aur dukh dono.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Bus me chadhna\" aur \"Duniya dekhna\" me do farak likho.",
+       "a": "Bus me chadhna - khushi; Duniya dekhna - hairani",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar...",
+       "a": "Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus...",
+       "a": "Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Bus me usne duniya dekhi - khete, nadi, pahaad, aur musafiron ki...",
+       "a": "Bus me usne duniya dekhi - khete, nadi, pahaad, aur musafiron ki baatein",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Valli ka charitran 100 shabdon me likho.",
+       "a": "Sirf (clever), himmat waali, curious, sensitive.",
+       "marks": 5
+      },
+      {
+       "q": "\"Bachche ki pehli azaadi\" par 6 line likho.",
+       "a": "Apne shabdon me likho: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "First Flight - Prose 7 Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi. Bus me usne duniya dekhi - khete, nadi, pahaad, aur musafiron...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar curiosity ke baare me likha hai - do line me batao.",
+         "a": "Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Bus me usne duniya dekhi - khete, nadi, pahaad, aur musafiron ki baatein",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Valli ki umar?",
+    "options": [
+     "8",
+     "5",
+     "12"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Usne kya jama kiya?",
+    "options": [
+     "kiraya",
+     "mithai",
+     "kitaab"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Budhi aurat ne kya kaha?",
+    "options": [
+     "Madam",
+     "Mem sahab",
+     "Didi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Raste me kya mara?",
+    "options": [
+     "gauv",
+     "kutta",
+     "bail"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Valli ki maa ko bataya?",
+    "options": [
+     "nahi",
+     "haan",
+     "aadha"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Valli ne apna plan kaise banaya?",
+    "a": "Paise jama, samay tay, bus ka rasta jaan liya."
+   },
+   {
+    "q": "Conductor ne kya kaha?",
+    "a": "Ticket diya aur madad ki."
+   },
+   {
+    "q": "Valli ki sabse badi seekh?",
+    "a": "Duniya dekhne ki khushi aur dukh dono."
+   }
+  ],
+  "long": [
+   {
+    "q": "Valli ka charitran 100 shabdon me likho.",
+    "a": "Sirf (clever), himmat waali, curious, sensitive."
+   },
+   {
+    "q": "\"Bachche ki pehli azaadi\" par 6 line likho.",
+    "a": "Apne shabdon me likho: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Bachche ko akela safar karne dena chahiye ya nahi - 5 line.",
+    "a": "Apne shabdon me likho: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
+   },
+   {
+    "q": "Curiosity kya hai? Ek udaharan do.",
+    "a": "Nayi cheez jaanne ki chah."
+   }
+  ]
+ }
+}

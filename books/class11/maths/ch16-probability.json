@@ -1,0 +1,437 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 16,
+  "chapterTitle": "Probability",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Probability",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Probability - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.1",
+   "items": [
+    "Probability - concept, formula aur solved examples ke saath. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"probability\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Probability - concept, formula aur solved examples ke saath.",
+    "Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh.",
+    "\"probability\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghatna (event) nirupan sthal ka upasamooh hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Sambhavna P(E) = anukool parinaam / kul parinaam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.2",
+   "items": [
+    "Ghatna (event) nirupan sthal ka upasamooh hoti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ghatna (event) nirupan sthal ka upasamooh hoti hai.",
+    "Sambhavna P(E) = anukool parinaam / kul parinaam."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "0 <= P(E) <= 1; P(E) + P(not E) = 1."
+  },
+  {
+   "type": "p",
+   "text": "Samooh-sambandhi (set-theoretic) snkriya: A  U  B (kam se kam ek) aur A  N  B (dono)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.3",
+   "items": [
+    "0 <= P(E) <= 1; P(E) + P(not E) = 1. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"probability\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "0 <= P(E) <= 1; P(E) + P(not E) = 1.",
+    "Samooh-sambandhi (set-theoretic) snkriya: A  U  B (kam se kam ek) aur A  N  B (dono).",
+    "\"probability\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "P(A  U  B) = P(A) + P(B) - P(A  N  B)."
+  },
+  {
+   "type": "p",
+   "text": "Sparsh-nishedh (mutually exclusive) ghatnayein: A  N  B = phi."
+  },
+  {
+   "type": "p",
+   "text": "Svatantra (independent) ghatnayein: P(A  N  B) = P(A) x P(B)."
+  },
+  {
+   "type": "p",
+   "text": "Ek sikka, paasa, taash aur gend (ball) ke udaharan - boards me pasandida."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: mausam ki bhavishyavani, bima aur khel ka anuman."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prayog",
+    "Nirupan sthal"
+   ],
+   "rows": [
+    [
+     "Ek sikka",
+     "2"
+    ],
+    [
+     "Ek paasa",
+     "6"
+    ],
+    [
+     "Do paase",
+     "36"
+    ],
+    [
+     "Taash",
+     "52"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "P(E) ki range likho.",
+    "Mutually exclusive kya hai?",
+    "P(A  U  B) ka sutra likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dice experiment",
+   "text": "Ek paasa 30 baar uchhaalo aur har number ki aavritti likho - sambhavna nikaalo. 6 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "probability"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: P(A  U  B) aur independent ghatnayein - dono ke numerical zaroori."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: probability.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Ek sikka par P(head)?",
+       "options": [
+        "1/2",
+        "1",
+        "0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Paase par 5 aane ki sambhavna?",
+       "options": [
+        "1/6",
+        "1/5",
+        "5/6"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "P(A  N  B) svatantra me?",
+       "options": [
+        "P(A) P(B)",
+        "P(A) + P(B)",
+        "0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Taash me P(heart)?",
+       "options": [
+        "1/4",
+        "1/13",
+        "1/52"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Do paase me kul parinaam?",
+       "options": [
+        "36",
+        "12",
+        "6"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Probability - concept, formula aur solved examples ke saath\nKathan II: Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "P(E) + P(not E) = ?",
+       "a": "1.",
+       "marks": 2
+      },
+      {
+       "q": "Ek thaili me 3 laal 2 hari gend hai - P(laal)?",
+       "a": "3/5.",
+       "marks": 2
+      },
+      {
+       "q": "Mutually exclusive ka udaharan do.",
+       "a": "Ek sikka - head aur tail saath nahi.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Ek sikka\" aur \"Ek paasa\" me do farak likho.",
+       "a": "Ek sikka - 2; Ek paasa - 6",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Probability - concept, formula aur solved examples ke saath",
+       "a": "Probability - concept, formula aur solved examples ke saath",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample...",
+       "a": "Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ghatna (event) nirupan sthal ka upasamooh hoti hai",
+       "a": "Ghatna (event) nirupan sthal ka upasamooh hoti hai",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Do paase uchhaalne par jod 7 aane ki sambhavna nikaalo.",
+       "a": "6 anukool parinaam / 36 = 1/6.",
+       "marks": 5
+      },
+      {
+       "q": "Ek dabba me 4 laal, 5 neeli, 6 hari gend hai - har rang ki sambhavna likho.",
+       "a": "P(laal) = 4/15, P(neeli) = 5/15, P(hari) = 6/15.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Probability - concept, formula aur solved examples ke saath Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh. Ghatna (event) nirupan sthal ka upasamooh hoti hai",
+       "sub": [
+        {
+         "q": "Passage ke anusaar probability ke baare me likha hai - do line me batao.",
+         "a": "Probability - concept, formula aur solved examples ke saath",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Ghatna (event) nirupan sthal ka upasamooh hoti hai",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Ek sikka par P(head)?",
+    "options": [
+     "1/2",
+     "1",
+     "0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Paase par 5 aane ki sambhavna?",
+    "options": [
+     "1/6",
+     "1/5",
+     "5/6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "P(A  N  B) svatantra me?",
+    "options": [
+     "P(A) P(B)",
+     "P(A) + P(B)",
+     "0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Taash me P(heart)?",
+    "options": [
+     "1/4",
+     "1/13",
+     "1/52"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Do paase me kul parinaam?",
+    "options": [
+     "36",
+     "12",
+     "6"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "P(E) + P(not E) = ?",
+    "a": "1."
+   },
+   {
+    "q": "Ek thaili me 3 laal 2 hari gend hai - P(laal)?",
+    "a": "3/5."
+   },
+   {
+    "q": "Mutually exclusive ka udaharan do.",
+    "a": "Ek sikka - head aur tail saath nahi."
+   }
+  ],
+  "long": [
+   {
+    "q": "Do paase uchhaalne par jod 7 aane ki sambhavna nikaalo.",
+    "a": "6 anukool parinaam / 36 = 1/6."
+   },
+   {
+    "q": "Ek dabba me 4 laal, 5 neeli, 6 hari gend hai - har rang ki sambhavna likho.",
+    "a": "P(laal) = 4/15, P(neeli) = 5/15, P(hari) = 6/15."
+   },
+   {
+    "q": "P(A) = 0.4, P(B) = 0.5, P(A  N  B) = 0.2 ho to P(A  U  B)?",
+    "a": "0.4 + 0.5 - 0.2 = 0.7."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Apni class ke 20 bachchon me se 8 footballer, 12 cricketer hain - kisi ek ko chunne ki sambhavna?",
+    "a": "Apne shabdon me likho: Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh. Ghatna (event) nirupan sthal ka upasamooh hoti hai."
+   }
+  ]
+ }
+}

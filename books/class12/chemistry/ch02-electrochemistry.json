@@ -1,0 +1,434 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 2,
+  "chapterTitle": "Electrochemistry",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Electrochemistry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Electrochemistry - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Electrochemistry - board pattern: concept + equation + numerical. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"electrochemistry\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Electrochemistry - board pattern: concept + equation + numerical.",
+    "Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh.",
+    "\"electrochemistry\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic)."
+  },
+  {
+   "type": "p",
+   "text": "Faraday ke vidyut-apghanan (electrolysis) ke niyam - dhaara x samay = aavesh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic).",
+    "Faraday ke vidyut-apghanan (electrolysis) ke niyam - dhaara x samay = aavesh."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Galvani cell aur elektrode vibhav (electrode potential) ka bhav."
+  },
+  {
+   "type": "p",
+   "text": "Nernst samikaran: E = E0 - (0.059/n) log Q (298 K par)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Galvani cell aur elektrode vibhav (electrode potential) ka bhav. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"electrochemistry\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Galvani cell aur elektrode vibhav (electrode potential) ka bhav.",
+    "Nernst samikaran: E = E0 - (0.059/n) log Q (298 K par).",
+    "\"electrochemistry\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "EMF (vidyut chalit bal) aur Gibbs urja: delta G = -n F E(cell)."
+  },
+  {
+   "type": "p",
+   "text": "Chaalakta (conductivity) aur molar chaalakta; Kohlrausch ka niyam."
+  },
+  {
+   "type": "p",
+   "text": "Battery aur fuel cell: dry cell, lead storage, H2-O2 fuel cell."
+  },
+  {
+   "type": "p",
+   "text": "Snran (corrosion) aur usse bachav - galvanization, painting, cathodic protection."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Nernst",
+     "E = E0 - (0.059/n) log Q"
+    ],
+    [
+     "Gibbs",
+     "dG = -nFE"
+    ],
+    [
+     "Faraday",
+     "Q = It = nF"
+    ],
+    [
+     "1 F",
+     "96500 C"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nernst samikaran likho.",
+    "EMF aur Gibbs urja ka sambandh?",
+    "Corrosion se kaise bachein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Coin electrolysis",
+   "text": "Namak ke paani me 9 V battery se 2 taar daalo - kya dikhta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "electrochemistry"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Nernst, dG = -nFE aur Faraday ke niyam - board me zaroori."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: electrochemistry.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "1 F kitna coulomb?",
+       "options": [
+        "96500",
+        "1000",
+        "9.65"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Nernst samikaran me 298 K par?",
+       "options": [
+        "0.059/n",
+        "n/0.059",
+        "RT"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "dG = ?",
+       "options": [
+        "-nFE",
+        "nFE",
+        "FE"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Lead storage battery me?",
+       "options": [
+        "H2SO4",
+        "HCl",
+        "NaOH"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Galvanization me?",
+       "options": [
+        "zinc ki parat",
+        "paint",
+        "plastic"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Electrochemistry - board pattern: concept + equation + numerical\nKathan II: Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Electrode potential kya hai?",
+       "a": "Electrode par vibhav ka vikas.",
+       "marks": 2
+      },
+      {
+       "q": "Fuel cell ka fayda.",
+       "a": "Paryavaran-friendly, high efficiency.",
+       "marks": 2
+      },
+      {
+       "q": "Salt bridge ka kaam.",
+       "a": "Ion ka bahav aur circuit pura karna.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Nernst\" aur \"Gibbs\" me do farak likho.",
+       "a": "Nernst - E = E0 - (0.059/n) log Q; Gibbs - dG = -nFE",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Nernst samikaran: E = E0 - (0.059/n) log Q (298 K par)",
+       "a": "Nernst samikaran: E = E0 - (0.059/n) log Q (298 K par)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Electrochemistry - board pattern: concept + equation + numerical",
+       "a": "Electrochemistry - board pattern: concept + equation + numerical",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh",
+       "a": "Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Electrochemistry - board pattern: concept + equation + numerical Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh. Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar electrochemistry ke baare me likha hai - do line me batao.",
+         "a": "Electrochemistry - board pattern: concept + equation + numerical",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "2 A dhaara 30 minute - aavesh q nikaalo.",
+       "a": "Q = 2 x 1800 = 3600 C.",
+       "marks": 5
+      },
+      {
+       "q": "E0(cell) = 1.1 V, n = 2 - delta G nikaalo.",
+       "a": "dG = -2 x 96500 x 1.1 = -212 kJ/mol.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "1 F kitna coulomb?",
+    "options": [
+     "96500",
+     "1000",
+     "9.65"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Nernst samikaran me 298 K par?",
+    "options": [
+     "0.059/n",
+     "n/0.059",
+     "RT"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "dG = ?",
+    "options": [
+     "-nFE",
+     "nFE",
+     "FE"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Lead storage battery me?",
+    "options": [
+     "H2SO4",
+     "HCl",
+     "NaOH"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Galvanization me?",
+    "options": [
+     "zinc ki parat",
+     "paint",
+     "plastic"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Electrode potential kya hai?",
+    "a": "Electrode par vibhav ka vikas."
+   },
+   {
+    "q": "Fuel cell ka fayda.",
+    "a": "Paryavaran-friendly, high efficiency."
+   },
+   {
+    "q": "Salt bridge ka kaam.",
+    "a": "Ion ka bahav aur circuit pura karna."
+   }
+  ],
+  "long": [
+   {
+    "q": "2 A dhaara 30 minute - aavesh q nikaalo.",
+    "a": "Q = 2 x 1800 = 3600 C."
+   },
+   {
+    "q": "E0(cell) = 1.1 V, n = 2 - delta G nikaalo.",
+    "a": "dG = -2 x 96500 x 1.1 = -212 kJ/mol."
+   },
+   {
+    "q": "Kohlrausch ka niyam likho aur ek udaharan do.",
+    "a": "Lambd0 = nu+ Lambd+ + nu- Lambd-."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Mobile ki battery charge hone me kya hota hai - 4 line.",
+    "a": "Electrolysis aur ion ka bahav."
+   }
+  ]
+ }
+}

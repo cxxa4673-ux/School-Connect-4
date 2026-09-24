@@ -1,0 +1,166 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 26,
+  "chapterTitle": "Defence Officer: Wahida",
+  "level": "primary"
+ },
+ "chapterNo": 26,
+ "chapterTitle": "Defence Officer: Wahida",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Wahida ek defence officer hain - desh ki raksha ka kaam!"
+  },
+  {
+   "type": "p",
+   "text": "Wahida ka bachpan ka sapna doctor banne ka tha. Padhte-padhte unhe defence me jaane ka mauka mila."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 26.1",
+   "items": [
+    "Wahida ek defence officer hain - desh ki raksha ka kaam! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"defence\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Wahida ek defence officer hain - desh ki raksha ka kaam!",
+    "Wahida ka bachpan ka sapna doctor banne ka tha.",
+    "\"defence\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Unhone training li - daud, drill, map padhna aur mushkil me shaant rehna."
+  },
+  {
+   "type": "p",
+   "text": "Unka kehna hai: \"Ladkiyon ko bhi bade sapne dekhne chahiye.\" Ghar ka support unke liye sabse bada sahara tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 26.2",
+   "items": [
+    "Unhone training li - daud, drill, map padhna aur mushkil me shaant rehna. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Unhone training li - daud, drill, map padhna aur mushkil me shaant rehna.",
+    "Unka kehna hai: \"Ladkiyon ko bhi bade sapne dekhne chahiye.\" Ghar ka support unke liye sabse bada sahara tha."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Wahida kis kshetra me hain?",
+    "Training me kya sikhaya jaata hai?",
+    "Unka sapna kya tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera sapna",
+   "text": "Apna sapna likho aur uske liye 3 kaam likho jo aaj se karoge (padhai, practice, sehat)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 26.3",
+   "items": [
+    "Apna sapna likho aur uske liye 3 kaam likho jo aaj se karoge (padhai, practice, sehat). - ise apne shabdon me samjhao.",
+    "\"sapna (dream)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Apna sapna likho aur uske liye 3 kaam likho jo aaj se karoge (padhai, practice, sehat).",
+    "\"sapna (dream)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "defence",
+    "training",
+    "sapna (dream)",
+    "himmat (courage)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Wahida kis kshetra me hain?",
+       "options": [
+        "defence",
+        "doctor",
+        "teacher"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Wahida ka bachpan ka sapna kya tha?",
+       "options": [
+        "doctor",
+        "pilot",
+        "singer"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Training me kya sikhaya jaata hai?",
+       "options": [
+        "daud, drill, shaant rehna",
+        "sirf khel",
+        "sirf gaana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Wahida ka kya kehna hai?",
+       "a": "Ladkiyon ko bhi bade sapne dekhne chahiye."
+      },
+      {
+       "q": "Bade sapne ke liye kya chahiye?",
+       "a": "Mehnat, padhai, sehat aur mann."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Tum bade hokar kya banoge? Uske liye aaj se kya karoge - 4 line likho.",
+       "a": "Apne shabdon me likho: Wahida ka bachpan ka sapna doctor banne ka tha. Padhte-padhte unhe defence me jaane ka mauka mila. Unhone training li - daud, drill, map padhna aur mushkil me shaant rehna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sapne bade dekho, mehnat se poore karo."
+  }
+ ]
+}

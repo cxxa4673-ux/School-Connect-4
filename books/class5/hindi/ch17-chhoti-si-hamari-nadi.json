@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 17,
+  "chapterTitle": "Chhoti-si Hamari Nadi (Nibandh)",
+  "level": "middle"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Chhoti-si Hamari Nadi (Nibandh)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chhoti-si Hamari Nadi (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Gaon ki chhoti nadi - jeevan ka aadhar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.1",
+   "items": [
+    "Chhoti-si Hamari Nadi (Nibandh) - nibandh | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"nadi\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chhoti-si Hamari Nadi (Nibandh) - nibandh | bhav-arth, shabd aur abhyas.",
+    "Gaon ki chhoti nadi - jeevan ka aadhar.",
+    "\"nadi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nadi me paani, machhli, aur bachchon ka khel."
+  },
+  {
+   "type": "p",
+   "text": "Nadi ka pradushan (pollution) - kachra aur factory ka paani."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.2",
+   "items": [
+    "Nadi me paani, machhli, aur bachchon ka khel. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Nadi me paani, machhli, aur bachchon ka khel.",
+    "Nadi ka pradushan (pollution) - kachra aur factory ka paani."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nadi ko saaf rakhna sabka kaam."
+  },
+  {
+   "type": "p",
+   "text": "Nadi aur sanskriti - snan, pooja, mela."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.3",
+   "items": [
+    "Nadi ko saaf rakhna sabka kaam. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"pradushan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Nadi ko saaf rakhna sabka kaam.",
+    "Nadi aur sanskriti - snan, pooja, mela.",
+    "\"pradushan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nadi ka sanrakshan - ped lagao, kachra na daalo."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: paryavaran aur zimmedari."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Nadi",
+     "river"
+    ],
+    [
+     "Pradushan",
+     "pollution"
+    ],
+    [
+     "Zimmedari",
+     "kartavya"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chhoti nadi kaisi thi?",
+    "Pradushan se kya hani?",
+    "Nadi bachane ke 3 upay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Clean drive",
+   "text": "Ghar ke aas-paas 10 kachra uthao aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nadi",
+    "paani",
+    "pradushan",
+    "safai",
+    "sangrakshan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Nadi me kya hota hai?",
+       "options": [
+        "paani aur machhli",
+        "kachra hi",
+        "ped"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pradushan ka kaaran?",
+       "options": [
+        "kachra aur factory",
+        "barish",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nadi bachane me kaun kaam kare?",
+       "options": [
+        "sab log",
+        "sirf sarkar",
+        "koi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nadi ka ek upyog likho.",
+       "a": "Peene ka paani / kheti."
+      },
+      {
+       "q": "Nadi saaf rakhne ka 1 niyam likho.",
+       "a": "Kachra na daalo."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Chhoti nadi ka varnan 5 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Pradushan rokne ke 4 upay likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kshetra ki kisi nadi ya talab ka naam likho.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: nibandh me bhumika, vishay aur upasanghar likho."
+  }
+ ]
+}

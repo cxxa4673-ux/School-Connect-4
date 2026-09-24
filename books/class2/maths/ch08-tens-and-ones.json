@@ -1,0 +1,222 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Tens and Ones",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Tens and Ones",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Har number me dahai aur ikai hoti hai - jaise 34 me 3 dahai aur 4 ikai."
+  },
+  {
+   "type": "p",
+   "text": "Dahai ka matlab 10 ka jhund, ikai ka matlab ek-ek cheez. Isi se bade numbers samajh me aate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Har number me dahai aur ikai hoti hai - jaise 34 me 3 dahai aur 4 ikai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"dahai (tens)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Har number me dahai aur ikai hoti hai - jaise 34 me 3 dahai aur 4 ikai.",
+    "Dahai ka matlab 10 ka jhund, ikai ka matlab ek-ek cheez.",
+    "\"dahai (tens)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "objects",
+   "shape": "flower",
+   "count": 10,
+   "caption": "10 phool = 1 dahai. 24 = 2 dahai + 4 ikai.",
+   "perRow": 10
+  },
+  {
+   "type": "table",
+   "head": [
+    "Number",
+    "Dahai",
+    "Ikai",
+    "Jod kar likho"
+   ],
+   "rows": [
+    [
+     "17",
+     "1",
+     "7",
+     "10 + 7"
+    ],
+    [
+     "25",
+     "2",
+     "5",
+     "20 + 5"
+    ],
+    [
+     "40",
+     "4",
+     "0",
+     "40 + 0"
+    ],
+    [
+     "99",
+     "9",
+     "9",
+     "90 + 9"
+    ]
+   ],
+   "widths": [
+    110,
+    100,
+    100,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "\"25\" kya hota hai?"
+   ],
+   "answers": [
+    "2"
+   ]
+  },
+  {
+   "type": "numberline",
+   "from": 0,
+   "to": 100,
+   "step": 10,
+   "caption": "Dahai me ginti: 10, 20, 30 ... 100."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "43 me kitni ikaiyan hain?",
+    "80 me kitni dahaiyan hain?",
+    "5 dahai aur 6 ikai se kaun sa number banta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dahai-ikai khel",
+   "text": "Ice-cream sticks ya matchstick lein. 10 ki gaddi banao (rubber band se). 3 gaddi + 5 alag = 35. Bolo aur likho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "Ice-cream sticks ya matchstick lein. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gaddi (bundle)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ice-cream sticks ya matchstick lein.",
+    "10 ki gaddi banao (rubber band se).",
+    "\"gaddi (bundle)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dahai (tens)",
+    "ikai (ones)",
+    "gaddi (bundle)",
+    "place value"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "38 me kitni dahaiyan hain?",
+       "options": [
+        "3",
+        "8",
+        "11"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "60 + 7 = ?",
+       "options": [
+        "67",
+        "76",
+        "607"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "92 me ikai kaun si hai?",
+       "options": [
+        "9",
+        "2",
+        "92"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "56 ko dahai-ikai me todo.",
+       "a": "5 dahai + 6 ikai."
+      },
+      {
+       "q": "3 dahai aur 9 ikai ka number likho.",
+       "a": "39."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "75 me dahai aur ikai likho, phir jod kar dikhao.",
+       "a": "7 dahai + 5 ikai = 70 + 5 = 75."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni umar ko dahai-ikai me likho.",
+       "a": "Jaise 7 saal = 0 dahai + 7 ikai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Dahai pehle, ikai baad me - jaise 34 = 3 (dahai) 4 (ikai)."
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Tenths and Hundredths",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Tenths and Hundredths",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek rupaye me 100 paise - dashamlav (decimal) ka jaadu!"
+  },
+  {
+   "type": "p",
+   "text": "1 rupaya = 100 paise, isliye 50 paise = 0.50 rupaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "Ek rupaye me 100 paise - dashamlav (decimal) ka jaadu! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"dashamlav (decimal)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek rupaye me 100 paise - dashamlav (decimal) ka jaadu!",
+    "1 rupaya = 100 paise, isliye 50 paise = 0.50 rupaye.",
+    "\"dashamlav (decimal)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1 metre = 100 cm, isliye 25 cm = 0.25 m."
+  },
+  {
+   "type": "p",
+   "text": "Dashamlav me bindu ke baad pehla ank dashansh (tenths) aur doosra shatansh (hundredths) batata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "1 metre = 100 cm, isliye 25 cm = 0.25 m. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "1 metre = 100 cm, isliye 25 cm = 0.25 m.",
+    "1 metre = 100 cm, isliye 25 cm = 0.25 m."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rupaye",
+    "Paise",
+    "Dashamlav"
+   ],
+   "rows": [
+    [
+     "1",
+     "0",
+     "1.00"
+    ],
+    [
+     "0",
+     "50",
+     "0.50"
+    ],
+    [
+     "0",
+     "25",
+     "0.25"
+    ],
+    [
+     "2",
+     "75",
+     "2.75"
+    ]
+   ],
+   "widths": [
+    130,
+    130,
+    223
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "0.1 + 0.1 + 0.1 = 0.3",
+    "0.25 ka matlab 2 dashansh aur 5 shatansh.",
+    "Dashamlav jodte samay bindu ke neeche bindu likho."
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "\"0\" kya hota hai?",
+    "\"metre\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "25",
+    "\"metre\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "0.5 ka matlab kitne paise?",
+    "2.75 rupaye me kitne paise hain?",
+    "50 cm ko metre me kaise likhenge?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Price list",
+   "text": "Ghar ke 5 samaan ke daam likho (jaise doodh 27.50, bread 40.00) aur unko jodo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dashamlav (decimal)",
+    "paisa",
+    "metre",
+    "bindu (point)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "0.25 = kitne paise?",
+       "options": [
+        "25",
+        "250",
+        "2.5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1.50 + 2.50 = ?",
+       "options": [
+        "4.00",
+        "3.50",
+        "4.50"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "75 cm ko metre me likho.",
+       "options": [
+        "0.75 m",
+        "7.5 m",
+        "75 m"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "3.05 rupaye me kitne paise hain?",
+       "a": "305 paise."
+      },
+      {
+       "q": "0.9 + 0.4 kitna?",
+       "a": "1.3."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek dukan ka bill banao - 4 cheezein, unke daam dashamlav me, aur kul jog.",
+       "a": "Apne shabdon me likho: 1 rupaya = 100 paise, isliye 50 paise = 0.50 rupaye. 1 metre = 100 cm, isliye 25 cm = 0.25 m."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Dashamlav me bindu ke baad ki jagah ginti se aati hai - tenth, hundredth."
+  }
+ ]
+}

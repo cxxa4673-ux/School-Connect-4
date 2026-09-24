@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Nanha Fankar (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Nanha Fankar (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nanha Fankar (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Nanha fankar (chhota kalakar) apni kala dikhata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.1",
+   "items": [
+    "Nanha Fankar (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"fankar\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Nanha Fankar (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Nanha fankar (chhota kalakar) apni kala dikhata hai.",
+    "\"fankar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kala ke prakar: naach, sangeet, chitr, kathputli."
+  },
+  {
+   "type": "p",
+   "text": "Aatm-vishwas (self-confidence) ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.2",
+   "items": [
+    "Kala ke prakar: naach, sangeet, chitr, kathputli. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Kala ke prakar: naach, sangeet, chitr, kathputli.",
+    "Aatm-vishwas (self-confidence) ka mahatva."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chhoti umar me bada kaam - mehnat se."
+  },
+  {
+   "type": "p",
+   "text": "Prashansa (praise) se hosla badhta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.3",
+   "items": [
+    "Chhoti umar me bada kaam - mehnat se. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sangeet\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chhoti umar me bada kaam - mehnat se.",
+    "Prashansa (praise) se hosla badhta hai.",
+    "\"sangeet\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kala se khushi aur pehchaan milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavita ka bhav: hausla aur kala ka samman."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Fankar",
+     "kalakar"
+    ],
+    [
+     "Aatm-vishwas",
+     "khud par bharosa"
+    ],
+    [
+     "Kala",
+     "art"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nanha fankar kya karta hai?",
+    "Aatm-vishwas kyun zaroori?",
+    "Kala ke 3 prakar likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Talent show",
+   "text": "Apni ek kala ka demonstration do aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "fankar",
+    "kala",
+    "sangeet",
+    "natak",
+    "hosla"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Fankar kya hai?",
+       "options": [
+        "kalakar",
+        "kisan",
+        "vyapari"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kala ke prakar?",
+       "options": [
+        "naach, sangeet, chitr",
+        "khel",
+        "padhai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prashansa se kya badhta hai?",
+       "options": [
+        "hosla",
+        "darr",
+        "neend"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Aatm-vishwas ka matlab likho.",
+       "a": "Khud par bharosa."
+      },
+      {
+       "q": "Ek kala ka naam likho.",
+       "a": "Kala ka arth: art."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek chhote kalakar ki kahani likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Kala ka mahatva 5 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni koi ek kala dikhao (gaana, naach, chitr) - likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kala par likhte samay udaharan do."
+  }
+ ]
+}

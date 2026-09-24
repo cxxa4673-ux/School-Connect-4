@@ -1,0 +1,438 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 6,
+  "chapterTitle": "Haloalkanes and Haloarenes",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Haloalkanes and Haloarenes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Haloalkanes and Haloarenes - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Haloalkane (alkyl halide) - R-X; haloarene - Ar-X."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Haloalkanes and Haloarenes - board pattern: concept + equation + numerical. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"haloalkanes and haloarenes\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Haloalkanes and Haloarenes - board pattern: concept + equation + numerical.",
+    "Haloalkane (alkyl halide) - R-X; haloarene - Ar-X.",
+    "\"haloalkanes and haloarenes\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nomenclature: chloroethane, 2-bromopropane, chlorobenzene."
+  },
+  {
+   "type": "p",
+   "text": "Banane ke tarike: alcohol se (HX, PCl3, SOCl2) aur alkane se (free radical)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "Nomenclature: chloroethane, 2-bromopropane, chlorobenzene. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Nomenclature: chloroethane, 2-bromopropane, chlorobenzene.",
+    "Banane ke tarike: alcohol se (HX, PCl3, SOCl2) aur alkane se (free radical)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "SN1 aur SN2 kriya-vidhi (reaction mechanism) - kram aur stereo chemistry."
+  },
+  {
+   "type": "p",
+   "text": "Haloarene kam kriya-sheel kyun - resonance aur C-X bond ka dridhta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "SN1 aur SN2 kriya-vidhi (reaction mechanism) - kram aur stereo chemistry. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"haloalkanes and haloarenes\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "SN1 aur SN2 kriya-vidhi (reaction mechanism) - kram aur stereo chemistry.",
+    "Haloarene kam kriya-sheel kyun - resonance aur C-X bond ka dridhta.",
+    "\"haloalkanes and haloarenes\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kriyaayein: nucleophilic substitution, elimination, Grignard reagent ka banna."
+  },
+  {
+   "type": "p",
+   "text": "Chhoti dahan (elimination) se alkene ka banna - Zaitsev niyam."
+  },
+  {
+   "type": "p",
+   "text": "Polyhalogen compounds: CHCl3 (chloroform), CHI3 (iodoform), CCl4, DDT, freons."
+  },
+  {
+   "type": "p",
+   "text": "DDT aur freons ka paryavaran par prabhav - ozone hole aur biomagnification."
+  },
+  {
+   "type": "p",
+   "text": "Polyhalogen ka upyog: anaesthesia (chloroform), pesticide (DDT), refrigerant (freon)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kriya",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "SN1",
+     "ek anak (unimolecular)"
+    ],
+    [
+     "SN2",
+     "do anak (bimolecular)"
+    ],
+    [
+     "Elimination",
+     "alkene banna"
+    ],
+    [
+     "Grignard",
+     "Mg ke saath reagent"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "SN1 aur SN2 me farak?",
+    "Haloarene kam kriya-sheel kyun?",
+    "Freon ka nuksaan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Antiseptic check",
+   "text": "Dettol/chloroform jaisi 3 cheezein ghar me dhoondho jo halo compound ho sakti hain. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "haloalkanes and haloarenes"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: SN1/SN2 aur haloarene ki katai (reactivity) - dono board me."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: haloalkanes and haloarenes.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "SN2 me kram?",
+       "options": [
+        "prathmik > tritiya",
+        "tritiya > prathmik",
+        "sama"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Chloroform ka formula?",
+       "options": [
+        "CHCl3",
+        "CH2Cl2",
+        "CCl4"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "DDT kya hai?",
+       "options": [
+        "pesticide",
+        "dawa",
+        "fuel"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Freon ozone ko?",
+       "options": [
+        "nuksaan",
+        "labh",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Grignard reagent me?",
+       "options": [
+        "Mg",
+        "Fe",
+        "Cu"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Haloalkanes and Haloarenes - board pattern: concept + equation + numerical\nKathan II: Haloalkane (alkyl halide) - R-X; haloarene - Ar-X",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Iodoform test kya batata hai?",
+       "a": "CH3CO- ya CH3CH(OH)- group.",
+       "marks": 2
+      },
+      {
+       "q": "R-X me X ka matlab likho.",
+       "a": "Halogen (Cl, Br, I).",
+       "marks": 2
+      },
+      {
+       "q": "Zaitsev niyam likho.",
+       "a": "Zyada substituted alkene banta hai.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"SN1\" aur \"SN2\" me do farak likho.",
+       "a": "SN1 - ek anak (unimolecular); SN2 - do anak (bimolecular)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Haloalkanes and Haloarenes - board pattern: concept + equation +...",
+       "a": "Haloalkanes and Haloarenes - board pattern: concept + equation + numerical",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Haloalkane (alkyl halide) - R-X; haloarene - Ar-X",
+       "a": "Haloalkane (alkyl halide) - R-X; haloarene - Ar-X",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Nomenclature: chloroethane, 2-bromopropane, chlorobenzene",
+       "a": "Nomenclature: chloroethane, 2-bromopropane, chlorobenzene",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Haloalkanes and Haloarenes - board pattern: concept + equation + numerical Haloalkane (alkyl halide) - R-X; haloarene - Ar-X. Nomenclature: chloroethane, 2-bromopropane, chlorobenzene",
+       "sub": [
+        {
+         "q": "Passage ke anusaar haloalkanes and haloarenes ke baare me likha hai - do line me batao.",
+         "a": "Haloalkanes and Haloarenes - board pattern: concept + equation + numerical",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Haloalkane (alkyl halide) - R-X; haloarene - Ar-X",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Nomenclature: chloroethane, 2-bromopropane, chlorobenzene",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "SN1 aur SN2 ki karyavidhi samjhao (6 line).",
+       "a": "Carbocation ban-na vs ek saath attack.",
+       "marks": 5
+      },
+      {
+       "q": "Haloarene kam kriya-sheel kyun - 5 line likho.",
+       "a": "Resonance, C-X bond ka partial double character.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "SN2 me kram?",
+    "options": [
+     "prathmik > tritiya",
+     "tritiya > prathmik",
+     "sama"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Chloroform ka formula?",
+    "options": [
+     "CHCl3",
+     "CH2Cl2",
+     "CCl4"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "DDT kya hai?",
+    "options": [
+     "pesticide",
+     "dawa",
+     "fuel"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Freon ozone ko?",
+    "options": [
+     "nuksaan",
+     "labh",
+     "kuch nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Grignard reagent me?",
+    "options": [
+     "Mg",
+     "Fe",
+     "Cu"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Iodoform test kya batata hai?",
+    "a": "CH3CO- ya CH3CH(OH)- group."
+   },
+   {
+    "q": "R-X me X ka matlab likho.",
+    "a": "Halogen (Cl, Br, I)."
+   },
+   {
+    "q": "Zaitsev niyam likho.",
+    "a": "Zyada substituted alkene banta hai."
+   }
+  ],
+  "long": [
+   {
+    "q": "SN1 aur SN2 ki karyavidhi samjhao (6 line).",
+    "a": "Carbocation ban-na vs ek saath attack."
+   },
+   {
+    "q": "Haloarene kam kriya-sheel kyun - 5 line likho.",
+    "a": "Resonance, C-X bond ka partial double character."
+   },
+   {
+    "q": "DDT ka paryavaran par prabhav likho.",
+    "a": "Biomagnification, kilk (species) par asar."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Fridge/freon ka paryavaran par asar - 4 line.",
+    "a": "Ozone layer ka nuksaan."
+   }
+  ]
+ }
+}

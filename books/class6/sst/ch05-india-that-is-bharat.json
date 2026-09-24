@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "chapterNo": 5,
+  "chapterTitle": "India, That Is Bharat",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "India, That Is Bharat",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hamara desh - naam Bharat, aur ek anokhi vividhta!"
+  },
+  {
+   "type": "p",
+   "text": "Hamare desh ke do naam hain: Bharat aur India. Bharat naam \"Bharat Vansh\" aur Raja Bharat se juda hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Hamara desh - naam Bharat, aur ek anokhi vividhta! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"rashtra (nation)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Hamara desh - naam Bharat, aur ek anokhi vividhta!",
+    "Hamare desh ke do naam hain: Bharat aur India.",
+    "\"rashtra (nation)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ek vishal desh hai - pahad, nadiyan, maidan, registan, jungle aur samudra-tat."
+  },
+  {
+   "type": "p",
+   "text": "Yahan kaee bhashayein, tyohaar, khaan-peen aur kapde hain - isi vividhta me ekta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Bharat ek vishal desh hai - pahad, nadiyan, maidan, registan, jungle aur samudra-tat. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bharat ek vishal desh hai - pahad, nadiyan, maidan, registan, jungle aur samudra-tat.",
+    "Yahan kaee bhashayein, tyohaar, khaan-peen aur kapde hain - isi vividhta me ekta hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hamara jhanda tiranga hai - kesariya himmat, safed shanti, hara samriddhi aur neela chakra nyay ka prateek."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashtriya",
+    "Nishaan"
+   ],
+   "rows": [
+    [
+     "Pakshi",
+     "mor"
+    ],
+    [
+     "Pashu",
+     "baagh"
+    ],
+    [
+     "Phool",
+     "kamal"
+    ],
+    [
+     "Phal",
+     "aam"
+    ],
+    [
+     "Vriksh",
+     "bargad"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Hamara jhanda tiranga hai - kesariya himmat, safed shanti, hara samriddhi aur neela... - ise apne shabdon me samjhao.",
+    "\"Phool\" kya hota hai?",
+    "\"ekta (unity)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Hamara jhanda tiranga hai - kesariya himmat, safed shanti, hara samriddhi aur neela chakra nyay ka prateek.",
+    "kamal",
+    "\"ekta (unity)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hamare desh ke do naam kya hain?",
+    "Tiranga ke rang kya batate hain?",
+    "Bharat ki vividhta ke 3 udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My India",
+   "text": "Bharat ke naksha par 5 rajya, 3 nadiyan aur 3 pahad likho. Apne rajya ka naam mark karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rashtra (nation)",
+    "vividhta (diversity)",
+    "ekta (unity)",
+    "tiranga (tricolour)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bharat ka rashtriya pakshi?",
+       "options": [
+        "mor",
+        "kabutar",
+        "tota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tiranga me kitne rang hain?",
+       "options": [
+        "3",
+        "2",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neela chakra kya darshata hai?",
+       "options": [
+        "nyay",
+        "khel",
+        "paani"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Bharat ke do naam likho.",
+       "a": "Bharat aur India."
+      },
+      {
+       "q": "Bharat ki vividhta ke 2 udaharan do.",
+       "a": "Bhasha aur tyohaar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Mera Bharat\" par 5 line likho - kya pasand hai aur kyun.",
+       "a": "Apne shabdon me likho: Hamare desh ke do naam hain: Bharat aur India. Bharat naam \"Bharat Vansh\" aur Raja Bharat se juda hai. Bharat ek vishal desh hai - pahad, nadiyan, maidan, registan, jungle aur samudra-tat."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vividhta me ekta - yahi Bharat ki pehchaan hai."
+  }
+ ]
+}

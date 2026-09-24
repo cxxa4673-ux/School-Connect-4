@@ -1,0 +1,419 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "The Browning Version",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "The Browning Version",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Play"
+  },
+  {
+   "type": "p",
+   "text": "Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr. Crocker-Harris ki kahani."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Hornbill - Play Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr. - ise apne shabdon me samjhao.",
+    "\"the browning version\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Hornbill - Play Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr.",
+    "\"the browning version\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain."
+  },
+  {
+   "type": "p",
+   "text": "Unka health kharab hai aur wo school chhod rahe hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain.",
+    "Unka health kharab hai aur wo school chhod rahe hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vidyarthi Taplow unke baare me bura bolta hai - unki copy kharab likhne ki baat."
+  },
+  {
+   "type": "p",
+   "text": "Mrs. Crocker-Harris ka vyavhaar pati (husband) se thanda hai - woodni (Millie) unhe neecha dikhati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Vidyarthi Taplow unke baare me bura bolta hai - unki copy kharab likhne ki baat. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"the browning version\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vidyarthi Taplow unke baare me bura bolta hai - unki copy kharab likhne ki baat.",
+    "Crocker-Harris ka vyavhaar pati (husband) se thanda hai - woodni (Millie) unhe neecha dikhati hai.",
+    "\"the browning version\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Taplow unhe \"Agamemnon\" ki translation ka gift deta hai - Crocker-Harris bhaavuk (emotional) ho jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Natak dikhata hai - insaan ki andar ki khoobi aur samman ki bhookh."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"character and sympathy\" par sawaal aata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Crocker-Harris",
+     "sakht par imaandar"
+    ],
+    [
+     "Taplow",
+     "darta par samvedanshil"
+    ],
+    [
+     "Mrs. Crocker-Harris",
+     "thanda vyavhaar"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Crocker-Harris kaisa adhyaapak tha?",
+    "Taplow ne kya gift diya?",
+    "Natak ka mool bhav kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Teacher tribute",
+   "text": "Apne kisi pasandida adhyaapak ke liye 6 line ka thank-you note likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the browning version"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Crocker-Harris ka charitran aur Taplow ka bhaav - 5 mark me."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: the browning version.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Natak ke lekhak?",
+       "options": [
+        "Terence Rattigan",
+        "Chekhov",
+        "Shakespeare"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Crocker-Harris ka vyavhaar?",
+       "options": [
+        "sakht par imaandar",
+        "mazedaar",
+        "lachaar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Taplow ne kya diya?",
+       "options": [
+        "Agamemnon ki translation",
+        "phool",
+        "kitab"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kis bhasha ka natak?",
+       "options": [
+        "Greek (Agamemnon)",
+        "Hindi",
+        "French"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Natak ka bhav?",
+       "options": [
+        "samman aur daya",
+        "humor",
+        "yuddh"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr\nKathan II: Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Crocker-Harris kis school me?",
+       "a": "Ek English public school me.",
+       "marks": 2
+      },
+      {
+       "q": "Taplow kis class me?",
+       "a": "Lower fifth me.",
+       "marks": 2
+      },
+      {
+       "q": "Mrs. Harris ka naam?",
+       "a": "Millie.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Crocker-Harris\" aur \"Taplow\" me do farak likho.",
+       "a": "Crocker-Harris - sakht par imaandar; Taplow - darta par samvedanshil",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr",
+       "a": "Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain -...",
+       "a": "Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Unka health kharab hai aur wo school chhod rahe hain",
+       "a": "Unka health kharab hai aur wo school chhod rahe hain",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Crocker-Harris ka charitran 100 shabdon me likho.",
+       "a": "Sakht, imaandar, akela, samman ki chah.",
+       "marks": 5
+      },
+      {
+       "q": "Taplow ke gift ka mahatva samjhao.",
+       "a": "Chhota tohfa bada bhaav.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Hornbill - Play Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr. Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain. Unka health kharab hai aur wo school chhod rahe hain",
+       "sub": [
+        {
+         "q": "Passage ke anusaar the browning version ke baare me likha hai - do line me batao.",
+         "a": "Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Unka health kharab hai aur wo school chhod rahe hain",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Natak ke lekhak?",
+    "options": [
+     "Terence Rattigan",
+     "Chekhov",
+     "Shakespeare"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Crocker-Harris ka vyavhaar?",
+    "options": [
+     "sakht par imaandar",
+     "mazedaar",
+     "lachaar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Taplow ne kya diya?",
+    "options": [
+     "Agamemnon ki translation",
+     "phool",
+     "kitab"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kis bhasha ka natak?",
+    "options": [
+     "Greek (Agamemnon)",
+     "Hindi",
+     "French"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Natak ka bhav?",
+    "options": [
+     "samman aur daya",
+     "humor",
+     "yuddh"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Crocker-Harris kis school me?",
+    "a": "Ek English public school me."
+   },
+   {
+    "q": "Taplow kis class me?",
+    "a": "Lower fifth me."
+   },
+   {
+    "q": "Mrs. Harris ka naam?",
+    "a": "Millie."
+   }
+  ],
+  "long": [
+   {
+    "q": "Crocker-Harris ka charitran 100 shabdon me likho.",
+    "a": "Sakht, imaandar, akela, samman ki chah."
+   },
+   {
+    "q": "Taplow ke gift ka mahatva samjhao.",
+    "a": "Chhota tohfa bada bhaav."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek achhe adhyaapak ke 5 gun likho.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   }
+  ]
+ }
+}

@@ -1,0 +1,434 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 3,
+  "chapterTitle": "Chemical Kinetics",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Chemical Kinetics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chemical Kinetics - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Chemical Kinetics - board pattern: concept + equation + numerical. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"chemical kinetics\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chemical Kinetics - board pattern: concept + equation + numerical.",
+    "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan.",
+    "\"chemical kinetics\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rate = k [A]^x [B]^y; k = rate constant; x + y = order."
+  },
+  {
+   "type": "p",
+   "text": "Order aur molecularity me farak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Rate = k [A]^x [B]^y; k = rate constant; x + y = order. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Rate = k [A]^x [B]^y; k = rate constant; x + y = order.",
+    "Order aur molecularity me farak."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rate ko prabhavit karte hain: sadrata, taap, surface area, aur catalyst."
+  },
+  {
+   "type": "p",
+   "text": "Shunya order reaction: rate = k (sadhra se swatantra)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Rate ko prabhavit karte hain: sadrata, taap, surface area, aur catalyst. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"chemical kinetics\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Rate ko prabhavit karte hain: sadrata, taap, surface area, aur catalyst.",
+    "Shunya order reaction: rate = k (sadhra se swatantra).",
+    "\"chemical kinetics\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pratham order: k = (2.303/t) log (a / (a - x)); half-life t1/2 = 0.693/k."
+  },
+  {
+   "type": "p",
+   "text": "Arrhenius samikaran: k = A e^(-Ea/RT); log (k2/k1) = Ea/2.303R (1/T1 - 1/T2)."
+  },
+  {
+   "type": "p",
+   "text": "Ashkit (activation) urja - Ea kam karne me catalyst ki bhumika."
+  },
+  {
+   "type": "p",
+   "text": "Sanpatti siddhant (collision theory) - sabhi takraav se reaction nahi hota."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Order",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Zero",
+     "k = x/t"
+    ],
+    [
+     "First",
+     "k = (2.303/t) log(a/(a-x))"
+    ],
+    [
+     "Half life (first)",
+     "0.693/k"
+    ],
+    [
+     "Arrhenius",
+     "k = A e^(-Ea/RT)"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rate constant kya hai?",
+    "Pratham order ka half-life?",
+    "Arrhenius samikaran likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rate race",
+   "text": "Garam aur thande paani me cheeni ka ghol banau - kaunsi jaldi gholi? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chemical kinetics"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: first order ke numerical aur Arrhenius - har saal aate hain."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: chemical kinetics.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Pratham order ka t1/2?",
+       "options": [
+        "0.693/k",
+        "k/0.693",
+        "2k"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Rate ka unit zero order me?",
+       "options": [
+        "mol L-1 s-1",
+        "s-1",
+        "mol"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ea ka matlab?",
+       "options": [
+        "activation urja",
+        "energy absorbed",
+        "electrode"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Arrhenius me k?",
+       "options": [
+        "A e^(-Ea/RT)",
+        "A + Ea",
+        "RT/Ea"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Taap badhne par rate?",
+       "options": [
+        "badhta",
+        "ghatta",
+        "same"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Chemical Kinetics - board pattern: concept + equation + numerical\nKathan II: Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Order aur molecularity me farak.",
+       "a": "Order prabandh (experimental), molecularity ganit.",
+       "marks": 2
+      },
+      {
+       "q": "Catalyst rate kaise badhata hai?",
+       "a": "Ea kam karta hai.",
+       "marks": 2
+      },
+      {
+       "q": "Rate ka matlab likho.",
+       "a": "Ekank samay me sadrata ka parivartan.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Zero\" aur \"First\" me do farak likho.",
+       "a": "Zero - k = x/t; First - k = (2.303/t) log(a/(a-x))",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Arrhenius samikaran: k = A e^(-Ea/RT); log (k2/k1) = Ea/2.303R (1/T1...",
+       "a": "Arrhenius samikaran: k = A e^(-Ea/RT); log (k2/k1) = Ea/2.303R (1/T1 - 1/T2)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Chemical Kinetics - board pattern: concept + equation + numerical",
+       "a": "Chemical Kinetics - board pattern: concept + equation + numerical",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan",
+       "a": "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Chemical Kinetics - board pattern: concept + equation + numerical Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan. Rate = k [A]^x [B]^y; k = rate constant; x + y = order",
+       "sub": [
+        {
+         "q": "Passage ke anusaar chemical kinetics ke baare me likha hai - do line me batao.",
+         "a": "Chemical Kinetics - board pattern: concept + equation + numerical",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Rate = k [A]^x [B]^y; k = rate constant; x + y = order",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Pratham order, k = 0.02 /s - half life nikaalo.",
+       "a": "t1/2 = 0.693/0.02 = 34.65 s.",
+       "marks": 5
+      },
+      {
+       "q": "Arrhenius se Ea nikaalo jab taap 300 se 310 K, rate double.",
+       "a": "Ea = lagbhag 53 kJ/mol.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Pratham order ka t1/2?",
+    "options": [
+     "0.693/k",
+     "k/0.693",
+     "2k"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Rate ka unit zero order me?",
+    "options": [
+     "mol L-1 s-1",
+     "s-1",
+     "mol"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ea ka matlab?",
+    "options": [
+     "activation urja",
+     "energy absorbed",
+     "electrode"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Arrhenius me k?",
+    "options": [
+     "A e^(-Ea/RT)",
+     "A + Ea",
+     "RT/Ea"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Taap badhne par rate?",
+    "options": [
+     "badhta",
+     "ghatta",
+     "same"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Order aur molecularity me farak.",
+    "a": "Order prabandh (experimental), molecularity ganit."
+   },
+   {
+    "q": "Catalyst rate kaise badhata hai?",
+    "a": "Ea kam karta hai."
+   },
+   {
+    "q": "Rate ka matlab likho.",
+    "a": "Ekank samay me sadrata ka parivartan."
+   }
+  ],
+  "long": [
+   {
+    "q": "Pratham order, k = 0.02 /s - half life nikaalo.",
+    "a": "t1/2 = 0.693/0.02 = 34.65 s."
+   },
+   {
+    "q": "Arrhenius se Ea nikaalo jab taap 300 se 310 K, rate double.",
+    "a": "Ea = lagbhag 53 kJ/mol."
+   },
+   {
+    "q": "Taap 10 K badhne par rate lagbhag double kyun? 5 line.",
+    "a": "Takraav badhte hain, Ea paar karne wale anu badhte hain."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Fridge me khaana kyun rakhate hain - 4 line.",
+    "a": "Rate dheemi hoti hai."
+   }
+  ]
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Aao Bachcho Tumhe Dikhayen Jhaanki Hindustan Ki",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Aao Bachcho Tumhe Dikhayen Jhaanki Hindustan Ki",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aao Bachcho Tumhe Dikhayen Jhaanki Hindustan Ki - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kavita Bharat ke vividh roop dikhati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Aao Bachcho Tumhe Dikhayen Jhaanki Hindustan Ki - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"hindustan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aao Bachcho Tumhe Dikhayen Jhaanki Hindustan Ki - kavita | bhav-arth, shabd aur abhyas.",
+    "Kavita Bharat ke vividh roop dikhati hai.",
+    "\"hindustan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Himalaya, Ganga, Taj Mahal, mandir-masjid - vividhata."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki ekta aur sanskriti ka gaurav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Himalaya, Ganga, Taj Mahal, mandir-masjid - vividhata. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Himalaya, Ganga, Taj Mahal, mandir-masjid - vividhata.",
+    "Bharat ki ekta aur sanskriti ka gaurav."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ko desh ke bare me jaanna chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Yuvaon ka kartavya - desh ki seva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Bachchon ko desh ke bare me jaanna chahiye. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sanskriti\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bachchon ko desh ke bare me jaanna chahiye.",
+    "Yuvaon ka kartavya - desh ki seva.",
+    "\"sanskriti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: rashtra prem, sanskriti aur ekta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthaan",
+    "Rajya"
+   ],
+   "rows": [
+    [
+     "Taj Mahal",
+     "Uttar Pradesh"
+    ],
+    [
+     "Himalaya",
+     "uttar"
+    ],
+    [
+     "Ganga",
+     "anek rajya"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me kaun-kaun se sthaan hain?",
+    "Bharat ki ekta kaise dikhti hai?",
+    "Tumhara kartavya kya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "India chart",
+   "text": "Bharat ke 5 darshniya sthal ke naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "hindustan",
+    "ekta",
+    "sanskriti",
+    "gaurav"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita ka vishay?",
+       "options": [
+        "Bharat ka gaurav",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taj Mahal kahan hai?",
+       "options": [
+        "Agra",
+        "Delhi",
+        "Jaipur"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek rashtra-prateek likho.",
+       "a": "Tiranga / rashtragaan."
+      },
+      {
+       "q": "Ek dharmik sthal likho.",
+       "a": "Apne shabdon me likho: Kavita Bharat ke vividh roop dikhati hai. Himalaya, Ganga, Taj Mahal, mandir-masjid - vividhata."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Bharat ka gaurav 6 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Ek deshbhakti kavita ki 4 line likho.",
+       "a": "Apne shabdon me likho: Kavita Bharat ke vividh roop dikhati hai. Himalaya, Ganga, Taj Mahal, mandir-masjid - vividhata."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kshetra ka ek darshniya sthal likho.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka pura naam likhne me savdhani rakho."
+  }
+ ]
+}

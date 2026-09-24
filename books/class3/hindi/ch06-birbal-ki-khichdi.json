@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 6,
+  "chapterTitle": "Birbal ki Khichdi (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Birbal ki Khichdi (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Birbal ki Khichdi (Kahani) - kahani | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Birbal ne khichdi (rice-lentil dish) bina aag ke kaise banayi?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Birbal ki Khichdi (Kahani) - kahani | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"birbal\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Birbal ki Khichdi (Kahani) - kahani | padho, samjho aur abhyas karo.",
+    "Birbal ne khichdi (rice-lentil dish) bina aag ke kaise banayi?",
+    "\"birbal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Buddhi (cleverness) se mushkil kaam mumkin."
+  },
+  {
+   "type": "p",
+   "text": "Sabra (patience) ka mazedaar sabak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "Buddhi (cleverness) se mushkil kaam mumkin. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Buddhi (cleverness) se mushkil kaam mumkin.",
+    "Sabra (patience) ka mazedaar sabak."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Raja ki shart aur Birbal ki upaay (trick)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: buddhi, sabra aur hasya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "Raja ki shart aur Birbal ki upaay (trick). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"buddhi\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Raja ki shart aur Birbal ki upaay (trick).",
+    "Vishay: buddhi, sabra aur hasya.",
+    "\"buddhi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Khichdi",
+     "rice-lentil dish"
+    ],
+    [
+     "Sabra",
+     "patience"
+    ],
+    [
+     "Upaay",
+     "trick"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Birbal ne kya kiya?",
+    "Raja ne kya shart rakhi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Clever riddle",
+   "text": "Ek paheli likho aur uska uttar bhi."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "birbal",
+    "khichdi",
+    "buddhi",
+    "raja"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Birbal kis ke darbar me the?",
+       "options": [
+        "Akbar",
+        "Babur",
+        "Sher Shah"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Birbal ki khaas baat?",
+       "options": [
+        "buddhi",
+        "dhan",
+        "shakti"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Khichdi kis se banti hai?",
+       "a": "Chawal aur dal."
+      },
+      {
+       "q": "Sabra ka matlab likho.",
+       "a": "Intezar karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Birbal ne khichdi (rice-lentil dish) bina aag ke kaise banayi? Buddhi (cleverness) se mushkil kaam mumkin."
+      },
+      {
+       "q": "Birbal ki buddhi ka ek udaharan likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek paheli banao aur dost se poochho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ka ant apne shabdon me likho."
+  }
+ ]
+}

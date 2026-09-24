@@ -1,0 +1,427 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 1,
+  "chapterTitle": "Accountancy (Lekhashastra)",
+  "level": "senior"
+ },
+ "chapterNo": 90,
+ "chapterTitle": "Sample Question Paper (board pattern)",
+ "slug": "ch90-sample-paper",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book par aadharit ek sample paper - board jaisa hi pattern, time 3 ghante, marks 80. Pehle bina dekhe likho, phir answer key se jaanch karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Paper ka pattern wahi hai jo board me aata hai - sections A se E tak.",
+    "Har prashn ke aage marks likhe hain; time bhi waise hi baanto (1 mark = 1.5 minute).",
+    "Answer key chapter-wise hai - pehle khud likho, phir mila lo.",
+    "Diagram, equation aur unit likhna kabhi mat chhodo."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Sample Question Paper (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Double entry me har vyavhar ke?",
+       "options": [
+        "do paksh",
+        "teen paksh",
+        "ek paksh"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Capital kya hai?",
+       "options": [
+        "vyapari ka nivesh",
+        "karz",
+        "kharach"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ledger kya hai?",
+       "options": [
+        "accounts ka sangrah",
+        "saal ka record",
+        "bill"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Trial balance milta hai jab?",
+       "options": [
+        "debit = credit",
+        "debit > credit",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "GAAP ka matlab?",
+       "options": [
+        "Generally Accepted Accounting Principles",
+        "Global Accounting",
+        "Govt Account"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Sole proprietor ka dayitva?",
+       "options": [
+        "aseem",
+        "seemit",
+        "koi nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Company me member ka dayitva?",
+       "options": [
+        "seemit",
+        "aseem",
+        "koi nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Cooperative me vote?",
+       "options": [
+        "ek vyakti ek vote",
+        "paisa ke hisaab",
+        "koi nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Business environment me?",
+       "options": [
+        "aarthik aur samajik",
+        "sirf aarthik",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Partnership me kitne sajhedar?",
+       "options": [
+        "2+",
+        "1",
+        "10"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Demand ka niyam?",
+       "options": [
+        "keemat badhe to mangi ghate",
+        "mangi badhe",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Equilibrium kab?",
+       "options": [
+        "demand = supply",
+        "demand > supply",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Macro kis ke bare me?",
+       "options": [
+        "desh ki kul aay",
+        "ek vyakti",
+        "ek firm"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Sadhano ka seemit hona?",
+       "options": [
+        "central problem",
+        "koi problem nahi",
+        "sirf ameeri"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Utility ka matlab?",
+       "options": [
+        "santosh",
+        "keemat",
+        "kharach"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Bharat ke kitne pathar?",
+       "options": [
+        "kai",
+        "1",
+        "koi nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Monsoon ka matlab?",
+       "options": [
+        "mausami hawa",
+        "barish",
+        "toofan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Map ke prakar?",
+       "options": [
+        "samatal aur upgranh",
+        "ek hi",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Nadiyon ka prakar?",
+       "options": [
+        "Himalayan aur Peninsular",
+        "ek hi",
+        "koi nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Vanaspati kis par nirbhar?",
+       "options": [
+        "jaLvayu aur mitti",
+        "paisa",
+        "nagar"
+       ],
+       "answer": 0,
+       "marks": 1
+      }
+     ],
+     "marks_each": 1,
+     "total": 20,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Asset aur liability me farak.",
+       "a": "Jo milkiyat hai vs jo dena hai.",
+       "marks": 2
+      },
+      {
+       "q": "Accounting ka ek aadhar likho.",
+       "a": "Accrual - jab hua tab likho.",
+       "marks": 2
+      },
+      {
+       "q": "Journal ka format likho.",
+       "a": "Date, particulars, LF, debit, credit.",
+       "marks": 2
+      },
+      {
+       "q": "Apne ek hafte ke kharch ka cash book banao (5 line).",
+       "a": "Apne shabdon me likho: Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan. Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai.",
+       "marks": 2
+      },
+      {
+       "q": "Vyapar aur vyavsay me farak.",
+       "a": "Vyapar - kharid-bikri; vyavsay - bada daayra.",
+       "marks": 2
+      },
+      {
+       "q": "Fayda aur laabh me farak likho.",
+       "a": "Faayda samajik; laabh paisa.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "Ek chhote vyapar ka idea likho (5 line) - kaunsa roop chunoge?",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 3
+      },
+      {
+       "q": "Arthashastra ki 3 kendriya samashyayein likho.",
+       "a": "Kya, kaise, kiske liye utpadan.",
+       "marks": 3
+      },
+      {
+       "q": "Opportunity cost kya hai?",
+       "a": "Ek chunav chhodne ki keemat.",
+       "marks": 3
+      },
+      {
+       "q": "Statistics ka ek upyog.",
+       "a": "Aankde samajhna.",
+       "marks": 3
+      },
+      {
+       "q": "Mandi me 3 sabzi ki keemat likho - kis din badli? 5 line.",
+       "a": "Apne aas-paas dekh kar likho.",
+       "marks": 3
+      },
+      {
+       "q": "Geography ka matlab likho.",
+       "a": "Dharti ka varnan - bhoomi ke aadhar par.",
+       "marks": 3
+      },
+      {
+       "q": "Ppathar kya hai?",
+       "a": "Pathar wala uncha ilaaka (plateau).",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 21,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Rupaye 50,000 se vyapar shuru - journal entry likho.",
+       "a": "Cash A/c Dr. 50,000; To Capital A/c 50,000.",
+       "marks": 5
+      },
+      {
+       "q": "Kharida furniture 10,000 - entry likho.",
+       "a": "Furniture A/c Dr. 10,000; To Cash 10,000.",
+       "marks": 5
+      },
+      {
+       "q": "Trial balance ke 3 labh likho.",
+       "a": "Arithmetic check, ledger accuracy, statement base.",
+       "marks": 5
+      }
+     ],
+     "marks_each": 5,
+     "total": 15,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Accountancy (Lekhashastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan. Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai",
+       "sub": [
+        {
+         "q": "Passage ke anusaar accountancy (lekhashastra) ke baare me likha hai - do line me batao.",
+         "a": "Accountancy (Lekhashastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Business Studies - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai Vyapar (business) - vastu aur seva ka utpadan aur vitaran. Vyapar ke uddeshya: laabh, grahak santushti, samajik seva",
+       "sub": [
+        {
+         "q": "Passage ke anusaar business studies ke baare me likha hai - do line me batao.",
+         "a": "Business Studies - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Vyapar (business) - vastu aur seva ka utpadan aur vitaran",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Vyapar ke uddeshya: laabh, grahak santushti, samajik seva",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Economics (Arthashastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai Arthashastra - sadhano (resources) ka seemit hona aur chunav. Micro economics - vyakti, parivar aur firm ke faisle",
+       "sub": [
+        {
+         "q": "Passage ke anusaar economics (arthashastra) ke baare me likha hai - do line me batao.",
+         "a": "Economics (Arthashastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Arthashastra - sadhano (resources) ka seemit hona aur chunav",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Micro economics - vyakti, parivar aur firm ke faisle",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 12,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 80
+  }
+ ]
+}

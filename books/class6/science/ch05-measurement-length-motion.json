@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Science",
+  "chapterNo": 5,
+  "chapterTitle": "Measurement of Length and Motion",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Measurement of Length and Motion",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Naapna aur chalna - meter se gati tak!"
+  },
+  {
+   "type": "p",
+   "text": "Lambai ki SI unit meter hai; chhoti lambai cm/mm me aur lambi km me naapte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Naapna aur chalna - meter se gati tak! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"lambai\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Naapna aur chalna - meter se gati tak!",
+    "Lambai ki SI unit meter hai; chhoti lambai cm/mm me aur lambi km me naapte hain.",
+    "\"lambai\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sahi tareeka: scale ko vastu ke saath chipkao, aankh seedhi rakho, aur broken scale se naapna galat hai."
+  },
+  {
+   "type": "p",
+   "text": "Gati (motion): ek jagah se doosri jagah jaana; sthir (rest) matlab jagah nahi badalna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Sahi tareeka: scale ko vastu ke saath chipkao, aankh seedhi rakho, aur broken scale se... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Sahi tareeka: scale ko vastu ke saath chipkao, aankh seedhi rakho, aur broken scale se naapna galat hai.",
+    "Gati (motion): ek jagah se doosri jagah jaana; sthir (rest) matlab jagah nahi badalna."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gati ke prakar: saral rekha (straight line), vartul (circular), dohlan (oscillatory/back-forth)."
+  },
+  {
+   "type": "p",
+   "text": "Distance aur displacement me farak: distance kul chal, displacement seedha antar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Gati ke prakar: saral rekha (straight line), vartul (circular), dohlan... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gati\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Gati ke prakar: saral rekha (straight line), vartul (circular), dohlan (oscillatory/back-forth).",
+    "Distance aur displacement me farak: distance kul chal, displacement seedha antar.",
+    "\"gati\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chaali ki SI unit m/s hai; gati ka graph samay-sthan ya samay-chaal hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Sahi naap se hi sahi ganit - isliye unit likhna zaroori hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Unit",
+    "Yantra"
+   ],
+   "rows": [
+    [
+     "Lambai",
+     "meter",
+     "scale/tape"
+    ],
+    [
+     "Samay",
+     "second",
+     "ghadi"
+    ],
+    [
+     "Chaal",
+     "m/s",
+     "(distance/samay)"
+    ]
+   ],
+   "widths": [
+    140,
+    140,
+    203
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lambai ki SI unit kya hai?",
+    "Gati ke 3 prakar likho.",
+    "Scale se naapne ka sahi tarika kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Measure your class",
+   "text": "Apni kitaab ki lambai (cm), kamre ki lambai (m) aur school ke maidan ki doori (paces se) naapo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lambai",
+    "meter",
+    "gati",
+    "chaali",
+    "disha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lambai ki SI unit?",
+       "options": [
+        "meter",
+        "second",
+        "kg"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chaali ka unit?",
+       "options": [
+        "m/s",
+        "m",
+        "s"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghadi ki sui ki gati?",
+       "options": [
+        "vartul",
+        "saral rekha",
+        "sthir"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "1 m = kitne cm?",
+       "a": "100 cm."
+      },
+      {
+       "q": "Stir aur gati me farak likho.",
+       "a": "Sthir me jagah nahi badalti, gati me badalti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ghar se school tak ka samay aur doori likho; chaal nikaalo (approx).",
+       "a": "Chaali = doori/samay - accept correct calculation."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Naapna sahi seekho - unit likhna mat bhoolo."
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "Computer System: Hardware, Software and Peopleware",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Computer System: Hardware, Software and Peopleware",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Computer System: Hardware, Software and Peopleware (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Computer system ke 3 hisse - hardware, software aur peopleware."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Computer System: Hardware, Software and Peopleware (Computer / IT) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"hardware\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Computer System: Hardware, Software and Peopleware (Computer / IT) - padho, samjho, karo.",
+    "Computer system ke 3 hisse - hardware, software aur peopleware.",
+    "\"hardware\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hardware - dikhne wale hisse (monitor, CPU, keyboard)."
+  },
+  {
+   "type": "p",
+   "text": "Software - program jo kaam karate hain (Windows, Paint)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Hardware - dikhne wale hisse (monitor, CPU, keyboard). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Hardware - dikhne wale hisse (monitor, CPU, keyboard).",
+    "Software - program jo kaam karate hain (Windows, Paint)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Peopleware - log jo computer chalate hain."
+  },
+  {
+   "type": "p",
+   "text": "Teeno milkar kaam karte hain - ek bhi kami ho to kaam nahi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "Peopleware - log jo computer chalate hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"peopleware\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Peopleware - log jo computer chalate hain.",
+    "Teeno milkar kaam karte hain - ek bhi kami ho to kaam nahi.",
+    "\"peopleware\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Hardware",
+     "CPU, mouse"
+    ],
+    [
+     "Software",
+     "Windows, Paint"
+    ],
+    [
+     "Peopleware",
+     "user, programmer"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Peopleware kya hai?",
+    "Hardware aur software ka udaharan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "System chart",
+   "text": "Computer system ke 3 hisse ka chart banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "hardware",
+    "software",
+    "peopleware",
+    "cpu"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Computer System: Hardware, Software and Peopleware ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Computer system ke 3 hisse - hardware, software aur peopleware",
+        "Ye baat paath me nahi aati",
+        "Iska Computer System: Hardware, Software and Peopleware se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Computer System: Hardware, Software and Peopleware ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Hardware - dikhne wale hisse (monitor, CPU, keyboard)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Computer System: Hardware, Software and Peopleware ke bare me ek line likho.",
+       "a": "Computer system ke 3 hisse - hardware, software aur peopleware"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: hardware"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Computer System: Hardware, Software and Peopleware par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

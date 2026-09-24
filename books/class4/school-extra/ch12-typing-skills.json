@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 12,
+  "chapterTitle": "Typing Skills",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Typing Skills",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Typing Skills (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Roz abhyas se typing tez hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Typing Skills (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"typing\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Typing Skills (Computer) - padho, samjho, karo.",
+    "Roz abhyas se typing tez hoti hai.",
+    "\"typing\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dono haath home row par."
+  },
+  {
+   "type": "p",
+   "text": "Aankh screen par, ungliyan keys par."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Aankh screen par, ungliyan keys par. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Aankh screen par, ungliyan keys par."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Galti kam karne ke liye dheere-type karo."
+  },
+  {
+   "type": "p",
+   "text": "WPM (words per minute) naapo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Galti kam karne ke liye dheere-type karo. - ise apne shabdon me samjhao.",
+    "\"home row\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Galti kam karne ke liye dheere-type karo.",
+    "\"home row\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Lakshya",
+    "WPM"
+   ],
+   "rows": [
+    [
+     "Shuruaat",
+     "10"
+    ],
+    [
+     "Madhya",
+     "20"
+    ],
+    [
+     "Achha",
+     "30+"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Home row par kaun si keys?",
+    "Speed kaise badhegi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Speed test",
+   "text": "1 minute typing karo aur shabd gino."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "typing",
+    "speed",
+    "home row",
+    "wpm"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Typing Skills ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Roz abhyas se typing tez hoti hai",
+        "Ye baat paath me nahi aati",
+        "Iska Typing Skills se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Typing Skills ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Dono haath home row par",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Typing Skills ke bare me ek line likho.",
+       "a": "Roz abhyas se typing tez hoti hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: typing"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Typing Skills par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

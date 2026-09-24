@@ -1,0 +1,323 @@
+{
+  "source": {
+    "name": "SelfStudys — CBSE Concept Map (Mind Maps), Class 12",
+    "indexUrl": "https://www.selfstudys.com/books/cbse-concept-map/english/12th",
+    "readOn": "2026-09-22",
+    "whatThisIs": "Chapter-level inventory (subject + chapter name + official page link) of the Class 12 mind-map library, kept as a coverage reference for our own concept-map library.",
+    "whatThisIsNot": "No PDF mirroring and no copied mind-map content. The PDFs on that site are login-gated and image-based, so their inner label trees are not readable as text. Only names and links are recorded here.",
+    "chapterUrlPattern": "https://www.selfstudys.com/books/cbse-concept-map/english/12th/{subjectSlug}/{chapterSlug}/{chapterId}"
+  },
+  "totals": {
+    "subjects": 14,
+    "chapters": 167
+  },
+  "subjects": [
+    {
+      "subject": "Mathematics",
+      "slug": "mathematics",
+      "subjectId": 11691,
+      "group": "Science core",
+      "appSubject": "Mathematics",
+      "chapterCount": 13,
+      "chapters": [
+        { "no": 1, "chapter": "Relations and Functions", "slug": "1-relations-and-functions", "id": 198487 },
+        { "no": 2, "chapter": "Inverse Trigonometric Functions", "slug": "2-inverse-trigonometric-functions", "id": 198486 },
+        { "no": 3, "chapter": "Matrices", "slug": "3-matrices", "id": 198485 },
+        { "no": 4, "chapter": "Determinants", "slug": "4-determinants", "id": 198484 },
+        { "no": 5, "chapter": "Continuity and Differentiability", "slug": "5-continuity-and-differentiability", "id": 198483 },
+        { "no": 6, "chapter": "Application of Derivatives", "slug": "6-application-of-derivatives", "id": 198482 },
+        { "no": 7, "chapter": "Integrals", "slug": "7-integrals", "id": 198481 },
+        { "no": 8, "chapter": "Application of the Integrals", "slug": "8-application-of-the-integrals", "id": 198480 },
+        { "no": 9, "chapter": "Differential Equations", "slug": "9-differential-equations", "id": 198479 },
+        { "no": 10, "chapter": "Vector Algebra", "slug": "10-vector-algebra", "id": 198478 },
+        { "no": 11, "chapter": "Three Dimensional Geometry", "slug": "11-three-dimensional-geometry", "id": 198477 },
+        { "no": 12, "chapter": "Linear Programming", "slug": "12-linear-programming", "id": 198476 },
+        { "no": 13, "chapter": "Probability", "slug": "13-probability", "id": 198475 }
+      ]
+    },
+    {
+      "subject": "Physics",
+      "slug": "physics",
+      "subjectId": 11729,
+      "group": "Science core",
+      "appSubject": "Physics",
+      "chapterCount": 13,
+      "chapters": [
+        { "no": 1, "chapter": "Electrostatics", "slug": "1-electrostatics", "id": 199235 },
+        { "no": 2, "chapter": "Capacitors", "slug": "2-capacitors", "id": 199234 },
+        { "no": 3, "chapter": "Current Electricity", "slug": "3-current-electricity", "id": 199233 },
+        { "no": 4, "chapter": "Electromagnetic Induction", "slug": "4-electromagnetic-induction", "id": 199232 },
+        { "no": 5, "chapter": "Magnetism and Matter", "slug": "5-magnetism-and-matter", "id": 199231 },
+        { "no": 6, "chapter": "Moving Charges and Magnetism", "slug": "6-moving-charges-and-magnetism", "id": 199230 },
+        { "no": 7, "chapter": "Wave Optics", "slug": "7-wave-optics", "id": 199229 },
+        { "no": 8, "chapter": "Ray Optics", "slug": "8-ray-optics", "id": 199228 },
+        { "no": 9, "chapter": "Alternating Current", "slug": "9-alternating-current", "id": 199227 },
+        { "no": 10, "chapter": "Photoelectric Effect", "slug": "10-photoelectric-effect", "id": 199226 },
+        { "no": 11, "chapter": "Nuclear Physics", "slug": "11-nuclear-physics", "id": 199225 },
+        { "no": 12, "chapter": "Atoms", "slug": "12-atoms", "id": 199224 },
+        { "no": 13, "chapter": "Semi Conducts", "slug": "13-semi-conducts", "id": 199223 }
+      ]
+    },
+    {
+      "subject": "Chemistry",
+      "slug": "chemistry",
+      "subjectId": 11728,
+      "group": "Science core",
+      "appSubject": "Chemistry",
+      "chapterCount": 15,
+      "chapters": [
+        { "no": 1, "chapter": "Alcohols and Ethers", "slug": "1-alcohols-and-ethers", "id": 199222 },
+        { "no": 2, "chapter": "Aldehydes, Ketones and Carboxylic Acids", "slug": "2-aldehydes-ketones-and-carboxylic-acids", "id": 199221 },
+        { "no": 3, "chapter": "Amines", "slug": "3-amines", "id": 199220 },
+        { "no": 4, "chapter": "Aromatic Compounds", "slug": "4-aromatic-compounds", "id": 199219 },
+        { "no": 5, "chapter": "Biomolecules and POC", "slug": "5-biomolecules-and-poc", "id": 199218 },
+        { "no": 6, "chapter": "Chemical Kinetics", "slug": "6-chemical-kinetics", "id": 199217 },
+        { "no": 7, "chapter": "Coordination Compound", "slug": "7-coordination-compound", "id": 199216 },
+        { "no": 8, "chapter": "Electro Chemistry", "slug": "8-electro-chemistry", "id": 199215 },
+        { "no": 9, "chapter": "Elements of D Block", "slug": "9-elements-of-d-block", "id": 199214 },
+        { "no": 10, "chapter": "Extraction of Metals", "slug": "10-extraction-of-metals", "id": 199213 },
+        { "no": 11, "chapter": "Haloalkanes and Haloarenes", "slug": "11-haloalkanes-and-haloarenes", "id": 199212 },
+        { "no": 12, "chapter": "Isomerism", "slug": "12-isomerism", "id": 199211 },
+        { "no": 13, "chapter": "Solid State", "slug": "13-solid-state", "id": 199210 },
+        { "no": 14, "chapter": "Solutions", "slug": "14-solutions", "id": 199209 },
+        { "no": 15, "chapter": "Surface Chemistry", "slug": "15-surface-chemistry", "id": 199208 }
+      ]
+    },
+    {
+      "subject": "Biology",
+      "slug": "biology",
+      "subjectId": 11727,
+      "group": "Science core",
+      "appSubject": "Biology",
+      "chapterCount": 16,
+      "chapters": [
+        { "no": 1, "chapter": "Reproduction in Organisms", "slug": "1-reproduction-in-organisms", "id": 199207 },
+        { "no": 2, "chapter": "Sexual Reproduction in Flowering Plants", "slug": "2-sexual-reproduction-in-flowering-plants", "id": 199206 },
+        { "no": 3, "chapter": "Human Reproduction", "slug": "3-human-reproduction", "id": 199205 },
+        { "no": 4, "chapter": "Reproductive Health", "slug": "4-reproductive-health", "id": 199204 },
+        { "no": 5, "chapter": "Principles of Inheritance and Variation", "slug": "5-principles-of-inheritance-and-variation", "id": 199203 },
+        { "no": 6, "chapter": "Molecular Basis of Inheritance", "slug": "6-molecular-basis-of-inheritance", "id": 199202 },
+        { "no": 7, "chapter": "Evolution", "slug": "7-evolution", "id": 199201 },
+        { "no": 8, "chapter": "Human Health and Diseases", "slug": "8-human-health-and-diseases", "id": 199200 },
+        { "no": 9, "chapter": "Strategies for Enhancement of Food Production", "slug": "9-strategies-for-enhancement-of-food-production", "id": 199199 },
+        { "no": 10, "chapter": "Microbes in Human Welfare", "slug": "10-microbes-in-human-welfare", "id": 199198 },
+        { "no": 11, "chapter": "Biotechnology: Principles and Processes", "slug": "11-biotechnology-principles-and-processes", "id": 199197 },
+        { "no": 12, "chapter": "Biotechnology and its Applications", "slug": "12-biotechnology-and-its-applications", "id": 199196 },
+        { "no": 13, "chapter": "Organisms and Populations", "slug": "13-organisms-and-populations", "id": 199195 },
+        { "no": 14, "chapter": "Ecosystem", "slug": "14-ecosystem", "id": 199194 },
+        { "no": 15, "chapter": "Biodiversity and Conservation", "slug": "15-biodiversity-and-conservation", "id": 199193 },
+        { "no": 16, "chapter": "Environmental Issues", "slug": "16-environmental-issues", "id": 199192 }
+      ]
+    },
+    {
+      "subject": "History",
+      "slug": "history",
+      "subjectId": 57697,
+      "group": "Humanities",
+      "appSubject": null,
+      "chapterCount": 12,
+      "chapters": [
+        { "no": 1, "chapter": "Bricks, Beads and Bones", "slug": "bricks-beads-and-bones", "id": 1209894 },
+        { "no": 2, "chapter": "Kings, Farmers and Towns", "slug": "kings-farmers-and-towns", "id": 1209893 },
+        { "no": 3, "chapter": "Kinship, Caste and Class", "slug": "kinship-caste-and-class", "id": 1209892 },
+        { "no": 4, "chapter": "Thinkers, Beliefs and Buildings", "slug": "thinkers-beliefs-and-buildings", "id": 1209891 },
+        { "no": 5, "chapter": "Through the Eyes of Travellers", "slug": "through-the-eyes-of-travellers", "id": 1209890 },
+        { "no": 6, "chapter": "Bhakti-Sufi Traditions", "slug": "bhakti-sufi-traditions", "id": 1209889 },
+        { "no": 7, "chapter": "An Imperial City — Vijayanagara", "slug": "an-imperial-city-vijayanagara", "id": 1209888 },
+        { "no": 8, "chapter": "Peasants, Zamindars and the State", "slug": "peasants-zamindars-and-the-state", "id": 1209887 },
+        { "no": 9, "chapter": "Colonialism and the Countryside", "slug": "colonialism-and-the-countryside", "id": 1209886 },
+        { "no": 10, "chapter": "Rebels and the Raj", "slug": "rebels-and-the-raj", "id": 1209885 },
+        { "no": 11, "chapter": "Mahatma Gandhi and the Nationalist Movement", "slug": "mahatma-gandhi-and-the-nationalist-movement", "id": 1209884 },
+        { "no": 12, "chapter": "Framing the Constitution", "slug": "framing-the-constitution", "id": 1209883 }
+      ]
+    },
+    {
+      "subject": "Geography",
+      "slug": "geography",
+      "subjectId": 57698,
+      "group": "Humanities",
+      "appSubject": null,
+      "chapterCount": 15,
+      "chapters": [
+        { "no": 1, "chapter": "Human Geography — Nature and Scope", "slug": "human-geography-nature-and-scope", "id": 1209909 },
+        { "no": 2, "chapter": "The World Population and Population Change", "slug": "the-world-population-population-change", "id": 1209908 },
+        { "no": 3, "chapter": "Human Development", "slug": "human-development", "id": 1209907 },
+        { "no": 4, "chapter": "Primary Activities", "slug": "primary-activities", "id": 1209906 },
+        { "no": 5, "chapter": "Secondary Activities", "slug": "secondary-activities", "id": 1209905 },
+        { "no": 6, "chapter": "Tertiary and Quaternary Activities", "slug": "tertiary-and-quaternary-activities", "id": 1209904 },
+        { "no": 7, "chapter": "Transport, Communication and International Trade", "slug": "transport-communication-and-international-trade", "id": 1209903 },
+        { "no": 8, "chapter": "Population — Distribution, Density, Growth and Composition", "slug": "population-distribution-density-growth-and-composition", "id": 1209902 },
+        { "no": 9, "chapter": "Human Settlements", "slug": "human-settlements", "id": 1209901 },
+        { "no": 10, "chapter": "Land Resources", "slug": "land-resources", "id": 1209900 },
+        { "no": 11, "chapter": "Water Resources", "slug": "water-resources", "id": 1209899 },
+        { "no": 12, "chapter": "Mineral and Energy Resources", "slug": "mineral-and-energy-resources", "id": 1209898 },
+        { "no": 13, "chapter": "Planning and Sustainable Development in Indian Context", "slug": "planning-and-sustainable-development-in-indian-context", "id": 1209897 },
+        { "no": 14, "chapter": "Transport, Communication and International Trade (India: People and Economy)", "slug": "transport-communication-and-international-trade", "id": 1209896 },
+        { "no": 15, "chapter": "Geographical Perspective on Selected Issues and Problems", "slug": "geographical-perspective-on-selected-issues-and-problems", "id": 1209895 }
+      ]
+    },
+    {
+      "subject": "Political Science",
+      "slug": "political-science",
+      "subjectId": 57699,
+      "group": "Humanities",
+      "appSubject": null,
+      "chapterCount": 15,
+      "chapters": [
+        { "no": 1, "chapter": "The End of Bipolarity", "slug": "the-end-of-bipolarity", "id": 1209924 },
+        { "no": 2, "chapter": "Contemporary Centres of Power", "slug": "contemporary-centres-of-power", "id": 1209923 },
+        { "no": 3, "chapter": "Contemporary South Asia", "slug": "contemporary-south-asia", "id": 1209922 },
+        { "no": 4, "chapter": "International Organisations", "slug": "international-organisations", "id": 1209921 },
+        { "no": 5, "chapter": "Security in the Contemporary World", "slug": "security-in-the-contemporary-world", "id": 1209920 },
+        { "no": 6, "chapter": "Environment and Natural Resources", "slug": "environment-and-natural-resources", "id": 1209919 },
+        { "no": 7, "chapter": "Globalisation", "slug": "globalisation", "id": 1209918 },
+        { "no": 8, "chapter": "Challenges of Nation Building", "slug": "challenges-of-nation-building", "id": 1209917 },
+        { "no": 9, "chapter": "Era of One-Party Dominance", "slug": "era-of-one-party-dominance", "id": 1209916 },
+        { "no": 10, "chapter": "Politics of Planned Development", "slug": "politics-of-planned-development", "id": 1209915 },
+        { "no": 11, "chapter": "India's External Relations", "slug": "indias-external-relations", "id": 1209914 },
+        { "no": 12, "chapter": "Challenges to and Restoration of the Congress System", "slug": "challenges-to-and-restoration-of-the-congress-system", "id": 1209913 },
+        { "no": 13, "chapter": "The Crisis of Democratic Order", "slug": "the-crisis-of-democratic-order", "id": 1209912 },
+        { "no": 14, "chapter": "Regional Aspirations", "slug": "regional-aspirations", "id": 1209911 },
+        { "no": 15, "chapter": "Recent Developments in Indian Politics", "slug": "recent-developments-in-indian-politics", "id": 1209910 }
+      ]
+    },
+    {
+      "subject": "Accountancy",
+      "slug": "accountancy",
+      "subjectId": 57700,
+      "group": "Commerce",
+      "appSubject": null,
+      "chapterCount": 11,
+      "chapters": [
+        { "no": 1, "chapter": "Basics of Partnership", "slug": "basics-of-partnership", "id": 1209938 },
+        { "no": 2, "chapter": "Change in Profit Sharing Ratio", "slug": "change-in-profit-sharing-ratio", "id": 1209937 },
+        { "no": 3, "chapter": "Admission of a Partner", "slug": "admission-of-a-partner", "id": 1209935 },
+        { "no": 4, "chapter": "Retirement and Death of a Partner", "slug": "retirement-and-death-of-a-partner", "id": 1209932 },
+        { "no": 5, "chapter": "Dissolution of a Partnership Firm", "slug": "dissolution-of-a-partnership-firm", "id": 1209931 },
+        { "no": 6, "chapter": "Accounting for Share Capital", "slug": "accounting-for-share-capital", "id": 1209930 },
+        { "no": 7, "chapter": "Accounting for Debentures", "slug": "accounting-for-debentures", "id": 1209929 },
+        { "no": 8, "chapter": "Financial Statements of a Company", "slug": "financial-statements-of-a-company", "id": 1209928 },
+        { "no": 9, "chapter": "Comparative and Common Size Statements", "slug": "comparative-and-common-size-statements", "id": 1209927 },
+        { "no": 10, "chapter": "Accounting Ratios", "slug": "accounting-ratios", "id": 1209926 },
+        { "no": 11, "chapter": "Cash Flow Statement", "slug": "cash-flow-statement", "id": 1209925 }
+      ]
+    },
+    {
+      "subject": "Business Studies",
+      "slug": "business-studies",
+      "subjectId": 57701,
+      "group": "Commerce",
+      "appSubject": null,
+      "chapterCount": 12,
+      "chapters": [
+        { "no": 1, "chapter": "Nature and Significance of Management", "slug": "nature-and-significance-of-management", "id": 1209957 },
+        { "no": 2, "chapter": "Principles of Management", "slug": "principles-of-management", "id": 1209956 },
+        { "no": 3, "chapter": "Business Environment", "slug": "business-environment", "id": 1209955 },
+        { "no": 4, "chapter": "Planning", "slug": "planning", "id": 1209954 },
+        { "no": 5, "chapter": "Organising", "slug": "organising", "id": 1209953 },
+        { "no": 6, "chapter": "Staffing", "slug": "staffing", "id": 1209952 },
+        { "no": 7, "chapter": "Directing", "slug": "directing", "id": 1209951 },
+        { "no": 8, "chapter": "Controlling", "slug": "controlling", "id": 1209950 },
+        { "no": 9, "chapter": "Financial Management", "slug": "financial-management", "id": 1209949 },
+        { "no": 10, "chapter": "Financial Markets", "slug": "financial-markets", "id": 1209948 },
+        { "no": 11, "chapter": "Marketing", "slug": "marketing", "id": 1209947 },
+        { "no": 12, "chapter": "Consumer Protection", "slug": "consumer-protection", "id": 1209946 }
+      ]
+    },
+    {
+      "subject": "English Core",
+      "slug": "english-core",
+      "subjectId": 57702,
+      "group": "Language",
+      "appSubject": null,
+      "chapterCount": 5,
+      "chapters": [
+        { "no": 1, "chapter": "Reading Skills", "slug": "reading-skills", "id": 1209962 },
+        { "no": 2, "chapter": "Poetry (Flamingo)", "slug": "poetry-flamingo", "id": 1209961 },
+        { "no": 3, "chapter": "Supplementary Reader (Vistas)", "slug": "supplementary-reader-vistas", "id": 1209960 },
+        { "no": 4, "chapter": "Writing Skills", "slug": "writting-skills", "id": 1209959 },
+        { "no": 5, "chapter": "Literature (Flamingo) — Prose", "slug": "literature-flamingo-prose", "id": 1209958 }
+      ]
+    },
+    {
+      "subject": "Applied Mathematics",
+      "slug": "applied-mathematics",
+      "subjectId": 57913,
+      "group": "Commerce / Applied",
+      "appSubject": null,
+      "chapterCount": 13,
+      "chapters": [
+        { "no": 1, "chapter": "Number and Quantification", "slug": "number-and-quantification", "id": 1213522 },
+        { "no": 2, "chapter": "Numerical Applications", "slug": "numerical-applications", "id": 1213521 },
+        { "no": 3, "chapter": "Matrices", "slug": "matrices", "id": 1213520 },
+        { "no": 4, "chapter": "Determinants", "slug": "determinants", "id": 1213519 },
+        { "no": 5, "chapter": "Differentiation and Its Applications", "slug": "differentiation-and-its-applications", "id": 1213518 },
+        { "no": 6, "chapter": "Integral and Its Applications — I", "slug": "integral-and-its-applications-i", "id": 1213517 },
+        { "no": 7, "chapter": "Integral and Its Applications — II", "slug": "integral-and-its-applications-ii", "id": 1213516 },
+        { "no": 8, "chapter": "Differential Equations and Modeling", "slug": "differential-equations-and-modeling", "id": 1213515 },
+        { "no": 9, "chapter": "Probability Distributions", "slug": "probability-distributions", "id": 1213514 },
+        { "no": 10, "chapter": "Inferential Statistics", "slug": "inferential-statistics", "id": 1213513 },
+        { "no": 11, "chapter": "Time Series Analysis", "slug": "time-series-analysis", "id": 1213512 },
+        { "no": 12, "chapter": "Financial Mathematics", "slug": "financial-mathematics", "id": 1213511 },
+        { "no": 13, "chapter": "Linear Programming", "slug": "linear-programming", "id": 1213510 }
+      ]
+    },
+    {
+      "subject": "Economics",
+      "slug": "economics",
+      "subjectId": 57914,
+      "group": "Commerce / Humanities",
+      "appSubject": null,
+      "chapterCount": 10,
+      "chapters": [
+        { "no": 1, "chapter": "National Income and Related Aggregates", "slug": "national-income-and-related-aggregates", "id": 1213532 },
+        { "no": 2, "chapter": "Money and Banking", "slug": "money-and-banking", "id": 1213531 },
+        { "no": 3, "chapter": "Aggregate Demand and Short-Run Equilibrium Output", "slug": "aggregate-demand-and-short-run-equilibrium-output", "id": 1213530 },
+        { "no": 4, "chapter": "Problems and Measures of Excess and Deficient Demand", "slug": "problems-and-measures-of-excess-and-deficient-demand", "id": 1213529 },
+        { "no": 5, "chapter": "Government Budget and the Economy", "slug": "government-budget-and-the-economy", "id": 1213528 },
+        { "no": 6, "chapter": "Balance of Payments", "slug": "balance-of-payments", "id": 1213527 },
+        { "no": 7, "chapter": "Foreign Exchange Rate", "slug": "foreign-exchange-rate", "id": 1213526 },
+        { "no": 8, "chapter": "Development Experience (1947-90) and Economic Reforms since 1991", "slug": "development-experience-1947-90-and-economic-reforms-since-1991", "id": 1213525 },
+        { "no": 9, "chapter": "Current Challenges Facing Indian Economy", "slug": "current-challenges-facing-indian-economy", "id": 1213524 },
+        { "no": 10, "chapter": "Development Experience of India, China and Pakistan", "slug": "development-experience-of-india-china-and-pakistan", "id": 1213523 }
+      ]
+    },
+    {
+      "subject": "Psychology",
+      "slug": "psychology",
+      "subjectId": 57915,
+      "group": "Humanities",
+      "appSubject": null,
+      "chapterCount": 7,
+      "chapters": [
+        { "no": 1, "chapter": "Variations in Psychological Attributes", "slug": "variations-in-psychological-attributes", "id": 1213539 },
+        { "no": 2, "chapter": "Self and Personality", "slug": "self-and-personality", "id": 1213538 },
+        { "no": 3, "chapter": "Meeting Life Challenges", "slug": "meeting-life-challenges", "id": 1213537 },
+        { "no": 4, "chapter": "Psychological Disorders", "slug": "psychological-disorders", "id": 1213536 },
+        { "no": 5, "chapter": "Therapeutic Approaches", "slug": "therapeutic-approaches", "id": 1213535 },
+        { "no": 6, "chapter": "Attitude and Social Cognition", "slug": "attitude-and-social-cognition", "id": 1213534 },
+        { "no": 7, "chapter": "Social Influence and Group Processes", "slug": "social-influence-and-group-processes", "id": 1213533 }
+      ]
+    },
+    {
+      "subject": "Sociology",
+      "slug": "sociology",
+      "subjectId": 57916,
+      "group": "Humanities",
+      "appSubject": null,
+      "chapterCount": 10,
+      "chapters": [
+        { "no": 1, "chapter": "Introducing Indian Society", "slug": "introducing-indian-society", "id": 1213550 },
+        { "no": 2, "chapter": "The Demographic Structure of the Indian Society", "slug": "the-demographic-structure-of-the-indian-society", "id": 1213549 },
+        { "no": 3, "chapter": "Social Institutions — Continuity and Change", "slug": "social-institutions-continuity-and-change", "id": 1213548 },
+        { "no": 4, "chapter": "Patterns of Social Inequality and Exclusion", "slug": "patterns-of-social-inequality-and-exclusion", "id": 1213547 },
+        { "no": 5, "chapter": "The Challenges of Cultural Diversity", "slug": "the-challenges-of-cultural-diversity", "id": 1213546 },
+        { "no": 6, "chapter": "Structural Change", "slug": "structural-change", "id": 1213545 },
+        { "no": 7, "chapter": "Cultural Change", "slug": "cultural-change", "id": 1213544 },
+        { "no": 8, "chapter": "Change and Development in Rural Society", "slug": "change-and-development-in-rural-society", "id": 1213543 },
+        { "no": 9, "chapter": "Change and Development in Industrial Society", "slug": "change-and-development-in-industrial-society", "id": 1213542 },
+        { "no": 10, "chapter": "Social Movements", "slug": "social-movements", "id": 1213541 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 21,
+  "chapterTitle": "Like Father, Like Daughter",
+  "level": "primary"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "Like Father, Like Daughter",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Papa ki tarah beti - aur ek din beti ne gaon ki soch badal di!"
+  },
+  {
+   "type": "p",
+   "text": "Rajasthan ke ek gaon me Laxmi rehti thi. Uske papa kheti karte the."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 21.1",
+   "items": [
+    "Papa ki tarah beti - aur ek din beti ne gaon ki soch badal di! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"beti (daughter)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Papa ki tarah beti - aur ek din beti ne gaon ki soch badal di!",
+    "Rajasthan ke ek gaon me Laxmi rehti thi.",
+    "\"beti (daughter)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Laxmi unke saath khet jaa kar paani deti aur pashu charane le jaati."
+  },
+  {
+   "type": "p",
+   "text": "Gaon me kaha jaata tha ki ladkiyan kheti nahi kar sakti. Par Laxmi ne mushkil kaam seekh liya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 21.2",
+   "items": [
+    "Laxmi unke saath khet jaa kar paani deti aur pashu charane le jaati. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Laxmi unke saath khet jaa kar paani deti aur pashu charane le jaati.",
+    "Gaon me kaha jaata tha ki ladkiyan kheti nahi kar sakti."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek din camp me usne kaha, \"Main kheti kar sakti hoon.\" Ab wo khud fasal ugati hai aur doosri ladkiyon ko bhi sikhati hai."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Laxmi ke papa kya kaam karte the?",
+    "Laxmi ne kya-kya seekha?",
+    "Gaon ki soch kaise badli?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 21.3",
+   "items": [
+    "Ek din camp me usne kaha, \"Main kheti kar sakti hoon.\" Ab wo khud fasal ugati hai aur... - ise apne shabdon me samjhao.",
+    "\"soch (thinking)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek din camp me usne kaha, \"Main kheti kar sakti hoon.\" Ab wo khud fasal ugati hai aur doosri ladkiyon ko bhi sikhati hai.",
+    "\"soch (thinking)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Skill share",
+   "text": "Apne ghar me koi ek kaam seekho (khana, silai, kheti) jo pehle tum nahi karte the. 3 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "beti (daughter)",
+    "kheti (farming)",
+    "soch (thinking)",
+    "siksha (learning)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Laxmi ke papa kya karte the?",
+       "options": [
+        "kheti",
+        "dukan",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Laxmi ne kya seekha?",
+       "options": [
+        "kheti ka kaam",
+        "gaana",
+        "dance"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaon ki soch kaise badli?",
+       "options": [
+        "Laxmi ke kaam se",
+        "toofan se",
+        "bazaar se"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Laxmi kis rajya ki rehne wali hai?",
+       "a": "Rajasthan."
+      },
+      {
+       "q": "\"Like father, like daughter\" ka matlab?",
+       "a": "Beti bhi papa ki tarah kaam kar sakti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kisi ek aisi mahila/behen ke baare me likho jisne kuch naya kiya. 4 line.",
+       "a": "Apne shabdon me likho: Rajasthan ke ek gaon me Laxmi rehti thi. Uske papa kheti karte the. Laxmi unke saath khet jaa kar paani deti aur pashu charane le jaati."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ladka-ladki ka farak kaam me nahi hota."
+  }
+ ]
+}

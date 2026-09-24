@@ -1,0 +1,433 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Integrals",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Integrals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Integrals - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Sammelan (integration) - derivative ka ulata; ant-bhedak (antiderivative)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Integrals - board pattern: formula + method + solved example. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"integrals\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Integrals - board pattern: formula + method + solved example.",
+    "Sammelan (integration) - derivative ka ulata; ant-bhedak (antiderivative).",
+    "\"integrals\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pratisthapan (substitution) vidhi - u = g(x) rakh kar hum."
+  },
+  {
+   "type": "p",
+   "text": "Khandash (integration by parts): uv - integral u' v dx (ILATE niyam)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Pratisthapan (substitution) vidhi - u = g(x) rakh kar hum. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Pratisthapan (substitution) vidhi - u = g(x) rakh kar hum.",
+    "Khandash (integration by parts): uv - integral u' v dx (ILATE niyam)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aanshik bhinna (partial fractions) - rational falan ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Khaas (special) integrals: 1/(a^2 + x^2), 1/sqrt(a^2 - x^2), aur unke roop."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Aanshik bhinna (partial fractions) - rational falan ke liye. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"integrals\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aanshik bhinna (partial fractions) - rational falan ke liye.",
+    "Khaas (special) integrals: 1/(a^2 + x^2), 1/sqrt(a^2 - x^2), aur unke roop.",
+    "\"integrals\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nishchit sammelan (definite integral) - a se b tak; kshetrafal ke roop me."
+  },
+  {
+   "type": "p",
+   "text": "Nishchit sammelan ke gun: samuchay badalna, jod ke hisse."
+  },
+  {
+   "type": "p",
+   "text": "Gun ka prayog: even/odd falan ke liye sammelan aasaasan."
+  },
+  {
+   "type": "p",
+   "text": "Nishchit sammelan ko limit of sum se nikaalna (thoda mushkil)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Falan",
+    "Sammelan"
+   ],
+   "rows": [
+    [
+     "x^n",
+     "x^(n+1)/(n+1) + C"
+    ],
+    [
+     "1/x",
+     "ln|x| + C"
+    ],
+    [
+     "e^x",
+     "e^x + C"
+    ],
+    [
+     "sin x",
+     "-cos x + C"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Integration by parts ka sutra?",
+    "ILATE kya hai?",
+    "Nishchit sammelan ka matlab?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Area idea",
+   "text": "Graph paper par y = x banao aur 0 se 2 tak kee area ginti se nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "integrals"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: substitution, by parts aur partial fractions - teenon ke sawaal pakke."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: integrals.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "x^n ka sammelan?",
+       "options": [
+        "x^(n+1)/(n+1)",
+        "nx^(n-1)",
+        "x^n/n"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "1/x ka sammelan?",
+       "options": [
+        "ln|x|",
+        "x",
+        "1/x^2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "By parts me?",
+       "options": [
+        "uv - int u' v",
+        "uv + int u'v",
+        "uv"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "e^x ka sammelan?",
+       "options": [
+        "e^x",
+        "xe^x",
+        "e^x/x"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Nishchit sammelan kya deta hai?",
+       "options": [
+        "sankhya",
+        "falan",
+        "graph"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Integrals - board pattern: formula + method + solved example\nKathan II: Sammelan (integration) - derivative ka ulata; ant-bhedak (antiderivative)",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "ILATE ka matlab likho.",
+       "a": "Inverse, Log, Algebraic, Trig, Exponential - order.",
+       "marks": 2
+      },
+      {
+       "q": "Nishchit sammelan ka kshetrafal se sambandh.",
+       "a": "Curve ke neeche ka area.",
+       "marks": 2
+      },
+      {
+       "q": "+ C kyun likhte hain?",
+       "a": "Kyunki infinitely many antiderivatives hote hain.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"x^n\" aur \"1/x\" me do farak likho.",
+       "a": "x^n - x^(n+1)/(n+1) + C; 1/x - ln|x| + C",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Integrals - board pattern: formula + method + solved example",
+       "a": "Integrals - board pattern: formula + method + solved example",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Sammelan (integration) - derivative ka ulata; ant-bhedak...",
+       "a": "Sammelan (integration) - derivative ka ulata; ant-bhedak (antiderivative)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Pratisthapan (substitution) vidhi - u = g(x) rakh kar hum",
+       "a": "Pratisthapan (substitution) vidhi - u = g(x) rakh kar hum",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Integral (2x + 3) dx nikaalo.",
+       "a": "x^2 + 3x + C.",
+       "marks": 5
+      },
+      {
+       "q": "Integral x e^x dx nikaalo.",
+       "a": "e^x (x - 1) + C.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Integrals - board pattern: formula + method + solved example Sammelan (integration) - derivative ka ulata; ant-bhedak (antiderivative). Pratisthapan (substitution) vidhi - u = g(x) rakh kar hum",
+       "sub": [
+        {
+         "q": "Passage ke anusaar integrals ke baare me likha hai - do line me batao.",
+         "a": "Integrals - board pattern: formula + method + solved example",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Sammelan (integration) - derivative ka ulata; ant-bhedak (antiderivative)",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Pratisthapan (substitution) vidhi - u = g(x) rakh kar hum",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "x^n ka sammelan?",
+    "options": [
+     "x^(n+1)/(n+1)",
+     "nx^(n-1)",
+     "x^n/n"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1/x ka sammelan?",
+    "options": [
+     "ln|x|",
+     "x",
+     "1/x^2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "By parts me?",
+    "options": [
+     "uv - int u' v",
+     "uv + int u'v",
+     "uv"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "e^x ka sammelan?",
+    "options": [
+     "e^x",
+     "xe^x",
+     "e^x/x"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Nishchit sammelan kya deta hai?",
+    "options": [
+     "sankhya",
+     "falan",
+     "graph"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "ILATE ka matlab likho.",
+    "a": "Inverse, Log, Algebraic, Trig, Exponential - order."
+   },
+   {
+    "q": "Nishchit sammelan ka kshetrafal se sambandh.",
+    "a": "Curve ke neeche ka area."
+   },
+   {
+    "q": "+ C kyun likhte hain?",
+    "a": "Kyunki infinitely many antiderivatives hote hain."
+   }
+  ],
+  "long": [
+   {
+    "q": "Integral (2x + 3) dx nikaalo.",
+    "a": "x^2 + 3x + C."
+   },
+   {
+    "q": "Integral x e^x dx nikaalo.",
+    "a": "e^x (x - 1) + C."
+   },
+   {
+    "q": "Integral 0 se pi/2 sin x dx nikaalo.",
+    "a": "1."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek curve ke neeche ka area graph par dikhao - 4 line.",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   }
+  ]
+ }
+}

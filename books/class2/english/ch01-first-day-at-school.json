@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "First Day at School",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "First Day at School",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Naya school, naya bag, nayi dost - pehla din thoda dar wala par mazedaar hota hai."
+  },
+  {
+   "type": "p",
+   "text": "I am going to school today,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Naya school, naya bag, nayi dost - pehla din thoda dar wala par mazedaar hota hai. - ise apne shabdon me samjhao.",
+    "\"school\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Naya school, naya bag, nayi dost - pehla din thoda dar wala par mazedaar hota hai.",
+    "\"school\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "with a new bag and a bright smile."
+  },
+  {
+   "type": "p",
+   "text": "My mother says, \"Be brave, my child.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "with a new bag and a bright smile. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "with a new bag and a bright smile.",
+    "My mother says, \"Be brave, my child.\""
+   ]
+  },
+  {
+   "type": "p",
+   "text": "I meet my teacher at the door."
+  },
+  {
+   "type": "p",
+   "text": "She says, \"Come in, we have room for more.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "She says, \"Come in, we have room for more.\" - ise apne shabdon me samjhao.",
+    "\"teacher\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "She says, \"Come in, we have room for more.\"",
+    "\"teacher\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "I make a friend, we share a crayon."
+  },
+  {
+   "type": "p",
+   "text": "The first day at school is not scary - it is fun!"
+  },
+  {
+   "type": "h2",
+   "text": "New words"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "brave - himmat wala",
+    "teacher - adhyapak",
+    "friend - dost",
+    "share - baantna"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachche ko pehle din kaisa laga?",
+    "Teacher ne kya kaha?",
+    "Tumhara pehla din kaisa tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My new friend",
+   "text": "Apne naye dost ka naam likho aur uski ek achhi baat likho. Phir class me bolo: \"My friend is ___.\""
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "school",
+    "bag",
+    "teacher",
+    "friend",
+    "crayon"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The child goes to school with a new ___",
+       "options": [
+        "bag",
+        "bike",
+        "hat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who says \"Be brave, my child\"?",
+       "options": [
+        "mother",
+        "friend",
+        "teacher"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The child shares a ___ with a friend.",
+       "options": [
+        "crayon",
+        "sandwich",
+        "ball"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Who meets the child at the door?",
+       "a": "The teacher."
+      },
+      {
+       "q": "How does the child feel at the end?",
+       "a": "Happy - the first day is fun."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write two things you like in your school.",
+       "a": "My teacher and my friends (accept any two)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Naya din, naya dost - school me sab kuch seekhne ko milta hai."
+  }
+ ]
+}

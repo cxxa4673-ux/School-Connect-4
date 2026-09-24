@@ -1,0 +1,434 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 4,
+  "chapterTitle": "The d- and f-Block Elements",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The d- and f-Block Elements",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "The d- and f-Block Elements - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "d-block (transition) elements - 3d, 4d, 5d shreni; f-block (inner transition) - lanthanide aur actinide."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.1",
+   "items": [
+    "The d- and f-Block Elements - board pattern: concept + equation + numerical. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"the d- and f-block elements\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "The d- and f-Block Elements - board pattern: concept + equation + numerical.",
+    "d-block (transition) elements - 3d, 4d, 5d shreni; f-block (inner transition) - lanthanide aur actinide.",
+    "\"the d- and f-block elements\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Transition elements ke gun: ashuddh (variable) oxidation avastha, rang, chumbakatva, catalysing."
+  },
+  {
+   "type": "p",
+   "text": "Electronic vinyas (n-1)d^1-10 ns^1-2 - isliye niyam ke apvaad."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.2",
+   "items": [
+    "Transition elements ke gun: ashuddh (variable) oxidation avastha, rang, chumbakatva,... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Transition elements ke gun: ashuddh (variable) oxidation avastha, rang, chumbakatva, catalysing.",
+    "Electronic vinyas (n-1)d^1-10 ns^1-2 - isliye niyam ke apvaad."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rang ka kaaran d-d sankraman (transition)."
+  },
+  {
+   "type": "p",
+   "text": "Ashuddh oxidation - Fe: +2, +3; Mn: +2 se +7."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.3",
+   "items": [
+    "Rang ka kaaran d-d sankraman (transition). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"the d- and f-block elements\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Rang ka kaaran d-d sankraman (transition).",
+    "Ashuddh oxidation - Fe: +2, +3; Mn: +2 se +7.",
+    "\"the d- and f-block elements\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Lanthanide sankuchan (contraction) aur uske prabhav."
+  },
+  {
+   "type": "p",
+   "text": "KMnO4 (permanganate) aur K2Cr2O7 (dichromate) - banane ke tarike aur upyog."
+  },
+  {
+   "type": "p",
+   "text": "Udyog me upyog: steel, catalyst, glass colour, aur battery."
+  },
+  {
+   "type": "p",
+   "text": "f-block: lanthanide (4f) - chhota, sundar rang, aur actinide (5f) - radioaktiv."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tatva",
+    "Dharmi oxidation"
+   ],
+   "rows": [
+    [
+     "Fe",
+     "+2, +3"
+    ],
+    [
+     "Mn",
+     "+2 to +7"
+    ],
+    [
+     "Cu",
+     "+1, +2"
+    ],
+    [
+     "Cr",
+     "+2 to +6"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Transition element ke 3 gun likho.",
+    "Lanthanide sankuchan kya hai?",
+    "KMnO4 ka rang?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Colour test",
+   "text": "Gharelu cheezein jaise haldi, gulab jal, iron ka keel - kis ka rang kaise badalta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the d- and f-block elements"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: transition element ke gun aur KMnO4/K2Cr2O7 - board me poochha jaata hai."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: the d- and f-block elements.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Transition element ki shreni?",
+       "options": [
+        "d",
+        "s",
+        "p"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "KMnO4 ka rang?",
+       "options": [
+        "purple",
+        "yellow",
+        "green"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Lanthanide ka f orbital?",
+       "options": [
+        "4f",
+        "3d",
+        "5f"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ashuddh oxidation dikhate hain?",
+       "options": [
+        "transition",
+        "alkali",
+        "noble"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "K2Cr2O7 ka rang?",
+       "options": [
+        "orange",
+        "blue",
+        "white"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Electronic vinyas (n-1)d^1-10 ns^1-2 - isliye niyam ke apvaad\nKaaran (R): Rang ka kaaran d-d sankraman (transition)",
+       "options": [
+        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
+        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
+       "marks": 1,
+       "kind": "ar"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Transition element ka matlab likho.",
+       "a": "d-shell adhura bhara hua.",
+       "marks": 2
+      },
+      {
+       "q": "Lanthanide sankuchan ka kaaran.",
+       "a": "Nucleus ka aavesh badhna aur 4f ka kamzor parichhan.",
+       "marks": 2
+      },
+      {
+       "q": "K2Cr2O7 ka ek upyog.",
+       "a": "Oxidising agent.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Fe\" aur \"Mn\" me do farak likho.",
+       "a": "Fe - +2, +3; Mn - +2 to +7",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Electronic vinyas (n-1)d^1-10 ns^1-2 - isliye niyam ke apvaad",
+       "a": "Electronic vinyas (n-1)d^1-10 ns^1-2 - isliye niyam ke apvaad",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: The d- and f-Block Elements - board pattern: concept + equation +...",
+       "a": "The d- and f-Block Elements - board pattern: concept + equation + numerical",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: d-block (transition) elements - 3d, 4d, 5d shreni; f-block (inner...",
+       "a": "d-block (transition) elements - 3d, 4d, 5d shreni; f-block (inner transition) - lanthanide aur actinide",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "The d- and f-Block Elements - board pattern: concept + equation + numerical d-block (transition) elements - 3d, 4d, 5d shreni; f-block (inner transition) - lanthanide aur actinide. Transition elements ke gun: ashuddh (variable) oxidation avastha, rang, chumbakatva, catalysing",
+       "sub": [
+        {
+         "q": "Passage ke anusaar the d- and f-block elements ke baare me likha hai - do line me batao.",
+         "a": "The d- and f-Block Elements - board pattern: concept + equation + numerical",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "d-block (transition) elements - 3d, 4d, 5d shreni; f-block (inner transition) - lanthanide aur actinide",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Transition elements ke gun: ashuddh (variable) oxidation avastha, rang, chumbakatva, catalysing",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Transition elements ke 5 gun likho.",
+       "a": "Variable oxidation, rang, chumbakatva, catalysis, alloy.",
+       "marks": 5
+      },
+      {
+       "q": "KMnO4 banane ki vidhi likho (5 line).",
+       "a": "MnO2 se alkaline oxidation.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Transition element ki shreni?",
+    "options": [
+     "d",
+     "s",
+     "p"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "KMnO4 ka rang?",
+    "options": [
+     "purple",
+     "yellow",
+     "green"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Lanthanide ka f orbital?",
+    "options": [
+     "4f",
+     "3d",
+     "5f"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ashuddh oxidation dikhate hain?",
+    "options": [
+     "transition",
+     "alkali",
+     "noble"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "K2Cr2O7 ka rang?",
+    "options": [
+     "orange",
+     "blue",
+     "white"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Transition element ka matlab likho.",
+    "a": "d-shell adhura bhara hua."
+   },
+   {
+    "q": "Lanthanide sankuchan ka kaaran.",
+    "a": "Nucleus ka aavesh badhna aur 4f ka kamzor parichhan."
+   },
+   {
+    "q": "K2Cr2O7 ka ek upyog.",
+    "a": "Oxidising agent."
+   }
+  ],
+  "long": [
+   {
+    "q": "Transition elements ke 5 gun likho.",
+    "a": "Variable oxidation, rang, chumbakatva, catalysis, alloy."
+   },
+   {
+    "q": "KMnO4 banane ki vidhi likho (5 line).",
+    "a": "MnO2 se alkaline oxidation."
+   },
+   {
+    "q": "Lanthanide sankuchan ke prabhav likho.",
+    "a": "Trijya me chhota antar, rashayan me samanata."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Gharelu 3 cheezein jisme transition metal - 4 line.",
+    "a": "Steel ka bartan, taamba ka taar, iron ki keel."
+   }
+  ]
+ }
+}

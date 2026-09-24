@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "Merry-Go-Round",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Merry-Go-Round",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jhoola ghoomta hai, hum hasste hain! Ye kavita padho."
+  },
+  {
+   "type": "p",
+   "text": "Round and round the merry-go-round,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Jhoola ghoomta hai, hum hasste hain! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"merry-go-round\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Jhoola ghoomta hai, hum hasste hain!",
+    "Round and round the merry-go-round,",
+    "\"merry-go-round\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "up and down we go."
+  },
+  {
+   "type": "p",
+   "text": "I see a horse, I see a train,"
+  },
+  {
+   "type": "p",
+   "text": "I see a funny crow."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "I see a horse, I see a train, I see a funny crow. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "I see a horse, I see a train, I see a funny crow."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Fisherman and elephant,"
+  },
+  {
+   "type": "p",
+   "text": "a boat and a big red bus."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Fisherman and elephant, a boat and a big red bus. - ise apne shabdon me samjhao.",
+    "\"down\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Fisherman and elephant, a boat and a big red bus.",
+    "\"down\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Round and round the merry-go-round,"
+  },
+  {
+   "type": "p",
+   "text": "it is such fun for us!"
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Merry-go-round kaise ghoomta hai?",
+    "Kavita me kaun kaun dikha?",
+    "Tumhe kaun sa jhoola pasand hai?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "merry-go-round",
+    "round",
+    "up",
+    "down",
+    "horse",
+    "train",
+    "bus"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Grammar time - I see"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "I see a horse. I see a crow.",
+    "Class me dekho aur bolo: I see a ___."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mela day",
+   "text": "Kagaz ka ek gol kaat kar merry-go-round banao. Us par ghoda, train aur bus ke chitra chipkao. Ghoomakar dikhao."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The merry-go-round goes ___",
+       "options": [
+        "round and round",
+        "left and right",
+        "fast and slow"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which animal is in the poem?",
+       "options": [
+        "horse",
+        "lion",
+        "tiger"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The child sees a funny ___",
+       "options": [
+        "crow",
+        "cow",
+        "cat"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Write two things you see in a fair.",
+       "a": "Swing, balloon (any two)."
+      },
+      {
+       "q": "Is a merry-go-round fun? What do you do on it?",
+       "a": "Yes. We sit on it and it goes round and round."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write two \"I see\" lines.",
+       "a": "I see a bus. I see a tree."
+      },
+      {
+       "q": "Draw a merry-go-round and colour it.",
+       "a": "Any colourful drawing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Mela me kisi bade ke saath raho aur dhyaan se jhoola jhoolo."
+  }
+ ]
+}

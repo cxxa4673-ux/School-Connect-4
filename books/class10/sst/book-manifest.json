@@ -1,0 +1,39 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "tagline": "Board exam ke liye - NCERT 10 Social Science ke 22 adhyayon par apni writing aur board tips",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class10/sst/ch01-nationalism-europe.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch02-nationalism-india.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch03-global-world.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch04-age-of-industrialisation.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch05-print-culture.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch06-resources-development.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch07-forest-wildlife.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch08-water-resources.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch09-agriculture.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch10-minerals-energy.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch11-manufacturing.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch12-lifelines.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch13-power-sharing.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch14-federalism.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch15-gender-religion-caste.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch16-political-parties.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch17-outcomes-of-democracy.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch18-development.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch19-sectors.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch20-money-credit.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch21-globalisation.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch22-consumer-rights.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch90-sample-paper.json",
+  "/home/user/School-Connect-4/books/class10/sst/ch91-revision-sheet.json"
+ ],
+ "coverArt": "books/assets/senior-sst-board.jpg",
+ "howToUse": "Har chapter me pehle padho, phir \"Socho aur batao\" muh se karo. Naksha aur timeline khud banao. Board tip ke box alag register me likho - revision se pehle wahin padho."
+}

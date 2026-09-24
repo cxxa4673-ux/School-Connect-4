@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 8,
+  "chapterTitle": "Our Earth",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Our Earth",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Our Earth (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Prithvi (Earth) hamara ghar hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Our Earth (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"prithvi\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Our Earth (GK) - padho, samjho, karo.",
+    "Prithvi (Earth) hamara ghar hai.",
+    "\"prithvi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prithvi par zameen, paani, pahad aur jungle hain."
+  },
+  {
+   "type": "p",
+   "text": "Prithvi gol hai aur ghoomti (rotates) hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "Prithvi par zameen, paani, pahad aur jungle hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Prithvi par zameen, paani, pahad aur jungle hain.",
+    "Prithvi gol hai aur ghoomti (rotates) hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ke paas chaand chakkar lagata hai."
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ko saaf rakho - kachra na fenko."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "Prithvi ke paas chaand chakkar lagata hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"zameen\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Prithvi ke paas chaand chakkar lagata hai.",
+    "Prithvi ko saaf rakho - kachra na fenko.",
+    "\"zameen\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Kya hai"
+   ],
+   "rows": [
+    [
+     "Prithvi",
+     "hamara ghar"
+    ],
+    [
+     "Chaand",
+     "prithvi ka saathi"
+    ],
+    [
+     "Suraj",
+     "roshni deta"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Prithvi ka aakaar kaisa hai?",
+    "Prithvi ko bachane ke 2 upay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Earth art",
+   "text": "Prithvi ka chitr banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "prithvi",
+    "chaand",
+    "zameen",
+    "paani"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Our Earth ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Prithvi (Earth) hamara ghar hai",
+        "Ye baat paath me nahi aati",
+        "Iska Our Earth se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Our Earth ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Prithvi par zameen, paani, pahad aur jungle hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Our Earth ke bare me ek line likho.",
+       "a": "Prithvi (Earth) hamara ghar hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: prithvi"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Our Earth par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

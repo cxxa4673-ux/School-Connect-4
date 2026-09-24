@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 5,
+  "chapterTitle": "Rahim ke Dohe",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Rahim ke Dohe",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rahim ke Dohe - dohe | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Rahim ke dohe - niti (ethics) aur jeevan ki seekh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Rahim ke Dohe - dohe | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"rahim\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Rahim ke Dohe - dohe | bhav-arth, shabd aur abhyas.",
+    "Rahim ke dohe - niti (ethics) aur jeevan ki seekh.",
+    "\"rahim\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dohe chhote par arth gehra - doha chhand me."
+  },
+  {
+   "type": "p",
+   "text": "Vinamrata (humility) ka mahatva - \"bin paani sab soon\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Dohe chhote par arth gehra - doha chhand me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Dohe chhote par arth gehra - doha chhand me.",
+    "Vinamrata (humility) ka mahatva - \"bin paani sab soon\"."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mitra, dhan aur samay ka sahi upyog."
+  },
+  {
+   "type": "p",
+   "text": "Sahyog aur karuna ka bhav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Mitra, dhan aur samay ka sahi upyog. - ise apne shabdon me samjhao.",
+    "\"niti\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mitra, dhan aur samay ka sahi upyog.",
+    "\"niti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: niti-shastra aur bhasha saundarya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Doha ka bhav",
+    "Seekh"
+   ],
+   "rows": [
+    [
+     "Bin paani sab soon",
+     "vinamrata"
+    ],
+    [
+     "Chhoti boond",
+     "ekta ki shakti"
+    ],
+    [
+     "Bade ka samman",
+     "aadar"
+    ]
+   ],
+   "widths": [
+    220,
+    263
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dohe ka chhand kya hai?",
+    "Rahim ne vinamrata par kya kaha?",
+    "Ek doha likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dohe practice",
+   "text": "Kaksha me 2 dohe sunao aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rahim",
+    "doha",
+    "niti",
+    "vinamrata"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Dohe kis bhasha me?",
+       "options": [
+        "Braj/Hindi",
+        "Urdu",
+        "Sanskrit"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Niti ka matlab?",
+       "options": [
+        "sahi vyavhaar ki seekh",
+        "dhan",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Rahim ka poora naam likho.",
+       "a": "Abdul Rahim Khan-e-Khana."
+      },
+      {
+       "q": "Doha chhand me kitni matrayein?",
+       "a": "24."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Do dohe likho aur unka arth likho.",
+       "a": "Apne shabdon me likho: Rahim ke dohe - niti (ethics) aur jeevan ki seekh. Dohe chhote par arth gehra - doha chhand me."
+      },
+      {
+       "q": "Rahim ke sandesh 5 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek naya doha likhne ki koshish karo.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: doha likh kar yaad karo - matra ka dhyan rakho."
+  }
+ ]
+}

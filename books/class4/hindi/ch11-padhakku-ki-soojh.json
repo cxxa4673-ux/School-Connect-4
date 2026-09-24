@@ -1,0 +1,221 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 11,
+  "chapterTitle": "Padhakku ki Soojh (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Padhakku ki Soojh (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Padhakku ki Soojh (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Padhakku (padaku) ladka - padhne ka shauk."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Padhakku ki Soojh (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"padhakku\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Padhakku ki Soojh (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
+    "Padhakku (padaku) ladka - padhne ka shauk.",
+    "\"padhakku\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Soojh (samajh/buddhi) se samasya hal."
+  },
+  {
+   "type": "p",
+   "text": "Padhne ki aadat ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "Soojh (samajh/buddhi) se samasya hal. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Soojh (samajh/buddhi) se samasya hal."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Buddhi aur mehnat milkar safalta deti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kitabon se practical (vyavharik) gyaan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "Buddhi aur mehnat milkar safalta deti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gyaan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Buddhi aur mehnat milkar safalta deti hai.",
+    "Kitabon se practical (vyavharik) gyaan.",
+    "\"gyaan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Doosron ki madad karna - gyaan baantna."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka mool bhav: gyaan ka sahi upyog."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Padhakku",
+     "padhne wala"
+    ],
+    [
+     "Soojh",
+     "samajh"
+    ],
+    [
+     "Upyog",
+     "upyog"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Padhakku ka shauk kya tha?",
+    "Usne soojh kaise lagayi?",
+    "Kahani se kya seekha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Book club",
+   "text": "Dost ke saath ek kitab share karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "padhakku",
+    "soojh",
+    "gyaan",
+    "kitab",
+    "mehnat"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Padhakku ka shauk?",
+       "options": [
+        "padhai",
+        "khel",
+        "sona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Soojh ka matlab?",
+       "options": [
+        "samajh",
+        "mehnat",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gyaan ka sahi upyog?",
+       "options": [
+        "doosron ki madad",
+        "dikhawa",
+        "kaam nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Padhai ka mahatva likho.",
+       "a": "Gyaan aur safalta."
+      },
+      {
+       "q": "Gyaan baantna kaisa hai?",
+       "a": "Achha kaam."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Padhakku (padaku) ladka - padhne ka shauk. Soojh (samajh/buddhi) se samasya hal."
+      },
+      {
+       "q": "Apni padhai ki aadat par 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek kitab padho aur uski 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 20 minute padho - aadat ban jaayegi."
+  }
+ ]
+}

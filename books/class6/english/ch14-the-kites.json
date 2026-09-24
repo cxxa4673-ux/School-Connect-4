@@ -1,0 +1,213 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "The Kites",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "The Kites",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 5 - Culture and Tradition"
+  },
+  {
+   "type": "lead",
+   "text": "Kavita - patang aur aakash."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Unit 5 - Culture and Tradition Kavita - patang aur aakash. - ise apne shabdon me samjhao.",
+    "\"kite\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Unit 5 - Culture and Tradition Kavita - patang aur aakash.",
+    "\"kite\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"Up in the sky so blue and wide,\nMy paper kite begins to glide.\""
+  },
+  {
+   "type": "p",
+   "text": "Patang hawa me udti hai - dhaage ke saath, par azaad si."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "\"Up in the sky so blue and wide,\nMy paper kite begins to glide.\" Patang hawa me udti hai... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "\"Up in the sky so blue and wide,\nMy paper kite begins to glide.\" Patang hawa me udti hai - dhaage ke saath, par azaad si."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachche chhat par khade hoke dhaaga kheenchte hain, patang upar jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Hawa tez ho to patang aur upar - dhaaga tootne par patang azaad."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Bachche chhat par khade hoke dhaaga kheenchte hain, patang upar jaati hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"string\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bachche chhat par khade hoke dhaaga kheenchte hain, patang upar jaati hai.",
+    "Hawa tez ho to patang aur upar - dhaaga tootne par patang azaad.",
+    "\"string\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Uttarayan (Makar Sankranti) me poore Bharat me patangbaazi hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavita ka saar: sapne jaise patang - dhaaga mehnat ka rakhna zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "Aur dhaaga kaatne ke liye \"manjha\" (kaancha) wala dhaaga istemaal na karo - pakshiyon ko chot lagti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavya shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "kite",
+     "patang"
+    ],
+    [
+     "glide",
+     "hawa me chalna"
+    ],
+    [
+     "string",
+     "dhaaga"
+    ],
+    [
+     "breeze",
+     "halki hawa"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Patang kaise udti hai?",
+    "Dhaaga tootne par kya hota hai?",
+    "Manjha dhaaga kyun nahi use karna chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make a kite",
+   "text": "Kagaz, patli lakdi aur dhaage se patang banao. Halki hawa me uda kar dekho - kya seekha likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kite",
+    "breeze",
+    "string",
+    "Uttarayan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Patang kis me udti hai?",
+       "options": [
+        "hawa",
+        "paani",
+        "mitti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita me aakash ka rang?",
+       "options": [
+        "neela",
+        "hara",
+        "laal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Manjha kyun khatarnak hai?",
+       "options": [
+        "pakshiyon ko chot",
+        "hawa",
+        "dhaaga kamzor"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Patangbaazi ka tyohaar kaun sa?",
+       "a": "Makar Sankranti / Uttarayan."
+      },
+      {
+       "q": "\"Breeze\" ka matlab likho.",
+       "a": "Halki hawa."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apni 4 line ki \"patang\" kavita likho.",
+       "a": "Apne shabdon me likho: \"Up in the sky so blue and wide,\nMy paper kite begins to glide.\" Patang hawa me udti hai - dhaage ke saath, par azaad si."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sapne udao, par dhaaga (mehnat) mazboot rakho."
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "Mittu and the Yellow Mango",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Mittu and the Yellow Mango",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mittu tota aur ek peela aam - ye kahani suno."
+  },
+  {
+   "type": "p",
+   "text": "Mittu was a green parrot. He loved mangoes."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-monkey.jpg",
+   "caption": "Bandar aur gilhari - ped par mazedaar khel.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Mittu tota aur ek peela aam - ye kahani suno. - ise apne shabdon me samjhao.",
+    "\"mango (aam)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mittu tota aur ek peela aam - ye kahani suno.",
+    "\"mango (aam)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "One day he saw a big yellow mango on a tree."
+  },
+  {
+   "type": "p",
+   "text": "\"I want that mango!\" said Mittu."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "One day he saw a big yellow mango on a tree. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "One day he saw a big yellow mango on a tree.",
+    "\"I want that mango!\" said Mittu."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "He flew up, but a monkey was sitting near it."
+  },
+  {
+   "type": "p",
+   "text": "\"That mango is mine,\" said the monkey."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "He flew up, but a monkey was sitting near it. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"monkey (bandar)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "He flew up, but a monkey was sitting near it.",
+    "\"That mango is mine,\" said the monkey.",
+    "\"monkey (bandar)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mittu was sad. Then he had an idea."
+  },
+  {
+   "type": "p",
+   "text": "\"Dear monkey, look at that big red banana!\""
+  },
+  {
+   "type": "p",
+   "text": "The monkey ran to look. Mittu took the mango and flew away."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mittu ko kya khaana pasand tha?",
+    "Bandar ne kya kaha?",
+    "Mittu ne aam kaise paya - ladai se ya akal se?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "mango (aam)",
+    "yellow",
+    "monkey (bandar)",
+    "idea",
+    "clever"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Grammar time - \"I want\""
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "I want a mango. I want a book. I want water.",
+    "Ab bolo: I want ___ (apni pasand ki cheez)."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mango day",
+   "text": "Kagaz par ek peela aam banao aur usme laal dots lagao. Neeche likho: \"This is a mango.\" Sabki drawing class me lagao."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Mittu was a ___ parrot.",
+       "options": [
+        "red",
+        "green",
+        "blue"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The mango was ___",
+       "options": [
+        "yellow",
+        "black",
+        "blue"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who was near the mango?",
+       "options": [
+        "a monkey",
+        "a cat",
+        "a cow"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What did Mittu say to the monkey?",
+       "a": "He said, \"Look at that big red banana!\""
+      },
+      {
+       "q": "Was Mittu clever? How do you know?",
+       "a": "Yes, he used an idea to get the mango."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write: I want a ___.",
+       "a": "I want a mango."
+      },
+      {
+       "q": "Draw and colour a mango. Write its colour.",
+       "a": "The mango is yellow."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Akal bade kaam aati hai; ladai se kuch nahi milta."
+  }
+ ]
+}

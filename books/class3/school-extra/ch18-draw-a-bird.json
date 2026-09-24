@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 18,
+  "chapterTitle": "Draw a Bird",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Draw a Bird",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Draw a Bird (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Pakshi ka dhad (body) gola ya anda (oval) jaisa."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.1",
+   "items": [
+    "Draw a Bird (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"pakshi\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Draw a Bird (Drawing) - padho, samjho, karo.",
+    "Pakshi ka dhad (body) gola ya anda (oval) jaisa.",
+    "\"pakshi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sir chhota gola, chonch tribhuj."
+  },
+  {
+   "type": "p",
+   "text": "Pankh aur puchh (tail) ki rekha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.2",
+   "items": [
+    "Sir chhota gola, chonch tribhuj. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Sir chhota gola, chonch tribhuj.",
+    "Pankh aur puchh (tail) ki rekha."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aankh chhota bindu."
+  },
+  {
+   "type": "p",
+   "text": "Rang - kaala, neela, hara ya peela."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.3",
+   "items": [
+    "Rang - kaala, neela, hara ya peela. - ise apne shabdon me samjhao.",
+    "\"pankh\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Rang - kaala, neela, hara ya peela.",
+    "\"pankh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Aakaar"
+   ],
+   "rows": [
+    [
+     "Dhad",
+     "oval"
+    ],
+    [
+     "Sir",
+     "gola"
+    ],
+    [
+     "Chonch",
+     "tribhuj"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chonch kis aakaar se banega?",
+    "Pakshi ke pankh kaise?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bird sketch",
+   "text": "Ek pakshi ka chitr banao aur rang bharo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pakshi",
+    "chonch",
+    "pankh",
+    "aankh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Draw a Bird ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Pakshi ka dhad (body) gola ya anda (oval) jaisa",
+        "Ye baat paath me nahi aati",
+        "Iska Draw a Bird se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Draw a Bird ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Sir chhota gola, chonch tribhuj",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Draw a Bird ke bare me ek line likho.",
+       "a": "Pakshi ka dhad (body) gola ya anda (oval) jaisa"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: pakshi"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Draw a Bird par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

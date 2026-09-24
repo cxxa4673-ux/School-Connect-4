@@ -1,0 +1,210 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 2,
+  "chapterTitle": "States and Capitals",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "States and Capitals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "States and Capitals (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Har rajya ki apni rajdhani hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "States and Capitals (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"rajya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "States and Capitals (GK) - padho, samjho, karo.",
+    "Har rajya ki apni rajdhani hoti hai.",
+    "\"rajya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bihar ki rajdhani Patna."
+  },
+  {
+   "type": "p",
+   "text": "Maharashtra - Mumbai, Tamil Nadu - Chennai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Maharashtra - Mumbai, Tamil Nadu - Chennai. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Maharashtra - Mumbai, Tamil Nadu - Chennai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pashchim Bengal - Kolkata, Rajasthan - Jaipur."
+  },
+  {
+   "type": "p",
+   "text": "Rajya aur rajdhani yaad karo - GK me kaam aayega."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Pashchim Bengal - Kolkata, Rajasthan - Jaipur. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"patna\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Pashchim Bengal - Kolkata, Rajasthan - Jaipur.",
+    "Rajya aur rajdhani yaad karo - GK me kaam aayega.",
+    "\"patna\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rajya",
+    "Rajdhani"
+   ],
+   "rows": [
+    [
+     "Bihar",
+     "Patna"
+    ],
+    [
+     "Pashchim Bengal",
+     "Kolkata"
+    ],
+    [
+     "Rajasthan",
+     "Jaipur"
+    ],
+    [
+     "Kerala",
+     "Thiruvananthapuram"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Patna kis rajya ki rajdhani hai?",
+    "Mumbai kis rajya me hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Capital quiz",
+   "text": "5 rajya aur unki rajdhani likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rajya",
+    "rajdhani",
+    "patna",
+    "mumbai"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "States and Capitals ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Har rajya ki apni rajdhani hoti hai",
+        "Ye baat paath me nahi aati",
+        "Iska States and Capitals se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "States and Capitals ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Bihar ki rajdhani Patna",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "States and Capitals ke bare me ek line likho.",
+       "a": "Har rajya ki apni rajdhani hoti hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: rajya"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "States and Capitals par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

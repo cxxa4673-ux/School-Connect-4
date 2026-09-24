@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Social Science",
+  "chapterNo": 2,
+  "chapterTitle": "India and Her Neighbours",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "India and Her Neighbours",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bharat ke padosi - saat desh, ek parivaar jaisa rishta!"
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke padosi desh: Pakistan, Afghanistan, China (Tibet), Nepal, Bhutan, Bangladesh, Myanmar aur samundar ke paar Sri Lanka aur Maldives."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Bharat ke padosi - saat desh, ek parivaar jaisa rishta! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"padosi (neighbour)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bharat ke padosi - saat desh, ek parivaar jaisa rishta!",
+    "Bharat ke padosi desh: Pakistan, Afghanistan, China (Tibet), Nepal, Bhutan, Bangladesh, Myanmar aur samundar ke paar Sri Lanka aur Maldives.",
+    "\"padosi (neighbour)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki seema lagbhag 15,200 km lambi hai aur samudri seema 7,500 km."
+  },
+  {
+   "type": "p",
+   "text": "Padosiyon ke saath sanbandh: vyapaar, safar, sanskritik aadan-pradan aur safalta ke samjhaute."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Bharat ki seema lagbhag 15,200 km lambi hai aur samudri seema 7,500 km. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bharat ki seema lagbhag 15,200 km lambi hai aur samudri seema 7,500 km.",
+    "Padosiyon ke saath sanbandh: vyapaar, safar, sanskritik aadan-pradan aur safalta ke samjhaute."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke maarg (routes): Himalaya ke darre (Khyber, Nathu La), samudri bandargah (Kandla, Chennai, Vizag)."
+  },
+  {
+   "type": "p",
+   "text": "SAARC aur BIMSTEC jaise sangathan padosiyon ke saath mil kar kaam karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Bharat ke maarg (routes): Himalaya ke darre (Khyber, Nathu La), samudri bandargah... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"vyapaar (trade)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bharat ke maarg (routes): Himalaya ke darre (Khyber, Nathu La), samudri bandargah (Kandla, Chennai, Vizag).",
+    "SAARC aur BIMSTEC jaise sangathan padosiyon ke saath mil kar kaam karte hain.",
+    "\"vyapaar (trade)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Padosi",
+    "Seema ka prakar"
+   ],
+   "rows": [
+    [
+     "Pakistan",
+     "sthal seema (pashchim)"
+    ],
+    [
+     "Nepal, Bhutan",
+     "sthal seema (uttar)"
+    ],
+    [
+     "Bangladesh",
+     "sthal seema (purva)"
+    ],
+    [
+     "Sri Lanka, Maldives",
+     "samudri seema"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bharat ke saat padosi deshon ke naam likho.",
+    "Samudri seema kitni lambi hai?",
+    "SAARC kis liye bana hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Neighbour map",
+   "text": "Bharat ka naksha banao aur saare padosi desh likho. Kaun sa padosi kis disha me hai - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "padosi (neighbour)",
+    "seema (border)",
+    "vyapaar (trade)",
+    "SAARC"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bharat ki seema lagbhag kitni lambi hai?",
+       "options": [
+        "15,200 km",
+        "7,500 km",
+        "5,000 km"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sri Lanka kis taraf hai?",
+       "options": [
+        "dakshin",
+        "uttar",
+        "pashchim"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kandla kya hai?",
+       "options": [
+        "bandargah",
+        "pahar",
+        "nadi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Bharat ke do himalayi padosi likho.",
+       "a": "Nepal aur Bhutan."
+      },
+      {
+       "q": "Darra (pass) kya kaam aata hai?",
+       "a": "Pahad ke paar aane-jaane ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek padosi desh ke baare me 5 line likho - capital, bhasha, khaana, ek khaas baat.",
+       "a": "Apne shabdon me likho: Bharat ke padosi desh: Pakistan, Afghanistan, China (Tibet), Nepal, Bhutan, Bangladesh, Myanmar aur samundar ke paar Sri Lanka aur Maldives. Bharat ki seema lagbhag 15,200 km lambi hai aur samudri seema 7,500 km."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Padosi se mil kar rehna hi samajhdari hai."
+  }
+ ]
+}

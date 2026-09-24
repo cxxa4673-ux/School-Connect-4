@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 22,
+  "chapterTitle": "Sports and Its Rules",
+  "level": "middle"
+ },
+ "chapterNo": 22,
+ "chapterTitle": "Sports and Its Rules",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sports and Its Rules (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Khel ke niyam sabke liye ek - samanata."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 22.1",
+   "items": [
+    "Sports and Its Rules (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"rules\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sports and Its Rules (Health & PE) - padho, samjho, karo.",
+    "Khel ke niyam sabke liye ek - samanata.",
+    "\"rules\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Cricket - 11 khiladi, umpire ka faisla."
+  },
+  {
+   "type": "p",
+   "text": "Basketball - 5 khiladi, 4 quarter."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 22.2",
+   "items": [
+    "Cricket - 11 khiladi, umpire ka faisla. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Cricket - 11 khiladi, umpire ka faisla.",
+    "Basketball - 5 khiladi, 4 quarter."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kabaddi - 7 khiladi, 2 half."
+  },
+  {
+   "type": "p",
+   "text": "Referee ka samman - khiladi ka dharma."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 22.3",
+   "items": [
+    "Referee ka samman - khiladi ka dharma. - ise apne shabdon me samjhao.",
+    "\"referee\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Referee ka samman - khiladi ka dharma.",
+    "\"referee\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khel",
+    "Khiladi"
+   ],
+   "rows": [
+    [
+     "Cricket",
+     "11"
+    ],
+    [
+     "Basketball",
+     "5"
+    ],
+    [
+     "Kabaddi",
+     "7"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Basketball me kitne khiladi?",
+    "Umpire ka kaam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rule book",
+   "text": "Do khelon ke niyam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rules",
+    "umpire",
+    "referee",
+    "fair play"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sports and Its Rules ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Khel ke niyam sabke liye ek - samanata",
+        "Ye baat paath me nahi aati",
+        "Iska Sports and Its Rules se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sports and Its Rules ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Cricket - 11 khiladi, umpire ka faisla",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sports and Its Rules ke bare me ek line likho.",
+       "a": "Khel ke niyam sabke liye ek - samanata"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: rules"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Sports and Its Rules par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

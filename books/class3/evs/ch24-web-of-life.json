@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 24,
+  "chapterTitle": "Web of Life",
+  "level": "primary"
+ },
+ "chapterNo": 24,
+ "chapterTitle": "Web of Life",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ped, keede, chidiya, billi - sab ek jaal se jude hain. Ek bhi khatm ho to farak padta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Kudrat me sab jeev ek dusre par nirbhar hain. Paudha sooraj se khaana banata hai, keeda paudha khata hai, chidiya keeda khati hai, billi chidiya par najar rakhti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 24.1",
+   "items": [
+    "Ped, keede, chidiya, billi - sab ek jaal se jude hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"jaal (web)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ped, keede, chidiya, billi - sab ek jaal se jude hain.",
+    "Ek bhi khatm ho to farak padta hai!",
+    "\"jaal (web)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaun",
+    "Khaata hai",
+    "Kaun khata hai ise"
+   ],
+   "rows": [
+    [
+     "Paudha (ghaas)",
+     "sooraj, paani, mitti",
+     "gaay, keede"
+    ],
+    [
+     "Tiddi (keeda)",
+     "patte",
+     "chidiya"
+    ],
+    [
+     "Chidiya",
+     "tiddi, beej",
+     "billi"
+    ],
+    [
+     "Billi",
+     "chuha, chidiya",
+     "kutta / sher"
+    ],
+    [
+     "Sher",
+     "hiran, gaay",
+     "koi nahi"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kaun paudhe ko khata hai?",
+    "Agar saare keede khatam ho jayein to kya hoga?",
+    "Sabse upar kaun hai is jaal me?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 24.2",
+   "items": [
+    "\"Tiddi (keeda)\" kya hota hai?"
+   ],
+   "answers": [
+    "patte"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Zindagi ka jaal",
+   "text": "Kagaz par 6 jeevon ke naam likho aur teer (arrows) se jodo ki kaun kisko khata hai. Dekho kitna bada jaal banta hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jaal (web)",
+    "khaana (food)",
+    "nirbhar (depend)",
+    "jeev (living being)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tiddi kya khati hai?",
+       "options": [
+        "patte",
+        "doodh",
+        "roti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chidiya kis par najar rakhti hai?",
+       "options": [
+        "tiddi",
+        "patthar",
+        "kitaab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Web of life ka matlab?",
+       "options": [
+        "sab jeev jude hain",
+        "sab alag hain",
+        "sirf jaanwar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do jeev batao jo paudhe khaate hain.",
+       "a": "Gaay aur tiddi."
+      },
+      {
+       "q": "Agar ek jeev khatam ho jaye to kya hoga?",
+       "a": "Doosre jeev bhi prabhavit honge - khaana kam ho jayega."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek chhota web of life banao aur likho (5 jeev).",
+       "a": "Jaise: ghaas -> tiddi -> chidiya -> billi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 24.3",
+   "items": [
+    "Kagaz par 6 jeevon ke naam likho aur teer (arrows) se jodo ki kaun kisko khata hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"nirbhar (depend)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kagaz par 6 jeevon ke naam likho aur teer (arrows) se jodo ki kaun kisko khata hai.",
+    "Dekho kitna bada jaal banta hai.",
+    "\"nirbhar (depend)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kudrat ka jaal na tootne do - har jeev zaroori hai."
+  }
+ ]
+}

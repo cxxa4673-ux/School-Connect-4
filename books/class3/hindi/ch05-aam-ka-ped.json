@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 5,
+  "chapterTitle": "Aam ka Ped (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Aam ka Ped (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aam ka Ped (Kahani) - kahani | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Aam (mango) ka ped - gaon ka sabse priya ped."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/story-mango.jpg",
+   "caption": "Pakke aam aur bacche.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Aam ka Ped (Kahani) - kahani | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"aam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aam ka Ped (Kahani) - kahani | padho, samjho aur abhyas karo.",
+    "Aam (mango) ka ped - gaon ka sabse priya ped.",
+    "\"aam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ped par chhaya (shade), fal aur panchi."
+  },
+  {
+   "type": "p",
+   "text": "Ped ka bachpan (paudha) aur badhna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Ped par chhaya (shade), fal aur panchi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ped par chhaya (shade), fal aur panchi.",
+    "Ped ka bachpan (paudha) aur badhna."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ped katne se sabko nuksaan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: prakriti, chhaya aur paryavaran."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Vishay: prakriti, chhaya aur paryavaran. - ise apne shabdon me samjhao.",
+    "\"chhaya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vishay: prakriti, chhaya aur paryavaran.",
+    "\"chhaya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chhaya",
+     "shade"
+    ],
+    [
+     "Paudha",
+     "plant"
+    ],
+    [
+     "Nuksaan",
+     "harm"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aam ka ped kya deta hai?",
+    "Ped bachane ke liye kya karein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Plant care",
+   "text": "Ek paudhe ko paani do aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aam",
+    "ped",
+    "chhaya",
+    "fal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ped se kya milta hai?",
+       "options": [
+        "chhaya aur fal",
+        "paisa",
+        "kapda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ped katne se kya hota hai?",
+       "options": [
+        "nuksaan",
+        "fayda",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek ped ka naam likho.",
+       "a": "Aam, neem, peepal."
+      },
+      {
+       "q": "Ped lagane ka mahina kya hai?",
+       "a": "Barish ke shuru me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Aam ke ped par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Ped bachane ke 3 upay likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek paudha lagao aur uska naam likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: ped ke hisso ke naam likho (jadi, tana, patti)."
+  }
+ ]
+}

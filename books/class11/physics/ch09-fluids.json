@@ -1,0 +1,444 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 9,
+  "chapterTitle": "Mechanical Properties of Fluids",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Mechanical Properties of Fluids",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mechanical Properties of Fluids - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Drav (fluid) me saila (dam) aur dabav (pressure) - dabav P = F/A; gehrai par dabav P = rho g h."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Mechanical Properties of Fluids - concept + numerical, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"mechanical properties of fluids\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mechanical Properties of Fluids - concept + numerical, board pattern me.",
+    "Drav (fluid) me saila (dam) aur dabav (pressure) - dabav P = F/A; gehrai par dabav P = rho g h.",
+    "\"mechanical properties of fluids\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pascal ka niyam: dabav har disha me barabar - hydraulic lift isi par chalti hai."
+  },
+  {
+   "type": "p",
+   "text": "Aplavan (buoyancy): Archimedes ka siddhant - adh-vaasa (immersed) vastu par upar ki taraf bal = hataya gaya drav ka bhaar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Pascal ka niyam: dabav har disha me barabar - hydraulic lift isi par chalti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Pascal ka niyam: dabav har disha me barabar - hydraulic lift isi par chalti hai.",
+    "Aplavan (buoyancy): Archimedes ka siddhant - adh-vaasa (immersed) vastu par upar ki taraf bal = hataya gaya drav ka bhaar."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tairna (floating) tab jab vastu ka ghanatva drav se kam ho."
+  },
+  {
+   "type": "p",
+   "text": "Satal (streamline) pravah aur vikshubdh (turbulent) pravah me farak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Tairna (floating) tab jab vastu ka ghanatva drav se kam ho. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"mechanical properties of fluids\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Tairna (floating) tab jab vastu ka ghanatva drav se kam ho.",
+    "Satal (streamline) pravah aur vikshubdh (turbulent) pravah me farak.",
+    "\"mechanical properties of fluids\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Satalta ka samikaran (equation of continuity): A1 v1 = A2 v2 - pipe patli to chaal tez."
+  },
+  {
+   "type": "p",
+   "text": "Bernoulli ka pramey: P + (1/2) rho v^2 + rho g h = sthir; chaal tez to dabav kam."
+  },
+  {
+   "type": "p",
+   "text": "Shyyanata (viscosity): drav ki andar ki ragad; Stokes ka niyam F = 6 pi eta r v."
+  },
+  {
+   "type": "p",
+   "text": "Prisht tanao (surface tension): drav ki satah jaise parda - bunde gol aur kiran (capillary) me paani chadhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Reynolds number (Re) se batata hai pravah satal hoga ya vikshubdh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Siddhant",
+    "Sutra",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Dabav",
+     "P = rho g h",
+     "dam ka paani"
+    ],
+    [
+     "Aplavan",
+     "F = rho V g",
+     "nau (ship)"
+    ],
+    [
+     "Bernoulli",
+     "P + 1/2 rho v^2 = sthir",
+     "aeroplane ka pal"
+    ],
+    [
+     "Stokes",
+     "F = 6 pi eta r v",
+     "bundey ka girna"
+    ]
+   ],
+   "widths": [
+    150,
+    220,
+    113
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Archimedes ka siddhant likho.",
+    "Bernoulli ka ek upyog likho.",
+    "Prisht tanao ka udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Float test",
+   "text": "Ek santra chhilke ke saath aur bina chhilke paani me daalo - kya hua? 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mechanical properties of fluids"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Archimedes aur Bernoulli - dono ke statements + numerical."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: mechanical properties of fluids.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Dabav ka sutra?",
+       "options": [
+        "rho g h",
+        "rho v",
+        "F v"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Aplavan bal kis taraf?",
+       "options": [
+        "upar",
+        "niche",
+        "bagal"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Bernoulli me chaal tez to dabav?",
+       "options": [
+        "kam",
+        "zyada",
+        "same"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Shyyanata ka unit?",
+       "options": [
+        "N s/m^2",
+        "N/m^2",
+        "joule"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Bunda gol kyun?",
+       "options": [
+        "prisht tanao",
+        "dabav",
+        "shyyanata"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Mechanical Properties of Fluids - concept + numerical, board pattern me\nKathan II: Drav (fluid) me saila (dam) aur dabav (pressure) - dabav P = F/A; gehrai par dabav P =...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Hydraulic lift kaise chalti hai?",
+       "a": "Pascal niyam - chhote piston par bal.",
+       "marks": 2
+      },
+      {
+       "q": "Kiranta (capillary) kya hai?",
+       "a": "Patli nali me drav ka upar chadhna.",
+       "marks": 2
+      },
+      {
+       "q": "Reynolds number kya batata hai?",
+       "a": "Pravah satal ya vikshubdh.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Dabav\" aur \"Aplavan\" me do farak likho.",
+       "a": "Dabav - P = rho g h; Aplavan - F = rho V g",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Satalta ka samikaran (equation of continuity): A1 v1 = A2 v2 - pipe...",
+       "a": "Satalta ka samikaran (equation of continuity): A1 v1 = A2 v2 - pipe patli to chaal tez",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Mechanical Properties of Fluids - concept + numerical, board pattern...",
+       "a": "Mechanical Properties of Fluids - concept + numerical, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Drav (fluid) me saila (dam) aur dabav (pressure) - dabav P = F/A;...",
+       "a": "Drav (fluid) me saila (dam) aur dabav (pressure) - dabav P = F/A; gehrai par dabav P = rho g h",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Mechanical Properties of Fluids - concept + numerical, board pattern me Drav (fluid) me saila (dam) aur dabav (pressure) - dabav P = F/A; gehrai par dabav P = rho g h. Pascal ka niyam: dabav har disha me barabar - hydraulic lift isi par chalti hai",
+       "sub": [
+        {
+         "q": "Passage ke anusaar mechanical properties of fluids ke baare me likha hai - do line me batao.",
+         "a": "Mechanical Properties of Fluids - concept + numerical, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Drav (fluid) me saila (dam) aur dabav (pressure) - dabav P = F/A; gehrai par dabav P = rho g h",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Pascal ka niyam: dabav har disha me barabar - hydraulic lift isi par chalti hai",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek 0.5 m^3 lakdi paani me tairi hai - aplavan bal nikaalo (rho = 1000 kg/m^3, g = 10).",
+       "a": "F = rho V g = 1000 x 0.5 x 10 = 5000 N.",
+       "marks": 5
+      },
+      {
+       "q": "5 m gehre paani me dabav nikaalo (rho = 1000, g = 10).",
+       "a": "P = 50,000 Pa = 50 kPa.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Dabav ka sutra?",
+    "options": [
+     "rho g h",
+     "rho v",
+     "F v"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Aplavan bal kis taraf?",
+    "options": [
+     "upar",
+     "niche",
+     "bagal"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bernoulli me chaal tez to dabav?",
+    "options": [
+     "kam",
+     "zyada",
+     "same"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Shyyanata ka unit?",
+    "options": [
+     "N s/m^2",
+     "N/m^2",
+     "joule"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bunda gol kyun?",
+    "options": [
+     "prisht tanao",
+     "dabav",
+     "shyyanata"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Hydraulic lift kaise chalti hai?",
+    "a": "Pascal niyam - chhote piston par bal."
+   },
+   {
+    "q": "Kiranta (capillary) kya hai?",
+    "a": "Patli nali me drav ka upar chadhna."
+   },
+   {
+    "q": "Reynolds number kya batata hai?",
+    "a": "Pravah satal ya vikshubdh."
+   }
+  ],
+  "long": [
+   {
+    "q": "Ek 0.5 m^3 lakdi paani me tairi hai - aplavan bal nikaalo (rho = 1000 kg/m^3, g = 10).",
+    "a": "F = rho V g = 1000 x 0.5 x 10 = 5000 N."
+   },
+   {
+    "q": "5 m gehre paani me dabav nikaalo (rho = 1000, g = 10).",
+    "a": "P = 50,000 Pa = 50 kPa."
+   },
+   {
+    "q": "Bernoulli ka ek upyog vistar se likho (aeroplane ka pal).",
+    "a": "Upar tez hawa, kam dabav, upar lift."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Jimmed (dam) ki deewar niche mote kyun? - 4 line likho.",
+    "a": "Gehrai par dabav zyada hota hai."
+   }
+  ]
+ }
+}

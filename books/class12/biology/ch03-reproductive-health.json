@@ -1,0 +1,434 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 3,
+  "chapterTitle": "Reproductive Health",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Reproductive Health",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Reproductive Health - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Prajanan swasthya - shaaririk, mansik aur samajik swasthya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Reproductive Health - board pattern: concept + diagram + short answer. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"reproductive health\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Reproductive Health - board pattern: concept + diagram + short answer.",
+    "Prajanan swasthya - shaaririk, mansik aur samajik swasthya.",
+    "\"reproductive health\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya vriddhi (population growth) - vishv me sabse bada mudda."
+  },
+  {
+   "type": "p",
+   "text": "Parivar kalyan (family planning) ke tarike: goli, condom, IUD, nasbandi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Jansankhya vriddhi (population growth) - vishv me sabse bada mudda. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Jansankhya vriddhi (population growth) - vishv me sabse bada mudda.",
+    "Parivar kalyan (family planning) ke tarike: goli, condom, IUD, nasbandi."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "MTP (medical termination of pregnancy) - kanoon aur suraksha."
+  },
+  {
+   "type": "p",
+   "text": "STD/RTI - surakshit sambandh aur jaanch ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "MTP (medical termination of pregnancy) - kanoon aur suraksha. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"reproductive health\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "MTP (medical termination of pregnancy) - kanoon aur suraksha.",
+    "STD/RTI - surakshit sambandh aur jaanch ka mahatva.",
+    "\"reproductive health\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Napunsakta (infertility) aur ilaaj: IVF, ZIFT, GIFT, IUI."
+  },
+  {
+   "type": "p",
+   "text": "ART (assisted reproductive technology) - test tube baby aur surrogacy."
+  },
+  {
+   "type": "p",
+   "text": "Kishoravastha (adolescence) me badlav aur shaikshik jaankari."
+  },
+  {
+   "type": "p",
+   "text": "Ling bhed-bhav (gender issue) aur samajik jaagrukta."
+  },
+  {
+   "type": "p",
+   "text": "Sahi jaankari, sahi samay par - bimari se bachav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Condom",
+     "garbhdharan rokna aur STD se bachav"
+    ],
+    [
+     "IVF",
+     "test tube baby"
+    ],
+    [
+     "MTP",
+     "pregnancy samapt karna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Family planning ke 3 tarike likho.",
+    "IVF kya hai?",
+    "STD se kaise bachein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Health fact",
+   "text": "Ek poster banau: \"Sahi jaankari, surakshit jeevan\" - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "reproductive health"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: family planning aur ART - board me 3 mark ke sawaal."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: reproductive health.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Condom kya rokta hai?",
+       "options": [
+        "garbhdharan",
+        "hormone",
+        "doodh"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Test tube baby me?",
+       "options": [
+        "IVF",
+        "IUI",
+        "MTP"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IUD ka doosra naam?",
+       "options": [
+        "loop",
+        "chip",
+        "gel"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "STD ka matlab?",
+       "options": [
+        "sexually transmitted disease",
+        "skin disease",
+        "heart disease"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "ART ka ek udaharan?",
+       "options": [
+        "ZIFT",
+        "X-ray",
+        "ECG"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Reproductive Health - board pattern: concept + diagram + short answer\nKathan II: Prajanan swasthya - shaaririk, mansik aur samajik swasthya",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Reproductive health kya hai?",
+       "a": "Prajanan se juda poora swasthya.",
+       "marks": 2
+      },
+      {
+       "q": "Surrogacy kya hai?",
+       "a": "Doosri mahila bachche ko janm de.",
+       "marks": 2
+      },
+      {
+       "q": "Lactational amenorrhea ka matlab.",
+       "a": "Doodh pilane ke samay periods rukna.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Condom\" aur \"IVF\" me do farak likho.",
+       "a": "Condom - garbhdharan rokna aur STD se bachav; IVF - test tube baby",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Reproductive Health - board pattern: concept + diagram + short answer",
+       "a": "Reproductive Health - board pattern: concept + diagram + short answer",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Prajanan swasthya - shaaririk, mansik aur samajik swasthya",
+       "a": "Prajanan swasthya - shaaririk, mansik aur samajik swasthya",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Jansankhya vriddhi (population growth) - vishv me sabse bada mudda",
+       "a": "Jansankhya vriddhi (population growth) - vishv me sabse bada mudda",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Reproductive Health - board pattern: concept + diagram + short answer Prajanan swasthya - shaaririk, mansik aur samajik swasthya. Jansankhya vriddhi (population growth) - vishv me sabse bada mudda",
+       "sub": [
+        {
+         "q": "Passage ke anusaar reproductive health ke baare me likha hai - do line me batao.",
+         "a": "Reproductive Health - board pattern: concept + diagram + short answer",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Prajanan swasthya - shaaririk, mansik aur samajik swasthya",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Jansankhya vriddhi (population growth) - vishv me sabse bada mudda",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Family planning ke 4 tarike likho aur samjhao.",
+       "a": "Apne shabdon me likho: Prajanan swasthya - shaaririk, mansik aur samajik swasthya. Jansankhya vriddhi (population growth) - vishv me sabse bada mudda.",
+       "marks": 5
+      },
+      {
+       "q": "ART ke 3 tarike likho.",
+       "a": "IVF, ZIFT, GIFT.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Condom kya rokta hai?",
+    "options": [
+     "garbhdharan",
+     "hormone",
+     "doodh"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Test tube baby me?",
+    "options": [
+     "IVF",
+     "IUI",
+     "MTP"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "IUD ka doosra naam?",
+    "options": [
+     "loop",
+     "chip",
+     "gel"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "STD ka matlab?",
+    "options": [
+     "sexually transmitted disease",
+     "skin disease",
+     "heart disease"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "ART ka ek udaharan?",
+    "options": [
+     "ZIFT",
+     "X-ray",
+     "ECG"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Reproductive health kya hai?",
+    "a": "Prajanan se juda poora swasthya."
+   },
+   {
+    "q": "Surrogacy kya hai?",
+    "a": "Doosri mahila bachche ko janm de."
+   },
+   {
+    "q": "Lactational amenorrhea ka matlab.",
+    "a": "Doodh pilane ke samay periods rukna."
+   }
+  ],
+  "long": [
+   {
+    "q": "Family planning ke 4 tarike likho aur samjhao.",
+    "a": "Apne shabdon me likho: Prajanan swasthya - shaaririk, mansik aur samajik swasthya. Jansankhya vriddhi (population growth) - vishv me sabse bada mudda."
+   },
+   {
+    "q": "ART ke 3 tarike likho.",
+    "a": "IVF, ZIFT, GIFT."
+   },
+   {
+    "q": "Kishoravastha me swasthya ki 3 batein likho.",
+    "a": "Santulit aahaar, vyayam, sahi jaankari."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Sahi jaankari phailane ke 3 tarike likho (5 line).",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   }
+  ]
+ }
+}

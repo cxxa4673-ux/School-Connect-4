@@ -1,0 +1,170 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 27,
+  "chapterTitle": "Chuskit Goes to School",
+  "level": "primary"
+ },
+ "chapterNo": 27,
+ "chapterTitle": "Chuskit Goes to School",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chuskit wheelchair par hai - par uske sapne bade hain!"
+  },
+  {
+   "type": "p",
+   "text": "Chuskit Ladakh me rehti hai. Chhoti umar me ek durghatna me uske pair chalne band ho gaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 27.1",
+   "items": [
+    "Chuskit wheelchair par hai - par uske sapne bade hain! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"wheelchair\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chuskit wheelchair par hai - par uske sapne bade hain!",
+    "Chhoti umar me ek durghatna me uske pair chalne band ho gaye.",
+    "\"wheelchair\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pehle wo school nahi ja paati thi kyunki raste me seerhiyan aur patthar the."
+  },
+  {
+   "type": "p",
+   "text": "Gaon ke logon ne milkar uske liye ek ramp aur saaf raasta banaya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 27.2",
+   "items": [
+    "Pehle wo school nahi ja paati thi kyunki raste me seerhiyan aur patthar the. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Pehle wo school nahi ja paati thi kyunki raste me seerhiyan aur patthar the.",
+    "Pehle wo school nahi ja paati thi kyunki raste me seerhiyan aur patthar the."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ab Chuskit school jaati hai, dost banati hai aur apne sapne dekhti hai."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chuskit school kyun nahi ja paati thi?",
+    "Gaon walon ne kya kiya?",
+    "Chuskit ab kya karti hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 27.3",
+   "items": [
+    "Ab Chuskit school jaati hai, dost banati hai aur apne sapne dekhti hai. - ise apne shabdon me samjhao.",
+    "\"ramp\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ab Chuskit school jaati hai, dost banati hai aur apne sapne dekhti hai.",
+    "\"ramp\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sabke liye raasta",
+   "text": "Apne school me dekho - kya raasta wheelchair wale dost ke liye aasan hai? 3 sujhav likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "wheelchair",
+    "raasta (path)",
+    "ramp",
+    "sapna (dream)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chuskit kahan rehti hai?",
+       "options": [
+        "Ladakh",
+        "Kerala",
+        "Goa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaon walon ne kya banaya?",
+       "options": [
+        "ramp aur saaf raasta",
+        "nayi gaadi",
+        "ped"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chuskit ab kya karti hai?",
+       "options": [
+        "school jaati hai",
+        "ghar me rehti hai",
+        "dukan chalati hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Chuskit ko pehle kis cheez se dikkat thi?",
+       "a": "Seerhiyan aur patthar wala raasta."
+      },
+      {
+       "q": "Sabke liye school aasan banane ke liye kya chahiye?",
+       "a": "Ramp, chauda darwaza, sahara."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne school me ek divyang dost ki madad ke liye 3 kaam likho.",
+       "a": "Apne shabdon me likho: Chuskit Ladakh me rehti hai. Chhoti umar me ek durghatna me uske pair chalne band ho gaye. Pehle wo school nahi ja paati thi kyunki raste me seerhiyan aur patthar the."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sabke liye suvidha banane se sab padh paate hain - milkar koshish karo."
+  }
+ ]
+}

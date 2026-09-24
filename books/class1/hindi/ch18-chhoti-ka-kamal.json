@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 18,
+  "chapterTitle": "Chhoti ka Kamal (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Chhoti ka Kamal (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chhoti ka Kamal (Kahani) - kahani | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "p",
+   "text": "Chhoti (chhoti ladki) ka kamal (wonderful kaam)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.1",
+   "items": [
+    "Chhoti ka Kamal (Kahani) - kahani | padho, samjho aur khush ho jao. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"chhoti\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chhoti ka Kamal (Kahani) - kahani | padho, samjho aur khush ho jao.",
+    "Chhoti (chhoti ladki) ka kamal (wonderful kaam).",
+    "\"chhoti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Buddhi (cleverness) se problem hal."
+  },
+  {
+   "type": "p",
+   "text": "Umar chhoti ho par soch badi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.2",
+   "items": [
+    "Buddhi (cleverness) se problem hal. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Buddhi (cleverness) se problem hal."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mehnat aur soch se kuch bhi mumkin."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: buddhi, mehnat aur hosla."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.3",
+   "items": [
+    "Mehnat aur soch se kuch bhi mumkin. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"buddhi\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mehnat aur soch se kuch bhi mumkin.",
+    "Vishay: buddhi, mehnat aur hosla.",
+    "\"buddhi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Kamal",
+     "wonder"
+    ],
+    [
+     "Buddhi",
+     "cleverness"
+    ],
+    [
+     "Mumkin",
+     "possible"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chhoti ne kya kiya?",
+    "Buddhi ka udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Clever task",
+   "text": "Ek paheli suljhao aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chhoti",
+    "kamal",
+    "buddhi",
+    "hosla"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Chhoti (chhoti ladki) ka kamal (wonderful kaam). Buddhi (cleverness) se problem hal."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Chhoti (chhoti ladki) ka kamal (wonderful kaam). Buddhi (cleverness) se problem hal."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Chhoti (chhoti ladki) ka kamal (wonderful kaam). Buddhi (cleverness) se problem hal."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: \"maine kiya\" wali line likho."
+  }
+ ]
+}

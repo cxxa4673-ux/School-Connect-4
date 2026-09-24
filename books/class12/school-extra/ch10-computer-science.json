@@ -1,0 +1,428 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 10,
+  "chapterTitle": "Computer Science / Informatics Practices",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Computer Science / Informatics Practices",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Computer Science / Informatics Practices - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "p",
+   "text": "Python me functions - def, argument, return value."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "Computer Science / Informatics Practices - Class 12 board pattern: shabd, udaharan aur... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Computer Science / Informatics Practices - Class 12 board pattern: shabd, udaharan aur exam tip.",
+    "Python me functions - def, argument, return value."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "File handling - text file kholna, padhna, likhna."
+  },
+  {
+   "type": "p",
+   "text": "Data structures: list, tuple, dictionary aur unke methods."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "File handling - text file kholna, padhna, likhna. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "File handling - text file kholna, padhna, likhna.",
+    "Data structures: list, tuple, dictionary aur unke methods."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Stack aur queue - data ka aavagman."
+  },
+  {
+   "type": "p",
+   "text": "Database (SQL): table banana, INSERT, SELECT, WHERE."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "Stack aur queue - data ka aavagman. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Stack aur queue - data ka aavagman.",
+    "Database (SQL): table banana, INSERT, SELECT, WHERE."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Joins aur aggregate functions (SUM, AVG, COUNT)."
+  },
+  {
+   "type": "p",
+   "text": "Computer networks: protocol, IP address, topologies."
+  },
+  {
+   "type": "p",
+   "text": "Data communication: bandwidth, switching, aur modem."
+  },
+  {
+   "type": "p",
+   "text": "Cyber kanoon aur suraksha - IT Act, privacy."
+  },
+  {
+   "type": "p",
+   "text": "Project work - data se report banana."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Function",
+     "kaam ka block"
+    ],
+    [
+     "SQL",
+     "database ki bhasha"
+    ],
+    [
+     "Protocol",
+     "baatcheet ke niyam"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Function kyun likhte hain?",
+    "SQL me SELECT ka kaam?",
+    "Stack aur queue me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mini program",
+   "text": "Python me apne 5 vishay ke marks ka list banao - average nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "computer science / informatics practices"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: program aur SQL query likhne ke baad output likho - warna marks kat te hain."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Function banane ke liye?",
+       "options": [
+        "def",
+        "print",
+        "for"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "SQL me data nikalne ke liye?",
+       "options": [
+        "SELECT",
+        "DELETE",
+        "DROP"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Stack ka kaam?",
+       "options": [
+        "LIFO",
+        "FIFO",
+        "random"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IP address kis liye?",
+       "options": [
+        "network me pehchaan",
+        "printing",
+        "storage"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "File kholne ke liye?",
+       "options": [
+        "open()",
+        "read",
+        "list"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Computer Science / Informatics Practices - Class 12 board pattern: shabd, udaharan aur...\nKathan II: Python me functions - def, argument, return value",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "FIFO kya hai?",
+       "a": "Pehle aaya, pehle gaya (queue).",
+       "marks": 2
+      },
+      {
+       "q": "DBMS kya hai?",
+       "a": "Database management system.",
+       "marks": 2
+      },
+      {
+       "q": "Ek protocol likho.",
+       "a": "HTTP / TCP-IP.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Function\" aur \"SQL\" me do farak likho.",
+       "a": "Function - kaam ka block; SQL - database ki bhasha",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Computer Science / Informatics Practices - Class 12 board pattern:...",
+       "a": "Computer Science / Informatics Practices - Class 12 board pattern: shabd, udaharan aur exam tip",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Python me functions - def, argument, return value",
+       "a": "Python me functions - def, argument, return value",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: File handling - text file kholna, padhna, likhna",
+       "a": "File handling - text file kholna, padhna, likhna",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Python me 5 numbers ka average nikalne ka program likho.",
+       "a": "sum(list)/len(list).",
+       "marks": 5
+      },
+      {
+       "q": "SQL me table banao aur 2 records daalo.",
+       "a": "CREATE TABLE + INSERT.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Computer Science / Informatics Practices - Class 12 board pattern: shabd, udaharan aur exam tip Python me functions - def, argument, return value. File handling - text file kholna, padhna, likhna",
+       "sub": [
+        {
+         "q": "Passage ke anusaar Computer Science / Informatics Practices ke baare me likha hai - do line me batao.",
+         "a": "Computer Science / Informatics Practices - Class 12 board pattern: shabd, udaharan aur exam tip",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Python me functions - def, argument, return value",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "File handling - text file kholna, padhna, likhna",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Function banane ke liye?",
+    "options": [
+     "def",
+     "print",
+     "for"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "SQL me data nikalne ke liye?",
+    "options": [
+     "SELECT",
+     "DELETE",
+     "DROP"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Stack ka kaam?",
+    "options": [
+     "LIFO",
+     "FIFO",
+     "random"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "IP address kis liye?",
+    "options": [
+     "network me pehchaan",
+     "printing",
+     "storage"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "File kholne ke liye?",
+    "options": [
+     "open()",
+     "read",
+     "list"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "FIFO kya hai?",
+    "a": "Pehle aaya, pehle gaya (queue)."
+   },
+   {
+    "q": "DBMS kya hai?",
+    "a": "Database management system."
+   },
+   {
+    "q": "Ek protocol likho.",
+    "a": "HTTP / TCP-IP."
+   }
+  ],
+  "long": [
+   {
+    "q": "Python me 5 numbers ka average nikalne ka program likho.",
+    "a": "sum(list)/len(list)."
+   },
+   {
+    "q": "SQL me table banao aur 2 records daalo.",
+    "a": "CREATE TABLE + INSERT."
+   },
+   {
+    "q": "Network ke 3 labh likho.",
+    "a": "Sharing, communication, speed."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Apne school ke computer lab ka ek sudhaar likho (5 line).",
+    "a": "Apne aas-paas dekh kar likho."
+   }
+  ]
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Faslon ke Tyohar (Nibandh)",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Faslon ke Tyohar (Nibandh)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Faslon ke Tyohar (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Fasal (crop) ke katne par manaye jaane wale tyohaar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Faslon ke Tyohar (Nibandh) - nibandh | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"fasal\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Faslon ke Tyohar (Nibandh) - nibandh | bhav-arth, shabd aur abhyas.",
+    "Fasal (crop) ke katne par manaye jaane wale tyohaar.",
+    "\"fasal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Baisakhi (Punjab), Pongal (Tamil Nadu), Bihu (Assam), Onam (Kerala)."
+  },
+  {
+   "type": "p",
+   "text": "Kisan (farmer) ka shram aur khushi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Baisakhi (Punjab), Pongal (Tamil Nadu), Bihu (Assam), Onam (Kerala). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Baisakhi (Punjab), Pongal (Tamil Nadu), Bihu (Assam), Onam (Kerala).",
+    "Kisan (farmer) ka shram aur khushi."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tyohaar se ekta (unity) - poora desh milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Fasal ke saath mausam (weather) ka sambandh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Tyohaar se ekta (unity) - poora desh milta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kisan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Tyohaar se ekta (unity) - poora desh milta hai.",
+    "Fasal ke saath mausam (weather) ka sambandh.",
+    "\"kisan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anna (food) ka samman aur tyohaar ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki vividhata (diversity) ke rang."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tyohaar",
+    "Rajya"
+   ],
+   "rows": [
+    [
+     "Baisakhi",
+     "Punjab"
+    ],
+    [
+     "Pongal",
+     "Tamil Nadu"
+    ],
+    [
+     "Bihu",
+     "Assam"
+    ],
+    [
+     "Onam",
+     "Kerala"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Fasal katne ka tyohaar kya dikhata hai?",
+    "4 tyohaar aur rajya likho.",
+    "Kisan ka mahatva?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Harvest list",
+   "text": "Apne kshetra ki 5 faslein likho aur unka samay."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "fasal",
+    "tyohaar",
+    "kisan",
+    "Baisakhi",
+    "anna"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Baisakhi kis rajya ka?",
+       "options": [
+        "Punjab",
+        "Kerala",
+        "Assam"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Onam kis rajya me?",
+       "options": [
+        "Kerala",
+        "Bihar",
+        "Gujarat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tyohaar se kya badhta hai?",
+       "options": [
+        "ekta",
+        "jhagda",
+        "bhookh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek fasal ka naam likho.",
+       "a": "Gehun / chawal / ganna."
+      },
+      {
+       "q": "Kisan ka mahatva likho.",
+       "a": "Khaana ugaate hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Faslon ke tyohaar par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Bharat ke 4 tyohaar likho aur unka mahina.",
+       "a": "Apne shabdon me likho: Fasal (crop) ke katne par manaye jaane wale tyohaar. Baisakhi (Punjab), Pongal (Tamil Nadu), Bihu (Assam), Onam (Kerala)."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kshetra me manaye jaane wale fasal tyohaar ka naam likho.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: tyohaar-rajya ki jodi yaad karo."
+  }
+ ]
+}

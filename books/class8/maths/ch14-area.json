@@ -1,0 +1,217 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 14,
+  "chapterTitle": "Area",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Area",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Farsh, khet aur deewar - kshetrafal nikaalna!"
+  },
+  {
+   "type": "p",
+   "text": "Area matlab kisi aakar ke andar ki jagah, square unit me naapte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Farsh, khet aur deewar - kshetrafal nikaalna! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kshetrafal (area)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Farsh, khet aur deewar - kshetrafal nikaalna!",
+    "Area matlab kisi aakar ke andar ki jagah, square unit me naapte hain.",
+    "\"kshetrafal (area)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aayat (rectangle) ka area = lambai x chaurai; varg (square) ka = bhuja x bhuja."
+  },
+  {
+   "type": "p",
+   "text": "Triangle ka area = 1/2 x aadhaar x unchai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "Aayat (rectangle) ka area = lambai x chaurai; varg (square) ka = bhuja x bhuja. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Aayat (rectangle) ka area = lambai x chaurai; varg (square) ka = bhuja x bhuja.",
+    "Triangle ka area = 1/2 x aadhaar x unchai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samantar chaturbhuj (parallelogram) ka area = aadhaar x unchai; trapejaaium ka = 1/2 x (a+b) x h."
+  },
+  {
+   "type": "p",
+   "text": "Vritt (circle) ka area = pi x r^2; paridhi (circumference) = 2pi r (pi lagbhag 3.14 ya 22/7)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Samantar chaturbhuj (parallelogram) ka area = aadhaar x unchai; trapejaaium ka = 1/2 x... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"aayatan (volume)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Samantar chaturbhuj (parallelogram) ka area = aadhaar x unchai; trapejaaium ka = 1/2 x (a+b) x h.",
+    "Vritt (circle) ka area = pi x r^2; paridhi (circumference) = 2pi r (pi lagbhag 3.14 ya 22/7).",
+    "\"aayatan (volume)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghan (cube) ka aayatan = bhuja^3; dhanakaar (cuboid) ka = l x b x h."
+  },
+  {
+   "type": "p",
+   "text": "Area ka istemaal: farsh par tiles, deewar par paint, khet me beej."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Area ka sutra"
+   ],
+   "rows": [
+    [
+     "Aayat",
+     "l x b"
+    ],
+    [
+     "Varg",
+     "bhuja x bhuja"
+    ],
+    [
+     "Triangle",
+     "1/2 x aadhaar x unchai"
+    ],
+    [
+     "Vritt",
+     "pi x r^2"
+    ],
+    [
+     "Trapejaaium",
+     "1/2 x (a+b) x h"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Circle ka area kaise nikaalte hain?",
+    "Triangle ka area ka formula likho.",
+    "1 m^2 me kitne cm^2 hote hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tile calculation",
+   "text": "Apne kamre ke farsh ka area nikaalo. Phir 25 cm x 25 cm tile se kitne tile lagege - gino."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kshetrafal (area)",
+    "paridhi (circumference)",
+    "aayatan (volume)",
+    "pi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "12 cm x 5 cm aayat ka area?",
+       "options": [
+        "60 sq cm",
+        "34 sq cm",
+        "17 sq cm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "7 cm trijya ke vritt ka paridhi (pi  = 22/7)?",
+       "options": [
+        "44 cm",
+        "154 cm",
+        "22 cm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Triangle ka area - aadhaar 10, unchai 6?",
+       "options": [
+        "30 sq cm",
+        "60 sq cm",
+        "16 sq cm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "5 cm bhuja ke varg ka area?",
+       "a": "25 sq cm."
+      },
+      {
+       "q": "Trapejaaium: a = 8, b = 12, h = 5. Area batao.",
+       "a": "50 sq cm."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek khet 30 m x 20 m hai. Usme 2 m x 2 m ki tiles lagani hai - kitni tiles chahiye?",
+       "a": "600 sq m / 4 sq m = 150 tiles."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Area = andar ki jagah; perimeter = ghere ki lambai."
+  }
+ ]
+}

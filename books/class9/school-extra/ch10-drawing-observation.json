@@ -1,0 +1,388 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 10,
+  "chapterTitle": "Art: Drawing from Observation",
+  "level": "secondary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Art: Drawing from Observation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Art: Drawing from Observation (Art Education) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Observation - aankh se dekh kar banana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "Art: Drawing from Observation (Art Education) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"observation\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Art: Drawing from Observation (Art Education) - padho, samjho, karo.",
+    "Observation - aankh se dekh kar banana.",
+    "\"observation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Negative space - khaali jagah bhi zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Anupat (proportion) naapo aur banao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "Negative space - khaali jagah bhi zaroori. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Negative space - khaali jagah bhi zaroori.",
+    "Anupat (proportion) naapo aur banao."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gesture drawing - 30 second ki tez sketch."
+  },
+  {
+   "type": "p",
+   "text": "Roz sketchbook me 1 sketch - aadat banao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "Gesture drawing - 30 second ki tez sketch. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gesture\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Gesture drawing - 30 second ki tez sketch.",
+    "Roz sketchbook me 1 sketch - aadat banao.",
+    "\"gesture\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Abhyas",
+    "Samay"
+   ],
+   "rows": [
+    [
+     "Gesture",
+     "30 sec"
+    ],
+    [
+     "Study",
+     "10 min"
+    ],
+    [
+     "Finish",
+     "1 ghanta"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Negative space kya hai?",
+    "Gesture drawing ka fayda?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sketch 5",
+   "text": "5 roz ka sketch challenge karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "observation",
+    "negative space",
+    "gesture",
+    "sketchbook"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: observation, negative space, gesture, sketchbook.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Art: Drawing from Observation ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Observation - aankh se dekh kar banana",
+        "Ye baat paath me nahi aati",
+        "Iska Art: Drawing from Observation se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Art: Drawing from Observation ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Negative space - khaali jagah bhi zaroori",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Art: Drawing from Observation (Art Education) - padho, samjho, karo\nKathan II: Observation - aankh se dekh kar banana",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Negative space - khaali jagah bhi zaroori\nKathan II: Study - 1 ghanta",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Study 10 min hai)",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Gesture drawing - 30 second ki tez sketch\nKathan II: Roz sketchbook me 1 sketch - aadat banao",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Gesture - 30 sec\nKathan II: Gesture - 10 min",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Gesture 30 sec hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Art: Drawing from Observation ke bare me ek line likho.",
+       "a": "Observation - aankh se dekh kar banana",
+       "marks": 2
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: observation",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Gesture\" aur \"Study\" me do farak likho.",
+       "a": "Gesture - 30 sec; Study - 10 min",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Art: Drawing from Observation (Art Education) - padho, samjho, karo",
+       "a": "Art: Drawing from Observation (Art Education) - padho, samjho, karo",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Observation - aankh se dekh kar banana",
+       "a": "Observation - aankh se dekh kar banana",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Negative space - khaali jagah bhi zaroori",
+       "a": "Negative space - khaali jagah bhi zaroori",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Art: Drawing from Observation par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 5
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Art: Drawing from Observation (Art Education) - padho, samjho, karo Observation - aankh se dekh kar banana. Negative space - khaali jagah bhi zaroori",
+       "sub": [
+        {
+         "q": "Passage ke anusaar observation ke baare me likha hai - do line me batao.",
+         "a": "Art: Drawing from Observation (Art Education) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Observation - aankh se dekh kar banana",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Negative space - khaali jagah bhi zaroori",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Art: Drawing from Observation ke bare me kaun sa kathan sahi hai?",
+    "options": [
+     "Observation - aankh se dekh kar banana",
+     "Ye baat paath me nahi aati",
+     "Iska Art: Drawing from Observation se koi sambandh nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Art: Drawing from Observation ke bare me kaun si baat yaad rakhni chahiye?",
+    "options": [
+     "Negative space - khaali jagah bhi zaroori",
+     "Koi baat yaad rakhne layak nahi",
+     "Sirf khelne ke liye padhna hai"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Art: Drawing from Observation ke bare me ek line likho.",
+    "a": "Observation - aankh se dekh kar banana"
+   },
+   {
+    "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+    "a": "Ek zaroori shabd: observation"
+   }
+  ],
+  "long": [
+   {
+    "q": "Art: Drawing from Observation par 5 line likho - kya, kaise aur kyun.",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   },
+   {
+    "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   },
+   {
+    "q": "Apne parivar ko is paath ki 2 baat batao.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

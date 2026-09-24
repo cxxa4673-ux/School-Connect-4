@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 13,
+  "chapterTitle": "A Shelter so High!",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "A Shelter so High!",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Barf ke desh me ghar kaise banta hai - Ladakh ke ghar dekho!"
+  },
+  {
+   "type": "p",
+   "text": "Ladakh me bahut thand hoti hai. Wahan ghar patthar, mitti aur lakdi se bante hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Barf ke desh me ghar kaise banta hai - Ladakh ke ghar dekho! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"aashray (shelter)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Barf ke desh me ghar kaise banta hai - Ladakh ke ghar dekho!",
+    "Ladakh me bahut thand hoti hai.",
+    "\"aashray (shelter)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chhat patti/ghaas se hoti hai aur deewarein andar se lakdi se - taaki garm rahein."
+  },
+  {
+   "type": "p",
+   "text": "Kuch log ghoomnus (nomadic) hote hain - wo apne tambu (taap-e) ke saath ek jagah se doosri jagah jaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Chhat patti/ghaas se hoti hai aur deewarein andar se lakdi se - taaki garm rahein. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Chhat patti/ghaas se hoti hai aur deewarein andar se lakdi se - taaki garm rahein.",
+    "Kuch log ghoomnus (nomadic) hote hain - wo apne tambu (taap-e) ke saath ek jagah se doosri jagah jaate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gujarat ke Kutch me mitti ke ghar, Kashmir me lakdi ke, Kerala me dhalwan chhat wale - har jagah ka ghar mausam ke hisaab se banta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jagah",
+    "Ghar kaisa"
+   ],
+   "rows": [
+    [
+     "Ladakh",
+     "patthar aur mitti, chhoti khidki"
+    ],
+    [
+     "Kashmir",
+     "lakdi ka ghar"
+    ],
+    [
+     "Rajasthan",
+     "mitti ka ghar"
+    ],
+    [
+     "Kerala",
+     "dhalwan chhat wala"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Gujarat ke Kutch me mitti ke ghar, Kashmir me lakdi ke, Kerala me dhalwan chhat wale -... - ise apne shabdon me samjhao.",
+    "\"Rajasthan\" kya hota hai?",
+    "\"patthar\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Gujarat ke Kutch me mitti ke ghar, Kashmir me lakdi ke, Kerala me dhalwan chhat wale - har jagah ka ghar mausam ke hisaab se banta hai.",
+    "mitti ka ghar",
+    "\"patthar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ladakh ke ghar kaise bante hain?",
+    "Ghar me khidkiyan chhoti kyun hoti hain?",
+    "Tumhare ilaake ke ghar kis cheez se bante hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "House types",
+   "text": "Apne ilaake ke 3 tarah ke ghar likho - kachcha, pakka, tambu. Unke fayde likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aashray (shelter)",
+    "barf (snow)",
+    "patthar",
+    "mausam (climate)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ladakh me ghar kis se bante hain?",
+       "options": [
+        "patthar aur mitti",
+        "sirf steel",
+        "kagaz"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghar me khidkiyan chhoti kyun?",
+       "options": [
+        "thand se bachne ke liye",
+        "kam light ke liye",
+        "kharcha bachane"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nomadic log kya lekar chalte hain?",
+       "options": [
+        "tambu",
+        "ghar",
+        "dukan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Kashmir me ghar kis cheez ke bante hain?",
+       "a": "Lakdi ke."
+      },
+      {
+       "q": "Ghar banane me mausam ka kya role hai?",
+       "a": "Har mausam ke hisaab se saaman chunte hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ghar ke baare me 4 line likho - kya bana hai, kitne kamre, kaun sa hissa pasand hai.",
+       "a": "Apne shabdon me likho: Ladakh me bahut thand hoti hai. Wahan ghar patthar, mitti aur lakdi se bante hain. Chhat patti/ghaas se hoti hai aur deewarein andar se lakdi se - taaki garm rahein."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ghar wahi achha jahan mausam se bacha ja sake."
+  }
+ ]
+}

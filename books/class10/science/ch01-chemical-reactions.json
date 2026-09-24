@@ -1,0 +1,467 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 1,
+  "chapterTitle": "Chemical Reactions and Equations",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Chemical Reactions and Equations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Board exam ka pehla adhyay - reaction pehchaano, equation balance karo."
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik abhikriya (chemical reaction) me padarth badal jaate hain - naye padarth bante hain, rang, gas, taapman ya avastha me badlav dikhta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Board exam ka pehla adhyay - reaction pehchaano, equation balance karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"rasayanik abhikriya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Board exam ka pehla adhyay - reaction pehchaano, equation balance karo.",
+    "Rasayanik abhikriya (chemical reaction) me padarth badal jaate hain - naye padarth bante hain, rang, gas, taapman ya avastha me badlav dikhta hai.",
+    "\"rasayanik abhikriya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Abhikriya ki 5 nishaniyan: rang badalna, gas nikalna, avastha (precipitate) banna, taapman badalna, gandh aana."
+  },
+  {
+   "type": "p",
+   "text": "Equation likhne ke liye reactant (baai taraf) aur product (daai taraf) likhte hain; aar (arrow) ka matlab \"ban gaya\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Abhikriya ki 5 nishaniyan: rang badalna, gas nikalna, avastha (precipitate) banna,... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Abhikriya ki 5 nishaniyan: rang badalna, gas nikalna, avastha (precipitate) banna, taapman badalna, gandh aana.",
+    "Equation likhne ke liye reactant (baai taraf) aur product (daai taraf) likhte hain; aar (arrow) ka matlab \"ban gaya\"."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Balancing zaroori hai - dravyaman sanrakshan niyam (mass conservation) ke karan dono taraf har tatva ke parmaanu barabar hone chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Abhikriya ke prakar: sanyojan (combination), viyojan (decomposition), visthapan (displacement), dvivishthapan (double displacement), redox aur utkraman (exothermic)/ushmakshepi (endothermic)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "Balancing zaroori hai - dravyaman sanrakshan niyam (mass conservation) ke karan dono... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"redox\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Balancing zaroori hai - dravyaman sanrakshan niyam (mass conservation) ke karan dono taraf har tatva ke parmaanu barabar hone chahiye.",
+    "Balancing zaroori hai - dravyaman sanrakshan niyam (mass conservation) ke karan dono taraf har tatva ke parmaanu barabar hone chahiye.",
+    "\"redox\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kuch aam reactions yaad rakho: CaO + H2O -> Ca(OH)2 (heat deta hai); CaCO3 -> (heat) CaO + CO2; Fe + CuSO4 -> FeSO4 + Cu; NaOH + HCl -> NaCl + H2O."
+  },
+  {
+   "type": "p",
+   "text": "Corrosion (loha par jang) aur rancidity (tel/chips ke khane se gandha) ko rokne ke liye paint, greasing, antioxidant aur nitrogen flushing use karte hain."
+  },
+  {
+   "type": "h2",
+   "text": "Balancing ke steps"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sabse pehle sahi formula likho - galti hui to sab galat.",
+    "Har tatva ke parmaanu gino (table banao).",
+    "Sabse bade group ko sabse aakhir me chhoo (jaise SO4).",
+    "Fraction na rakho - poori sankhya se multiply kar do.",
+    "Ant me dono taraf dobara gino aur state symbols (s), (l), (g), (aq) check karo."
+   ]
+  },
+  {
+   "type": "diagram",
+   "name": "types_of_reactions",
+   "caption": "Abhikriya ke mukhya prakar - sanyojan, viyojan, visthapan, dvivishthapan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Abhikriya",
+    "Udaharan",
+    "Pehchaan"
+   ],
+   "rows": [
+    [
+     "Sanyojan",
+     "CaO + H2O -> Ca(OH)2",
+     "do se ek"
+    ],
+    [
+     "Viyojan",
+     "CaCO3 -> CaO + CO2",
+     "ek se do"
+    ],
+    [
+     "Visthapan",
+     "Fe + CuSO4 -> FeSO4 + Cu",
+     "zyada kriyashil hataata hai"
+    ],
+    [
+     "Dvivishthapan",
+     "AgNO3 + NaCl -> AgCl + NaNO3",
+     "ionon ka badlaav"
+    ]
+   ],
+   "widths": [
+    140,
+    213,
+    130
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Abhikriya ki 3 nishaniyan likho.",
+    "Balancing kyun zaroori hai?",
+    "Kya baking soda aur sirka milane par kaun sa gas nikalti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ka lab",
+   "text": "Baking soda par sirka daalo aur gas ko chune wale paani (lime water) me se guzaro - doodhiya (milky) hona dikhega. Kaun sa gas hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rasayanik abhikriya",
+    "santulit samikaran",
+    "redox",
+    "corrosion",
+    "rancidity"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: equation hamesha santulit likho - santulit samikaran par 1 mark aata hai."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: rasayanik abhikriya, santulit samikaran, redox, corrosion, rancidity.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "CaCO3 ko garam karne par kya banta hai?",
+       "options": [
+        "CaO + CO2",
+        "Ca + CO2",
+        "Ca(OH)2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Jang lagne ka karan?",
+       "options": [
+        "oxidation",
+        "reduction",
+        "displacement"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Visthapan abhikriya ka udaharan?",
+       "options": [
+        "Fe + CuSO4",
+        "CaO + H2O",
+        "NaOH + HCl"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Chandi ke bartan kaale kyun pad jaate hain?",
+       "options": [
+        "Ag2S banata hai",
+        "AgCl banta hai",
+        "AgO banta hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Rancidity rokne ka tarika?",
+       "options": [
+        "antioxidant milana",
+        "paani daalna",
+        "garmi karna"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Balancing zaroori hai - dravyaman sanrakshan niyam (mass conservation) ke karan dono...\nKaaran (R): Abhikriya ke prakar: sanyojan (combination), viyojan (decomposition), visthapan...",
+       "options": [
+        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
+        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
+       "marks": 1,
+       "kind": "ar"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Santulit karo: H2 + O2 -> H2O",
+       "a": "2H2 + O2 -> 2H2O",
+       "marks": 2
+      },
+      {
+       "q": "Ushmakshepi aur utkraman abhikriya me farak likho.",
+       "a": "Endothermic heat leti hai, exothermic heat deti hai.",
+       "marks": 2
+      },
+      {
+       "q": "Pb + CuCl2 -> ? samikaran poora karo.",
+       "a": "Pb + CuCl2 -> PbCl2 + Cu",
+       "marks": 2
+      },
+      {
+       "q": "Sanyojan abhikriya ka ek udaharan do.",
+       "a": "2Mg + O2 -> 2MgO",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 8,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "Is paath ke mukhya bindu likho (koi teen).",
+       "a": "Sabse pehle sahi formula likho - galti hui to sab galat; Har tatva ke parmaanu gino (table banao); Sabse bade group ko sabse aakhir me chhoo (jaise SO4)",
+       "marks": 3
+      },
+      {
+       "q": "\"Sanyojan\" aur \"Viyojan\" me do farak likho.",
+       "a": "Sanyojan - CaO + H2O -> Ca(OH)2; Viyojan - CaCO3 -> CaO + CO2",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Balancing zaroori hai - dravyaman sanrakshan niyam (mass...",
+       "a": "Balancing zaroori hai - dravyaman sanrakshan niyam (mass conservation) ke karan dono taraf har tatva ke parmaanu barabar hone chahiye",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Board tip: equation hamesha santulit likho - santulit samikaran par 1...",
+       "a": "Board tip: equation hamesha santulit likho - santulit samikaran par 1 mark aata hai",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Sanyojan aur viyojan abhikriya ke 2-2 udaharan samikaran ke saath likho.",
+       "a": "Sanyojan: 2Mg + O2 -> 2MgO; CaO + H2O -> Ca(OH)2. Viyojan: CaCO3 -> CaO + CO2; 2FeSO4 -> Fe2O3 + SO2 + SO3.",
+       "marks": 5
+      },
+      {
+       "q": "Corrosion aur rancidity ko rokne ke 4 tarike likho.",
+       "a": "Paint, greasing/galvanisation, antioxidant, nitrogen flushing/air-tight packing.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Board exam ka pehla adhyay - reaction pehchaano, equation balance karo Rasayanik abhikriya (chemical reaction) me padarth badal jaate hain - naye padarth bante hain, rang, gas, taapman ya avastha me badlav dikhta hai. Abhikriya ki 5 nishaniyan: rang badalna, gas nikalna, avastha (precipitate) banna,...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar rasayanik abhikriya ke baare me likha hai - do line me batao.",
+         "a": "Board exam ka pehla adhyay - reaction pehchaano, equation balance karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Rasayanik abhikriya (chemical reaction) me padarth badal jaate hain - naye padarth bante hain, rang, gas, taapman ya avastha me badlav dikhta hai",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Abhikriya ki 5 nishaniyan: rang badalna, gas nikalna, avastha (precipitate) banna, taapman badalna, gandh aana",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 40,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "CaCO3 ko garam karne par kya banta hai?",
+    "options": [
+     "CaO + CO2",
+     "Ca + CO2",
+     "Ca(OH)2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Jang lagne ka karan?",
+    "options": [
+     "oxidation",
+     "reduction",
+     "displacement"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Visthapan abhikriya ka udaharan?",
+    "options": [
+     "Fe + CuSO4",
+     "CaO + H2O",
+     "NaOH + HCl"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Chandi ke bartan kaale kyun pad jaate hain?",
+    "options": [
+     "Ag2S banata hai",
+     "AgCl banta hai",
+     "AgO banta hai"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Rancidity rokne ka tarika?",
+    "options": [
+     "antioxidant milana",
+     "paani daalna",
+     "garmi karna"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Santulit karo: H2 + O2 -> H2O",
+    "a": "2H2 + O2 -> 2H2O"
+   },
+   {
+    "q": "Ushmakshepi aur utkraman abhikriya me farak likho.",
+    "a": "Endothermic heat leti hai, exothermic heat deti hai."
+   },
+   {
+    "q": "Pb + CuCl2 -> ? samikaran poora karo.",
+    "a": "Pb + CuCl2 -> PbCl2 + Cu"
+   },
+   {
+    "q": "Sanyojan abhikriya ka ek udaharan do.",
+    "a": "2Mg + O2 -> 2MgO"
+   }
+  ],
+  "long": [
+   {
+    "q": "Sanyojan aur viyojan abhikriya ke 2-2 udaharan samikaran ke saath likho.",
+    "a": "Sanyojan: 2Mg + O2 -> 2MgO; CaO + H2O -> Ca(OH)2. Viyojan: CaCO3 -> CaO + CO2; 2FeSO4 -> Fe2O3 + SO2 + SO3."
+   },
+   {
+    "q": "Corrosion aur rancidity ko rokne ke 4 tarike likho.",
+    "a": "Paint, greasing/galvanisation, antioxidant, nitrogen flushing/air-tight packing."
+   },
+   {
+    "q": "Zn + CuSO4 abhikriya me kya hoga? Kaaran ke saath likho.",
+    "a": "Zn zyada kriyashil hai, isliye Cu ko hatayega - blue rang halka pad jayega aur Cu jamav banega."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek beaker me Fe filings aur CuSO4 ka ghol rakha gaya. 30 minute baad kya-kya parivartan doodh? Kaaran batao.",
+    "a": "Ghol ka rang blue se halka hara ho jayega, Fe par Cu ki parat jamegi - visthapan abhikriya."
+   },
+   {
+    "q": "Kyun chips ke packet me nitrogen gas bhari jaati hai?",
+    "a": "Oxygen hataakar rancidity rokne ke liye."
+   }
+  ]
+ }
+}

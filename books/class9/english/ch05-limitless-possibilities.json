@@ -1,0 +1,390 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "The World of Limitless Possibilities | Nine Gold Medals",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "The World of Limitless Possibilities | Nine Gold Medals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 5"
+  },
+  {
+   "type": "p",
+   "text": "Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Unit 5 Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope... - ise apne shabdon me samjhao.",
+    "\"dream\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Unit 5 Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara.",
+    "\"dream\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+  },
+  {
+   "type": "p",
+   "text": "Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\" Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\""
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sapna ne kadi mehnat ki, scholarship mili, aur wo ISRO me scientist ban gayi."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: sapne ki koi had (limit) nahi hoti - par zidd aur mehnat chahiye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Sapna ne kadi mehnat ki, scholarship mili, aur wo ISRO me scientist ban gayi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"hard work\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sapna ne kadi mehnat ki, scholarship mili, aur wo ISRO me scientist ban gayi.",
+    "Sabak: sapne ki koi had (limit) nahi hoti - par zidd aur mehnat chahiye.",
+    "\"hard work\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Nine Gold Medals\": Ek daud me ek khiladi gira; baaki sab ruk gaye, usko uthaya, aur saath daud kar finish ki - sabne meda jeeta. Kavita ka saar: jeet se bada hai saath."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "limitless",
+     "anant, behad"
+    ],
+    [
+     "possibility",
+     "sambhavna"
+    ],
+    [
+     "scholarship",
+     "chhatravritti"
+    ],
+    [
+     "sportsmanship",
+     "khel-bhavna"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sapna ne kya banaya?",
+    "Usne kya seekha?",
+    "Poem ka saar kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dream map",
+   "text": "Apna ek bada sapna likho. Uske liye 5 chhote kadam likho (jo aaj se kar sakte ho)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dream",
+    "possibility",
+    "hard work",
+    "sportsmanship"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sapne badi soch se - mehnat se poore."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: dream, possibility, hard work, sportsmanship.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Sapna ne kya banaya?",
+       "options": [
+        "chhota telescope",
+        "radio",
+        "computer"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Sapna aage kya bani?",
+       "options": [
+        "scientist",
+        "teacher",
+        "kisan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Poem ka saar?",
+       "options": [
+        "saath jeetna",
+        "akela jeetna",
+        "medal"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya...\nKathan II: Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\"\nKathan II: possibility - chhatravritti",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (possibility sambhavna hai)",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Sabak: sapne ki koi had (limit) nahi hoti - par zidd aur mehnat chahiye\nKathan II: POEM - \"Nine Gold Medals\": Ek daud me ek khiladi gira; baaki sab ruk gaye, usko uthaya,...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "\"Limitless\" ka matlab likho.",
+       "a": "Jiski koi had nahi.",
+       "marks": 2
+      },
+      {
+       "q": "Kyun doosre khiladi ruk gaye?",
+       "a": "Gira hua saathi dekh kar madad karne.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"limitless\" aur \"possibility\" me do farak likho.",
+       "a": "limitless - anant, behad; possibility - sambhavna",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek...",
+       "a": "Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye -...",
+       "a": "Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\"",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti...",
+       "a": "Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\"",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Apne sapne ke bare me 8 line likho aur 3 koshish likho.",
+       "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\"",
+       "marks": 5
+      },
+      {
+       "q": "\"Saath jeetna\" par 5 line likho.",
+       "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\"",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Unit 5 Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\" Adhyapak ne...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar dream ke baare me likha hai - do line me batao.",
+         "a": "Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\"",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\"",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Sapna ne kya banaya?",
+    "options": [
+     "chhota telescope",
+     "radio",
+     "computer"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sapna aage kya bani?",
+    "options": [
+     "scientist",
+     "teacher",
+     "kisan"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Poem ka saar?",
+    "options": [
+     "saath jeetna",
+     "akela jeetna",
+     "medal"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "\"Limitless\" ka matlab likho.",
+    "a": "Jiski koi had nahi."
+   },
+   {
+    "q": "Kyun doosre khiladi ruk gaye?",
+    "a": "Gira hua saathi dekh kar madad karne."
+   }
+  ],
+  "long": [
+   {
+    "q": "Apne sapne ke bare me 8 line likho aur 3 koshish likho.",
+    "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+   },
+   {
+    "q": "\"Saath jeetna\" par 5 line likho.",
+    "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+   }
+  ],
+  "hots": []
+ }
+}

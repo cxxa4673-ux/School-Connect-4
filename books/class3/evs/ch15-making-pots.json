@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 15,
+  "chapterTitle": "Making Pots",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Making Pots",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mitti se ghada, matka aur kulhad - kumhar ke haath ka kamaal!"
+  },
+  {
+   "type": "p",
+   "text": "Kumhar (potter) mitti ko paani se gundh kar chak par rakhta hai aur ghumakar bartan banata hai. Phir unhe aanch me pakata hai (aavon me)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.1",
+   "items": [
+    "Mitti se ghada, matka aur kulhad - kumhar ke haath ka kamaal! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kumhar (potter)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mitti se ghada, matka aur kulhad - kumhar ke haath ka kamaal!",
+    "Kumhar (potter) mitti ko paani se gundh kar chak par rakhta hai aur ghumakar bartan banata hai.",
+    "\"kumhar (potter)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mitti ko gundhna - paani ke saath.",
+    "Chak par ghumana - haath se shape dena.",
+    "Sukhana - dhoop me.",
+    "Aavon me pakana - mazboot banane ke liye."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kumhar kis cheez se bartan banata hai?",
+    "Matka kis kaam aata hai?",
+    "Plastic ke bartan aur mitti ke bartan me kya farak hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.2",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: Mitti ko gundhna - paani ke saath.."
+   ],
+   "answers": [
+    "Mitti ko gundhna - paani ke saath."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mitti ki kala",
+   "text": "Geeli mitti ya aata le kar chhota kulhad banao. Sukhne do. Likho kaun-kaun se kadam kiye."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kumhar (potter)",
+    "chak (wheel)",
+    "mitti (clay)",
+    "aavon (kiln)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kumhar kya banata hai?",
+       "options": [
+        "bartan",
+        "kapde",
+        "khana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Matka kis kaam aata hai?",
+       "options": [
+        "paani thanda rakhna",
+        "khana pakana",
+        "kapde dhona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bartan ko pakka karne ke liye kya karte hain?",
+       "options": [
+        "aavon me pakate hain",
+        "paani me rakhte hain",
+        "rang dete hain"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Mitti ke bartan ki ek achhi baat batao.",
+       "a": "Paani thanda rakhte hain aur sehat ke liye achhe hain."
+      },
+      {
+       "q": "Mitti kahan se aati hai?",
+       "a": "Zameen/khet se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kumhar ke kaam ka varnan 4 line me likho.",
+       "a": "Apne shabdon me likho: Kumhar (potter) mitti ko paani se gundh kar chak par rakhta hai aur ghumakar bartan banata hai. Phir unhe aanch me pakata hai (aavon me)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.3",
+   "items": [
+    "Geeli mitti ya aata le kar chhota kulhad banao. - ise apne shabdon me samjhao.",
+    "\"mitti (clay)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Geeli mitti ya aata le kar chhota kulhad banao.",
+    "\"mitti (clay)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Mitti ke bartan bina bijli ke sabzi taaza aur paani thanda rakhte hain."
+  }
+ ]
+}

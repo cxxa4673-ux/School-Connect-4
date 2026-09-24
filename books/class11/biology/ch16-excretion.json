@@ -1,0 +1,417 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 16,
+  "chapterTitle": "Excretory Products and their Elimination",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Excretory Products and their Elimination",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Excretory Products and their Elimination - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Utsarjan (excretion) - shareer se vaij (waste) nikalna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.1",
+   "items": [
+    "Excretory Products and their Elimination - NCERT base, apni writing, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Excretory Products and their Elimination - NCERT base, apni writing, board pattern me.",
+    "Utsarjan (excretion) - shareer se vaij (waste) nikalna."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga."
+  },
+  {
+   "type": "p",
+   "text": "Nefron gurde ki mool ikai hai - filter karta hai (glomerulus aur tubule)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.2",
+   "items": [
+    "Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder),... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga.",
+    "Nefron gurde ki mool ikai hai - filter karta hai (glomerulus aur tubule)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mootra (urine) banna: filtration, punah-shoshan (reabsorption), sraav (secretion)."
+  },
+  {
+   "type": "p",
+   "text": "Normal mootra me 95% paani aur urea; gurde B.P. aur pH bhi santulit karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.3",
+   "items": [
+    "Mootra (urine) banna: filtration, punah-shoshan (reabsorption), sraav (secretion). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Mootra (urine) banna: filtration, punah-shoshan (reabsorption), sraav (secretion).",
+    "Normal mootra me 95% paani aur urea; gurde B.P."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vridhhiyaan (adhiktam) prakar: ammonia (bony fish), urea (mammal), uric acid (pakshi)."
+  },
+  {
+   "type": "p",
+   "text": "Anya utsarjan: pasina (skin), CO2 (phuphphus), pitta (liver)."
+  },
+  {
+   "type": "p",
+   "text": "Gurde rog aur dialysis - gurde ki nakaami par khun saaf karna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Utsarji",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Ammonotelic",
+     "machhli"
+    ],
+    [
+     "Ureotelic",
+     "manushya"
+    ],
+    [
+     "Uricotelic",
+     "pakshi, sarisrap"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nefron kya hai?",
+    "Mootra banne ke 3 charan likho.",
+    "Dialysis kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water log",
+   "text": "Ek din tak apna paani peena aur mootra (approx) likho - 5 line me sambandh batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "excretory products and their elimination"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: nefron aur urine formation ke charan - board me pakka sawaal."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Manushya ka utsarjan urja?",
+       "options": [
+        "urea",
+        "ammonia",
+        "uric acid"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Nefron kahan?",
+       "options": [
+        "gurda",
+        "liver",
+        "phuphphus"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Mootra me mukhya?",
+       "options": [
+        "paani aur urea",
+        "protein",
+        "glucose"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pakshi ka utsarjan?",
+       "options": [
+        "uric acid",
+        "urea",
+        "ammonia"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Dialysis kis liye?",
+       "options": [
+        "khun saaf karna",
+        "shaans",
+        "pachan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Excretory Products and their Elimination - NCERT base, apni writing, board pattern me\nKathan II: Utsarjan (excretion) - shareer se vaij (waste) nikalna",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Gurde ke kitne bhaag likho.",
+       "a": "Filtration, reabsorption, secretion.",
+       "marks": 2
+      },
+      {
+       "q": "Pasina kis ang se?",
+       "a": "Tva (skin) se.",
+       "marks": 2
+      },
+      {
+       "q": "Gurde ka 2 kaam likho.",
+       "a": "Vaij nikalna; BP aur paani ka santulan.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Ammonotelic\" aur \"Ureotelic\" me do farak likho.",
+       "a": "Ammonotelic - machhli; Ureotelic - manushya",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Excretory Products and their Elimination - NCERT base, apni writing,...",
+       "a": "Excretory Products and their Elimination - NCERT base, apni writing, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Utsarjan (excretion) - shareer se vaij (waste) nikalna",
+       "a": "Utsarjan (excretion) - shareer se vaij (waste) nikalna",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter,...",
+       "a": "Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Excretory Products and their Elimination - NCERT base, apni writing, board pattern me Utsarjan (excretion) - shareer se vaij (waste) nikalna. Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga",
+       "sub": [
+        {
+         "q": "Passage ke anusaar Excretory Products and their Elimination ke baare me likha hai - do line me batao.",
+         "a": "Excretory Products and their Elimination - NCERT base, apni writing, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Utsarjan (excretion) - shareer se vaij (waste) nikalna",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Mootra banne ki kriya 6 line me samjhao.",
+       "a": "Glomerulus se tubule tak.",
+       "marks": 5
+      },
+      {
+       "q": "Gurde rog se bachav ke 4 tarike likho.",
+       "a": "Paani adhik, namak kam, dawa se bachav, check-up.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Manushya ka utsarjan urja?",
+    "options": [
+     "urea",
+     "ammonia",
+     "uric acid"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Nefron kahan?",
+    "options": [
+     "gurda",
+     "liver",
+     "phuphphus"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mootra me mukhya?",
+    "options": [
+     "paani aur urea",
+     "protein",
+     "glucose"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Pakshi ka utsarjan?",
+    "options": [
+     "uric acid",
+     "urea",
+     "ammonia"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dialysis kis liye?",
+    "options": [
+     "khun saaf karna",
+     "shaans",
+     "pachan"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Gurde ke kitne bhaag likho.",
+    "a": "Filtration, reabsorption, secretion."
+   },
+   {
+    "q": "Pasina kis ang se?",
+    "a": "Tva (skin) se."
+   },
+   {
+    "q": "Gurde ka 2 kaam likho.",
+    "a": "Vaij nikalna; BP aur paani ka santulan."
+   }
+  ],
+  "long": [
+   {
+    "q": "Mootra banne ki kriya 6 line me samjhao.",
+    "a": "Glomerulus se tubule tak."
+   },
+   {
+    "q": "Gurde rog se bachav ke 4 tarike likho.",
+    "a": "Paani adhik, namak kam, dawa se bachav, check-up."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek din me kitna paani peete ho - gin kar likho aur gurde se iska sambandh batao.",
+    "a": "Apne shabdon me likho: Utsarjan (excretion) - shareer se vaij (waste) nikalna. Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga."
+   }
+  ]
+ }
+}

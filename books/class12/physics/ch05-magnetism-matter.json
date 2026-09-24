@@ -1,0 +1,422 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 5,
+  "chapterTitle": "Magnetism and Matter",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Magnetism and Matter",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Magnetism and Matter - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet aakarshit."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Magnetism and Matter - board pattern: concept + formula + numerical. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"magnetism and matter\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Magnetism and Matter - board pattern: concept + formula + numerical.",
+    "Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet aakarshit.",
+    "\"magnetism and matter\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar magnet)."
+  },
+  {
+   "type": "p",
+   "text": "Dharti ka chumbakiya kshetra - dhaatviya (declination), aavarti (dip) aur kshetriya ghanatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar magnet). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar magnet).",
+    "Dharti ka chumbakiya kshetra - dhaatviya (declination), aavarti (dip) aur kshetriya ghanatva."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Padarth ke chumbakiya gun: pratchumbakiya (diamagnetic), anuchumbakiya (paramagnetic), lauh-chumbakiya (ferromagnetic)."
+  },
+  {
+   "type": "p",
+   "text": "Hysteresis - lauh-chumbakiya padarth ka chakra; sthir chumb (permanent magnet) isi se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Padarth ke chumbakiya gun: pratchumbakiya (diamagnetic), anuchumbakiya (paramagnetic),... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"magnetism and matter\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Padarth ke chumbakiya gun: pratchumbakiya (diamagnetic), anuchumbakiya (paramagnetic), lauh-chumbakiya (ferromagnetic).",
+    "Hysteresis - lauh-chumbakiya padarth ka chakra; sthir chumb (permanent magnet) isi se.",
+    "\"magnetism and matter\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya parivesh (permeability) aur sanvedan-shilta (susceptibility)."
+  },
+  {
+   "type": "p",
+   "text": "Chumb (magnet) banana - steel se; aur Retentivity/coercivity ka matlab."
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya padarth ke upyog: transformer core, hard disk, MRI, aur kompas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Vyaavhaar"
+   ],
+   "rows": [
+    [
+     "Diamagnetic",
+     "kamzor pratikarshan"
+    ],
+    [
+     "Paramagnetic",
+     "kamzor aakarshan"
+    ],
+    [
+     "Ferromagnetic",
+     "tez aakarshan"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chumb ke prakar likho.",
+    "Hysteresis kya hai?",
+    "Dharti ka chumbakiya kshetra kaise kaam karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Magnet test",
+   "text": "Ek chumb se pins, taamba ke taar aur pencil ko chhuo - kya chipakta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "magnetism and matter"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen chumbakiya padarth aur hysteresis - dono yaad rakho."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: magnetism and matter.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Lauha kis prakar?",
+       "options": [
+        "ferromagnetic",
+        "diamagnetic",
+        "paramagnetic"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Dharti ka chumb kis disha?",
+       "options": [
+        "bhaugolik uttar ke paas",
+        "dakshin",
+        "purab"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "MRI me kya use hota hai?",
+       "options": [
+        "strong magnet",
+        "X-ray",
+        "laser"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Coercivity ka matlab?",
+       "options": [
+        "chumb hatane ki mushkil",
+        "chumb badhana",
+        "dhaara"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Hysteresis chakra kis me?",
+       "options": [
+        "ferromagnetic",
+        "diamagnetic",
+        "paramagnetic"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Magnetism and Matter - board pattern: concept + formula + numerical\nKathan II: Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet aakarshit",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Chumbakiya dvi-dhruv moment kya hai?",
+       "a": "m = pole strength x doori.",
+       "marks": 2
+      },
+      {
+       "q": "Diamagnetic padarth ka udaharan.",
+       "a": "Bismuth, taamba.",
+       "marks": 2
+      },
+      {
+       "q": "Permanent magnet kis se?",
+       "a": "Steel se.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Diamagnetic\" aur \"Paramagnetic\" me do farak likho.",
+       "a": "Diamagnetic - kamzor pratikarshan; Paramagnetic - kamzor aakarshan",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Magnetism and Matter - board pattern: concept + formula + numerical",
+       "a": "Magnetism and Matter - board pattern: concept + formula + numerical",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet...",
+       "a": "Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet aakarshit",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar...",
+       "a": "Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar magnet)",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Magnetism and Matter - board pattern: concept + formula + numerical Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet aakarshit. Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar magnet)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar magnetism and matter ke baare me likha hai - do line me batao.",
+         "a": "Magnetism and Matter - board pattern: concept + formula + numerical",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet aakarshit",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar magnet)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Teen chumbakiya padarthon ka varnan likho (6 line).",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 5
+      },
+      {
+       "q": "Hysteresis chakra ka mahatva likho.",
+       "a": "Kam kshetra-hani wala padarth transformer ke liye chuno.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Lauha kis prakar?",
+    "options": [
+     "ferromagnetic",
+     "diamagnetic",
+     "paramagnetic"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dharti ka chumb kis disha?",
+    "options": [
+     "bhaugolik uttar ke paas",
+     "dakshin",
+     "purab"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "MRI me kya use hota hai?",
+    "options": [
+     "strong magnet",
+     "X-ray",
+     "laser"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Coercivity ka matlab?",
+    "options": [
+     "chumb hatane ki mushkil",
+     "chumb badhana",
+     "dhaara"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hysteresis chakra kis me?",
+    "options": [
+     "ferromagnetic",
+     "diamagnetic",
+     "paramagnetic"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Chumbakiya dvi-dhruv moment kya hai?",
+    "a": "m = pole strength x doori."
+   },
+   {
+    "q": "Diamagnetic padarth ka udaharan.",
+    "a": "Bismuth, taamba."
+   },
+   {
+    "q": "Permanent magnet kis se?",
+    "a": "Steel se."
+   }
+  ],
+  "long": [
+   {
+    "q": "Teen chumbakiya padarthon ka varnan likho (6 line).",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   },
+   {
+    "q": "Hysteresis chakra ka mahatva likho.",
+    "a": "Kam kshetra-hani wala padarth transformer ke liye chuno."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek chumb ke upyog 5 likho.",
+    "a": "Compass, speaker, hard disk, MRI, door latch."
+   }
+  ]
+ }
+}

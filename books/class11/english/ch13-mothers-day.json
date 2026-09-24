@@ -1,0 +1,421 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "Mother's Day",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Mother's Day",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Snapshots - 5 (Play)"
+  },
+  {
+   "type": "p",
+   "text": "J.B. Priestley ka ek-hank play - Mrs. Pearson apne parivar ki \"naukar\" jaisi zindagi jeeti hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Priestley ka ek-hank play - Mrs. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"mother's day\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Priestley ka ek-hank play - Mrs.",
+    "Pearson apne parivar ki \"naukar\" jaisi zindagi jeeti hain.",
+    "\"mother's day\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pati aur bachche unka kaam karte rahte hain, unhe samman nahi dete."
+  },
+  {
+   "type": "p",
+   "text": "Mrs. Fitzgerald (padosan) Mrs. Pearson ka vyavhaar badal deti hai - personality swap."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Pati aur bachche unka kaam karte rahte hain, unhe samman nahi dete. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Pati aur bachche unka kaam karte rahte hain, unhe samman nahi dete.",
+    "Pearson ka vyavhaar badal deti hai - personality swap."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mrs. Pearson ab sateek (assertive) ho jaati hai - kaam khoon (refuse) karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Parivar hairaan hota hai - ab wo unka samman karne lagte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Pearson ab sateek (assertive) ho jaati hai - kaam khoon (refuse) karti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"mother's day\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Pearson ab sateek (assertive) ho jaati hai - kaam khoon (refuse) karti hai.",
+    "Parivar hairaan hota hai - ab wo unka samman karne lagte hain.",
+    "\"mother's day\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Play batata hai - ghar ke kaam ka samman aur mahilaon ka yogdan."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"social message aur satire\" ka sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Ant me Mrs. Pearson phir se normal ho jaati hai - par parivar ka vyavhaar badal jaata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Mrs. Pearson",
+     "mehnati maa"
+    ],
+    [
+     "Mrs. Fitzgerald",
+     "tez padosan"
+    ],
+    [
+     "Parivar",
+     "badlta vyavhaar"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mrs. Pearson ki samashya kya thi?",
+    "Fitzgerald ne kya kiya?",
+    "Natak ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Help at home",
+   "text": "Ek hafte tak roz ek ghar ka kaam khud karo aur likho - kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mother's day"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: natak ka sandesh aur Mrs. Pearson ka charitran - 5 mark."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: mother's day.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Natak ke lekhak?",
+       "options": [
+        "J.B. Priestley",
+        "Chekhov",
+        "Rattigan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Mrs. Pearson kaisi thi?",
+       "options": [
+        "mehnati par shant",
+        "aalsi",
+        "tej"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Fitzgerald kis se judi?",
+       "options": [
+        "padosan",
+        "behen",
+        "maa"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Natak ka vishay?",
+       "options": [
+        "ghar ke kaam ka samman",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Parivar ka vyavhaar?",
+       "options": [
+        "badla",
+        "same raha",
+        "kharab hua"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Priestley ka ek-hank play - Mrs\nKathan II: Pearson apne parivar ki \"naukar\" jaisi zindagi jeeti hain",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Personality swap ka matlab?",
+       "a": "vyavhaar ka badal jaana.",
+       "marks": 2
+      },
+      {
+       "q": "Mrs. Pearson ne kya karna band kiya?",
+       "a": "Poore din kaam karna.",
+       "marks": 2
+      },
+      {
+       "q": "Natak ka sandesh likho.",
+       "a": "Ghar ke kaam aur maa ka samman zaroori.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Mrs. Pearson\" aur \"Mrs. Fitzgerald\" me do farak likho.",
+       "a": "Mrs. Pearson - mehnati maa; Mrs. Fitzgerald - tez padosan",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Priestley ka ek-hank play - Mrs",
+       "a": "Priestley ka ek-hank play - Mrs",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Pearson apne parivar ki \"naukar\" jaisi zindagi jeeti hain",
+       "a": "Pearson apne parivar ki \"naukar\" jaisi zindagi jeeti hain",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Pati aur bachche unka kaam karte rahte hain, unhe samman nahi dete",
+       "a": "Pati aur bachche unka kaam karte rahte hain, unhe samman nahi dete",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ghar ke kaam ka mahatva 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 5
+      },
+      {
+       "q": "Parivar ke vyavhaar me badlav kaise aaya - 6 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Snapshots - 5 (Play) Priestley ka ek-hank play - Mrs. Pearson apne parivar ki \"naukar\" jaisi zindagi jeeti hain. Pati aur bachche unka kaam karte rahte hain, unhe samman nahi dete",
+       "sub": [
+        {
+         "q": "Passage ke anusaar mother's day ke baare me likha hai - do line me batao.",
+         "a": "Priestley ka ek-hank play - Mrs",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Pearson apne parivar ki \"naukar\" jaisi zindagi jeeti hain",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Pati aur bachche unka kaam karte rahte hain, unhe samman nahi dete",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Natak ke lekhak?",
+    "options": [
+     "J.B. Priestley",
+     "Chekhov",
+     "Rattigan"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mrs. Pearson kaisi thi?",
+    "options": [
+     "mehnati par shant",
+     "aalsi",
+     "tej"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Fitzgerald kis se judi?",
+    "options": [
+     "padosan",
+     "behen",
+     "maa"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Natak ka vishay?",
+    "options": [
+     "ghar ke kaam ka samman",
+     "yuddh",
+     "vyapar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Parivar ka vyavhaar?",
+    "options": [
+     "badla",
+     "same raha",
+     "kharab hua"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Personality swap ka matlab?",
+    "a": "vyavhaar ka badal jaana."
+   },
+   {
+    "q": "Mrs. Pearson ne kya karna band kiya?",
+    "a": "Poore din kaam karna."
+   },
+   {
+    "q": "Natak ka sandesh likho.",
+    "a": "Ghar ke kaam aur maa ka samman zaroori."
+   }
+  ],
+  "long": [
+   {
+    "q": "Ghar ke kaam ka mahatva 100 shabdon me likho.",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   },
+   {
+    "q": "Parivar ke vyavhaar me badlav kaise aaya - 6 line.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Apni maa ke 5 kaam likho jinhe hum aksar bhool jaate hain.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

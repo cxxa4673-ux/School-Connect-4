@@ -1,0 +1,182 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "A Smile",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "A Smile",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek muskurahat kitni door jaati hai? Chalo dekhein!"
+  },
+  {
+   "type": "p",
+   "text": "A smile costs nothing"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Ek muskurahat kitni door jaati hai? - ise apne shabdon me samjhao.",
+    "\"smile\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek muskurahat kitni door jaati hai?",
+    "\"smile\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "but it gives so much."
+  },
+  {
+   "type": "p",
+   "text": "It makes a sad face bright,"
+  },
+  {
+   "type": "p",
+   "text": "it makes a dark day light."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "It makes a sad face bright, it makes a dark day light. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "It makes a sad face bright, it makes a dark day light."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Smile at your mother,"
+  },
+  {
+   "type": "p",
+   "text": "smile at your friend,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Smile at your mother, smile at your friend, - ise apne shabdon me samjhao.",
+    "\"sad\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Smile at your mother, smile at your friend,",
+    "\"sad\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "smile when you meet someone -"
+  },
+  {
+   "type": "p",
+   "text": "a smile never ends!"
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Muskurahat ka kharch kitna hota hai?",
+    "Muskurahat kis kaam aati hai?",
+    "Aaj tumne kisko muskura kar dekha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Smile chain",
+   "text": "Class me ek bachcha muskurakar doosre ko dekhega, wo teesre ko - dekho smile kitni door jaati hai!"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "smile",
+    "bright",
+    "sad",
+    "happy face"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "A smile costs ___",
+       "options": [
+        "money",
+        "nothing",
+        "a coin"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "A smile makes a sad face ___",
+       "options": [
+        "bright",
+        "angry",
+        "wet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A smile never ___",
+       "options": [
+        "ends",
+        "starts",
+        "talks"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Who should we smile at?",
+       "a": "Mother, friend and everyone we meet."
+      },
+      {
+       "q": "How does a smile help?",
+       "a": "It makes people feel happy."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write about a time when someone smiled at you and you felt happy.",
+       "a": "Any personal example."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Muskurao - ye free hai aur sabko khushi deti hai."
+  }
+ ]
+}

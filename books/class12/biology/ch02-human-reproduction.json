@@ -1,0 +1,438 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 2,
+  "chapterTitle": "Human Reproduction",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Human Reproduction",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Human Reproduction - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Manav prajanan - ling (sexual) vidhi se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Human Reproduction - board pattern: concept + diagram + short answer. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"human reproduction\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Human Reproduction - board pattern: concept + diagram + short answer.",
+    "Manav prajanan - ling (sexual) vidhi se.",
+    "\"human reproduction\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purush prajanan tantra: vrishan (testes), epiditymis, vas deferens, shukra-granthi."
+  },
+  {
+   "type": "p",
+   "text": "Stree prajanan tantra: andashay (ovary), dala (fallopian tube), garbhashay (uterus), yoni."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Purush prajanan tantra: vrishan (testes), epiditymis, vas deferens, shukra-granthi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Purush prajanan tantra: vrishan (testes), epiditymis, vas deferens, shukra-granthi.",
+    "Stree prajanan tantra: andashay (ovary), dala (fallopian tube), garbhashay (uterus), yoni."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shukranu (sperm) ka dhanch - head, middle, tail; and (egg) bada hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Prakritik chakra (menstrual cycle) - 28 din; ovulation 14ve din ke aas-paas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Shukranu (sperm) ka dhanch - head, middle, tail; and (egg) bada hota hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"human reproduction\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Shukranu (sperm) ka dhanch - head, middle, tail; and (egg) bada hota hai.",
+    "Prakritik chakra (menstrual cycle) - 28 din; ovulation 14ve din ke aas-paas.",
+    "\"human reproduction\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nishchechan (fertilisation) - dala me hota hai; zygote banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhurntthali ka vikas (implantation) garbhashay me."
+  },
+  {
+   "type": "p",
+   "text": "Garbh (placenta) - maa aur bachche ka jodne wala ang."
+  },
+  {
+   "type": "p",
+   "text": "Prasav (birth) ke 3 charan: dialama (dilation), prasav, aur apkarsh."
+  },
+  {
+   "type": "p",
+   "text": "Stan-pan (lactation) aur colostrum (pehla doodh) - rog-pratirodhak."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ang",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Testes",
+     "sperm aur testosterone"
+    ],
+    [
+     "Ovary",
+     "egg aur hormone"
+    ],
+    [
+     "Uterus",
+     "garbh ka ghar"
+    ],
+    [
+     "Placenta",
+     "poshan aur gas exchange"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Purush aur stree ke gamete me farak?",
+    "Menstrual cycle ka kya kaam?",
+    "Placenta kya karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cycle chart",
+   "text": "28 din ka menstrual cycle chart banao - teen charan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "human reproduction"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: diagram aur hormone ka naam - dono likho, poore marks milenge."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: human reproduction.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Sperm kahan banta hai?",
+       "options": [
+        "testes",
+        "ovary",
+        "uterus"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Fertilisation kahan?",
+       "options": [
+        "fallopian tube",
+        "uterus",
+        "ovary"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Placenta ka kaam?",
+       "options": [
+        "poshan",
+        "gamete",
+        "blood"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Colostrum me kya?",
+       "options": [
+        "antibody",
+        "fat",
+        "sugar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ovulation kab?",
+       "options": [
+        "14ve din",
+        "1ve din",
+        "28ve din"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Human Reproduction - board pattern: concept + diagram + short answer\nKathan II: Manav prajanan - ling (sexual) vidhi se",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Menstrual cycle kya batata hai?",
+       "a": "Pregnancy ke liye taiyari.",
+       "marks": 2
+      },
+      {
+       "q": "Zygote aur embryo me farak.",
+       "a": "Zygote ek cell; embryo kai cell.",
+       "marks": 2
+      },
+      {
+       "q": "Lactation ka mahatva.",
+       "a": "Bachche ko poshan aur immunity.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Testes\" aur \"Ovary\" me do farak likho.",
+       "a": "Testes - sperm aur testosterone; Ovary - egg aur hormone",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Human Reproduction - board pattern: concept + diagram + short answer",
+       "a": "Human Reproduction - board pattern: concept + diagram + short answer",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Manav prajanan - ling (sexual) vidhi se",
+       "a": "Manav prajanan - ling (sexual) vidhi se",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Purush prajanan tantra: vrishan (testes), epiditymis, vas deferens,...",
+       "a": "Purush prajanan tantra: vrishan (testes), epiditymis, vas deferens, shukra-granthi",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Human Reproduction - board pattern: concept + diagram + short answer Manav prajanan - ling (sexual) vidhi se. Purush prajanan tantra: vrishan (testes), epiditymis, vas deferens, shukra-granthi",
+       "sub": [
+        {
+         "q": "Passage ke anusaar human reproduction ke baare me likha hai - do line me batao.",
+         "a": "Human Reproduction - board pattern: concept + diagram + short answer",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Manav prajanan - ling (sexual) vidhi se",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Purush prajanan tantra: vrishan (testes), epiditymis, vas deferens, shukra-granthi",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Human female reproductive system ke ang likho.",
+       "a": "Ovary, tube, uterus, cervix, vagina.",
+       "marks": 5
+      },
+      {
+       "q": "Placenta ki 3 bhumika likho.",
+       "a": "Poshan, gas exchange, waste nikalna.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Sperm kahan banta hai?",
+    "options": [
+     "testes",
+     "ovary",
+     "uterus"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Fertilisation kahan?",
+    "options": [
+     "fallopian tube",
+     "uterus",
+     "ovary"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Placenta ka kaam?",
+    "options": [
+     "poshan",
+     "gamete",
+     "blood"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Colostrum me kya?",
+    "options": [
+     "antibody",
+     "fat",
+     "sugar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ovulation kab?",
+    "options": [
+     "14ve din",
+     "1ve din",
+     "28ve din"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Menstrual cycle kya batata hai?",
+    "a": "Pregnancy ke liye taiyari."
+   },
+   {
+    "q": "Zygote aur embryo me farak.",
+    "a": "Zygote ek cell; embryo kai cell."
+   },
+   {
+    "q": "Lactation ka mahatva.",
+    "a": "Bachche ko poshan aur immunity."
+   }
+  ],
+  "long": [
+   {
+    "q": "Human female reproductive system ke ang likho.",
+    "a": "Ovary, tube, uterus, cervix, vagina."
+   },
+   {
+    "q": "Placenta ki 3 bhumika likho.",
+    "a": "Poshan, gas exchange, waste nikalna."
+   },
+   {
+    "q": "Menstrual cycle ke 3 charan likho.",
+    "a": "Follicular, ovulation, luteal."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Maa aur bacche ke rishte par 5 line likho.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

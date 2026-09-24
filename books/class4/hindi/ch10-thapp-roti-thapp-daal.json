@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 10,
+  "chapterTitle": "Thapp Roti Thapp Daal (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Thapp Roti Thapp Daal (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Thapp Roti Thapp Daal (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kahani me bhookh (hunger) aur mehnat ka mudda."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "Thapp Roti Thapp Daal (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"thapp\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Thapp Roti Thapp Daal (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
+    "Kahani me bhookh (hunger) aur mehnat ka mudda.",
+    "\"thapp\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khaana milne ke liye mehnat karni padti hai."
+  },
+  {
+   "type": "p",
+   "text": "Baat baat par naach-naach (drama) karne wala patra."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "Khaana milne ke liye mehnat karni padti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Khaana milne ke liye mehnat karni padti hai.",
+    "Baat baat par naach-naach (drama) karne wala patra."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bhookhe pet buddhi nahi lagti - isliye santulit aahaar."
+  },
+  {
+   "type": "p",
+   "text": "Anna ki keemat samajhna - barbaad na karna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "Bhookhe pet buddhi nahi lagti - isliye santulit aahaar. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"daal\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bhookhe pet buddhi nahi lagti - isliye santulit aahaar.",
+    "Bhookhe pet buddhi nahi lagti - isliye santulit aahaar.",
+    "\"daal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khel aur kaam me santulan (balance)."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka hasya (humour) aur seekh dono."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Thapp",
+     "chapat (roti)"
+    ],
+    [
+     "Bhookh",
+     "hunger"
+    ],
+    [
+     "Santulan",
+     "balance"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kahani ka hasya kahan tha?",
+    "Anna ki keemat kyun samjhein?",
+    "Kaam aur khel me santulan kaise?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cook help",
+   "text": "Ghar me khaana banane me madad karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "thapp",
+    "roti",
+    "daal",
+    "bhookh",
+    "santulan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Thapp kya hai?",
+       "options": [
+        "roti",
+        "daal",
+        "chawal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhookhe pet kya nahi lagti?",
+       "options": [
+        "buddhi",
+        "neend",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anna barbaad karna?",
+       "options": [
+        "galat",
+        "sahi",
+        "zaroori"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Santulit aahaar kya hai?",
+       "a": "Sab poshak tatva wala bhojan."
+      },
+      {
+       "q": "Kahani ka naam kis baat par?",
+       "a": "Roti-daal par."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Kahani me bhookh (hunger) aur mehnat ka mudda. Khaana milne ke liye mehnat karni padti hai."
+      },
+      {
+       "q": "Anna ki keemat par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek din ka apna khaana likho - santulit hai?",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani padh kar hasi wale hisse yaad karo - phir likho."
+  }
+ ]
+}

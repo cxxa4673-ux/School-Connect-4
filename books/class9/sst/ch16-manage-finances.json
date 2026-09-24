@@ -1,0 +1,419 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 16,
+  "chapterTitle": "Smart Ways to Manage Your Finances",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Smart Ways to Manage Your Finances",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paisa samajhdaari se - bachat, budget aur nivesh!"
+  },
+  {
+   "type": "p",
+   "text": "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.1",
+   "items": [
+    "Paisa samajhdaari se - bachat, budget aur nivesh! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"aay\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Paisa samajhdaari se - bachat, budget aur nivesh!",
+    "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai.",
+    "\"aay\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return."
+  },
+  {
+   "type": "p",
+   "text": "Budget: aay ko khaarchon me baantna - zaroorat (need) pehle, phir ichha (want)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.2",
+   "items": [
+    "Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return.",
+    "Budget: aay ko khaarchon me baantna - zaroorat (need) pehle, phir ichha (want)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachat (saving) rozana thoda-thoda karke badi hoti hai - \"chhota chhota paisa bada ban jaata hai\"."
+  },
+  {
+   "type": "p",
+   "text": "Bank me khata (account): bachat khata, recurring deposit (RD), fixed deposit (FD)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.3",
+   "items": [
+    "Bachat (saving) rozana thoda-thoda karke badi hoti hai - \"chhota chhota paisa bada ban... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bachat\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bachat (saving) rozana thoda-thoda karke badi hoti hai - \"chhota chhota paisa bada ban jaata hai\".",
+    "Bank me khata (account): bachat khata, recurring deposit (RD), fixed deposit (FD).",
+    "\"bachat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nivesh (investment): FD, SIP (mutual fund), sarkari yojana, aur PPF - jokhim aur labh dekho."
+  },
+  {
+   "type": "p",
+   "text": "UDHAAR (loan) lete waqt byaaj (interest) dekho - byaaj ke saath paisa wapas karna padta hai."
+  },
+  {
+   "type": "p",
+   "text": "Digital suraksha: OTP kisi ko na batao, ashleel link par click na karo, PIN gupt rakho."
+  },
+  {
+   "type": "p",
+   "text": "Yojana: Jan Dhan khata, Atal Pension Yojana, aur sukanya samriddhi - sab ghar ki bachat ke liye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Aay",
+     "jo milta hai",
+     "tankhwah"
+    ],
+    [
+     "Kharch",
+     "jo kharch hota hai",
+     "khana, kirya"
+    ],
+    [
+     "Bachat",
+     "jo bacha",
+     "50 rupaye roz"
+    ],
+    [
+     "Nivesh",
+     "bachat ko badhana",
+     "FD, SIP"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aay ke 3 srot likho.",
+    "Budget kyun zaroori hai?",
+    "Loan lete waqt kya dekhna chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My budget",
+   "text": "Apna maasik kharch likho (jeb kharch). 100 rupaye me se 20 bachane ka plan banao - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aay",
+    "kharch",
+    "bachat",
+    "nivesh",
+    "budget"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chhoti bachat hi badi daulat banati hai."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: aay, kharch, bachat, nivesh, budget.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Bachat ka matlab?",
+       "options": [
+        "paisa bachana",
+        "paisa kharch",
+        "udhaar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "FD kis tarah ka?",
+       "options": [
+        "nivesh",
+        "kharch",
+        "karz"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "OTP kisko batana?",
+       "options": [
+        "kisi ko nahi",
+        "dost",
+        "dukandar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Atal Pension Yojana kis liye?",
+       "options": [
+        "budhape ki aay",
+        "school",
+        "kheti"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Paisa samajhdaari se - bachat, budget aur nivesh!\nKathan II: Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return\nKathan II: Kharch - jo bacha",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Kharch jo kharch hota hai hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Need aur want me farak likho.",
+       "a": "Zaroori (need) aur ichha (want).",
+       "marks": 2
+      },
+      {
+       "q": "SIP kya hai?",
+       "a": "Har mahine thoda nivesh (systematic investment plan).",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Aay\" aur \"Kharch\" me do farak likho.",
+       "a": "Aay - jo milta hai; Kharch - jo kharch hota hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Paisa samajhdaari se - bachat, budget aur nivesh!",
+       "a": "Paisa samajhdaari se - bachat, budget aur nivesh!",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas...",
+       "a": "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur...",
+       "a": "Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek mahine ka budget banao (3000 rupaye) aur 5 line me likho kya bachaya.",
+       "a": "Apne shabdon me likho: Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai. Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return.",
+       "marks": 5
+      },
+      {
+       "q": "Digital paisa surakshit rakhne ke 5 niyam likho.",
+       "a": "OTP gupt, PIN gupt, sahi app, link na kholo, bank ko batao.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Paisa samajhdaari se - bachat, budget aur nivesh! Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai. Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return",
+       "sub": [
+        {
+         "q": "Passage ke anusaar aay ke baare me likha hai - do line me batao.",
+         "a": "Paisa samajhdaari se - bachat, budget aur nivesh!",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Bachat ka matlab?",
+    "options": [
+     "paisa bachana",
+     "paisa kharch",
+     "udhaar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "FD kis tarah ka?",
+    "options": [
+     "nivesh",
+     "kharch",
+     "karz"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "OTP kisko batana?",
+    "options": [
+     "kisi ko nahi",
+     "dost",
+     "dukandar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Atal Pension Yojana kis liye?",
+    "options": [
+     "budhape ki aay",
+     "school",
+     "kheti"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Need aur want me farak likho.",
+    "a": "Zaroori (need) aur ichha (want)."
+   },
+   {
+    "q": "SIP kya hai?",
+    "a": "Har mahine thoda nivesh (systematic investment plan)."
+   }
+  ],
+  "long": [
+   {
+    "q": "Ek mahine ka budget banao (3000 rupaye) aur 5 line me likho kya bachaya.",
+    "a": "Apne shabdon me likho: Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai. Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return."
+   },
+   {
+    "q": "Digital paisa surakshit rakhne ke 5 niyam likho.",
+    "a": "OTP gupt, PIN gupt, sahi app, link na kholo, bank ko batao."
+   }
+  ],
+  "hots": []
+ }
+}

@@ -1,0 +1,388 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 2,
+  "chapterTitle": "Operating System and File Management",
+  "level": "secondary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Operating System and File Management",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Operating System and File Management (Information Technology) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "OS user aur hardware ke beech setu (bridge) hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Operating System and File Management (Information Technology) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"extension\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Operating System and File Management (Information Technology) - padho, samjho, karo.",
+    "OS user aur hardware ke beech setu (bridge) hai.",
+    "\"extension\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "File extension - .docx, .jpg, .mp3."
+  },
+  {
+   "type": "p",
+   "text": "Folder tree aur path (C:/Users/Name/Docs)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "File extension - .docx, .jpg, .mp3. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "File extension - .docx, .jpg, .mp3.",
+    "Folder tree aur path (C:/Users/Name/Docs)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Copy, move, rename, delete - file operations."
+  },
+  {
+   "type": "p",
+   "text": "Backup aur restore - data suraksha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Copy, move, rename, delete - file operations. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"backup\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Copy, move, rename, delete - file operations.",
+    "Backup aur restore - data suraksha.",
+    "\"backup\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Extension",
+    "Prakaar"
+   ],
+   "rows": [
+    [
+     ".docx",
+     "document"
+    ],
+    [
+     ".jpg",
+     "image"
+    ],
+    [
+     ".mp3",
+     "audio"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "File extension ka kaam?",
+    "Backup kyun zaroori?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "File tree",
+   "text": "Apne subject-wise file tree banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "os",
+    "extension",
+    "path",
+    "backup"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: extension, path, backup.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Operating System and File Management ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "OS user aur hardware ke beech setu (bridge) hai",
+        "Ye baat paath me nahi aati",
+        "Iska Operating System and File Management se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Operating System and File Management ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "File extension - .docx, .jpg, .mp3",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Operating System and File Management (Information Technology) - padho, samjho, karo\nKathan II: OS user aur hardware ke beech setu (bridge) hai",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: File extension - .docx, .jpg, .mp3\nKathan II: .jpg - audio",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (.jpg image hai)",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Copy, move, rename, delete - file operations\nKathan II: Backup aur restore - data suraksha",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: .docx - document\nKathan II: .docx - image",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (.docx document hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Operating System and File Management ke bare me ek line likho.",
+       "a": "OS user aur hardware ke beech setu (bridge) hai",
+       "marks": 2
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: os",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\".docx\" aur \".jpg\" me do farak likho.",
+       "a": ".docx - document; .jpg - image",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Operating System and File Management (Information Technology) -...",
+       "a": "Operating System and File Management (Information Technology) - padho, samjho, karo",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: OS user aur hardware ke beech setu (bridge) hai",
+       "a": "OS user aur hardware ke beech setu (bridge) hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: File extension - .docx, .jpg, .mp3",
+       "a": "File extension - .docx, .jpg, .mp3",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Operating System and File Management par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 5
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Operating System and File Management (Information Technology) - padho, samjho, karo OS user aur hardware ke beech setu (bridge) hai. File extension - .docx, .jpg, .mp3",
+       "sub": [
+        {
+         "q": "Passage ke anusaar extension ke baare me likha hai - do line me batao.",
+         "a": "Operating System and File Management (Information Technology) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "OS user aur hardware ke beech setu (bridge) hai",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "File extension - .docx, .jpg, .mp3",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Operating System and File Management ke bare me kaun sa kathan sahi hai?",
+    "options": [
+     "OS user aur hardware ke beech setu (bridge) hai",
+     "Ye baat paath me nahi aati",
+     "Iska Operating System and File Management se koi sambandh nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Operating System and File Management ke bare me kaun si baat yaad rakhni chahiye?",
+    "options": [
+     "File extension - .docx, .jpg, .mp3",
+     "Koi baat yaad rakhne layak nahi",
+     "Sirf khelne ke liye padhna hai"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Operating System and File Management ke bare me ek line likho.",
+    "a": "OS user aur hardware ke beech setu (bridge) hai"
+   },
+   {
+    "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+    "a": "Ek zaroori shabd: os"
+   }
+  ],
+  "long": [
+   {
+    "q": "Operating System and File Management par 5 line likho - kya, kaise aur kyun.",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   },
+   {
+    "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   },
+   {
+    "q": "Apne parivar ko is paath ki 2 baat batao.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

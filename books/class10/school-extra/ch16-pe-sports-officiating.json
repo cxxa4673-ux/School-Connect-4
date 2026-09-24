@@ -1,0 +1,386 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 16,
+  "chapterTitle": "Health & PE: Sports Rules, Officiating and Tournaments",
+  "level": "secondary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Health & PE: Sports Rules, Officiating and Tournaments",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Health & PE: Sports Rules, Officiating and Tournaments (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Tournament ke prakar - knockout, league, combination."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.1",
+   "items": [
+    "Health & PE: Sports Rules, Officiating and Tournaments (Health & PE) - padho, samjho,... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"knockout\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Health & PE: Sports Rules, Officiating and Tournaments (Health & PE) - padho, samjho, karo.",
+    "Tournament ke prakar - knockout, league, combination.",
+    "\"knockout\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Knockout me haarne par bahar."
+  },
+  {
+   "type": "p",
+   "text": "League me sabse zyada point wala jeeta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.2",
+   "items": [
+    "League me sabse zyada point wala jeeta. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "League me sabse zyada point wala jeeta."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Officiating - referee, umpire, scorer ka kaam."
+  },
+  {
+   "type": "p",
+   "text": "Rules ka gyaan khiladi aur official dono ke liye zaroori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.3",
+   "items": [
+    "Officiating - referee, umpire, scorer ka kaam. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"officiating\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Officiating - referee, umpire, scorer ka kaam.",
+    "Rules ka gyaan khiladi aur official dono ke liye zaroori.",
+    "\"officiating\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakaar",
+    "Niyam"
+   ],
+   "rows": [
+    [
+     "Knockout",
+     "haar = bahar"
+    ],
+    [
+     "League",
+     "sab se khelo"
+    ],
+    [
+     "Combination",
+     "dono"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Knockout aur league me farak?",
+    "Scorer ka kaam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Draw a fixture",
+   "text": "8 team ka knockout fixture banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "knockout",
+    "league",
+    "officiating",
+    "scorer"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: knockout, league, officiating, scorer.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Health & PE: Sports Rules, Officiating and Tournaments ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Tournament ke prakar - knockout, league, combination",
+        "Ye baat paath me nahi aati",
+        "Iska Health & PE: Sports Rules, Officiating and Tournaments se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Health & PE: Sports Rules, Officiating and Tournaments ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Knockout me haarne par bahar",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Health & PE: Sports Rules, Officiating and Tournaments (Health & PE) - padho, samjho, karo\nKathan II: Tournament ke prakar - knockout, league, combination",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Knockout me haarne par bahar\nKathan II: League - dono",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (League sab se khelo hai)",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Officiating - referee, umpire, scorer ka kaam\nKathan II: Rules ka gyaan khiladi aur official dono ke liye zaroori",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Knockout - haar = bahar\nKathan II: Knockout - sab se khelo",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Knockout haar = bahar hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Health & PE: Sports Rules, Officiating and Tournaments ke bare me ek line likho.",
+       "a": "Tournament ke prakar - knockout, league, combination",
+       "marks": 2
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: knockout",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Knockout\" aur \"League\" me do farak likho.",
+       "a": "Knockout - haar = bahar; League - sab se khelo",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Health & PE: Sports Rules, Officiating and Tournaments (Health & PE)...",
+       "a": "Health & PE: Sports Rules, Officiating and Tournaments (Health & PE) - padho, samjho, karo",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Tournament ke prakar - knockout, league, combination",
+       "a": "Tournament ke prakar - knockout, league, combination",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Knockout me haarne par bahar",
+       "a": "Knockout me haarne par bahar",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Health & PE: Sports Rules, Officiating and Tournaments par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 5
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Health & PE: Sports Rules, Officiating and Tournaments (Health & PE) - padho, samjho, karo Tournament ke prakar - knockout, league, combination. Knockout me haarne par bahar",
+       "sub": [
+        {
+         "q": "Passage ke anusaar knockout ke baare me likha hai - do line me batao.",
+         "a": "Health & PE: Sports Rules, Officiating and Tournaments (Health & PE) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Tournament ke prakar - knockout, league, combination",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Knockout me haarne par bahar",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Health & PE: Sports Rules, Officiating and Tournaments ke bare me kaun sa kathan sahi hai?",
+    "options": [
+     "Tournament ke prakar - knockout, league, combination",
+     "Ye baat paath me nahi aati",
+     "Iska Health & PE: Sports Rules, Officiating and Tournaments se koi sambandh nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Health & PE: Sports Rules, Officiating and Tournaments ke bare me kaun si baat yaad rakhni chahiye?",
+    "options": [
+     "Knockout me haarne par bahar",
+     "Koi baat yaad rakhne layak nahi",
+     "Sirf khelne ke liye padhna hai"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Health & PE: Sports Rules, Officiating and Tournaments ke bare me ek line likho.",
+    "a": "Tournament ke prakar - knockout, league, combination"
+   },
+   {
+    "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+    "a": "Ek zaroori shabd: knockout"
+   }
+  ],
+  "long": [
+   {
+    "q": "Health & PE: Sports Rules, Officiating and Tournaments par 5 line likho - kya, kaise aur kyun.",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   },
+   {
+    "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   },
+   {
+    "q": "Apne parivar ko is paath ki 2 baat batao.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

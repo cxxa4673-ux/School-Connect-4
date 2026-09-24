@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 11,
+  "chapterTitle": "Tesu Raja Beech Bazar (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Tesu Raja Beech Bazar (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Tesu Raja Beech Bazar (Kavita) - kavita | padho, samjho aur maza karo."
+  },
+  {
+   "type": "p",
+   "text": "Tesu (palash flower) raja bazaar me - rangon ka mel."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Tesu Raja Beech Bazar (Kavita) - kavita | padho, samjho aur maza karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"tesu\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Tesu Raja Beech Bazar (Kavita) - kavita | padho, samjho aur maza karo.",
+    "Tesu (palash flower) raja bazaar me - rangon ka mel.",
+    "\"tesu\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tesu ke phool se rang (colour) banta hai - holi."
+  },
+  {
+   "type": "p",
+   "text": "Bazaar (market) ki bheed aur mithaai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "Tesu ke phool se rang (colour) banta hai - holi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Tesu ke phool se rang (colour) banta hai - holi.",
+    "Bazaar (market) ki bheed aur mithaai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tyohaar me log khush hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: tyohaar, rang aur sanskriti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "Tyohaar me log khush hote hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bazaar\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Tyohaar me log khush hote hain.",
+    "Vishay: tyohaar, rang aur sanskriti.",
+    "\"bazaar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Tesu",
+     "palash flower"
+    ],
+    [
+     "Bazaar",
+     "market"
+    ],
+    [
+     "Rang",
+     "colour"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tesu kya hai?",
+    "Tesu se kya banta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Festival card",
+   "text": "Ek tyohaar ka card banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tesu",
+    "raja",
+    "bazaar",
+    "rang"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tesu ka phool kis rang ka?",
+       "options": [
+        "laal",
+        "neela",
+        "kala"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tesu se kya banta hai?",
+       "options": [
+        "rang",
+        "kapda",
+        "khaana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Tyohaar ke naam likho.",
+       "a": "Holi, Diwali, Id, Christmas."
+      },
+      {
+       "q": "Rangon ke 3 naam likho.",
+       "a": "Laal, peela, hara."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 3 line me likho.",
+       "a": "Saar: Tesu (palash flower) raja bazaar me - rangon ka mel. Tesu ke phool se rang (colour) banta hai - holi."
+      },
+      {
+       "q": "Apne pasandida tyohaar par 4 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek tyohaar ka chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: tyohaar aur unke mahine yaad karo."
+  }
+ ]
+}

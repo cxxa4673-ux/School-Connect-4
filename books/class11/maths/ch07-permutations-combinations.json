@@ -1,0 +1,436 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Permutations and Combinations",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Permutations and Combinations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Permutations and Combinations - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Permutations and Combinations - concept, formula aur solved examples ke saath. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"permutations and combinations\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Permutations and Combinations - concept, formula aur solved examples ke saath.",
+    "Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se.",
+    "\"permutations and combinations\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi."
+  },
+  {
+   "type": "p",
+   "text": "Permutation: nPr = n! / (n - r)!; Combination: nCr = n! / (r! (n - r)!)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination)... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi.",
+    "/ (n - r)!; Combination: nCr = n!"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "n! = n x (n - 1) x ... x 1; 0! = 1."
+  },
+  {
+   "type": "p",
+   "text": "nCr = nC(n - r) - samanta ka gun."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "nCr = nC(n - r) - samanta ka gun. - ise apne shabdon me samjhao.",
+    "\"permutations and combinations\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "nCr = nC(n - r) - samanta ka gun.",
+    "\"permutations and combinations\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "nPr = nCr x r! - dono ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Ek jaise (identical) vastuon ke permutation me n! / (p! q!) wala niyam."
+  },
+  {
+   "type": "p",
+   "text": "Vartul (circular) permutation: (n - 1)!."
+  },
+  {
+   "type": "p",
+   "text": "Do ghatnayein nirbhar (dependent) ho to ganit kam ho jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: seat arrangement, team chunna, password banana, lottery aur cricket team selection."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Kram"
+   ],
+   "rows": [
+    [
+     "nPr",
+     "n!/(n-r)!",
+     "mayne rakhta hai"
+    ],
+    [
+     "nCr",
+     "n!/(r!(n-r)!)",
+     "mayne nahi rakhta"
+    ],
+    [
+     "nPr",
+     "nCr x r!",
+     "sambandh"
+    ]
+   ],
+   "widths": [
+    150,
+    210,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Permutation aur combination me farak likho.",
+    "0! kitna hota hai?",
+    "nCr = nC(n-r) kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Seating puzzle",
+   "text": "Apne 5 doston ke beech 3 keejian (keys) kitne tareeke se baant sakte ho? Nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "permutations and combinations"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: nPr, nCr ke sutra aur \"order mayne rakhta hai ya nahi\" - yeh faisla karo pehle."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: permutations and combinations.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "5P2 = ?",
+       "options": [
+        "20",
+        "10",
+        "25"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "5C2 = ?",
+       "options": [
+        "10",
+        "20",
+        "15"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "0! = ?",
+       "options": [
+        "1",
+        "0",
+        "infinite"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Circular permutation ka sutra?",
+       "options": [
+        "(n-1)!",
+        "n!",
+        "n!/2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "ORDER mayne rakhta hai kis me?",
+       "options": [
+        "permutation",
+        "combination",
+        "dono nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Permutations and Combinations - concept, formula aur solved examples ke saath\nKathan II: Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "nCr ka sutra likho.",
+       "a": "n!/(r!(n-r)!).",
+       "marks": 2
+      },
+      {
+       "q": "Kitne tareeke se 3 kitaabein shelf par saja sakte hain?",
+       "a": "3! = 6.",
+       "marks": 2
+      },
+      {
+       "q": "4 log ke samooh se 2 chunne ke tareeke?",
+       "a": "4C2 = 6.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"nPr\" aur \"nCr\" me do farak likho.",
+       "a": "nPr - n!/(n-r)!; nCr - n!/(r!(n-r)!)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Permutations and Combinations - concept, formula aur solved examples...",
+       "a": "Permutations and Combinations - concept, formula aur solved examples ke saath",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur...",
+       "a": "Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kram-vinyas (permutation) me kram (order) mayne rakhta hai;...",
+       "a": "Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek team me 11 khiladi hain - captain aur vice-captain kitne tareeke se chun sakte hain?",
+       "a": "11P2 = 110.",
+       "marks": 5
+      },
+      {
+       "q": "8 logon me se 3 ki committee kitne tareeke se banegi?",
+       "a": "8C3 = 56.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Permutations and Combinations - concept, formula aur solved examples ke saath Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se. Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi",
+       "sub": [
+        {
+         "q": "Passage ke anusaar permutations and combinations ke baare me likha hai - do line me batao.",
+         "a": "Permutations and Combinations - concept, formula aur solved examples ke saath",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "5P2 = ?",
+    "options": [
+     "20",
+     "10",
+     "25"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "5C2 = ?",
+    "options": [
+     "10",
+     "20",
+     "15"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "0! = ?",
+    "options": [
+     "1",
+     "0",
+     "infinite"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Circular permutation ka sutra?",
+    "options": [
+     "(n-1)!",
+     "n!",
+     "n!/2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "ORDER mayne rakhta hai kis me?",
+    "options": [
+     "permutation",
+     "combination",
+     "dono nahi"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "nCr ka sutra likho.",
+    "a": "n!/(r!(n-r)!)."
+   },
+   {
+    "q": "Kitne tareeke se 3 kitaabein shelf par saja sakte hain?",
+    "a": "3! = 6."
+   },
+   {
+    "q": "4 log ke samooh se 2 chunne ke tareeke?",
+    "a": "4C2 = 6."
+   }
+  ],
+  "long": [
+   {
+    "q": "Ek team me 11 khiladi hain - captain aur vice-captain kitne tareeke se chun sakte hain?",
+    "a": "11P2 = 110."
+   },
+   {
+    "q": "8 logon me se 3 ki committee kitne tareeke se banegi?",
+    "a": "8C3 = 56."
+   },
+   {
+    "q": "5 swar (vowels) aur 4 vyanjan se 4 akshar ke kitne shabd? (swar 2)",
+    "a": "5C2 x 4C2 x 4! = 1440."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Apne naam ke aksharon ke kitne permutation ban sakte hain?",
+    "a": "Apne shabdon me likho: Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se. Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi."
+   }
+  ]
+ }
+}

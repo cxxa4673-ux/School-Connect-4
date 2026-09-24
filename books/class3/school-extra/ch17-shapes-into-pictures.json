@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 17,
+  "chapterTitle": "Shapes into Pictures",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Shapes into Pictures",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Shapes into Pictures (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Gola, chaukor, tribhuj se chitr banta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.1",
+   "items": [
+    "Shapes into Pictures (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"gola\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Shapes into Pictures (Drawing) - padho, samjho, karo.",
+    "Gola, chaukor, tribhuj se chitr banta hai.",
+    "\"gola\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghar - chaukor + tribhuj."
+  },
+  {
+   "type": "p",
+   "text": "Ped - lamba chaukor + gola."
+  },
+  {
+   "type": "p",
+   "text": "Gaadi - chaukor + do gola."
+  },
+  {
+   "type": "p",
+   "text": "Halka outline pehle, phir rang."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.2",
+   "items": [
+    "Halka outline pehle, phir rang. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Halka outline pehle, phir rang."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chitr",
+    "Aakaar"
+   ],
+   "rows": [
+    [
+     "Ghar",
+     "chaukor + tribhuj"
+    ],
+    [
+     "Ped",
+     "chaukor + gola"
+    ],
+    [
+     "Gaadi",
+     "chaukor + 2 gola"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ped kaise banega?",
+    "Gaadi me kitne gola?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.3",
+   "items": [
+    "\"Gaadi\" kya hota hai?",
+    "\"tribhuj\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "chaukor + 2 gola",
+    "\"tribhuj\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shape picture",
+   "text": "Aakaaron se 3 chitr banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gola",
+    "chaukor",
+    "tribhuj",
+    "outline"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Shapes into Pictures ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Gola, chaukor, tribhuj se chitr banta hai",
+        "Ye baat paath me nahi aati",
+        "Iska Shapes into Pictures se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shapes into Pictures ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Ghar - chaukor + tribhuj",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Shapes into Pictures ke bare me ek line likho.",
+       "a": "Gola, chaukor, tribhuj se chitr banta hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: gola"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Shapes into Pictures par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

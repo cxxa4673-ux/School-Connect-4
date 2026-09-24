@@ -1,0 +1,208 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 13,
+  "chapterTitle": "Internet and Email",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Internet and Email",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Internet and Email (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Internet se jaankari, video aur map."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Internet and Email (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"internet\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Internet and Email (Computer) - padho, samjho, karo.",
+    "Internet se jaankari, video aur map.",
+    "\"internet\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Email - internet par patra (letter)."
+  },
+  {
+   "type": "p",
+   "text": "Email me To, Subject aur Message likhte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Email - internet par patra (letter). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Email - internet par patra (letter).",
+    "Email me To, Subject aur Message likhte hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Attachment se file bhej sakte hain."
+  },
+  {
+   "type": "p",
+   "text": "Bado ki anumati se email banao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Attachment se file bhej sakte hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"subject\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Attachment se file bhej sakte hain.",
+    "Bado ki anumati se email banao.",
+    "\"subject\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Likho"
+   ],
+   "rows": [
+    [
+     "To",
+     "kisko"
+    ],
+    [
+     "Subject",
+     "vishay"
+    ],
+    [
+     "Message",
+     "baat"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Email ke hisse kaun-kaun?",
+    "Attachment kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Draft mail",
+   "text": "Ek email likho (bhejo mat)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "internet",
+    "email",
+    "subject",
+    "attachment"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Internet and Email ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Internet se jaankari, video aur map",
+        "Ye baat paath me nahi aati",
+        "Iska Internet and Email se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Internet and Email ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Email - internet par patra (letter)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Internet and Email ke bare me ek line likho.",
+       "a": "Internet se jaankari, video aur map"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: internet"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Internet and Email par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

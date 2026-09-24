@@ -1,0 +1,29 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "tagline": "Varg-ghan se area tak - Ganita Prakash 8 ke adhyayon par apni writing",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class8/maths/ch01-square-and-cube.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch02-power-play.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch03-story-of-numbers.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch04-quadrilaterals.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch05-number-play.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch06-distribute-multiply.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch07-proportional-reasoning-1.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch08-fractions-in-disguise.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch09-baudhayana-pythagoras.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch10-proportional-reasoning-2.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch11-geometric-themes.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch12-tales-by-dots-and-lines.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch13-algebra-play.json",
+  "/home/user/School-Connect-4/books/class8/maths/ch14-area.json"
+ ],
+ "coverArt": "books/assets/class1-maths-shapes-cover.jpg",
+ "howToUse": "Har chapter me pehle \"Socho aur batao\" muh se karo, phir activity, phir Abhyas likho. Har sutra ek baar khud nikaal kar dekho - ratta mat lagao. Answer key chapter ke ant me hai."
+}

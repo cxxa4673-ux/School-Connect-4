@@ -1,0 +1,170 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 18,
+  "chapterTitle": "No Place for Us?",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "No Place for Us?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jinka ghar gir gaya - unka kya hua?"
+  },
+  {
+   "type": "p",
+   "text": "Ek gaon me log kachche ghar me rehte the. Ek badi baarish me gaon ke ghar gir gaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.1",
+   "items": [
+    "Jinka ghar gir gaya - unka kya hua? - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"ghar (house)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Jinka ghar gir gaya - unka kya hua?",
+    "Ek gaon me log kachche ghar me rehte the.",
+    "\"ghar (house)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Log shehar ke paas jhuggi me rehne lage. Wahan paani, school aur clinic ki suvidha nahi thi."
+  },
+  {
+   "type": "p",
+   "text": "Sarkar ne unhe ek naya ghar diya - par bahut door, jahan kaam nahi tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.2",
+   "items": [
+    "Log shehar ke paas jhuggi me rehne lage. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Log shehar ke paas jhuggi me rehne lage.",
+    "Wahan paani, school aur clinic ki suvidha nahi thi."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ne kaha: \"Agar school door hai to hum kaise padhenge?\" Ant me gaon walon ne milkar aawaz uthayi aur school ki maang ki."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Logon ke ghar kyun gir gaye?",
+    "Naye ghar me kya dikkat thi?",
+    "Gaon walon ne kya kiya?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.3",
+   "items": [
+    "Bachchon ne kaha: \"Agar school door hai to hum kaise padhenge?\" Ant me gaon walon ne... - ise apne shabdon me samjhao.",
+    "\"prayaas (effort)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bachchon ne kaha: \"Agar school door hai to hum kaise padhenge?\" Ant me gaon walon ne milkar aawaz uthayi aur school ki maang ki.",
+    "\"prayaas (effort)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Where I live",
+   "text": "Apne ghar ke paas kya-kya suvidha hai (school, hospital, paani, bus) - list banao. Kya nahi hai, likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ghar (house)",
+    "suvidha (facility)",
+    "prayaas (effort)",
+    "aawaz (voice)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ghar kyun gir gaye?",
+       "options": [
+        "badi baarish",
+        "toofan",
+        "bhukamp"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Naye ghar me kya dikkat thi?",
+       "options": [
+        "school door",
+        "kamre kam",
+        "chhat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachchon ko school kaise mila?",
+       "options": [
+        "milkhe aawaz uthayi",
+        "luck",
+        "sarkar khud"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Suvidha ke 3 udaharan likho.",
+       "a": "School, hospital, paani, bus."
+      },
+      {
+       "q": "Apne haq ke liye kya karna chahiye?",
+       "a": "Shanti se likhit aawaz, samuh banakar madad maangna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ilaake ki ek kami likho aur uska hal sujhaao - 4 line.",
+       "a": "Apne shabdon me likho: Ek gaon me log kachche ghar me rehte the. Ek badi baarish me gaon ke ghar gir gaye. Log shehar ke paas jhuggi me rehne lage. Wahan paani, school aur clinic ki suvidha nahi thi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Aawaz uthana galat nahi - apna haq maangna seekho."
+  }
+ ]
+}

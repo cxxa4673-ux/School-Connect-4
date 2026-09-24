@@ -1,0 +1,426 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "Poems: The Trees, Fog",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Poems: The Trees, Fog",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Poems"
+  },
+  {
+   "type": "p",
+   "text": "\"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "First Flight - Poems \"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki... - ise apne shabdon me samjhao.",
+    "\"imagery\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "First Flight - Poems \"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain.",
+    "\"imagery\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe (roots) ka kaam karna."
+  },
+  {
+   "type": "p",
+   "text": "Kavi kehte hain - nayi pattiyan taron tak pahunchengi - azaadi ka sanket."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe (roots) ka kaam karna.",
+    "Kavi kehte hain - nayi pattiyan taron tak pahunchengi - azaadi ka sanket."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"Fog\" - Carl Sandburg: kavita bahut chhoti hai, dhoondh (fog) ko billi (cat) se tulna ki gayi hai."
+  },
+  {
+   "type": "p",
+   "text": "Dhoondh bilkul billi ki tarah aata hai - chupke, baithta hai, paas dekhta hai, phir chala jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "\"Fog\" - Carl Sandburg: kavita bahut chhoti hai, dhoondh (fog) ko billi (cat) se tulna ki... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"personification\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "\"Fog\" - Carl Sandburg: kavita bahut chhoti hai, dhoondh (fog) ko billi (cat) se tulna ki gayi hai.",
+    "Dhoondh bilkul billi ki tarah aata hai - chupke, baithta hai, paas dekhta hai, phir chala jaata hai.",
+    "\"personification\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dono kavitaon me imagery (chitra) ka jaadu - metaphor se cheez jeevan milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me \"personification\" (cheezon ko insaan jaisa banana) ka udaharan."
+  },
+  {
+   "type": "p",
+   "text": "Board me poetry me metaphor aur imagery poochhe jaate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Alankar",
+    "Bhav"
+   ],
+   "rows": [
+    [
+     "The Trees",
+     "personification",
+     "azaadi"
+    ],
+    [
+     "Fog",
+     "metaphor (billi)",
+     "shaant gati"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ped kahan the aur kahan jaana chahte the?",
+    "Fog ko kis se tulna kiya gaya?",
+    "Personification ka udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Metaphor game",
+   "text": "Ek cheez ko kisi jaanwar se tulna karo (jaise: dhoop = billi, baarish = tabla). 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "imagery",
+    "metaphor",
+    "personification",
+    "freedom"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: alankar ke naam (metaphor/personification) likhna na bhoolo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: imagery, metaphor, personification, freedom.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "\"Fog\" ka kavi?",
+       "options": [
+        "Carl Sandburg",
+        "Adrienne Rich",
+        "Frost"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Fog ko kis se tulna?",
+       "options": [
+        "billi",
+        "kutta",
+        "pakshi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "\"The Trees\" me kya?",
+       "options": [
+        "ped jungle lautta",
+        "ped sookhe",
+        "ped kate"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Personification kya hai?",
+       "options": [
+        "cheezon ko insaan jaisa banana",
+        "tulna karna",
+        "chhipana"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Dono kavitaon me?",
+       "options": [
+        "imagery",
+        "humour",
+        "khel"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: \"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain\nKathan II: Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Fog kaise aata hai?",
+       "a": "Billi ki tarah - chupke se.",
+       "marks": 2
+      },
+      {
+       "q": "\"The Trees\" ka sandesh?",
+       "a": "Azaadi ki chah aur sangharsh.",
+       "marks": 2
+      },
+      {
+       "q": "Metaphor aur simile me farak?",
+       "a": "Simile me \"like/as\"; metaphor me seedha tulna.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"The Trees\" aur \"Fog\" me do farak likho.",
+       "a": "The Trees - personification; Fog - metaphor (billi)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: \"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki...",
+       "a": "\"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki...",
+       "a": "Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe (roots) ka kaam karna",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kavi kehte hain - nayi pattiyan taron tak pahunchengi - azaadi ka...",
+       "a": "Kavi kehte hain - nayi pattiyan taron tak pahunchengi - azaadi ka sanket",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "\"The Trees\" ka bhavarth 100 shabdon me likho.",
+       "a": "Ped ka bandhan, azaadi ki chah, nayi pattiyan.",
+       "marks": 5
+      },
+      {
+       "q": "\"Fog\" chhoti kavita hai par jaadu hai - 6 line likho.",
+       "a": "Metaphor aur imagery.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "First Flight - Poems \"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain. Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe (roots) ka kaam karna. Kavi kehte hain - nayi...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar imagery ke baare me likha hai - do line me batao.",
+         "a": "\"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe (roots) ka kaam karna",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Kavi kehte hain - nayi pattiyan taron tak pahunchengi - azaadi ka sanket",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "\"Fog\" ka kavi?",
+    "options": [
+     "Carl Sandburg",
+     "Adrienne Rich",
+     "Frost"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Fog ko kis se tulna?",
+    "options": [
+     "billi",
+     "kutta",
+     "pakshi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "\"The Trees\" me kya?",
+    "options": [
+     "ped jungle lautta",
+     "ped sookhe",
+     "ped kate"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Personification kya hai?",
+    "options": [
+     "cheezon ko insaan jaisa banana",
+     "tulna karna",
+     "chhipana"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dono kavitaon me?",
+    "options": [
+     "imagery",
+     "humour",
+     "khel"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Fog kaise aata hai?",
+    "a": "Billi ki tarah - chupke se."
+   },
+   {
+    "q": "\"The Trees\" ka sandesh?",
+    "a": "Azaadi ki chah aur sangharsh."
+   },
+   {
+    "q": "Metaphor aur simile me farak?",
+    "a": "Simile me \"like/as\"; metaphor me seedha tulna."
+   }
+  ],
+  "long": [
+   {
+    "q": "\"The Trees\" ka bhavarth 100 shabdon me likho.",
+    "a": "Ped ka bandhan, azaadi ki chah, nayi pattiyan."
+   },
+   {
+    "q": "\"Fog\" chhoti kavita hai par jaadu hai - 6 line likho.",
+    "a": "Metaphor aur imagery."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Apne aas-paas ki dhoondh (kohere) ka varnan 4 line me likho.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   },
+   {
+    "q": "Kisi ek cheez ko insaan jaisa likho - 3 line.",
+    "a": "Apne shabdon me likho: \"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain. Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe (roots) ka kaam karna."
+   }
+  ]
+ }
+}

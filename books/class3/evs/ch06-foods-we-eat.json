@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 6,
+  "chapterTitle": "Foods We Eat",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Foods We Eat",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kisi ke ghar me idli, kisi ke ghar me roti, kisi ke ghar me chawal - sab ka khaana alag!"
+  },
+  {
+   "type": "p",
+   "text": "Bharat me har rajya ka khaana alag hai. Khaana hamare shareer ko urja (energy) deta hai, bada karta hai aur bimari se bachata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Kisi ke ghar me idli, kisi ke ghar me roti, kisi ke ghar me chawal - sab ka khaana alag! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"khaana (food)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kisi ke ghar me idli, kisi ke ghar me roti, kisi ke ghar me chawal - sab ka khaana alag!",
+    "Bharat me har rajya ka khaana alag hai.",
+    "\"khaana (food)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khaane ka prakaar",
+    "Udaharan",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Anaj (grains)",
+     "chawal, gehu, bajra",
+     "urja"
+    ],
+    [
+     "Dal (pulses)",
+     "moong, chana",
+     "taakat"
+    ],
+    [
+     "Sabzi-phal",
+     "aalu, paalak, aam",
+     "vitamin"
+    ],
+    [
+     "Doodh",
+     "doodh, dahi, paneer",
+     "haddi"
+    ],
+    [
+     "Tel-ghee",
+     "sarson tel, ghee",
+     "energy + garam"
+    ]
+   ],
+   "widths": [
+    150,
+    190,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhara favourite khaana kya hai?",
+    "Khaana kyun zaroori hai?",
+    "Kaun sa khaana taakat deta hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "\"Dal (pulses)\" kya hota hai?"
+   ],
+   "answers": [
+    "moong, chana"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Khaana diary",
+   "text": "Ek din ka khaana likho - subah, dopahar, shaam, raat. Phir dekho kitne tarah ka khaana khaya (anaj, dal, sabzi, doodh, phal)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "khaana (food)",
+    "anaj (grain)",
+    "dal",
+    "sabzi",
+    "poshan (nutrition)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Khaana humein kya deta hai?",
+       "options": [
+        "urja",
+        "neend",
+        "kapde"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Doodh se kya mazboot hota hai?",
+       "options": [
+        "haddi aur daant",
+        "baal",
+        "nakhun"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me khaana kaisa hai?",
+       "options": [
+        "har rajya me alag",
+        "sab jagah ek",
+        "sirf ek prakaar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do anaj ke naam likho.",
+       "a": "Chawal aur gehu."
+      },
+      {
+       "q": "Ek sabzi batao jo hara ho.",
+       "a": "Paalak (ya bhindi, lauki)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne rajya ka ek mashhoor khaana likho aur batao wo kaise banta hai.",
+       "a": "Apne shabdon me likho: Bharat me har rajya ka khaana alag hai. Khaana hamare shareer ko urja (energy) deta hai, bada karta hai aur bimari se bachata hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "Ek din ka khaana likho - subah, dopahar, shaam, raat. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"dal\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek din ka khaana likho - subah, dopahar, shaam, raat.",
+    "Phir dekho kitne tarah ka khaana khaya (anaj, dal, sabzi, doodh, phal).",
+    "\"dal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har tarah ka khaana khao - sirf mithaiyaan nahi, sabzi bhi."
+  }
+ ]
+}

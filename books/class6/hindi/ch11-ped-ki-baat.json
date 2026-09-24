@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 11,
+  "chapterTitle": "Ped ki Baat (Nibandh)",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Ped ki Baat (Nibandh)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ped ki Baat (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Ped ki zubani nibandh - wo kya kehta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Ped ki Baat (Nibandh) - nibandh | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"ped\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ped ki Baat (Nibandh) - nibandh | bhav-arth, shabd aur abhyas.",
+    "Ped ki zubani nibandh - wo kya kehta hai.",
+    "\"ped\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ped sabko deta hai - phal, chhaya, oxygen, lakdi."
+  },
+  {
+   "type": "p",
+   "text": "Ped katne se paryavaran par bura asar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "Ped sabko deta hai - phal, chhaya, oxygen, lakdi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ped sabko deta hai - phal, chhaya, oxygen, lakdi.",
+    "Ped katne se paryavaran par bura asar."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Van jaanvaron ka ghar hai."
+  },
+  {
+   "type": "p",
+   "text": "Van mahotsav aur ped bachao aandolan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "Van mahotsav aur ped bachao aandolan. - ise apne shabdon me samjhao.",
+    "\"paryavaran\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Van mahotsav aur ped bachao aandolan.",
+    "\"paryavaran\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: paryavaran, tyag aur kartavya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ped deta hai",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Phal",
+     "khana"
+    ],
+    [
+     "Chhaya",
+     "thand"
+    ],
+    [
+     "Oxygen",
+     "saans"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ped kya-kya deta hai?",
+    "Ped katne se kya hani?",
+    "Ped bachane ke 3 tarike?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Plant a tree",
+   "text": "Ek paudha lagao ya dekhbhal karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ped",
+    "van",
+    "paryavaran",
+    "oxygen"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ped se kya milta hai?",
+       "options": [
+        "oxygen",
+        "paisa",
+        "kapda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Van katne se?",
+       "options": [
+        "barish kam",
+        "barish zyada",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Van mahotsav kab manate hain?",
+       "a": "July me."
+      },
+      {
+       "q": "Ek chhaya dene wala ped likho.",
+       "a": "Neem, peepal, bargad."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ped ki zubani 6 line likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      },
+      {
+       "q": "Ped bachane ke 4 upay likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek paudha lagao aur 1 hafte dekhbhal karo - likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: nibandh me bhumika, vishay aur upasanghar likho."
+  }
+ ]
+}

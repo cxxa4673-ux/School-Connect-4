@@ -1,0 +1,427 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "IT 402: Digital Documentation (Advanced)",
+  "level": "secondary"
+ },
+ "chapterNo": 90,
+ "chapterTitle": "Sample Question Paper (board pattern)",
+ "slug": "ch90-sample-paper",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book par aadharit ek sample paper - board jaisa hi pattern, time 3 ghante, marks 80. Pehle bina dekhe likho, phir answer key se jaanch karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Paper ka pattern wahi hai jo board me aata hai - sections A se E tak.",
+    "Har prashn ke aage marks likhe hain; time bhi waise hi baanto (1 mark = 1.5 minute).",
+    "Answer key chapter-wise hai - pehle khud likho, phir mila lo.",
+    "Diagram, equation aur unit likhna kabhi mat chhodo."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Sample Question Paper (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "IT 402: Digital Documentation (Advanced) ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Document ko style aur template se professional banao",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Digital Documentation (Advanced) se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Digital Documentation (Advanced) ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Table of contents, index aur footnote lagao",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Electronic Spreadsheet (Advanced) ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Cell reference - relative, absolute ($A$1), mixed",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Electronic Spreadsheet (Advanced) se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Electronic Spreadsheet (Advanced) ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Database Management ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Database - organised data",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Database Management se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Database Management ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Table, record, field aur primary key",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Web Applications and HTML ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Static aur dynamic web page ka farak",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Web Applications and HTML se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Web Applications and HTML ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "HTML structure - html, head, title, body",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Cyber Ethics and Safety ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Cyber ethics - online niyam aur samman",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Cyber Ethics and Safety se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Cyber Ethics and Safety ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Copyright aur licence ka palan",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Employability Skills - Communication ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Sambhashan ke 3 prakar - verbal, non-verbal, written",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Employability Skills - Communication se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Employability Skills - Communication ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Active listening aur feedback",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Udyamita - samasya ka samadhan dhoondhna",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Employability Skills - Entrepreneurship and Green Skills se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Business idea, cost aur customer ka basic idea",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Project Work and Viva Preparation ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Project me report, data aur output hote hain",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Project Work and Viva Preparation se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Project Work and Viva Preparation ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Problem statement saaf likho",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Art: Painting with Composition ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Composition - chitr me cheezon ka sanyojan",
+        "Ye baat paath me nahi aati",
+        "Iska Art: Painting with Composition se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Art: Painting with Composition ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Rule of thirds - chitr ko 3x3 me socho",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Art: Print Making and Digital Art ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Print making - block, stencil aur screen",
+        "Ye baat paath me nahi aati",
+        "Iska Art: Print Making and Digital Art se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Art: Print Making and Digital Art ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Block print me lakdi ya rubber par design khodte hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      }
+     ],
+     "marks_each": 1,
+     "total": 20,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "IT 402: Digital Documentation (Advanced) ke bare me ek line likho.",
+       "a": "Document ko style aur template se professional banao",
+       "marks": 2
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: template",
+       "marks": 2
+      },
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
+      },
+      {
+       "q": "IT 402: Electronic Spreadsheet (Advanced) ke bare me ek line likho.",
+       "a": "Cell reference - relative, absolute ($A$1), mixed",
+       "marks": 2
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: vlookup",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 3
+      },
+      {
+       "q": "IT 402: Database Management ke bare me ek line likho.",
+       "a": "Database - organised data",
+       "marks": 3
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: database",
+       "marks": 3
+      },
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 3
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 3
+      },
+      {
+       "q": "IT 402: Web Applications and HTML ke bare me ek line likho.",
+       "a": "Static aur dynamic web page ka farak",
+       "marks": 3
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: html",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 21,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "IT 402: Digital Documentation (Advanced) par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 5
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 5
+      },
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 5
+      }
+     ],
+     "marks_each": 5,
+     "total": 15,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "IT 402: Digital Documentation (Advanced) (Information Technology (IT 402)) - padho, samjho, karo Document ko style aur template se professional banao. Table of contents, index aur footnote lagao",
+       "sub": [
+        {
+         "q": "Passage ke anusaar template ke baare me likha hai - do line me batao.",
+         "a": "IT 402: Digital Documentation (Advanced) (Information Technology (IT 402)) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Document ko style aur template se professional banao",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Table of contents, index aur footnote lagao",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "IT 402: Electronic Spreadsheet (Advanced) (Information Technology (IT 402)) - padho, samjho, karo Cell reference - relative, absolute ($A$1), mixed. Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF",
+       "sub": [
+        {
+         "q": "Passage ke anusaar vlookup ke baare me likha hai - do line me batao.",
+         "a": "IT 402: Electronic Spreadsheet (Advanced) (Information Technology (IT 402)) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Cell reference - relative, absolute ($A$1), mixed",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "IT 402: Database Management (Information Technology (IT 402)) - padho, samjho, karo Database - organised data. Table, record, field aur primary key",
+       "sub": [
+        {
+         "q": "Passage ke anusaar database ke baare me likha hai - do line me batao.",
+         "a": "IT 402: Database Management (Information Technology (IT 402)) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Database - organised data",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Table, record, field aur primary key",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 12,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 80
+  }
+ ]
+}

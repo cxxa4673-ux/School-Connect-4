@@ -1,0 +1,410 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 2,
+  "chapterTitle": "Shaping of the Earth's Surface",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Shaping of the Earth's Surface",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Prithvi ki satah kaise bani - bhukhamp se pahad tak!"
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ke andar ki garmi (antarjany bal) aur bahar ki shaktiyan (bahirjany) milkar satah ko badalti hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Prithvi ki satah kaise bani - bhukhamp se pahad tak! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"plate tectonics\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Prithvi ki satah kaise bani - bhukhamp se pahad tak!",
+    "Prithvi ke andar ki garmi (antarjany bal) aur bahar ki shaktiyan (bahirjany) milkar satah ko badalti hain.",
+    "\"plate tectonics\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ki teen parat: crust (chhalka), mantle aur core (kendra)."
+  },
+  {
+   "type": "p",
+   "text": "Plate tectonic siddhant: prithvi ki satah kaee bade plate se bani hai jo dheere-dheere hilte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Prithvi ki teen parat: crust (chhalka), mantle aur core (kendra). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Prithvi ki teen parat: crust (chhalka), mantle aur core (kendra).",
+    "Plate tectonic siddhant: prithvi ki satah kaee bade plate se bani hai jo dheere-dheere hilte hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Plate ke milne par pahad bante hain (Himalaya), alag hone par daraar aur naya samundar banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhukhamp (earthquake) tab aata hai jab plate takrate hain aur energii nikalti hai; richter scale par maapa jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Plate ke milne par pahad bante hain (Himalaya), alag hone par daraar aur naya samundar... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"weathering\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Plate ke milne par pahad bante hain (Himalaya), alag hone par daraar aur naya samundar banta hai.",
+    "Bhukhamp (earthquake) tab aata hai jab plate takrate hain aur energii nikalti hai; richter scale par maapa jaata hai.",
+    "\"weathering\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Apruvani (weathering) aur apghatan (erosion): hawa, paani, barf aur nadiyaan chattanon ko todti hain."
+  },
+  {
+   "type": "p",
+   "text": "Nadi ghati (V), glaisher U-ghati, hawa se dune, lehron se samudra tat - sab isi ke parinam hain."
+  },
+  {
+   "type": "p",
+   "text": "Aapda: bhukhamp, bhuskhalan (landslide), avalanche, GLOF aur dhool-toofan - inke liye taiyari zaroori."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bal",
+    "Kaam",
+    "Parinam"
+   ],
+   "rows": [
+    [
+     "Antarjany",
+     "plate ka hilna",
+     "pahad, bhukhamp"
+    ],
+    [
+     "Bahirjany",
+     "nadi, hawa, barf",
+     "ghati, dune, mitti"
+    ],
+    [
+     "Aapda",
+     "tabahi",
+     "bhuskhalan, GLOF"
+    ]
+   ],
+   "widths": [
+    150,
+    160,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Prithvi ki teen parat likho.",
+    "Bhukhamp kaise aata hai?",
+    "Weathering aur erosion me farak likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Map work",
+   "text": "Bharat ka bhukamp (seismic) naksha dekho - kaun se chetre high risk me hain? 5 rajya likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "plate tectonics",
+    "bhukhamp",
+    "weathering",
+    "erosion",
+    "GLOF"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Prithvi ki satah hamesha badalti rehti hai - aapda ke liye taiyar raho."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: plate tectonics, bhukhamp, weathering, erosion, GLOF.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Prithvi ka kendra kaisa hai?",
+       "options": [
+        "garam",
+        "thanda",
+        "khali"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Himalaya kaise bana?",
+       "options": [
+        "plate takraav",
+        "nadi",
+        "hawa"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Richter scale kis liye?",
+       "options": [
+        "bhukhamp",
+        "barish",
+        "taapman"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "U-ghati kis se?",
+       "options": [
+        "glaisher",
+        "nadi",
+        "hawa"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Prithvi ki satah kaise bani - bhukhamp se pahad tak!\nKathan II: Prithvi ke andar ki garmi (antarjany bal) aur bahar ki shaktiyan (bahirjany) milkar satah...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Prithvi ki teen parat: crust (chhalka), mantle aur core (kendra)\nKathan II: Bahirjany - tabahi",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Bahirjany nadi, hawa, barf hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Weathering kya hai?",
+       "a": "Chattano ka tootna (wahi jagah, tanpaan ke bina).",
+       "marks": 2
+      },
+      {
+       "q": "Delta kaise banta hai?",
+       "a": "Nadi ke kan samundar me jama hone se.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Antarjany\" aur \"Bahirjany\" me do farak likho.",
+       "a": "Antarjany - plate ka hilna; Bahirjany - nadi, hawa, barf",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Prithvi ki satah kaise bani - bhukhamp se pahad tak!",
+       "a": "Prithvi ki satah kaise bani - bhukhamp se pahad tak!",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Prithvi ke andar ki garmi (antarjany bal) aur bahar ki shaktiyan...",
+       "a": "Prithvi ke andar ki garmi (antarjany bal) aur bahar ki shaktiyan (bahirjany) milkar satah ko badalti hain",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Prithvi ki teen parat: crust (chhalka), mantle aur core (kendra)",
+       "a": "Prithvi ki teen parat: crust (chhalka), mantle aur core (kendra)",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Bhukhamp se bachav ke 5 upay likho.",
+       "a": "Pakka ghar, bharkam furniture, drill, emergency kit, kholi jagah.",
+       "marks": 5
+      },
+      {
+       "q": "Plates ke 3 prakar ke seema likho (convergent, divergent, transform).",
+       "a": "Milna, alag hona, sarakna.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Prithvi ki satah kaise bani - bhukhamp se pahad tak! Prithvi ke andar ki garmi (antarjany bal) aur bahar ki shaktiyan (bahirjany) milkar satah ko badalti hain. Prithvi ki teen parat: crust (chhalka), mantle aur core (kendra)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar plate tectonics ke baare me likha hai - do line me batao.",
+         "a": "Prithvi ki satah kaise bani - bhukhamp se pahad tak!",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Prithvi ke andar ki garmi (antarjany bal) aur bahar ki shaktiyan (bahirjany) milkar satah ko badalti hain",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Prithvi ki teen parat: crust (chhalka), mantle aur core (kendra)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Prithvi ka kendra kaisa hai?",
+    "options": [
+     "garam",
+     "thanda",
+     "khali"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Himalaya kaise bana?",
+    "options": [
+     "plate takraav",
+     "nadi",
+     "hawa"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Richter scale kis liye?",
+    "options": [
+     "bhukhamp",
+     "barish",
+     "taapman"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "U-ghati kis se?",
+    "options": [
+     "glaisher",
+     "nadi",
+     "hawa"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Weathering kya hai?",
+    "a": "Chattano ka tootna (wahi jagah, tanpaan ke bina)."
+   },
+   {
+    "q": "Delta kaise banta hai?",
+    "a": "Nadi ke kan samundar me jama hone se."
+   }
+  ],
+  "long": [
+   {
+    "q": "Bhukhamp se bachav ke 5 upay likho.",
+    "a": "Pakka ghar, bharkam furniture, drill, emergency kit, kholi jagah."
+   },
+   {
+    "q": "Plates ke 3 prakar ke seema likho (convergent, divergent, transform).",
+    "a": "Milna, alag hona, sarakna."
+   }
+  ],
+  "hots": []
+ }
+}

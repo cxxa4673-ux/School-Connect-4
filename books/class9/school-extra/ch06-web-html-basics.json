@@ -1,0 +1,390 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 6,
+  "chapterTitle": "Web Basics: HTML and Web Design",
+  "level": "secondary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Web Basics: HTML and Web Design",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Web Basics: HTML and Web Design (Information Technology) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "HTML web page likhne ki bhasha hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Web Basics: HTML and Web Design (Information Technology) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"html\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Web Basics: HTML and Web Design (Information Technology) - padho, samjho, karo.",
+    "HTML web page likhne ki bhasha hai.",
+    "\"html\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tags - <h1>, <p>, <img>, <a>."
+  },
+  {
+   "type": "p",
+   "text": "Structure - html, head, body."
+  },
+  {
+   "type": "p",
+   "text": "Link <a href=\"...\"> se banta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "Link <a href=\"...\"> se banta hai. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Link <a href=\"...\"> se banta hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Website ka pehla page index.html hota hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tag",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "h1",
+     "bada heading"
+    ],
+    [
+     "p",
+     "paragraph"
+    ],
+    [
+     "img",
+     "photo"
+    ],
+    [
+     "a",
+     "link"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "Website ka pehla page index.html hota hai. - ise apne shabdon me samjhao.",
+    "\"img\" kya hota hai?",
+    "\"hyperlink\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Website ka pehla page index.html hota hai.",
+    "photo",
+    "\"hyperlink\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "HTML ka matlab?",
+    "Tag ka udaharan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Write a page",
+   "text": "Apne bare me HTML page likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "html",
+    "tag",
+    "hyperlink",
+    "body"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: html, tag, hyperlink, body.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Web Basics: HTML and Web Design ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "HTML web page likhne ki bhasha hai",
+        "Ye baat paath me nahi aati",
+        "Iska Web Basics: HTML and Web Design se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Web Basics: HTML and Web Design ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Tags - <h1>, <p>, <img>, <a>",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Web Basics: HTML and Web Design (Information Technology) - padho, samjho, karo\nKathan II: HTML web page likhne ki bhasha hai",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Tags - <h1>, <p>, <img>, <a>\nKathan II: p - photo",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (p paragraph hai)",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Link <a href=\"...\"> se banta hai\nKathan II: Website ka pehla page index.html hota hai",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: img - photo\nKathan II: a - bada heading",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (a link hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Web Basics: HTML and Web Design ke bare me ek line likho.",
+       "a": "HTML web page likhne ki bhasha hai",
+       "marks": 2
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: html",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"h1\" aur \"p\" me do farak likho.",
+       "a": "h1 - bada heading; p - paragraph",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Web Basics: HTML and Web Design (Information Technology) - padho,...",
+       "a": "Web Basics: HTML and Web Design (Information Technology) - padho, samjho, karo",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: HTML web page likhne ki bhasha hai",
+       "a": "HTML web page likhne ki bhasha hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Tags - <h1>, <p>, <img>, <a>",
+       "a": "Tags - <h1>, <p>, <img>, <a>",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Web Basics: HTML and Web Design par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 5
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Web Basics: HTML and Web Design (Information Technology) - padho, samjho, karo HTML web page likhne ki bhasha hai. Tags - <h1>, <p>, <img>, <a>",
+       "sub": [
+        {
+         "q": "Passage ke anusaar html ke baare me likha hai - do line me batao.",
+         "a": "Web Basics: HTML and Web Design (Information Technology) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "HTML web page likhne ki bhasha hai",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Tags - <h1>, <p>, <img>, <a>",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Web Basics: HTML and Web Design ke bare me kaun sa kathan sahi hai?",
+    "options": [
+     "HTML web page likhne ki bhasha hai",
+     "Ye baat paath me nahi aati",
+     "Iska Web Basics: HTML and Web Design se koi sambandh nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Web Basics: HTML and Web Design ke bare me kaun si baat yaad rakhni chahiye?",
+    "options": [
+     "Tags - <h1>, <p>, <img>, <a>",
+     "Koi baat yaad rakhne layak nahi",
+     "Sirf khelne ke liye padhna hai"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Web Basics: HTML and Web Design ke bare me ek line likho.",
+    "a": "HTML web page likhne ki bhasha hai"
+   },
+   {
+    "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+    "a": "Ek zaroori shabd: html"
+   }
+  ],
+  "long": [
+   {
+    "q": "Web Basics: HTML and Web Design par 5 line likho - kya, kaise aur kyun.",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   },
+   {
+    "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   },
+   {
+    "q": "Apne parivar ko is paath ki 2 baat batao.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

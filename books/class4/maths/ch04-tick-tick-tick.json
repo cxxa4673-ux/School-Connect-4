@@ -1,0 +1,200 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Tick-Tick-Tick",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Tick-Tick-Tick",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ghadi ki sui ghoomti hai - samay ka hisaab chalta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Ghadi me chhota kanta ghante batata hai aur bada kanta minute."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.1",
+   "items": [
+    "Ghadi ki sui ghoomti hai - samay ka hisaab chalta hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"samay (time)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ghadi ki sui ghoomti hai - samay ka hisaab chalta hai!",
+    "Ghadi me chhota kanta ghante batata hai aur bada kanta minute.",
+    "\"samay (time)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1 ghante me 60 minute, 1 minute me 60 second hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Din 24 ghante ka hota hai - isiliye \"aaj\", \"kal\" aur \"parso\" bante hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.2",
+   "items": [
+    "1 ghante me 60 minute, 1 minute me 60 second hote hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "1 ghante me 60 minute, 1 minute me 60 second hote hain.",
+    "Din 24 ghante ka hota hai - isiliye \"aaj\", \"kal\" aur \"parso\" bante hain."
+   ]
+  },
+  {
+   "type": "clock",
+   "time": "7:00",
+   "caption": "Saadey 7 baje - school jaane ka samay."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Samay"
+   ],
+   "rows": [
+    [
+     "School",
+     "8:00 se 1:00"
+    ],
+    [
+     "Khel",
+     "1:00 se 2:00"
+    ],
+    [
+     "Padhai",
+     "5:00 se 7:00"
+    ],
+    [
+     "Sona",
+     "9:00 se 6:00"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.3",
+   "items": [
+    "\"Padhai\" kya hota hai?",
+    "\"minute\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "5:00 se 7:00",
+    "\"minute\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ghadi ke chhote kante ko kya kehte hain?",
+    "1 ghante me kitne minute hote hain?",
+    "Tum subah kitne baje uthte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My day clock",
+   "text": "Roz ke 6 kaam ke samay likho - uthna, school, khel, padhai, khana, sona. Unke aage ghadi ka samay likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "samay (time)",
+    "ghanta (hour)",
+    "minute",
+    "second"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 ghante me kitne minute?",
+       "options": [
+        "60",
+        "30",
+        "100"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 minute me kitne second?",
+       "options": [
+        "60",
+        "10",
+        "100"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek din me kitne ghante?",
+       "options": [
+        "24",
+        "12",
+        "60"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "2 ghante me kitne minute hote hain?",
+       "a": "120 minute."
+      },
+      {
+       "q": "Aadha ghanta kitne minute ka hota hai?",
+       "a": "30 minute."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Agar school 8:00 par shuru hota hai aur tum 7:30 par pahunchte ho to kitne minute pehle pahunchoge?",
+       "a": "30 minute pehle."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Samay ka palan karo - ghadi dekh kar kaam shuru karo."
+  }
+ ]
+}

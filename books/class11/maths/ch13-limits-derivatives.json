@@ -1,0 +1,437 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 13,
+  "chapterTitle": "Limits and Derivatives",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Limits and Derivatives",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Limits and Derivatives - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Limits and Derivatives - concept, formula aur solved examples ke saath. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"limits and derivatives\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Limits and Derivatives - concept, formula aur solved examples ke saath.",
+    "Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai.",
+    "\"limits and derivatives\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Left-hand aur right-hand limit barabar ho to limit hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Limit ke niyam: jod, ghatav, guna aur bhaag me alag-alag lagte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Left-hand aur right-hand limit barabar ho to limit hoti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Left-hand aur right-hand limit barabar ho to limit hoti hai.",
+    "Limit ke niyam: jod, ghatav, guna aur bhaag me alag-alag lagte hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anishchit roop (0/0, infinity/infinity) ho to saralikaran ya sugandhan (rationalisation) karo."
+  },
+  {
+   "type": "p",
+   "text": "Vishesh limits: lim (x -> 0) sin x / x = 1; lim (x -> 0) (e^x - 1)/x = 1."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Anishchit roop (0/0, infinity/infinity) ho to saralikaran ya sugandhan (rationalisation)... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"limits and derivatives\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Anishchit roop (0/0, infinity/infinity) ho to saralikaran ya sugandhan (rationalisation) karo.",
+    "Anishchit roop (0/0, infinity/infinity) ho to saralikaran ya sugandhan (rationalisation) karo.",
+    "\"limits and derivatives\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Avkalaj (derivative) = phalan ke badlav ki dar; f'(x) = lim (h -> 0) [f(x + h) - f(x)]/h."
+  },
+  {
+   "type": "p",
+   "text": "Mool niyam: d/dx (x^n) = n x^(n-1); d/dx (sin x) = cos x; d/dx (cos x) = -sin x."
+  },
+  {
+   "type": "p",
+   "text": "Jod-ghatav: alag-alag avkalaj; guna: product rule; bhaag: quotient rule."
+  },
+  {
+   "type": "p",
+   "text": "Avkalaj ka upyog: veg (velocity) = sthaan ka avkalaj; tvaran = veg ka avkalaj."
+  },
+  {
+   "type": "p",
+   "text": "Graaf par avkalaj dhalan (slope) batata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Phalan",
+    "Avkalaj"
+   ],
+   "rows": [
+    [
+     "x^n",
+     "n x^(n-1)"
+    ],
+    [
+     "sin x",
+     "cos x"
+    ],
+    [
+     "cos x",
+     "-sin x"
+    ],
+    [
+     "e^x",
+     "e^x"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Limit aur avkalaj me sambandh?",
+    "d/dx (x^5) = ?",
+    "Derivative ka bhaotik matlab?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Speed graph",
+   "text": "Ek 10 minute chale aur har 2 minute par doori likho - ausat chaal nikaalo. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "limits and derivatives"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pehla siddhant wala avkalaj aur product-quotient rule - pakke karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: limits and derivatives.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "lim (x->2) 3x + 1 = ?",
+       "options": [
+        "7",
+        "6",
+        "5"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "d/dx (x^3) = ?",
+       "options": [
+        "3x^2",
+        "x^2",
+        "3x"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "d/dx (sin x) = ?",
+       "options": [
+        "cos x",
+        "-sin x",
+        "tan x"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "lim (x->0) sin x/x = ?",
+       "options": [
+        "1",
+        "0",
+        "infinite"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Velocity kis ka avkalaj hai?",
+       "options": [
+        "sthaan",
+        "tvaran",
+        "samay"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Limits and Derivatives - concept, formula aur solved examples ke saath\nKathan II: Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Limit ki paribhasha likho.",
+       "a": "Phalan ka nazdeeki maan.",
+       "marks": 2
+      },
+      {
+       "q": "d/dx (5x^4) likho.",
+       "a": "20x^3.",
+       "marks": 2
+      },
+      {
+       "q": "Avkalaj ka geometric matlab?",
+       "a": "Graaf ki dhalan.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"x^n\" aur \"sin x\" me do farak likho.",
+       "a": "x^n - n x^(n-1); sin x - cos x",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Anishchit roop (0/0, infinity/infinity) ho to saralikaran ya...",
+       "a": "Anishchit roop (0/0, infinity/infinity) ho to saralikaran ya sugandhan (rationalisation) karo",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Limits and Derivatives - concept, formula aur solved examples ke saath",
+       "a": "Limits and Derivatives - concept, formula aur solved examples ke saath",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa...",
+       "a": "Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "lim (x -> 3) (x^2 - 9)/(x - 3) nikaalo.",
+       "a": "x + 3 -> 6.",
+       "marks": 5
+      },
+      {
+       "q": "f(x) = x^2 + 3x ka avkalaj pehle siddhant se nikaalo.",
+       "a": "f'(x) = 2x + 3.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Limits and Derivatives - concept, formula aur solved examples ke saath Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai. Left-hand aur right-hand limit barabar ho to limit hoti hai",
+       "sub": [
+        {
+         "q": "Passage ke anusaar limits and derivatives ke baare me likha hai - do line me batao.",
+         "a": "Limits and Derivatives - concept, formula aur solved examples ke saath",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Left-hand aur right-hand limit barabar ho to limit hoti hai",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "lim (x->2) 3x + 1 = ?",
+    "options": [
+     "7",
+     "6",
+     "5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "d/dx (x^3) = ?",
+    "options": [
+     "3x^2",
+     "x^2",
+     "3x"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "d/dx (sin x) = ?",
+    "options": [
+     "cos x",
+     "-sin x",
+     "tan x"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "lim (x->0) sin x/x = ?",
+    "options": [
+     "1",
+     "0",
+     "infinite"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Velocity kis ka avkalaj hai?",
+    "options": [
+     "sthaan",
+     "tvaran",
+     "samay"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Limit ki paribhasha likho.",
+    "a": "Phalan ka nazdeeki maan."
+   },
+   {
+    "q": "d/dx (5x^4) likho.",
+    "a": "20x^3."
+   },
+   {
+    "q": "Avkalaj ka geometric matlab?",
+    "a": "Graaf ki dhalan."
+   }
+  ],
+  "long": [
+   {
+    "q": "lim (x -> 3) (x^2 - 9)/(x - 3) nikaalo.",
+    "a": "x + 3 -> 6."
+   },
+   {
+    "q": "f(x) = x^2 + 3x ka avkalaj pehle siddhant se nikaalo.",
+    "a": "f'(x) = 2x + 3."
+   },
+   {
+    "q": "s = 5t^2 + 2t ho to t = 2 par veg aur tvaran nikaalo.",
+    "a": "v = 10t + 2 = 22; a = 10."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Graaf par dhalan (slope) ko dikhao - ek rekha ka example.",
+    "a": "Apne shabdon me likho: Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai. Left-hand aur right-hand limit barabar ho to limit hoti hai."
+   }
+  ]
+ }
+}

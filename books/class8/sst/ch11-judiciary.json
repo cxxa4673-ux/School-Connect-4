@@ -1,0 +1,219 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 11,
+  "chapterTitle": "The Role of the Judiciary in Our Society",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "The Role of the Judiciary in Our Society",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Insaaf ka rakshak - adalat ka kaam!"
+  },
+  {
+   "type": "p",
+   "text": "Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-baldab ka asar nahi hona chahiye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Insaaf ka rakshak - adalat ka kaam! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"nyaypalika\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Insaaf ka rakshak - adalat ka kaam!",
+    "Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-baldab ka asar nahi hona chahiye.",
+    "\"nyaypalika\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High Court, phir District aur nichli adalatein."
+  },
+  {
+   "type": "p",
+   "text": "Mukhya nyayadhish (Chief Justice) Supreme Court ke pramukh hote hain; nyayadhishon ki niyukti rashtrapati karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High Court, phir District aur nichli adalatein.",
+    "Mukhya nyayadhish (Chief Justice) Supreme Court ke pramukh hote hain; nyayadhishon ki niyukti rashtrapati karte hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Adalat ke kaam: vivad suljhana, mool adhikaaron ki raksha, kanoon ko samvidhan ke anukul batana."
+  },
+  {
+   "type": "p",
+   "text": "Judicial review: koi kanoon samvidhan ke viruddh ho to adalat usse radh (cancel) kar sakti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "Adalat ke kaam: vivad suljhana, mool adhikaaron ki raksha, kanoon ko samvidhan ke anukul... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"PIL\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Adalat ke kaam: vivad suljhana, mool adhikaaron ki raksha, kanoon ko samvidhan ke anukul batana.",
+    "Judicial review: koi kanoon samvidhan ke viruddh ho to adalat usse radh (cancel) kar sakti hai.",
+    "\"PIL\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "PIL (janhit yachika) se aam nagrik bhi adalat ka darwaza khatkha sakta hai - jaise pradushan ya sadak ka case."
+  },
+  {
+   "type": "p",
+   "text": "Sabke liye insaaf: nishpakshata, nirbhikta aur bina pakshpaat - yahi adalat ki pehchaan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Adalat",
+    "Sthar",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Supreme Court",
+     "rashtriya",
+     "antim nirnay"
+    ],
+    [
+     "High Court",
+     "rajya",
+     "rajya ke mamle"
+    ],
+    [
+     "District Court",
+     "zila",
+     "zila ke case"
+    ],
+    [
+     "Lok Adalat",
+     "sthaniya",
+     "jaldi sulah"
+    ]
+   ],
+   "widths": [
+    150,
+    130,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Judicial review kya hai?",
+    "PIL kya hoti hai?",
+    "Adalat ko nishpaksh kyun hona chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mock court",
+   "text": "Class me ek chhota case lo (jaise \"school bag ka bhaar kam karo\"). Vote se judge chuno. Dono paksh 3-3 dalil likho aur nirnay do."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nyaypalika",
+    "judicial review",
+    "PIL",
+    "adhikar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse badi adalat?",
+       "options": [
+        "Supreme Court",
+        "High Court",
+        "Lok Adalat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "PIL ka matlab?",
+       "options": [
+        "janhit yachika",
+        "niji mukadma",
+        "police case"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Judicial review kaun karta hai?",
+       "options": [
+        "adalat",
+        "sansad",
+        "police"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Kanoon ki vyakhya kaun karta hai?",
+       "a": "Nyaypalika (adalat)."
+      },
+      {
+       "q": "Lok Adalat ka laabh kya hai?",
+       "a": "Jaldi aur sasti sulah."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Adalat nishpaksh honi chahiye\" - 5 line me samjhao.",
+       "a": "Apne shabdon me likho: Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-baldab ka asar nahi hona chahiye. Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High Court, phir District aur nichli adalatein."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Insaaf ke bina loktantra adhura hai."
+  }
+ ]
+}

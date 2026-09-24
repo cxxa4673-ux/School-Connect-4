@@ -1,0 +1,452 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 5,
+  "chapterTitle": "Life Processes",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Life Processes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Khaana, saans, khoon aur safai - jeevan ke 4 kaam."
+  },
+  {
+   "type": "p",
+   "text": "Pachan (nutrition): autotrophic (paudhe - photosynthesis) aur heterotrophic (humans) - dono me energy milti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Khaana, saans, khoon aur safai - jeevan ke 4 kaam. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"praksh sanshleshan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Khaana, saans, khoon aur safai - jeevan ke 4 kaam.",
+    "Pachan (nutrition): autotrophic (paudhe - photosynthesis) aur heterotrophic (humans) - dono me energy milti hai.",
+    "\"praksh sanshleshan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Photosynthesis: 6CO2 + 6H2O -> (sunlight, chlorophyll) C6H12O6 + 6O2."
+  },
+  {
+   "type": "p",
+   "text": "Manav pachan tantra: munh (amylase), amashaya (HCl, pepsin), chhoti aant (vilai), badi aant (jal avshoshan)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Photosynthesis: 6CO2 + 6H2O -> (sunlight, chlorophyll) C6H12O6 + 6O2. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Photosynthesis: 6CO2 + 6H2O -> (sunlight, chlorophyll) C6H12O6 + 6O2.",
+    "Manav pachan tantra: munh (amylase), amashaya (HCl, pepsin), chhoti aant (vilai), badi aant (jal avshoshan)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shwasan (respiration): aerobic (O2 ke saath, mitochondria me, zyada energy) aur anaerobic (O2 ke bina, kam energy, lactic acid/ethanol)."
+  },
+  {
+   "type": "p",
+   "text": "Parivahan (transport): manav me hriday (4 chamber), dhamniyan (artery), shiraayein (vein), keashikaayein (capillaries); paudhe me xylem (paani) aur phloem (khana)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Shwasan (respiration): aerobic (O2 ke saath, mitochondria me, zyada energy) aur anaerobic... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"parivahan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Shwasan (respiration): aerobic (O2 ke saath, mitochondria me, zyada energy) aur anaerobic (O2 ke bina, kam energy, lactic acid/ethanol).",
+    "Parivahan (transport): manav me hriday (4 chamber), dhamniyan (artery), shiraayein (vein), keashikaayein (capillaries); paudhe me xylem (paani) aur phloem (khana).",
+    "\"parivahan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hriday ke 4 chamber: daayein atrium/ventricle (DOB - di-oxy-genated), baayein atrium/ventricle (oxygenated); valve ek taraf hi khoon jaane dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Utsarjan (excretion): gurda (nephron) khoon se urine banate hain; paudhe me gutation aur patton ka girna."
+  },
+  {
+   "type": "p",
+   "text": "Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combination poochha jaata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Process",
+    "Ang",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Pachan",
+     "amashaya, aant",
+     "khaana todna"
+    ],
+    [
+     "Shwasan",
+     "phephde",
+     "O2/CO2 badalna"
+    ],
+    [
+     "Parivahan",
+     "hriday, dhamni",
+     "khoon bhejna"
+    ],
+    [
+     "Utsarjan",
+     "gurda",
+     "kachra nikalna"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Photosynthesis ka samikaran likho.",
+    "Aerobic aur anaerobic shwasan me farak likho.",
+    "Nephron ka kaam kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pulse check",
+   "text": "Aaram me aur 20 jumping ke baad apni naadi (pulse) gino - farak likho aur kaaran batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "praksh sanshleshan",
+    "shwasan",
+    "parivahan",
+    "utsarjan",
+    "nephron"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: har process ka diagram banao - label ke mark alag hote hain."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: praksh sanshleshan, shwasan, parivahan, utsarjan, nephron.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Photosynthesis kis ang me?",
+       "options": [
+        "chloroplast",
+        "mitochondria",
+        "nucleus"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Anaerobic shwasan se muscles me kya banta hai?",
+       "options": [
+        "lactic acid",
+        "glucose",
+        "urea"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Khoon ka pH lagbhag?",
+       "options": [
+        "7.4",
+        "5.5",
+        "9"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Paani ka parivahan paudhe me?",
+       "options": [
+        "xylem",
+        "phloem",
+        "stomata"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Urine kis ang me banta hai?",
+       "options": [
+        "gurda",
+        "yakeet",
+        "hriday"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka...\nKaaran (R): Pachan - amashaya, aant",
+       "options": [
+        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
+        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
+       "marks": 1,
+       "kind": "ar"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Khaana pachne me HCl ka kaam likho.",
+       "a": "Amashaya me protein todne me madad aur keedu maarna.",
+       "marks": 2
+      },
+      {
+       "q": "Xylem aur phloem me farak likho.",
+       "a": "Xylem paani, phloem khana le jaata hai.",
+       "marks": 2
+      },
+      {
+       "q": "Hriday ke 4 chamber ke naam likho.",
+       "a": "Right atrium, right ventricle, left atrium, left ventricle.",
+       "marks": 2
+      },
+      {
+       "q": "Stomata ka kaam kya hai?",
+       "a": "Gas exchange aur transpiration.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 8,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Pachan\" aur \"Shwasan\" me do farak likho.",
+       "a": "Pachan - amashaya, aant; Shwasan - phephde",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Yeh process energy dete hain, isliye board me \"mechanism + diagram +...",
+       "a": "Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combination poochha jaata hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Khaana, saans, khoon aur safai - jeevan ke 4 kaam",
+       "a": "Khaana, saans, khoon aur safai - jeevan ke 4 kaam",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Pachan (nutrition): autotrophic (paudhe - photosynthesis) aur...",
+       "a": "Pachan (nutrition): autotrophic (paudhe - photosynthesis) aur heterotrophic (humans) - dono me energy milti hai",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Manav pachan tantra ke 5 ang likho aur har ek ka kaam batao.",
+       "a": "Munh - amylase; amashaya - HCl/pepsin; chhoti aant - avshoshan; badi aant - jal; gudda - metabolic.",
+       "marks": 5
+      },
+      {
+       "q": "Shwasan ke 3 tarah aur unke parinam likho (energy ke saath).",
+       "a": "Aerobic - CO2+H2O+zyada energy; anaerobic - lactic acid/ethanol+kam energy.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Khaana, saans, khoon aur safai - jeevan ke 4 kaam Pachan (nutrition): autotrophic (paudhe - photosynthesis) aur heterotrophic (humans) - dono me energy milti hai. Photosynthesis: 6CO2 + 6H2O -> (sunlight, chlorophyll) C6H12O6 + 6O2",
+       "sub": [
+        {
+         "q": "Passage ke anusaar praksh sanshleshan ke baare me likha hai - do line me batao.",
+         "a": "Khaana, saans, khoon aur safai - jeevan ke 4 kaam",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Pachan (nutrition): autotrophic (paudhe - photosynthesis) aur heterotrophic (humans) - dono me energy milti hai",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Photosynthesis: 6CO2 + 6H2O -> (sunlight, chlorophyll) C6H12O6 + 6O2",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 40,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Photosynthesis kis ang me?",
+    "options": [
+     "chloroplast",
+     "mitochondria",
+     "nucleus"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Anaerobic shwasan se muscles me kya banta hai?",
+    "options": [
+     "lactic acid",
+     "glucose",
+     "urea"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Khoon ka pH lagbhag?",
+    "options": [
+     "7.4",
+     "5.5",
+     "9"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Paani ka parivahan paudhe me?",
+    "options": [
+     "xylem",
+     "phloem",
+     "stomata"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Urine kis ang me banta hai?",
+    "options": [
+     "gurda",
+     "yakeet",
+     "hriday"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Khaana pachne me HCl ka kaam likho.",
+    "a": "Amashaya me protein todne me madad aur keedu maarna."
+   },
+   {
+    "q": "Xylem aur phloem me farak likho.",
+    "a": "Xylem paani, phloem khana le jaata hai."
+   },
+   {
+    "q": "Hriday ke 4 chamber ke naam likho.",
+    "a": "Right atrium, right ventricle, left atrium, left ventricle."
+   },
+   {
+    "q": "Stomata ka kaam kya hai?",
+    "a": "Gas exchange aur transpiration."
+   }
+  ],
+  "long": [
+   {
+    "q": "Manav pachan tantra ke 5 ang likho aur har ek ka kaam batao.",
+    "a": "Munh - amylase; amashaya - HCl/pepsin; chhoti aant - avshoshan; badi aant - jal; gudda - metabolic."
+   },
+   {
+    "q": "Shwasan ke 3 tarah aur unke parinam likho (energy ke saath).",
+    "a": "Aerobic - CO2+H2O+zyada energy; anaerobic - lactic acid/ethanol+kam energy."
+   },
+   {
+    "q": "Khoon ke 3 kaam likho aur uske 3 components likho.",
+    "a": "Kaam: O2, khana, kachra le jaana. Components: plasma, RBC, WBC, platelets."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek khiladi daud lagata hai. Uske muscles me kaun sa process ho sakta hai aur kyun thakan lagti hai?",
+    "a": "Anaerobic respiration - lactic acid jama hone se thakan."
+   },
+   {
+    "q": "Paudhe me paani upar kaise jaata hai - 4 line likho.",
+    "a": "Transpiration pull + xylem tubes + root pressure."
+   }
+  ]
+ }
+}

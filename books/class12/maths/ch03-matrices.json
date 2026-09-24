@@ -1,0 +1,429 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "Matrices",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Matrices",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Matrices - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Matrices - board pattern: formula + method + solved example. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"matrices\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Matrices - board pattern: formula + method + solved example.",
+    "Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein.",
+    "\"matrices\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Koshthak (order) m x n - rows x columns; element a(ij)."
+  },
+  {
+   "type": "p",
+   "text": "Matrix ke prakar: varg (square), panktip (row), stambh (column), shuny (zero), tatsam (identity)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Koshthak (order) m x n - rows x columns; element a(ij). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Koshthak (order) m x n - rows x columns; element a(ij).",
+    "Matrix ke prakar: varg (square), panktip (row), stambh (column), shuny (zero), tatsam (identity)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Matrix ka jod (addition) - saman koshthak ka niyam."
+  },
+  {
+   "type": "p",
+   "text": "Aadish (scalar) gunan - har element me gunan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Matrix ka jod (addition) - saman koshthak ka niyam. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"matrices\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Matrix ka jod (addition) - saman koshthak ka niyam.",
+    "Aadish (scalar) gunan - har element me gunan.",
+    "\"matrices\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Matrix ka gunan (multiplication) - (mxn)(nxp) = mxp; kram vinimay nahi."
+  },
+  {
+   "type": "p",
+   "text": "Paryavartan (transpose) A' - panktiyaan stambh ban jaati hain."
+  },
+  {
+   "type": "p",
+   "text": "Samasit (symmetric) aur vishamasit (skew-symmetric) matrix."
+  },
+  {
+   "type": "p",
+   "text": "Matrix ka prayog: equation hal karna aur transformation."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kriya",
+    "Niyam"
+   ],
+   "rows": [
+    [
+     "Jod",
+     "saman order"
+    ],
+    [
+     "Gunan",
+     "A(nxp) B(pxm) = nxm"
+    ],
+    [
+     "Transpose",
+     "(A') ij = a ji"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Matrix ka gunan kab hota hai?",
+    "Skew-symmetric ka gun kya hai?",
+    "Identity matrix kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Marks matrix",
+   "text": "Apne 4 vishay ke 2 unit ke number ek 4x2 matrix me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "matrices"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: matrix ka gunan aur transpose ke sawaal - 3 mark me aate hain."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: matrices.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "A 3x2 aur B 2x4 ka gunan?",
+       "options": [
+        "3x4",
+        "2x2",
+        "nahi hota"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Symmetric matrix me?",
+       "options": [
+        "A = A'",
+        "A = -A'",
+        "A = 0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Identity matrix me?",
+       "options": [
+        "diagonal 1",
+        "sab 1",
+        "sab 0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "A + B ke liye?",
+       "options": [
+        "saman order",
+        "saman row",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Transpose me?",
+       "options": [
+        "row <-> column",
+        "double",
+        "square"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Matrices - board pattern: formula + method + solved example\nKathan II: Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Matrix aur determinant me farak likho.",
+       "a": "Matrix - sankhya ka aayog; determinant - ek sankhya.",
+       "marks": 2
+      },
+      {
+       "q": "Skew-symmetric ka udaharan.",
+       "a": "[[0, a],[-a, 0]].",
+       "marks": 2
+      },
+      {
+       "q": "Zero matrix kya hai?",
+       "a": "Sabhi elements 0.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Jod\" aur \"Gunan\" me do farak likho.",
+       "a": "Jod - saman order; Gunan - A(nxp) B(pxm) = nxm",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Matrices - board pattern: formula + method + solved example",
+       "a": "Matrices - board pattern: formula + method + solved example",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein",
+       "a": "Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Koshthak (order) m x n - rows x columns; element a(ij)",
+       "a": "Koshthak (order) m x n - rows x columns; element a(ij)",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "[1 2; 3 4] ka transpose likho.",
+       "a": "[[1,3],[2,4]].",
+       "marks": 5
+      },
+      {
+       "q": "2x2 symmetric matrix banao aur samjhao.",
+       "a": "Apne shabdon me likho: Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein. Koshthak (order) m x n - rows x columns; element a(ij).",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Matrices - board pattern: formula + method + solved example Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein. Koshthak (order) m x n - rows x columns; element a(ij)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar matrices ke baare me likha hai - do line me batao.",
+         "a": "Matrices - board pattern: formula + method + solved example",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Koshthak (order) m x n - rows x columns; element a(ij)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "A 3x2 aur B 2x4 ka gunan?",
+    "options": [
+     "3x4",
+     "2x2",
+     "nahi hota"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Symmetric matrix me?",
+    "options": [
+     "A = A'",
+     "A = -A'",
+     "A = 0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Identity matrix me?",
+    "options": [
+     "diagonal 1",
+     "sab 1",
+     "sab 0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A + B ke liye?",
+    "options": [
+     "saman order",
+     "saman row",
+     "kuch nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Transpose me?",
+    "options": [
+     "row <-> column",
+     "double",
+     "square"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Matrix aur determinant me farak likho.",
+    "a": "Matrix - sankhya ka aayog; determinant - ek sankhya."
+   },
+   {
+    "q": "Skew-symmetric ka udaharan.",
+    "a": "[[0, a],[-a, 0]]."
+   },
+   {
+    "q": "Zero matrix kya hai?",
+    "a": "Sabhi elements 0."
+   }
+  ],
+  "long": [
+   {
+    "q": "[1 2; 3 4] ka transpose likho.",
+    "a": "[[1,3],[2,4]]."
+   },
+   {
+    "q": "2x2 symmetric matrix banao aur samjhao.",
+    "a": "Apne shabdon me likho: Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein. Koshthak (order) m x n - rows x columns; element a(ij)."
+   },
+   {
+    "q": "Matrix ke gunan ke 2 gun likho.",
+    "a": "Associative, distributive; commutative nahi."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Apne 3 vishay ke number ek matrix me likho (marks).",
+    "a": "Apne shabdon me likho: Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein. Koshthak (order) m x n - rows x columns; element a(ij)."
+   }
+  ]
+ }
+}

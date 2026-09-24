@@ -1,0 +1,422 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Poems: The Ball Poem, Amanda",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Poems: The Ball Poem, Amanda",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Poems"
+  },
+  {
+   "type": "p",
+   "text": "\"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "First Flight - Poems \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta... - ise apne shabdon me samjhao.",
+    "\"loss\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "First Flight - Poems \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai.",
+    "\"loss\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi."
+  },
+  {
+   "type": "p",
+   "text": "Kavi kehte hain - \"money is external\", dhan (money) se sab kuch wapas nahi milta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi.",
+    "Kavi kehte hain - \"money is external\", dhan (money) se sab kuch wapas nahi milta."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Yeh pehli baar hai jab ladka \"loss\" ka dukh samajhta hai - yeh seekh growing up ka hissa hai."
+  },
+  {
+   "type": "p",
+   "text": "\"Amanda\" - Robin Klein: ek maa apni beti ko bahut taane (nagging) de rahi hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Yeh pehli baar hai jab ladka \"loss\" ka dukh samajhta hai - yeh seekh growing up ka hissa... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"freedom\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Yeh pehli baar hai jab ladka \"loss\" ka dukh samajhta hai - yeh seekh growing up ka hissa hai.",
+    "\"Amanda\" - Robin Klein: ek maa apni beti ko bahut taane (nagging) de rahi hai.",
+    "\"freedom\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Amanda ke sapne - mermaid, orphan, aur azaad rahna."
+  },
+  {
+   "type": "p",
+   "text": "Kavita kehti hai - bachchon ko khud se rehne do, unke sapne maaro mat."
+  },
+  {
+   "type": "p",
+   "text": "Dono kavitaon me bachche ke mann ki baat hai - \"dukh aur azaadi\"."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Bachche ka bhav"
+   ],
+   "rows": [
+    [
+     "The Ball Poem",
+     "pehli baar dukh"
+    ],
+    [
+     "Amanda",
+     "taane se pareshaan"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ladka udaas kyun hua?",
+    "Amanda kaun hai?",
+    "Dono kavitaon ka saanjha vishay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Loss lesson",
+   "text": "Ek cheez likho jo tumne khoi aur usse kya seekha (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "loss",
+    "responsibility",
+    "freedom",
+    "nagging"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: \"loss\" aur \"freedom\" - dono kavitaon ka theme."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: loss, responsibility, freedom, nagging.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "\"The Ball Poem\" ka kavi?",
+       "options": [
+        "John Berryman",
+        "Robin Klein",
+        "Norris"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ladka kya khoya?",
+       "options": [
+        "gend",
+        "kitaab",
+        "pen"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "\"Money is external\" ka matlab?",
+       "options": [
+        "dhan se sab wapas nahi",
+        "paisa sab kuch hai",
+        "paisa vyarth"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Amanda kis se pareshaan?",
+       "options": [
+        "maa ke taane",
+        "school",
+        "dost"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Amanda banna chahti?",
+       "options": [
+        "mermaid",
+        "daktar",
+        "teacher"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai\nKathan II: Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Ladka gend kaise khoya?",
+       "a": "Khelte-khelte nadi/naali me gir gayi.",
+       "marks": 2
+      },
+      {
+       "q": "Amanda ke sapne likho.",
+       "a": "Mermaid, orphan, azaad.",
+       "marks": 2
+      },
+      {
+       "q": "Kavi ka sandesh?",
+       "a": "Bachchon ko khud rehne do.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"The Ball Poem\" aur \"Amanda\" me do farak likho.",
+       "a": "The Ball Poem - pehli baar dukh; Amanda - taane se pareshaan",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta...",
+       "a": "\"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori...",
+       "a": "Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kavi kehte hain - \"money is external\", dhan (money) se sab kuch wapas...",
+       "a": "Kavi kehte hain - \"money is external\", dhan (money) se sab kuch wapas nahi milta",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "\"The Ball Poem\" ka saar likho.",
+       "a": "Loss, responsibility, growing up.",
+       "marks": 5
+      },
+      {
+       "q": "\"Amanda\" me maa aur beti ka rishta - 6 line.",
+       "a": "Bina samjhe tokna - bachche ka dabaav.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "First Flight - Poems \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai. Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi. Kavi kehte hain - \"money is external\", dhan (money) se sab kuch wapas nahi milta",
+       "sub": [
+        {
+         "q": "Passage ke anusaar loss ke baare me likha hai - do line me batao.",
+         "a": "\"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Kavi kehte hain - \"money is external\", dhan (money) se sab kuch wapas nahi milta",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "\"The Ball Poem\" ka kavi?",
+    "options": [
+     "John Berryman",
+     "Robin Klein",
+     "Norris"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ladka kya khoya?",
+    "options": [
+     "gend",
+     "kitaab",
+     "pen"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "\"Money is external\" ka matlab?",
+    "options": [
+     "dhan se sab wapas nahi",
+     "paisa sab kuch hai",
+     "paisa vyarth"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Amanda kis se pareshaan?",
+    "options": [
+     "maa ke taane",
+     "school",
+     "dost"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Amanda banna chahti?",
+    "options": [
+     "mermaid",
+     "daktar",
+     "teacher"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Ladka gend kaise khoya?",
+    "a": "Khelte-khelte nadi/naali me gir gayi."
+   },
+   {
+    "q": "Amanda ke sapne likho.",
+    "a": "Mermaid, orphan, azaad."
+   },
+   {
+    "q": "Kavi ka sandesh?",
+    "a": "Bachchon ko khud rehne do."
+   }
+  ],
+  "long": [
+   {
+    "q": "\"The Ball Poem\" ka saar likho.",
+    "a": "Loss, responsibility, growing up."
+   },
+   {
+    "q": "\"Amanda\" me maa aur beti ka rishta - 6 line.",
+    "a": "Bina samjhe tokna - bachche ka dabaav."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Maa-baap ko bachchon se kaise baat karni chahiye - 5 line.",
+    "a": "Apne shabdon me likho: \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai. Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi."
+   },
+   {
+    "q": "Apni 4-line kavita \"Azaadi\" likho.",
+    "a": "Apne shabdon me likho: \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai. Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi."
+   }
+  ]
+ }
+}

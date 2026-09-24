@@ -1,0 +1,419 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 12,
+  "chapterTitle": "Resistance and Resilience (1000 CE-1700 CE)",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Resistance and Resilience (1000 CE-1700 CE)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat!"
+  },
+  {
+   "type": "p",
+   "text": "Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"Delhi Sultanat\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat!",
+    "Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar.",
+    "\"Delhi Sultanat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh."
+  },
+  {
+   "type": "p",
+   "text": "Resilience (sthairya): har badlav ke baad samaj aur sanskriti phir se khadi hoti rahi - kala, bhasha aur vyapar aage badhe."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai;... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh.",
+    "Resilience (sthairya): har badlav ke baad samaj aur sanskriti phir se khadi hoti rahi - kala, bhasha aur vyapar aage badhe."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1500 ke aas-paas Mughal samrajya (Babur se Aurangzeb) - kheti, kar, mansabdari aur sainya vyavastha."
+  },
+  {
+   "type": "p",
+   "text": "Vijayanagar (Hampi) dakshin ka bada raajya - Krishnadevaraya ke raaj me kala aur vyapar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "1500 ke aas-paas Mughal samrajya (Babur se Aurangzeb) - kheti, kar, mansabdari aur sainya... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"Vijayanagar\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "1500 ke aas-paas Mughal samrajya (Babur se Aurangzeb) - kheti, kar, mansabdari aur sainya vyavastha.",
+    "Vijayanagar (Hampi) dakshin ka bada raajya - Krishnadevaraya ke raaj me kala aur vyapar.",
+    "\"Vijayanagar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bhakti aur Sufi parampara: Kabir, Mirabai, Tulsidas, Guru Nanak, Khwaja Moinuddin Chishti - prem aur samanata."
+  },
+  {
+   "type": "p",
+   "text": "Kala aur sthapatya: mandir (gopuram, shikhara), kila (forts), miniature painting aur sangeet."
+  },
+  {
+   "type": "p",
+   "text": "Vyapar aur shahar bade - Surat, Cambay, Hampi, Masulipatnam; samudri vyapar Arab, Malay aur Europe se."
+  },
+  {
+   "type": "p",
+   "text": "Yeh daur batata hai: samaj girta nahi - badalta hai aur aage badhta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Ghatna/vyakti",
+    "Yogdaan"
+   ],
+   "rows": [
+    [
+     "Pratirodh",
+     "Rajput, Vijayanagar",
+     "sovereignty ki raksha"
+    ],
+    [
+     "Sthairya",
+     "Bhakti-Sufi",
+     "samanata aur prem"
+    ],
+    [
+     "Kala",
+     "mandir, kila, painting",
+     "sanskritik dharohar"
+    ],
+    [
+     "Vyapar",
+     "Surat, Hampi",
+     "artha-vriddhi"
+    ]
+   ],
+   "widths": [
+    130,
+    200,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Resistance aur resilience me farak likho.",
+    "Vijayanagar ka prasiddh raja kaun tha?",
+    "Bhakti aur Sufi ka sandesh kya tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fort study",
+   "text": "Kisi ek kila (Chittorgarh, Golconda, Daulatabad, Mehrangarh) ka chitra dekho aur uske 5 bhaag likho (khai, burj, darwaza, bazaar, mandir/masjid)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Delhi Sultanat",
+    "Mughal",
+    "Vijayanagar",
+    "Bhakti",
+    "kila"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sangharsh ke baad hi sanskriti aur mazboot hoti hai."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: Delhi Sultanat, Mughal, Vijayanagar, Bhakti, kila.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Vijayanagar ka sheher kaunsa?",
+       "options": [
+        "Hampi",
+        "Surat",
+        "Agra"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Krishnadevaraya kis daur me?",
+       "options": [
+        "Vijayanagar",
+        "Maurya",
+        "Gupta"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Bhakti-Sufi ka sandesh?",
+       "options": [
+        "prem aur samanata",
+        "yuddh",
+        "kar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Surat kya tha?",
+       "options": [
+        "bandargah",
+        "kila",
+        "mandir"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat!\nKathan II: Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai;...\nKathan II: Sthairya - mandir, kila, painting",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Sthairya Bhakti-Sufi hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Mansabdari kya thi?",
+       "a": "Mughal sainya/prashasan vyavastha.",
+       "marks": 2
+      },
+      {
+       "q": "Gopuram kis mandir me?",
+       "a": "Dravida mandir (dakshin Bharat).",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Pratirodh\" aur \"Sthairya\" me do farak likho.",
+       "a": "Pratirodh - Rajput, Vijayanagar; Sthairya - Bhakti-Sufi",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat!",
+       "a": "Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat!",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya,...",
+       "a": "Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar...",
+       "a": "Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "1000-1700 ke 5 bade raajya likho aur unka ek-ek yogdaan.",
+       "a": "Apne shabdon me likho: Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar. Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh.",
+       "marks": 5
+      },
+      {
+       "q": "Is daur me sanskriti kaise phir se khadi hui - 5 line.",
+       "a": "Bhasha, kala, bhakti, vyapar - accept sensible.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat! Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar. Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar Delhi Sultanat ke baare me likha hai - do line me batao.",
+         "a": "Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat!",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Vijayanagar ka sheher kaunsa?",
+    "options": [
+     "Hampi",
+     "Surat",
+     "Agra"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Krishnadevaraya kis daur me?",
+    "options": [
+     "Vijayanagar",
+     "Maurya",
+     "Gupta"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bhakti-Sufi ka sandesh?",
+    "options": [
+     "prem aur samanata",
+     "yuddh",
+     "kar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Surat kya tha?",
+    "options": [
+     "bandargah",
+     "kila",
+     "mandir"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Mansabdari kya thi?",
+    "a": "Mughal sainya/prashasan vyavastha."
+   },
+   {
+    "q": "Gopuram kis mandir me?",
+    "a": "Dravida mandir (dakshin Bharat)."
+   }
+  ],
+  "long": [
+   {
+    "q": "1000-1700 ke 5 bade raajya likho aur unka ek-ek yogdaan.",
+    "a": "Apne shabdon me likho: Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar. Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh."
+   },
+   {
+    "q": "Is daur me sanskriti kaise phir se khadi hui - 5 line.",
+    "a": "Bhasha, kala, bhakti, vyapar - accept sensible."
+   }
+  ],
+  "hots": []
+ }
+}

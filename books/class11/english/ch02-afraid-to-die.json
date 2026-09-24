@@ -1,0 +1,414 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "We're Not Afraid to Die... if We Can All Be Together",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "We're Not Afraid to Die... if We Can All Be Together",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 2"
+  },
+  {
+   "type": "p",
+   "text": "Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage) par the."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Hornbill - Prose 2 Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage)... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Hornbill - Prose 2 Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage) par the."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya."
+  },
+  {
+   "type": "p",
+   "text": "Lekhak ki biwi aur bachche bhi sahsi rahe - \"hum saath hain to darr nahi\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya.",
+    "Lekhak ki biwi aur bachche bhi sahsi rahe - \"hum saath hain to darr nahi\"."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Naveek (navigator) Larry aur engineer Herb ne jahaaz ko bachaya."
+  },
+  {
+   "type": "p",
+   "text": "Bachche Sue aur Jonathan ne bhi madad ki - bachche kuchh nahi darr te the."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Naveek (navigator) Larry aur engineer Herb ne jahaaz ko bachaya. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Naveek (navigator) Larry aur engineer Herb ne jahaaz ko bachaya.",
+    "Bachche Sue aur Jonathan ne bhi madad ki - bachche kuchh nahi darr te the."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aakhir me Woollard island mila - zameen dekh kar sab ro pade."
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - himmat, teamwork aur parivar ka pyaar sabse bada hai."
+  },
+  {
+   "type": "p",
+   "text": "Optimism aur courage ki misaal - board me \"adventure and courage\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaarak",
+    "Yogdan"
+   ],
+   "rows": [
+    [
+     "Toofan",
+     "pariksha"
+    ],
+    [
+     "Parivar",
+     "himmat"
+    ],
+    [
+     "Team",
+     "jaan bachai"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Toofan kab aaya?",
+    "Bachchon ne kya kaha?",
+    "Kahani ka mool bhav kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Team task",
+   "text": "Ghar me kisi kaam (safai/painting) me sabko saath lagao - 5 line likho ki teamwork kaise rahi."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "we're not afraid to die... if we can all be together"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: parivar ki himmat aur teamwork - 3-5 mark ke answer me likho."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Lekhak ka naam?",
+       "options": [
+        "Gordon Cook",
+        "Khushwant Singh",
+        "Ruskin Bond"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Jahaaz ko kya takkar maari?",
+       "options": [
+        "lehar",
+        "pahad",
+        "machhli"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Bachchon ke naam?",
+       "options": [
+        "Sue aur Jonathan",
+        "Anne aur Jim",
+        "Larry aur Herb"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kaunsa island mila?",
+       "options": [
+        "Woollard",
+        "Andaman",
+        "Lakshadweep"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kahani ka bhav?",
+       "options": [
+        "himmat aur teamwork",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage) par the\nKathan II: Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Lekhak ka sapna kya tha?",
+       "a": "Apne parivar ke saath samudri yatra.",
+       "marks": 2
+      },
+      {
+       "q": "\"We are not afraid to die\" ka matlab?",
+       "a": "Maut se darr nahi jab sab saath hain.",
+       "marks": 2
+      },
+      {
+       "q": "Bachchon ne himmat kaise dikhayi?",
+       "a": "Darte nahi the, madad karte rahe.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Toofan\" aur \"Parivar\" me do farak likho.",
+       "a": "Toofan - pariksha; Parivar - himmat",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage)...",
+       "a": "Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage) par the",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani...",
+       "a": "Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Lekhak ki biwi aur bachche bhi sahsi rahe - \"hum saath hain to darr...",
+       "a": "Lekhak ki biwi aur bachche bhi sahsi rahe - \"hum saath hain to darr nahi\"",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Toofan ke samay ki ghatna 100 shabdon me likho.",
+       "a": "Toofan ka arth: pariksha.",
+       "marks": 5
+      },
+      {
+       "q": "Teamwork ka mahatva is kahani se samjhao.",
+       "a": "Larry, Herb, parivar - sab mile.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Hornbill - Prose 2 Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage) par the. Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya. Lekhak ki biwi aur bachche bhi sahsi rahe - \"hum saath hain to darr nahi\"",
+       "sub": [
+        {
+         "q": "Passage ke anusaar We're Not Afraid to Die... if We Can All Be Together ke baare me likha hai - do line me batao.",
+         "a": "Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage) par the",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Lekhak ki biwi aur bachche bhi sahsi rahe - \"hum saath hain to darr nahi\"",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Lekhak ka naam?",
+    "options": [
+     "Gordon Cook",
+     "Khushwant Singh",
+     "Ruskin Bond"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Jahaaz ko kya takkar maari?",
+    "options": [
+     "lehar",
+     "pahad",
+     "machhli"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bachchon ke naam?",
+    "options": [
+     "Sue aur Jonathan",
+     "Anne aur Jim",
+     "Larry aur Herb"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kaunsa island mila?",
+    "options": [
+     "Woollard",
+     "Andaman",
+     "Lakshadweep"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kahani ka bhav?",
+    "options": [
+     "himmat aur teamwork",
+     "vyapar",
+     "khel"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Lekhak ka sapna kya tha?",
+    "a": "Apne parivar ke saath samudri yatra."
+   },
+   {
+    "q": "\"We are not afraid to die\" ka matlab?",
+    "a": "Maut se darr nahi jab sab saath hain."
+   },
+   {
+    "q": "Bachchon ne himmat kaise dikhayi?",
+    "a": "Darte nahi the, madad karte rahe."
+   }
+  ],
+  "long": [
+   {
+    "q": "Toofan ke samay ki ghatna 100 shabdon me likho.",
+    "a": "Toofan ka arth: pariksha."
+   },
+   {
+    "q": "Teamwork ka mahatva is kahani se samjhao.",
+    "a": "Larry, Herb, parivar - sab mile."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek adventure trip ka plan banao (5 line) - kya seekhoge?",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   }
+  ]
+ }
+}

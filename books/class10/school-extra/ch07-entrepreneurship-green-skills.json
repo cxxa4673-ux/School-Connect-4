@@ -1,0 +1,388 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 7,
+  "chapterTitle": "IT 402: Employability Skills - Entrepreneurship and Green Skills",
+  "level": "secondary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "IT 402: Employability Skills - Entrepreneurship and Green Skills",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT 402: Employability Skills - Entrepreneurship and Green Skills (Information Technology (IT 402)) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Udyamita - samasya ka samadhan dhoondhna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "IT 402: Employability Skills - Entrepreneurship and Green Skills (Information Technology... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"entrepreneur\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "IT 402: Employability Skills - Entrepreneurship and Green Skills (Information Technology (IT 402)) - padho, samjho, karo.",
+    "Udyamita - samasya ka samadhan dhoondhna.",
+    "\"entrepreneur\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Business idea, cost aur customer ka basic idea."
+  },
+  {
+   "type": "p",
+   "text": "Green skills - paryavaran ke anukool kaam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Business idea, cost aur customer ka basic idea. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Business idea, cost aur customer ka basic idea.",
+    "Green skills - paryavaran ke anukool kaam."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Waste management aur energy saving at workplace."
+  },
+  {
+   "type": "p",
+   "text": "Kaushal + naitikta = tikau (sustainable) safalta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Waste management aur energy saving at workplace. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sustainable\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Waste management aur energy saving at workplace.",
+    "Kaushal + naitikta = tikau (sustainable) safalta.",
+    "\"sustainable\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Green skill",
+     "solar, recycling"
+    ],
+    [
+     "Entrepreneur",
+     "naya product"
+    ],
+    [
+     "Sustainable",
+     "kam kachra"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Green skill ka udaharan?",
+    "Business idea kaise milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Idea pitch",
+   "text": "Ek business idea 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "entrepreneur",
+    "green skill",
+    "sustainable",
+    "waste"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: entrepreneur, green skill, sustainable, waste.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Udyamita - samasya ka samadhan dhoondhna",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Employability Skills - Entrepreneurship and Green Skills se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Business idea, cost aur customer ka basic idea",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: IT 402: Employability Skills - Entrepreneurship and Green Skills (Information Technology...\nKathan II: Udyamita - samasya ka samadhan dhoondhna",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Business idea, cost aur customer ka basic idea\nKathan II: Entrepreneur - kam kachra",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Entrepreneur naya product hai)",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Waste management aur energy saving at workplace\nKathan II: Kaushal + naitikta = tikau (sustainable) safalta",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Green skill - solar, recycling\nKathan II: Green skill - naya product",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Green skill solar, recycling hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me ek line likho.",
+       "a": "Udyamita - samasya ka samadhan dhoondhna",
+       "marks": 2
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: entrepreneur",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Green skill\" aur \"Entrepreneur\" me do farak likho.",
+       "a": "Green skill - solar, recycling; Entrepreneur - naya product",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: IT 402: Employability Skills - Entrepreneurship and Green Skills...",
+       "a": "IT 402: Employability Skills - Entrepreneurship and Green Skills (Information Technology (IT 402)) - padho, samjho, karo",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Udyamita - samasya ka samadhan dhoondhna",
+       "a": "Udyamita - samasya ka samadhan dhoondhna",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Business idea, cost aur customer ka basic idea",
+       "a": "Business idea, cost aur customer ka basic idea",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 5
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "IT 402: Employability Skills - Entrepreneurship and Green Skills (Information Technology (IT 402)) - padho, samjho, karo Udyamita - samasya ka samadhan dhoondhna. Business idea, cost aur customer ka basic idea",
+       "sub": [
+        {
+         "q": "Passage ke anusaar entrepreneur ke baare me likha hai - do line me batao.",
+         "a": "IT 402: Employability Skills - Entrepreneurship and Green Skills (Information Technology (IT 402)) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Udyamita - samasya ka samadhan dhoondhna",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Business idea, cost aur customer ka basic idea",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me kaun sa kathan sahi hai?",
+    "options": [
+     "Udyamita - samasya ka samadhan dhoondhna",
+     "Ye baat paath me nahi aati",
+     "Iska IT 402: Employability Skills - Entrepreneurship and Green Skills se koi sambandh nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me kaun si baat yaad rakhni chahiye?",
+    "options": [
+     "Business idea, cost aur customer ka basic idea",
+     "Koi baat yaad rakhne layak nahi",
+     "Sirf khelne ke liye padhna hai"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me ek line likho.",
+    "a": "Udyamita - samasya ka samadhan dhoondhna"
+   },
+   {
+    "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+    "a": "Ek zaroori shabd: entrepreneur"
+   }
+  ],
+  "long": [
+   {
+    "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills par 5 line likho - kya, kaise aur kyun.",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   },
+   {
+    "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   },
+   {
+    "q": "Apne parivar ko is paath ki 2 baat batao.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

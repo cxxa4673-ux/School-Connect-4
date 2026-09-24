@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 22,
+  "chapterTitle": "Greeting Card",
+  "level": "primary"
+ },
+ "chapterNo": 22,
+ "chapterTitle": "Greeting Card",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Greeting Card (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Greeting card tyohaar par dete hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 22.1",
+   "items": [
+    "Greeting Card (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"card\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Greeting Card (Drawing) - padho, samjho, karo.",
+    "Greeting card tyohaar par dete hain.",
+    "\"card\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaagaz mod kar card banate hain."
+  },
+  {
+   "type": "p",
+   "text": "Card par chitr aur shubhkamna likho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 22.2",
+   "items": [
+    "Kaagaz mod kar card banate hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Kaagaz mod kar card banate hain.",
+    "Card par chitr aur shubhkamna likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Andar apna naam likho."
+  },
+  {
+   "type": "p",
+   "text": "Haath se bana card sabse pyaara hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 22.3",
+   "items": [
+    "Haath se bana card sabse pyaara hota hai. - ise apne shabdon me samjhao.",
+    "\"tyohaar\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Haath se bana card sabse pyaara hota hai.",
+    "\"tyohaar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kya"
+   ],
+   "rows": [
+    [
+     "Bahar",
+     "chitr"
+    ],
+    [
+     "Andar",
+     "shubhkamna"
+    ],
+    [
+     "Ant",
+     "apna naam"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Card kis ko doge?",
+    "Card par kya likhoge?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Card making",
+   "text": "Ek card banao aur kisi ko do."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "card",
+    "shubhkamna",
+    "tyohaar",
+    "naam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Greeting Card ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Greeting card tyohaar par dete hain",
+        "Ye baat paath me nahi aati",
+        "Iska Greeting Card se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Greeting Card ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Kaagaz mod kar card banate hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Greeting Card ke bare me ek line likho.",
+       "a": "Greeting card tyohaar par dete hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: card"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Greeting Card par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

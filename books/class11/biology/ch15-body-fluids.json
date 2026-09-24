@@ -1,0 +1,430 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 15,
+  "chapterTitle": "Body Fluids and Circulation",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Body Fluids and Circulation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Body Fluids and Circulation - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.1",
+   "items": [
+    "Body Fluids and Circulation - NCERT base, apni writing, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"body fluids and circulation\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Body Fluids and Circulation - NCERT base, apni writing, board pattern me.",
+    "Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets.",
+    "\"body fluids and circulation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "RBC me haemoglobin - O2 ka parivahan; WBC - raksha; platelets - khun ka jamaav (clotting)."
+  },
+  {
+   "type": "p",
+   "text": "Rakt samooh (blood groups): A, B, AB, O - AB universal donor? Actually O donor, AB receiver."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.2",
+   "items": [
+    "RBC me haemoglobin - O2 ka parivahan; WBC - raksha; platelets - khun ka jamaav (clotting). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "RBC me haemoglobin - O2 ka parivahan; WBC - raksha; platelets - khun ka jamaav (clotting).",
+    "Rakt samooh (blood groups): A, B, AB, O - AB universal donor?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hriday (heart) ke 4 kaksh: do atrika (atria) aur do nilay (ventricles)."
+  },
+  {
+   "type": "p",
+   "text": "Hriday ki dhak-dhak (heartbeat) - SA node (pacemaker) se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.3",
+   "items": [
+    "Hriday (heart) ke 4 kaksh: do atrika (atria) aur do nilay (ventricles). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"body fluids and circulation\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Hriday (heart) ke 4 kaksh: do atrika (atria) aur do nilay (ventricles).",
+    "Hriday ki dhak-dhak (heartbeat) - SA node (pacemaker) se.",
+    "\"body fluids and circulation\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rakt-vahika (circulation): do chakra - hriday-phpus (pulmonary) aur shareerik (systemic)."
+  },
+  {
+   "type": "p",
+   "text": "Hriday ka cardiac cycle (0.8 s): systole aur diastole."
+  },
+  {
+   "type": "p",
+   "text": "Rakt chap (BP) 120/80 mmHg; ECG se hriday ka parikshan."
+  },
+  {
+   "type": "p",
+   "text": "Lympt (lymph) - uttak taral (tissue fluid) ka bahav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "RBC",
+     "O2 parivahan"
+    ],
+    [
+     "WBC",
+     "raksha"
+    ],
+    [
+     "Platelets",
+     "khun jamaav"
+    ],
+    [
+     "Plasma",
+     "poshan aur hormone"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rakt ke 3 koshikayein likho.",
+    "SA node kya karta hai?",
+    "BP ka saamaanya maan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Heart model",
+   "text": "Mitti/clay se hriday ka model banao aur 4 kaksh dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "body fluids and circulation"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: hriday ke kaksh, valve aur circulation ke chakra - diagram ke saath yaad karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: body fluids and circulation.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Khun jamaav me kaun?",
+       "options": [
+        "platelets",
+        "RBC",
+        "WBC"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "O2 kaun dhalta hai?",
+       "options": [
+        "RBC",
+        "WBC",
+        "plasma"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Hriday ke kitne kaksh?",
+       "options": [
+        "4",
+        "2",
+        "3"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pacemaker kaun?",
+       "options": [
+        "SA node",
+        "AV node",
+        "ECG"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "BP ka saamaanya maan?",
+       "options": [
+        "120/80",
+        "80/120",
+        "200/100"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Body Fluids and Circulation - NCERT base, apni writing, board pattern me\nKathan II: Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Rakt ka pH kitna?",
+       "a": "lagbhag 7.4.",
+       "marks": 2
+      },
+      {
+       "q": "Universal donor kaun?",
+       "a": "O negative (sabse surakshit).",
+       "marks": 2
+      },
+      {
+       "q": "Lymph ka kaam likho.",
+       "a": "Vahika me taral lautaana aur raksha.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"RBC\" aur \"WBC\" me do farak likho.",
+       "a": "RBC - O2 parivahan; WBC - raksha",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Body Fluids and Circulation - NCERT base, apni writing, board pattern...",
+       "a": "Body Fluids and Circulation - NCERT base, apni writing, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets",
+       "a": "Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: RBC me haemoglobin - O2 ka parivahan; WBC - raksha; platelets - khun...",
+       "a": "RBC me haemoglobin - O2 ka parivahan; WBC - raksha; platelets - khun ka jamaav (clotting)",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Body Fluids and Circulation - NCERT base, apni writing, board pattern me Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets. RBC me haemoglobin - O2 ka parivahan; WBC - raksha; platelets - khun ka jamaav (clotting)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar body fluids and circulation ke baare me likha hai - do line me batao.",
+         "a": "Body Fluids and Circulation - NCERT base, apni writing, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "RBC me haemoglobin - O2 ka parivahan; WBC - raksha; platelets - khun ka jamaav (clotting)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Manav hriday ka varnan likho (4 kaksh aur valve ke saath).",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 5
+      },
+      {
+       "q": "Rakt ke 3 koshikaon ka kaam likho.",
+       "a": "RBC, WBC, platelets.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Khun jamaav me kaun?",
+    "options": [
+     "platelets",
+     "RBC",
+     "WBC"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "O2 kaun dhalta hai?",
+    "options": [
+     "RBC",
+     "WBC",
+     "plasma"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hriday ke kitne kaksh?",
+    "options": [
+     "4",
+     "2",
+     "3"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Pacemaker kaun?",
+    "options": [
+     "SA node",
+     "AV node",
+     "ECG"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "BP ka saamaanya maan?",
+    "options": [
+     "120/80",
+     "80/120",
+     "200/100"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Rakt ka pH kitna?",
+    "a": "lagbhag 7.4."
+   },
+   {
+    "q": "Universal donor kaun?",
+    "a": "O negative (sabse surakshit)."
+   },
+   {
+    "q": "Lymph ka kaam likho.",
+    "a": "Vahika me taral lautaana aur raksha."
+   }
+  ],
+  "long": [
+   {
+    "q": "Manav hriday ka varnan likho (4 kaksh aur valve ke saath).",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   },
+   {
+    "q": "Rakt ke 3 koshikaon ka kaam likho.",
+    "a": "RBC, WBC, platelets."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek ECG ka chitra dekho aur uske bhaag likho.",
+    "a": "P, QRS, T wave."
+   }
+  ]
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 18,
+  "chapterTitle": "Sports: Athletics and Team Games",
+  "level": "middle"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Sports: Athletics and Team Games",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sports: Athletics and Team Games (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Athletics - daura, lambi kood, unchi kood, shot put."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.1",
+   "items": [
+    "Sports: Athletics and Team Games (Health & PE) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"athletics\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sports: Athletics and Team Games (Health & PE) - padho, samjho, karo.",
+    "Athletics - daura, lambi kood, unchi kood, shot put.",
+    "\"athletics\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Track aur field event ke prakar."
+  },
+  {
+   "type": "p",
+   "text": "Team games - hockey, football, volleyball, basketball."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.2",
+   "items": [
+    "Track aur field event ke prakar. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Track aur field event ke prakar.",
+    "Team games - hockey, football, volleyball, basketball."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rules aur referee ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Khel me doping (nakli dawa) - sakht mana hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.3",
+   "items": [
+    "Khel me doping (nakli dawa) - sakht mana hai. - ise apne shabdon me samjhao.",
+    "\"field\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Khel me doping (nakli dawa) - sakht mana hai.",
+    "\"field\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Event",
+    "Prakar"
+   ],
+   "rows": [
+    [
+     "Daura",
+     "track"
+    ],
+    [
+     "Shot put",
+     "field"
+    ],
+    [
+     "Lambi kood",
+     "field"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Do athletics event ke naam?",
+    "Doping kyun galat?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Event card",
+   "text": "Ek athletics event ke 5 niyam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "athletics",
+    "track",
+    "field",
+    "doping"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sports: Athletics and Team Games ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Athletics - daura, lambi kood, unchi kood, shot put",
+        "Ye baat paath me nahi aati",
+        "Iska Sports: Athletics and Team Games se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sports: Athletics and Team Games ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Track aur field event ke prakar",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sports: Athletics and Team Games ke bare me ek line likho.",
+       "a": "Athletics - daura, lambi kood, unchi kood, shot put"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: athletics"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Sports: Athletics and Team Games par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

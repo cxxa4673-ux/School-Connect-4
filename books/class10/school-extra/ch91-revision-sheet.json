@@ -1,0 +1,149 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "IT 402: Digital Documentation (Advanced)",
+  "level": "secondary"
+ },
+ "chapterNo": 91,
+ "chapterTitle": "Revision Sheet aur Exam Tips",
+ "slug": "ch91-revision-sheet",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+  },
+  {
+   "type": "h2",
+   "text": "Chapter-wise mudde"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.1",
+   "items": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "IT 402: Digital Documentation (Advanced): poora paath",
+    "IT 402: Electronic Spreadsheet (Advanced): poora paath",
+    "IT 402: Database Management: poora paath",
+    "IT 402: Web Applications and HTML: poora paath",
+    "IT 402: Cyber Ethics and Safety: poora paath",
+    "IT 402: Employability Skills - Communication: poora paath",
+    "IT 402: Employability Skills - Entrepreneurship and Green Skills: poora paath",
+    "IT 402: Project Work and Viva Preparation: poora paath",
+    "Art: Painting with Composition: poora paath",
+    "Art: Print Making and Digital Art: poora paath",
+    "Art: Art Appreciation and Portfolio: poora paath",
+    "Health & PE: Fitness Testing and Training Plan: poora paath",
+    "Health & PE: Nutrition, Drugs and Substance Abuse: poora paath",
+    "Health & PE: First Aid and CPR Basics: poora paath",
+    "Health & PE: Mental Health and Wellbeing: poora paath",
+    "Health & PE: Sports Rules, Officiating and Tournaments: poora paath",
+    "Health & PE: Yoga, Aerobics and Lifestyle: poora paath"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Zaroori shabd / terms"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.2",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: IT 402: Digital Documentation (Advanced): poora paath."
+   ],
+   "answers": [
+    "IT 402: Digital Documentation (Advanced): poora paath"
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "112",
+    "2fa",
+    "aerobics",
+    "appreciation",
+    "background",
+    "block",
+    "bullying",
+    "composition",
+    "compression",
+    "conclusion",
+    "consolidate",
+    "copyright",
+    "cpr",
+    "css",
+    "database",
+    "digital art",
+    "dincharya",
+    "entrepreneur",
+    "ethics",
+    "etiquette",
+    "exhibition",
+    "export",
+    "feedback",
+    "fitt",
+    "focus",
+    "green skill",
+    "helpline",
+    "hosting",
+    "html",
+    "interview",
+    "journal",
+    "knockout",
+    "layer",
+    "league",
+    "macro",
+    "mail merge",
+    "mental health",
+    "nasha",
+    "officiating",
+    "overload",
+    "peer pressure",
+    "phishing",
+    "portfolio",
+    "print making",
+    "project",
+    "query",
+    "recovery",
+    "recovery position",
+    "reference",
+    "report",
+    "rule of thirds",
+    "scorer",
+    "shuttle run",
+    "static",
+    "stress",
+    "sustainable",
+    "teamwork",
+    "template",
+    "tippani",
+    "tobacco"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Pehle woh chapters karo jinke marks zyada hain (board ki unit-wise weightage book ke aage likhi hai).",
+    "Har chapter ke \"Board ki drishti se\" box ko ek baar zaroor padho - usme wahi galtiyan likhi hain jo marks katati hain.",
+    "Numerical me formula, substitution, unit - teeno likho.",
+    "Answer ki bhasha saaf rakho; heading aur points me likhne se examiner ko marks dene me aasani hoti hai."
+   ]
+  }
+ ]
+}

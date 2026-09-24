@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 18,
+  "chapterTitle": "Hum Anek Kintu Ek (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Hum Anek Kintu Ek (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hum Anek Kintu Ek (Kavita) - kavita | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Hum anek (many) kintu ek (one) - ekta ki kavita."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.1",
+   "items": [
+    "Hum Anek Kintu Ek (Kavita) - kavita | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"anek\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Hum Anek Kintu Ek (Kavita) - kavita | padho, samjho aur abhyas karo.",
+    "Hum anek (many) kintu ek (one) - ekta ki kavita.",
+    "\"anek\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me anek bhasha, dharm aur rang."
+  },
+  {
+   "type": "p",
+   "text": "Anek hone me bhi ekta - \"unity in diversity\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.2",
+   "items": [
+    "Bharat me anek bhasha, dharm aur rang. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bharat me anek bhasha, dharm aur rang.",
+    "Anek hone me bhi ekta - \"unity in diversity\"."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aapas me prem aur sahyog."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: vividhata, ekta aur rashtra prem."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.3",
+   "items": [
+    "Vishay: vividhata, ekta aur rashtra prem. - ise apne shabdon me samjhao.",
+    "\"vividhata\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vishay: vividhata, ekta aur rashtra prem.",
+    "\"vividhata\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Anek",
+    "Ek"
+   ],
+   "rows": [
+    [
+     "Bhashayein",
+     "Bharat"
+    ],
+    [
+     "Tyohaar",
+     "khushi"
+    ],
+    [
+     "Rang",
+     "tiranga"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Anek kintu ek\" ka matlab?",
+    "Ekta kaise banaye rakhein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "One family",
+   "text": "Apne ghar ke sab logo ke naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "anek",
+    "ek",
+    "ekta",
+    "vividhata"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"Anek kintu ek\" ka matlab?",
+       "options": [
+        "anek me ekta",
+        "sab alag",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ekta se desh kaisa hota hai?",
+       "options": [
+        "majboot",
+        "kamzor",
+        "chhota"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ekta ka matlab likho.",
+       "a": "Milkaskar."
+      },
+      {
+       "q": "Ek rashtra-prateek likho.",
+       "a": "Tiranga."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 5 line me likho.",
+       "a": "Saar: Hum anek (many) kintu ek (one) - ekta ki kavita. Bharat me anek bhasha, dharm aur rang."
+      },
+      {
+       "q": "Vividhata me ekta par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kshetra ke anek tyohaar likho.",
+       "a": "Apne kshetra ka udaharan likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ko gaakar padho - bhav khulega."
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 15,
+  "chapterTitle": "Statistics",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Statistics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Statistics - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Aankde (data) ka sankalan aur vargikaran (grouping) - varg (class) aur aavritti (frequency)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.1",
+   "items": [
+    "Statistics - concept, formula aur solved examples ke saath. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"statistics\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Statistics - concept, formula aur solved examples ke saath.",
+    "Aankde (data) ka sankalan aur vargikaran (grouping) - varg (class) aur aavritti (frequency).",
+    "\"statistics\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Madhya (mean) = sum f x / sum f."
+  },
+  {
+   "type": "p",
+   "text": "Madhya sthit (median) - beech ka maan; vargit aankdon me madhya varg."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.2",
+   "items": [
+    "Madhya (mean) = sum f x / sum f. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Madhya (mean) = sum f x / sum f.",
+    "Madhya sthit (median) - beech ka maan; vargit aankdon me madhya varg."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bahulak (mode) - sabse zyada baar aane wala maan."
+  },
+  {
+   "type": "p",
+   "text": "Prasar (range) = adhiktam - nyuntam maan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.3",
+   "items": [
+    "Bahulak (mode) - sabse zyada baar aane wala maan. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"statistics\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bahulak (mode) - sabse zyada baar aane wala maan.",
+    "Prasar (range) = adhiktam - nyuntam maan.",
+    "\"statistics\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Madhya vichalan (mean deviation) = sum |x - mean| / n."
+  },
+  {
+   "type": "p",
+   "text": "Prasaran (variance) = sum (x - mean)^2 / n; manak vichalan (SD) = sqrt(variance)."
+  },
+  {
+   "type": "p",
+   "text": "Chaal gunank (coefficient of variation) = (SD / mean) x 100 - tulna ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Do samoohon ki tulna me CV behtar hai (kyunki yeh anupat hai)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: khel ka score, mausam ka data aur pariksha ka result vishleshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Mean",
+     "sum f x / sum f"
+    ],
+    [
+     "Variance",
+     "sum (x - mean)^2 / n"
+    ],
+    [
+     "SD",
+     "sqrt(variance)"
+    ],
+    [
+     "CV",
+     "(SD/mean) x 100"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mean aur median me farak likho.",
+    "Variance ka sutra likho.",
+    "CV kya batata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class data",
+   "text": "Apni class me 10 bachchon ke joote (shoe) ka size poochho - mean aur mode nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "statistics"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: mean, variance, SD, CV - chaaron ke sutra ek saath yaad karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: statistics.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Aankde 2, 4, 6, 8 ka mean?",
+       "options": [
+        "5",
+        "4",
+        "6"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "SD kis ka vargmul hai?",
+       "options": [
+        "variance",
+        "mean",
+        "mode"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Mode kya hai?",
+       "options": [
+        "sabse zyada baar",
+        "beech ka",
+        "ausat"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "CV ka sutra?",
+       "options": [
+        "(SD/mean) x 100",
+        "SD x mean",
+        "mean/SD"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Range = ?",
+       "options": [
+        "max - min",
+        "max + min",
+        "mean"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Do samoohon ki tulna me CV behtar hai (kyunki yeh anupat hai)\nKaaran (R): Upyog: khel ka score, mausam ka data aur pariksha ka result vishleshan",
+       "options": [
+        "A aur R dono sahi hain, R, A ki sahi vyakhya hai",
+        "A aur R dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "a": "Dono sahi hain; kaaran wahi hai jo abhikathan me kaha gaya.",
+       "marks": 1,
+       "kind": "ar"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Median ka matlab likho.",
+       "a": "Aankdon ke beech ka maan.",
+       "marks": 2
+      },
+      {
+       "q": "Aankde 5, 5, 6, 7, 9 ka mode?",
+       "a": "5.",
+       "marks": 2
+      },
+      {
+       "q": "Variance ka unit?",
+       "a": "Aankdon ke unit ka varg.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Mean\" aur \"Variance\" me do farak likho.",
+       "a": "Mean - sum f x / sum f; Variance - sum (x - mean)^2 / n",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Aankde (data) ka sankalan aur vargikaran (grouping) - varg (class)...",
+       "a": "Aankde (data) ka sankalan aur vargikaran (grouping) - varg (class) aur aavritti (frequency)",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Do samoohon ki tulna me CV behtar hai (kyunki yeh anupat hai)",
+       "a": "Do samoohon ki tulna me CV behtar hai (kyunki yeh anupat hai)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Statistics - concept, formula aur solved examples ke saath",
+       "a": "Statistics - concept, formula aur solved examples ke saath",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Aankde 4, 6, 8, 10, 12 ka mean, variance aur SD nikaalo.",
+       "a": "Mean 8; variance 8; SD = 2.83.",
+       "marks": 5
+      },
+      {
+       "q": "Do class ke score ka CV nikaal kar batao kiska falg (spread) zyada hai.",
+       "a": "CV = SD/mean x 100 se tulna.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Statistics - concept, formula aur solved examples ke saath Aankde (data) ka sankalan aur vargikaran (grouping) - varg (class) aur aavritti (frequency). Madhya (mean) = sum f x / sum f",
+       "sub": [
+        {
+         "q": "Passage ke anusaar statistics ke baare me likha hai - do line me batao.",
+         "a": "Statistics - concept, formula aur solved examples ke saath",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Aankde (data) ka sankalan aur vargikaran (grouping) - varg (class) aur aavritti (frequency)",
+         "marks": 1
+        },
+        {
+         "q": "Isi tarah ka ek aur sawal banao aur hal karo. (2)",
+         "a": "Madhya (mean) = sum f x / sum f",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Aankde 2, 4, 6, 8 ka mean?",
+    "options": [
+     "5",
+     "4",
+     "6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "SD kis ka vargmul hai?",
+    "options": [
+     "variance",
+     "mean",
+     "mode"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mode kya hai?",
+    "options": [
+     "sabse zyada baar",
+     "beech ka",
+     "ausat"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "CV ka sutra?",
+    "options": [
+     "(SD/mean) x 100",
+     "SD x mean",
+     "mean/SD"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Range = ?",
+    "options": [
+     "max - min",
+     "max + min",
+     "mean"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Median ka matlab likho.",
+    "a": "Aankdon ke beech ka maan."
+   },
+   {
+    "q": "Aankde 5, 5, 6, 7, 9 ka mode?",
+    "a": "5."
+   },
+   {
+    "q": "Variance ka unit?",
+    "a": "Aankdon ke unit ka varg."
+   }
+  ],
+  "long": [
+   {
+    "q": "Aankde 4, 6, 8, 10, 12 ka mean, variance aur SD nikaalo.",
+    "a": "Mean 8; variance 8; SD = 2.83."
+   },
+   {
+    "q": "Do class ke score ka CV nikaal kar batao kiska falg (spread) zyada hai.",
+    "a": "CV = SD/mean x 100 se tulna."
+   },
+   {
+    "q": "Vargit aankdon me mean nikaalne ka tarika likho.",
+    "a": "Mid-value x frequency ka jod / kul frequency."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Apni class ke 10 doston ki unchai naapo aur mean, median nikaalo.",
+    "a": "Mean ka arth: sum f x / sum f."
+   }
+  ]
+ }
+}

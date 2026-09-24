@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 13,
+  "chapterTitle": "Rhyme: Nani Teri Morni",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Rhyme: Nani Teri Morni",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rhyme: Nani Teri Morni (Rhymes) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "\"Nani teri morni ko mor le gaye\" - mazedaar rhyme."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Rhyme: Nani Teri Morni (Rhymes) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"nani\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Rhyme: Nani Teri Morni (Rhymes) - padho, samjho, karo.",
+    "\"Nani teri morni ko mor le gaye\" - mazedaar rhyme.",
+    "\"nani\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mor (peacock) ek sundar pakshi hai."
+  },
+  {
+   "type": "p",
+   "text": "Rhyme me nani aur mor ki baat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Mor (peacock) ek sundar pakshi hai. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Mor (peacock) ek sundar pakshi hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rhyme ke saath bhaav dikhao."
+  },
+  {
+   "type": "p",
+   "text": "Dohrane se rhyme yaad ho jaati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Dohrane se rhyme yaad ho jaati hai. - ise apne shabdon me samjhao.",
+    "\"mor\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Dohrane se rhyme yaad ho jaati hai.",
+    "\"mor\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Nani",
+     "grandmother"
+    ],
+    [
+     "Morni",
+     "peahen"
+    ],
+    [
+     "Mor",
+     "peacock"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mor kaise nachta hai?",
+    "Rhyme me kaun aaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Peacock dance",
+   "text": "Mor ki tarah nacho - 1 minute."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nani",
+    "morni",
+    "mor",
+    "rhyme"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rhyme: Nani Teri Morni ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "\"Nani teri morni ko mor le gaye\" - mazedaar rhyme",
+        "Ye baat paath me nahi aati",
+        "Iska Rhyme: Nani Teri Morni se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rhyme: Nani Teri Morni ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Mor (peacock) ek sundar pakshi hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Rhyme: Nani Teri Morni ke bare me ek line likho.",
+       "a": "\"Nani teri morni ko mor le gaye\" - mazedaar rhyme"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: nani"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Rhyme: Nani Teri Morni par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

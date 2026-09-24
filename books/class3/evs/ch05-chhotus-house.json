@@ -1,0 +1,170 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 5,
+  "chapterTitle": "Chhotu’s House",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Chhotu’s House",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chhotu ek chhota ladka hai jiske paas bada ghar nahi - par uska dil bada hai!"
+  },
+  {
+   "type": "p",
+   "text": "Chhotu apne gaon se sheher aaya. Wo station ke paas ek chhoti jagah me rehta tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Chhotu ek chhota ladka hai jiske paas bada ghar nahi - par uska dil bada hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"ghar (house)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chhotu ek chhota ladka hai jiske paas bada ghar nahi - par uska dil bada hai!",
+    "Chhotu apne gaon se sheher aaya.",
+    "\"ghar (house)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek din ek bade karkhaane ke paas ek mazdoor ne usse poochha: \"Tum kahan rehte ho?\""
+  },
+  {
+   "type": "p",
+   "text": "Chhotu ne kaha: \"Jahan jagah mile, wahan.\" Usne sikha ki ghar sirf deewar nahi - apnapan bhi hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Ek din ek bade karkhaane ke paas ek mazdoor ne usse poochha: \"Tum kahan rehte ho?\" Chhotu... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Ek din ek bade karkhaane ke paas ek mazdoor ne usse poochha: \"Tum kahan rehte ho?\" Chhotu ne kaha: \"Jahan jagah mile, wahan.\" Usne sikha ki ghar sirf deewar nahi - apnapan bhi hota hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Baad me Chhotu ne ek chhota kamra kirhaye par liya. Usne usme ek chhota paudha rakha - ab wo usse ghar kehta hai."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chhotu kahan rehta tha?",
+    "Usne kya seekha?",
+    "Ghar banane ke liye kya-kya chahiye?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Baad me Chhotu ne ek chhota kamra kirhaye par liya. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"apnapan (belonging)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Baad me Chhotu ne ek chhota kamra kirhaye par liya.",
+    "Usne usme ek chhota paudha rakha - ab wo usse ghar kehta hai.",
+    "\"apnapan (belonging)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera ghar",
+   "text": "Apna ghar ka chitra banao - kitne kamre, darwaze, khidki. Neeche likho: \"My house has ___ rooms.\""
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ghar (house)",
+    "kamra (room)",
+    "apnapan (belonging)",
+    "chat (roof)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chhotu sheher kyun aaya?",
+       "options": [
+        "kaam ke liye",
+        "khelne",
+        "padhne"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghar ke liye sabse zaroori kya hai?",
+       "options": [
+        "apnapan",
+        "bada size",
+        "mehnga rang"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chhotu ne apne kamre me kya rakha?",
+       "options": [
+        "ek paudha",
+        "cycle",
+        "TV"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek ghar me aam taur par kya-kya hota hai?",
+       "a": "Kamre, darwaza, khidki, rasan."
+      },
+      {
+       "q": "Kya bade ghar me hi khushi hoti hai?",
+       "a": "Nahi, apne logon ke saath chhota ghar bhi khushi deta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ghar ki ek khaas baat likho.",
+       "a": "Apne shabdon me likho: Chhotu apne gaon se sheher aaya. Wo station ke paas ek chhoti jagah me rehta tha. Ek din ek bade karkhaane ke paas ek mazdoor ne usse poochha: \"Tum kahan rehte ho?\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ghar deewaron se nahi, apne logon se banta hai."
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "Alice in Wonderland",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Alice in Wonderland",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Alice ek khargosh ke peeche bhaagti hai aur ek anokhi duniya me pahunch jaati hai!"
+  },
+  {
+   "type": "p",
+   "text": "Alice was sitting under a tree when a white rabbit ran past her, looking at a watch."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Alice ek khargosh ke peeche bhaagti hai aur ek anokhi duniya me pahunch jaati hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"rabbit\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Alice ek khargosh ke peeche bhaagti hai aur ek anokhi duniya me pahunch jaati hai!",
+    "Alice was sitting under a tree when a white rabbit ran past her, looking at a watch.",
+    "\"rabbit\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"Oh dear! I am late!\" said the rabbit and jumped into a hole."
+  },
+  {
+   "type": "p",
+   "text": "Alice went after him. She fell down, down, down - slowly, like a leaf."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "I am late!\" said the rabbit and jumped into a hole. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "I am late!\" said the rabbit and jumped into a hole.",
+    "She fell down, down, down - slowly, like a leaf."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "She landed in a long hall with many doors and found a tiny golden key."
+  },
+  {
+   "type": "p",
+   "text": "She drank from a bottle marked \"DRINK ME\" and became very small."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "She landed in a long hall with many doors and found a tiny golden key. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"curious\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "She landed in a long hall with many doors and found a tiny golden key.",
+    "She drank from a bottle marked \"DRINK ME\" and became very small.",
+    "\"curious\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Then she ate a cake and grew tall!"
+  },
+  {
+   "type": "p",
+   "text": "\"Curiouser and curiouser!\" said Alice and went on to see more."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Alice kis ke peeche gayi?",
+    "Usne kya-kya dekha?",
+    "Khidki se neeche girne ka ehsaas kaisa hoga?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Wonderland door",
+   "text": "Socho tumhe chhota karne wali bottle mile to kya karoge? 4 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rabbit",
+    "hole",
+    "curious",
+    "strange"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The white rabbit was worried because he was ___",
+       "options": [
+        "late",
+        "hungry",
+        "cold"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Alice found a tiny ___ key",
+       "options": [
+        "golden",
+        "iron",
+        "wooden"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The cake made Alice ___",
+       "options": [
+        "tall",
+        "small",
+        "sleepy"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Where did Alice land?",
+       "a": "In a long hall with many doors."
+      },
+      {
+       "q": "What did the bottle say?",
+       "a": "\"DRINK ME\"."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Imagine your own strange land. Describe it in 4 lines.",
+       "a": "Apne shabdon me likho: Alice was sitting under a tree when a white rabbit ran past her, looking at a watch. \"Oh dear! I am late!\" said the rabbit and jumped into a hole."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Curiosity se nayi cheezein seekhne ko milti hain."
+  }
+ ]
+}

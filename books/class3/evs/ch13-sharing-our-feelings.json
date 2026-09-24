@@ -1,0 +1,200 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 13,
+  "chapterTitle": "Sharing Our Feelings",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Sharing Our Feelings",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kabhi khushi, kabhi udaasi, kabhi dar - dil ki baat kehna zaroori hai!"
+  },
+  {
+   "type": "p",
+   "text": "Har insaan kaee tarah ki feelings mehsoos karta hai. Apni feelings kehna aur doosron ki sunna - dono zaroori hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Kabhi khushi, kabhi udaasi, kabhi dar - dil ki baat kehna zaroori hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"khushi (happy)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kabhi khushi, kabhi udaasi, kabhi dar - dil ki baat kehna zaroori hai!",
+    "Har insaan kaee tarah ki feelings mehsoos karta hai.",
+    "\"khushi (happy)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jo bachche apni baat keh lete hain, unka dil halka ho jaata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Feeling",
+    "Kab hoti hai",
+    "Kya karein"
+   ],
+   "rows": [
+    [
+     "Khushi",
+     "kuch achha ho",
+     "muskurao aur baanto"
+    ],
+    [
+     "Udaasi",
+     "kuch bura ho",
+     "bade ko batao"
+    ],
+    [
+     "Dar",
+     "khatra lage",
+     "kisi bade ke paas jao"
+    ],
+    [
+     "Gussa",
+     "kuch galat ho",
+     "gehri saans lo, phir baat karo"
+    ]
+   ],
+   "widths": [
+    130,
+    190,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Jo bachche apni baat keh lete hain, unka dil halka ho jaata hai. - ise apne shabdon me samjhao.",
+    "\"Udaasi\" kya hota hai?"
+   ],
+   "answers": [
+    "Jo bachche apni baat keh lete hain, unka dil halka ho jaata hai.",
+    "kuch bura ho"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aaj tumhe kaisa laga - khush ya udaas? Kyun?",
+    "Dar lage to kya karna chahiye?",
+    "Dost udaas ho to tum kya karoge?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Feelings chart",
+   "text": "Kagaz par 4 chehre banao - khush, udaas, gussa, dar. Roz shaam ko tick karo jaisa tumhe laga. Ek hafte baad dekho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Kagaz par 4 chehre banao - khush, udaas, gussa, dar. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"dar (fear)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kagaz par 4 chehre banao - khush, udaas, gussa, dar.",
+    "Roz shaam ko tick karo jaisa tumhe laga.",
+    "\"dar (fear)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "khushi (happy)",
+    "udaasi (sad)",
+    "dar (fear)",
+    "gussa (anger)",
+    "baat karna (share)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Dil bhaari lage to kya karna chahiye?",
+       "options": [
+        "kisi se baat karna",
+        "chhupana",
+        "chillaana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gussa aaye to sabse pehle:",
+       "options": [
+        "gehri saans",
+        "maar-peet",
+        "bhaagna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dost udaas ho to hum kya karein?",
+       "options": [
+        "sunna aur tasalli dena",
+        "hasna",
+        "bhaag jana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do feelings ke naam likho.",
+       "a": "Khushi aur udaasi."
+      },
+      {
+       "q": "Apni feelings chhupane se kya hota hai?",
+       "a": "Dil bhaari rehta hai - isliye kehna zaroori hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek baar jab tum udaas the - tumne kya kiya? 3 line likho.",
+       "a": "Apne shabdon me likho: Har insaan kaee tarah ki feelings mehsoos karta hai. Apni feelings kehna aur doosron ki sunna - dono zaroori hai. Jo bachche apni baat keh lete hain, unka dil halka ho jaata hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Feeling kehna kamzori nahi - samajhdari hai."
+  }
+ ]
+}

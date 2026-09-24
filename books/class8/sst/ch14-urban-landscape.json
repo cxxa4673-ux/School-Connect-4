@@ -1,0 +1,213 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 14,
+  "chapterTitle": "India's Urban Landscape",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "India's Urban Landscape",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gaon se sheher tak - sheher kaise banta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Nagar (urban) wo jagah hai jahan zyada log, sadkein, dukaan, school, hospital aur kaam ke moka hote hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Gaon se sheher tak - sheher kaise banta hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"nagar\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Gaon se sheher tak - sheher kaise banta hai!",
+    "Nagar (urban) wo jagah hai jahan zyada log, sadkein, dukaan, school, hospital aur kaam ke moka hote hain.",
+    "\"nagar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 2011 me 31% log shehron me rehte the; 40 bade sheher \"million-plus\" hain - Mumbai, Delhi, Kolkata, Chennai, Bengaluru."
+  },
+  {
+   "type": "p",
+   "text": "Sheher kaise banta hai: vyapar ke raste par, nadi ke kinare, bandargah ke paas, ya karkhane ke paas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "Bharat me 2011 me 31% log shehron me rehte the; 40 bade sheher \"million-plus\" hain -... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bharat me 2011 me 31% log shehron me rehte the; 40 bade sheher \"million-plus\" hain - Mumbai, Delhi, Kolkata, Chennai, Bengaluru.",
+    "Sheher kaise banta hai: vyapar ke raste par, nadi ke kinare, bandargah ke paas, ya karkhane ke paas."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nagar ki vyavastha: nagar nigam/municipal corporation - pramukh aur sabhapati; paani, sadak, kachra, street light inka kaam."
+  },
+  {
+   "type": "p",
+   "text": "Sheher ki samasyaein: bheed, traffic, pradushan, slums (bastiyan), paani, kachra aur suraksha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Nagar ki vyavastha: nagar nigam/municipal corporation - pramukh aur sabhapati; paani,... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"migration\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Nagar ki vyavastha: nagar nigam/municipal corporation - pramukh aur sabhapati; paani, sadak, kachra, street light inka kaam.",
+    "Sheher ki samasyaein: bheed, traffic, pradushan, slums (bastiyan), paani, kachra aur suraksha.",
+    "\"migration\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Smart city aur metro rail jaise kadam aaj ke shehron me sudhaar laa rahe hain."
+  },
+  {
+   "type": "p",
+   "text": "Achhe nagrik: public transport, kachra dustbin me, paani-bijli bachat, paas-padosi ka khayal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sheher ki suvidha",
+    "Samashya"
+   ],
+   "rows": [
+    [
+     "Aspatal, school",
+     "bheed"
+    ],
+    [
+     "Shop, bank",
+     "traffic"
+    ],
+    [
+     "Transport, metro",
+     "pradushan"
+    ],
+    [
+     "Kaam ke moka",
+     "bastiyan/slums"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nagar kaise banta hai - 2 karan likho.",
+    "Nagar nigam ke kaam kya hain?",
+    "Sheher ki 3 samasyaein likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sheher sketch",
+   "text": "Apne sheher/mohalle ka naksha banao - school, bazaar, aspatal, park, bus stop. Kahan sudhaar chahiye?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nagar",
+    "nagar nigam",
+    "migration",
+    "smart city"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "2011 me Bharat ki nagar aabadi?",
+       "options": [
+        "31%",
+        "51%",
+        "20%"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nagar ka kaam kaun dekhta hai?",
+       "options": [
+        "Nagar nigam",
+        "panchayat",
+        "sansad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sheher ki badi samashya?",
+       "options": [
+        "bheed aur pradushan",
+        "kheti",
+        "jungle"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Million-plus sheher ka matlab?",
+       "a": "10 lakh se badi aabadi wale sheher."
+      },
+      {
+       "q": "Ek achhi nagrik aadat likho.",
+       "a": "Public transport ka istemaal ya kachra dustbin me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Sheher aur gaon me 4 antar likho (bheed, kaam, suvidha, pradushan).",
+       "a": "Apne shabdon me likho: Nagar (urban) wo jagah hai jahan zyada log, sadkein, dukaan, school, hospital aur kaam ke moka hote hain. Bharat me 2011 me 31% log shehron me rehte the; 40 bade sheher \"million-plus\" hain - Mumbai, Delhi, Kolkata, Chennai, Bengaluru."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sheher sabka - sab mil kar sudhaarein."
+  }
+ ]
+}

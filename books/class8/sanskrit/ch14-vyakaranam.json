@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 14,
+  "chapterTitle": "Vyakaranam: Sandhi aur Samas",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Vyakaranam: Sandhi aur Samas",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vyakaranam: Sandhi aur Samas - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Vyakaranam: Sandhi aur Samas - shabd-arth, subhashit aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sandhih\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vyakaranam: Sandhi aur Samas - shabd-arth, subhashit aur abhyas.",
+    "Vyakaranam: Sandhi aur Samas - shabd-arth, subhashit aur abhyas.",
+    "\"sandhih\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Svar sandhi, vyanjan sandhi, visarg sandhi."
+  },
+  {
+   "type": "p",
+   "text": "Samas - do shabd se naya shabd (rajaputrah)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "Svar sandhi, vyanjan sandhi, visarg sandhi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Svar sandhi, vyanjan sandhi, visarg sandhi.",
+    "Samas - do shabd se naya shabd (rajaputrah)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samas ke prakar - tatpurush, dwandwa, bahuvrihi."
+  },
+  {
+   "type": "p",
+   "text": "Abhyas: 10 sandhi aur 5 samas likho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Samas ke prakar - tatpurush, dwandwa, bahuvrihi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"vidyalayah\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Samas ke prakar - tatpurush, dwandwa, bahuvrihi.",
+    "Abhyas: 10 sandhi aur 5 samas likho.",
+    "\"vidyalayah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: vyakaran - sandhi aur samas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vyakaran",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Svar sandhi",
+     "vidya + alayah = vidyalayah"
+    ],
+    [
+     "Vyanjan sandhi",
+     "sat + janah = sajjanah"
+    ],
+    [
+     "Samas",
+     "rajaputrah"
+    ]
+   ],
+   "widths": [
+    180,
+    293
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sandhi kya hai?",
+    "Samas ke prakar likho?",
+    "5 sandhi likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sandhi drill",
+   "text": "10 sandhi likho aur vichchhed karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sandhih",
+    "samasa",
+    "vidyalayah",
+    "rajaputrah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "sandhih ka matlab kya hai?",
+       "options": [
+        "Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah)",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah). Svar sandhi, vyanjan sandhi, visarg sandhi."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah). Svar sandhi, vyanjan sandhi, visarg sandhi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah). Svar sandhi, vyanjan sandhi, visarg sandhi."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah). Svar sandhi, vyanjan sandhi, visarg sandhi."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 5 sandhi likh kar vichchhed karo."
+  }
+ ]
+}

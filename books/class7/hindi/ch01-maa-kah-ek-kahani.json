@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Maa, Kah Ek Kahani (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Maa, Kah Ek Kahani (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Maa, Kah Ek Kahani (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Bachcha maa se kahani sunane ki zid karta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Maa, Kah Ek Kahani (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"maa\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Maa, Kah Ek Kahani (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Bachcha maa se kahani sunane ki zid karta hai.",
+    "\"maa\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Maa ki kahani me duniya ka gyaan chhupa hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Bachpan ki masoomiyat aur maa ka pyaar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Maa ki kahani me duniya ka gyaan chhupa hota hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Maa ki kahani me duniya ka gyaan chhupa hota hai.",
+    "Bachpan ki masoomiyat aur maa ka pyaar."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kahani se sanskar aur seekh milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me sambodhan (maa) ka andaaz."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "Kahani se sanskar aur seekh milti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bachpan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kahani se sanskar aur seekh milti hai.",
+    "Kavita me sambodhan (maa) ka andaaz.",
+    "\"bachpan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: mamta, bachpan aur kahani ki shakti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Kahani",
+     "story"
+    ],
+    [
+     "Masoomiyat",
+     "innocence"
+    ],
+    [
+     "Sanskar",
+     "values"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachcha kya maangta hai?",
+    "Maa ki kahani ka mahatva?",
+    "Kahani se kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Story night",
+   "text": "Ek purani kahani apne shabdon me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "maa",
+    "kahani",
+    "bachpan",
+    "sanskar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bachcha kya maangta hai?",
+       "options": [
+        "kahani",
+        "khilona",
+        "khaana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani se kya milta hai?",
+       "options": [
+        "sanskar aur gyaan",
+        "paisa",
+        "neend"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Masoomiyat ka matlab likho.",
+       "a": "Bholapan."
+      },
+      {
+       "q": "Ek kahani ka naam likho jo maa sunati hai.",
+       "a": "Apne kshetra ka udaharan likho."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 6 line me likho.",
+       "a": "Saar: Bachcha maa se kahani sunane ki zid karta hai. Maa ki kahani me duniya ka gyaan chhupa hota hai."
+      },
+      {
+       "q": "Apni maa ki sunayi kahani likho (6 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Chhote bhai/behen ko ek kahani sunao aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita me sambodhan pehchan kar likho."
+  }
+ ]
+}

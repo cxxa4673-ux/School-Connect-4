@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import type { MindMap } from '../../types';
-import { edgePath, layoutRadialTree, nodeSize, paddingFor } from '../../lib/mindMapLayout';
+import { edgePath, layoutRadialTree, nodeSize, paddingFor, wrapNodeLabel } from '../../lib/mindMapLayout';
 import { copyText } from '../../lib/clipboard';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { consumeStudyOpen } from '../../lib/studyHandoff';
@@ -337,7 +337,10 @@ export const MindMapView: React.FC = () => {
     const walk = (id: string, depth: number, out: string[]) => {
       const node = layout.byId[id];
       if (!node) return;
-      out.push(`${'  '.repeat(depth)}${depth ? '- ' : '# '}${node.label}`);
+      // The formula/exception line travels with the outline — a pasted outline
+      // is as useful as the printed map it came from.
+      const note = node.note ? `  (${String(node.note).replace(/\s+/g, ' ').trim()})` : '';
+      out.push(`${'  '.repeat(depth)}${depth ? '- ' : '# '}${node.label}${note}`);
       node.childIds.forEach((c) => walk(c, depth + 1, out));
     };
     const out: string[] = [];
@@ -679,7 +682,7 @@ export const MindMapView: React.FC = () => {
                       const c = colorFor(n.color || (isRoot ? 'purple' : undefined));
                       // Generous hit area so branch labels are easy to target
                       // (automation and touch both benefit from ≥44px targets).
-                      const base = nodeSize(n.label, n.depth);
+                      const base = nodeSize(n.label, n.depth, n.note);
                       const w = Math.max(base.w, isRoot ? 120 : 88);
                       const h = Math.max(base.h, isRoot ? 48 : 36);
                       const isSelected = selectedNode === n.id;
@@ -762,21 +765,50 @@ export const MindMapView: React.FC = () => {
                               />
                             </foreignObject>
                           ) : (
-                            <text
-                              textAnchor="middle"
-                              dominantBaseline="middle"
-                              fill={isRoot ? '#f8fafc' : c.text}
-                              style={{
-                                fontSize: isRoot ? 15 : n.depth === 1 ? 12.5 : 11,
-                                fontWeight: n.depth <= 1 ? 700 : 500,
-                                pointerEvents: 'none',
-                                userSelect: 'none',
-                              }}
-                            >
-                              {(n.label || (n as any).name || '').length > 34
-                                ? `${(n.label || (n as any).name || '').slice(0, 33)}…`
-                                : (n.label || (n as any).name || '')}
-                            </text>
+                            (() => {
+                              const rawLabel = n.label || (n as any).name || '';
+                              const lines = wrapNodeLabel(rawLabel, n.depth);
+                              const fontSize = isRoot ? 15 : n.depth === 1 ? 12.5 : 11;
+                              const lineHeight = fontSize + 2;
+                              // Formula / exception chip line — the exact relation a
+                              // student has to recall, exactly like a printed map.
+                              const noteText =
+                                !isRoot && n.note
+                                  ? String(n.note).replace(/\s+/g, ' ').trim().slice(0, 46)
+                                  : '';
+                              const showNote = Boolean(noteText) && lines.length <= 2;
+                              const total = lines.length + (showNote ? 1 : 0);
+                              const firstDy = -((total - 1) * lineHeight) / 2;
+                              return (
+                                <text
+                                  textAnchor="middle"
+                                  dominantBaseline="middle"
+                                  fill={isRoot ? '#f8fafc' : c.text}
+                                  style={{
+                                    fontSize,
+                                    fontWeight: n.depth <= 1 ? 700 : 500,
+                                    pointerEvents: 'none',
+                                    userSelect: 'none',
+                                  }}
+                                >
+                                  {lines.map((line, li) => (
+                                    <tspan key={`l${li}`} x={0} dy={li === 0 ? firstDy : lineHeight}>
+                                      {line}
+                                    </tspan>
+                                  ))}
+                                  {showNote && (
+                                    <tspan
+                                      x={0}
+                                      dy={lineHeight}
+                                      opacity={0.78}
+                                      style={{ fontSize: fontSize - 1.5, fontWeight: 500, fontStyle: 'italic' }}
+                                    >
+                                      {noteText}
+                                    </tspan>
+                                  )}
+                                </text>
+                              );
+                            })()
                           )}
 
                           {!isRoot && (

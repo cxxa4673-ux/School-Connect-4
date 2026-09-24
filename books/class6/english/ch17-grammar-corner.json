@@ -1,0 +1,250 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 17,
+  "chapterTitle": "The Chair (Grammar Corner)",
+  "level": "middle"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "The Chair (Grammar Corner)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Grammar and Writing Practice"
+  },
+  {
+   "type": "lead",
+   "text": "Grammar - sangya, sarvanam, kriya aur samay."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.1",
+   "items": [
+    "Grammar and Writing Practice Grammar - sangya, sarvanam, kriya aur samay. - ise apne shabdon me samjhao.",
+    "\"noun\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Grammar and Writing Practice Grammar - sangya, sarvanam, kriya aur samay.",
+    "\"noun\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Noun (sangya): naam - jaise Rama, jaipur, kitaab, himmat."
+  },
+  {
+   "type": "p",
+   "text": "Pronoun (sarvanam): naam ki jagah - he, she, it, they, we."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.2",
+   "items": [
+    "Noun (sangya): naam - jaise Rama, jaipur, kitaab, himmat. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Noun (sangya): naam - jaise Rama, jaipur, kitaab, himmat.",
+    "Pronoun (sarvanam): naam ki jagah - he, she, it, they, we."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Verb (kriya): kaam - jaise run, study, is, has."
+  },
+  {
+   "type": "p",
+   "text": "Adjective (visheshan): gun batata hai - brave, green, three."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.3",
+   "items": [
+    "Verb (kriya): kaam - jaise run, study, is, has. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"verb\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Verb (kriya): kaam - jaise run, study, is, has.",
+    "Adjective (visheshan): gun batata hai - brave, green, three.",
+    "\"verb\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tense (samay): present (vah padhta hai), past (usne padha), future (woh padhega)."
+  },
+  {
+   "type": "p",
+   "text": "Punctuation: capital letter, full stop, comma, question mark aur apostrophe - inhe sahi lagao."
+  },
+  {
+   "type": "p",
+   "text": "Sentence banana: Subject + Verb + Object (Mohan playing cricket is a bat)."
+  },
+  {
+   "type": "p",
+   "text": "Practise se hi grammar aata hai - roz 5 line likho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Parts of speech",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Noun",
+     "Kolkata, neem, courage"
+    ],
+    [
+     "Pronoun",
+     "she, they"
+    ],
+    [
+     "Verb",
+     "writes, ate"
+    ],
+    [
+     "Adjective",
+     "tall, honest"
+    ],
+    [
+     "Adverb",
+     "slowly, yesterday"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Noun ke 3 udaharan likho.",
+    "Verb kya batata hai?",
+    "Sentence ka kram kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Grammar in story",
+   "text": "Apni pasand ki ek kahani ki 5 line likho aur unme noun, verb aur adjective underline karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "noun",
+    "pronoun",
+    "verb",
+    "tense",
+    "punctuation"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"She\" kya hai?",
+       "options": [
+        "pronoun",
+        "noun",
+        "verb"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Padhna kya hai?",
+       "options": [
+        "verb",
+        "noun",
+        "adjective"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kal (yesterday) kaun sa time?",
+       "options": [
+        "past",
+        "present",
+        "future"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Visheshan kis ke bare me batata hai?",
+       "options": [
+        "gun",
+        "kaam",
+        "naam"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sentence ke ant me?",
+       "options": [
+        "full stop",
+        "comma",
+        "semicolon"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Noun ke 2 udaharan likho.",
+       "a": "Delhi, dost."
+      },
+      {
+       "q": "Present tense me ek line likho.",
+       "a": "He plays cricket."
+      },
+      {
+       "q": "Question mark kab lagate hain?",
+       "a": "Sawaal ke ant me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne dost ka parichay 5 line me likho aur noun, verb, adjective underline karo.",
+       "a": "Noun ka arth: Kolkata, neem, courage."
+      },
+      {
+       "q": "Paragraph likho \"My School\" (6 line) sahi punctuation ke saath.",
+       "a": "Apne shabdon me likho: Noun (sangya): naam - jaise Rama, jaipur, kitaab, himmat. Pronoun (sarvanam): naam ki jagah - he, she, it, they, we."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Grammar practice se aata hai - roz likho."
+  }
+ ]
+}

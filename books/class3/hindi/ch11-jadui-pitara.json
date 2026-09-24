@@ -1,0 +1,200 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 11,
+  "chapterTitle": "Ek Jadui Pitara (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Ek Jadui Pitara (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek Jadui Pitara (Kahani) - kahani | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Jadui (magical) pitara (box) - sapne aur kalpana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Ek Jadui Pitara (Kahani) - kahani | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"jadui\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek Jadui Pitara (Kahani) - kahani | padho, samjho aur abhyas karo.",
+    "Jadui (magical) pitara (box) - sapne aur kalpana.",
+    "\"jadui\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pitare me kya hai? Ye jaanne ki jigyasa."
+  },
+  {
+   "type": "p",
+   "text": "Kalpana (imagination) se nayi duniya banti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "Kalpana (imagination) se nayi duniya banti hai. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Kalpana (imagination) se nayi duniya banti hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Daan (share) karne me khushi."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: kalpana, jigyasa aur daan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "Vishay: kalpana, jigyasa aur daan. - ise apne shabdon me samjhao.",
+    "\"kalpana\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vishay: kalpana, jigyasa aur daan.",
+    "\"kalpana\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Jadui",
+     "magical"
+    ],
+    [
+     "Pitara",
+     "box"
+    ],
+    [
+     "Kalpana",
+     "imagination"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pitare me kya tha?",
+    "Jadui cheez se kya karte?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Magic box",
+   "text": "Ek dabba saja kar apni cheezein rakho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jadui",
+    "pitara",
+    "kalpana",
+    "daan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pitara kaisa tha?",
+       "options": [
+        "jadui",
+        "broken",
+        "khaali"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kalpana se kya banta hai?",
+       "options": [
+        "nayi duniya",
+        "kuch nahi",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Kalpana ka matlab likho.",
+       "a": "Soch/imagining."
+      },
+      {
+       "q": "Ek jadui cheez ka naam likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 4 line me likho.",
+       "a": "Saar: Jadui (magical) pitara (box) - sapne aur kalpana. Pitare me kya hai? Ye jaanne ki jigyasa."
+      },
+      {
+       "q": "Agar tumhare paas jadui pitara ho to kya karoge? (4 line)",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek dabba sajao aur usme 5 cheezein rakho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kalpana wale answers me naye vichaar likho."
+  }
+ ]
+}

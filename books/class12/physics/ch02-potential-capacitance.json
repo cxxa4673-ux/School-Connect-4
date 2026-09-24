@@ -1,0 +1,426 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 2,
+  "chapterTitle": "Electrostatic Potential and Capacitance",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Electrostatic Potential and Capacitance",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Electrostatic Potential and Capacitance - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Electrostatic Potential and Capacitance - board pattern: concept + formula + numerical. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Electrostatic Potential and Capacitance - board pattern: concept + formula + numerical.",
+    "Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1)."
+  },
+  {
+   "type": "p",
+   "text": "Samvibhav sthaliya (equipotential surface) - kaam 0, E uske lambavat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1).",
+    "Samvibhav sthaliya (equipotential surface) - kaam 0, E uske lambavat."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dhaar mak (capacitor): do chapad aur unke beech parivahan (dielectric)."
+  },
+  {
+   "type": "p",
+   "text": "Capacitance C = Q/V; samantar plate ke liye C = epsilon0 A / d."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Dhaar mak (capacitor): do chapad aur unke beech parivahan (dielectric). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Dhaar mak (capacitor): do chapad aur unke beech parivahan (dielectric).",
+    "Capacitance C = Q/V; samantar plate ke liye C = epsilon0 A / d."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shreni (series) aur samantar (parallel) sanyojan ke sutra."
+  },
+  {
+   "type": "p",
+   "text": "Dhaar kita (dielectric) ki bhumika - C badhta hai (K gunak se)."
+  },
+  {
+   "type": "p",
+   "text": "Urja: U = (1/2) C V^2; urja ghanatva = (1/2) epsilon0 E^2."
+  },
+  {
+   "type": "p",
+   "text": "Van de Graaff generator aur unke upyog (tvarak-kann)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanyojan",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Shreni",
+     "1/C = 1/C1 + 1/C2"
+    ],
+    [
+     "Samantar",
+     "C = C1 + C2"
+    ],
+    [
+     "Urja",
+     "U = (1/2) C V^2"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vibhav aur kshetra me farak?",
+    "Capacitor kya hai?",
+    "Dielectric C ko kaise badhata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Capacitor model",
+   "text": "Aluminium foil aur plastic se ek chhota capacitor model banao - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "electrostatic potential and capacitance"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: shreni-samantar ke sutra aur urja ka numerical - pakke karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: electrostatic potential and capacitance.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "V ka sutra (bindu aavesh)?",
+       "options": [
+        "kq/r",
+        "kq/r^2",
+        "qE"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Samantar plate ka C?",
+       "options": [
+        "epsilon0 A/d",
+        "epsilon0 A d",
+        "d/epsilon0 A"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Shreni me 1/C = ?",
+       "options": [
+        "1/C1 + 1/C2",
+        "C1 + C2",
+        "C1 C2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Urja ka sutra?",
+       "options": [
+        "(1/2) CV^2",
+        "CV",
+        "QV^2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Equipotential par kaam?",
+       "options": [
+        "0",
+        "max",
+        "negative"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Electrostatic Potential and Capacitance - board pattern: concept + formula + numerical\nKathan II: Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Capacitance ka unit likho.",
+       "a": "Farad (F).",
+       "marks": 2
+      },
+      {
+       "q": "Vibhav ka matlab likho.",
+       "a": "Ek unit dhanatmak aavesh ko lekar aane me kaam.",
+       "marks": 2
+      },
+      {
+       "q": "Dielectric ka ek udaharan.",
+       "a": "Kanch, abhrak (mica).",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Shreni\" aur \"Samantar\" me do farak likho.",
+       "a": "Shreni - 1/C = 1/C1 + 1/C2; Samantar - C = C1 + C2",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Electrostatic Potential and Capacitance - board pattern: concept +...",
+       "a": "Electrostatic Potential and Capacitance - board pattern: concept + formula + numerical",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r -...",
+       "a": "Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 -...",
+       "a": "Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1)",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Electrostatic Potential and Capacitance - board pattern: concept + formula + numerical Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi. Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar electrostatic potential and capacitance ke baare me likha hai - do line me batao.",
+         "a": "Electrostatic Potential and Capacitance - board pattern: concept + formula + numerical",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "4 microF aur 6 microF shreni me ho to saman C nikaalo.",
+       "a": "1/C = 1/4 + 1/6 -> C = 2.4 microF.",
+       "marks": 5
+      },
+      {
+       "q": "12 V par 4 microF capacitor ki urja nikaalo.",
+       "a": "U = 1/2 x 4e-6 x 144 = 2.88 x 10^-4 J.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "V ka sutra (bindu aavesh)?",
+    "options": [
+     "kq/r",
+     "kq/r^2",
+     "qE"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Samantar plate ka C?",
+    "options": [
+     "epsilon0 A/d",
+     "epsilon0 A d",
+     "d/epsilon0 A"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Shreni me 1/C = ?",
+    "options": [
+     "1/C1 + 1/C2",
+     "C1 + C2",
+     "C1 C2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Urja ka sutra?",
+    "options": [
+     "(1/2) CV^2",
+     "CV",
+     "QV^2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Equipotential par kaam?",
+    "options": [
+     "0",
+     "max",
+     "negative"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Capacitance ka unit likho.",
+    "a": "Farad (F)."
+   },
+   {
+    "q": "Vibhav ka matlab likho.",
+    "a": "Ek unit dhanatmak aavesh ko lekar aane me kaam."
+   },
+   {
+    "q": "Dielectric ka ek udaharan.",
+    "a": "Kanch, abhrak (mica)."
+   }
+  ],
+  "long": [
+   {
+    "q": "4 microF aur 6 microF shreni me ho to saman C nikaalo.",
+    "a": "1/C = 1/4 + 1/6 -> C = 2.4 microF."
+   },
+   {
+    "q": "12 V par 4 microF capacitor ki urja nikaalo.",
+    "a": "U = 1/2 x 4e-6 x 144 = 2.88 x 10^-4 J."
+   },
+   {
+    "q": "Dielectric ki bhumika samjhao (5 line).",
+    "a": "Kshetra kam karta hai, C badhta hai."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Kyun flash (bijli) gire to ped se door rehna chahiye - 4 line.",
+    "a": "Vibhav antar bahut bada hota hai."
+   }
+  ]
+ }
+}

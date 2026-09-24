@@ -1,0 +1,408 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 7,
+  "chapterTitle": "Forest and Wildlife Resources",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Forest and Wildlife Resources",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "p",
+   "text": "Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Part B - Geography Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain -... - ise apne shabdon me samjhao.",
+    "\"biodiversity\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Part B - Geography Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar.",
+    "\"biodiversity\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai."
+  },
+  {
+   "type": "p",
+   "text": "Khatra: jangal katai, shikar, pradushan, aur shehron ka failao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai.",
+    "Khatra: jangal katai, shikar, pradushan, aur shehron ka failao."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sanrakshit chetre: national park, wildlife sanctuary, biosphere reserve aur tiger reserve."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 100+ national parks aur 500+ sanctuaries hain (Project Tiger 1973 se)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Sanrakshit chetre: national park, wildlife sanctuary, biosphere reserve aur tiger reserve. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"Project Tiger\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sanrakshit chetre: national park, wildlife sanctuary, biosphere reserve aur tiger reserve.",
+    "Bharat me 100+ national parks aur 500+ sanctuaries hain (Project Tiger 1973 se).",
+    "\"Project Tiger\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Forest Rights Act (2006) vanvasiyon ke adhikar deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Samudayik van prabandhan (joint forest management) me gaon wale jungle ki raksha karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Hum sab ka kartavya: ped lagana, kachra na phenkna, aur shikar ka virodh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanrakshan",
+    "Udaharan",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "National park",
+     "Jim Corbett",
+     "sabse purana (1936)"
+    ],
+    [
+     "Sanctuary",
+     "Bharatpur",
+     "pakshiyon ke liye"
+    ],
+    [
+     "Biosphere",
+     "Nilgiri",
+     "sab jeev"
+    ]
+   ],
+   "widths": [
+    150,
+    160,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Biodiversity kya hai?",
+    "Project Tiger kab shuru hua?",
+    "Forest Rights Act kya deta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bird list",
+   "text": "Apne aas-paas 10 pakshi jeev likho aur batao wo kis mausam me dikhte hain (sthaniya/pravasi)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biodiversity",
+    "sanctuary",
+    "Project Tiger",
+    "vanvasi",
+    "sanrakshan"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: national park/sanctuary ke naam aur Project Tiger - yaad rakeh."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: biodiversity, sanctuary, Project Tiger, vanvasi, sanrakshan.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Sabse purana national park?",
+       "options": [
+        "Jim Corbett",
+        "Kanha",
+        "Gir"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Project Tiger kab?",
+       "options": [
+        "1973",
+        "1950",
+        "2006"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Forest Rights Act kab?",
+       "options": [
+        "2006",
+        "1973",
+        "1991"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Gir kis liye prasiddh?",
+       "options": [
+        "sher (lion)",
+        "tiger",
+        "hathi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur...\nKathan II: Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Khatra: jangal katai, shikar, pradushan, aur shehron ka failao\nKathan II: Sanctuary - Nilgiri",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Sanctuary Bharatpur hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Ek sanrakshit chetra ka naam likho.",
+       "a": "Kaziranga (rhino ke liye).",
+       "marks": 2
+      },
+      {
+       "q": "Jangal katai ke 2 asar likho.",
+       "a": "Barish kam, mitti ksharan.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"National park\" aur \"Sanctuary\" me do farak likho.",
+       "a": "National park - Jim Corbett; Sanctuary - Bharatpur",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain -...",
+       "a": "Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17...",
+       "a": "Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Khatra: jangal katai, shikar, pradushan, aur shehron ka failao",
+       "a": "Khatra: jangal katai, shikar, pradushan, aur shehron ka failao",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Vanjeev sanrakshan ke 5 tarike likho.",
+       "a": "Sanctuary, kanoon, jaagrukta, samudayik prabandhan, plastic kam.",
+       "marks": 5
+      },
+      {
+       "q": "Vanvasiyon ke jeevan aur jungle ka sambandh - 6 line.",
+       "a": "Apne shabdon me likho: Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar. Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Part B - Geography Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar. Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai. Khatra: jangal katai, shikar,...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar biodiversity ke baare me likha hai - do line me batao.",
+         "a": "Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Khatra: jangal katai, shikar, pradushan, aur shehron ka failao",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Sabse purana national park?",
+    "options": [
+     "Jim Corbett",
+     "Kanha",
+     "Gir"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Project Tiger kab?",
+    "options": [
+     "1973",
+     "1950",
+     "2006"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Forest Rights Act kab?",
+    "options": [
+     "2006",
+     "1973",
+     "1991"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Gir kis liye prasiddh?",
+    "options": [
+     "sher (lion)",
+     "tiger",
+     "hathi"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Ek sanrakshit chetra ka naam likho.",
+    "a": "Kaziranga (rhino ke liye)."
+   },
+   {
+    "q": "Jangal katai ke 2 asar likho.",
+    "a": "Barish kam, mitti ksharan."
+   }
+  ],
+  "long": [
+   {
+    "q": "Vanjeev sanrakshan ke 5 tarike likho.",
+    "a": "Sanctuary, kanoon, jaagrukta, samudayik prabandhan, plastic kam."
+   },
+   {
+    "q": "Vanvasiyon ke jeevan aur jungle ka sambandh - 6 line.",
+    "a": "Apne shabdon me likho: Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar. Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai."
+   }
+  ],
+  "hots": []
+ }
+}

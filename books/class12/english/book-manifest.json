@@ -1,0 +1,33 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "tagline": "Class 12 English - Flamingo aur Vistas par apni writing, theme tables, board tips aur answer key",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class12/english/ch01-last-lesson.json",
+  "/home/user/School-Connect-4/books/class12/english/ch02-lost-spring.json",
+  "/home/user/School-Connect-4/books/class12/english/ch03-deep-water.json",
+  "/home/user/School-Connect-4/books/class12/english/ch04-the-rattrap.json",
+  "/home/user/School-Connect-4/books/class12/english/ch05-indigo.json",
+  "/home/user/School-Connect-4/books/class12/english/ch06-poets-pancakes.json",
+  "/home/user/School-Connect-4/books/class12/english/ch07-the-interview.json",
+  "/home/user/School-Connect-4/books/class12/english/ch08-going-places.json",
+  "/home/user/School-Connect-4/books/class12/english/ch09-flamingo-poems.json",
+  "/home/user/School-Connect-4/books/class12/english/ch10-third-level.json",
+  "/home/user/School-Connect-4/books/class12/english/ch11-tiger-king.json",
+  "/home/user/School-Connect-4/books/class12/english/ch12-journey-end-earth.json",
+  "/home/user/School-Connect-4/books/class12/english/ch13-the-enemy.json",
+  "/home/user/School-Connect-4/books/class12/english/ch14-wizard-hit-mommy.json",
+  "/home/user/School-Connect-4/books/class12/english/ch15-on-the-face-of-it.json",
+  "/home/user/School-Connect-4/books/class12/english/ch16-evans-memories.json",
+  "/home/user/School-Connect-4/books/class12/english/ch90-sample-paper.json",
+  "/home/user/School-Connect-4/books/class12/english/ch91-revision-sheet.json"
+ ],
+ "coverArt": "books/assets/senior-english-board.jpg",
+ "howToUse": "Prose ka ek-line summary aur 3 mukhya bindu likho. Poem me central idea aur literary device alag notebook me rakho; answer key se apna uttar milao."
+}

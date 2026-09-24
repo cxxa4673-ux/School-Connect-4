@@ -1,0 +1,196 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "The Junk Seller",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "The Junk Seller",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kabaadi wala purani cheezein le jaata hai - aur poora hisaab karta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Kabaadi wale bhaiya loki (paper), loha, plastic aur purane bartan tole (weigh) karke kharidte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Kabaadi wala purani cheezein le jaata hai - aur poora hisaab karta hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kabaad (junk)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kabaadi wala purani cheezein le jaata hai - aur poora hisaab karta hai!",
+    "Kabaadi wale bhaiya loki (paper), loha, plastic aur purane bartan tole (weigh) karke kharidte hain.",
+    "\"kabaad (junk)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek din Kiran ne dekha: 1 kg loha 12 rupaye, 1 kg akhbar 8 rupaye, 1 kg plastic 5 rupaye."
+  },
+  {
+   "type": "p",
+   "text": "Kiran ne hisaab kiya: agar ghar me 4 kg akhbar, 2 kg loha aur 3 kg plastic hai to kitna paisa milega?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "Ek din Kiran ne dekha: 1 kg loha 12 rupaye, 1 kg akhbar 8 rupaye, 1 kg plastic 5 rupaye. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ek din Kiran ne dekha: 1 kg loha 12 rupaye, 1 kg akhbar 8 rupaye, 1 kg plastic 5 rupaye.",
+    "Kiran ne hisaab kiya: agar ghar me 4 kg akhbar, 2 kg loha aur 3 kg plastic hai to kitna paisa milega?"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Daam (1 kg)",
+    "Hamare ghar me"
+   ],
+   "rows": [
+    [
+     "Loha",
+     "12",
+     "2 kg"
+    ],
+    [
+     "Akhbar",
+     "8",
+     "4 kg"
+    ],
+    [
+     "Plastic",
+     "5",
+     "3 kg"
+    ]
+   ],
+   "widths": [
+    150,
+    150,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kabaadi ki gaadi me kya-kya hota hai?",
+    "1 kg loha ka daam kitna hai?",
+    "Kabaad bechne se kya achha hota hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "\"Plastic\" kya hota hai?",
+    "\"daam (price)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "5",
+    "\"daam (price)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kabaad hisaab",
+   "text": "Ghar me kabaad jama karo (akhbar, bottle, plastic). Unka wazan karke daam ka hisaab lagao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kabaad (junk)",
+    "tolna (weigh)",
+    "daam (price)",
+    "punarachakra (recycle)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 kg loha ka daam 12 rupaye. 3 kg ka?",
+       "options": [
+        "36",
+        "24",
+        "12"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Akhbar bechne se purani cheez ka kya hota hai?",
+       "options": [
+        "recycle",
+        "barbaad",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "4 kg akhbar 8 rupaye par kitne rupaye?",
+       "options": [
+        "32",
+        "12",
+        "48"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "2 kg loha aur 3 kg akhbar ka kul daam kitna (12 aur 8 rupaye)?",
+       "a": "24 + 24 = 48 rupaye."
+      },
+      {
+       "q": "Kabaad bechne ka ek faayda likho.",
+       "a": "Purani cheez ka recycle hota hai aur safai rehti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek kabaadi 10 kg loha (12 rupaye) aur 5 kg akhbar (8 rupaye) kharidta hai. Puri keemat batao.",
+       "a": "120 + 40 = 160 rupaye."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kabaad bech kar paisa kama sakte hain - aur safai bhi rahti hai."
+  }
+ ]
+}

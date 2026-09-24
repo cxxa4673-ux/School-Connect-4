@@ -1,0 +1,426 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Two Stories about Flying",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Two Stories about Flying",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 3"
+  },
+  {
+   "type": "p",
+   "text": "Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "First Flight - Prose 3 Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull)... - ise apne shabdon me samjhao.",
+    "\"courage\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "First Flight - Prose 3 Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara.",
+    "\"courage\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya."
+  },
+  {
+   "type": "p",
+   "text": "Kahani 2 - \"Black Aeroplane\": ek pilot raat me badalon ke beech fas gaya tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya.",
+    "Kahani 2 - \"Black Aeroplane\": ek pilot raat me badalon ke beech fas gaya tha."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek kaala hawai jahaaz usko raasta dikhane laga - usne pairi (fuel) ki kami ke baad bhi ground tak pahunchaya."
+  },
+  {
+   "type": "p",
+   "text": "Control room me kisi ne kaala jahaaz nahi dekha - pilot ke liye wo \"bhagwan ka farishta\" tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Ek kaala hawai jahaaz usko raasta dikhane laga - usne pairi (fuel) ki kami ke baad bhi... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"mystery\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek kaala hawai jahaaz usko raasta dikhane laga - usne pairi (fuel) ki kami ke baad bhi ground tak pahunchaya.",
+    "Control room me kisi ne kaala jahaaz nahi dekha - pilot ke liye wo \"bhagwan ka farishta\" tha.",
+    "\"mystery\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dono kahaniyan himmat aur vishwas ki baat karti hain - dar ke aage udaan."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: kisi ek ki madad se aage badhne ki himmat milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Board me yeh kahani \"courage, trust aur mystery\" ke liye khasiyaad hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kahani",
+    "Nayak",
+    "Sabak"
+   ],
+   "rows": [
+    [
+     "His First Flight",
+     "seagull",
+     "pehla kadam hi udaan"
+    ],
+    [
+     "Black Aeroplane",
+     "pilot",
+     "vishwas aur madad"
+    ]
+   ],
+   "widths": [
+    170,
+    130,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Seagull udne se kyun darta tha?",
+    "Kaale hawai jahaaz ne kya kiya?",
+    "Dono kahaniyon ka saanjha sabak kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "First try",
+   "text": "Aisi ek cheez likho jo pehli baar karne me dar lagta hai (cycle, stage, talaash). Use kaise kaabu karoge - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "courage",
+    "trust",
+    "mystery",
+    "flight"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dono kahaniyan ek saath padho - comparison sawaal aata hai."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: courage, trust, mystery, flight.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Seagull kis tarah ka pakshi?",
+       "options": [
+        "samudri",
+        "pahaadi",
+        "tota"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pilot kis waqt udd raha tha?",
+       "options": [
+        "raat",
+        "subah",
+        "dopahar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kaale jahaaz ko kisne dekha?",
+       "options": [
+        "sirf pilot",
+        "sab",
+        "kisi ne nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pairi (eendhan) ka matlab?",
+       "options": [
+        "fuel",
+        "paani",
+        "khana"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Dono kahani ka vishay?",
+       "options": [
+        "himmat",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha;...\nKathan II: Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Maa pakshi ne kya kiya?",
+       "a": "Beta udne ko kaha / uske saamne khana lekar udi.",
+       "marks": 2
+      },
+      {
+       "q": "Black Aeroplane ka doosra naam?",
+       "a": "The Mystery of the Black Aeroplane.",
+       "marks": 2
+      },
+      {
+       "q": "Pilot ke liye kaala jahaaz kaun tha?",
+       "a": "Ek anjaani madadgar.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"His First Flight\" aur \"Black Aeroplane\" me do farak likho.",
+       "a": "His First Flight - seagull; Black Aeroplane - pilot",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull)...",
+       "a": "Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya",
+       "a": "Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kahani 2 - \"Black Aeroplane\": ek pilot raat me badalon ke beech fas...",
+       "a": "Kahani 2 - \"Black Aeroplane\": ek pilot raat me badalon ke beech fas gaya tha",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "\"Himmat hi safalta ki pehli seedhi\" - 100 shabdon me likho.",
+       "a": "Dar ko kaabu karna, pehla kadam lena, prayas karna.",
+       "marks": 5
+      },
+      {
+       "q": "Seagull ki udaan ki kahani apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara. Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "First Flight - Prose 3 Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara. Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya. Kahani 2 - \"Black Aeroplane\": ek pilot raat...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar courage ke baare me likha hai - do line me batao.",
+         "a": "Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Kahani 2 - \"Black Aeroplane\": ek pilot raat me badalon ke beech fas gaya tha",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Seagull kis tarah ka pakshi?",
+    "options": [
+     "samudri",
+     "pahaadi",
+     "tota"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Pilot kis waqt udd raha tha?",
+    "options": [
+     "raat",
+     "subah",
+     "dopahar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kaale jahaaz ko kisne dekha?",
+    "options": [
+     "sirf pilot",
+     "sab",
+     "kisi ne nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Pairi (eendhan) ka matlab?",
+    "options": [
+     "fuel",
+     "paani",
+     "khana"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dono kahani ka vishay?",
+    "options": [
+     "himmat",
+     "khel",
+     "vyapar"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Maa pakshi ne kya kiya?",
+    "a": "Beta udne ko kaha / uske saamne khana lekar udi."
+   },
+   {
+    "q": "Black Aeroplane ka doosra naam?",
+    "a": "The Mystery of the Black Aeroplane."
+   },
+   {
+    "q": "Pilot ke liye kaala jahaaz kaun tha?",
+    "a": "Ek anjaani madadgar."
+   }
+  ],
+  "long": [
+   {
+    "q": "\"Himmat hi safalta ki pehli seedhi\" - 100 shabdon me likho.",
+    "a": "Dar ko kaabu karna, pehla kadam lena, prayas karna."
+   },
+   {
+    "q": "Seagull ki udaan ki kahani apne shabdon me likho.",
+    "a": "Apne shabdon me likho: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara. Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Kya tumhe kabhi bina maange madad mili? 5 line likho.",
+    "a": "Apne shabdon me likho: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara. Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya."
+   },
+   {
+    "q": "\"Vishwas\" par 4 line likho.",
+    "a": "Apne-aap par aur doosron par vishwas."
+   }
+  ]
+ }
+}

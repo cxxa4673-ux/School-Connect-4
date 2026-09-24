@@ -1,0 +1,192 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Tables and Shares",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Tables and Shares",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Tables seekho, aur cheezein sab me barabar baanto!"
+  },
+  {
+   "type": "p",
+   "text": "Guna (multiplication) baar-baar jodne ka aasan tarika hai: 4 x 3 = 4 + 4 + 4 = 12."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Tables seekho, aur cheezein sab me barabar baanto! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"guna (multiply)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Tables seekho, aur cheezein sab me barabar baanto!",
+    "Guna (multiplication) baar-baar jodne ka aasan tarika hai: 4 x 3 = 4 + 4 + 4 = 12.",
+    "\"guna (multiply)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Baantna (division) matlab barabar hisson me todna: 12 toffee 4 bachchon me = har ek ko 3."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Guna",
+    "Jodne ka tarika",
+    "Jawaab"
+   ],
+   "rows": [
+    [
+     "3 x 4",
+     "3+3+3+3",
+     "12"
+    ],
+    [
+     "5 x 6",
+     "5+5+5+5+5+5",
+     "30"
+    ],
+    [
+     "4 x 7",
+     "4 ka pahada",
+     "28"
+    ]
+   ],
+   "widths": [
+    120,
+    200,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "Baantna (division) matlab barabar hisson me todna: 12 toffee 4 bachchon me = har ek ko 3. - ise apne shabdon me samjhao.",
+    "\"5 x 6\" kya hota hai?"
+   ],
+   "answers": [
+    "Baantna (division) matlab barabar hisson me todna: 12 toffee 4 bachchon me = har ek ko 3.",
+    "5+5+5+5+5+5"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "4 x 5 kitna hota hai?",
+    "12 toffee 3 bachchon me kaise baantoge?",
+    "Pahada seekhne se kya aasan hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Share the beads",
+   "text": "20 chhoti cheezein lo (daane/buttons). 4 dost me barabar baanto. Har ek ko kitni mili - likho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "20 chhoti cheezein lo (daane/buttons). - ise apne shabdon me samjhao.",
+    "\"pahada (table)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "20 chhoti cheezein lo (daane/buttons).",
+    "\"pahada (table)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "guna (multiply)",
+    "baantna (share/divide)",
+    "pahada (table)",
+    "barabar (equal)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "6 x 3 = ?",
+       "options": [
+        "18",
+        "9",
+        "21"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "20 / 4 = ?",
+       "options": [
+        "5",
+        "4",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "7 x 2 = ?",
+       "options": [
+        "14",
+        "12",
+        "9"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "5 ka pahada 5 se 50 tak likho.",
+       "a": "5, 10, 15, 20, 25, 30, 35, 40, 45, 50."
+      },
+      {
+       "q": "24 ko 6 hisson me baanto.",
+       "a": "4-4 har hisse me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek dukan me 8 dabbe hain, har dabbe me 6 laddoo. Kul kitne laddoo? 4 bachchon me baantne par har ek ko kitne?",
+       "a": "48 laddoo; har ek ko 12."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Guna aur baantna ek dusre ke ulte hain - dono se jawaab check karo."
+  }
+ ]
+}

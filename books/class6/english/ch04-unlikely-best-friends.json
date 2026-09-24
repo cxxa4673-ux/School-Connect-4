@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "The Unlikely Best Friends",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The Unlikely Best Friends",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 2 - Friendship"
+  },
+  {
+   "type": "p",
+   "text": "Ek kutta aur ek billi ek hi chhat par rehte the - dono ko ek doosre se nafrat thi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.1",
+   "items": [
+    "Unit 2 - Friendship Ek kutta aur ek billi ek hi chhat par rehte the - dono ko ek doosre... - ise apne shabdon me samjhao.",
+    "\"unlikely\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Unit 2 - Friendship Ek kutta aur ek billi ek hi chhat par rehte the - dono ko ek doosre se nafrat thi.",
+    "\"unlikely\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek raat bhaari baarish aayi; dono ek hi chhote chhajje (shelter) me sath aa gaye."
+  },
+  {
+   "type": "p",
+   "text": "Thand se bachne ke liye dono ek doosre ke paas baithe - aur baat karne lage."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.2",
+   "items": [
+    "Ek raat bhaari baarish aayi; dono ek hi chhote chhajje (shelter) me sath aa gaye. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ek raat bhaari baarish aayi; dono ek hi chhote chhajje (shelter) me sath aa gaye.",
+    "Thand se bachne ke liye dono ek doosre ke paas baithe - aur baat karne lage."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Subah hone par dono doston me badal gaye - ek doosre ke saath khaana baantne lage."
+  },
+  {
+   "type": "p",
+   "text": "Gaon walon ne dekha to hairan rah gaye - \"Ye dost kaise ban gaye?\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.3",
+   "items": [
+    "Subah hone par dono doston me badal gaye - ek doosre ke saath khaana baantne lage. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"companion\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Subah hone par dono doston me badal gaye - ek doosre ke saath khaana baantne lage.",
+    "Gaon walon ne dekha to hairan rah gaye - \"Ye dost kaise ban gaye?\"",
+    "\"companion\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sabak: mushkil waqt mein banaye rishte sabse pakke hote hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "unlikely",
+     "asambhav jaisa"
+    ],
+    [
+     "shelter",
+     "aashray, chhajja"
+    ],
+    [
+     "companion",
+     "saathi"
+    ],
+    [
+     "bond",
+     "rishta"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dono ek doosre se kyun nafrat karte the?",
+    "Baarish ne kya badla?",
+    "Sabak kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Friendship diary",
+   "text": "Apne ek dost ke bare me 6 line likho - kaise mile, kya karte ho saath."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "unlikely",
+    "shelter",
+    "companion",
+    "friendship"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kaun-kaun dushman the?",
+       "options": [
+        "kutta aur billi",
+        "gaay aur bakri",
+        "chidiya aur machhli"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dono ek jagah kyun aaye?",
+       "options": [
+        "baarish",
+        "khana",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabak?",
+       "options": [
+        "mushkil me bane rishte pakke",
+        "nafrat achhi",
+        "akela raho"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Companion\" ka matlab likho.",
+       "a": "Saathi."
+      },
+      {
+       "q": "Subah kya hua?",
+       "a": "Dono dost ban gaye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Sachcha dost kaun hota hai\" - 5 line likho.",
+       "a": "Apne shabdon me likho: Ek kutta aur ek billi ek hi chhat par rehte the - dono ko ek doosre se nafrat thi. Ek raat bhaari baarish aayi; dono ek hi chhote chhajje (shelter) me sath aa gaye."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Mushkil waqt ke saathi - asli dost."
+  }
+ ]
+}

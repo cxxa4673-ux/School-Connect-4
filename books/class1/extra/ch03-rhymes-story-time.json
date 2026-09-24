@@ -1,0 +1,238 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Fun & Skills (GK + Drawing + Rhymes + Computers)",
+  "chapterNo": 3,
+  "chapterTitle": "Rhymes and Story Time",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Rhymes and Story Time",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chhoti-chhoti rhymes aur ek pyari kahani - gaao, suno aur bolo!"
+  },
+  {
+   "type": "h2",
+   "text": "Rhyme 1: Chanda Mama"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Chhoti-chhoti rhymes aur ek pyari kahani - gaao, suno aur bolo! - ise apne shabdon me samjhao.",
+    "\"rhyme\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chhoti-chhoti rhymes aur ek pyari kahani - gaao, suno aur bolo!",
+    "\"rhyme\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chanda mama door ke,"
+  },
+  {
+   "type": "p",
+   "text": "puye pakayenge."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Chanda mama door ke, puye pakayenge. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Chanda mama door ke, puye pakayenge."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aap khayenge, thali me,"
+  },
+  {
+   "type": "p",
+   "text": "hum ko bhi khilayenge."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Aap khayenge, thali me, hum ko bhi khilayenge. - ise apne shabdon me samjhao.",
+    "\"chidiya (bird)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aap khayenge, thali me, hum ko bhi khilayenge.",
+    "\"chidiya (bird)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Rhyme 2: Titli"
+  },
+  {
+   "type": "p",
+   "text": "Titli rani, titli rani,"
+  },
+  {
+   "type": "p",
+   "text": "kahan gayi thi subah se?"
+  },
+  {
+   "type": "p",
+   "text": "Phoolon ke sang khel rahi thi,"
+  },
+  {
+   "type": "p",
+   "text": "aaja ghar ab, aa jara!"
+  },
+  {
+   "type": "h2",
+   "text": "Rhyme 3: Mera Haath"
+  },
+  {
+   "type": "p",
+   "text": "Mera haath, mera haath,"
+  },
+  {
+   "type": "p",
+   "text": "paanch ungliyon ka saath."
+  },
+  {
+   "type": "p",
+   "text": "Ek, do, teen, chaar, paanch -"
+  },
+  {
+   "type": "p",
+   "text": "sab milkar karenge kaam."
+  },
+  {
+   "type": "h2",
+   "text": "Kahani: Chhoti Chidiya aur Boond"
+  },
+  {
+   "type": "p",
+   "text": "Ek chhoti chidiya dhoop me pyasi thi."
+  },
+  {
+   "type": "p",
+   "text": "\"Mujhe paani chahiye!\" wo uchhli."
+  },
+  {
+   "type": "p",
+   "text": "Aas-paas kaudi, ped ke niche ek chhota paani ka gaddha tha."
+  },
+  {
+   "type": "p",
+   "text": "Chidiya ne paani piya aur usne apne dost mendak ko bhi bulaya."
+  },
+  {
+   "type": "p",
+   "text": "Mendak ne kaha, \"Shukriya! Paani baantne se kam nahi hota.\""
+  },
+  {
+   "type": "p",
+   "text": "Dono ne milkar paani piya aur khelne lage."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chanda mama kya pakayenge?",
+    "Chidiya kyun pyasi thi?",
+    "Mendak ne kya seekha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rhyme time",
+   "text": "Apni pasand ki ek rhyme zor se gaao aur usme haath-pair ke movements jodo. Dost ke saath dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rhyme",
+    "gaana (song)",
+    "chidiya (bird)",
+    "baantna (share)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chanda mama kis cheez ka naam hai?",
+       "options": [
+        "chand",
+        "phool",
+        "pakka khana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chidiya ko kya chahiye tha?",
+       "options": [
+        "paani",
+        "khana",
+        "kapde"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mendak ne kya kaha?",
+       "options": [
+        "baantne se kam nahi hota",
+        "mujhe kuch nahi chahiye",
+        "paani khatam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Rhyme gane me kya-kya lagta hai?",
+       "a": "Awaaz, rhythm aur kaam ke movements."
+      },
+      {
+       "q": "Kahani ke do dost kaun the?",
+       "a": "Chidiya aur mendak."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apni ek chhoti rhyme ya 3 line ki kahani banao.",
+       "a": "Apne shabdon me likho: Chanda mama door ke, puye pakayenge."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Gaana, kahani aur khel - teeno padhai ka hissa hain."
+  }
+ ]
+}

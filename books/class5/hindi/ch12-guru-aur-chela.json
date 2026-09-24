@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 12,
+  "chapterTitle": "Guru aur Chela (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Guru aur Chela (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Guru aur Chela (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Guru (teacher) aur chela (disciple) ka sambandh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Guru aur Chela (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"guru\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Guru aur Chela (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
+    "Guru (teacher) aur chela (disciple) ka sambandh.",
+    "\"guru\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Guru ki shiksha aur chele ki shraddha (faith)."
+  },
+  {
+   "type": "p",
+   "text": "Chele ne guru se chhote kaam me bhi seekha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Guru ki shiksha aur chele ki shraddha (faith). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Guru ki shiksha aur chele ki shraddha (faith).",
+    "Chele ne guru se chhote kaam me bhi seekha."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vinamrata (humility) se gyaan milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Guru ka samman - hamari sanskriti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Vinamrata (humility) se gyaan milta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"shiksha\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vinamrata (humility) se gyaan milta hai.",
+    "Guru ka samman - hamari sanskriti.",
+    "\"shiksha\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sawaal poochhna aur abhyas karna."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka sandesh: shiksha aur samman."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Guru",
+     "shikshak"
+    ],
+    [
+     "Chela",
+     "shishya"
+    ],
+    [
+     "Shraddha",
+     "bharosa"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Guru ne kya sikhaya?",
+    "Chela kaise seekha?",
+    "Guru ka samman kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Thank a teacher",
+   "text": "Apne pasandida teacher ko note likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "guru",
+    "chela",
+    "shiksha",
+    "vinamrata",
+    "samman"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Guru kise kehte hain?",
+       "options": [
+        "shikshak",
+        "dost",
+        "raja"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vinamrata se kya milta hai?",
+       "options": [
+        "gyaan",
+        "dhan",
+        "naam"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chela ka matlab?",
+       "options": [
+        "shishya",
+        "adhyapak",
+        "vyapari"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek guru ka naam likho.",
+       "a": "Guru ka arth: shikshak."
+      },
+      {
+       "q": "Shiksha ka mahatva likho.",
+       "a": "Gyaan aur safalta."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Guru (teacher) aur chela (disciple) ka sambandh. Guru ki shiksha aur chele ki shraddha (faith)."
+      },
+      {
+       "q": "Guru-shishya parampara par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kisi adhyapak ko dhanyavaad likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: shiksha se judi kahani me udaharan zaroor do."
+  }
+ ]
+}

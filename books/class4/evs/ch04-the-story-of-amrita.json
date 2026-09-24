@@ -1,0 +1,168 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 4,
+  "chapterTitle": "The Story of Amrita",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The Story of Amrita",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Amrita Devi ne ped bachane ke liye apni jaan de di - khejri ke ped!"
+  },
+  {
+   "type": "p",
+   "text": "Rajasthan ke Khejarli gaon me 1730 me Amrita Devi aur bahut se logon ne khejri ke ped bachane ke liye apna balidaan diya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.1",
+   "items": [
+    "Amrita Devi ne ped bachane ke liye apni jaan de di - khejri ke ped! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"ped (tree)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Amrita Devi ne ped bachane ke liye apni jaan de di - khejri ke ped!",
+    "Rajasthan ke Khejarli gaon me 1730 me Amrita Devi aur bahut se logon ne khejri ke ped bachane ke liye apna balidaan diya.",
+    "\"ped (tree)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Unhone kaha: \"Pehle humein kaato, phir ped ko.\" Yeh khejri bachao andolan history me amar ho gaya."
+  },
+  {
+   "type": "p",
+   "text": "Aaj \"Chipko Andolan\" usi soch se aage badha - ped bachane ke liye log ped se chipak gaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.2",
+   "items": [
+    "Unhone kaha: \"Pehle humein kaato, phir ped ko.\" Yeh khejri bachao andolan history me amar... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Unhone kaha: \"Pehle humein kaato, phir ped ko.\" Yeh khejri bachao andolan history me amar ho gaya.",
+    "Aaj \"Chipko Andolan\" usi soch se aage badha - ped bachane ke liye log ped se chipak gaye."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Amrita Devi ne kya kiya?",
+    "Kaun se ped ki raksha ki gayi?",
+    "Chipko Andolan kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ped mat kaato",
+   "text": "Apne school me 3 purane ped choose karo. Unki umar ka andaaza lagao aur likho ki unse humein kya milta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.3",
+   "items": [
+    "Apne school me 3 purane ped choose karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"balidaan (sacrifice)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Apne school me 3 purane ped choose karo.",
+    "Unki umar ka andaaza lagao aur likho ki unse humein kya milta hai.",
+    "\"balidaan (sacrifice)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ped (tree)",
+    "raksha (protection)",
+    "balidaan (sacrifice)",
+    "andolan (movement)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Amrita Devi ne kis ped ko bachaya?",
+       "options": [
+        "khejri",
+        "aam",
+        "neem"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chipko Andolan me log kya karte the?",
+       "options": [
+        "ped se chipakte the",
+        "ped kaatte the",
+        "ped bechte the"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khejarli gaon kis rajya me hai?",
+       "options": [
+        "Rajasthan",
+        "Kerala",
+        "Assam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ped humein kya dete hain (3 batao)?",
+       "a": "Oxygen, chhaya, fal."
+      },
+      {
+       "q": "Ped kaatne se kya hota hai?",
+       "a": "Mitti kharab hoti hai, barsaat kam hoti hai, janwar bina ghar reh jaate hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Agar tumhare ilaake me ped kaat rahe hon to tum kya karoge? 3 line likho.",
+       "a": "Apne shabdon me likho: Rajasthan ke Khejarli gaon me 1730 me Amrita Devi aur bahut se logon ne khejri ke ped bachane ke liye apna balidaan diya. Unhone kaha: \"Pehle humein kaato, phir ped ko.\" Yeh khejri bachao andolan history me amar ho gaya."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ped hamare jeevan hain - unko bachana hamari zimmedari hai."
+  }
+ ]
+}

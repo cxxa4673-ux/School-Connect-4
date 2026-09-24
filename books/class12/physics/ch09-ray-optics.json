@@ -1,0 +1,430 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 9,
+  "chapterTitle": "Ray Optics and Optical Instruments",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Ray Optics and Optical Instruments",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ray Optics and Optical Instruments - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Prakash (light) ka paravartan (reflection) - darpan ke niyam: i = r."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Ray Optics and Optical Instruments - board pattern: concept + formula + numerical. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ray Optics and Optical Instruments - board pattern: concept + formula + numerical.",
+    "Prakash (light) ka paravartan (reflection) - darpan ke niyam: i = r."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gol darpan: avatal (concave) aur uttal (convex); f = R/2."
+  },
+  {
+   "type": "p",
+   "text": "Darpan sutra: 1/v + 1/u = 1/f; aavardhan (magnification) m = -v/u."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Gol darpan: avatal (concave) aur uttal (convex); f = R/2. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Gol darpan: avatal (concave) aur uttal (convex); f = R/2.",
+    "Darpan sutra: 1/v + 1/u = 1/f; aavardhan (magnification) m = -v/u."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Apvartan (refraction): snell ka niyam n1 sin i = n2 sin r."
+  },
+  {
+   "type": "p",
+   "text": "Kritik kon (critical angle) aur pura antarik paravartan (TIR) - optic fibre me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Apvartan (refraction): snell ka niyam n1 sin i = n2 sin r. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Apvartan (refraction): snell ka niyam n1 sin i = n2 sin r.",
+    "Kritik kon (critical angle) aur pura antarik paravartan (TIR) - optic fibre me."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Lens sutra: 1/v - 1/u = 1/f; len ka power P = 1/f (dioptre)."
+  },
+  {
+   "type": "p",
+   "text": "Sanyukt (combination) lens ka power jodta hai; prism se dispersion."
+  },
+  {
+   "type": "p",
+   "text": "Nabyan (aperture), uk (magnification) aur drishti dosh (myopia, hypermetropia) aur unke lens."
+  },
+  {
+   "type": "p",
+   "text": "Optical instruments: simple microscope, compound microscope, telescope."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Darpan",
+     "1/v + 1/u = 1/f"
+    ],
+    [
+     "Lens",
+     "1/v - 1/u = 1/f"
+    ],
+    [
+     "Power",
+     "P = 1/f (m)"
+    ],
+    [
+     "TIR",
+     "sin C = 1/n"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Darpan sutra likho.",
+    "TIR kya hai?",
+    "Len ka power ka unit?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mirror image",
+   "text": "Ek spoon ke dono taraf apna chehra dekho - kya farak hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ray optics and optical instruments"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: darpan-lens sutra aur myopia/hypermetropia - numerical me pakke."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: ray optics and optical instruments.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Darpan sutra?",
+       "options": [
+        "1/v + 1/u = 1/f",
+        "1/v - 1/u = 1/f",
+        "v = u"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Power ka unit?",
+       "options": [
+        "dioptre",
+        "ohm",
+        "lumen"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "TIR ka upyog?",
+       "options": [
+        "optic fibre",
+        "darpan",
+        "lens"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Convex darpan ka f?",
+       "options": [
+        "dhanatmak",
+        "rinatmak",
+        "zero"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Snell ka niyam?",
+       "options": [
+        "n1 sin i = n2 sin r",
+        "i = r",
+        "n = c/v"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Ray Optics and Optical Instruments - board pattern: concept + formula + numerical\nKathan II: Prakash (light) ka paravartan (reflection) - darpan ke niyam: i = r",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Myopia ka ilaaj likho.",
+       "a": "Avatal lens (concave).",
+       "marks": 2
+      },
+      {
+       "q": "Kritik kon kya hai?",
+       "a": "Wo kona jahan refracted ray 90° par chali jaaye.",
+       "marks": 2
+      },
+      {
+       "q": "Microscope aur telescope me farak.",
+       "a": "Paas ki cheez aur door ki cheez dekhna.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Darpan\" aur \"Lens\" me do farak likho.",
+       "a": "Darpan - 1/v + 1/u = 1/f; Lens - 1/v - 1/u = 1/f",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ray Optics and Optical Instruments - board pattern: concept + formula...",
+       "a": "Ray Optics and Optical Instruments - board pattern: concept + formula + numerical",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Prakash (light) ka paravartan (reflection) - darpan ke niyam: i = r",
+       "a": "Prakash (light) ka paravartan (reflection) - darpan ke niyam: i = r",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Gol darpan: avatal (concave) aur uttal (convex); f = R/2",
+       "a": "Gol darpan: avatal (concave) aur uttal (convex); f = R/2",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Ray Optics and Optical Instruments - board pattern: concept + formula + numerical Prakash (light) ka paravartan (reflection) - darpan ke niyam: i = r. Gol darpan: avatal (concave) aur uttal (convex); f = R/2",
+       "sub": [
+        {
+         "q": "Passage ke anusaar ray optics and optical instruments ke baare me likha hai - do line me batao.",
+         "a": "Ray Optics and Optical Instruments - board pattern: concept + formula + numerical",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Prakash (light) ka paravartan (reflection) - darpan ke niyam: i = r",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Gol darpan: avatal (concave) aur uttal (convex); f = R/2",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek vastu avatal darpan se 20 cm door hai, f = 15 cm - pratibimb (image) nikaalo.",
+       "a": "1/v = 1/15 - 1/20 = 1/60 -> v = 60 cm (vishal, ulta).",
+       "marks": 5
+      },
+      {
+       "q": "Lens ka power 2 dioptre hai to f nikaalo.",
+       "a": "f = 0.5 m = 50 cm.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Darpan sutra?",
+    "options": [
+     "1/v + 1/u = 1/f",
+     "1/v - 1/u = 1/f",
+     "v = u"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Power ka unit?",
+    "options": [
+     "dioptre",
+     "ohm",
+     "lumen"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "TIR ka upyog?",
+    "options": [
+     "optic fibre",
+     "darpan",
+     "lens"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Convex darpan ka f?",
+    "options": [
+     "dhanatmak",
+     "rinatmak",
+     "zero"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Snell ka niyam?",
+    "options": [
+     "n1 sin i = n2 sin r",
+     "i = r",
+     "n = c/v"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Myopia ka ilaaj likho.",
+    "a": "Avatal lens (concave)."
+   },
+   {
+    "q": "Kritik kon kya hai?",
+    "a": "Wo kona jahan refracted ray 90° par chali jaaye."
+   },
+   {
+    "q": "Microscope aur telescope me farak.",
+    "a": "Paas ki cheez aur door ki cheez dekhna."
+   }
+  ],
+  "long": [
+   {
+    "q": "Ek vastu avatal darpan se 20 cm door hai, f = 15 cm - pratibimb (image) nikaalo.",
+    "a": "1/v = 1/15 - 1/20 = 1/60 -> v = 60 cm (vishal, ulta)."
+   },
+   {
+    "q": "Lens ka power 2 dioptre hai to f nikaalo.",
+    "a": "f = 0.5 m = 50 cm."
+   },
+   {
+    "q": "TIR ke 2 upyog likho.",
+    "a": "Optic fibre, diamond ka chamak."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek glass me pencil daalo - kya dikhta hai? 4 line likho.",
+    "a": "Apvartan ke karan modan."
+   }
+  ]
+ }
+}

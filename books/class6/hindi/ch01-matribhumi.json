@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Matribhumi (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Matribhumi (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Matribhumi (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Matribhumi - maa ki bhoomi ke liye kavi ka prem."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Matribhumi (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"matribhumi\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Matribhumi (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Matribhumi - maa ki bhoomi ke liye kavi ka prem.",
+    "\"matribhumi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki mitti, nadi, pahad aur logon ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Desh prem (patriotism) ka bhav - swarg se badhkar desh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Bharat ki mitti, nadi, pahad aur logon ka varnan. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bharat ki mitti, nadi, pahad aur logon ka varnan.",
+    "Desh prem (patriotism) ka bhav - swarg se badhkar desh."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kavi shraddha aur balidan ki baat karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me ras (bhav) aur alankar ka prayog."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "Kavi shraddha aur balidan ki baat karta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"mitti\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kavi shraddha aur balidan ki baat karta hai.",
+    "Kavita me ras (bhav) aur alankar ka prayog.",
+    "\"mitti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: rashtra prem aur samarpan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Matribhumi",
+     "maa ki bhoomi"
+    ],
+    [
+     "Balidan",
+     "tyag"
+    ],
+    [
+     "Shraddha",
+     "bharosa"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavi matribhumi ko kya kehte hain?",
+    "Desh ke liye kya kar sakte hain?",
+    "Ek alankar ka udaharan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Patriotic diary",
+   "text": "Desh ke liye 3 kaam likho jo tum kar sakte ho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "matribhumi",
+    "desh",
+    "mitti",
+    "tyag"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"Matribhumi\" ka matlab?",
+       "options": [
+        "maa ki bhoomi",
+        "pita",
+        "ghar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi ke liye desh kaisa?",
+       "options": [
+        "swarg se badhkar",
+        "aam",
+        "chhota"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Deshbhakti ka matlab likho.",
+       "a": "Desh se pyaar."
+      },
+      {
+       "q": "Ek deshbhakti geet ka naam likho.",
+       "a": "Vande Mataram."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 6 line me likho.",
+       "a": "Saar: Matribhumi - maa ki bhoomi ke liye kavi ka prem. Bharat ki mitti, nadi, pahad aur logon ka varnan."
+      },
+      {
+       "q": "Matribhumi ke liye apne kartavya likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kshetra ki ek visheshata likho.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka ras aur alankar alag likho - board me aata hai."
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 9,
+  "chapterTitle": "The Amazing World of Solutes, Solvents and Solutions",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "The Amazing World of Solutes, Solvents and Solutions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ghulna, ghol aur crystal - solution ka jaadu!"
+  },
+  {
+   "type": "p",
+   "text": "Solution = solute + solvent. Paani me cheeni ghuli to cheeni solute, paani solvent."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Ghulna, ghol aur crystal - solution ka jaadu! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"solution\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ghulna, ghol aur crystal - solution ka jaadu!",
+    "Paani me cheeni ghuli to cheeni solute, paani solvent.",
+    "\"solution\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jis padarth ki matra zyada wo solvent hota hai - aam bolchaal me paani sabse bada solvent hai."
+  },
+  {
+   "type": "p",
+   "text": "Solubility ek nishchit taapman par kitna solute ghul sakta hai - 100 g paani me 20°C par lagbhag 36 g namak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Jis padarth ki matra zyada wo solvent hota hai - aam bolchaal me paani sabse bada solvent... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Jis padarth ki matra zyada wo solvent hota hai - aam bolchaal me paani sabse bada solvent hai.",
+    "Solubility ek nishchit taapman par kitna solute ghul sakta hai - 100 g paani me 20°C par lagbhag 36 g namak."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Saturated solution me aur solute nahi ghulta; garam karke ya paani badha kar dobara ghulaya ja sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Garam paani me ghulne ki chamta zyada hoti hai - isliye garam chai me cheeni aasani se ghulti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Saturated solution me aur solute nahi ghulta; garam karke ya paani badha kar dobara... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"solvent\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Saturated solution me aur solute nahi ghulta; garam karke ya paani badha kar dobara ghulaya ja sakta hai.",
+    "Garam paani me ghulne ki chamta zyada hoti hai - isliye garam chai me cheeni aasani se ghulti hai.",
+    "\"solvent\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Thanda hone par zyada solute crystal ban jaate hai - jaise misri (sugar crystal), alum ka crystal."
+  },
+  {
+   "type": "p",
+   "text": "Concentration: kam ghol patla, zyada ghol gaadha - ORS ka ghol sahi matra me banao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Solute",
+    "Solvent",
+    "Solution"
+   ],
+   "rows": [
+    [
+     "namak",
+     "paani",
+     "khaara paani"
+    ],
+    [
+     "cheeni",
+     "doodh",
+     "meetha doodh"
+    ],
+    [
+     "oxygen",
+     "paani",
+     "ghuli oxygen"
+    ],
+    [
+     "carbon",
+     "loha",
+     "steel"
+    ]
+   ],
+   "widths": [
+    140,
+    140,
+    203
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Solute aur solvent me kya farak hai?",
+    "Garam paani me cheeni jaldi kyun ghulti hai?",
+    "Saturated solution kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Crystal banao",
+   "text": "Ek glass garam paani me jitna namak ghul sake ghol do. Usme ek dhaga latkaao aur chhod do. 2 din baad kya dikha?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "solution",
+    "solute",
+    "solvent",
+    "solubility",
+    "crystal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Namak ke ghol me solvent kaun?",
+       "options": [
+        "paani",
+        "namak",
+        "dono"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Thanda hone par crystal kyun bante hain?",
+       "options": [
+        "solubility ghat jaati hai",
+        "paani gayab hota hai",
+        "namak badhta hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ORS kya hai?",
+       "options": [
+        "solution",
+        "compound",
+        "element"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Saturated solution ka matlab kya hai?",
+       "a": "Jisme aur solute nahi ghul sakta."
+      },
+      {
+       "q": "Ek ghol ka udaharan do.",
+       "a": "Cheeni aur paani ka ghol."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek experiment likho jo dikhaaye ki garam paani me zyada cheeni ghulti hai.",
+       "a": "Do glass: ek garam, ek thanda; barabar cheeni daal kar ghol kar dekho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ghulne ki chamta taapman par nirbhar hai - garam paani zyada le sakta hai."
+  }
+ ]
+}

@@ -1,0 +1,426 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 16,
+  "chapterTitle": "The Thief's Story",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "The Thief's Story",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Footprints without Feet - 2"
+  },
+  {
+   "type": "p",
+   "text": "Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.1",
+   "items": [
+    "Footprints without Feet - 2 Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila. - ise apne shabdon me samjhao.",
+    "\"trust\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Footprints without Feet - 2 Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila.",
+    "\"trust\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya."
+  },
+  {
+   "type": "p",
+   "text": "Ladka Anil ki nayi-kayi sikhayi hui baat (naya note pehchaanna) shuru kar chuka tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.2",
+   "items": [
+    "Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya.",
+    "Ladka Anil ki nayi-kayi sikhayi hui baat (naya note pehchaanna) shuru kar chuka tha."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek raat usne Anil ke paise chura liye - station ki taraf bhaga."
+  },
+  {
+   "type": "p",
+   "text": "Train ke samne usne socha - Anil ka vishwas aur uska vyavhaar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.3",
+   "items": [
+    "Ek raat usne Anil ke paise chura liye - station ki taraf bhaga. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"redemption\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek raat usne Anil ke paise chura liye - station ki taraf bhaga.",
+    "Train ke samne usne socha - Anil ka vishwas aur uska vyavhaar.",
+    "\"redemption\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Usne paise wapas rakhe - anjaan dost ko bhi bola \"aaj Anil ko paisai ki khabar nahi\"."
+  },
+  {
+   "type": "p",
+   "text": "Subah Anil ne usko 50 rupee ka naya note diya - pyaar se. Ladke ne seekha - imaandaari."
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - vishwas (trust) se chor bhi badal jaata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mod",
+    "Ladke ka faisla"
+   ],
+   "rows": [
+    [
+     "Chori se pehle",
+     "lalach"
+    ],
+    [
+     "Chori ke baad",
+     "soch"
+    ],
+    [
+     "Wapas jaane par",
+     "imaandaari"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ladka kaun tha?",
+    "Anil ne uske liye kya kiya?",
+    "Ant me ladke ne kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trust talk",
+   "text": "Kisi ne tumhe kaam dekar bharosa dikhaya - likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "trust",
+    "honesty",
+    "redemption",
+    "kindness"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: thief ke mann ka badlav - kahani ka mool bhav."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: trust, honesty, redemption, kindness.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Ladke ki umar?",
+       "options": [
+        "15",
+        "10",
+        "18"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Anil kya sikha raha tha?",
+       "options": [
+        "padhai aur kaam",
+        "chori",
+        "khel"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ladke ne paise kahan rakhe?",
+       "options": [
+        "wapas",
+        "gaayab",
+        "bazaar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Anil ne kya diya?",
+       "options": [
+        "50 rupaye",
+        "100 rupaye",
+        "kitaab"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kahani ka sandesh?",
+       "options": [
+        "vishwas badal deta hai",
+        "chori achhi",
+        "paisa"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Footprints without Feet - 2\nKathan II: Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Chori karte samay ladka kyun ruka?",
+       "a": "Anil ke vishwas aur pyaar ki yaad aayi.",
+       "marks": 2
+      },
+      {
+       "q": "Anil kaisa vyakti tha?",
+       "a": "Saral, dayalu, bharosemand.",
+       "marks": 2
+      },
+      {
+       "q": "\"Redemption\" ka matlab?",
+       "a": "Sudhaar / galti se wapas achhe raaste par.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Chori se pehle\" aur \"Chori ke baad\" me do farak likho.",
+       "a": "Chori se pehle - lalach; Chori ke baad - soch",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Footprints without Feet - 2",
+       "a": "Footprints without Feet - 2",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila",
+       "a": "Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya",
+       "a": "Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ladke ke mann ki uljhan (dilemma) ka varnan 100 shabdon me likho.",
+       "a": "Lalach vs imaandaari.",
+       "marks": 5
+      },
+      {
+       "q": "\"Vishwas\" par 6 line likho.",
+       "a": "Trust se rishta mazboot hota hai.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Footprints without Feet - 2 Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila. Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya",
+       "sub": [
+        {
+         "q": "Passage ke anusaar trust ke baare me likha hai - do line me batao.",
+         "a": "Footprints without Feet - 2",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Ladke ki umar?",
+    "options": [
+     "15",
+     "10",
+     "18"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Anil kya sikha raha tha?",
+    "options": [
+     "padhai aur kaam",
+     "chori",
+     "khel"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ladke ne paise kahan rakhe?",
+    "options": [
+     "wapas",
+     "gaayab",
+     "bazaar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Anil ne kya diya?",
+    "options": [
+     "50 rupaye",
+     "100 rupaye",
+     "kitaab"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kahani ka sandesh?",
+    "options": [
+     "vishwas badal deta hai",
+     "chori achhi",
+     "paisa"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Chori karte samay ladka kyun ruka?",
+    "a": "Anil ke vishwas aur pyaar ki yaad aayi."
+   },
+   {
+    "q": "Anil kaisa vyakti tha?",
+    "a": "Saral, dayalu, bharosemand."
+   },
+   {
+    "q": "\"Redemption\" ka matlab?",
+    "a": "Sudhaar / galti se wapas achhe raaste par."
+   }
+  ],
+  "long": [
+   {
+    "q": "Ladke ke mann ki uljhan (dilemma) ka varnan 100 shabdon me likho.",
+    "a": "Lalach vs imaandaari."
+   },
+   {
+    "q": "\"Vishwas\" par 6 line likho.",
+    "a": "Trust se rishta mazboot hota hai."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Chori karna kyun galat hai - 5 line.",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   },
+   {
+    "q": "Agar tum Anil hote to kya karte - 5 line.",
+    "a": "Apne shabdon me likho: Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila. Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya."
+   }
+  ]
+ }
+}

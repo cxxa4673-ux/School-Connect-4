@@ -1,0 +1,178 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "The Scholar's Mother Tongue",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "The Scholar's Mother Tongue",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Panditji bade shabd bolte the - par chor unki hi bhasha me baat kar raha tha!"
+  },
+  {
+   "type": "p",
+   "text": "A scholar was proud of his Sanskrit. He used big words for everything."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Panditji bade shabd bolte the - par chor unki hi bhasha me baat kar raha tha! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"scholar\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Panditji bade shabd bolte the - par chor unki hi bhasha me baat kar raha tha!",
+    "A scholar was proud of his Sanskrit.",
+    "\"scholar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "One night a thief came into his house. The scholar shouted in Sanskrit, \"Who are you?\""
+  },
+  {
+   "type": "p",
+   "text": "The thief did not understand. The scholar tried other big words - still nothing."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "One night a thief came into his house. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "One night a thief came into his house.",
+    "The scholar shouted in Sanskrit, \"Who are you?\" The thief did not understand."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Then the thief's friend outside called in the local language, \"Come out quickly!\""
+  },
+  {
+   "type": "p",
+   "text": "The scholar understood that simple sentence at once."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Then the thief's friend outside called in the local language, \"Come out quickly!\" The... - ise apne shabdon me samjhao.",
+    "\"language\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Then the thief's friend outside called in the local language, \"Come out quickly!\" The scholar understood that simple sentence at once.",
+    "\"language\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Next day he told his students, \"Learn many languages, but never forget your mother tongue.\""
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Scholar kis bhasha me baat karte the?",
+    "Chor unki baat kyun nahi samjha?",
+    "Unhone bachchon ko kya sikhaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mother tongue",
+   "text": "Apni matra bhasha ke 5 muhavare ya kahavatein likho aur unka matlab batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "scholar",
+    "mother tongue",
+    "language",
+    "understand"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The scholar spoke in ___",
+       "options": [
+        "Sanskrit",
+        "English",
+        "Tamil"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who understood the friend's call?",
+       "options": [
+        "the scholar",
+        "the thief",
+        "nobody"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We should never forget our ___",
+       "options": [
+        "mother tongue",
+        "shoes",
+        "homework"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why could the thief not understand the scholar?",
+       "a": "He used difficult Sanskrit words."
+      },
+      {
+       "q": "What is the message?",
+       "a": "Love your mother tongue and learn other languages too."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines on why your mother tongue is special to you.",
+       "a": "Apne shabdon me likho: A scholar was proud of his Sanskrit. He used big words for everything. One night a thief came into his house. The scholar shouted in Sanskrit, \"Who are you?\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Matra bhasha apni hoti hai - usme garv karo."
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 9,
+  "chapterTitle": "Yo Janati Sah Panditah (Pandit)",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Yo Janati Sah Panditah (Pandit)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Yo Janati Sah Panditah (Pandit) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Yo Janati Sah Panditah (Pandit) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"panditah\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Yo Janati Sah Panditah (Pandit) - shabd-arth, vakya aur abhyas.",
+    "\"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai.",
+    "\"panditah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gyaan (knowledge) se pandit banta hai, dhan se nahi."
+  },
+  {
+   "type": "p",
+   "text": "Vidya (learning) ka samman sabse bada."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Gyaan (knowledge) se pandit banta hai, dhan se nahi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Gyaan (knowledge) se pandit banta hai, dhan se nahi.",
+    "Vidya (learning) ka samman sabse bada."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Janati (jaanta hai), pathati (padhta hai), likhati (likhta hai)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: gyaan, vidya aur kriya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Janati (jaanta hai), pathati (padhta hai), likhati (likhta hai). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"vidya\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Janati (jaanta hai), pathati (padhta hai), likhati (likhta hai).",
+    "Vishay: gyaan, vidya aur kriya.",
+    "\"vidya\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "yah",
+     "jo"
+    ],
+    [
+     "janati",
+     "jaanta hai"
+    ],
+    [
+     "panditah",
+     "pandit"
+    ],
+    [
+     "vidya",
+     "learning"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pandit kaun hota hai?",
+    "\"Janati\" ka arth?",
+    "Vidya ka mahatva likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Knowledge quiz",
+   "text": "5 cheezein bolo jo tum jaante ho (Sanskrit)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "panditah",
+    "janati",
+    "vidya",
+    "gyaanam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "panditah ka matlab kya hai?",
+       "options": [
+        "panditah - pandit",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "\"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai. Gyaan (knowledge) se pandit banta hai, dhan se nahi."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai. Gyaan (knowledge) se pandit banta hai, dhan se nahi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: \"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai. Gyaan (knowledge) se pandit banta hai, dhan se nahi."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai. Gyaan (knowledge) se pandit banta hai, dhan se nahi."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kriya ke roop roz dohrao."
+  }
+ ]
+}

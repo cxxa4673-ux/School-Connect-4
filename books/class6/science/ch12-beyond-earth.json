@@ -1,0 +1,218 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Science",
+  "chapterNo": 12,
+  "chapterTitle": "Beyond Earth",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Beyond Earth",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aakash ke aage - taare, grah aur antariksh!"
+  },
+  {
+   "type": "p",
+   "text": "Prithvi suraj ke charon taraf ghoomti hai - suraj ek tara (star) hai, prithvi grah (planet) hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Aakash ke aage - taare, grah aur antariksh! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"suraj\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aakash ke aage - taare, grah aur antariksh!",
+    "Prithvi suraj ke charon taraf ghoomti hai - suraj ek tara (star) hai, prithvi grah (planet) hai.",
+    "\"suraj\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Saur mandal ke 8 grah: Budh, Shukra, Prithvi, Mangal, Guru, Shani, Arun, Varun."
+  },
+  {
+   "type": "p",
+   "text": "Chand prithvi ka upgrah (satellite) hai; suraj ke charon taraf 7-8 grah aur unke upgrah hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Saur mandal ke 8 grah: Budh, Shukra, Prithvi, Mangal, Guru, Shani, Arun, Varun. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Saur mandal ke 8 grah: Budh, Shukra, Prithvi, Mangal, Guru, Shani, Arun, Varun.",
+    "Chand prithvi ka upgrah (satellite) hai; suraj ke charon taraf 7-8 grah aur unke upgrah hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tara (stars) raat me chamakte hain - wo door ke suraj hain; nakshatra (constellation) binduon ki aakritiyan."
+  },
+  {
+   "type": "p",
+   "text": "Antariksh mejh (space) me astronauts jaate hain - ISS me research hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Tara (stars) raat me chamakte hain - wo door ke suraj hain; nakshatra (constellation)... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"upgrah\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Tara (stars) raat me chamakte hain - wo door ke suraj hain; nakshatra (constellation) binduon ki aakritiyan.",
+    "Antariksh mejh (space) me astronauts jaate hain - ISS me research hoti hai.",
+    "\"upgrah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke mission: Chandrayaan-3 (2023, chand par utra), Mangalyaan (Mangal), Aditya-L1 (suraj), Gaganyaan."
+  },
+  {
+   "type": "p",
+   "text": "Sooraj se hamein praksh aur oorja milti hai; chaand se tides banti hain."
+  },
+  {
+   "type": "p",
+   "text": "Aage chalkar hum antariksh me vaspatti (colony) banane ka sapna dekhte hain - jaise ISRO ke plans."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Grah",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Budh",
+     "sabse chhota"
+    ],
+    [
+     "Prithvi",
+     "jeevan yahan"
+    ],
+    [
+     "Shani",
+     "challe (rings)"
+    ],
+    [
+     "Arun",
+     "thanDa grah"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Suraj kya hai?",
+    "Saur mandal me kitne grah hain?",
+    "Chandrayaan-3 kis liye bheja gaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Solar system model",
+   "text": "Kagaz par saur mandal ka chitra banao - suraj, 8 grah aur chaand. Ek grah ke bare me 3 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "suraj",
+    "grah",
+    "upgrah",
+    "antariksh",
+    "ISRO"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Suraj kya hai?",
+       "options": [
+        "tara",
+        "grah",
+        "upgrah"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prithvi ke upgrah kitne?",
+       "options": [
+        "1",
+        "2",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse bada grah?",
+       "options": [
+        "Guru",
+        "Mangal",
+        "Budh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Bharat ka Chandra mission ka naam likho.",
+       "a": "Chandrayaan-3."
+      },
+      {
+       "q": "Nakshatra kya hai?",
+       "a": "Taaron ka samooh jo aakriti banata hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Saur mandal ke 8 grah kram se likho.",
+       "a": "Budh, Shukra, Prithvi, Mangal, Guru, Shani, Arun, Varun."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Hum saur mandal ka ek chhota hissa hain - khoj abhi shuru hui hai."
+  }
+ ]
+}

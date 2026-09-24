@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 12,
+  "chapterTitle": "Bas ke Neeche Bagh (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Bas ke Neeche Bagh (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bas ke Neeche Bagh (Kahani) - kahani | padho, samjho aur maza karo."
+  },
+  {
+   "type": "p",
+   "text": "Bus ke neeche bagh (tiger) - mazedaar kahani."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Bas ke Neeche Bagh (Kahani) - kahani | padho, samjho aur maza karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bagh\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bas ke Neeche Bagh (Kahani) - kahani | padho, samjho aur maza karo.",
+    "Bus ke neeche bagh (tiger) - mazedaar kahani.",
+    "\"bagh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bagh ka aana aur logon ka darr aur hasi."
+  },
+  {
+   "type": "p",
+   "text": "Himmat (courage) aur samajhdari se kaam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Bagh ka aana aur logon ka darr aur hasi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bagh ka aana aur logon ka darr aur hasi.",
+    "Himmat (courage) aur samajhdari se kaam."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron ko chhedna nahi chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: himmat, hasya aur jaanvar prem."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Jaanvaron ko chhedna nahi chahiye. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"himmat\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Jaanvaron ko chhedna nahi chahiye.",
+    "Vishay: himmat, hasya aur jaanvar prem.",
+    "\"himmat\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bagh",
+     "tiger"
+    ],
+    [
+     "Himmat",
+     "courage"
+    ],
+    [
+     "Samajhdari",
+     "wisdom"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bagh kahan chhupa?",
+    "Logon ne kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tiger facts",
+   "text": "Bagh ke bare me 3 baatein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bagh",
+    "bas",
+    "himmat",
+    "hasi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bagh kahan tha?",
+       "options": [
+        "bas ke neeche",
+        "ghar me",
+        "ped par"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jaanvaron ke saath kaisa vyavhaar?",
+       "options": [
+        "daya bhara",
+        "mazak",
+        "danger"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Himmat ka matlab likho.",
+       "a": "Sahas."
+      },
+      {
+       "q": "Jaanvaron ke ghar ka naam likho.",
+       "a": "Jungle."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 4 line me likho.",
+       "a": "Saar: Bus ke neeche bagh (tiger) - mazedaar kahani. Bagh ka aana aur logon ka darr aur hasi."
+      },
+      {
+       "q": "Jaanvar prem par 3 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Jaanvaron ke bare me ek rochak baat poochho aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ka hasya wala hissa likho."
+  }
+ ]
+}

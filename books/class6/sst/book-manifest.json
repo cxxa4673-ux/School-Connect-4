@@ -1,0 +1,29 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "tagline": "Naksha, itihaas, vividhta aur loktantra - Class 6 SST apni bhasha me, achhe sawaalon ke saath",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class6/sst/ch01-locating-places.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch02-oceans-and-continents.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch03-landforms-and-life.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch04-timeline-sources-of-history.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch05-india-that-is-bharat.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch06-beginnings-of-indian-civilisation.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch07-indias-cultural-roots.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch08-unity-in-diversity.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch09-family-and-community.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch10-grassroots-democracy-1.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch11-rural-local-government.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch12-urban-local-government.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch13-value-of-work.json",
+  "/home/user/School-Connect-4/books/class6/sst/ch14-economic-activities.json"
+ ],
+ "coverArt": "books/assets/class10-science-ch01-cover.jpg",
+ "howToUse": "Har chapter padho, phir \"Socho aur batao\" muh se karo, phir naksha/activity karo. Nakshe khud banane se samajh sabse achhi hoti hai. Answer key chapter ke ant me hai."
+}

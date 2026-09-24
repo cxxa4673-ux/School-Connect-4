@@ -1,0 +1,192 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 13,
+  "chapterTitle": "Fields and Fences",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Fields and Fences",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Khet ka ghera kitna lamba - aur andar kitni jagah?"
+  },
+  {
+   "type": "p",
+   "text": "Khet ke chaaron taraf ka ghera (fence) banane ke liye humein lambai chahiye - ise perimeter kehte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Khet ka ghera kitna lamba - aur andar kitni jagah? - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"perimeter\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Khet ka ghera kitna lamba - aur andar kitni jagah?",
+    "Khet ke chaaron taraf ka ghera (fence) banane ke liye humein lambai chahiye - ise perimeter kehte hain.",
+    "\"perimeter\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khet ke andar ki jagah ko area kehte hain - lambai x chaurai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khet",
+    "Perimeter",
+    "Area"
+   ],
+   "rows": [
+    [
+     "10 m x 5 m",
+     "30 m",
+     "50 sq m"
+    ],
+    [
+     "8 m x 8 m",
+     "32 m",
+     "64 sq m"
+    ],
+    [
+     "12 m x 4 m",
+     "32 m",
+     "48 sq m"
+    ]
+   ],
+   "widths": [
+    150,
+    140,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "Khet ke andar ki jagah ko area kehte hain - lambai x chaurai. - ise apne shabdon me samjhao.",
+    "\"8 m x 8 m\" kya hota hai?"
+   ],
+   "answers": [
+    "Khet ke andar ki jagah ko area kehte hain - lambai x chaurai.",
+    "32 m"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Perimeter ka matlab kya hai?",
+    "Area kaise nikalte hain?",
+    "Fence lagane ke liye kya naapna padega?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fence maths",
+   "text": "Apne kamre ki lambai aur chaurai naapo. Perimeter aur area nikaalo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "Apne kamre ki lambai aur chaurai naapo. - ise apne shabdon me samjhao.",
+    "\"ghera (fence)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Apne kamre ki lambai aur chaurai naapo.",
+    "\"ghera (fence)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "perimeter",
+    "area",
+    "ghera (fence)",
+    "kshetrafal (area)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "6 m x 4 m khet ka area?",
+       "options": [
+        "24 sq m",
+        "20 sq m",
+        "10 sq m"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "6 m x 4 m khet ka perimeter?",
+       "options": [
+        "20 m",
+        "24 m",
+        "12 m"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fence lagane ke liye kya chahiye?",
+       "options": [
+        "perimeter",
+        "area",
+        "wazan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "5 m x 3 m khet ka area batao.",
+       "a": "15 sq m."
+      },
+      {
+       "q": "5 m x 3 m khet ka perimeter batao.",
+       "a": "16 m."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek kisan ke khet ki lambai 20 m aur chaurai 10 m hai. Uske chaaron taraf 2 chakkar taar lagana hai - kitna taar chahiye?",
+       "a": "Perimeter 60 m; 60 x 2 = 120 m taar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Fence ke liye perimeter, fasal boane ke liye area."
+  }
+ ]
+}

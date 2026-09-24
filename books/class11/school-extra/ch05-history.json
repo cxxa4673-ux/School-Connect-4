@@ -1,0 +1,433 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 5,
+  "chapterTitle": "History (Itihaas)",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "History (Itihaas)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "History (Itihaas) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Itihaas - atit (past) ko samajhne ka vigyan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "History (Itihaas) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"history (itihaas)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "History (Itihaas) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai.",
+    "Itihaas - atit (past) ko samajhne ka vigyan.",
+    "\"history (itihaas)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Class 11 me \"Themes in World History\" - duniya ka itihaas."
+  },
+  {
+   "type": "p",
+   "text": "Praacheen sabhyataayein: Mesopotamia, Egypt, Indus, China."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Class 11 me \"Themes in World History\" - duniya ka itihaas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Class 11 me \"Themes in World History\" - duniya ka itihaas.",
+    "Praacheen sabhyataayein: Mesopotamia, Egypt, Indus, China."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Yunan aur Rome - ganatantra (republic) aur kanoon."
+  },
+  {
+   "type": "p",
+   "text": "Islam ka uday aur madhyakaal (medieval) duniya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Yunan aur Rome - ganatantra (republic) aur kanoon. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"history (itihaas)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Yunan aur Rome - ganatantra (republic) aur kanoon.",
+    "Islam ka uday aur madhyakaal (medieval) duniya.",
+    "\"history (itihaas)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Europe me punarjagaran (Renaissance) aur dharm sudhar."
+  },
+  {
+   "type": "p",
+   "text": "Audyogik kranti (industrial revolution) - mazdoor, shahar, vyapar."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me Mughal kaal aur Europe ka aana."
+  },
+  {
+   "type": "p",
+   "text": "Itihaas ke srot (sources): abhilekh, sikke, smarak, kitabein."
+  },
+  {
+   "type": "p",
+   "text": "Itihaas padhne ka tarika - tithi, srot, aur drishti (perspective)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaal",
+    "Ghatna"
+   ],
+   "rows": [
+    [
+     "Praacheen",
+     "sabhyataayein"
+    ],
+    [
+     "Madhyakaal",
+     "Islam aur Mughal"
+    ],
+    [
+     "Aadhunik",
+     "kranti aur azaadi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Itihaas ke srot kya hain?",
+    "Renaissance kya hai?",
+    "Industrial revolution ka prabhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Old place",
+   "text": "Apne kshetra ka ek purana mandir/makatab dekh kar 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "history (itihaas)"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: kaal (dates) yaad rakho aur ghatna ka kaaran-natija likho."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: history (itihaas).",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Indus sabhyata kahan?",
+       "options": [
+        "Bharat-Pakistan",
+        "Egypt",
+        "Iraq"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Renaissance ka matlab?",
+       "options": [
+        "punarjagaran",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Industrial revolution kahan se?",
+       "options": [
+        "Britain",
+        "Bharat",
+        "China"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Itihaas ke srot?",
+       "options": [
+        "abhilekh aur sikke",
+        "sirf kitaab",
+        "koi nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Mughal kaal me kaun aaya?",
+       "options": [
+        "Europe ke vyapari",
+        "koi nahi",
+        "America"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: History (Itihaas) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai\nKathan II: Itihaas - atit (past) ko samajhne ka vigyan",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Sabhyata aur sanskriti me farak.",
+       "a": "Sabhyata - vyavastha; sanskriti - reet.",
+       "marks": 2
+      },
+      {
+       "q": "Islam ka uday kab?",
+       "a": "7vi sadi me Arabia me.",
+       "marks": 2
+      },
+      {
+       "q": "Ek itihaas ka srot likho.",
+       "a": "Abhilekh, sikke, smarak.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Praacheen\" aur \"Madhyakaal\" me do farak likho.",
+       "a": "Praacheen - sabhyataayein; Madhyakaal - Islam aur Mughal",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: History (Itihaas) - Class 11 me kya padhta hai, board/exam me kaise...",
+       "a": "History (Itihaas) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Itihaas - atit (past) ko samajhne ka vigyan",
+       "a": "Itihaas - atit (past) ko samajhne ka vigyan",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Class 11 me \"Themes in World History\" - duniya ka itihaas",
+       "a": "Class 11 me \"Themes in World History\" - duniya ka itihaas",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Praacheen sabhyata ke 4 udaharan likho.",
+       "a": "Mesopotamia, Egypt, Indus, China.",
+       "marks": 5
+      },
+      {
+       "q": "Punarjagaran ka mahatva likho (5 line).",
+       "a": "Vigyan, kala, soch ki azaadi.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "History (Itihaas) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai Itihaas - atit (past) ko samajhne ka vigyan. Class 11 me \"Themes in World History\" - duniya ka itihaas",
+       "sub": [
+        {
+         "q": "Passage ke anusaar history (itihaas) ke baare me likha hai - do line me batao.",
+         "a": "History (Itihaas) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Itihaas - atit (past) ko samajhne ka vigyan",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Class 11 me \"Themes in World History\" - duniya ka itihaas",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Indus sabhyata kahan?",
+    "options": [
+     "Bharat-Pakistan",
+     "Egypt",
+     "Iraq"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Renaissance ka matlab?",
+    "options": [
+     "punarjagaran",
+     "yuddh",
+     "vyapar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Industrial revolution kahan se?",
+    "options": [
+     "Britain",
+     "Bharat",
+     "China"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Itihaas ke srot?",
+    "options": [
+     "abhilekh aur sikke",
+     "sirf kitaab",
+     "koi nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mughal kaal me kaun aaya?",
+    "options": [
+     "Europe ke vyapari",
+     "koi nahi",
+     "America"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Sabhyata aur sanskriti me farak.",
+    "a": "Sabhyata - vyavastha; sanskriti - reet."
+   },
+   {
+    "q": "Islam ka uday kab?",
+    "a": "7vi sadi me Arabia me."
+   },
+   {
+    "q": "Ek itihaas ka srot likho.",
+    "a": "Abhilekh, sikke, smarak."
+   }
+  ],
+  "long": [
+   {
+    "q": "Praacheen sabhyata ke 4 udaharan likho.",
+    "a": "Mesopotamia, Egypt, Indus, China."
+   },
+   {
+    "q": "Punarjagaran ka mahatva likho (5 line).",
+    "a": "Vigyan, kala, soch ki azaadi."
+   },
+   {
+    "q": "Audyogik kranti ke 3 natije likho.",
+    "a": "Factory, mazdoor, shaharikaran."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Apne shahar ka ek purana sthal likho - 5 line.",
+    "a": "Apne aas-paas dekh kar likho."
+   }
+  ]
+ }
+}

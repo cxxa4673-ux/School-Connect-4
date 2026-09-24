@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Cheenti (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Cheenti (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Cheenti (Kavita) - kavita | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Cheenti (ant) chhoti par mehnati."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Cheenti (Kavita) - kavita | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"cheenti\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Cheenti (Kavita) - kavita | padho, samjho aur abhyas karo.",
+    "Cheenti (ant) chhoti par mehnati.",
+    "\"cheenti\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Cheenti ka milkar kaam - ekta (unity)."
+  },
+  {
+   "type": "p",
+   "text": "Dana (grain) uthana - shram (labour) ki mahima."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "Cheenti ka milkar kaam - ekta (unity). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Cheenti ka milkar kaam - ekta (unity).",
+    "Dana (grain) uthana - shram (labour) ki mahima."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chhoti cheenti badi seekh deti hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: mehnat, ekta aur dhairya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Chhoti cheenti badi seekh deti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"ekta\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chhoti cheenti badi seekh deti hai.",
+    "Vishay: mehnat, ekta aur dhairya.",
+    "\"ekta\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Cheenti",
+     "ant"
+    ],
+    [
+     "Shram",
+     "labour"
+    ],
+    [
+     "Ekta",
+     "unity"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Cheenti kaisi hoti hai?",
+    "Cheenti se kya seekha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ant watch",
+   "text": "Cheenti ka rasta dekho aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cheenti",
+    "mehnat",
+    "ekta",
+    "dana"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Cheenti kaisi hai?",
+       "options": [
+        "mehnati",
+        "aalsi",
+        "gusse me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cheenti milkar kya karti hai?",
+       "options": [
+        "kaam",
+        "jhagda",
+        "sona"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ekta ka matlab likho.",
+       "a": "Milkarm."
+      },
+      {
+       "q": "Ek mehnati jaanvar ka naam likho.",
+       "a": "Cheenti, madhumakhi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 4 line me likho.",
+       "a": "Saar: Cheenti (ant) chhoti par mehnati. Cheenti ka milkar kaam - ekta (unity)."
+      },
+      {
+       "q": "Mehnat par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "5 minute cheenti ko dekho aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita zor se padho - lay yaad rahegi."
+  }
+ ]
+}

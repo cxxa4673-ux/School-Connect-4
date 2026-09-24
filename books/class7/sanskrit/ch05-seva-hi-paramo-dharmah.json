@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 5,
+  "chapterTitle": "Seva Hi Paramah Dharmah (Seva)",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Seva Hi Paramah Dharmah (Seva)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Seva Hi Paramah Dharmah (Seva) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Seva hi paramah dharmah\" - seva sabse bada dharm."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Seva Hi Paramah Dharmah (Seva) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"seva\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Seva Hi Paramah Dharmah (Seva) - shabd-arth, vakya aur abhyas.",
+    "\"Seva hi paramah dharmah\" - seva sabse bada dharm.",
+    "\"seva\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Doosron ki madad karna hi sachchi pooja."
+  },
+  {
+   "type": "p",
+   "text": "Seva ke prakar - rogi ki seva, vidya daan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Doosron ki madad karna hi sachchi pooja. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Doosron ki madad karna hi sachchi pooja.",
+    "Seva ke prakar - rogi ki seva, vidya daan."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shabd - seva, dharmah, paropakarah (paropkar)."
+  },
+  {
+   "type": "p",
+   "text": "Seva se mann nirmal hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Shabd - seva, dharmah, paropakarah (paropkar). - ise apne shabdon me samjhao.",
+    "\"karuna\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Shabd - seva, dharmah, paropakarah (paropkar).",
+    "\"karuna\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: seva, karuna aur dharm."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "seva",
+     "seva"
+    ],
+    [
+     "paramah",
+     "sabse bada"
+    ],
+    [
+     "dharmah",
+     "dharm"
+    ],
+    [
+     "paropakarah",
+     "paropkar"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Seva hi paramah dharmah\" ka arth?",
+    "Seva ke prakar likho?",
+    "Tum kaun si seva kar sakte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Service act",
+   "text": "Aaj ek seva karo aur Sanskrit me 2 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "seva",
+    "dharmah",
+    "karuna",
+    "paropakarah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "seva ka matlab kya hai?",
+       "options": [
+        "seva - seva",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "\"Seva hi paramah dharmah\" - seva sabse bada dharm",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Seva hi paramah dharmah\" - seva sabse bada dharm. Doosron ki madad karna hi sachchi pooja."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Seva hi paramah dharmah\" - seva sabse bada dharm. Doosron ki madad karna hi sachchi pooja."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: \"Seva hi paramah dharmah\" - seva sabse bada dharm. Doosron ki madad karna hi sachchi pooja."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Seva hi paramah dharmah\" - seva sabse bada dharm. Doosron ki madad karna hi sachchi pooja."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: subhashit yaad karo aur uska bhav likho."
+  }
+ ]
+}

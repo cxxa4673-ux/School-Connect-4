@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 15,
+  "chapterTitle": "Rani Abbakka (Unit 5)",
+  "level": "middle"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Rani Abbakka (Unit 5)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Tulu veerani jo Portuguese in ko chakkar de deti thi - Rani Abbakka!"
+  },
+  {
+   "type": "p",
+   "text": "Rani Abbakka ruled the small coastal kingdom of Ullal near Mangaluru in the 16th century."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.1",
+   "items": [
+    "Tulu veerani jo Portuguese in ko chakkar de deti thi - Rani Abbakka! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"queen\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Tulu veerani jo Portuguese in ko chakkar de deti thi - Rani Abbakka!",
+    "Rani Abbakka ruled the small coastal kingdom of Ullal near Mangaluru in the 16th century.",
+    "\"queen\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "The Portuguese traders wanted to control the spice trade and forced other rulers to pay them."
+  },
+  {
+   "type": "p",
+   "text": "Abbakka refused. She trained her soldiers, built a strong navy of small ships and used local knowledge of the sea."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.2",
+   "items": [
+    "The Portuguese traders wanted to control the spice trade and forced other rulers to pay... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "The Portuguese traders wanted to control the spice trade and forced other rulers to pay them.",
+    "She trained her soldiers, built a strong navy of small ships and used local knowledge of the sea."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "With the help of her people - fisherfolk, farmers and warriors - she fought off the Portuguese for years."
+  },
+  {
+   "type": "p",
+   "text": "She was called \"Abhaya Rani\" - the fearless queen - and became a symbol of courage in Tulu land."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 15.3",
+   "items": [
+    "With the help of her people - fisherfolk, farmers and warriors - she fought off the... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"navy\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "With the help of her people - fisherfolk, farmers and warriors - she fought off the Portuguese for years.",
+    "She was called \"Abhaya Rani\" - the fearless queen - and became a symbol of courage in Tulu land.",
+    "\"navy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Today Ullal celebrates her bravery with festivals and songs."
+  },
+  {
+   "type": "p",
+   "text": "Her story shows that courage needs cleverness and the support of ordinary people."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rani Abbakka ne kis kshetra me raaj kiya?",
+    "Unhone Portuguese ko kyun mana kiya?",
+    "Unki sena me kaun-kaun the?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Local hero",
+   "text": "Apne ilaake ke kisi veer/veerani ke baare me 5 line likho - unhone kya kiya, humein kya seekh milti hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "queen",
+    "coast",
+    "navy",
+    "courage"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rani Abbakka ruled Ullal near ___",
+       "options": [
+        "Mangaluru",
+        "Chennai",
+        "Kolkata"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "She was called ___ Rani.",
+       "options": [
+        "Abhaya",
+        "Mahan",
+        "Vijay"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "She built a strong ___ of small ships.",
+       "options": [
+        "navy",
+        "bridge",
+        "temple"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why did Abbakka fight the Portuguese?",
+       "a": "They wanted to control the spice trade and force rulers to obey."
+      },
+      {
+       "q": "Who helped her?",
+       "a": "Fisherfolk, farmers and warriors of her land."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 5 lines on why Rani Abbakka is remembered even today.",
+       "a": "Apne shabdon me likho: Rani Abbakka ruled the small coastal kingdom of Ullal near Mangaluru in the 16th century. The Portuguese traders wanted to control the spice trade and forced other rulers to pay them."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sahi baat ke liye ladna - sach ki jeet hoti hai."
+  }
+ ]
+}

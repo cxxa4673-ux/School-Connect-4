@@ -1,0 +1,433 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 5,
+  "chapterTitle": "History (Itihaas)",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "History (Itihaas)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "History (Itihaas) - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "p",
+   "text": "Themes in Indian History - Bharat ke itihaas ke 3 hisse."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "History (Itihaas) - Class 12 board pattern: shabd, udaharan aur exam tip. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"history (itihaas)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "History (Itihaas) - Class 12 board pattern: shabd, udaharan aur exam tip.",
+    "Themes in Indian History - Bharat ke itihaas ke 3 hisse.",
+    "\"history (itihaas)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Harappan sabhyata - nagar, vyapar, likhawat aur sanrakshan."
+  },
+  {
+   "type": "p",
+   "text": "Mauryan aur Gupta kaal - shasan, kanoon aur sanskriti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Harappan sabhyata - nagar, vyapar, likhawat aur sanrakshan. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Harappan sabhyata - nagar, vyapar, likhawat aur sanrakshan.",
+    "Mauryan aur Gupta kaal - shasan, kanoon aur sanskriti."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mughal darbar - Akbar ki niti, sansthayein aur kala."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me upniveshvad (colonialism) aur Company ka raaj."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Mughal darbar - Akbar ki niti, sansthayein aur kala. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"history (itihaas)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mughal darbar - Akbar ki niti, sansthayein aur kala.",
+    "Bharat me upniveshvad (colonialism) aur Company ka raaj.",
+    "\"history (itihaas)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1857 ka vidroh aur uske parinaam."
+  },
+  {
+   "type": "p",
+   "text": "Rashtriya aandolan (national movement) - Gandhi, Nehru, Subhash."
+  },
+  {
+   "type": "p",
+   "text": "Vibhajan (Partition) aur uski smritiyan."
+  },
+  {
+   "type": "p",
+   "text": "Samvidhan (Constitution) ka nirmaan - mool bhav aur tayaari."
+  },
+  {
+   "type": "p",
+   "text": "Itihaas ke srot (sources): abhilekh, vidhi-patrak, smritiyan aur mahaabhaarat."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaal",
+    "Vishay"
+   ],
+   "rows": [
+    [
+     "Harappan",
+     "nagar sabhyata"
+    ],
+    [
+     "Maurya",
+     "pehla samrajya"
+    ],
+    [
+     "Aadhunik",
+     "aandolan aur samvidhan"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Harappan sabhyata ki 2 visheshata?",
+    "1857 vidroh ke kaaran?",
+    "Samvidhan ne kya badla?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Local history",
+   "text": "Apne kshetra ki 2 purani cheezein likho jo itihaas batati hain."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "history (itihaas)"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: ghatna ke saath saal (date) likho - itihaas me dates ke marks hote hain."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: history (itihaas).",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Harappan sabhyata ki visheshata?",
+       "options": [
+        "nagar aur likhawat",
+        "yuddh",
+        "kheti nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "1857 vidroh?",
+       "options": [
+        "sipahi vidroh",
+        "andolan",
+        "yuddh"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Gandhi ka pehla andolan?",
+       "options": [
+        "Champaran",
+        "Dandi",
+        "Quit India"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Vibhajan kab?",
+       "options": [
+        "1947",
+        "1857",
+        "1919"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Samvidhan kab lagu?",
+       "options": [
+        "1950",
+        "1947",
+        "1942"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: History (Itihaas) - Class 12 board pattern: shabd, udaharan aur exam tip\nKathan II: Themes in Indian History - Bharat ke itihaas ke 3 hisse",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Srot kya hain?",
+       "a": "Abhilekh, sikke, smritiyan.",
+       "marks": 2
+      },
+      {
+       "q": "Akbar ki niti ka ek udaharan.",
+       "a": "Sulah-kul aur mansabdari.",
+       "marks": 2
+      },
+      {
+       "q": "Mauryan raajya ki 2 visheshata.",
+       "a": "Kendra-shashan, adhyaksh praja ki suraksha.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Harappan\" aur \"Maurya\" me do farak likho.",
+       "a": "Harappan - nagar sabhyata; Maurya - pehla samrajya",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: History (Itihaas) - Class 12 board pattern: shabd, udaharan aur exam...",
+       "a": "History (Itihaas) - Class 12 board pattern: shabd, udaharan aur exam tip",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Themes in Indian History - Bharat ke itihaas ke 3 hisse",
+       "a": "Themes in Indian History - Bharat ke itihaas ke 3 hisse",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Harappan sabhyata - nagar, vyapar, likhawat aur sanrakshan",
+       "a": "Harappan sabhyata - nagar, vyapar, likhawat aur sanrakshan",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Harappan sabhyata ke 4 pramaan likho.",
+       "a": "Seal, likhawat, ghar, vyapar.",
+       "marks": 5
+      },
+      {
+       "q": "Rashtriya aandolan ke 3 charan likho.",
+       "a": "1919-34, 1935-42, 1942-47.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "History (Itihaas) - Class 12 board pattern: shabd, udaharan aur exam tip Themes in Indian History - Bharat ke itihaas ke 3 hisse. Harappan sabhyata - nagar, vyapar, likhawat aur sanrakshan",
+       "sub": [
+        {
+         "q": "Passage ke anusaar history (itihaas) ke baare me likha hai - do line me batao.",
+         "a": "History (Itihaas) - Class 12 board pattern: shabd, udaharan aur exam tip",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Themes in Indian History - Bharat ke itihaas ke 3 hisse",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Harappan sabhyata - nagar, vyapar, likhawat aur sanrakshan",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Harappan sabhyata ki visheshata?",
+    "options": [
+     "nagar aur likhawat",
+     "yuddh",
+     "kheti nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1857 vidroh?",
+    "options": [
+     "sipahi vidroh",
+     "andolan",
+     "yuddh"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Gandhi ka pehla andolan?",
+    "options": [
+     "Champaran",
+     "Dandi",
+     "Quit India"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vibhajan kab?",
+    "options": [
+     "1947",
+     "1857",
+     "1919"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Samvidhan kab lagu?",
+    "options": [
+     "1950",
+     "1947",
+     "1942"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Srot kya hain?",
+    "a": "Abhilekh, sikke, smritiyan."
+   },
+   {
+    "q": "Akbar ki niti ka ek udaharan.",
+    "a": "Sulah-kul aur mansabdari."
+   },
+   {
+    "q": "Mauryan raajya ki 2 visheshata.",
+    "a": "Kendra-shashan, adhyaksh praja ki suraksha."
+   }
+  ],
+  "long": [
+   {
+    "q": "Harappan sabhyata ke 4 pramaan likho.",
+    "a": "Seal, likhawat, ghar, vyapar."
+   },
+   {
+    "q": "Rashtriya aandolan ke 3 charan likho.",
+    "a": "1919-34, 1935-42, 1942-47."
+   },
+   {
+    "q": "Samvidhan ke nirmaan me Ambedkar ka yogdan likho.",
+    "a": "Draft committee ke adhyaksh."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Apne kshetra ka ek itihaas srot (purani cheez) likho (5 line).",
+    "a": "Apne aas-paas dekh kar likho."
+   }
+  ]
+ }
+}

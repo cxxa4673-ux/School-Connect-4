@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 9,
+  "chapterTitle": "Ek Maa ki Bebasi (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Ek Maa ki Bebasi (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek Maa ki Bebasi (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me ek maa ki majboori (helplessness) ka chitr."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Ek Maa ki Bebasi (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"maa\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek Maa ki Bebasi (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Kavita me ek maa ki majboori (helplessness) ka chitr.",
+    "\"maa\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Maa ki mamta (affection) aur uski chinta."
+  },
+  {
+   "type": "p",
+   "text": "Bebasi ka matlab - kuch kar na paana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Maa ki mamta (affection) aur uski chinta. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Maa ki mamta (affection) aur uski chinta.",
+    "Bebasi ka matlab - kuch kar na paana."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samaj ko maa ki madad karni chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Bachche ka bhavishya (future) - maa ki chintaa."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Samaj ko maa ki madad karni chahiye. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"mamta\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Samaj ko maa ki madad karni chahiye.",
+    "Bachche ka bhavishya (future) - maa ki chintaa.",
+    "\"mamta\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kavita me karuna ras (compassion)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: maa ka pyaar aur samajik zimmedari."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bebasi",
+     "majboori"
+    ],
+    [
+     "Mamta",
+     "maa ka pyaar"
+    ],
+    [
+     "Chintaa",
+     "fikr"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Maa kaisi sthiti me thi?",
+    "Mamta kaise dikhti hai?",
+    "Samaj kya kar sakta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Help mom",
+   "text": "Ghar ke 3 kaam khud karo aaj aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "maa",
+    "bebasi",
+    "mamta",
+    "karuna",
+    "bhavishya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"Bebasi\" ka matlab?",
+       "options": [
+        "majboori",
+        "khushi",
+        "gussa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Maa ka pyaar kaisa?",
+       "options": [
+        "mamta bhara",
+        "kam",
+        "thanda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ka ras?",
+       "options": [
+        "karuna",
+        "hasya",
+        "veerta"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Mamta ka matlab likho.",
+       "a": "Maa ka sneha."
+      },
+      {
+       "q": "Bachche ke liye maa kya chahti hai?",
+       "a": "Achha bhavishya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 5 line me likho.",
+       "a": "Saar: Kavita me ek maa ki majboori (helplessness) ka chitr. Maa ki mamta (affection) aur uski chinta."
+      },
+      {
+       "q": "Apni maa ki madad ke 5 kaam likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Aaj maa ki ek madad karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: bhaav (ras) ka naam likhna na bhoolo."
+  }
+ ]
+}

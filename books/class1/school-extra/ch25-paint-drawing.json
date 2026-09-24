@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 25,
+  "chapterTitle": "Paint - Drawing on Computer",
+  "level": "primary"
+ },
+ "chapterNo": 25,
+ "chapterTitle": "Paint - Drawing on Computer",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paint - Drawing on Computer (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Paint me mouse se chitr bana sakte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 25.1",
+   "items": [
+    "Paint - Drawing on Computer (Computer) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"paint\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Paint - Drawing on Computer (Computer) - padho, samjho, karo.",
+    "Paint me mouse se chitr bana sakte hain.",
+    "\"paint\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Brush (brush) se moti-teli rekha."
+  },
+  {
+   "type": "p",
+   "text": "Colour box se rang chuno."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 25.2",
+   "items": [
+    "Brush (brush) se moti-teli rekha. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Brush (brush) se moti-teli rekha."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Eraser se galti mitao."
+  },
+  {
+   "type": "p",
+   "text": "Save karke apna chitr rakho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 25.3",
+   "items": [
+    "\"colour\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "\"colour\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tool",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Brush",
+     "rekha"
+    ],
+    [
+     "Eraser",
+     "mitana"
+    ],
+    [
+     "Fill",
+     "rang bharna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paint me kya-kya hai?",
+    "Chitr kaise save karoge?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Paint art",
+   "text": "Paint me apna naam likho aur rang bharo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paint",
+    "brush",
+    "colour",
+    "save"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paint - Drawing on Computer ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Paint me mouse se chitr bana sakte hain",
+        "Ye baat paath me nahi aati",
+        "Iska Paint - Drawing on Computer se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paint - Drawing on Computer ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Brush (brush) se moti-teli rekha",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Paint - Drawing on Computer ke bare me ek line likho.",
+       "a": "Paint me mouse se chitr bana sakte hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: paint"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paint - Drawing on Computer par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

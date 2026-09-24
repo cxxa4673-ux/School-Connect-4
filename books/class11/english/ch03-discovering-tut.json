@@ -1,0 +1,415 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Discovering Tut: The Saga Continues",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Discovering Tut: The Saga Continues",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 3"
+  },
+  {
+   "type": "p",
+   "text": "Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja bana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Hornbill - Prose 3 Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Hornbill - Prose 3 Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja bana."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Uska mazaar (tomb) 1922 me Howard Carter ne khoja - duniya bhar me charcha."
+  },
+  {
+   "type": "p",
+   "text": "Mummy ki jaanch se pata chala - raja ki mrityu kam umar me hui."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Uska mazaar (tomb) 1922 me Howard Carter ne khoja - duniya bhar me charcha. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Uska mazaar (tomb) 1922 me Howard Carter ne khoja - duniya bhar me charcha.",
+    "Mummy ki jaanch se pata chala - raja ki mrityu kam umar me hui."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "CT scan se pata chala - pichhli haddi (leg) tooti thi, infection ho gaya."
+  },
+  {
+   "type": "p",
+   "text": "Tut ke samay me kya hua - uske pita ne Akhenaten ki soch badli."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "CT scan se pata chala - pichhli haddi (leg) tooti thi, infection ho gaya. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "CT scan se pata chala - pichhli haddi (leg) tooti thi, infection ho gaya.",
+    "Tut ke samay me kya hua - uske pita ne Akhenaten ki soch badli."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mummy ko nikalne se pehle kai vidhi (rituals) aur vivaad hue."
+  },
+  {
+   "type": "p",
+   "text": "Khoj (archaeology) ke aadhar par itihaas samajhne ki koshish - aur bhi anjaan baatein."
+  },
+  {
+   "type": "p",
+   "text": "Chapter batata hai - vigyan (science) aur itihaas milkar satya dhoondte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tathya",
+    "Vivaran"
+   ],
+   "rows": [
+    [
+     "Mazaar",
+     "1922 me mila"
+    ],
+    [
+     "Khoj",
+     "Howard Carter"
+    ],
+    [
+     "Maut",
+     "kam umar, infection"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tut kaun tha?",
+    "Mazaar kaun ne khoja?",
+    "CT scan se kya pata chala?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "History hunt",
+   "text": "Insaani itihaas ki 3 badi khojein likho aur unka mahatva batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "discovering tut: the saga continues"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Tut ki maut ke kaaran aur khoj ke tathya - yaad rakho."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: discovering tut: the saga continues.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Tut kahan ka raja?",
+       "options": [
+        "Egypt",
+        "Greece",
+        "Iraq"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Mazaar kab mila?",
+       "options": [
+        "1922",
+        "1902",
+        "1952"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Khoj kaun ne ki?",
+       "options": [
+        "Howard Carter",
+        "Louis",
+        "Nelson"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Maut ka kaaran?",
+       "options": [
+        "infection/haddi",
+        "yuddh",
+        "bemari"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Chapter ka vishay?",
+       "options": [
+        "vigyan aur itihaas",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja bana\nKathan II: Uska mazaar (tomb) 1922 me Howard Carter ne khoja - duniya bhar me charcha",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Mummy kya hoti hai?",
+       "a": "Mare hue raja ka surakshit shareer.",
+       "marks": 2
+      },
+      {
+       "q": "CT scan se kya fayda?",
+       "a": "Shareerandhar (internal) bina khole dekhna.",
+       "marks": 2
+      },
+      {
+       "q": "Pharaoh ka matlab?",
+       "a": "Misr ka raja.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Mazaar\" aur \"Khoj\" me do farak likho.",
+       "a": "Mazaar - 1922 me mila; Khoj - Howard Carter",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja...",
+       "a": "Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja bana",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Uska mazaar (tomb) 1922 me Howard Carter ne khoja - duniya bhar me...",
+       "a": "Uska mazaar (tomb) 1922 me Howard Carter ne khoja - duniya bhar me charcha",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Mummy ki jaanch se pata chala - raja ki mrityu kam umar me hui",
+       "a": "Mummy ki jaanch se pata chala - raja ki mrityu kam umar me hui",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Tut ki khoj ne itihaas me kya joda - 100 shabdon me likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 5
+      },
+      {
+       "q": "Vigyan aur puratatv (archaeology) ka saath samjhao.",
+       "a": "CT, DNA aur dating techniques.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Hornbill - Prose 3 Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja bana. Uska mazaar (tomb) 1922 me Howard Carter ne khoja - duniya bhar me charcha. Mummy ki jaanch se pata chala - raja ki mrityu kam umar me hui",
+       "sub": [
+        {
+         "q": "Passage ke anusaar discovering tut: the saga continues ke baare me likha hai - do line me batao.",
+         "a": "Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja bana",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Uska mazaar (tomb) 1922 me Howard Carter ne khoja - duniya bhar me charcha",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Mummy ki jaanch se pata chala - raja ki mrityu kam umar me hui",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Tut kahan ka raja?",
+    "options": [
+     "Egypt",
+     "Greece",
+     "Iraq"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mazaar kab mila?",
+    "options": [
+     "1922",
+     "1902",
+     "1952"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Khoj kaun ne ki?",
+    "options": [
+     "Howard Carter",
+     "Louis",
+     "Nelson"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Maut ka kaaran?",
+    "options": [
+     "infection/haddi",
+     "yuddh",
+     "bemari"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Chapter ka vishay?",
+    "options": [
+     "vigyan aur itihaas",
+     "khel",
+     "vyapar"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Mummy kya hoti hai?",
+    "a": "Mare hue raja ka surakshit shareer."
+   },
+   {
+    "q": "CT scan se kya fayda?",
+    "a": "Shareerandhar (internal) bina khole dekhna."
+   },
+   {
+    "q": "Pharaoh ka matlab?",
+    "a": "Misr ka raja."
+   }
+  ],
+  "long": [
+   {
+    "q": "Tut ki khoj ne itihaas me kya joda - 100 shabdon me likho.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   },
+   {
+    "q": "Vigyan aur puratatv (archaeology) ka saath samjhao.",
+    "a": "CT, DNA aur dating techniques."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Apne kshetra ke kisi purane smarak ke baare me 5 line likho.",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

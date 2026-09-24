@@ -1,0 +1,192 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "On My Blackboard I Can Draw",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "On My Blackboard I Can Draw",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kaali patti par rang birangi duniya bana sakte hain - chalo banao!"
+  },
+  {
+   "type": "p",
+   "text": "On my blackboard I can draw"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.1",
+   "items": [
+    "Kaali patti par rang birangi duniya bana sakte hain - chalo banao! - ise apne shabdon me samjhao.",
+    "\"blackboard\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kaali patti par rang birangi duniya bana sakte hain - chalo banao!",
+    "\"blackboard\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "a house, a tree, a big cat’s paw."
+  },
+  {
+   "type": "p",
+   "text": "A river, a boat, a bright red kite,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.2",
+   "items": [
+    "a house, a tree, a big cat’s paw. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "a house, a tree, a big cat’s paw.",
+    "A river, a boat, a bright red kite,"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "a moon, a star so shiny and white."
+  },
+  {
+   "type": "p",
+   "text": "A boy, a girl, a bird in the sky,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 13.3",
+   "items": [
+    "a moon, a star so shiny and white. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"line\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "a moon, a star so shiny and white.",
+    "A boy, a girl, a bird in the sky,",
+    "\"line\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "a busy bee that buzzes by."
+  },
+  {
+   "type": "p",
+   "text": "Look at my board, look at my art -"
+  },
+  {
+   "type": "p",
+   "text": "every line comes straight from my heart!"
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Blackboard par kya-kya bana sakte hain?",
+    "Tum kya banaana pasand karoge?",
+    "Drawing banane me kaun se rang use karoge?"
+   ]
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Patti par shapes se drawing banao - pehle shape, phir detail, phir rang."
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Board artist",
+   "text": "Class ke blackboard par ek chhota chitra banao - ghar, ped aur sooraj. Sab dost milkar ek bade chitra wali duniya banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "blackboard",
+    "draw",
+    "line",
+    "art",
+    "straight"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The child draws a ___ kite.",
+       "options": [
+        "red",
+        "blue",
+        "green"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The bee ___ by.",
+       "options": [
+        "buzzes",
+        "sings",
+        "barks"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Every line comes from the child’s ___",
+       "options": [
+        "heart",
+        "book",
+        "shoe"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What two things in the sky does the child draw?",
+       "a": "The moon and a star."
+      },
+      {
+       "q": "Write two things you can draw easily.",
+       "a": "House and tree (accept any two)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Describe your favourite drawing in three lines.",
+       "a": "Apne shabdon me likho: On my blackboard I can draw a house, a tree, a big cat’s paw."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Drawing se haath saaf aur dimaag tez hota hai - roz thoda chitra banao."
+  }
+ ]
+}

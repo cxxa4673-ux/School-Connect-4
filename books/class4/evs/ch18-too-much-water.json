@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 18,
+  "chapterTitle": "Too Much Water, Too Little Water",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Too Much Water, Too Little Water",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kahin zyada paani, kahin kam - paani ka sahi hisaab zaroori hai!"
+  },
+  {
+   "type": "p",
+   "text": "Kuch jagah saal bhar paani nahi milta, kuch jagah baarish se sab doob jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.1",
+   "items": [
+    "Kahin zyada paani, kahin kam - paani ka sahi hisaab zaroori hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"paani (water)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kahin zyada paani, kahin kam - paani ka sahi hisaab zaroori hai!",
+    "Kuch jagah saal bhar paani nahi milta, kuch jagah baarish se sab doob jaata hai.",
+    "\"paani (water)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kuch ghar me nal se paani aata hai, kuch jagah log hand pump ya talaab se lete hain."
+  },
+  {
+   "type": "p",
+   "text": "Ganda paani peene se log beemaar ho jaate hain. Isliye paani ubaal kar ya filter kar ke peena chahiye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.2",
+   "items": [
+    "Kuch ghar me nal se paani aata hai, kuch jagah log hand pump ya talaab se lete hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Kuch ghar me nal se paani aata hai, kuch jagah log hand pump ya talaab se lete hain.",
+    "Isliye paani ubaal kar ya filter kar ke peena chahiye."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Kya karein"
+   ],
+   "rows": [
+    [
+     "Paani kam",
+     "paani bachao, barsaat ka jama karo"
+    ],
+    [
+     "Baadh",
+     "safai, ubla paani, aavashyakta me bahar"
+    ],
+    [
+     "Paani ganda",
+     "koop/nal saaf karo, ubaal kar peeyo"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare ilaake me paani kahan se aata hai?",
+    "Paani kam ho to kya karna chahiye?",
+    "Ganda paani peene se kya hota hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.3",
+   "items": [
+    "\"Paani ganda\" kya hota hai?",
+    "\"baadh (flood)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "koop/nal saaf karo, ubaal kar peeyo",
+    "\"baadh (flood)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Paani bachao plan",
+   "text": "Ghar me paani bachane ke 5 tarike likho aur ek hafta follow karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paani (water)",
+    "safai (hygiene)",
+    "baadh (flood)",
+    "sukha (drought)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ganda paani peene se kya hota hai?",
+       "options": [
+        "bimari",
+        "kuch nahi",
+        "taakat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paani peene se pehle kya karna chahiye?",
+       "options": [
+        "ubaalna/filter",
+        "cool karna",
+        "rang daalna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paani kam hone par kya karein?",
+       "options": [
+        "bachayein",
+        "zyada use karein",
+        "fenkein"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Paani bachane ke do tarike likho.",
+       "a": "Tap band rakhna; baalti me nahana."
+      },
+      {
+       "q": "Baadh me kya dhyaan rakhna chahiye?",
+       "a": "Saaf paani peena, safai rakhna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne school me paani bachane ka plan 3 line me likho.",
+       "a": "Apne shabdon me likho: Kuch jagah saal bhar paani nahi milta, kuch jagah baarish se sab doob jaata hai. Kuch ghar me nal se paani aata hai, kuch jagah log hand pump ya talaab se lete hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Paani bachao aur saaf rakho - dono zaroori hain."
+  }
+ ]
+}

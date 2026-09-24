@@ -1,0 +1,196 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Long and Short",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Long and Short",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Metre, centimetre aur kilometre - lambai naapne ke teen dost!"
+  },
+  {
+   "type": "p",
+   "text": "Chhoti cheezein cm me, kamre aur rasti metre me, door ke sheher kilometre me naapte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Metre, centimetre aur kilometre - lambai naapne ke teen dost! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"lambai (length)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Metre, centimetre aur kilometre - lambai naapne ke teen dost!",
+    "Chhoti cheezein cm me, kamre aur rasti metre me, door ke sheher kilometre me naapte hain.",
+    "\"lambai (length)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1 metre = 100 cm. 1 kilometre = 1000 metre."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Naap"
+   ],
+   "rows": [
+    [
+     "Pencil",
+     "15 cm"
+    ],
+    [
+     "Kamre ki lambai",
+     "4 m"
+    ],
+    [
+     "Dilli se Jaipur",
+     "280 km"
+    ],
+    [
+     "Chhoti chingari (ant)",
+     "3 mm"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "\"Kamre ki lambai\" kya hota hai?"
+   ],
+   "answers": [
+    "4 m"
+   ]
+  },
+  {
+   "type": "numberline",
+   "from": 0,
+   "to": 100,
+   "step": 10,
+   "caption": "0 se 100 cm - har chhota hissa 10 cm ka hai."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare kamre ki lambai kitni hai?",
+    "1 m me kitne cm hote hain?",
+    "School se ghar kitna door hai - kaise naapoge?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Body ruler",
+   "text": "Apni hatheli, baithe, aur kadam ki lambai naapo (cm me). Inse table ki lambai naapo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "Apni hatheli, baithe, aur kadam ki lambai naapo (cm me). - ise apne shabdon me samjhao.",
+    "\"centimetre\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Apni hatheli, baithe, aur kadam ki lambai naapo (cm me).",
+    "\"centimetre\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lambai (length)",
+    "metre",
+    "centimetre",
+    "kilometre"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 m = kitne cm?",
+       "options": [
+        "100",
+        "10",
+        "1000"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 km = kitne m?",
+       "options": [
+        "1000",
+        "100",
+        "10"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pencil ki lambai kis me naapenge?",
+       "options": [
+        "cm",
+        "km",
+        "m"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "250 cm ko metre me likho.",
+       "a": "2.5 m (2 m 50 cm)."
+      },
+      {
+       "q": "Dilli se Jaipur 280 km hai. Ye kitne metre hoga?",
+       "a": "2,80,000 m."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ghar se school tak ka rasta 3 km hai. Tum ek din me kitne metre chalte ho (aana-jaana)?",
+       "a": "3 x 2 = 6 km = 6000 m."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Naapne se pehle socho - chhoti cheez cm me, lambi m/km me."
+  }
+ ]
+}

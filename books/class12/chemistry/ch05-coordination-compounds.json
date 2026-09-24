@@ -1,0 +1,438 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 5,
+  "chapterTitle": "Coordination Compounds",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Coordination Compounds",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Coordination Compounds - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Coordination Compounds - board pattern: concept + equation + numerical. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"coordination compounds\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Coordination Compounds - board pattern: concept + equation + numerical.",
+    "Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas.",
+    "\"coordination compounds\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ligand aur unke prakar: unidentate, bidentate, polydentate (EDTA)."
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan sankhya (coordination number) - kendra ke aas-paas ligand ki sankhya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Ligand aur unke prakar: unidentate, bidentate, polydentate (EDTA). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ligand aur unke prakar: unidentate, bidentate, polydentate (EDTA).",
+    "Sanyojan sankhya (coordination number) - kendra ke aas-paas ligand ki sankhya."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Werner ka siddhant - prathmik aur dvitiyak sanujji."
+  },
+  {
+   "type": "p",
+   "text": "Nomenclature (naamkaran) ke niyam - ligand pehle, phir metal, oxidation Roman me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Werner ka siddhant - prathmik aur dvitiyak sanujji. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"coordination compounds\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Werner ka siddhant - prathmik aur dvitiyak sanujji.",
+    "Nomenclature (naamkaran) ke niyam - ligand pehle, phir metal, oxidation Roman me.",
+    "\"coordination compounds\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "IUPAC naam: [Cu(NH3)4]SO4 = tetraamminecopper(II) sulphate."
+  },
+  {
+   "type": "p",
+   "text": "Rang aur chumbakatva - crystal field theory (CFT) aur spectrochemical shreni."
+  },
+  {
+   "type": "p",
+   "text": "Isomerism: cis-trans, ionisation, ligand, coordination."
+  },
+  {
+   "type": "p",
+   "text": "Chelate (chelate) aur unka upyog: chlorophyll, haemoglobin, vitamin B12."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: dawa (cis-platin), photography, metal extraction aur hard water test."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ligand",
+    "Danta (teeth)"
+   ],
+   "rows": [
+    [
+     "NH3",
+     "1"
+    ],
+    [
+     "en",
+     "2"
+    ],
+    [
+     "EDTA",
+     "6"
+    ],
+    [
+     "Cl-",
+     "1"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ligand kya hai?",
+    "CFT kya samjhata hai?",
+    "Chelate ka udaharan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Complex hunt",
+   "text": "Ghar/khana me 3 dhatu dhoondho - kaunse complex banate hain? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "coordination compounds"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: IUPAC naamkaran aur CFT - dono board me mahatvapurn hain."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: coordination compounds.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "EDTA kitne dentate?",
+       "options": [
+        "6",
+        "2",
+        "4"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "[Cu(NH3)4]SO4 ka naam?",
+       "options": [
+        "tetraamminecopper(II) sulphate",
+        "copper ammine",
+        "ammine sulphate"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Cis-platin ka upyog?",
+       "options": [
+        "cancer dawa",
+        "khaad",
+        "rang"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Haemoglobin me kaun sa metal?",
+       "options": [
+        "Fe",
+        "Cu",
+        "Mg"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Bidentate ligand ka udaharan?",
+       "options": [
+        "en",
+        "NH3",
+        "Cl"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Coordination Compounds - board pattern: concept + equation + numerical\nKathan II: Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Sanyojan sankhya kya hai?",
+       "a": "Kendra ke aas ligand ki sankhya.",
+       "marks": 2
+      },
+      {
+       "q": "Chlorophyll me kaun sa metal?",
+       "a": "Magnesium (Mg).",
+       "marks": 2
+      },
+      {
+       "q": "CFT ka matlab likho.",
+       "a": "Crystal field theory - d-orbital ka vibhajan.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"NH3\" aur \"en\" me do farak likho.",
+       "a": "NH3 - 1; en - 2",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Nomenclature (naamkaran) ke niyam - ligand pehle, phir metal,...",
+       "a": "Nomenclature (naamkaran) ke niyam - ligand pehle, phir metal, oxidation Roman me",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Board tip: IUPAC naamkaran aur CFT - dono board me mahatvapurn hain",
+       "a": "Board tip: IUPAC naamkaran aur CFT - dono board me mahatvapurn hain",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Coordination Compounds - board pattern: concept + equation + numerical",
+       "a": "Coordination Compounds - board pattern: concept + equation + numerical",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Coordination Compounds - board pattern: concept + equation + numerical Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas. Ligand aur unke prakar: unidentate, bidentate, polydentate (EDTA)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar coordination compounds ke baare me likha hai - do line me batao.",
+         "a": "Coordination Compounds - board pattern: concept + equation + numerical",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Ligand aur unke prakar: unidentate, bidentate, polydentate (EDTA)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "[Fe(CN)6]^4- ka IUPAC naam likho.",
+       "a": "Hexacyanoferrate(II).",
+       "marks": 5
+      },
+      {
+       "q": "Cis-trans isomerism ka udaharan do.",
+       "a": "[Pt(NH3)2Cl2] cis aur trans.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "EDTA kitne dentate?",
+    "options": [
+     "6",
+     "2",
+     "4"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "[Cu(NH3)4]SO4 ka naam?",
+    "options": [
+     "tetraamminecopper(II) sulphate",
+     "copper ammine",
+     "ammine sulphate"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Cis-platin ka upyog?",
+    "options": [
+     "cancer dawa",
+     "khaad",
+     "rang"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Haemoglobin me kaun sa metal?",
+    "options": [
+     "Fe",
+     "Cu",
+     "Mg"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bidentate ligand ka udaharan?",
+    "options": [
+     "en",
+     "NH3",
+     "Cl"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Sanyojan sankhya kya hai?",
+    "a": "Kendra ke aas ligand ki sankhya."
+   },
+   {
+    "q": "Chlorophyll me kaun sa metal?",
+    "a": "Magnesium (Mg)."
+   },
+   {
+    "q": "CFT ka matlab likho.",
+    "a": "Crystal field theory - d-orbital ka vibhajan."
+   }
+  ],
+  "long": [
+   {
+    "q": "[Fe(CN)6]^4- ka IUPAC naam likho.",
+    "a": "Hexacyanoferrate(II)."
+   },
+   {
+    "q": "Cis-trans isomerism ka udaharan do.",
+    "a": "[Pt(NH3)2Cl2] cis aur trans."
+   },
+   {
+    "q": "Coordination compound ke 3 upyog likho.",
+    "a": "Dawa, hard water test, metal extraction."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Vitamin B12 me kaun sa metal - dhoondho aur likho (3 line).",
+    "a": "Cobalt (Co)."
+   }
+  ]
+ }
+}

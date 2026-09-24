@@ -1,0 +1,398 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "How I Taught My Grandmother to Read | Bharat Our Land",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "How I Taught My Grandmother to Read | Bharat Our Land",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 1"
+  },
+  {
+   "type": "p",
+   "text": "Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Unit 1 Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"literacy\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Unit 1 Kaveri gaon ki ek ladki apni dadi ke saath rehti thi.",
+    "Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha.",
+    "\"literacy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
+  },
+  {
+   "type": "p",
+   "text": "Ek din patrika band ho gayi. Dadi udaas ho gayi - \"Main kabhi padhna nahi seekh paayi.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti.",
+    "Dadi udaas ho gayi - \"Main kabhi padhna nahi seekh paayi.\""
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaveri ne kaha - \"Dadi, main aapko padhna sikhaungi.\" Roz raat dono baithte - akshar se shabd, shabd se vaakya."
+  },
+  {
+   "type": "p",
+   "text": "Kuch mahine me Dadi apni patrika khud padhne lagi. Uski aankhon me aansu the."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "Kaveri ne kaha - \"Dadi, main aapko padhna sikhaungi.\" Roz raat dono baithte - akshar se... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"legacy\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kaveri ne kaha - \"Dadi, main aapko padhna sikhaungi.\" Roz raat dono baithte - akshar se shabd, shabd se vaakya.",
+    "Kuch mahine me Dadi apni patrika khud padhne lagi.",
+    "\"legacy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaveri ne seekha - padhna sirf kitaab nahi, azaadi hai."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Bharat Our Land\": Hamara desh pahad, nadiyaan, khet aur samundar ka desh hai; yahan ki mitti me hi hamara mann basta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "weekly",
+     "saptahik"
+    ],
+    [
+     "determination",
+     "sankalp"
+    ],
+    [
+     "literacy",
+     "sakshar hona"
+    ],
+    [
+     "legacy",
+     "virasat"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dadi ko kya mushkil thi?",
+    "Kaveri ne kya kiya?",
+    "Aapka koi padhne me madad karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Teach someone",
+   "text": "Kisi badon ya chhote ko ek naya shabd ya ginti sikhao. Unka reaction 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "literacy",
+    "determination",
+    "legacy",
+    "poem"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Padhna sikhaana - sabse bada tohfa."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: literacy, determination, legacy, poem.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Dadi kis cheez ko padhna chahti thi?",
+       "options": [
+        "weekly patrika",
+        "kitaab",
+        "akhbaar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kaveri ne kya kiya?",
+       "options": [
+        "padhna sikhaya",
+        "patrika band ki",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kaveri ne kya seekha?",
+       "options": [
+        "padhna azaadi hai",
+        "paisa",
+        "kaam"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi\nKathan II: Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi...\nKathan II: determination - sakshar hona",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (determination sankalp hai)",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Dadi udaas ho gayi - \"Main kabhi padhna nahi seekh paayi.\"\nKathan II: Kaveri ne kaha - \"Dadi, main aapko padhna sikhaungi.\" Roz raat dono baithte - akshar se...",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "\"Determination\" ka matlab likho.",
+       "a": "Sankalp, thaan lena.",
+       "marks": 2
+      },
+      {
+       "q": "Poem \"Bharat Our Land\" ka vishay kya hai?",
+       "a": "Bharat ki prakriti aur mitti ka prem.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"weekly\" aur \"determination\" me do farak likho.",
+       "a": "weekly - saptahik; determination - sankalp",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi",
+       "a": "Kaveri gaon ki ek ladki apni dadi ke saath rehti thi",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha",
+       "a": "Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya...",
+       "a": "Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Dadi aur Kaveri ke rishte ka varnan 6 line me likho.",
+       "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti.",
+       "marks": 5
+      },
+      {
+       "q": "Apni 8 line ki \"Mera Bharat\" kavita likho.",
+       "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Unit 1 Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti",
+       "sub": [
+        {
+         "q": "Passage ke anusaar literacy ke baare me likha hai - do line me batao.",
+         "a": "Kaveri gaon ki ek ladki apni dadi ke saath rehti thi",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Dadi kis cheez ko padhna chahti thi?",
+    "options": [
+     "weekly patrika",
+     "kitaab",
+     "akhbaar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kaveri ne kya kiya?",
+    "options": [
+     "padhna sikhaya",
+     "patrika band ki",
+     "kuch nahi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kaveri ne kya seekha?",
+    "options": [
+     "padhna azaadi hai",
+     "paisa",
+     "kaam"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "\"Determination\" ka matlab likho.",
+    "a": "Sankalp, thaan lena."
+   },
+   {
+    "q": "Poem \"Bharat Our Land\" ka vishay kya hai?",
+    "a": "Bharat ki prakriti aur mitti ka prem."
+   }
+  ],
+  "long": [
+   {
+    "q": "Dadi aur Kaveri ke rishte ka varnan 6 line me likho.",
+    "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
+   },
+   {
+    "q": "Apni 8 line ki \"Mera Bharat\" kavita likho.",
+    "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
+   }
+  ],
+  "hots": []
+ }
+}

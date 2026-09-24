@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 9,
+  "chapterTitle": "Aadmi ka Anupat (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Aadmi ka Anupat (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aadmi ka Anupat (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Manav ke gun aur unka anupat (proportion)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Aadmi ka Anupat (Kavita) - kavita | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"manav\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aadmi ka Anupat (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Manav ke gun aur unka anupat (proportion).",
+    "\"manav\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Buddhi aur hriday (heart) ka santulan."
+  },
+  {
+   "type": "p",
+   "text": "Karm (action) se manushya bada hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Buddhi aur hriday (heart) ka santulan. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Buddhi aur hriday (heart) ka santulan.",
+    "Karm (action) se manushya bada hota hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samaj me manushya ka sthaan aur kartavya."
+  },
+  {
+   "type": "p",
+   "text": "Aatma-samman aur vinamrata."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Samaj me manushya ka sthaan aur kartavya. - ise apne shabdon me samjhao.",
+    "\"karm\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Samaj me manushya ka sthaan aur kartavya.",
+    "\"karm\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: manav mulya aur jeevan darshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Anupat",
+     "proportion"
+    ],
+    [
+     "Aatma-samman",
+     "self respect"
+    ],
+    [
+     "Vinamrata",
+     "humility"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aadmi ka anupat kya hai?",
+    "Buddhi aur hriday ka santulan kaise?",
+    "Karm ka mahatva?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Value list",
+   "text": "Apne 5 mulya (values) likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "manav",
+    "anupat",
+    "karm",
+    "vinamrata"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Manav ke gun aur unka anupat (proportion)",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Buddhi aur hriday (heart) ka santulan",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Manav ke gun aur unka anupat (proportion). Buddhi aur hriday (heart) ka santulan."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Manav ke gun aur unka anupat (proportion). Buddhi aur hriday (heart) ka santulan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Manav ke gun aur unka anupat (proportion). Buddhi aur hriday (heart) ka santulan."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ke bhav ko saaf shabdon me likho."
+  }
+ ]
+}

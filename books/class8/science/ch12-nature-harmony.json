@@ -1,0 +1,214 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 12,
+  "chapterTitle": "How Nature Works in Harmony",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "How Nature Works in Harmony",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jeev aur prakriti ka sundar santulan!"
+  },
+  {
+   "type": "p",
+   "text": "Ecosystem = jeev-jantu + paudhe + mitti + paani + hawa - sab milkar ek system."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Jeev aur prakriti ka sundar santulan! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"ecosystem\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Jeev aur prakriti ka sundar santulan!",
+    "Ecosystem = jeev-jantu + paudhe + mitti + paani + hawa - sab milkar ek system.",
+    "\"ecosystem\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khadyashreni (food chain): ghaas -> hiran -> sher. Har kadam par oorja ghatti hai (10% niyam)."
+  },
+  {
+   "type": "p",
+   "text": "Food web me kaee chain juri hoti hain - ek jeev gaya, poora jaal hil jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Khadyashreni (food chain): ghaas -> hiran -> sher. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Khadyashreni (food chain): ghaas -> hiran -> sher.",
+    "Har kadam par oorja ghatti hai (10% niyam)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sankhaan (decomposers) - bacteria aur fungi - mare hue jeevon ko mitti me badal dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Santulan: ped oxygen dete hain, jeev carbon dioxide; keede paragrehen karte hain - sab ek doosre par nirbhar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Sankhaan (decomposers) - bacteria aur fungi - mare hue jeevon ko mitti me badal dete hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"decomposer\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sankhaan (decomposers) - bacteria aur fungi - mare hue jeevon ko mitti me badal dete hain.",
+    "Santulan: ped oxygen dete hain, jeev carbon dioxide; keede paragrehen karte hain - sab ek doosre par nirbhar.",
+    "\"decomposer\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Insaan ke kaam se santulan bigadta hai: jungle kaatna, zyada shikar, pradushan, plastic."
+  },
+  {
+   "type": "p",
+   "text": "Bachav: ped lagao, paani bachao, kachra alag karo, national parks ki raksha karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shreni",
+    "Udaharan",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Utpadak (producer)",
+     "paudhe",
+     "khaana banate hain"
+    ],
+    [
+     "Upbhokta (consumer)",
+     "hiran, sher",
+     "khaate hain"
+    ],
+    [
+     "Sankhaari (decomposer)",
+     "fungi, bacteria",
+     "mitti banate hain"
+    ]
+   ],
+   "widths": [
+    180,
+    150,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Food chain ka ek udaharan do.",
+    "Decomposers ka kaam kya hai?",
+    "Santulan kaise bigadta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Food web",
+   "text": "Apne aas-paas ke 8 jeev/paudhe likho aur unke bich ke khaane ke rishte teer se jodo. Kitne chain bane?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ecosystem",
+    "food chain",
+    "decomposer",
+    "santulan (balance)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ghaas -> hiran -> sher me utpadak kaun?",
+       "options": [
+        "ghaas",
+        "hiran",
+        "sher"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Decomposer ka udaharan?",
+       "options": [
+        "fungi",
+        "sher",
+        "ped"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jungle kaatne se kya hota hai?",
+       "options": [
+        "santulan bigadta hai",
+        "barish badhti hai",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Utpadak kise kehte hain?",
+       "a": "Jo apna khaana khud banaye - paudhe."
+      },
+      {
+       "q": "Ek food chain likho.",
+       "a": "Ghaas -> tiddi -> chhipkali -> pakshi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Agar sab mendhak mar jaayein to kya hoga - 5 line likho.",
+       "a": "Keede badhenge, fasal kharab hogi, saanp bhookhe rahenge - santulan bigdega."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Santulan tootta hai to sab par asar padta hai."
+  }
+ ]
+}

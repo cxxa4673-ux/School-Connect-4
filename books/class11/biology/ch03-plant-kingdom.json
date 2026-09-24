@@ -1,0 +1,430 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 3,
+  "chapterTitle": "Plant Kingdom",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Plant Kingdom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Plant Kingdom - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Plant Kingdom - NCERT base, apni writing, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"plant kingdom\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Plant Kingdom - NCERT base, apni writing, board pattern me.",
+    "Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae.",
+    "\"plant kingdom\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi."
+  },
+  {
+   "type": "p",
+   "text": "Pteridophytes: pehle samvahan (vascular) podhe - fern; beej ke bina."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi.",
+    "Pteridophytes: pehle samvahan (vascular) podhe - fern; beej ke bina."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gymnosperms (nagnbeej): beej khaal (fruit) ke bina - pine, cycas."
+  },
+  {
+   "type": "p",
+   "text": "Angiosperms (pushpi podhe): phool aur phal ke saath - sabse vikasit."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Gymnosperms (nagnbeej): beej khaal (fruit) ke bina - pine, cycas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"plant kingdom\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Gymnosperms (nagnbeej): beej khaal (fruit) ke bina - pine, cycas.",
+    "Angiosperms (pushpi podhe): phool aur phal ke saath - sabse vikasit.",
+    "\"plant kingdom\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Angiosperms ke do varga: dicot aur monocot."
+  },
+  {
+   "type": "p",
+   "text": "Podhon ke janan me peedhi (generation) ka ekantaran (alternation)."
+  },
+  {
+   "type": "p",
+   "text": "Har samooh ke udaharan aur unke arthik mahatva (khaana, dawa, kagaz)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samooh",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Algae",
+     "jal, chlorophyll"
+    ],
+    [
+     "Bryophyte",
+     "jal par nirbhar"
+    ],
+    [
+     "Pteridophyte",
+     "vascular"
+    ],
+    [
+     "Gymnosperm",
+     "nagn beej"
+    ],
+    [
+     "Angiosperm",
+     "phool aur phal"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Angiosperm aur gymnosperm me farak?",
+    "Bryophyte ko \"ubharte podhe\" kyun?",
+    "Algae ka mahatva likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Leaf study",
+   "text": "5 patte lo aur unke aakar/tanabind (veins) likho - monocot ya dicot?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "plant kingdom"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: podh samooh ke kram aur udaharan - table bana kar yaad karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: plant kingdom.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Fern kis samooh me?",
+       "options": [
+        "Pteridophyte",
+        "Bryophyte",
+        "Algae"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pine kis samooh me?",
+       "options": [
+        "Gymnosperm",
+        "Angiosperm",
+        "Fungi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Dicot aur monocot me farak?",
+       "options": [
+        "beej patti",
+        "phool ka rang",
+        "root (jad)"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Algae kahan?",
+       "options": [
+        "jal",
+        "maru",
+        "pahaad"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Sabse vikasit podhe?",
+       "options": [
+        "Angiosperm",
+        "Gymnosperm",
+        "Pteridophyte"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Plant Kingdom - NCERT base, apni writing, board pattern me\nKathan II: Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Bryophyte ka ek udaharan likho.",
+       "a": "Moss (shaiv).",
+       "marks": 2
+      },
+      {
+       "q": "Angiosperms ke 2 varga likho.",
+       "a": "Dicot aur monocot.",
+       "marks": 2
+      },
+      {
+       "q": "Algae ka arthik mahatva likho.",
+       "a": "Khaana, agar, dawa.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Algae\" aur \"Bryophyte\" me do farak likho.",
+       "a": "Algae - jal, chlorophyll; Bryophyte - jal par nirbhar",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Plant Kingdom - NCERT base, apni writing, board pattern me",
+       "a": "Plant Kingdom - NCERT base, apni writing, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Algae: jal me rehne wale, photosynthetik - Chlorophyceae,...",
+       "a": "Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal...",
+       "a": "Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Plant Kingdom - NCERT base, apni writing, board pattern me Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae. Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi",
+       "sub": [
+        {
+         "q": "Passage ke anusaar plant kingdom ke baare me likha hai - do line me batao.",
+         "a": "Plant Kingdom - NCERT base, apni writing, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Podhon ke samooh ko kram me likho aur har ek ki visheshta batao.",
+       "a": "Algae, bryophyte, pteridophyte, gymnosperm, angiosperm.",
+       "marks": 5
+      },
+      {
+       "q": "Gymnosperm aur angiosperm me 5 farak likho.",
+       "a": "Beej khaal, phool, samvahan, vriddhi, vividhta.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Fern kis samooh me?",
+    "options": [
+     "Pteridophyte",
+     "Bryophyte",
+     "Algae"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Pine kis samooh me?",
+    "options": [
+     "Gymnosperm",
+     "Angiosperm",
+     "Fungi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dicot aur monocot me farak?",
+    "options": [
+     "beej patti",
+     "phool ka rang",
+     "root (jad)"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Algae kahan?",
+    "options": [
+     "jal",
+     "maru",
+     "pahaad"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sabse vikasit podhe?",
+    "options": [
+     "Angiosperm",
+     "Gymnosperm",
+     "Pteridophyte"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Bryophyte ka ek udaharan likho.",
+    "a": "Moss (shaiv)."
+   },
+   {
+    "q": "Angiosperms ke 2 varga likho.",
+    "a": "Dicot aur monocot."
+   },
+   {
+    "q": "Algae ka arthik mahatva likho.",
+    "a": "Khaana, agar, dawa."
+   }
+  ],
+  "long": [
+   {
+    "q": "Podhon ke samooh ko kram me likho aur har ek ki visheshta batao.",
+    "a": "Algae, bryophyte, pteridophyte, gymnosperm, angiosperm."
+   },
+   {
+    "q": "Gymnosperm aur angiosperm me 5 farak likho.",
+    "a": "Beej khaal, phool, samvahan, vriddhi, vividhta."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Apne ghar ke 3 podhe - monocot ya dicot? Kaise pehchaana?",
+    "a": "Beej patti ki ginti se."
+   }
+  ]
+ }
+}

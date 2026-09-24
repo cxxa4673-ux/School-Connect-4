@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "Nina and the Baby Sparrows",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Nina and the Baby Sparrows",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nina ke ghar ki chhat par do chhoti gauraiyaan giri - ab kya karega Nina?"
+  },
+  {
+   "type": "p",
+   "text": "Two baby sparrows fell from their nest on Nina’s roof."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.1",
+   "items": [
+    "Nina ke ghar ki chhat par do chhoti gauraiyaan giri - ab kya karega Nina? - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sparrow (gauraiya)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Nina ke ghar ki chhat par do chhoti gauraiyaan giri - ab kya karega Nina?",
+    "Two baby sparrows fell from their nest on Nina’s roof.",
+    "\"sparrow (gauraiya)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Their wings were too small to fly."
+  },
+  {
+   "type": "p",
+   "text": "Nina picked them up gently and put them in a small basket with cotton."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.2",
+   "items": [
+    "Their wings were too small to fly. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Their wings were too small to fly.",
+    "Nina picked them up gently and put them in a small basket with cotton."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "She gave them soaked gram and water in a tiny bowl."
+  },
+  {
+   "type": "p",
+   "text": "Every day she watched them try their wings."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 4.3",
+   "items": [
+    "She gave them soaked gram and water in a tiny bowl. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"wing (pankh)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "She gave them soaked gram and water in a tiny bowl.",
+    "Every day she watched them try their wings.",
+    "\"wing (pankh)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "One morning the babies flew to the neem tree."
+  },
+  {
+   "type": "p",
+   "text": "They chirped as if to say, \"Thank you, Nina!\""
+  },
+  {
+   "type": "p",
+   "text": "Nina felt happier than she had ever felt."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Gauraiyaan kahan se giri?",
+    "Nina ne unko kya khilaya?",
+    "Aakhir me gauraiyaan kya kar payi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bird feeder",
+   "text": "Ek tooti hui plate ya narangi ke chhilke me daane daalo aur chhat/khidki par rakho. Roz dekho kaun aata hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sparrow (gauraiya)",
+    "nest (ghosla)",
+    "wing (pankh)",
+    "gentle (narm)",
+    "cotton"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Where did the baby sparrows fall?",
+       "options": [
+        "on the roof",
+        "in a pond",
+        "on the road"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nina kept them in a ___",
+       "options": [
+        "basket",
+        "bucket",
+        "box of stones"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What did Nina give them to eat?",
+       "options": [
+        "soaked gram",
+        "chocolates",
+        "milk only"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why could the babies not fly?",
+       "a": "Their wings were too small."
+      },
+      {
+       "q": "How did Nina feel at the end?",
+       "a": "Very happy."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write three ways to help birds in summer.",
+       "a": "Keep water; give grain; do not break nests."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chhote jeevon ki madad karo - yeh sabse achhi aadat hai."
+  }
+ ]
+}

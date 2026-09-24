@@ -1,0 +1,408 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 5,
+  "chapterTitle": "Print Culture and the Modern World",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Print Culture and the Modern World",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part A - History"
+  },
+  {
+   "type": "p",
+   "text": "Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se likhi jaati thi (khaas logon ke liye)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Part A - History Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se... - ise apne shabdon me samjhao.",
+    "\"printing press\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Part A - History Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se likhi jaati thi (khaas logon ke liye).",
+    "\"printing press\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press banaya (Europe)."
+  },
+  {
+   "type": "p",
+   "text": "Print se kitabein sasti hui - padhne wale badhe, naye vichaar phaile."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press banaya (Europe). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press banaya (Europe).",
+    "Print se kitabein sasti hui - padhne wale badhe, naye vichaar phaile."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1857 ke baad Bharat me bhi press badhe - akhbaar, patrika aur upanyas (novels) chhape."
+  },
+  {
+   "type": "p",
+   "text": "Print ne reform (sudhar) kaam badhaya - Raja Ram Mohan Roy aur Ishwar Chandra Vidyasagar ke lekhe."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "1857 ke baad Bharat me bhi press badhe - akhbaar, patrika aur upanyas (novels) chhape. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"akhbaar\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "1857 ke baad Bharat me bhi press badhe - akhbaar, patrika aur upanyas (novels) chhape.",
+    "Print ne reform (sudhar) kaam badhaya - Raja Ram Mohan Roy aur Ishwar Chandra Vidyasagar ke lekhe.",
+    "\"akhbaar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Print se andolan (national movement) ko sandesh phailane me madad mili."
+  },
+  {
+   "type": "p",
+   "text": "Censor (niyantran) bhi aaya - angrezi sarkar ne galat khabrein rokne ke liye kanoon banaye."
+  },
+  {
+   "type": "p",
+   "text": "Aaj internet ne print ka roop badal diya, par padhai ka aadhar wahi hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Daur",
+    "Kaam",
+    "Asar"
+   ],
+   "rows": [
+    [
+     "Handwritten",
+     "haath se lekh",
+     "kam log padh sakte"
+    ],
+    [
+     "Gutenberg",
+     "press",
+     "kitab sasti"
+    ],
+    [
+     "Bharat 1857+",
+     "akhbaar, novel",
+     "jaagrukta"
+    ]
+   ],
+   "widths": [
+    140,
+    170,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Gutenberg ne kya banaya?",
+    "Print se sudhar kaam kaise badha?",
+    "Censor kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class newspaper",
+   "text": "Class ka ek chhota akhbaar banao - 3 khabrein, ek sawaal, ek chitr. 10 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "printing press",
+    "Gutenberg",
+    "akhbaar",
+    "censor",
+    "novel"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: print ke fayde aur censor - dono yaad rakho."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: printing press, Gutenberg, akhbaar, censor, novel.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Printing press kisne banaya?",
+       "options": [
+        "Gutenberg",
+        "Newton",
+        "Mazzini"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Print se kitabein?",
+       "options": [
+        "sasti",
+        "mehngi",
+        "gayab"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Censor ka matlab?",
+       "options": [
+        "niyantran",
+        "chhapai",
+        "khushi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Bharat me press ka daur?",
+       "options": [
+        "1857 ke baad",
+        "1500",
+        "1900 ke baad"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se likhi jaati thi...\nKathan II: China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press banaya (Europe)",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Print se kitabein sasti hui - padhne wale badhe, naye vichaar phaile\nKathan II: Gutenberg - akhbaar, novel",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Gutenberg press hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Akhbaar ke 2 fayde likho.",
+       "a": "Khabar aur vichaar sab tak pahunchna.",
+       "marks": 2
+      },
+      {
+       "q": "Print ne andolan me kaise madad ki?",
+       "a": "Sandesh door-door pahunchaya.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Handwritten\" aur \"Gutenberg\" me do farak likho.",
+       "a": "Handwritten - haath se lekh; Gutenberg - press",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath...",
+       "a": "Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se likhi jaati thi (khaas logon ke liye)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press...",
+       "a": "China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press banaya (Europe)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Print se kitabein sasti hui - padhne wale badhe, naye vichaar phaile",
+       "a": "Print se kitabein sasti hui - padhne wale badhe, naye vichaar phaile",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Print culture ke 5 asar likho.",
+       "a": "Shiksha, jaagrukta, sudhar, andolan, bhasha ka vikas.",
+       "marks": 5
+      },
+      {
+       "q": "Digital daur me akhbaar ka bhavishya - 5 line likho.",
+       "a": "Online news, par padhne ki aadat ka mahatva.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Part A - History Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se likhi jaati thi (khaas logon ke liye). China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press banaya (Europe). Print se kitabein sasti hui -...",
+       "sub": [
+        {
+         "q": "Passage ke anusaar printing press ke baare me likha hai - do line me batao.",
+         "a": "Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se likhi jaati thi (khaas logon ke liye)",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press banaya (Europe)",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Print se kitabein sasti hui - padhne wale badhe, naye vichaar phaile",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Printing press kisne banaya?",
+    "options": [
+     "Gutenberg",
+     "Newton",
+     "Mazzini"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Print se kitabein?",
+    "options": [
+     "sasti",
+     "mehngi",
+     "gayab"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Censor ka matlab?",
+    "options": [
+     "niyantran",
+     "chhapai",
+     "khushi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bharat me press ka daur?",
+    "options": [
+     "1857 ke baad",
+     "1500",
+     "1900 ke baad"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Akhbaar ke 2 fayde likho.",
+    "a": "Khabar aur vichaar sab tak pahunchna."
+   },
+   {
+    "q": "Print ne andolan me kaise madad ki?",
+    "a": "Sandesh door-door pahunchaya."
+   }
+  ],
+  "long": [
+   {
+    "q": "Print culture ke 5 asar likho.",
+    "a": "Shiksha, jaagrukta, sudhar, andolan, bhasha ka vikas."
+   },
+   {
+    "q": "Digital daur me akhbaar ka bhavishya - 5 line likho.",
+    "a": "Online news, par padhne ki aadat ka mahatva."
+   }
+  ],
+  "hots": []
+ }
+}

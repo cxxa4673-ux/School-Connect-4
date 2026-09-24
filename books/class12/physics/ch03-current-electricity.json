@@ -1,0 +1,438 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 3,
+  "chapterTitle": "Current Electricity",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Current Electricity",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Current Electricity - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Current Electricity - board pattern: concept + formula + numerical. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"current electricity\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Current Electricity - board pattern: concept + formula + numerical.",
+    "Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta.",
+    "\"current electricity\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ohm ka niyam: V = IR (sthir taap par); R = rho L / A."
+  },
+  {
+   "type": "p",
+   "text": "Pratirodh (resistivity) padarth par nirbhar; taap badhne par dhatu ka rho badhta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Ohm ka niyam: V = IR (sthir taap par); R = rho L / A. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ohm ka niyam: V = IR (sthir taap par); R = rho L / A.",
+    "Pratirodh (resistivity) padarth par nirbhar; taap badhne par dhatu ka rho badhta hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pratirodh ke sanyojan: shreni R = R1 + R2; samantar 1/R = 1/R1 + 1/R2."
+  },
+  {
+   "type": "p",
+   "text": "Kirchhoff ke niyam: sanrakshan (junction) aur volta chakra (loop) - kramsh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Pratirodh ke sanyojan: shreni R = R1 + R2; samantar 1/R = 1/R1 + 1/R2. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"current electricity\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Pratirodh ke sanyojan: shreni R = R1 + R2; samantar 1/R = 1/R1 + 1/R2.",
+    "Kirchhoff ke niyam: sanrakshan (junction) aur volta chakra (loop) - kramsh.",
+    "\"current electricity\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Wheatstone seet (bridge) santulit ho to P/Q = R/S."
+  },
+  {
+   "type": "p",
+   "text": "Potentiometer se EMF aur antar pratiridh (internal resistance) naapna."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut urja aur shakti: P = VI = I^2 R = V^2/R; bijli ka bill kWh me."
+  },
+  {
+   "type": "p",
+   "text": "Taap prabhav (heating effect) aur upyog: heater, bulb, fuse."
+  },
+  {
+   "type": "p",
+   "text": "Drift veg aur pratiridh ka sambandh - v_d = I / (n A e)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Ohm niyam",
+     "V = I R"
+    ],
+    [
+     "Pratirodh",
+     "rho L / A"
+    ],
+    [
+     "Shakti",
+     "V I = I^2 R"
+    ],
+    [
+     "Shreni R",
+     "R1 + R2"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ohm ka niyam likho.",
+    "Kirchhoff ke niyam likho.",
+    "Wheatstone seet kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Series-parallel",
+   "text": "Torch ki do battery (shreni) aur ek - kya farak dikhta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "current electricity"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Ohm niyam, R ke sanyojan aur shakti ke numerical - har saal."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: current electricity.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Ohm niyam?",
+       "options": [
+        "V = IR",
+        "V = I/R",
+        "I = VR"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Shakti ka sutra?",
+       "options": [
+        "I^2 R",
+        "IR^2",
+        "V^2 I"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kirchhoff ka niyam kis par?",
+       "options": [
+        "aavesh aur urja",
+        "dravyman",
+        "bal"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Potentiometer kis liye?",
+       "options": [
+        "EMF naapna",
+        "dhaara",
+        "taap"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "1 kWh = ?",
+       "options": [
+        "3.6 x 10^6 J",
+        "1000 J",
+        "3600 J"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Current Electricity - board pattern: concept + formula + numerical\nKathan II: Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Drift veg kya hai?",
+       "a": "Electron ka ausat veg jisse dhaara banti hai.",
+       "marks": 2
+      },
+      {
+       "q": "Fuse kyun lagta hai?",
+       "a": "Adhik dhaara par pighal kar circuit tod de.",
+       "marks": 2
+      },
+      {
+       "q": "R ka unit aur symbol likho.",
+       "a": "Ohm (omega).",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Ohm niyam\" aur \"Pratirodh\" me do farak likho.",
+       "a": "Ohm niyam - V = I R; Pratirodh - rho L / A",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Current Electricity - board pattern: concept + formula + numerical",
+       "a": "Current Electricity - board pattern: concept + formula + numerical",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke...",
+       "a": "Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Ohm ka niyam: V = IR (sthir taap par); R = rho L / A",
+       "a": "Ohm ka niyam: V = IR (sthir taap par); R = rho L / A",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Current Electricity - board pattern: concept + formula + numerical Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta. Ohm ka niyam: V = IR (sthir taap par); R = rho L / A",
+       "sub": [
+        {
+         "q": "Passage ke anusaar current electricity ke baare me likha hai - do line me batao.",
+         "a": "Current Electricity - board pattern: concept + formula + numerical",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Ohm ka niyam: V = IR (sthir taap par); R = rho L / A",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "3 ohm aur 6 ohm samantar me ho to saman R nikaalo.",
+       "a": "1/R = 1/3 + 1/6 -> R = 2 ohm.",
+       "marks": 5
+      },
+      {
+       "q": "Ek bulb 100 W, 220 V par chalta hai - dhaara nikaalo.",
+       "a": "I = P/V = 0.45 A.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Ohm niyam?",
+    "options": [
+     "V = IR",
+     "V = I/R",
+     "I = VR"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Shakti ka sutra?",
+    "options": [
+     "I^2 R",
+     "IR^2",
+     "V^2 I"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kirchhoff ka niyam kis par?",
+    "options": [
+     "aavesh aur urja",
+     "dravyman",
+     "bal"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Potentiometer kis liye?",
+    "options": [
+     "EMF naapna",
+     "dhaara",
+     "taap"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1 kWh = ?",
+    "options": [
+     "3.6 x 10^6 J",
+     "1000 J",
+     "3600 J"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Drift veg kya hai?",
+    "a": "Electron ka ausat veg jisse dhaara banti hai."
+   },
+   {
+    "q": "Fuse kyun lagta hai?",
+    "a": "Adhik dhaara par pighal kar circuit tod de."
+   },
+   {
+    "q": "R ka unit aur symbol likho.",
+    "a": "Ohm (omega)."
+   }
+  ],
+  "long": [
+   {
+    "q": "3 ohm aur 6 ohm samantar me ho to saman R nikaalo.",
+    "a": "1/R = 1/3 + 1/6 -> R = 2 ohm."
+   },
+   {
+    "q": "Ek bulb 100 W, 220 V par chalta hai - dhaara nikaalo.",
+    "a": "I = P/V = 0.45 A."
+   },
+   {
+    "q": "Wheatstone seet ka santulan ka niyam likho aur ek udaharan do.",
+    "a": "P/Q = R/S."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ghar ke bijli bill ka 1 mahine ka hisaab likho (unit x rate).",
+    "a": "Apne shabdon me likho: Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta. Ohm ka niyam: V = IR (sthir taap par); R = rho L / A."
+   }
+  ]
+ }
+}

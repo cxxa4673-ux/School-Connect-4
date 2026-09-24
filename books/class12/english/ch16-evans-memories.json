@@ -1,0 +1,422 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 16,
+  "chapterTitle": "Evans Tries an O-level & Memories of Childhood",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Evans Tries an O-level & Memories of Childhood",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vistas - 7 aur 8"
+  },
+  {
+   "type": "p",
+   "text": "\"Evans Tries an O-level\" (Colin Dexter) - jail ka kaidi Evans pariksha dena chahta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.1",
+   "items": [
+    "Vistas - 7 aur 8 \"Evans Tries an O-level\" (Colin Dexter) - jail ka kaidi Evans pariksha... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Vistas - 7 aur 8 \"Evans Tries an O-level\" (Colin Dexter) - jail ka kaidi Evans pariksha dena chahta hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Governor (jail adhikari) aur shikshak ke saath tayaari."
+  },
+  {
+   "type": "p",
+   "text": "Pariksha ke din Evans dhokha deta hai - bhaag jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.2",
+   "items": [
+    "Governor (jail adhikari) aur shikshak ke saath tayaari. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Governor (jail adhikari) aur shikshak ke saath tayaari.",
+    "Pariksha ke din Evans dhokha deta hai - bhaag jaata hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ant me pakda jaata hai - par vardi (dress) ka raaz."
+  },
+  {
+   "type": "p",
+   "text": "Vyang: kaid ka chatur dimag aur adhikariyon ki laparwahi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.3",
+   "items": [
+    "Ant me pakda jaata hai - par vardi (dress) ka raaz. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ant me pakda jaata hai - par vardi (dress) ka raaz.",
+    "Vyang: kaid ka chatur dimag aur adhikariyon ki laparwahi."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"Memories of Childhood\" - do aatmkathayein: Zitkala-Sa aur Bama."
+  },
+  {
+   "type": "p",
+   "text": "Zitkala-Sa - Native American ladki ka school me baalon ka katna."
+  },
+  {
+   "type": "p",
+   "text": "Bama - Dalit ladki ka anyay aur shiksha ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Dono rachnaayen: bachpan ki yaadein, anyay aur samman ki bhookh."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"memoir aur samajik anyay\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rachna",
+    "Vishay"
+   ],
+   "rows": [
+    [
+     "Evans",
+     "jaanjach aur dhokha"
+    ],
+    [
+     "Zitkala-Sa",
+     "asamman"
+    ],
+    [
+     "Bama",
+     "jati aur shiksha"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Evans kaise bhaaga?",
+    "Zitkala-Sa ka dukh kya tha?",
+    "Bama ne kya seekha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mood diary",
+   "text": "Apne bachpan ki 3 yaadein likho - khushi, dukh, seekh."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "evans tries an o-level & memories of childhood"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Evans ka ant aur do aatmkathayein - 5 mark ke sawaal me poochha jaata hai."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Evans kis ki kahani?",
+       "options": [
+        "Colin Dexter",
+        "Susan Hill",
+        "Updike"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Evans kahan tha?",
+       "options": [
+        "jail",
+        "school",
+        "ghar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Zitkala-Sa ke saath kya hua?",
+       "options": [
+        "baal kaate",
+        "kuch nahi",
+        "inam mila"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Bama kaun thi?",
+       "options": [
+        "Dalit ladki",
+        "shikshika",
+        "anya"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "yaadein aur anyay",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: \"Evans Tries an O-level\" (Colin Dexter) - jail ka kaidi Evans pariksha dena chahta hai\nKathan II: Governor (jail adhikari) aur shikshak ke saath tayaari",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Evans ka kaam kya tha?",
+       "a": "Jail me pariksha dena (chatur kaid).",
+       "marks": 2
+      },
+      {
+       "q": "Zitkala-Sa kaisi thi?",
+       "a": "Swabhimani, asanmaan se dukhi.",
+       "marks": 2
+      },
+      {
+       "q": "Bama ki shiksha ka sandesh.",
+       "a": "Shiksha se anyay se ladna.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Evans\" aur \"Zitkala-Sa\" me do farak likho.",
+       "a": "Evans - jaanjach aur dhokha; Zitkala-Sa - asamman",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: \"Evans Tries an O-level\" (Colin Dexter) - jail ka kaidi Evans...",
+       "a": "\"Evans Tries an O-level\" (Colin Dexter) - jail ka kaidi Evans pariksha dena chahta hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Governor (jail adhikari) aur shikshak ke saath tayaari",
+       "a": "Governor (jail adhikari) aur shikshak ke saath tayaari",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Pariksha ke din Evans dhokha deta hai - bhaag jaata hai",
+       "a": "Pariksha ke din Evans dhokha deta hai - bhaag jaata hai",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "\"Memories of Childhood\" ki dono rachnaon ka varnan likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 5
+      },
+      {
+       "q": "Samajik anyay ke viruddh shiksha ki shakti samjhao.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Vistas - 7 aur 8 \"Evans Tries an O-level\" (Colin Dexter) - jail ka kaidi Evans pariksha dena chahta hai. Governor (jail adhikari) aur shikshak ke saath tayaari. Pariksha ke din Evans dhokha deta hai - bhaag jaata hai",
+       "sub": [
+        {
+         "q": "Passage ke anusaar Evans Tries an O-level & Memories of Childhood ke baare me likha hai - do line me batao.",
+         "a": "\"Evans Tries an O-level\" (Colin Dexter) - jail ka kaidi Evans pariksha dena chahta hai",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Governor (jail adhikari) aur shikshak ke saath tayaari",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Pariksha ke din Evans dhokha deta hai - bhaag jaata hai",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Evans kis ki kahani?",
+    "options": [
+     "Colin Dexter",
+     "Susan Hill",
+     "Updike"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Evans kahan tha?",
+    "options": [
+     "jail",
+     "school",
+     "ghar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Zitkala-Sa ke saath kya hua?",
+    "options": [
+     "baal kaate",
+     "kuch nahi",
+     "inam mila"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bama kaun thi?",
+    "options": [
+     "Dalit ladki",
+     "shikshika",
+     "anya"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vishay?",
+    "options": [
+     "yaadein aur anyay",
+     "khel",
+     "vyapar"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Evans ka kaam kya tha?",
+    "a": "Jail me pariksha dena (chatur kaid)."
+   },
+   {
+    "q": "Zitkala-Sa kaisi thi?",
+    "a": "Swabhimani, asanmaan se dukhi."
+   },
+   {
+    "q": "Bama ki shiksha ka sandesh.",
+    "a": "Shiksha se anyay se ladna."
+   }
+  ],
+  "long": [
+   {
+    "q": "\"Memories of Childhood\" ki dono rachnaon ka varnan likho (100 shabd).",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   },
+   {
+    "q": "Samajik anyay ke viruddh shiksha ki shakti samjhao.",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Apne bachpan ki ek yaad likho jo tumhe badal gayi (6 line).",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

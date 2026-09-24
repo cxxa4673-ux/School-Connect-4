@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 21,
+  "chapterTitle": "Poster: Save Water",
+  "level": "primary"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "Poster: Save Water",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poster: Save Water (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Poster ek vichaar ka chitr hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 21.1",
+   "items": [
+    "Poster: Save Water (Drawing) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"poster\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Poster: Save Water (Drawing) - padho, samjho, karo.",
+    "Poster ek vichaar ka chitr hota hai.",
+    "\"poster\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bada bindu aur kam shabd - poster ka niyam."
+  },
+  {
+   "type": "p",
+   "text": "Save Water likho aur boond (drop) banao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 21.2",
+   "items": [
+    "Bada bindu aur kam shabd - poster ka niyam. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bada bindu aur kam shabd - poster ka niyam.",
+    "Save Water likho aur boond (drop) banao."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rang chamakdar (bright) rakho."
+  },
+  {
+   "type": "p",
+   "text": "Poster se saare sandesh milta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 21.3",
+   "items": [
+    "Poster se saare sandesh milta hai. - ise apne shabdon me samjhao.",
+    "\"boond\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Poster se saare sandesh milta hai.",
+    "\"boond\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kya"
+   ],
+   "rows": [
+    [
+     "Chitr",
+     "bada aur saaf"
+    ],
+    [
+     "Shabd",
+     "kam, bade"
+    ],
+    [
+     "Rang",
+     "chamakdar"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Poster me kitne shabd?",
+    "Poster kaisa hona chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make a poster",
+   "text": "Paani bachao par poster banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "poster",
+    "sandesh",
+    "boond",
+    "rang"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Poster: Save Water ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Poster ek vichaar ka chitr hota hai",
+        "Ye baat paath me nahi aati",
+        "Iska Poster: Save Water se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Poster: Save Water ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Bada bindu aur kam shabd - poster ka niyam",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Poster: Save Water ke bare me ek line likho.",
+       "a": "Poster ek vichaar ka chitr hota hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: poster"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Poster: Save Water par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

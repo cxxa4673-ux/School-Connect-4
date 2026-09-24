@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Mapping Your Way",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Mapping Your Way",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Naksha sabse aasan raasta dikhaata hai!"
+  },
+  {
+   "type": "p",
+   "text": "Naksha (map) chhoti shakal me bada ilaaka dikhata hai. Isliye naap ka paimana (scale) likha hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Naksha sabse aasan raasta dikhaata hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"naksha (map)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Naksha sabse aasan raasta dikhaata hai!",
+    "Isliye naap ka paimana (scale) likha hota hai.",
+    "\"naksha (map)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Naksha me Uttar (North) upar, Dakshin neeche, Pashchim baayein aur Purva daayein hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Agar 1 cm = 10 m likha hai, to naksha me 3 cm ka matlab 30 m."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "Naksha me Uttar (North) upar, Dakshin neeche, Pashchim baayein aur Purva daayein hota hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Naksha me Uttar (North) upar, Dakshin neeche, Pashchim baayein aur Purva daayein hota hai.",
+    "Agar 1 cm = 10 m likha hai, to naksha me 3 cm ka matlab 30 m."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Paimana",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "1 cm = 10 m",
+     "10 m ki doori"
+    ],
+    [
+     "1 cm = 100 m",
+     "100 m"
+    ],
+    [
+     "1 cm = 1 km",
+     "1 km"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Naksha me upar kaun si disha hoti hai?",
+    "Paimana kya batata hai?",
+    "School aur mandi ke beech raste ka naksha kaise banega?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "\"1 cm = 1 km\" kya hota hai?",
+    "\"paimana (scale)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "1 km",
+    "\"paimana (scale)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My map",
+   "text": "Apne ghar se school ka naksha banao - mandir, dukan, pul, ped dikhao. Uttar ka nishaan lagana mat bhoolo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "naksha (map)",
+    "disha (direction)",
+    "paimana (scale)",
+    "doori (distance)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Naksha me uttar kis taraf?",
+       "options": [
+        "upar",
+        "neeche",
+        "daayein"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 cm = 10 m hai. 4 cm = ?",
+       "options": [
+        "40 m",
+        "14 m",
+        "4 m"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Naksha kis cheez ka hota hai?",
+       "options": [
+        "chhota roop me pura ilaaka",
+        "sirf ghar",
+        "sirf sadak"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Naksha par Uttar ka nishaan kaise lagate hain?",
+       "a": "Upar ki taraf teer aur N likh kar."
+      },
+      {
+       "q": "Paiday kya hota hai?",
+       "a": "Farsh/footpath jahan log paidal chalte hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne school ka naksha banao aur usme 4 jagah likho: gate, playground, library, water tap.",
+       "a": "Apne shabdon me likho: Naksha (map) chhoti shakal me bada ilaaka dikhata hai. Isliye naap ka paimana (scale) likha hota hai. Naksha me Uttar (North) upar, Dakshin neeche, Pashchim baayein aur Purva daayein hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bina puche nikalne se pehle naksha dekho."
+  }
+ ]
+}

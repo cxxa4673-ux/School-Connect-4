@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 10,
+  "chapterTitle": "Dashamah Kah? (Puzzle)",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Dashamah Kah? (Puzzle)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Dashamah Kah? (Puzzle) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Paath ka prashn - \"dashamah kah?\" (daswan kaun?)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.1",
+   "items": [
+    "(Puzzle) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"dashamah\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "(Puzzle) - shabd-arth, vakya aur abhyas.",
+    "Paath ka prashn - \"dashamah kah?\" (daswan kaun?).",
+    "\"dashamah\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ginti aur tark (logic) ka abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Manya (kehta hai), ganayati (ginta hai), vicharati (sochta hai)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.2",
+   "items": [
+    "Ginti aur tark (logic) ka abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Ginti aur tark (logic) ka abhyas.",
+    "Manya (kehta hai), ganayati (ginta hai), vicharati (sochta hai)."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Paheliyan soch ko tej karti hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: ginti, tark aur khel."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 10.3",
+   "items": [
+    "Paheliyan soch ko tej karti hain. - ise apne shabdon me samjhao.",
+    "\"vicharati\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Paheliyan soch ko tej karti hain.",
+    "\"vicharati\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "dashamah",
+     "daswan"
+    ],
+    [
+     "kah",
+     "kaun"
+    ],
+    [
+     "ganayati",
+     "ginta hai"
+    ],
+    [
+     "vicharati",
+     "sochta hai"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paath ka sawaal kya hai?",
+    "\"Dashamah\" ka arth?",
+    "Ek paheli likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Puzzle time",
+   "text": "Ek ginti ki paheli banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dashamah",
+    "ganayati",
+    "vicharati",
+    "prahah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "dashamah ka matlab kya hai?",
+       "options": [
+        "dashamah - daswan",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "Paath ka prashn - \"dashamah kah?\" (daswan kaun?)",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Paath ka prashn - \"dashamah kah?\" (daswan kaun?). Ginti aur tark (logic) ka abhyas."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Paath ka prashn - \"dashamah kah?\" (daswan kaun?). Ginti aur tark (logic) ka abhyas."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: Paath ka prashn - \"dashamah kah?\" (daswan kaun?). Ginti aur tark (logic) ka abhyas."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Paath ka prashn - \"dashamah kah?\" (daswan kaun?). Ginti aur tark (logic) ka abhyas."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: paheli ka uttar tark se nikaalo."
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Money",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Money",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek rupaye ka sikka, das rupaye ka note. Paise se hum cheezein kharidte hain. Chalo paise ke saath khelte hain!"
+  },
+  {
+   "type": "p",
+   "text": "Bharat me paise ko rupaya kehte hain. Chhote paise sikke hote hain (1, 2, 5, 10) aur bade paise note hote hain (10, 20, 50, 100)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Ek rupaye ka sikka, das rupaye ka note. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"rupaya (rupee)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek rupaye ka sikka, das rupaye ka note.",
+    "Paise se hum cheezein kharidte hain.",
+    "\"rupaya (rupee)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sikka / Note",
+    "Kitne ka",
+    "Kahan kaam aata hai"
+   ],
+   "widths": [
+    140,
+    110,
+    233
+   ],
+   "rows": [
+    [
+     "1 ka sikka",
+     "Rs 1",
+     "toffee"
+    ],
+    [
+     "2 ka sikka",
+     "Rs 2",
+     "pencil"
+    ],
+    [
+     "5 ka sikka",
+     "Rs 5",
+     "rubber + chocolate"
+    ],
+    [
+     "10 ka note",
+     "Rs 10",
+     "copy"
+    ],
+    [
+     "20 ka note",
+     "Rs 20",
+     "colour box"
+    ]
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "5 + 5 = 10 rupaye",
+    "10 + 10 = 20 rupaye",
+    "50 paise + 50 paise = 1 rupaya"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "\"2 ka sikka\" kya hota hai?"
+   ],
+   "answers": [
+    "Rs 2"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ek copy 10 rupaye ki hai. Tumhare paas 5 + 5 rupaye hain - kaafi hai?",
+    "Do sikke milakar 10 rupaye kaise banoge?",
+    "Ghar me kaun sabse zyada kharch karta hai? Poochho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dukan ka khel",
+   "text": "Kagaz ke chhote note banao (1, 2, 5, 10, 20). Ghar ki cheezein bechne ka khel khelo - bhaav lagao aur paise gino."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Kagaz ke chhote note banao (1, 2, 5, 10, 20). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"note\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Kagaz ke chhote note banao (1, 2, 5, 10, 20).",
+    "Ghar ki cheezein bechne ka khel khelo - bhaav lagao aur paise gino.",
+    "\"note\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "rupaya (rupee)",
+    "sikka (coin)",
+    "note",
+    "kharch",
+    "bachat"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "5 + 5 kitne rupaye hote hain?",
+       "options": [
+        "Rs 5",
+        "Rs 10",
+        "Rs 20"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Sabse bada note kaun sa hai?",
+       "options": [
+        "Rs 10",
+        "Rs 20",
+        "Rs 100"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Ek pencil Rs 2 ki hai, do pencil kitne ki?",
+       "options": [
+        "Rs 2",
+        "Rs 4",
+        "Rs 6"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Jod karo",
+     "items": [
+      {
+       "q": "Rs 5 + Rs 5 = ___",
+       "a": "Rs 10"
+      },
+      {
+       "q": "Rs 10 + Rs 10 = ___",
+       "a": "Rs 20"
+      },
+      {
+       "q": "Rs 20 + Rs 10 = ___",
+       "a": "Rs 30"
+      },
+      {
+       "q": "Rs 50 + Rs 50 = ___",
+       "a": "Rs 100"
+      }
+     ]
+    },
+    {
+     "name": "C. Kar ke dekho",
+     "items": [
+      {
+       "q": "Likho: tumhare paas kul kitne paise hain?",
+       "a": "Gullak me jo hai, wo jod kar likho."
+      },
+      {
+       "q": "Dukan se 3 cheezein maango jo 20 rupaye me aa jaayein.",
+       "a": "Jaise: copy Rs 10, pencil Rs 5, rubber Rs 5 = Rs 20."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Paisa gino aur likho. Kharidne se pehle dekho ki paise kaafi hain ya nahi. Bachat karna achhi aadat hai."
+  }
+ ]
+}

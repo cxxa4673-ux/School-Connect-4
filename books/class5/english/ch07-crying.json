@@ -1,0 +1,183 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Crying",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Crying",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rona kamzori nahi - aankh ko saaf karne wala paani!"
+  },
+  {
+   "type": "p",
+   "text": "Crying is good for everyone,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Rona kamzori nahi - aankh ko saaf karne wala paani! - ise apne shabdon me samjhao.",
+    "\"crying\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Rona kamzori nahi - aankh ko saaf karne wala paani!",
+    "\"crying\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "even the biggest, bravest one."
+  },
+  {
+   "type": "p",
+   "text": "When you are hurt or sad or scared,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "When you are hurt or sad or scared, - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "When you are hurt or sad or scared,"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "a little water says, \"You are cared.\""
+  },
+  {
+   "type": "p",
+   "text": "So do not hide them, let them flow -"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "a little water says, \"You are cared.\" So do not hide them, let them flow - - ise apne shabdon me samjhao.",
+    "\"kindness\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "a little water says, \"You are cared.\" So do not hide them, let them flow -",
+    "\"kindness\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "after the rain, the garden grows."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "cared - apnapan",
+    "scared - dara hua",
+    "flow - behna",
+    "garden - bagicha"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita rone ke baare me kya kehti hai?",
+    "Aansu kaise hote hain?",
+    "Kisi ka rona dekh kar tum kya karte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kindness checklist",
+   "text": "Is hafte 3 baar kisi udaas dost ko hasaane ya himmat dene ki koshish karo. Kya kiya - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "crying",
+    "tears",
+    "kindness",
+    "feelings"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tears are ___",
+       "options": [
+        "salty",
+        "sweet",
+        "bitter"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "After the rain, the garden ___",
+       "options": [
+        "grows",
+        "dries",
+        "burns"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Crying is ___ for everyone.",
+       "options": [
+        "good",
+        "bad",
+        "useless"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What do tears do?",
+       "a": "They wash the hurt and bring relief."
+      },
+      {
+       "q": "Should we hide our tears?",
+       "a": "No, it is fine to cry sometimes."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 3 lines on how you make a sad friend happy.",
+       "a": "Apne shabdon me likho: Crying is good for everyone, even the biggest, bravest one."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Apne feelings batao - rona kamzori nahi."
+  }
+ ]
+}

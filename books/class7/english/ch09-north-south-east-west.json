@@ -1,0 +1,219 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "North, South, East, West (Unit 3)",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "North, South, East, West (Unit 3)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Disha ka pushp - jahan bhi jaao, raasta dhoondhna seekho!"
+  },
+  {
+   "type": "p",
+   "text": "Disha ke 4 mukhya kon hote hain: uttar, dakshin, purva (east) aur pashchim (west)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Disha ka pushp - jahan bhi jaao, raasta dhoondhna seekho! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"disha (direction)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Disha ka pushp - jahan bhi jaao, raasta dhoondhna seekho!",
+    "Disha ke 4 mukhya kon hote hain: uttar, dakshin, purva (east) aur pashchim (west).",
+    "\"disha (direction)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Subah sooraj purva se nikalta hai aur shaam ko pashchim me dhalta hai - isse disha pata chalti hai."
+  },
+  {
+   "type": "p",
+   "text": "Naksha par uttar upar hota hai. Compass ki sui hamesha uttar dikhati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Subah sooraj purva se nikalta hai aur shaam ko pashchim me dhalta hai - isse disha pata... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Subah sooraj purva se nikalta hai aur shaam ko pashchim me dhalta hai - isse disha pata chalti hai.",
+    "Naksha par uttar upar hota hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nakshatra (stars) se bhi raasta milta hai - Dhruv tara hamesha uttar me hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Purane safar - vyapari, tirth-yatri aur khagol-vid - disha aur taaron ki madad se chalte the."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Nakshatra (stars) se bhi raasta milta hai - Dhruv tara hamesha uttar me hota hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"nakshatra (star)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Nakshatra (stars) se bhi raasta milta hai - Dhruv tara hamesha uttar me hota hai.",
+    "Purane safar - vyapari, tirth-yatri aur khagol-vid - disha aur taaron ki madad se chalte the.",
+    "\"nakshatra (star)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aaj GPS aur mobile ke nakshe aasan hain, par disha samajhna ab bhi zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "Sherni, chidiya aur machhli bhi disha aur choombbakiy dharti ka istemaal karte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Disha",
+    "Soojh",
+    "Yaad rakhne ka tarika"
+   ],
+   "rows": [
+    [
+     "Uttar (N)",
+     "naksha me upar",
+     "compass/Dhruv tara"
+    ],
+    [
+     "Purva (E)",
+     "sooraj nikalta hai",
+     "subah sooraj"
+    ],
+    [
+     "Dakshin (S)",
+     "naksha me neeche",
+     "dhoop chhaya"
+    ],
+    [
+     "Pashchim (W)",
+     "sooraj dhalta hai",
+     "shaam sooraj"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sooraj kis disha se nikalta hai?",
+    "Compass kya dikhata hai?",
+    "Dhruv tara kis disha me hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shadow compass",
+   "text": "Ek danda gaad kar subah 9 baje uski chhaya ka nishaan lagao. 12 baje aur 3 baje dobara lagao - disha pata karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "disha (direction)",
+    "compass",
+    "nakshatra (star)",
+    "GPS"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sooraj kis disha se nikalta hai?",
+       "options": [
+        "purva",
+        "pashchim",
+        "uttar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Naksha me upar kaun si disha hoti hai?",
+       "options": [
+        "uttar",
+        "dakshin",
+        "purva"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Compress ki sui kis disha me rukti hai?",
+       "options": [
+        "uttar",
+        "purva",
+        "dakshin"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Disha ke 4 naam likho.",
+       "a": "Uttar, dakshin, purva, pashchim."
+      },
+      {
+       "q": "Dhoop aur chhaya se disha kaise pata karte hain?",
+       "a": "Dhoop me chhaya ki disha se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ghar se kisi jagah ka rasta likho disha ke saath (200 m purva, phir 50 m uttar...).",
+       "a": "Apne shabdon me likho: Disha ke 4 mukhya kon hote hain: uttar, dakshin, purva (east) aur pashchim (west). Subah sooraj purva se nikalta hai aur shaam ko pashchim me dhalta hai - isse disha pata chalti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Disha pata ho to raasta kabhi nahi khota."
+  }
+ ]
+}

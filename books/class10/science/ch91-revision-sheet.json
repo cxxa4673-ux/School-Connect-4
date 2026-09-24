@@ -1,0 +1,145 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 1,
+  "chapterTitle": "Chemical Reactions and Equations",
+  "level": "senior"
+ },
+ "chapterNo": 91,
+ "chapterTitle": "Revision Sheet aur Exam Tips",
+ "slug": "ch91-revision-sheet",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+  },
+  {
+   "type": "h2",
+   "text": "Chapter-wise mudde"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.1",
+   "items": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me... - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Poori book ka revision: chapter-wise mudde aur zaroori shabd - exam se pehle 20 minute me dohrao."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chemical Reactions and Equations: Balancing ke steps",
+    "Acids, Bases and Salts: poora paath",
+    "Metals and Non-metals: poora paath",
+    "Carbon and its Compounds: poora paath",
+    "Life Processes: poora paath",
+    "Control and Coordination: poora paath",
+    "How do Organisms Reproduce?: poora paath",
+    "Heredity: poora paath",
+    "Light - Reflection and Refraction: poora paath",
+    "The Human Eye and the Colourful World: poora paath",
+    "Electricity: poora paath",
+    "Magnetic Effects of Electric Current: poora paath",
+    "Our Environment: poora paath"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Zaroori shabd / terms"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 91.2",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: Chemical Reactions and Equations: Balancing ke steps."
+   ],
+   "answers": [
+    "Chemical Reactions and Equations: Balancing ke steps"
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "10% niyam",
+    "DNA",
+    "Fleming ka niyam",
+    "Ohm ka niyam",
+    "Tyndall",
+    "accommodation",
+    "adhatu",
+    "aml (acid)",
+    "asexual",
+    "auxin",
+    "biodegradable",
+    "catenation",
+    "chumbkiya kshetra",
+    "contraception",
+    "cornea",
+    "corrosion",
+    "current",
+    "darpan sutra",
+    "dhatu",
+    "dhatukarma",
+    "dioptre",
+    "dispersion",
+    "dominant",
+    "earthing",
+    "fertilisation",
+    "food chain",
+    "functional group",
+    "gene",
+    "goitre",
+    "hormone",
+    "induced current",
+    "kWh",
+    "kriyashilta shreni",
+    "kshaar (base)",
+    "lens sutra",
+    "mishradhatu",
+    "nephron",
+    "neuron",
+    "neutralisation",
+    "ozone",
+    "parivahan",
+    "phenotype",
+    "praksh sanshleshan",
+    "pratirodh",
+    "rancidity",
+    "rasayanik abhikriya",
+    "recessive",
+    "recycling",
+    "redox",
+    "reflection",
+    "reflex action",
+    "refraction",
+    "sabun",
+    "samrupiy shreni",
+    "santulit samikaran",
+    "sanyojak bandh",
+    "scattering",
+    "sexual",
+    "shakti",
+    "shwasan"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Pehle woh chapters karo jinke marks zyada hain (board ki unit-wise weightage book ke aage likhi hai).",
+    "Har chapter ke \"Board ki drishti se\" box ko ek baar zaroor padho - usme wahi galtiyan likhi hain jo marks katati hain.",
+    "Numerical me formula, substitution, unit - teeno likho.",
+    "Answer ki bhasha saaf rakho; heading aur points me likhne se examiner ko marks dene me aasani hoti hai."
+   ]
+  }
+ ]
+}

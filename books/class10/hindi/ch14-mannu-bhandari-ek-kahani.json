@@ -1,0 +1,387 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 14,
+  "chapterTitle": "Mannu Bhandari - Ek Kahani Yah Bhi",
+  "level": "secondary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Mannu Bhandari - Ek Kahani Yah Bhi",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mannu Bhandari - Ek Kahani Yah Bhi - kahani | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Mannu Bhandari ki kahani - stri ke anubhav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Mannu Bhandari - Ek Kahani Yah Bhi - kahani | bhav-arth, shabd aur board-style abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"mannu bhandari\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mannu Bhandari - Ek Kahani Yah Bhi - kahani | bhav-arth, shabd aur board-style abhyas.",
+    "Mannu Bhandari ki kahani - stri ke anubhav.",
+    "\"mannu bhandari\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vivah aur parivar me nayi bahu ki sthiti."
+  },
+  {
+   "type": "p",
+   "text": "Stri ki asmita (identity) aur sapne."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "Vivah aur parivar me nayi bahu ki sthiti. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Vivah aur parivar me nayi bahu ki sthiti.",
+    "Stri ki asmita (identity) aur sapne."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samajik apekshaon (expectations) ka dabaav."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me satya aur narmi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Samajik apekshaon (expectations) ka dabaav. - ise apne shabdon me samjhao.",
+    "\"parivar\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Samajik apekshaon (expectations) ka dabaav.",
+    "\"parivar\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: stri-vimarsh, parivar aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Asmita",
+     "identity"
+    ],
+    [
+     "Apeksha",
+     "expectation"
+    ],
+    [
+     "Dabaav",
+     "pressure"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kahani ka vishay kya hai?",
+    "Bahu ki sthiti kaisi thi?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Respect talk",
+   "text": "Ghar me sabki raay ka samman par 4 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mannu bhandari",
+    "stri",
+    "parivar",
+    "asmita"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: stri-vimarsh wale prashn me aaj ke sandarbh bhi jodo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: mannu bhandari, stri, parivar, asmita.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Mannu Bhandari ki kahani - stri ke anubhav",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Vivah aur parivar me nayi bahu ki sthiti",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Mannu Bhandari - Ek Kahani Yah Bhi - kahani | bhav-arth, shabd aur board-style abhyas\nKathan II: Mannu Bhandari ki kahani - stri ke anubhav",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Vivah aur parivar me nayi bahu ki sthiti\nKathan II: Apeksha - pressure",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Apeksha expectation hai)",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Samajik apekshaon (expectations) ka dabaav\nKathan II: Bhasha me satya aur narmi",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      },
+      {
+       "q": "Kathan I: Vishay: stri-vimarsh, parivar aur samaj\nKathan II: Asmita - expectation",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 1,
+       "a": "Kathan I sahi hai, Kathan II galat hai. (Asmita identity hai)",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Path-avagrah aur vyakaran (2-2 mark)",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Mannu Bhandari ki kahani - stri ke anubhav. Vivah aur parivar me nayi bahu ki sthiti.",
+       "marks": 2
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Mannu Bhandari ki kahani - stri ke anubhav. Vivah aur parivar me nayi bahu ki sthiti.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 4,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Asmita\" aur \"Apeksha\" me do farak likho.",
+       "a": "Asmita - identity; Apeksha - expectation",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Mannu Bhandari - Ek Kahani Yah Bhi - kahani | bhav-arth, shabd aur...",
+       "a": "Mannu Bhandari - Ek Kahani Yah Bhi - kahani | bhav-arth, shabd aur board-style abhyas",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Mannu Bhandari ki kahani - stri ke anubhav",
+       "a": "Mannu Bhandari ki kahani - stri ke anubhav",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Vivah aur parivar me nayi bahu ki sthiti",
+       "a": "Vivah aur parivar me nayi bahu ki sthiti",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Rachnatmak lekhan / deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Mannu Bhandari ki kahani - stri ke anubhav. Vivah aur parivar me nayi bahu ki sthiti.",
+       "marks": 5
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case / srota-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Mannu Bhandari - Ek Kahani Yah Bhi - kahani | bhav-arth, shabd aur board-style abhyas Mannu Bhandari ki kahani - stri ke anubhav. Vivah aur parivar me nayi bahu ki sthiti",
+       "sub": [
+        {
+         "q": "Passage ke anusaar mannu bhandari ke baare me likha hai - do line me batao.",
+         "a": "Mannu Bhandari - Ek Kahani Yah Bhi - kahani | bhav-arth, shabd aur board-style abhyas",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Mannu Bhandari ki kahani - stri ke anubhav",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Vivah aur parivar me nayi bahu ki sthiti",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 36,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Is paath ka mool vishay?",
+    "options": [
+     "Mannu Bhandari ki kahani - stri ke anubhav",
+     "khel",
+     "vyapar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kavi/lekhak ka sandesh?",
+    "options": [
+     "Vivah aur parivar me nayi bahu ki sthiti",
+     "maza",
+     "dhan"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Ek shabd ka arth likho.",
+    "a": "Apne shabdon me likho: Mannu Bhandari ki kahani - stri ke anubhav. Vivah aur parivar me nayi bahu ki sthiti."
+   },
+   {
+    "q": "Patra/kavi ka naam likho.",
+    "a": "Apne shabdon me likho: Mannu Bhandari ki kahani - stri ke anubhav. Vivah aur parivar me nayi bahu ki sthiti."
+   }
+  ],
+  "long": [
+   {
+    "q": "Paath ka saar 6-8 line me likho.",
+    "a": "Saar: Mannu Bhandari ki kahani - stri ke anubhav. Vivah aur parivar me nayi bahu ki sthiti."
+   },
+   {
+    "q": "Ise aaj ke samaj se jodo (5 line).",
+    "a": "Kaaran ke saath likho - 2-3 bindu do."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Is vishay par apna vichaar likho (4 line).",
+    "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+   }
+  ]
+ }
+}

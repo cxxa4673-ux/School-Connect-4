@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 3,
+  "chapterTitle": "Fruits and Their Seasons",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Fruits and Their Seasons",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Fruits and Their Seasons (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Har fal ka apna mausam (season) hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.1",
+   "items": [
+    "Fruits and Their Seasons (GK) - padho, samjho, karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"aam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Fruits and Their Seasons (GK) - padho, samjho, karo.",
+    "Har fal ka apna mausam (season) hota hai.",
+    "\"aam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Garmi me aam, tarbooz, kharbooja."
+  },
+  {
+   "type": "p",
+   "text": "Sardi me santara, seb, gajar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.2",
+   "items": [
+    "Garmi me aam, tarbooz, kharbooja. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Garmi me aam, tarbooz, kharbooja."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Barish me jamun, anar."
+  },
+  {
+   "type": "p",
+   "text": "Mausami fal khana swasthya ke liye achha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 3.3",
+   "items": [
+    "Mausami fal khana swasthya ke liye achha. - ise apne shabdon me samjhao.",
+    "\"santara\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mausami fal khana swasthya ke liye achha.",
+    "\"santara\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mausam",
+    "Fal"
+   ],
+   "rows": [
+    [
+     "Garmi",
+     "aam, tarbooz"
+    ],
+    [
+     "Sardi",
+     "santara, seb"
+    ],
+    [
+     "Barish",
+     "jamun, anar"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Garmi ka raja fal kaun?",
+    "Sardi me kaun se fal milte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Season list",
+   "text": "Teen mausam ke fal likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aam",
+    "tarbooz",
+    "santara",
+    "jamun"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Fruits and Their Seasons ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Har fal ka apna mausam (season) hota hai",
+        "Ye baat paath me nahi aati",
+        "Iska Fruits and Their Seasons se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fruits and Their Seasons ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Garmi me aam, tarbooz, kharbooja",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Fruits and Their Seasons ke bare me ek line likho.",
+       "a": "Har fal ka apna mausam (season) hota hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: aam"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Fruits and Their Seasons par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Social Science",
+  "chapterNo": 1,
+  "chapterTitle": "The Story of Indian Farming",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "The Story of Indian Farming",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bharat ki kheti - 10,000 saal purani kahani!"
+  },
+  {
+   "type": "p",
+   "text": "Kheti ki shuruaat Bharat me lagbhag 7000-9000 saal pehle hui - Mehrgarh (Balochistan) me gehun aur jau ugaaye gaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Bharat ki kheti - 10,000 saal purani kahani! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kheti (farming)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bharat ki kheti - 10,000 saal purani kahani!",
+    "Kheti ki shuruaat Bharat me lagbhag 7000-9000 saal pehle hui - Mehrgarh (Balochistan) me gehun aur jau ugaaye gaye.",
+    "\"kheti (farming)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Fasal ka chunav mausam par nirbhar karta hai - kharif (monsoon), rabi (sardi), zaid (garmi)."
+  },
+  {
+   "type": "p",
+   "text": "Sinchai ke tarike badle - kuan, nahar, talaab, aur aaj drip/trickle sinchai aur sprinkler."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Fasal ka chunav mausam par nirbhar karta hai - kharif (monsoon), rabi (sardi), zaid... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Fasal ka chunav mausam par nirbhar karta hai - kharif (monsoon), rabi (sardi), zaid (garmi).",
+    "Sinchai ke tarike badle - kuan, nahar, talaab, aur aaj drip/trickle sinchai aur sprinkler."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hari kranti (1960-70) me M.S. Swaminathan aur Norman Borlaug ki madad se gehun-chawal ki paidavar badhi."
+  },
+  {
+   "type": "p",
+   "text": "Aaj ke chunaute: kam zameen, zyada log, paani ki kami, mitti ka kharab hona aur jeev-vividhta ka nuksan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "Swaminathan aur Norman Borlaug ki madad se gehun-chawal ki paidavar badhi. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"rabi\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Swaminathan aur Norman Borlaug ki madad se gehun-chawal ki paidavar badhi.",
+    "Aaj ke chunaute: kam zameen, zyada log, paani ki kami, mitti ka kharab hona aur jeev-vividhta ka nuksan.",
+    "\"rabi\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jaivik kheti (organic farming) phir se lokpriya ho rahi hai - bina rasayanik khad ke."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Fasal-ritu",
+    "Mausam",
+    "Fasal"
+   ],
+   "rows": [
+    [
+     "Kharif",
+     "monsoon (June-Oct)",
+     "dhan, makka, kapas"
+    ],
+    [
+     "Rabi",
+     "sardi (Oct-March)",
+     "gehun, chana, sarson"
+    ],
+    [
+     "Zaid",
+     "garmi",
+     "kheera, tarbooz, moong"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kheti ki shuruaat kitne saal pehle hui?",
+    "Kharif aur rabi fasal me kya farak hai?",
+    "Hari kranti kya thi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Crop calendar",
+   "text": "Apne ilaake me saal bhar kaun-kaun si fasal boyi aur kaati jaati hai - 12 mahine ka chart banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kheti (farming)",
+    "kharif",
+    "rabi",
+    "sinchai (irrigation)",
+    "hari kranti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kharif fasal kis mausam me hoti hai?",
+       "options": [
+        "monsoon",
+        "sardi",
+        "garmi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gehun kaun si fasal hai?",
+       "options": [
+        "rabi",
+        "kharif",
+        "zaid"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hari kranti kis kshetra me hui?",
+       "options": [
+        "kheti",
+        "udhyog",
+        "shiksha"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sinchai ke 3 purane tarike likho.",
+       "a": "Kuan, nahar, talaab."
+      },
+      {
+       "q": "Jaivik kheti ka matlab?",
+       "a": "Bina rasayanik khad ke kheti."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kisan ki ek din ki mehnat likho - 5 line.",
+       "a": "Apne shabdon me likho: Kheti ki shuruaat Bharat me lagbhag 7000-9000 saal pehle hui - Mehrgarh (Balochistan) me gehun aur jau ugaaye gaye. Fasal ka chunav mausam par nirbhar karta hai - kharif (monsoon), rabi (sardi), zaid (garmi)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kheti hamari sabhyata ki jad hai - kisan ka samman karo."
+  }
+ ]
+}

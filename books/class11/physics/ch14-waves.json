@@ -1,0 +1,434 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 14,
+  "chapterTitle": "Waves",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Waves",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Waves - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Tarang (wave) - urja aur sandesh ek sthaan se doosre tak bina padarth ke."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Waves - concept + numerical, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"waves\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Waves - concept + numerical, board pattern me.",
+    "Tarang (wave) - urja aur sandesh ek sthaan se doosre tak bina padarth ke.",
+    "\"waves\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anupreshi (longitudinal) aur anuprasth (transverse) tarang: dhwani anupreshi, prakash anuprasth."
+  },
+  {
+   "type": "p",
+   "text": "Tarang ki rashi: aayam (A), tatkalamb (wavelength lambda), aavritti (f), chaal v = f lambda."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "Anupreshi (longitudinal) aur anuprasth (transverse) tarang: dhwani anupreshi, prakash... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Anupreshi (longitudinal) aur anuprasth (transverse) tarang: dhwani anupreshi, prakash anuprasth.",
+    "Tarang ki rashi: aayam (A), tatkalamb (wavelength lambda), aavritti (f), chaal v = f lambda."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tarang ke kism: yantrik (mechanical) aur vidyut-chumbakiya (EM)."
+  },
+  {
+   "type": "p",
+   "text": "Superposition ka siddhant: do tarangon ka jod - vyatikaran (interference) banti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Tarang ke kism: yantrik (mechanical) aur vidyut-chumbakiya (EM). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"waves\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Tarang ke kism: yantrik (mechanical) aur vidyut-chumbakiya (EM).",
+    "Superposition ka siddhant: do tarangon ka jod - vyatikaran (interference) banti hai.",
+    "\"waves\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kampan (standing) tarang: node (shant bindu) aur antinode (adhiktam)."
+  },
+  {
+   "type": "p",
+   "text": "Dhwani (sound) ki chaal: thos me sabse tez, drav me madhyam, gais me dheemi; hawa me lagbhag 340 m/s."
+  },
+  {
+   "type": "p",
+   "text": "Dhwani ka partav (reflection) se pratidhwani (echo); 17 m se zyada doori chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Beech (beat) - do sameep aavritti ki tarang se; beat frequency = f1 - f2."
+  },
+  {
+   "type": "p",
+   "text": "Doppler prabhav: paas aati dhwani tez (uchch swar), door jaati dheemi - ambulance ka siren."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Madhyam",
+    "Dhwani ki chaal"
+   ],
+   "rows": [
+    [
+     "Thos (steel)",
+     "sabse tez"
+    ],
+    [
+     "Drav (paani)",
+     "madhyam"
+    ],
+    [
+     "Gais (hawa)",
+     "340 m/s"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "v = f lambda ka matlab likho.",
+    "Node aur antinode kya hain?",
+    "Doppler prabhav ka ek udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Echo timing",
+   "text": "Kisi khali kamre ya deewar ke saamne taali bajao - pratidhwani sunai di? 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "waves"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: v = f lambda, beat aur Doppler - teen sawaalon ki taiyari karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: waves.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "v = ?",
+       "options": [
+        "f lambda",
+        "f/lambda",
+        "lambda/f"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Dhwani kis tarah ki tarang?",
+       "options": [
+        "anupreshi",
+        "anuprasth",
+        "EM"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Hawa me dhwani ki chaal?",
+       "options": [
+        "340 m/s",
+        "3 x 10^8",
+        "1500"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Pratidhwani ke liye doori?",
+       "options": [
+        "17 m",
+        "5 m",
+        "100 m"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Beat frequency?",
+       "options": [
+        "f1 - f2",
+        "f1 + f2",
+        "f1/f2"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Waves - concept + numerical, board pattern me\nKathan II: Tarang (wave) - urja aur sandesh ek sthaan se doosre tak bina padarth ke",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Tarang ke 2 prakar likho.",
+       "a": "Anupreshi aur anuprasth.",
+       "marks": 2
+      },
+      {
+       "q": "Thos me dhwani tez kyun?",
+       "a": "Anu paas-paas hote hain.",
+       "marks": 2
+      },
+      {
+       "q": "Doppler prabhav kya hai?",
+       "a": "Chaal ke karan aavritti me badlav.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Thos (steel)\" aur \"Drav (paani)\" me do farak likho.",
+       "a": "Thos (steel) - sabse tez; Drav (paani) - madhyam",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Superposition ka siddhant: do tarangon ka jod - vyatikaran...",
+       "a": "Superposition ka siddhant: do tarangon ka jod - vyatikaran (interference) banti hai",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Waves - concept + numerical, board pattern me",
+       "a": "Waves - concept + numerical, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Tarang (wave) - urja aur sandesh ek sthaan se doosre tak bina padarth...",
+       "a": "Tarang (wave) - urja aur sandesh ek sthaan se doosre tak bina padarth ke",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Waves - concept + numerical, board pattern me Tarang (wave) - urja aur sandesh ek sthaan se doosre tak bina padarth ke. Anupreshi (longitudinal) aur anuprasth (transverse) tarang: dhwani anupreshi, prakash anuprasth",
+       "sub": [
+        {
+         "q": "Passage ke anusaar waves ke baare me likha hai - do line me batao.",
+         "a": "Waves - concept + numerical, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Tarang (wave) - urja aur sandesh ek sthaan se doosre tak bina padarth ke",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Anupreshi (longitudinal) aur anuprasth (transverse) tarang: dhwani anupreshi, prakash anuprasth",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Ek tarang ki aavritti 500 Hz aur tatkalamb 0.68 m hai - chaal nikaalo.",
+       "a": "v = 500 x 0.68 = 340 m/s.",
+       "marks": 5
+      },
+      {
+       "q": "Kampan tarang me node aur antinode ka varnan karo.",
+       "a": "Node - shant; antinode - adhiktam visthapan.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "v = ?",
+    "options": [
+     "f lambda",
+     "f/lambda",
+     "lambda/f"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dhwani kis tarah ki tarang?",
+    "options": [
+     "anupreshi",
+     "anuprasth",
+     "EM"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hawa me dhwani ki chaal?",
+    "options": [
+     "340 m/s",
+     "3 x 10^8",
+     "1500"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Pratidhwani ke liye doori?",
+    "options": [
+     "17 m",
+     "5 m",
+     "100 m"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Beat frequency?",
+    "options": [
+     "f1 - f2",
+     "f1 + f2",
+     "f1/f2"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Tarang ke 2 prakar likho.",
+    "a": "Anupreshi aur anuprasth."
+   },
+   {
+    "q": "Thos me dhwani tez kyun?",
+    "a": "Anu paas-paas hote hain."
+   },
+   {
+    "q": "Doppler prabhav kya hai?",
+    "a": "Chaal ke karan aavritti me badlav."
+   }
+  ],
+  "long": [
+   {
+    "q": "Ek tarang ki aavritti 500 Hz aur tatkalamb 0.68 m hai - chaal nikaalo.",
+    "a": "v = 500 x 0.68 = 340 m/s."
+   },
+   {
+    "q": "Kampan tarang me node aur antinode ka varnan karo.",
+    "a": "Node - shant; antinode - adhiktam visthapan."
+   },
+   {
+    "q": "Dhwani ke 3 upyog hamesha ke jeevan se likho.",
+    "a": "Baatchit, sangeet, sonar/ultrasound."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Bus ke horn se Doppler prabhav samjhao - 4 line likho.",
+    "a": "Paas tez, door dheemi swar."
+   }
+  ]
+ }
+}

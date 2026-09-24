@@ -1,0 +1,426 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 18,
+  "chapterTitle": "Neural Control and Coordination",
+  "level": "senior"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Neural Control and Coordination",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Neural Control and Coordination - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Tantrika tantra (nervous system) - sandesh bhejna aur niyantran."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.1",
+   "items": [
+    "Neural Control and Coordination - NCERT base, apni writing, board pattern me. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"neural control and coordination\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Neural Control and Coordination - NCERT base, apni writing, board pattern me.",
+    "Tantrika tantra (nervous system) - sandesh bhejna aur niyantran.",
+    "\"neural control and coordination\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Neuron ki banaavat: koshika kaya, dendrite, axon, myelin sheath, synapse."
+  },
+  {
+   "type": "p",
+   "text": "Tantrika tantra ke bhaag: kendra (brain + spinal cord) aur periferi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.2",
+   "items": [
+    "Neuron ki banaavat: koshika kaya, dendrite, axon, myelin sheath, synapse. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Neuron ki banaavat: koshika kaya, dendrite, axon, myelin sheath, synapse.",
+    "Tantrika tantra ke bhaag: kendra (brain + spinal cord) aur periferi."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mastishk (brain) ke bhaag: cerebrum (sochna), cerebellum (santulan), medulla (shaans), thalamus, hypothalamus."
+  },
+  {
+   "type": "p",
+   "text": "Mastishk ke 3 aavran (meninges) aur CSF - raksha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 18.3",
+   "items": [
+    "Mastishk (brain) ke bhaag: cerebrum (sochna), cerebellum (santulan), medulla (shaans),... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"neural control and coordination\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Mastishk (brain) ke bhaag: cerebrum (sochna), cerebellum (santulan), medulla (shaans), thalamus, hypothalamus.",
+    "Mastishk ke 3 aavran (meninges) aur CSF - raksha.",
+    "\"neural control and coordination\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rsaa (reflex action) aur reflex arc - turant kriya spine se."
+  },
+  {
+   "type": "p",
+   "text": "Sandesh ka parivahan: vidyut-sanket (electrical) aur rasayanik (neurotransmitter)."
+  },
+  {
+   "type": "p",
+   "text": "Snaayu (nerve) ke prakar: sensory, motor aur mixed - aur autonomic (sympathetic/parasympathetic)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Cerebrum",
+     "soch aur ichchha"
+    ],
+    [
+     "Cerebellum",
+     "santulan"
+    ],
+    [
+     "Medulla",
+     "shaans aur hriday"
+    ],
+    [
+     "Hypothalamus",
+     "bhookh aur taap"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Neuron ke bhaag likho.",
+    "Reflex action kya hai?",
+    "Cerebellum ka kaam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Reflex test",
+   "text": "Halke se hath hatheli par chhu kar dekho - ungliyan apne aap mudi? 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "neural control and coordination"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: mastishk ke bhaag aur reflex arc - diagram ke saath yaad karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: neural control and coordination.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Santulan ka kendra?",
+       "options": [
+        "cerebellum",
+        "cerebrum",
+        "medulla"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Shaans ka niyantran?",
+       "options": [
+        "medulla",
+        "thalamus",
+        "cerebrum"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Neuron ka lamha (long) bhaag?",
+       "options": [
+        "axon",
+        "dendrite",
+        "kaya"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Reflex action kahan se?",
+       "options": [
+        "spinal cord",
+        "cerebrum",
+        "cerebellum"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "CSF ka kaam?",
+       "options": [
+        "shock se raksha",
+        "shaans",
+        "pachan"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Neural Control and Coordination - NCERT base, apni writing, board pattern me\nKathan II: Tantrika tantra (nervous system) - sandesh bhejna aur niyantran",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Nervous system ke 2 bhaag likho.",
+       "a": "Central aur peripheral.",
+       "marks": 2
+      },
+      {
+       "q": "Neurotransmitter kya hai?",
+       "a": "Rasayan jo synapse par sandesh pahunchata hai.",
+       "marks": 2
+      },
+      {
+       "q": "Sympathetic aur parasympathetic me farak.",
+       "a": "Emergency aur aaram ke liye.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Cerebrum\" aur \"Cerebellum\" me do farak likho.",
+       "a": "Cerebrum - soch aur ichchha; Cerebellum - santulan",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Neural Control and Coordination - NCERT base, apni writing, board...",
+       "a": "Neural Control and Coordination - NCERT base, apni writing, board pattern me",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Tantrika tantra (nervous system) - sandesh bhejna aur niyantran",
+       "a": "Tantrika tantra (nervous system) - sandesh bhejna aur niyantran",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Neuron ki banaavat: koshika kaya, dendrite, axon, myelin sheath,...",
+       "a": "Neuron ki banaavat: koshika kaya, dendrite, axon, myelin sheath, synapse",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Neural Control and Coordination - NCERT base, apni writing, board pattern me Tantrika tantra (nervous system) - sandesh bhejna aur niyantran. Neuron ki banaavat: koshika kaya, dendrite, axon, myelin sheath, synapse",
+       "sub": [
+        {
+         "q": "Passage ke anusaar neural control and coordination ke baare me likha hai - do line me batao.",
+         "a": "Neural Control and Coordination - NCERT base, apni writing, board pattern me",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Tantrika tantra (nervous system) - sandesh bhejna aur niyantran",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Neuron ki banaavat: koshika kaya, dendrite, axon, myelin sheath, synapse",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Mastishk ke bhaag aur unke kaam likho (6 line).",
+       "a": "Cerebrum, cerebellum, medulla, thalamus.",
+       "marks": 5
+      },
+      {
+       "q": "Reflex arc ka varnan karo.",
+       "a": "Receptor, sensory neuron, spinal cord, motor neuron, effector.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Santulan ka kendra?",
+    "options": [
+     "cerebellum",
+     "cerebrum",
+     "medulla"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Shaans ka niyantran?",
+    "options": [
+     "medulla",
+     "thalamus",
+     "cerebrum"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Neuron ka lamha (long) bhaag?",
+    "options": [
+     "axon",
+     "dendrite",
+     "kaya"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Reflex action kahan se?",
+    "options": [
+     "spinal cord",
+     "cerebrum",
+     "cerebellum"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "CSF ka kaam?",
+    "options": [
+     "shock se raksha",
+     "shaans",
+     "pachan"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Nervous system ke 2 bhaag likho.",
+    "a": "Central aur peripheral."
+   },
+   {
+    "q": "Neurotransmitter kya hai?",
+    "a": "Rasayan jo synapse par sandesh pahunchata hai."
+   },
+   {
+    "q": "Sympathetic aur parasympathetic me farak.",
+    "a": "Emergency aur aaram ke liye."
+   }
+  ],
+  "long": [
+   {
+    "q": "Mastishk ke bhaag aur unke kaam likho (6 line).",
+    "a": "Cerebrum, cerebellum, medulla, thalamus."
+   },
+   {
+    "q": "Reflex arc ka varnan karo.",
+    "a": "Receptor, sensory neuron, spinal cord, motor neuron, effector."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Andhere se akele nikalna - kis ang ne kaam kiya? 4 line likho.",
+    "a": "Vyavharik upay likho - 3-4 bindu."
+   }
+  ]
+ }
+}

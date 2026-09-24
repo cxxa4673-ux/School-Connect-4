@@ -1,0 +1,442 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 7,
+  "chapterTitle": "Redox Reactions",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Redox Reactions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Redox Reactions - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Redox = redukshan (reduction) + oksidran (oxidation) - dono saath chalte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.1",
+   "items": [
+    "Redox Reactions - concept, formula aur board pattern me sawaal. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"redox reactions\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Redox Reactions - concept, formula aur board pattern me sawaal.",
+    "Redox = redukshan (reduction) + oksidran (oxidation) - dono saath chalte hain.",
+    "\"redox reactions\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Oksidran: electron ka hatna / oksidran sankhya badhna / hydrogen ghatna / oxygen badhna."
+  },
+  {
+   "type": "p",
+   "text": "Redukshan: electron ka milna / oksidran sankhya ghatna / hydrogen badhna / oxygen ghatna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.2",
+   "items": [
+    "Oksidran: electron ka hatna / oksidran sankhya badhna / hydrogen ghatna / oxygen badhna. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Oksidran: electron ka hatna / oksidran sankhya badhna / hydrogen ghatna / oxygen badhna.",
+    "Redukshan: electron ka milna / oksidran sankhya ghatna / hydrogen badhna / oxygen ghatna."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Oksidran sankhya (oxidation number) nikaalne ke niyam - free element 0, oxygen -2 (paroksaid me -1)."
+  },
+  {
+   "type": "p",
+   "text": "Oksidran (oxidising) aabhaas (agent) electron leta hai; apchayan (reducing) aabhaas deta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 7.3",
+   "items": [
+    "Oksidran sankhya (oxidation number) nikaalne ke niyam - free element 0, oxygen -2... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"redox reactions\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Oksidran sankhya (oxidation number) nikaalne ke niyam - free element 0, oxygen -2 (paroksaid me -1).",
+    "Oksidran (oxidising) aabhaas (agent) electron leta hai; apchayan (reducing) aabhaas deta hai.",
+    "\"redox reactions\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Santarpan (disproportionation): ek hi tatv ka oksidran aur apchayan - jaise H2O2 me."
+  },
+  {
+   "type": "p",
+   "text": "Redox samikaran santulit karne ka aayanan-electron vidhi."
+  },
+  {
+   "type": "p",
+   "text": "Redox aur vidyut-rasayan (electrochemistry) ka sambandh - galvanic cell me redox se bijli."
+  },
+  {
+   "type": "p",
+   "text": "Rozana ke udaharan: loha ka un (rusting), shvashan (respiration), dhatu ka nikala (extraction), aur photo."
+  },
+  {
+   "type": "p",
+   "text": "Board me redox samikaran santulit karna aur oksidran sankhya nikaalna zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "KMnO4 aur K2Cr2O7 - do pramukh oksidran aabhaas (acidic medium me)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Padarth",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "KMnO4",
+     "oksidran aabhaas (purple)"
+    ],
+    [
+     "K2Cr2O7",
+     "oksidran aabhaas (orange)"
+    ],
+    [
+     "H2S",
+     "apchayan aabhaas"
+    ],
+    [
+     "H2O2",
+     "dono kaam"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Oksidran aur redukshan me farak likho.",
+    "Oksidran sankhya nikaalne ka ek niyam likho.",
+    "Santarpan kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rust watch",
+   "text": "Ek lohe ki keel gili hawa me rakho aur ek sookhi - 2 din baad farak dekho. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "redox reactions"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: oxidation number ke rules + KMnO4/K2Cr2O7 wale samikaran - pakke."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: redox reactions.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain.",
+    "Derivation me har step likho; sirf final formula likhne par aadhe marks katte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Oksidran me electron?",
+       "options": [
+        "hatta hai",
+        "milta hai",
+        "same"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Oxygen ki oksidran sankhya (normally)?",
+       "options": [
+        "-2",
+        "+2",
+        "0"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "KMnO4 ka rang?",
+       "options": [
+        "purple",
+        "orange",
+        "green"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Redox me dono kriyaayein?",
+       "options": [
+        "saath chalte hain",
+        "alag",
+        "rukti"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "H2O2 ka vyaavhaar?",
+       "options": [
+        "dono (oxidant + reductant)",
+        "sirf oxidant",
+        "sirf reductant"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Redox Reactions - concept, formula aur board pattern me sawaal\nKathan II: Redox = redukshan (reduction) + oksidran (oxidation) - dono saath chalte hain",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Oxidation number ke 2 niyam likho.",
+       "a": "Free element 0; group 1 metals +1.",
+       "marks": 2
+      },
+      {
+       "q": "Loha ka un (rusting) ka samikaran likho.",
+       "a": "4Fe + 3O2 -> 2Fe2O3.",
+       "marks": 2
+      },
+      {
+       "q": "Redox ka ek rozana udaharan do.",
+       "a": "Shvashan (respiration).",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"KMnO4\" aur \"K2Cr2O7\" me do farak likho.",
+       "a": "KMnO4 - oksidran aabhaas (purple); K2Cr2O7 - oksidran aabhaas (orange)",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Redox samikaran santulit karne ka aayanan-electron vidhi",
+       "a": "Redox samikaran santulit karne ka aayanan-electron vidhi",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Board me redox samikaran santulit karna aur oksidran sankhya nikaalna...",
+       "a": "Board me redox samikaran santulit karna aur oksidran sankhya nikaalna zaroori hai",
+       "marks": 3
+      },
+      {
+       "q": "Kaaran ke saath samjhao: Board tip: oxidation number ke rules + KMnO4/K2Cr2O7 wale samikaran -...",
+       "a": "Board tip: oxidation number ke rules + KMnO4/K2Cr2O7 wale samikaran - pakke",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Redox Reactions - concept, formula aur board pattern me sawaal Redox = redukshan (reduction) + oksidran (oxidation) - dono saath chalte hain. Oksidran: electron ka hatna / oksidran sankhya badhna / hydrogen ghatna / oxygen badhna",
+       "sub": [
+        {
+         "q": "Passage ke anusaar redox reactions ke baare me likha hai - do line me batao.",
+         "a": "Redox Reactions - concept, formula aur board pattern me sawaal",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Redox = redukshan (reduction) + oksidran (oxidation) - dono saath chalte hain",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Oksidran: electron ka hatna / oksidran sankhya badhna / hydrogen ghatna / oxygen badhna",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    },
+    {
+     "name": "E. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "KMnO4 me Mn ki oksidran sankhya nikaalo.",
+       "a": "K +1, O -2 x 4 = -8; Mn +7.",
+       "marks": 5
+      },
+      {
+       "q": "Redox samikaran ko aayanan-electron vidhi se santulit karo (Fe2+ aur MnO4-).",
+       "a": "5Fe2+ + MnO4- + 8H+ -> 5Fe3+ + Mn2+ + 4H2O.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Oksidran me electron?",
+    "options": [
+     "hatta hai",
+     "milta hai",
+     "same"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Oxygen ki oksidran sankhya (normally)?",
+    "options": [
+     "-2",
+     "+2",
+     "0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "KMnO4 ka rang?",
+    "options": [
+     "purple",
+     "orange",
+     "green"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Redox me dono kriyaayein?",
+    "options": [
+     "saath chalte hain",
+     "alag",
+     "rukti"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "H2O2 ka vyaavhaar?",
+    "options": [
+     "dono (oxidant + reductant)",
+     "sirf oxidant",
+     "sirf reductant"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "Oxidation number ke 2 niyam likho.",
+    "a": "Free element 0; group 1 metals +1."
+   },
+   {
+    "q": "Loha ka un (rusting) ka samikaran likho.",
+    "a": "4Fe + 3O2 -> 2Fe2O3."
+   },
+   {
+    "q": "Redox ka ek rozana udaharan do.",
+    "a": "Shvashan (respiration)."
+   }
+  ],
+  "long": [
+   {
+    "q": "KMnO4 me Mn ki oksidran sankhya nikaalo.",
+    "a": "K +1, O -2 x 4 = -8; Mn +7."
+   },
+   {
+    "q": "Redox samikaran ko aayanan-electron vidhi se santulit karo (Fe2+ aur MnO4-).",
+    "a": "5Fe2+ + MnO4- + 8H+ -> 5Fe3+ + Mn2+ + 4H2O."
+   },
+   {
+    "q": "Santarpan ka ek udaharan likho.",
+    "a": "2H2O2 -> 2H2O + O2."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Photo (photography) me redox ka kaam likho - 4 line.",
+    "a": "AgBr ka apchayan - silver kaale bindu."
+   }
+  ]
+ }
+}

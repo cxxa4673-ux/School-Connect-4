@@ -1,0 +1,41 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "tagline": "Class 1 School Subjects - GK, Drawing, Rhymes aur Computers (26 units)",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class1/school-extra/ch01-my-body-parts.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch02-my-family.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch03-colours-around-us.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch04-animals-around-us.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch05-fruits-vegetables.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch06-good-manners.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch07-safety-rules.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch08-my-school.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch09-lines-and-shapes.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch10-colouring-fun.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch11-draw-a-fruit.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch12-draw-an-animal.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch13-pattern.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch14-draw-your-home.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch15-twinkle-twinkle.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch16-machhli-jal-ki-rani.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch17-lakdi-ki-kathi.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch18-aaloo-bola.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch19-thirsty-crow.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch20-lion-and-mouse.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch21-what-is-computer.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch22-parts-of-computer.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch23-using-the-mouse.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch24-using-the-keyboard.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch25-paint-drawing.json",
+  "/home/user/School-Connect-4/books/class1/school-extra/ch26-computer-care.json"
+ ],
+ "coverArt": "books/assets/school-extra-cover.jpg",
+ "howToUse": "Har unit padho, ghar par abhyas karo, phir abhyas ke prashn likho."
+}

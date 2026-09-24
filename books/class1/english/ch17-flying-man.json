@@ -1,0 +1,210 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 17,
+  "chapterTitle": "Flying Man",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Flying Man",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek aadmi udna chaahta tha. Uski kavita padho."
+  },
+  {
+   "type": "p",
+   "text": "Flying man, flying man,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.1",
+   "items": [
+    "\"flying\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "\"flying\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "up in the sky,"
+  },
+  {
+   "type": "p",
+   "text": "where are you going"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.2",
+   "items": [
+    "up in the sky, where are you going - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "up in the sky, where are you going"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "to, and why?"
+  },
+  {
+   "type": "p",
+   "text": "\"Over the mountains,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.3",
+   "items": [
+    "\"mountain (pahad)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "\"mountain (pahad)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "over the sea,"
+  },
+  {
+   "type": "p",
+   "text": "I am going to see"
+  },
+  {
+   "type": "p",
+   "text": "how the world looks to me.\""
+  },
+  {
+   "type": "p",
+   "text": "Flying man, flying man,"
+  },
+  {
+   "type": "p",
+   "text": "please come down."
+  },
+  {
+   "type": "p",
+   "text": "The children are waiting"
+  },
+  {
+   "type": "p",
+   "text": "in your little town."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Flying man kahan ja raha hai?",
+    "Wo duniya kaisi dekhna chaahta hai?",
+    "Bachche usse kya keh rahe hain?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "flying",
+    "sky",
+    "mountain (pahad)",
+    "sea (samundar)",
+    "world",
+    "town"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Grammar time - where"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Where are you going? Where do you live? Where is my bag?",
+    "Ab dost se poocho: Where is your home?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fun",
+   "title": "Mazedaar baat",
+   "text": "Aaj hum hawaai jahaaz aur helicopter me udte hain. Sabse pehle udne wale ne pankh wala plan banaya tha."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The flying man flies over the ___",
+       "options": [
+        "mountains",
+        "school",
+        "market"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The children are waiting in the ___",
+       "options": [
+        "town",
+        "sea",
+        "cloud"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The flying man wants to see the ___",
+       "options": [
+        "world",
+        "moon",
+        "sun"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What can fly in the sky? Write two things.",
+       "a": "Aeroplane and bird."
+      },
+      {
+       "q": "Would you like to fly? Why?",
+       "a": "Yes, to see the world from above (accept any sensible reason)."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write: Where do you live?",
+       "a": "I live in ___ (apne sheher ka naam)."
+      },
+      {
+       "q": "Write two things you see from a high building.",
+       "a": "Roads and trees (any two)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bade sapne dekho aur unhe paane ke liye mehnat karo."
+  }
+ ]
+}

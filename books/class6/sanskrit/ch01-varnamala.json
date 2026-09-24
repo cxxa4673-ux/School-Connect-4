@@ -1,0 +1,213 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 1,
+  "chapterTitle": "Vayam Varnamalam Pathamah (Varnamala)",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Vayam Varnamalam Pathamah (Varnamala)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vayam Varnamalam Pathamah (Varnamala) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit ki varnamala (alphabet) - svar aur vyanjan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "Vayam Varnamalam Pathamah (Varnamala) - shabd-arth, vakya aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"varnamala\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Vayam Varnamalam Pathamah (Varnamala) - shabd-arth, vakya aur abhyas.",
+    "Sanskrit ki varnamala (alphabet) - svar aur vyanjan.",
+    "\"varnamala\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Svar (vowels) - a, aa, i, ee, u, oo, ri, e, ai, o, au."
+  },
+  {
+   "type": "p",
+   "text": "Vyanjan (consonants) - ka varga se ha tak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "Svar (vowels) - a, aa, i, ee, u, oo, ri, e, ai, o, au. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Svar (vowels) - a, aa, i, ee, u, oo, ri, e, ai, o, au.",
+    "Vyanjan (consonants) - ka varga se ha tak."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Varnamala padhne se uchcharan (pronunciation) saaf hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit ki lipi Devanagari hai - yahan roman me likha hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "Varnamala padhne se uchcharan (pronunciation) saaf hota hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"vyanjan\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Varnamala padhne se uchcharan (pronunciation) saaf hota hai.",
+    "Sanskrit ki lipi Devanagari hai - yahan roman me likha hai.",
+    "\"vyanjan\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Abhyas: svar aur vyanjan zor se bolo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Svar",
+    "Uchcharan"
+   ],
+   "rows": [
+    [
+     "a",
+     "jaise \"kamal\" me"
+    ],
+    [
+     "aa",
+     "jaise \"aam\" me"
+    ],
+    [
+     "i / ee",
+     "jaise \"in\" / \"teen\""
+    ],
+    [
+     "u / oo",
+     "jaise \"un\" / \"poon\"]"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sanskrit me kitne svar hain?",
+    "Vyanjan ka ek udaharan do?",
+    "Roman lipi kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Varnamala chant",
+   "text": "Svar aur vyanjan zor se 5 baar bolo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "varnamala",
+    "svar",
+    "vyanjan",
+    "devanagari"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "varnamala ka matlab kya hai?",
+       "options": [
+        "Sanskrit ki varnamala (alphabet) - svar aur vyanjan",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "Svar (vowels) - a, aa, i, ee, u, oo, ri, e, ai, o, au",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Sanskrit ki varnamala (alphabet) - svar aur vyanjan. Svar (vowels) - a, aa, i, ee, u, oo, ri, e, ai, o, au."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Sanskrit ki varnamala (alphabet) - svar aur vyanjan. Svar (vowels) - a, aa, i, ee, u, oo, ri, e, ai, o, au."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: Sanskrit ki varnamala (alphabet) - svar aur vyanjan. Svar (vowels) - a, aa, i, ee, u, oo, ri, e, ai, o, au."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Sanskrit ki varnamala (alphabet) - svar aur vyanjan. Svar (vowels) - a, aa, i, ee, u, oo, ri, e, ai, o, au."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 5 minute varnamala zor se bolo - uchcharan saaf hoga."
+  }
+ ]
+}

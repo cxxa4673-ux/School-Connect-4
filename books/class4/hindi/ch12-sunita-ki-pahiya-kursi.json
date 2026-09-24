@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 12,
+  "chapterTitle": "Sunita ki Pahiya Kursi (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Sunita ki Pahiya Kursi (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sunita ki Pahiya Kursi (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Sunita ek divyang (differently-abled) bachchi - pahiya kursi (wheelchair) par."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Sunita ki Pahiya Kursi (Kahani) - kahani | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"sunita\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sunita ki Pahiya Kursi (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
+    "Sunita ek divyang (differently-abled) bachchi - pahiya kursi (wheelchair) par.",
+    "\"sunita\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Uska hosla (courage) aur padhai me aage badhna."
+  },
+  {
+   "type": "p",
+   "text": "School me uske saathi ka vyavhaar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Uska hosla (courage) aur padhai me aage badhna. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Uska hosla (courage) aur padhai me aage badhna.",
+    "School me uske saathi ka vyavhaar."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samanta (equality) aur samvedansheelta (sensitivity) ki seekh."
+  },
+  {
+   "type": "p",
+   "text": "Imaraan (building) me ramp aur elevator ki zaroorat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "Samanta (equality) aur samvedansheelta (sensitivity) ki seekh. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"hosla\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Samanta (equality) aur samvedansheelta (sensitivity) ki seekh.",
+    "Imaraan (building) me ramp aur elevator ki zaroorat.",
+    "\"hosla\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Himmat se badi se badi raah tay hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka sandesh: sabke liye saman avsar (equal opportunity)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Pahiya kursi",
+     "wheelchair"
+    ],
+    [
+     "Hosla",
+     "himmat"
+    ],
+    [
+     "Samvedansheelta",
+     "apnapan"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sunita kaise school jaati thi?",
+    "Saathiyon ne kaisa vyavhaar kiya?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Access check",
+   "text": "Apne school me 3 suvidha likho jo divyang ke liye hain."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sunita",
+    "pahiya kursi",
+    "hosla",
+    "samanta",
+    "madad"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sunita kis par chalti thi?",
+       "options": [
+        "pahiya kursi",
+        "cycle",
+        "ghode"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hosla ka matlab?",
+       "options": [
+        "himmat",
+        "darr",
+        "neend"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabke liye kya zaroori?",
+       "options": [
+        "saman avsar",
+        "bhedbhav",
+        "chhut"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Samvedansheelta ka matlab likho.",
+       "a": "Doosron ka dukh samajhna."
+      },
+      {
+       "q": "School me divyang bachchon ke liye ek suvidha likho.",
+       "a": "Ramp / elevator."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Sunita ki himmat par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Samanta ke liye 4 kadam likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek divyang mitra ki madad karne ka plan likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: samvedansheel bhasha likho - answers me bhi samman dikhe."
+  }
+ ]
+}

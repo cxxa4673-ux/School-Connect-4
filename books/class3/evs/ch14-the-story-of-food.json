@@ -1,0 +1,164 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 14,
+  "chapterTitle": "The Story of Food",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "The Story of Food",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Roti ped se aayi? Nahi - kisan, mitti, paani aur mehnat se!"
+  },
+  {
+   "type": "p",
+   "text": "Khaana banne ke liye kaee haath chalte hain - kisan beej boye, barsaat paani de, wo fasal kaate, dukan tak pahunche, phir humare rasoi me aaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Nahi - kisan, mitti, paani aur mehnat se! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"kisan (farmer)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Nahi - kisan, mitti, paani aur mehnat se!",
+    "Khaana banne ke liye kaee haath chalte hain - kisan beej boye, barsaat paani de, wo fasal kaate, dukan tak pahunche, phir humare rasoi me aaye.",
+    "\"kisan (farmer)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chawal banne ke liye: dhaan boyo -> paani aur dhoop -> katai -> chawal.",
+    "Roti ke liye: gehu - peesana - aata - belna - aanch.",
+    "Doodh ke liye: gaay-bhains ki dekhbhal - doodh - dahi/maakhan."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Khaana humare ghar tak kaise pahunchta hai?",
+    "Kisan ka kya kaam hai?",
+    "Khaana barbaad karna kyun galat hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: Chawal banne ke liye: dhaan boyo -> paani aur dhoop -> katai -> chawal."
+   ],
+   "answers": [
+    "Chawal banne ke liye: dhaan boyo -> paani aur dhoop -> katai -> chawal."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Beej lagi",
+   "text": "Ek chana (ya moong) bhigokar geeli koton (cotton) me lapet kar rakho. Roz paani do. 3 din me ankur aayega. Uske badle me ek line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kisan (farmer)",
+    "fasal (crop)",
+    "beej (seed)",
+    "mehnat (hard work)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Khaana hum tak kaise aata hai?",
+       "options": [
+        "kisan aur mehnat se",
+        "dukan se hi",
+        "sirf paison se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fasal ko paani kaun deta hai?",
+       "options": [
+        "barsaat aur sinchai",
+        "bijli",
+        "hawa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chawal kis se banta hai?",
+       "options": [
+        "dhaan",
+        "gehu",
+        "makka"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Kisan ke do kaam likho.",
+       "a": "Beej bona, fasal katna."
+      },
+      {
+       "q": "Khaana barbaad kyun nahi karna chahiye?",
+       "a": "Kyunki usme kisan ki mehnat aur paani lagta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek beej se paudha banne tak ka safar likho.",
+       "a": "Beej -> ankur -> paudha -> phool -> phal/beej."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Ek chana (ya moong) bhigokar geeli koton (cotton) me lapet kar rakho. - ise apne shabdon me samjhao.",
+    "\"beej (seed)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek chana (ya moong) bhigokar geeli koton (cotton) me lapet kar rakho.",
+    "\"beej (seed)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Anaj ka samman karo - plate me bacha khaana mat chhodo."
+  }
+ ]
+}

@@ -1,0 +1,444 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 6,
+  "chapterTitle": "How Forces Affect Motion",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "How Forces Affect Motion",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bal, jadatva aur Newton ke teen niyam."
+  },
+  {
+   "type": "p",
+   "text": "Bal (force) dhakka ya khinchav hai - unit newton (N)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.1",
+   "items": [
+    "Bal, jadatva aur Newton ke teen niyam. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"bal\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bal, jadatva aur Newton ke teen niyam.",
+    "Bal (force) dhakka ya khinchav hai - unit newton (N).",
+    "\"bal\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage."
+  },
+  {
+   "type": "p",
+   "text": "Newton ka doosra niyam: F = ma - bal se tvaran paida hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.2",
+   "items": [
+    "Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi... - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage.",
+    "Newton ka doosra niyam: F = ma - bal se tvaran paida hota hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Newton ka teesra niyam: har kriya ki barabar aur viprit pratikriya hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Bal ke prakar: santulit (net bal 0) aur asantulit (net bal != 0)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 6.3",
+   "items": [
+    "Newton ka teesra niyam: har kriya ki barabar aur viprit pratikriya hoti hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"Newton ke niyam\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Newton ka teesra niyam: har kriya ki barabar aur viprit pratikriya hoti hai.",
+    "Bal ke prakar: santulit (net bal 0) aur asantulit (net bal != 0).",
+    "\"Newton ke niyam\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sanveg (momentum) p = mv; bal = sanveg me badlav / samay."
+  },
+  {
+   "type": "p",
+   "text": "Ghar me: rassi kheench, geeda dhakka, cycle ka brake - sab Newton ke niyam."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "2 kg vastu par 10 N bal lagta hai. Tvaran nikaalo.",
+   "text": "F = ma -> a = F/m = 10/2 = 5 m/s^2."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Kahani",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Pehla",
+     "jadatva",
+     "bas ruk jaaye to hum aage jhukte hain"
+    ],
+    [
+     "Doosra",
+     "F = ma",
+     "bhaari geeda dhakna mushkil"
+    ],
+    [
+     "Teesra",
+     "action-reaction",
+     "nauka chhodne par peeche"
+    ]
+   ],
+   "widths": [
+    120,
+    130,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Newton ke teen niyam likho.",
+    "F = ma me har akshar ka matlab?",
+    "Santulit bal ka net bal kitna?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Inertia trick",
+   "text": "Ek glass ke oopar card aur uspar sikka rakho. Card ko tez jhatke se kheencho - sikka glass me gir jayega. Kyun?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bal",
+    "jadatva",
+    "Newton ke niyam",
+    "sanveg",
+    "tvaran"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Newton ke 3 niyam - gati ke teen stambh."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Is prashn-set ka pattern board jaisa hai: A 6x1 + B 4x2 + C 4x3 + D 2x5 + E 1x4 = 40 marks.",
+    "Board me objective + competency-based prashn lagbhag 50%% hote hain - isliye A aur E section ko halka na samjho.",
+    "Zaroori shabd jo answer me aane chahiye: bal, jadatva, Newton ke niyam, sanveg, tvaran.",
+    "Diagram/equation/int ka answer me likhna mat bhoolo - board me iske alag marks hote hain.",
+    "Answer me \"kyunki\" wali line zaroor likho: kaaran likhne par hi poore marks milte hain."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Bal ki unit?",
+       "options": [
+        "newton",
+        "joule",
+        "watt"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "F = ?",
+       "options": [
+        "ma",
+        "mv",
+        "m/a"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Teesra niyam kehta hai?",
+       "options": [
+        "action = reaction",
+        "F = ma",
+        "v = u + at"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Sanveg ka formula?",
+       "options": [
+        "mv",
+        "ma",
+        "mgh"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Bas achanak ruk jaaye to hum?",
+       "options": [
+        "aage jhukte hain",
+        "peeche",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Kathan I: Bal, jadatva aur Newton ke teen niyam\nKathan II: Bal (force) dhakka ya khinchav hai - unit newton (N)",
+       "options": [
+        "Dono kathan sahi hain",
+        "Sirf Kathan I sahi hai",
+        "Sirf Kathan II sahi hai",
+        "Dono galat hain"
+       ],
+       "answer": 0,
+       "a": "Dono kathan sahi hain.",
+       "marks": 1,
+       "kind": "stmt"
+      }
+     ],
+     "marks_each": 1,
+     "total": 6,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "5 kg vastu par 20 N bal - tvaran?",
+       "a": "4 m/s^2.",
+       "marks": 2
+      },
+      {
+       "q": "Rocket kyun upar jaata hai?",
+       "a": "Gas neeche ki taraf nikalta hai - pratikriya me rocket upar.",
+       "marks": 2
+      },
+      {
+       "q": "Santulit bal ka udaharan do.",
+       "a": "Rassi kheench (tug of war) barabar - koi nahi hila.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 6,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "\"Pehla\" aur \"Doosra\" me do farak likho.",
+       "a": "Pehla - jadatva; Doosra - F = ma",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Bal, jadatva aur Newton ke teen niyam",
+       "a": "Bal, jadatva aur Newton ke teen niyam",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Bal (force) dhakka ya khinchav hai - unit newton (N)",
+       "a": "Bal (force) dhakka ya khinchav hai - unit newton (N)",
+       "marks": 3
+      },
+      {
+       "q": "Udaharan ke saath samjhao: Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi...",
+       "a": "Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "D. Deergh uttar (5-5 mark)",
+     "items": [
+      {
+       "q": "Newton ke 3 niyam udaharan ke saath likho.",
+       "a": "Jadatva (rukna/mudna), F = ma (geeda), action-reaction (nauka/rocket).",
+       "marks": 5
+      },
+      {
+       "q": "Ek 1000 kg ki gadi 2 m/s^2 se tvarit karne ke liye kitna bal chahiye?",
+       "a": "F = ma = 2000 N.",
+       "marks": 5,
+       "or_text": "Ya (OR): is prashn ke doosre bhaag ko apne shabdon me likho - board me aise hi choice milti hai."
+      }
+     ],
+     "marks_each": 5,
+     "total": 10,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based / source-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Bal, jadatva aur Newton ke teen niyam Bal (force) dhakka ya khinchav hai - unit newton (N). Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage",
+       "sub": [
+        {
+         "q": "Passage ke anusaar bal ke baare me likha hai - do line me batao.",
+         "a": "Bal, jadatva aur Newton ke teen niyam",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Bal (force) dhakka ya khinchav hai - unit newton (N)",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 4,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 38,
+   "marksEach": true
+  }
+ ],
+ "bank": {
+  "mcq": [
+   {
+    "q": "Bal ki unit?",
+    "options": [
+     "newton",
+     "joule",
+     "watt"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "F = ?",
+    "options": [
+     "ma",
+     "mv",
+     "m/a"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Teesra niyam kehta hai?",
+    "options": [
+     "action = reaction",
+     "F = ma",
+     "v = u + at"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sanveg ka formula?",
+    "options": [
+     "mv",
+     "ma",
+     "mgh"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bas achanak ruk jaaye to hum?",
+    "options": [
+     "aage jhukte hain",
+     "peeche",
+     "kuch nahi"
+    ],
+    "answer": 0
+   }
+  ],
+  "short": [
+   {
+    "q": "5 kg vastu par 20 N bal - tvaran?",
+    "a": "4 m/s^2."
+   },
+   {
+    "q": "Rocket kyun upar jaata hai?",
+    "a": "Gas neeche ki taraf nikalta hai - pratikriya me rocket upar."
+   },
+   {
+    "q": "Santulit bal ka udaharan do.",
+    "a": "Rassi kheench (tug of war) barabar - koi nahi hila."
+   }
+  ],
+  "long": [
+   {
+    "q": "Newton ke 3 niyam udaharan ke saath likho.",
+    "a": "Jadatva (rukna/mudna), F = ma (geeda), action-reaction (nauka/rocket)."
+   },
+   {
+    "q": "Ek 1000 kg ki gadi 2 m/s^2 se tvarit karne ke liye kitna bal chahiye?",
+    "a": "F = ma = 2000 N."
+   },
+   {
+    "q": "Sanveg aur bal ka sambandh likho aur udaharan do.",
+    "a": "F = (mv - mu)/t; cricket me ball ko rokna - sanveg badla."
+   }
+  ],
+  "hots": [
+   {
+    "q": "Ek bachcha deewar par zor lagata hai par hilta nahi. Kya bal laga? Haan/na aur kaaran.",
+    "a": "Haan bal laga, par deewar ka pratikriya bal bhi lagta hai - net bal 0."
+   },
+   {
+    "q": "Kyun helmet pehanna zaroori hai? Newton ke niyam se samjhao.",
+    "a": "Achanak rukne par jadatva se sir aage jhukta hai; helmet samay badhakar bal kam karta hai."
+   }
+  ]
+ }
+}

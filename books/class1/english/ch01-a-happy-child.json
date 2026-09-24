@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "A Happy Child",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "A Happy Child",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Suno, suno! Ek chhota bachcha hai. Wo har subah muskuraata hai. Aao uske baare me padho."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/class1-english-playing.jpg",
+   "frac": 0.6,
+   "caption": "Bachcha subah muskuraata hai aur school jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.1",
+   "items": [
+    "\"happy\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "\"happy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "I am a happy child."
+  },
+  {
+   "type": "p",
+   "text": "I wake up with a smile."
+  },
+  {
+   "type": "p",
+   "text": "I wash my face and brush my teeth."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.2",
+   "items": [
+    "I wash my face and brush my teeth. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "I wash my face and brush my teeth."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "I eat my bread and drink my milk."
+  },
+  {
+   "type": "p",
+   "text": "Then I run to school with my little bag."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 1.3",
+   "items": [
+    "I eat my bread and drink my milk. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"wake up\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "I eat my bread and drink my milk.",
+    "Then I run to school with my little bag.",
+    "\"wake up\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "After school I play in the park."
+  },
+  {
+   "type": "p",
+   "text": "At night I say, \"Good night, moon!\""
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachcha subah kya karta hai?",
+    "Wo school kisse jaata hai?",
+    "Raat me wo kisse \"good night\" kehta hai?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "happy",
+    "smile",
+    "wake up",
+    "park",
+    "moon"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Sound time - \"h\" ki awaaz"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "happy, hat, hand, house",
+    "Ye sab \"h\" se shuru hote hain - \"hhh\" bolo."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bolo aur karo",
+   "text": "Apne dost ke saamne bolo: \"I am a happy child!\" Phir muskurakar dikhao. Sabse achhi smile ko taali bajao."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The child wakes up with a ___",
+       "options": [
+        "smile",
+        "book",
+        "ball"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The child goes to ___",
+       "options": [
+        "market",
+        "school",
+        "moon"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "At night the child says good night to the ___",
+       "options": [
+        "sun",
+        "moon",
+        "dog"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What does the child eat?",
+       "a": "Bread."
+      },
+      {
+       "q": "What does the child drink?",
+       "a": "Milk."
+      },
+      {
+       "q": "Where does the child play?",
+       "a": "In the park."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write one line about yourself: I am a ___ child.",
+       "a": "I am a happy child."
+      },
+      {
+       "q": "Write two things you do in the morning.",
+       "a": "I brush my teeth. I eat my food."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har subah muskurao - \"happy\" shabd ka matlab hai khush."
+  }
+ ]
+}

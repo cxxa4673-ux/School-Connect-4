@@ -1,0 +1,173 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "Does it Look the Same?",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Does it Look the Same?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aine ke saamne haath hilao - ulta dikhta hai! Symmetry ka jaadu!"
+  },
+  {
+   "type": "p",
+   "text": "Kuch cheezein beech se baantne par dono taraf ek jaisi dikhti hain - jaise titli, chehra, kitab. Aise cheezon me symmetari hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.1",
+   "items": [
+    "Aine ke saamne haath hilao - ulta dikhta hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"symmetry\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aine ke saamne haath hilao - ulta dikhta hai!",
+    "Kuch cheezein beech se baantne par dono taraf ek jaisi dikhti hain - jaise titli, chehra, kitab.",
+    "\"symmetry\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kuch cheezein ghumane par bhi wahi dikhti hain - jaise fan ki pankh, pinwheel."
+  },
+  {
+   "type": "diagram",
+   "name": "shape_hunt",
+   "caption": "Ghar, ped aur kite - inme symmetry ki lakeer dhoondo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.2",
+   "items": [
+    "Kuch cheezein ghumane par bhi wahi dikhti hain - jaise fan ki pankh, pinwheel. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "Kuch cheezein ghumane par bhi wahi dikhti hain - jaise fan ki pankh, pinwheel."
+   ]
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Aadha akshar likh kar aine me dekho - pura akshar ban jaata hai.",
+    "Aina me cheez ulti dikhti hai - \"b\" ka \"d\" ban jaata hai.",
+    "Rangoli, jaali aur kapde ke design me symmetry hoti hai."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Symmetry ki lakeer kya hoti hai?",
+    "Tumhare naam ke kaun se akshar aine me same dikhte hain?",
+    "Rangoli me symmetry kahan dikhti hai?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 5.3",
+   "items": [
+    "Yeh bindu apne shabdon me samjhao: Aadha akshar likh kar aine me dekho - pura akshar ban jaata hai..",
+    "\"lakeer (line)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Aadha akshar likh kar aine me dekho - pura akshar ban jaata hai.",
+    "\"lakeer (line)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mirror letters",
+   "text": "Kagaz par apna naam likho. Aine me dekho - kaun se akshar wahi dikhte hain (A, H, I, M, O, T, U, V, W, X, Y)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "symmetry",
+    "aina (mirror)",
+    "lakeer (line)",
+    "design"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Titli me kya hoti hai?",
+       "options": [
+        "symmetry",
+        "angle",
+        "weight"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aine me \"b\" kaisa dikhta hai?",
+       "options": [
+        "d jaisa",
+        "same",
+        "p jaisa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Symmetry ki lakeer cheez ko kitne hisson me baantti hai?",
+       "options": [
+        "2 barabar",
+        "3 hisson",
+        "4 hisson"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do cheezein likho jinme symmetry hoti hai.",
+       "a": "Titli aur chehra."
+      },
+      {
+       "q": "Aise 3 akshar likho jo aine me same dikhte hain.",
+       "a": "A, H, M."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kagaz par aadha phool banao, kaato aur kholo - kaisa bana? 3 line likho.",
+       "a": "Apne shabdon me likho: Kuch cheezein beech se baantne par dono taraf ek jaisi dikhti hain - jaise titli, chehra, kitab. Aise cheezon me symmetari hoti hai. Kuch cheezein ghumane par bhi wahi dikhti hain - jaise fan ki pankh, pinwheel."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Symmetry dekhne ke liye aina ya beech ki lakeer kaam aati hai."
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 8,
+  "chapterTitle": "World Geography: Some Glimpses",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "World Geography: Some Glimpses",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Duniya ka chhota tour - mahadeep, mahasagar aur mausam!"
+  },
+  {
+   "type": "p",
+   "text": "Duniya me 7 mahadeep hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.1",
+   "items": [
+    "Duniya ka chhota tour - mahadeep, mahasagar aur mausam! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"mahadeep\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Duniya ka chhota tour - mahadeep, mahasagar aur mausam!",
+    "Duniya me 7 mahadeep hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia.",
+    "\"mahadeep\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "5 mahasagar: Pacific, Atlantic, Indian, Arctic, Southern."
+  },
+  {
+   "type": "p",
+   "text": "Prithvi par grid: akhshaansh (latitude) aur deshaantar (longitude) se jagah pata chalti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.2",
+   "items": [
+    "5 mahasagar: Pacific, Atlantic, Indian, Arctic, Southern. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "5 mahasagar: Pacific, Atlantic, Indian, Arctic, Southern.",
+    "Prithvi par grid: akhshaansh (latitude) aur deshaantar (longitude) se jagah pata chalti hai."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ka vistar: 8°4' N se 37°6' N akhshaansh aur 68°7' E se 97°25' E deshaantar."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke padosi: Pakistan, Afghanistan, Nepal, Bhutan, Bangladesh, Myanmar, China; samudri padosi Sri Lanka, Maldives."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 8.3",
+   "items": [
+    "Bharat ka vistar: 8°4' N se 37°6' N akhshaansh aur 68°7' E se 97°25' E deshaantar. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"latitude\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Bharat ka vistar: 8°4' N se 37°6' N akhshaansh aur 68°7' E se 97°25' E deshaantar.",
+    "Bharat ke padosi: Pakistan, Afghanistan, Nepal, Bhutan, Bangladesh, Myanmar, China; samudri padosi Sri Lanka, Maldives.",
+    "\"latitude\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mausam aur jalvayu: tiksi (tropic) ke paas garam, dhruvon ke paas thanda; pahad aur samundar se jalvayu badalta hai."
+  },
+  {
+   "type": "p",
+   "text": "Prakritik parivesh (landform): pahad, plateau (pathar), maidan, registan, sundarban jaise delta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mahadeep",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Asia",
+     "sabse bada, ghanabadi"
+    ],
+    [
+     "Africa",
+     "Sahara registan, sabse garam"
+    ],
+    [
+     "Antarctica",
+     "sabse thanda"
+    ],
+    [
+     "Australia",
+     "chhota mahadeep, desh bhi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Duniya me kitne mahadeep hain?",
+    "Latitude aur longitude ka kaam kya hai?",
+    "Bharat ke 3 padosi desh likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Map work",
+   "text": "Duniya ke naksha me 7 mahadeep aur 5 mahasagar ka rang bharo. Ek rang-suchi (key) bhi banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mahadeep",
+    "mahasagar",
+    "latitude",
+    "longitude",
+    "jalvayu"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse bada mahadeep?",
+       "options": [
+        "Asia",
+        "Africa",
+        "Europe"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat ka akhshaansh?",
+       "options": [
+        "8°4' N - 37°6' N",
+        "0° - 10° N",
+        "40° - 60° N"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse thanda mahadeep?",
+       "options": [
+        "Antarctica",
+        "Australia",
+        "Asia"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Bharat ke samudri padosi kaun hain?",
+       "a": "Sri Lanka aur Maldives."
+      },
+      {
+       "q": "Mausam aur jalvayu me kya farak hai?",
+       "a": "Mausam roz badalta hai, jalvayu lambhe samay ka average."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne rajya ka ek chhota bhu-parichay likho (5 line).",
+       "a": "Apne shabdon me likho: Duniya me 7 mahadeep hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia. 5 mahasagar: Pacific, Atlantic, Indian, Arctic, Southern."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Naksha padhna seekho - duniya samajhna aasan ho jaayega."
+  }
+ ]
+}

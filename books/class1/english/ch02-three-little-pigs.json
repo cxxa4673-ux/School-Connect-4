@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "Three Little Pigs",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Three Little Pigs",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Purani kahani, naye shabdon me! Teen chhote suar apna ghar banate hain."
+  },
+  {
+   "type": "p",
+   "text": "Once there were three little pigs. They lived with their mother."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Purani kahani, naye shabdon me! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"pig\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Purani kahani, naye shabdon me!",
+    "Teen chhote suar apna ghar banate hain.",
+    "\"pig\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "The first pig made a house of straw. It was quick and easy."
+  },
+  {
+   "type": "p",
+   "text": "The second pig made a house of sticks. It was strong."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "The first pig made a house of straw. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "The first pig made a house of straw.",
+    "The second pig made a house of sticks."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "The third pig made a house of bricks. It took many days."
+  },
+  {
+   "type": "p",
+   "text": "One day a big wolf came. He huffed and he puffed."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "The third pig made a house of bricks. - ise apne shabdon me samjhao.",
+    "\"straw (bhusa)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "The third pig made a house of bricks.",
+    "\"straw (bhusa)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "The straw house fell down. The stick house fell down."
+  },
+  {
+   "type": "p",
+   "text": "But the brick house did not fall!"
+  },
+  {
+   "type": "p",
+   "text": "The three pigs stayed safe inside and laughed at the wolf."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pehle suar ne ghar kis cheez se banaya?",
+    "Kaun sa ghar nahi gira?",
+    "Sabse mazboot ghar kaun sa tha?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "pig",
+    "house",
+    "straw (bhusa)",
+    "brick (eent)",
+    "strong",
+    "safe"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Grammar time - is / are"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "One pig IS in the house. (ek ke liye \"is\")",
+    "Three pigs ARE in the house. (zyada ke liye \"are\")"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fun",
+   "title": "Mazedaar baat",
+   "text": "Eent se ghar banane me time lagta hai, par wo saal bhar surakshit rehta hai. Isi liye mehnat karna acchi baat hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "How many pigs were there?",
+       "options": [
+        "two",
+        "three",
+        "four"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The third pig made a house of ___",
+       "options": [
+        "straw",
+        "sticks",
+        "bricks"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Who came one day?",
+       "options": [
+        "a wolf",
+        "a cow",
+        "a fox"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Which house fell down first?",
+       "a": "The straw house."
+      },
+      {
+       "q": "Why did the brick house not fall?",
+       "a": "Because bricks are strong."
+      },
+      {
+       "q": "How did the pigs feel in the end?",
+       "a": "Happy and safe."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write two words that rhyme with \"pig\".",
+       "a": "big, dig."
+      },
+      {
+       "q": "Write one line: The pigs lived with their ___.",
+       "a": "The pigs lived with their mother."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Strong ka matlab mazboot. Safety ke liye thoda extra kaam karna theek hai."
+  }
+ ]
+}

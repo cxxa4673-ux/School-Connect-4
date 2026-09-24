@@ -1,0 +1,187 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "Travel (Unit 4)",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Travel (Unit 4)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Safar - nayi jagah, naye log, nayi seekh!"
+  },
+  {
+   "type": "p",
+   "text": "I pack my bag with socks and books,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.1",
+   "items": [
+    "Safar - nayi jagah, naye log, nayi seekh! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"travel\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Safar - nayi jagah, naye log, nayi seekh!",
+    "I pack my bag with socks and books,",
+    "\"travel\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "and leave my room and all its nooks."
+  },
+  {
+   "type": "p",
+   "text": "The road is long, the sky is wide,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.2",
+   "items": [
+    "and leave my room and all its nooks. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "and leave my room and all its nooks.",
+    "The road is long, the sky is wide,"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "with every mile a newer tide."
+  },
+  {
+   "type": "p",
+   "text": "I learn new words, I taste new food,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 11.3",
+   "items": [
+    "I learn new words, I taste new food, - ise apne shabdon me samjhao.",
+    "\"discover\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "I learn new words, I taste new food,",
+    "\"discover\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "and come back home a little more good."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "nook - kona",
+    "mile - mail",
+    "tide - lehar",
+    "taste - chakhna"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Safar me kya-kya seekhne ko milta hai?",
+    "Safar ke liye kya saath le jaate ho?",
+    "Ghar wapas aane par kaisa lagta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Travel diary",
+   "text": "Apne kisi safar ki 5 baatein likho - kahan gaye, kya dekha, kya khaya, kya seekha."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "travel",
+    "journey",
+    "discover",
+    "learn"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The poet packs ___ and books.",
+       "options": [
+        "socks",
+        "shoes",
+        "sweets"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The road is long and the sky is ___",
+       "options": [
+        "wide",
+        "narrow",
+        "grey"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "After travelling, the poet comes back ___",
+       "options": [
+        "a little more good",
+        "tired",
+        "angry"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What does the poet learn on the way?",
+       "a": "New words and new food."
+      },
+      {
+       "q": "What is the message of the poem?",
+       "a": "Travel teaches us and makes us better."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 5 lines about a place you would like to travel to and why.",
+       "a": "Apne shabdon me likho: I pack my bag with socks and books, and leave my room and all its nooks."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Safar kitaab se zyada sikhaata hai - mauka mile to niklo."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "tagline": "Class 9 Hindi (Kshitij 1 + Kritika 1) - 22 paath, board-level abhyas ke saath",
+  "level": "secondary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class9/hindi/ch01-do-bailon-ki-katha.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch02-lhasa-ki-or.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch03-upbhoktavad-ki-sanskriti.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch04-sanwle-sapno-ki-yaad.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch05-nana-saheb-ki-putri.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch06-premchand-ke-phate-joote.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch07-mere-bachpan-ke-din.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch08-ek-kutta-aur-ek-mainaa.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch09-sakhiyan-evam-sabad.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch10-vaakh.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch11-savaiye.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch12-kaidi-aur-kokila.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch13-gram-shri.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch14-chandra-gahna.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch15-megh-aaye.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch16-yamaraj-ki-disha.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch17-bachche-kaam-par.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch18-is-jal-pralay-mein.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch19-mere-sang-ki-auratein.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch20-reedh-ki-haddi.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch21-maati-wali.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch22-kis-tarah-aakhir-zinda-hoon.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch90-sample-paper.json",
+  "/home/user/School-Connect-4/books/class9/hindi/ch91-revision-sheet.json"
+ ],
+ "coverArt": "books/assets/hindi-middle-cover.jpg",
+ "howToUse": "Paath padho, patra-kavi ke naam yaad karo, phir uttar apne shabdon me likho. Board me saar aur bhav-moolak prashn aate hain."
+}

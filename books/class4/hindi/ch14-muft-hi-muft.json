@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 14,
+  "chapterTitle": "Muft Hi Muft (Gujarati Lokkatha)",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Muft Hi Muft (Gujarati Lokkatha)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Muft Hi Muft (Gujarati Lokkatha) - lokkatha | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Gujarati lokkatha - \"muft hi muft\" (muft me hi muft)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.1",
+   "items": [
+    "Muft Hi Muft (Gujarati Lokkatha) - lokkatha | bhav-arth, shabd aur abhyas. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"muft\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Muft Hi Muft (Gujarati Lokkatha) - lokkatha | bhav-arth, shabd aur abhyas.",
+    "Gujarati lokkatha - \"muft hi muft\" (muft me hi muft).",
+    "\"muft\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Lalach (greed) me aadmi sab kuch kho deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Muft ki cheez ka mol (value) nahi samajhta log."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.2",
+   "items": [
+    "Lalach (greed) me aadmi sab kuch kho deta hai. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Lalach (greed) me aadmi sab kuch kho deta hai.",
+    "Muft ki cheez ka mol (value) nahi samajhta log."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sanyam (control) aur santosh ka paath."
+  },
+  {
+   "type": "p",
+   "text": "Lok-kathayein (folk tales) me seekh chhupi hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 14.3",
+   "items": [
+    "Sanyam (control) aur santosh ka paath. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"santosh\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sanyam (control) aur santosh ka paath.",
+    "Lok-kathayein (folk tales) me seekh chhupi hoti hai.",
+    "\"santosh\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hasya (humour) ke saath naitik (moral) shiksha."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka sandesh: lalach nahi, samajhdari."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Muft",
+     "bina paise"
+    ],
+    [
+     "Lalach",
+     "lobh"
+    ],
+    [
+     "Santosh",
+     "santusht hona"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Muft ki cheez ka kya hota hai?",
+    "Lalach se kya hani?",
+    "Kahani ka naitik?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Folk story",
+   "text": "Ek lok-katha apne shabdon me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "muft",
+    "lalach",
+    "santosh",
+    "lokkatha",
+    "seekh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"Muft\" ka matlab?",
+       "options": [
+        "bina paise",
+        "mehenga",
+        "sasta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lalach se kya hota hai?",
+       "options": [
+        "nuksaan",
+        "labh",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Santosh ka matlab?",
+       "options": [
+        "khush rehna",
+        "lalach",
+        "krodh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Lok-katha kya hoti hai?",
+       "a": "Purani janta ki kahani."
+      },
+      {
+       "q": "Kahani ka naitik likho.",
+       "a": "Lalach bura hota hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Gujarati lokkatha - \"muft hi muft\" (muft me hi muft). Lalach (greed) me aadmi sab kuch kho deta hai."
+      },
+      {
+       "q": "Gujarat ki ek aur lok-katha ka naam likho.",
+       "a": "Apne shabdon me likho: Gujarati lokkatha - \"muft hi muft\" (muft me hi muft). Lalach (greed) me aadmi sab kuch kho deta hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek lok-katha likho jo tumne dadi-nani se suni.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: lok-katha ke ant se seekh alag line me likho."
+  }
+ ]
+}

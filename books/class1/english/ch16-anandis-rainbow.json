@@ -1,0 +1,239 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 16,
+  "chapterTitle": "Anandi’s Rainbow",
+  "level": "primary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Anandi’s Rainbow",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Anandi ne baadal ke baad indradhanush dekha. Tumne kabhi dekha hai?"
+  },
+  {
+   "type": "p",
+   "text": "Anandi lived in a small green village."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.1",
+   "items": [
+    "Anandi ne baadal ke baad indradhanush dekha. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"rainbow (indradhanush)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Anandi ne baadal ke baad indradhanush dekha.",
+    "Anandi lived in a small green village.",
+    "\"rainbow (indradhanush)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "One day the rain stopped and the sun came out."
+  },
+  {
+   "type": "p",
+   "text": "Anandi ran out and looked up."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.2",
+   "items": [
+    "One day the rain stopped and the sun came out. - ise apne shabdon me samjhao."
+   ],
+   "answers": [
+    "One day the rain stopped and the sun came out."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "She saw seven colours in the sky!"
+  },
+  {
+   "type": "p",
+   "text": "\"It is a bow of colours,\" said her grandmother."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 16.3",
+   "items": [
+    "She saw seven colours in the sky! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"village\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "She saw seven colours in the sky!",
+    "\"It is a bow of colours,\" said her grandmother.",
+    "\"village\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anandi counted: red, orange, yellow, green, blue, indigo, violet."
+  },
+  {
+   "type": "p",
+   "text": "She painted a rainbow on her paper."
+  },
+  {
+   "type": "p",
+   "text": "\"You can find these colours everywhere,\" said her grandmother."
+  },
+  {
+   "type": "p",
+   "text": "Anandi smiled. Now she sees a rainbow in her garden too."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Anandi kahan rehti thi?",
+    "Indradhanush me kitne rang hote hain?",
+    "Anandi ne kya banaya?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "rainbow (indradhanush)",
+    "colour",
+    "village",
+    "grandmother",
+    "paint"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "The seven colours"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Colour",
+    "Where you can see it"
+   ],
+   "widths": [
+    150,
+    333
+   ],
+   "rows": [
+    [
+     "Red",
+     "tomato, rose"
+    ],
+    [
+     "Orange",
+     "orange fruit"
+    ],
+    [
+     "Yellow",
+     "sun, banana"
+    ],
+    [
+     "Green",
+     "leaves, grass"
+    ],
+    [
+     "Blue",
+     "sky, water"
+    ],
+    [
+     "Indigo",
+     "dark blue flowers"
+    ],
+    [
+     "Violet",
+     "brinjal flower"
+    ]
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Indradhanush banao",
+   "text": "Kagaz par saat rangeen pattiyan chipkao aur indradhanush banao. Neeche likho: \"My rainbow has seven colours.\""
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "A rainbow has ___ colours.",
+       "options": [
+        "three",
+        "five",
+        "seven"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "A rainbow comes after the ___",
+       "options": [
+        "rain",
+        "night",
+        "snow"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anandi saw the rainbow in the ___",
+       "options": [
+        "sky",
+        "river",
+        "box"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Who told Anandi about the rainbow?",
+       "a": "Her grandmother."
+      },
+      {
+       "q": "Write any three colours of the rainbow.",
+       "a": "Red, yellow, blue (any three)."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Name two things that are green.",
+       "a": "Leaves and grass."
+      },
+      {
+       "q": "Write: The sky is ___.",
+       "a": "The sky is blue."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Baarish aur dhoop saath aayein to indradhanush banta hai - saat rangon ka."
+  }
+ ]
+}

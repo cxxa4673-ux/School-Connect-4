@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "Haldi’s Adventure",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Haldi’s Adventure",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek chhoti bakri Haldi bahut ghoomti hai. Aaj wo kahan gayi?"
+  },
+  {
+   "type": "p",
+   "text": "Haldi was a little goat. She loved to run and jump."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.1",
+   "items": [
+    "Ek chhoti bakri Haldi bahut ghoomti hai. - ise apne shabdon me samjhao.",
+    "\"goat (bakri)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Ek chhoti bakri Haldi bahut ghoomti hai.",
+    "\"goat (bakri)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "One day she saw a big green field. She ran into it."
+  },
+  {
+   "type": "p",
+   "text": "She saw butterflies, bees and a small pond."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.2",
+   "items": [
+    "One day she saw a big green field. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "One day she saw a big green field.",
+    "She saw butterflies, bees and a small pond."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "She drank some water and looked at the sky."
+  },
+  {
+   "type": "p",
+   "text": "Then she heard a sound: \"Meh-meh!\" It was her mother."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 2.3",
+   "items": [
+    "She drank some water and looked at the sky. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"pond (talab)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "She drank some water and looked at the sky.",
+    "Then she heard a sound: \"Meh-meh!\" It was her mother.",
+    "\"pond (talab)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Haldi ran back fast and sat near her mother."
+  },
+  {
+   "type": "p",
+   "text": "She had a lovely adventure - and a safe return home."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Word",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "adventure",
+     "romanchak safar"
+    ],
+    [
+     "field",
+     "khet / maidan"
+    ],
+    [
+     "pond",
+     "talab"
+    ],
+    [
+     "return",
+     "wapas aana"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Haldi kaun thi?",
+    "Haldi ne khet me kya dekha?",
+    "Haldi ghar kaise wapas aayi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My adventure",
+   "text": "Ek din tum bhi ghoomne gaye - wahan kya dekha? 4 line likho aur drawing banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "goat (bakri)",
+    "field (khet)",
+    "pond (talab)",
+    "sound (awaaz)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Haldi was a little ___",
+       "options": [
+        "goat",
+        "cow",
+        "dog"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Haldi saw ___ in the field.",
+       "options": [
+        "butterflies",
+        "cars",
+        "trains"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who called Haldi?",
+       "options": [
+        "her mother",
+        "her friend",
+        "her teacher"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What did Haldi drink?",
+       "a": "Water from the pond."
+      },
+      {
+       "q": "How did Haldi feel at the end?",
+       "a": "Safe and happy."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Why should small animals stay near their home?",
+       "a": "So they stay safe and can come back to their family."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ghoomna achha hai, par bade ke paas rehna zaroori hai."
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 17,
+  "chapterTitle": "Sing a Song of People",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Sing a Song of People",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Shehar ki subah - kitne log, sab apne kaam par!"
+  },
+  {
+   "type": "p",
+   "text": "Sing a song of people, walking fast or slow,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.1",
+   "items": [
+    "Shehar ki subah - kitne log, sab apne kaam par! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"people\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Shehar ki subah - kitne log, sab apne kaam par!",
+    "Sing a song of people, walking fast or slow,",
+    "\"people\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "people who ride in buses, people down below."
+  },
+  {
+   "type": "p",
+   "text": "People in the subway, people in the air,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.2",
+   "items": [
+    "people who ride in buses, people down below. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "people who ride in buses, people down below.",
+    "People in the subway, people in the air,"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "people on a bicycle, people everywhere."
+  },
+  {
+   "type": "p",
+   "text": "Sing a song of people, every shape and size -"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 17.3",
+   "items": [
+    "people on a bicycle, people everywhere. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"busy\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "people on a bicycle, people everywhere.",
+    "Sing a song of people, every shape and size -",
+    "\"busy\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "each one has a story behind those busy eyes."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "subway - bhoomi-gat rail",
+    "busy - vyast",
+    "story - kahani",
+    "everywhere - har jagah"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me log kahan-kahan dikhte hain?",
+    "Baarish me log kya karte hain?",
+    "Subah tum logon ko kaam par jaate dekhte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "People watch",
+   "text": "5 minute school gate par baith kar dekho - kaun-kaun ja raha hai. Ek list banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "people",
+    "town",
+    "busy",
+    "story"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "People ride in ___",
+       "options": [
+        "buses",
+        "boats only",
+        "planes only"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Every person has a ___",
+       "options": [
+        "story",
+        "bicycle",
+        "song"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The poem shows people of every ___",
+       "options": [
+        "shape and size",
+        "colour of hair",
+        "age only"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Where do people travel according to the poem?",
+       "a": "Buses, subway, air, bicycle."
+      },
+      {
+       "q": "What does the poem tell us about people?",
+       "a": "Everyone is different and has a story."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines about a person in your area whose work you like.",
+       "a": "Apne shabdon me likho: Sing a song of people, walking fast or slow, people who ride in buses, people down below."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har kaam karne wale ka apna mahatva hai."
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Smart Charts",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Smart Charts",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chart banana sabse aasan - ek nazar me pata chal jaata hai!"
+  },
+  {
+   "type": "p",
+   "text": "Data ko table me likhte hain, phir chart me dikhate hain - bar chart, pie chart, tally marks."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.1",
+   "items": [
+    "Chart banana sabse aasan - ek nazar me pata chal jaata hai! - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"aankde (data)\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Chart banana sabse aasan - ek nazar me pata chal jaata hai!",
+    "Data ko table me likhte hain, phir chart me dikhate hain - bar chart, pie chart, tally marks.",
+    "\"aankde (data)\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tally marks se ginti aasan hoti hai: 4 lakeerein aur 5th tirchi (iiii/)."
+  },
+  {
+   "type": "p",
+   "text": "Bar chart me lambai se pata chalta hai kaunsa zyada aur kaunsa kam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.2",
+   "items": [
+    "Tally marks se ginti aasan hoti hai: 4 lakeerein aur 5th tirchi (iiii/). - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Tally marks se ginti aasan hoti hai: 4 lakeerein aur 5th tirchi (iiii/).",
+    "Bar chart me lambai se pata chalta hai kaunsa zyada aur kaunsa kam."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pasandida khel",
+    "Tally"
+   ],
+   "rows": [
+    [
+     "Cricket",
+     "iiii / iiii"
+    ],
+    [
+     "Kabaddi",
+     "iiii / ii"
+    ],
+    [
+     "Kho-kho",
+     "iiii / iii"
+    ],
+    [
+     "Football",
+     "iiii"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sabse zyada bachche kaun sa khel pasand karte hain?",
+    "Tally marks se ginti kyun aasan hai?",
+    "Bar chart me kis cheez se compare karte hain?"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 12.3",
+   "items": [
+    "\"Kho-kho\" kya hota hai?",
+    "\"bar chart\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "iiii / iii",
+    "\"bar chart\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class survey",
+   "text": "Class me 5 sawaal poochho - pasandida phal, rang, khel, mausam, paani. Table + tally banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aankde (data)",
+    "tally marks",
+    "bar chart",
+    "survey"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Data dikhane ka sabse aasan tarika?",
+       "options": [
+        "chart",
+        "kahani",
+        "gaana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse lambi patti kya batati hai?",
+       "options": [
+        "sabse zyada",
+        "sabse kam",
+        "barabar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tally me 5 ko kaise likhte hain?",
+       "options": [
+        "iiii /",
+        "iiiii",
+        "v"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Table aur chart me kya farak hai?",
+       "a": "Table me number, chart me shakal."
+      },
+      {
+       "q": "Survey kya hota hai?",
+       "a": "Logon se sawaal poochh kar aankde jama karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apni class ke 10 bachchon se pasandida sabzi poochho aur tally table banao.",
+       "a": "Apne shabdon me likho: Data ko table me likhte hain, phir chart me dikhate hain - bar chart, pie chart, tally marks. Tally marks se ginti aasan hoti hai: 4 lakeerein aur 5th tirchi (iiii/)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Aankde bolte hain - chart se sach saamne aa jaata hai."
+  }
+ ]
+}

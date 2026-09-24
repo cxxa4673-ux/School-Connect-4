@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 9,
+  "chapterTitle": "Phooldei (Prakriti Parv)",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Phooldei (Prakriti Parv)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Phooldei (Prakriti Parv) - nibandh | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Phooldei - Uttarakhand ka prakriti parv (nature festival)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.1",
+   "items": [
+    "Phooldei (Prakriti Parv) - nibandh | padho, samjho aur abhyas karo. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"phooldei\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Phooldei (Prakriti Parv) - nibandh | padho, samjho aur abhyas karo.",
+    "Phooldei - Uttarakhand ka prakriti parv (nature festival).",
+    "\"phooldei\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachche phool (flowers) chunte hain aur ghar sajaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Prakriti ke prati prem aur samman."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.2",
+   "items": [
+    "Bachche phool (flowers) chunte hain aur ghar sajaate hain. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao."
+   ],
+   "answers": [
+    "Bachche phool (flowers) chunte hain aur ghar sajaate hain.",
+    "Prakriti ke prati prem aur samman."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sthaniya tyohaar aur parampara."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: prakriti, tyohaar aur ekta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "intext": true,
+   "title": "Path-prashn 9.3",
+   "items": [
+    "Sthaniya tyohaar aur parampara. - ise apne shabdon me samjhao.",
+    "Kyun? Kaaran ke saath batao.",
+    "\"phool\" ka arth likho aur ek udaharan do."
+   ],
+   "answers": [
+    "Sthaniya tyohaar aur parampara.",
+    "Vishay: prakriti, tyohaar aur ekta.",
+    "\"phool\" - paath me samjhaya gaya zaroori shabd; apna udaharan bhi likho."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Phooldei",
+     "flower festival"
+    ],
+    [
+     "Parv",
+     "festival"
+    ],
+    [
+     "Parampara",
+     "tradition"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Phooldei me kya karte hain?",
+    "Prakriti se kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Flower walk",
+   "text": "5 phool dekho aur unke rang likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "phooldei",
+    "parv",
+    "phool",
+    "prakriti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Phooldei kis rajya ka parv?",
+       "options": [
+        "Uttarakhand",
+        "Kerala",
+        "Punjab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Phooldei me kya chunte hain?",
+       "options": [
+        "phool",
+        "dhan",
+        "kapda"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek tyohaar ka naam likho.",
+       "a": "Apne shabdon me likho: Phooldei - Uttarakhand ka prakriti parv (nature festival). Bachche phool (flowers) chunte hain aur ghar sajaate hain."
+      },
+      {
+       "q": "Prakriti ke 3 uphaar likho.",
+       "a": "Phool, paani, hawaa."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Phooldei par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Prakriti bachane ke 3 upay likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kshetra ke ek tyohaar ki 3 baat likho.",
+       "a": "Apne kshetra ka udaharan likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: rajya aur unke tyohaar yaad karo."
+  }
+ ]
+}
