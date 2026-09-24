@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 11,
+  "chapterTitle": "Sannimitte Varam Tyagah (Kha-bhagah) (Tyag - 2)",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Sannimitte Varam Tyagah (Kha-bhagah) (Tyag - 2)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sannimitte Varam Tyagah (Kha-bhagah) (Tyag - 2) - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka doosra bhaag - tyag ka phal."
+  },
+  {
+   "type": "p",
+   "text": "Tyag karne wale ko aage labh (benefit) milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Sabra (patience) aur vivek ka phal mitha."
+  },
+  {
+   "type": "p",
+   "text": "Patra ka charitra - dhairya aur satya."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - labhah (labh), phalam (phal), dhairya (sabri)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: tyag, phal aur charitra."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "labhah",
+     "labh"
+    ],
+    [
+     "phalam",
+     "phal"
+    ],
+    [
+     "dhairyam",
+     "dhairya"
+    ],
+    [
+     "satyam",
+     "satya"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tyag ka phal kya mila?",
+    "Patra ka charitra kaisa tha?",
+    "Kahani se seekh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Character note",
+   "text": "Ek vyakti ka charitra likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tyagah",
+    "labhah",
+    "dhairyam",
+    "satyam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "tyagah ka matlab kya hai?",
+       "options": [
+        "Kahani ka doosra bhaag - tyag ka phal",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Kahani ka doosra bhaag - tyag ka phal. Tyag karne wale ko aage labh (benefit) milta hai."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Kahani ka doosra bhaag - tyag ka phal. Tyag karne wale ko aage labh (benefit) milta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: Kahani ka doosra bhaag - tyag ka phal. Tyag karne wale ko aage labh (benefit) milta hai."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Kahani ka doosra bhaag - tyag ka phal. Tyag karne wale ko aage labh (benefit) milta hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: patra ka charitra 5 line me likho."
+  }
+ ]
+}

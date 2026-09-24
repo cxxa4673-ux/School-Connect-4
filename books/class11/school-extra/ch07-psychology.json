@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 7,
+  "chapterTitle": "Psychology (Manovigyan)",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Psychology (Manovigyan)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Psychology (Manovigyan) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: psychology (manovigyan)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Manovigyan - mann (mind) aur vyavhaar (behaviour) ka vigyan."
+  },
+  {
+   "type": "p",
+   "text": "Mann ke star: chetna (conscious), avchetna (subconscious)."
+  },
+  {
+   "type": "p",
+   "text": "Manovigyan ki vidhiyaan: observation, experiment, case study, survey."
+  },
+  {
+   "type": "p",
+   "text": "Sansan (sensation), pratyaksh (perception), smriti (memory)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: psychology (manovigyan)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Buddhi (intelligence) - IQ aur uski maap."
+  },
+  {
+   "type": "p",
+   "text": "Bhaav (emotion) aur stress ka prabhav."
+  },
+  {
+   "type": "p",
+   "text": "Vyaktitva (personality) aur uske siddhant."
+  },
+  {
+   "type": "p",
+   "text": "Manav vikas (human development) - bachpan se buzurgi tak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "10 shabd 1 min dekho, phir likho - kitne yaad rahe?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Siksha (learning) ke siddhant: conditioning, reinforcement."
+  },
+  {
+   "type": "p",
+   "text": "Manovigyan ke upyog: shiksha, swasthya, aur vyavsay."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vidhi",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Observation",
+     "dekh kar samajhna"
+    ],
+    [
+     "Experiment",
+     "niyantran ke saath"
+    ],
+    [
+     "Survey",
+     "bade samuh se poochhna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Memory test",
+   "text": "10 shabd 1 min dekho, phir likho - kitne yaad rahe?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "psychology (manovigyan)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Observation",
+     "dekh kar samajhna"
+    ],
+    [
+     "Experiment",
+     "niyantran ke saath"
+    ],
+    [
+     "Survey",
+     "bade samuh se poochhna"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Vidhi: Observation - dekh kar samajhna; Experiment - niyantran ke saath; Survey - bade samuh se poochhna",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Observation ka kaam kya hai?",
+         "a": "dekh kar samajhna"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Experiment ka kaam kya hai?",
+         "a": "niyantran ke saath"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Vidhi ke aadhaar par vidhi aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: definition + udaharan - dono likho; manovigyan me example ke marks hain."
+  }
+ ]
+}

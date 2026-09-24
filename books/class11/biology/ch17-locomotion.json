@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 17,
+  "chapterTitle": "Locomotion and Movement",
+  "level": "senior"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Locomotion and Movement",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Locomotion and Movement - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: locomotion and movement",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gati (movement) - koshika, uttak aur ang ke sthar par; gaman (locomotion) - ek sthaan se doosre."
+  },
+  {
+   "type": "p",
+   "text": "Ashi (skeleton) - asthi (bone), upastiy (cartilage), ligaament aur tendon."
+  },
+  {
+   "type": "p",
+   "text": "Ashi ke 2 bhaag: akshiya (axial - khopdi, merudand, pasli) aur upangiya (appendicular - haath-paanv)."
+  },
+  {
+   "type": "p",
+   "text": "Asthi ke prakar: lambi, chhoti, chapati, aniyamit."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Manspeshi (muscle) - striated (voluntary), smooth, cardiac."
+  },
+  {
+   "type": "p",
+   "text": "Muscle ke sankuchan (contraction) ka sliding filament theory - actin aur myosin."
+  },
+  {
+   "type": "p",
+   "text": "Jood (joints): hinj (hinge), goman (ball and socket), dhari (pivot) - aur unke examples."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: locomotion and movement",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Asthi rog: osteoporosis (asthi kamzor), arthritis, gout."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jood",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Hinge",
+     "kuhni (elbow)"
+    ],
+    [
+     "Ball and socket",
+     "kandha (shoulder)"
+    ],
+    [
+     "Pivot",
+     "gardan"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Joint count",
+   "text": "Apne haath ke jood gino aur naam likho (ungli, kalai, kuhni)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "locomotion and movement"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Hinge",
+     "kuhni (elbow)"
+    ],
+    [
+     "Ball and socket",
+     "kandha (shoulder)"
+    ],
+    [
+     "Pivot",
+     "gardan"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Jood: Hinge - kuhni (elbow); Ball and socket - kandha (shoulder); Pivot - gardan",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Hinge ka udaharan kya hai?",
+         "a": "kuhni (elbow)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Ball and socket ka udaharan kya hai?",
+         "a": "kandha (shoulder)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Jood ke aadhaar par jood aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: jood ke prakar aur asthi ki sankhya 206 - yaad rakho."
+  }
+ ]
+}

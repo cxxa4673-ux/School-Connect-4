@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 4,
+  "chapterTitle": "Moving Charges and Magnetism",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Moving Charges and Magnetism",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Moving Charges and Magnetism - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: moving charges and magnetism",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya kshetra B; dhaara lekar chalne wale taar ke aas-paas chumbakiya kshetra banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Biot-Savart ka niyam: dB = (mu0/4pi) I dl sin theta / r^2."
+  },
+  {
+   "type": "p",
+   "text": "Ampere ka paripath (circuital) niyam - phir se sammitata ka fayda."
+  },
+  {
+   "type": "p",
+   "text": "Lamba sphai (straight) taar: B = mu0 I / 2 pi r."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: moving charges and magnetism"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bala-kumbh (solenoid) ke andar B = mu0 n I."
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya bal: F = q v B sin theta; F = B I L sin theta."
+  },
+  {
+   "type": "p",
+   "text": "Fleming ka bayen haath ka niyam (motor ke liye) aur daayen haath ka niyam (generator)."
+  },
+  {
+   "type": "p",
+   "text": "Dhaara loop (current loop) chumbakiya dvi-dhruv ki tarah - moment m = N I A."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Compass se apne ghar me 4 dishaayein likho - kis taraf uttar hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Galvanometer (dhaara naapak) aur uska conversion (ammeter, voltmeter)."
+  },
+  {
+   "type": "p",
+   "text": "Do samantar taar ke beech bal - same disha me aakarshan, vipreet me pratikarshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Biot-Savart",
+     "mu0 I dl sin theta / 4 pi r^2"
+    ],
+    [
+     "Taar ka B",
+     "mu0 I / 2 pi r"
+    ],
+    [
+     "Bal",
+     "B I L sin theta"
+    ],
+    [
+     "Solenoid",
+     "mu0 n I"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Compass map",
+   "text": "Compass se apne ghar me 4 dishaayein likho - kis taraf uttar hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "moving charges and magnetism"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Biot-Savart",
+     "mu0 I dl sin theta / 4 pi r^2"
+    ],
+    [
+     "Taar ka B",
+     "mu0 I / 2 pi r"
+    ],
+    [
+     "Bal",
+     "B I L sin theta"
+    ],
+    [
+     "Solenoid",
+     "mu0 n I"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Biot-Savart - mu0 I dl sin theta / 4 pi r^2; Taar ka B - mu0 I / 2 pi r; Bal - B I L sin theta; Solenoid - mu0 n I",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Biot-Savart ka sutra kya hai?",
+         "a": "mu0 I dl sin theta / 4 pi r^2"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Taar ka B ka sutra kya hai?",
+         "a": "mu0 I / 2 pi r"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Biot-Savart, Ampere aur bal ke sutra - numerical me pakke."
+  }
+ ]
+}

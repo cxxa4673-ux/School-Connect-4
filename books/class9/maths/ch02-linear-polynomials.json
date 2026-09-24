@@ -1,0 +1,196 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Introduction to Linear Polynomials",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Introduction to Linear Polynomials",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek ghaat wale bahupad - rekha aur shunyak."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, linear, polynomial, shunyak, slope",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Raikhiya bahupad (linear polynomial) ka roop: ax + b (a != 0) - ghaat 1."
+  },
+  {
+   "type": "p",
+   "text": "Shunyak (zero) wo maan hai jahan bahupad 0 ho jaata hai: x = -b/a."
+  },
+  {
+   "type": "p",
+   "text": "Graaf hamesha seedhi rekha hoti hai - dhalan (slope) a se aata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Do raikhiya bahupad barabar rakhne par raikhiya samikaran (linear equation) banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek chalar wale samikaran ka ek hal; do chalar wale (ax + by = c) ke anant hal hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Hal nikaalne ke tarike: ek chalar alag karo, ya dono samikaran ko vilopan se hatao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, linear, polynomial, shunyak, slope",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Upyog: taxi ka kiraya, mobile plan, bijli ka bill - sab raikhiya sambandh hain."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "0.5x - 3 = 2 ka hal nikaalo.",
+   "text": "0.5x = 5 -> x = 10. Check: 0.5x10 - 3 = 2. Sahi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bahupad",
+    "Shunyak",
+    "Graaf"
+   ],
+   "rows": [
+    [
+     "2x - 6",
+     "x = 3",
+     "x-aksh ko 3 par kaatta"
+    ],
+    [
+     "x + 4",
+     "x = -4",
+     "x-aksh ko -4 par"
+    ],
+    [
+     "3x",
+     "x = 0",
+     "origin se guzarta hai"
+    ]
+   ],
+   "widths": [
+    150,
+    130,
+    203
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Taxi maths",
+   "text": "Ek taxi 30 rupaye se shuru hoti hai aur 12 rupaye/km leti hai. y = 30 + 12x banao aur 5 km, 10 km ka kiraya nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "linear",
+    "polynomial",
+    "shunyak",
+    "slope",
+    "equation"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "2x - 6",
+     "x = 3"
+    ],
+    [
+     "x + 4",
+     "x = -4"
+    ],
+    [
+     "3x",
+     "x = 0"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bahupad: 2x - 6 - x = 3; x + 4 - x = -4; 3x - x = 0",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar 2x - 6 ka shunyak kya hai?",
+         "a": "x = 3"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar x + 4 ka shunyak kya hai?",
+         "a": "x = -4"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Bahupad ke aadhaar par bahupad aur shunyak ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Linear ka graaf seedha - shunyak wahin jahan rekha x-aksh kaatte."
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 7,
+  "chapterTitle": "Alternating Current",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Alternating Current",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Alternating Current - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: alternating current",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pravartti (alternating) dhaara ka maan aur disha samay ke saath badalti hai - I = I0 sin(omega t)."
+  },
+  {
+   "type": "p",
+   "text": "Rms maan: I_rms = I0 / sqrt2; V_rms = V0 / sqrt2."
+  },
+  {
+   "type": "p",
+   "text": "Pratirodh (R), pravartak (L) aur capacitor (C) ke saath AC ka vyavhaar."
+  },
+  {
+   "type": "p",
+   "text": "Impedance Z = sqrt(R^2 + (XL - XC)^2); XL = omega L, XC = 1/omega C."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kalaantar (phase) aur kalak (phase diagram) ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Anunad (resonance) par XL = XC aur Z kam se kam - anunad aavritti."
+  },
+  {
+   "type": "p",
+   "text": "Shakti: P = V_rms I_rms cos phi; shakti gunank (power factor) cos phi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: alternating current",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Transformer: V2/V1 = N2/N1; aadarsh me 100% kshamta."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bijli ka vitaran (transmission) high voltage par - hani kam."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Rms",
+     "I0/sqrt2"
+    ],
+    [
+     "Impedance",
+     "sqrt(R^2 + (XL-XC)^2)"
+    ],
+    [
+     "Anunad",
+     "XL = XC"
+    ],
+    [
+     "Shakti",
+     "V I cos phi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Transformer idea",
+   "text": "Charger ke output (5 V) aur ghar ke 220 V ka sambandh likho - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "alternating current"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Rms",
+     "I0/sqrt2"
+    ],
+    [
+     "Impedance",
+     "sqrt(R^2 + (XL-XC)^2)"
+    ],
+    [
+     "Anunad",
+     "XL = XC"
+    ],
+    [
+     "Shakti",
+     "V I cos phi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Rms - I0/sqrt2; Impedance - sqrt(R^2 + (XL-XC)^2); Anunad - XL = XC; Shakti - V I cos phi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Rms ka sutra kya hai?",
+         "a": "I0/sqrt2"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Impedance ka sutra kya hai?",
+         "a": "sqrt(R^2 + (XL-XC)^2)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: rms, impedance aur resonance - teenon numerical me aate hain."
+  }
+ ]
+}

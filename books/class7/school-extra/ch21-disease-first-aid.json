@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 21,
+  "chapterTitle": "Disease Prevention and First Aid",
+  "level": "middle"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "Disease Prevention and First Aid",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Disease Prevention and First Aid (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Bimari do tarah - sankramak (infectious) aur asankramak."
+  },
+  {
+   "type": "p",
+   "text": "Sankramak bimari - virus, bacteria se."
+  },
+  {
+   "type": "p",
+   "text": "Tika (vaccine) se bachav."
+  },
+  {
+   "type": "p",
+   "text": "First aid box me - bandage, antiseptic, cotton."
+  },
+  {
+   "type": "p",
+   "text": "Badi chot par turant doctor ke paas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bimari",
+    "Bachav"
+   ],
+   "rows": [
+    [
+     "Malaria",
+     "safai, net"
+    ],
+    [
+     "Dengue",
+     "paani na ruke"
+    ],
+    [
+     "TB",
+     "tika/ilaaj"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sankramak bimari ka udaharan?",
+    "First aid box me kya rakhein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "First aid box",
+   "text": "Ghar ka first aid box taiyar karo aur list likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sankramak",
+    "tika",
+    "first aid",
+    "antiseptic"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Disease Prevention and First Aid ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Bimari do tarah - sankramak (infectious) aur asankramak",
+        "Ye baat paath me nahi aati",
+        "Iska Disease Prevention and First Aid se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Disease Prevention and First Aid ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Sankramak bimari - virus, bacteria se",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Disease Prevention and First Aid ke bare me ek line likho.",
+       "a": "Bimari do tarah - sankramak (infectious) aur asankramak"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: sankramak"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Disease Prevention and First Aid par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

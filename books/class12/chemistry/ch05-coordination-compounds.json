@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 5,
+  "chapterTitle": "Coordination Compounds",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Coordination Compounds",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Coordination Compounds - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: coordination compounds",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas."
+  },
+  {
+   "type": "p",
+   "text": "Ligand aur unke prakar: unidentate, bidentate, polydentate (EDTA)."
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan sankhya (coordination number) - kendra ke aas-paas ligand ki sankhya."
+  },
+  {
+   "type": "p",
+   "text": "Werner ka siddhant - prathmik aur dvitiyak sanujji."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: coordination compounds"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nomenclature (naamkaran) ke niyam - ligand pehle, phir metal, oxidation Roman me."
+  },
+  {
+   "type": "p",
+   "text": "IUPAC naam: [Cu(NH3)4]SO4 = tetraamminecopper(II) sulphate."
+  },
+  {
+   "type": "p",
+   "text": "Rang aur chumbakatva - crystal field theory (CFT) aur spectrochemical shreni."
+  },
+  {
+   "type": "p",
+   "text": "Isomerism: cis-trans, ionisation, ligand, coordination."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ghar/khana me 3 dhatu dhoondho - kaunse complex banate hain? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chelate (chelate) aur unka upyog: chlorophyll, haemoglobin, vitamin B12."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: dawa (cis-platin), photography, metal extraction aur hard water test."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ligand",
+    "Danta (teeth)"
+   ],
+   "rows": [
+    [
+     "NH3",
+     "1"
+    ],
+    [
+     "en",
+     "2"
+    ],
+    [
+     "EDTA",
+     "6"
+    ],
+    [
+     "Cl-",
+     "1"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Complex hunt",
+   "text": "Ghar/khana me 3 dhatu dhoondho - kaunse complex banate hain? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "coordination compounds"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "NH3",
+     "1"
+    ],
+    [
+     "en",
+     "2"
+    ],
+    [
+     "EDTA",
+     "6"
+    ],
+    [
+     "Cl-",
+     "1"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Ligand: NH3 - 1; en - 2; EDTA - 6; Cl- - 1",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar NH3 ka danta (teeth) kya hai?",
+         "a": "1"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar en ka danta (teeth) kya hai?",
+         "a": "2"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Ligand ke aadhaar par ligand aur danta (teeth) ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: IUPAC naamkaran aur CFT - dono board me mahatvapurn hain."
+  }
+ ]
+}

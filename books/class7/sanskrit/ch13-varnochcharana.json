@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 13,
+  "chapterTitle": "Vyakaran: Varnamala aur Uchcharan",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Vyakaran: Varnamala aur Uchcharan",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vyakaran: Varnamala aur Uchcharan - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Svar (vowels) aur vyanjan (consonants)."
+  },
+  {
+   "type": "p",
+   "text": "Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya."
+  },
+  {
+   "type": "p",
+   "text": "\"Ka\" kanth se, \"cha\" talav se, \"ta\" murdhanya se."
+  },
+  {
+   "type": "p",
+   "text": "Uchcharan saaf karne se likhna bhi sudhrta hai."
+  },
+  {
+   "type": "p",
+   "text": "Abhyas: 10 shabd zor se uchcharan karo."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: uchcharan shiksha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Varna",
+    "Sthaan"
+   ],
+   "rows": [
+    [
+     "ka",
+     "kanth"
+    ],
+    [
+     "cha",
+     "talav"
+    ],
+    [
+     "ta",
+     "murdhanya"
+    ],
+    [
+     "pa",
+     "oshth"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Uchcharan ke kitne sthaan hain?",
+    "\"Pa\" kahan se bolte hain?",
+    "5 shabd uchcharan karo?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pronounce drill",
+   "text": "10 shabd zor se bolo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "varna",
+    "svar",
+    "vyanjan",
+    "uchcharanam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "varna ka matlab kya hai?",
+       "options": [
+        "Svar (vowels) aur vyanjan (consonants)",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Svar (vowels) aur vyanjan (consonants). Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Svar (vowels) aur vyanjan (consonants). Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: Svar (vowels) aur vyanjan (consonants). Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Svar (vowels) aur vyanjan (consonants). Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 5 minute uchcharan abhyas karo."
+  }
+ ]
+}

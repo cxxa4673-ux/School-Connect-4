@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 19,
+  "chapterTitle": "Sectors of the Indian Economy",
+  "level": "senior"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Sectors of the Indian Economy",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part D - Economics"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: prathmik, dvitiyak, tritiyak, MGNREGA",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Arthavyavastha ke 3 kshetra: prathmik (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana)."
+  },
+  {
+   "type": "p",
+   "text": "Prathmik me pratyaksh prakriti se kaam; dvitiyak me kachcha maal tayyar banana; tritiyak me seva."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me ab bhi sabse zyada log kheti me kaam karte hain (prathmik kshetra)."
+  },
+  {
+   "type": "p",
+   "text": "GDP me sabse bada hissa tritiyak kshetra ka hai - par wahan kaam kam logon ko milta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: prathmik, dvitiyak, tritiyak, MGNREGA"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aspashth (unorganised) kshetra me log kam tankhwah, bina suraksha ke kaam karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Rojgar badhane ke liye manufacturing aur chhoti udyog ko badhana zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "MGNREGA (2005) gaon me 100 din ka rozgaar deti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne ghar ke 10 logon ke kaam likho aur unhe kshetra me baanto (prathmik/dvitiyak/tritiyak). Kaun sa sabse zyada?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Saksharta aur kaushal (skill) se log aage badh sakte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Udaharan",
+    "GDP me"
+   ],
+   "rows": [
+    [
+     "Prathmik",
+     "kheti, machhli",
+     "kam"
+    ],
+    [
+     "Dvitiyak",
+     "kapda, gadi",
+     "medium"
+    ],
+    [
+     "Tritiyak",
+     "bank, IT, school",
+     "sabse zyada"
+    ]
+   ],
+   "widths": [
+    130,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Job survey",
+   "text": "Apne ghar ke 10 logon ke kaam likho aur unhe kshetra me baanto (prathmik/dvitiyak/tritiyak). Kaun sa sabse zyada?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "prathmik",
+    "dvitiyak",
+    "tritiyak",
+    "MGNREGA",
+    "unorganised"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Prathmik",
+     "kheti, machhli"
+    ],
+    [
+     "Dvitiyak",
+     "kapda, gadi"
+    ],
+    [
+     "Tritiyak",
+     "bank, IT, school"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kshetra: Prathmik - kheti, machhli; Dvitiyak - kapda, gadi; Tritiyak - bank, IT, school",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Prathmik ka udaharan kya hai?",
+         "a": "kheti, machhli"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Dvitiyak ka udaharan kya hai?",
+         "a": "kapda, gadi"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kshetra ke aadhaar par kshetra aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen kshetra aur unke udaharan - table banao."
+  }
+ ]
+}

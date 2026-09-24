@@ -1,0 +1,155 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "chapterNo": 10,
+  "chapterTitle": "Grassroots Democracy – Part 1: Governance",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Grassroots Democracy – Part 1: Governance",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Loktantra ki neev - gaon aur mohalle se shuru!"
+  },
+  {
+   "type": "p",
+   "text": "Loktantra (democracy) ka matlab: logon ka raaj, logon ke liye raaj. Yahan log apne pratinidhi chunte hain."
+  },
+  {
+   "type": "p",
+   "text": "Samvidhaan (Constitution) hamara sabse bada niyam-granth hai - isme adhikar aur kartavya likhe hain."
+  },
+  {
+   "type": "p",
+   "text": "Sarkar ke teen star hain: kendra (Union), rajya (State) aur sthanik (Local)."
+  },
+  {
+   "type": "p",
+   "text": "Sthanik star par gaon me Gram Panchayat aur shehar me Nagar Palika kaam karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Chunav me har vayask nagrik ko ek vote ka adhikar hota hai - sabke vote barabar hote hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Star",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Kendra",
+     "desh ke niyam, raksha, videsh"
+    ],
+    [
+     "Rajya",
+     "rajya ke niyam, school, sadak"
+    ],
+    [
+     "Sthanik",
+     "paani, safai, gaali, street light"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Loktantra ka matlab kya hai?",
+    "Samvidhaan kis liye hai?",
+    "Sthanik sarkar kya kaam karti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class election",
+   "text": "Class me ek \"mini panchayat\" chuno - sarpanch, sachiv, kosh-adhyaksh. Chunav ka niyam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "loktantra (democracy)",
+    "samvidhaan",
+    "chunav (election)",
+    "pratinidhi (representative)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Loktantra me raaj kiska hota hai?",
+       "options": [
+        "logon ka",
+        "sirf raja ka",
+        "sirf fauj ka"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaon me kaun si sarkar hoti hai?",
+       "options": [
+        "Gram Panchayat",
+        "Nagar Palika",
+        "Sansad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chunav me vote ka adhikar kaun rakhta hai?",
+       "options": [
+        "vayask nagrik",
+        "sirf bade",
+        "sirf ameer"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sarkar ke teen star likho.",
+       "a": "Kendra, rajya, sthanik."
+      },
+      {
+       "q": "Samvidhaan me kya likha hota hai?",
+       "a": "Adhikar, kartavya aur sarkar ka dhaancha."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Loktantra me mera pehla adhikar\" par 4 line likho.",
+       "a": "Apne shabdon me likho: Loktantra (democracy) ka matlab: logon ka raaj, logon ke liye raaj. Yahan log apne pratinidhi chunte hain. Samvidhaan (Constitution) hamara sabse bada niyam-granth hai - isme adhikar aur kartavya likhe hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Loktantra tabhi chalega jab har nagrik vote daale aur niyam mane."
+  }
+ ]
+}

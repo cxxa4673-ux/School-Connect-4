@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 2,
+  "chapterTitle": "Human Reproduction",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Human Reproduction",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Human Reproduction - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: human reproduction",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Manav prajanan - ling (sexual) vidhi se."
+  },
+  {
+   "type": "p",
+   "text": "Purush prajanan tantra: vrishan (testes), epiditymis, vas deferens, shukra-granthi."
+  },
+  {
+   "type": "p",
+   "text": "Stree prajanan tantra: andashay (ovary), dala (fallopian tube), garbhashay (uterus), yoni."
+  },
+  {
+   "type": "p",
+   "text": "Shukranu (sperm) ka dhanch - head, middle, tail; and (egg) bada hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prakritik chakra (menstrual cycle) - 28 din; ovulation 14ve din ke aas-paas."
+  },
+  {
+   "type": "p",
+   "text": "Nishchechan (fertilisation) - dala me hota hai; zygote banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhurntthali ka vikas (implantation) garbhashay me."
+  },
+  {
+   "type": "p",
+   "text": "Garbh (placenta) - maa aur bachche ka jodne wala ang."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: human reproduction",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prasav (birth) ke 3 charan: dialama (dilation), prasav, aur apkarsh."
+  },
+  {
+   "type": "p",
+   "text": "Stan-pan (lactation) aur colostrum (pehla doodh) - rog-pratirodhak."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ang",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Testes",
+     "sperm aur testosterone"
+    ],
+    [
+     "Ovary",
+     "egg aur hormone"
+    ],
+    [
+     "Uterus",
+     "garbh ka ghar"
+    ],
+    [
+     "Placenta",
+     "poshan aur gas exchange"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cycle chart",
+   "text": "28 din ka menstrual cycle chart banao - teen charan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "human reproduction"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Testes",
+     "sperm aur testosterone"
+    ],
+    [
+     "Ovary",
+     "egg aur hormone"
+    ],
+    [
+     "Uterus",
+     "garbh ka ghar"
+    ],
+    [
+     "Placenta",
+     "poshan aur gas exchange"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Ang: Testes - sperm aur testosterone; Ovary - egg aur hormone; Uterus - garbh ka ghar; Placenta - poshan aur gas exchange",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Testes ka kaam kya hai?",
+         "a": "sperm aur testosterone"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Ovary ka kaam kya hai?",
+         "a": "egg aur hormone"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Ang ke aadhaar par ang aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: diagram aur hormone ka naam - dono likho, poore marks milenge."
+  }
+ ]
+}

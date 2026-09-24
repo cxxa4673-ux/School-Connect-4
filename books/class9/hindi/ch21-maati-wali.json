@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 21,
+  "chapterTitle": "Maati Wali (Kahani - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "Maati Wali (Kahani - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Maati Wali (Kahani - Kritika) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: maati, shram, samman, gaon",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vidyasagar Nautiyal ki kahani - Maati Wali."
+  },
+  {
+   "type": "p",
+   "text": "Pahadi gaon ki stri ka jeevan aur mehnat."
+  },
+  {
+   "type": "p",
+   "text": "Gareebi (poverty) aur atma-samman (self-respect)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mitti (soil) se juda jeevan."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me sahajata aur karuna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: maati, shram, samman, gaon",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: shram, atm-samman aur gaon."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Maati",
+     "soil"
+    ],
+    [
+     "Atma-samman",
+     "self respect"
+    ],
+    [
+     "Gareebi",
+     "poverty"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dignity talk",
+   "text": "Shram ka samman par 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "maati",
+    "shram",
+    "samman",
+    "gaon"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Maati",
+     "soil"
+    ],
+    [
+     "Atma-samman",
+     "self respect"
+    ],
+    [
+     "Gareebi",
+     "poverty"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Maati - soil; Atma-samman - self respect; Gareebi - poverty",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Maati ka arth kya hai?",
+         "a": "soil"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Atma-samman ka arth kya hai?",
+         "a": "self respect"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ke patra ka charitra (character) likho."
+  }
+ ]
+}

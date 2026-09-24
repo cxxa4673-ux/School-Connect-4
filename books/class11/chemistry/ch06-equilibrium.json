@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 6,
+  "chapterTitle": "Equilibrium",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Equilibrium",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Equilibrium - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: equilibrium",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar barabar."
+  },
+  {
+   "type": "p",
+   "text": "Santulan-dhirak (equilibrium constant) K = [gune (products)] / [game (reactants)] - ghat (powers) ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Homogeneous aur heterogeneous santulan; thos (solid) padarth K me nahi likhe jaate."
+  },
+  {
+   "type": "p",
+   "text": "Kp aur Kc ka sambandh: Kp = Kc (RT) raised to delta n."
+  },
+  {
+   "type": "p",
+   "text": "Le Chatelier ka siddhant: badlav ka virodh santulan badal kar karta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dabav badhne par kam aayatan wali taraf santulan jaata hai; taap badhne par bhathi-shosh taraf."
+  },
+  {
+   "type": "p",
+   "text": "Ayanik santulan: kamzor tezaab (weak acid) aur kamzor kshaar (base) ka aayanan (ionisation)."
+  },
+  {
+   "type": "p",
+   "text": "Ka aur Kb ka sambandh: Ka x Kb = Kw = 10^-14 (25°C)."
+  },
+  {
+   "type": "p",
+   "text": "pH = -log[H+]; pH 7 = neutral, <7 acid, >7 base."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: equilibrium",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Buffer (khaarav) ghol: pH nahi badalta - Ka/Kb ke jode se banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Sulfutta (solubility) gunanpad (Ksp): kam ghulne wale lavan ka santulan."
+  },
+  {
+   "type": "p",
+   "text": "Rozana: dudh ka dahi banna, danton ka ksaran, aur antacid ka kaam - sab santulan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "K",
+     "[products]/[reactants]"
+    ],
+    [
+     "pH",
+     "-log [H+]"
+    ],
+    [
+     "Kw",
+     "10^-14"
+    ],
+    [
+     "Ksp",
+     "aayanon ka gunanpad"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "pH test",
+   "text": "Nimbu, sabun, dahi aur namak ke paani me pH patti/indi to daalo - rang dekho aur pH likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "equilibrium"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "K",
+     "[products]/[reactants]"
+    ],
+    [
+     "pH",
+     "-log [H+]"
+    ],
+    [
+     "Kw",
+     "10^-14"
+    ],
+    [
+     "Ksp",
+     "aayanon ka gunanpad"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: K - [products]/[reactants]; pH - -log [H+]; Kw - 10^-14; Ksp - aayanon ka gunanpad",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar K ka sutra kya hai?",
+         "a": "[products]/[reactants]"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar pH ka sutra kya hai?",
+         "a": "-log [H+]"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pH, Kp-Kc sambandh aur Le Chatelier - teenon numerical me aate hain."
+  }
+ ]
+}

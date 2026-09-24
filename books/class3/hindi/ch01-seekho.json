@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Seekho (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Seekho (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Seekho (Kavita) - kavita | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "\"Seekho\" - seekhne ki bhavna wali kavita."
+  },
+  {
+   "type": "p",
+   "text": "Seekhna kabhi band nahi karna chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Chhoti cheezon se bhi seekh milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Jigyasa (curiosity) se gyaan badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: shiksha, jigyasa aur prerna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sikho",
+     "learn"
+    ],
+    [
+     "Jigyasa",
+     "curiosity"
+    ],
+    [
+     "Gyaan",
+     "knowledge"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita kya sikhlaati hai?",
+    "Seekhne se kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Word a day",
+   "text": "Aaj ka naya shabd aur arth likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "seekho",
+    "jigyasa",
+    "gyaan",
+    "shiksha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita kya kehti hai?",
+       "options": [
+        "seekho",
+        "khelo",
+        "so jao"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jigyasa ka matlab?",
+       "options": [
+        "curiosity",
+        "aalas",
+        "gussa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek cheez likho jo tumne nayi seekhi.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Gyaan kaise badhta hai?",
+       "a": "Padhne aur poochhne se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 4 line me likho.",
+       "a": "Saar: \"Seekho\" - seekhne ki bhavna wali kavita. Seekhna kabhi band nahi karna chahiye."
+      },
+      {
+       "q": "Seekhne ki 3 aadatein likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek naya shabd seekho aur uska arth likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz ek naya shabd seekho."
+  }
+ ]
+}

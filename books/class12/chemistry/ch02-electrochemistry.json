@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 2,
+  "chapterTitle": "Electrochemistry",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Electrochemistry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Electrochemistry - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: electrochemistry",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic)."
+  },
+  {
+   "type": "p",
+   "text": "Faraday ke vidyut-apghanan (electrolysis) ke niyam - dhaara x samay = aavesh."
+  },
+  {
+   "type": "p",
+   "text": "Galvani cell aur elektrode vibhav (electrode potential) ka bhav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: electrochemistry"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nernst samikaran: E = E0 - (0.059/n) log Q (298 K par)."
+  },
+  {
+   "type": "p",
+   "text": "EMF (vidyut chalit bal) aur Gibbs urja: delta G = -n F E(cell)."
+  },
+  {
+   "type": "p",
+   "text": "Chaalakta (conductivity) aur molar chaalakta; Kohlrausch ka niyam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Namak ke paani me 9 V battery se 2 taar daalo - kya dikhta hai? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Battery aur fuel cell: dry cell, lead storage, H2-O2 fuel cell."
+  },
+  {
+   "type": "p",
+   "text": "Snran (corrosion) aur usse bachav - galvanization, painting, cathodic protection."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Nernst",
+     "E = E0 - (0.059/n) log Q"
+    ],
+    [
+     "Gibbs",
+     "dG = -nFE"
+    ],
+    [
+     "Faraday",
+     "Q = It = nF"
+    ],
+    [
+     "1 F",
+     "96500 C"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Coin electrolysis",
+   "text": "Namak ke paani me 9 V battery se 2 taar daalo - kya dikhta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "electrochemistry"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Nernst",
+     "E = E0 - (0.059/n) log Q"
+    ],
+    [
+     "Gibbs",
+     "dG = -nFE"
+    ],
+    [
+     "Faraday",
+     "Q = It = nF"
+    ],
+    [
+     "1 F",
+     "96500 C"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Nernst - E = E0 - (0.059/n) log Q; Gibbs - dG = -nFE; Faraday - Q = It = nF; 1 F - 96500 C",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Nernst ka sutra kya hai?",
+         "a": "E = E0 - (0.059/n) log Q"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Gibbs ka sutra kya hai?",
+         "a": "dG = -nFE"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Nernst, dG = -nFE aur Faraday ke niyam - board me zaroori."
+  }
+ ]
+}

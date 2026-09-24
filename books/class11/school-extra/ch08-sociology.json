@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 8,
+  "chapterTitle": "Sociology (Samajshastra)",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Sociology (Samajshastra)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sociology (Samajshastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: sociology (samajshastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samajshastra (sociology) - samaj aur manav sambandhon ka adhyayan."
+  },
+  {
+   "type": "p",
+   "text": "Samaj ke aadhar: parivar, jaati, dharm, vyavsay."
+  },
+  {
+   "type": "p",
+   "text": "Sanskritikaran (culture) - riwaz, mulya, manyaatein."
+  },
+  {
+   "type": "p",
+   "text": "Samajik sansthaayein (institutions): parivar, shiksha, dharm, arthavyavastha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samaajik (social) badlav - shaharikaran, audyogikaran, takaniki."
+  },
+  {
+   "type": "p",
+   "text": "Samajik samasyaayein: gareebi, bhedbhav, niraksharta."
+  },
+  {
+   "type": "p",
+   "text": "Samajik adhyayan ki vidhiyaan: survey, interview, observation."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me vividhata - bhasha, dharm, tyohaar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: sociology (samajshastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samajshastra ka upyog: niti (policy) aur samajik sudhar."
+  },
+  {
+   "type": "p",
+   "text": "Hum aur samaj - dono ek doosre ko banate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankalp",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Sanstha",
+     "vyavastha ka roop"
+    ],
+    [
+     "Mulya",
+     "kya sahi-kya galat"
+    ],
+    [
+     "Badlav",
+     "samaj me parivartan"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family custom",
+   "text": "Apne parivar ka ek riwaz likho aur uska mahatva batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sociology (samajshastra)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Sanstha",
+     "vyavastha ka roop"
+    ],
+    [
+     "Mulya",
+     "kya sahi-kya galat"
+    ],
+    [
+     "Badlav",
+     "samaj me parivartan"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sankalp: Sanstha - vyavastha ka roop; Mulya - kya sahi-kya galat; Badlav - samaj me parivartan",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Sanstha ka matlab kya hai?",
+         "a": "vyavastha ka roop"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Mulya ka matlab kya hai?",
+         "a": "kya sahi-kya galat"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sankalp ke aadhaar par sankalp aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: samajik mudde par apni raay ke saath udaharan - dono likho."
+  }
+ ]
+}

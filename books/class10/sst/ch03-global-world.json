@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 3,
+  "chapterTitle": "The Making of a Global World",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "The Making of a Global World",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part A - History"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: globalisation, colonisation, silk route, Great Depression",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishwa ek doosre se juda hua hai - vyapar, palayan (migration), paisa aur technology se."
+  },
+  {
+   "type": "p",
+   "text": "Prachin sone ka rasta (silk route), Arab vyapari, aur Bharatiya masale - yeh global vyapar ki jadein."
+  },
+  {
+   "type": "p",
+   "text": "1492 ke baad Europe ke khogjour ne naye samudri raste khoje - America, Africa aur Asia jude."
+  },
+  {
+   "type": "p",
+   "text": "Colonisation se bazaar bade, par ghulami (slavery) aur bhookh (famine) bhi badhi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "19ve sadi me railway, steamer aur telegraph ne doori ghatayi - vyapar tez badha."
+  },
+  {
+   "type": "p",
+   "text": "Bharat se anaj, chai, kapda aur mazdoor jaate; invented cloth ne British karkhane majboot kiye."
+  },
+  {
+   "type": "p",
+   "text": "1918 ke bad (flue, Great Depression) ne duniya ki arthavyavastha hilayi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: globalisation, colonisation, silk route, Great Depression",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aaj globalisation me MNC, WTO aur internet - sab jode hue hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Daur",
+    "Khaas",
+    "Asar"
+   ],
+   "rows": [
+    [
+     "Prachin",
+     "silk route, masale",
+     "vyapar aur sanskriti"
+    ],
+    [
+     "Colonisation",
+     "slavery, bazaar",
+     "loot aur bhookh"
+    ],
+    [
+     "Aadhunik",
+     "rail, steamer",
+     "global vyapar"
+    ]
+   ],
+   "widths": [
+    140,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trade map",
+   "text": "Ek duniya ka naksha lo aur 5 vastuye likho jo tumhare ghar me hain par videsh se aati hain (mobile, chai, tel)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "globalisation",
+    "colonisation",
+    "silk route",
+    "Great Depression",
+    "MNC"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Prachin",
+     "silk route, masale"
+    ],
+    [
+     "Colonisation",
+     "slavery, bazaar"
+    ],
+    [
+     "Aadhunik",
+     "rail, steamer"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Daur: Prachin - silk route, masale; Colonisation - slavery, bazaar; Aadhunik - rail, steamer",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Prachin ka khaas kya hai?",
+         "a": "silk route, masale"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Colonisation ka khaas kya hai?",
+         "a": "slavery, bazaar"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Daur ke aadhaar par daur aur khaas ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: 19ve sadi ke badlav aur 1929 ke depression ko jod kar padho."
+  }
+ ]
+}

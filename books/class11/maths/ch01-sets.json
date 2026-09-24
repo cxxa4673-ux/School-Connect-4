@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Sets",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Sets",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sets - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: sets",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samooh (set) vastuon ka sankalan hai - jaise {1, 2, 3} ya varnamaala ke swar."
+  },
+  {
+   "type": "p",
+   "text": "Nirupan (roster) vidhi: {1, 2, 3}; gun-dharm (set-builder) vidhi: {x : x ek sam prakritik sankhya}."
+  },
+  {
+   "type": "p",
+   "text": "Khaali samooh (empty set) phi, seemit (finite) aur aseemit (infinite) samooh."
+  },
+  {
+   "type": "p",
+   "text": "Upasamooh (subset): A  subset  B ka matlab A ke sab tattv B me hain."
+  },
+  {
+   "type": "p",
+   "text": "Kul (universal) samooh U aur purak (complement) A'."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sangya (union) A  U  B - dono ke tattv; chhish (intersection) A  N  B - sirf saanjhe tattv."
+  },
+  {
+   "type": "p",
+   "text": "Antar (difference) A - B = keval A ke tattv jo B me nahi."
+  },
+  {
+   "type": "p",
+   "text": "Venn aarekh se do samoohon ke sambandh saaf dikhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Ganit (cardinal) sankhya: n(A  U  B) = n(A) + n(B) - n(A  N  B)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: sets",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghan (power) samooh: A ke sab upasamooh ka samooh; ghan sankhya = 2 raised to n."
+  },
+  {
+   "type": "p",
+   "text": "Samooh ka upyog: ganit ki poora bhasha aur computer ke database me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankriya",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "A  U  B",
+     "dono ke tattv"
+    ],
+    [
+     "A  N  B",
+     "saanjhe tattv"
+    ],
+    [
+     "A - B",
+     "A me par B me nahi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class survey",
+   "text": "Apni class me 20 bachchon se poochho - kitne cricket, kitne football khelte hain. Union-intersection nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sets"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "A  U  B",
+     "dono ke tattv"
+    ],
+    [
+     "A  N  B",
+     "saanjhe tattv"
+    ],
+    [
+     "A - B",
+     "A me par B me nahi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sankriya: A  U  B - dono ke tattv; A  N  B - saanjhe tattv; A - B - A me par B me nahi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar A  U  B ka matlab kya hai?",
+         "a": "dono ke tattv"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar A  N  B ka matlab kya hai?",
+         "a": "saanjhe tattv"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sankriya ke aadhaar par sankriya aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: n(A  U  B) ka sutra aur power set (2^n) - har saal sawaal."
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "Complex Numbers and Quadratic Equations",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Complex Numbers and Quadratic Equations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Complex Numbers and Quadratic Equations - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: complex numbers and quadratic equations",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag."
+  },
+  {
+   "type": "p",
+   "text": "i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1."
+  },
+  {
+   "type": "p",
+   "text": "Do complex sankhya barabar hote hain jab dono bhaag barabar ho."
+  },
+  {
+   "type": "p",
+   "text": "Sanhyoj (conjugate) z = a - ib; gunanphal z z = a^2 + b^2 (vaastavik)."
+  },
+  {
+   "type": "p",
+   "text": "Modulus |z| = sqrt(a^2 + b^2) - Argand samooh (plane) me doori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jod, ghata, guna aur bhaag (denominator ka conjugate se guna)."
+  },
+  {
+   "type": "p",
+   "text": "Dvighat (quadratic) samikaran ax^2 + bx + c = 0 ka vivaachak D = b^2 - 4ac."
+  },
+  {
+   "type": "p",
+   "text": "D > 0 - do vaastavik shunyak; D = 0 - do barabar shunyak; D < 0 - complex shunyak."
+  },
+  {
+   "type": "p",
+   "text": "Mool (roots) ka sutra: x = (-b +/- sqrt(D)) / 2a."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: complex numbers and quadratic equations",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mool aur gunank (coefficients) ka sambandh: jod = -b/a, guna = c/a."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bijli ke circuit, tarang (wave) aur vibration ke ganit me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "D = b^2 - 4ac",
+    "Mool ka prakar"
+   ],
+   "rows": [
+    [
+     "D > 0",
+     "do vaastavik aur alag"
+    ],
+    [
+     "D = 0",
+     "do barabar vaastavik"
+    ],
+    [
+     "D < 0",
+     "complex sanhyoj"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Complex art",
+   "text": "Argand samooh par 4 complex sankhya plot karo aur unka aakar dekho. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "complex numbers and quadratic equations"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "D > 0",
+     "do vaastavik aur alag"
+    ],
+    [
+     "D = 0",
+     "do barabar vaastavik"
+    ],
+    [
+     "D < 0",
+     "complex sanhyoj"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. D = b^2 - 4ac: D > 0 - do vaastavik aur alag; D = 0 - do barabar vaastavik; D < 0 - complex sanhyoj",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar D > 0 ka mool ka prakar kya hai?",
+         "a": "do vaastavik aur alag"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar D = 0 ka mool ka prakar kya hai?",
+         "a": "do barabar vaastavik"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "D = b^2 - 4ac ke aadhaar par d = b^2 - 4ac aur mool ka prakar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: D ke teen sthitiyan aur modulus ke numerical - bahut common."
+  }
+ ]
+}

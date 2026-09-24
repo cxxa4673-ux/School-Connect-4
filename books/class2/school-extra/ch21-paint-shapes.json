@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 21,
+  "chapterTitle": "Paint Shapes and Colours",
+  "level": "primary"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "Paint Shapes and Colours",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paint Shapes and Colours (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Paint me aakaar (shapes) banane ka tool hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Rectangle, circle aur line chuno."
+  },
+  {
+   "type": "p",
+   "text": "Fill tool se rang bharna."
+  },
+  {
+   "type": "p",
+   "text": "Brush se moti-teli rekha."
+  },
+  {
+   "type": "p",
+   "text": "Save karke apna chitr rakho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tool",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Shapes",
+     "aakaar"
+    ],
+    [
+     "Fill",
+     "rang"
+    ],
+    [
+     "Text",
+     "likhna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aakaar kaise banate hain?",
+    "Chitr kaise save karte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Paint shapes",
+   "text": "Paint me 3 aakaar banao aur rang bharo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paint",
+    "shape",
+    "fill",
+    "save"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paint Shapes and Colours ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Paint me aakaar (shapes) banane ka tool hota hai",
+        "Ye baat paath me nahi aati",
+        "Iska Paint Shapes and Colours se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paint Shapes and Colours ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Rectangle, circle aur line chuno",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Paint Shapes and Colours ke bare me ek line likho.",
+       "a": "Paint me aakaar (shapes) banane ka tool hota hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: paint"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paint Shapes and Colours par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

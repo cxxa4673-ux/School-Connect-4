@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 7,
+  "chapterTitle": "Mere Bachpan ke Din (Rekhachitr)",
+  "level": "secondary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Mere Bachpan ke Din (Rekhachitr)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mere Bachpan ke Din (Rekhachitr) - rekhachitr | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: bachpan, smriti, shiksha, lekhika",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mahadevi Verma apne bachpan ka varnan karti hain."
+  },
+  {
+   "type": "p",
+   "text": "Bachpan me swatantrata, khel aur jigyasa."
+  },
+  {
+   "type": "p",
+   "text": "Ladkiyon ki shiksha ki sthiti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samay ka badlav aur bachpan ki girah."
+  },
+  {
+   "type": "p",
+   "text": "Rekhachitr (memoir) ki bhasha aur bhav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: bachpan, smriti, shiksha, lekhika",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: smriti, shiksha aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Rekhachitr",
+     "memoir"
+    ],
+    [
+     "Jigyasa",
+     "curiosity"
+    ],
+    [
+     "Sthiti",
+     "condition"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My childhood",
+   "text": "Apne bachpan ki 5 yaadein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bachpan",
+    "smriti",
+    "shiksha",
+    "lekhika"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Rekhachitr",
+     "memoir"
+    ],
+    [
+     "Jigyasa",
+     "curiosity"
+    ],
+    [
+     "Sthiti",
+     "condition"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Rekhachitr - memoir; Jigyasa - curiosity; Sthiti - condition",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Rekhachitr ka arth kya hai?",
+         "a": "memoir"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Jigyasa ka arth kya hai?",
+         "a": "curiosity"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: lekhika ki bhasha aur bhav alag likho."
+  }
+ ]
+}

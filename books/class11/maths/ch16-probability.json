@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 16,
+  "chapterTitle": "Probability",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Probability",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Probability - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: probability",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh."
+  },
+  {
+   "type": "p",
+   "text": "Ghatna (event) nirupan sthal ka upasamooh hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Sambhavna P(E) = anukool parinaam / kul parinaam."
+  },
+  {
+   "type": "p",
+   "text": "0 <= P(E) <= 1; P(E) + P(not E) = 1."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samooh-sambandhi (set-theoretic) snkriya: A  U  B (kam se kam ek) aur A  N  B (dono)."
+  },
+  {
+   "type": "p",
+   "text": "P(A  U  B) = P(A) + P(B) - P(A  N  B)."
+  },
+  {
+   "type": "p",
+   "text": "Sparsh-nishedh (mutually exclusive) ghatnayein: A  N  B = phi."
+  },
+  {
+   "type": "p",
+   "text": "Svatantra (independent) ghatnayein: P(A  N  B) = P(A) x P(B)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: probability",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek sikka, paasa, taash aur gend (ball) ke udaharan - boards me pasandida."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: mausam ki bhavishyavani, bima aur khel ka anuman."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prayog",
+    "Nirupan sthal"
+   ],
+   "rows": [
+    [
+     "Ek sikka",
+     "2"
+    ],
+    [
+     "Ek paasa",
+     "6"
+    ],
+    [
+     "Do paase",
+     "36"
+    ],
+    [
+     "Taash",
+     "52"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dice experiment",
+   "text": "Ek paasa 30 baar uchhaalo aur har number ki aavritti likho - sambhavna nikaalo. 6 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "probability"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Ek sikka",
+     "2"
+    ],
+    [
+     "Ek paasa",
+     "6"
+    ],
+    [
+     "Do paase",
+     "36"
+    ],
+    [
+     "Taash",
+     "52"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prayog: Ek sikka - 2; Ek paasa - 6; Do paase - 36; Taash - 52",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Ek sikka ka nirupan sthal kya hai?",
+         "a": "2"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Ek paasa ka nirupan sthal kya hai?",
+         "a": "6"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Prayog ke aadhaar par prayog aur nirupan sthal ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: P(A  U  B) aur independent ghatnayein - dono ke numerical zaroori."
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Sanwle Sapno ki Yaad (Sansmaran)",
+  "level": "secondary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Sanwle Sapno ki Yaad (Sansmaran)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sanwle Sapno ki Yaad (Sansmaran) - sansmaran | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: yaad, bachpan, parivar, sangharsh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jabir Husain apne bachpan ke jeevan ki yaadein likhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Bhai-behan ka rishta aur parivar ki sthiti."
+  },
+  {
+   "type": "p",
+   "text": "Ghar ki aarthik (economic) mushkilein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachpan me sapne aur unki samajh."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me karuna aur satya (truthfulness)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: yaad, bachpan, parivar, sangharsh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: smriti, parivar aur sangharsh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sansmaran",
+     "memory"
+    ],
+    [
+     "Aarthik",
+     "economic"
+    ],
+    [
+     "Sangharsh",
+     "struggle"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family story",
+   "text": "Apne parivar ki ek yaad likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "yaad",
+    "bachpan",
+    "parivar",
+    "sangharsh"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Sansmaran",
+     "memory"
+    ],
+    [
+     "Aarthik",
+     "economic"
+    ],
+    [
+     "Sangharsh",
+     "struggle"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Sansmaran - memory; Aarthik - economic; Sangharsh - struggle",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Sansmaran ka arth kya hai?",
+         "a": "memory"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Aarthik ka arth kya hai?",
+         "a": "economic"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: sansmaran me kram (order) ka dhyan rakho."
+  }
+ ]
+}

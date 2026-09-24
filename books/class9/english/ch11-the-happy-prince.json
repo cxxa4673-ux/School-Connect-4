@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "The Happy Prince | Kindness That Shines",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "The Happy Prince | Kindness That Shines",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 11"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: statue, swallow, kindness, sacrifice",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "lead",
+   "text": "Sone ki murti aur abe-le (swallow) ki dosti - Oscar Wilde."
+  },
+  {
+   "type": "p",
+   "text": "Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek abe-le (swallow) uske paas rukta hai aur uski madad karta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Murti apne gehne aur sona gareebon ko baant deti hai - murti ka roop phika pad jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Aakhir me dono ka balidan - aur \"sabse keemti cheez\" unka pyaar."
+  },
+  {
+   "type": "p",
+   "text": "Language focus: adjectives, similes, and story retelling."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: statue, swallow, kindness, sacrifice",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mool bhav: sachchi khushi dena-BAANTNE me hai, jama karne me nahi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "statue",
+     "murti"
+    ],
+    [
+     "swallow",
+     "abe-le"
+    ],
+    [
+     "gold",
+     "sona"
+    ],
+    [
+     "kindness",
+     "dayaluta"
+    ],
+    [
+     "sacrifice",
+     "balidan"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Give something",
+   "text": "Apni ek cheez kisi zaruratmand ko do (ya share karo) aur 5 line likho kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "statue",
+    "swallow",
+    "kindness",
+    "sacrifice",
+    "generosity"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "statue",
+     "murti"
+    ],
+    [
+     "swallow",
+     "abe-le"
+    ],
+    [
+     "gold",
+     "sona"
+    ],
+    [
+     "kindness",
+     "dayaluta"
+    ],
+    [
+     "sacrifice",
+     "balidan"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: statue - murti; swallow - abe-le; gold - sona; kindness - dayaluta",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar statue ka matlab kya hai?",
+         "a": "murti"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar swallow ka matlab kya hai?",
+         "a": "abe-le"
+        },
+        {
+         "label": "(c)",
+         "q": "Table me kindness ke baad kaun sa shabd aata hai?",
+         "a": "sacrifice"
+        },
+        {
+         "label": "(d)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Dena chhota nahi karta - bada banata hai."
+  }
+ ]
+}

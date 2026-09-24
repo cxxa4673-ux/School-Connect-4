@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "Matrices",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Matrices",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Matrices - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: matrices",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein."
+  },
+  {
+   "type": "p",
+   "text": "Koshthak (order) m x n - rows x columns; element a(ij)."
+  },
+  {
+   "type": "p",
+   "text": "Matrix ke prakar: varg (square), panktip (row), stambh (column), shuny (zero), tatsam (identity)."
+  },
+  {
+   "type": "p",
+   "text": "Matrix ka jod (addition) - saman koshthak ka niyam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aadish (scalar) gunan - har element me gunan."
+  },
+  {
+   "type": "p",
+   "text": "Matrix ka gunan (multiplication) - (mxn)(nxp) = mxp; kram vinimay nahi."
+  },
+  {
+   "type": "p",
+   "text": "Paryavartan (transpose) A' - panktiyaan stambh ban jaati hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: matrices",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samasit (symmetric) aur vishamasit (skew-symmetric) matrix."
+  },
+  {
+   "type": "p",
+   "text": "Matrix ka prayog: equation hal karna aur transformation."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kriya",
+    "Niyam"
+   ],
+   "rows": [
+    [
+     "Jod",
+     "saman order"
+    ],
+    [
+     "Gunan",
+     "A(nxp) B(pxm) = nxm"
+    ],
+    [
+     "Transpose",
+     "(A') ij = a ji"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Marks matrix",
+   "text": "Apne 4 vishay ke 2 unit ke number ek 4x2 matrix me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "matrices"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Jod",
+     "saman order"
+    ],
+    [
+     "Gunan",
+     "A(nxp) B(pxm) = nxm"
+    ],
+    [
+     "Transpose",
+     "(A') ij = a ji"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kriya: Jod - saman order; Gunan - A(nxp) B(pxm) = nxm; Transpose - (A') ij = a ji",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Jod ka niyam kya hai?",
+         "a": "saman order"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Gunan ka niyam kya hai?",
+         "a": "A(nxp) B(pxm) = nxm"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kriya ke aadhaar par kriya aur niyam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: matrix ka gunan aur transpose ke sawaal - 3 mark me aate hain."
+  }
+ ]
+}

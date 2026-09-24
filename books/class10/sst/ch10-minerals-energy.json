@@ -1,0 +1,200 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 10,
+  "chapterTitle": "Minerals and Energy Resources",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Minerals and Energy Resources",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: khanij, urja, renewable, solar",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba, bauxite) aur adhatvik (abhrak, chuna, koyal)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal Jharkhand-Bengal me, bauxite Odisha me."
+  },
+  {
+   "type": "p",
+   "text": "Khanij ka nikalna: khula (open cast), surang (shaft) aur drilling - har tarika alag."
+  },
+  {
+   "type": "p",
+   "text": "Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur recycling zaroori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: khanij, urja, renewable, solar"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Urja ke srot: parmpragat (koyal, petroleum, gas - khatm hone wale) aur naye (sooraj, hawa, jal, biogas, geothermal)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me urja ki maang badh rahi hai - bijli ke liye koyal par nirbharta samasya hai."
+  },
+  {
+   "type": "p",
+   "text": "Saaf urja: solar panel, wind mill, small hydro aur biogas - paryavaran bachaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne ghar me roz kitni bijli lagti hai (bulb/fan) - list banao. Ek solar panel kahan laga sakte ho?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Urja bachat: LED, 5-star appliance, public transport aur solar water heater."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Srot",
+    "Prakar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Koyal",
+     "parmpragat",
+     "bijli, ispat"
+    ],
+    [
+     "Suraj",
+     "naya (renewable)",
+     "solar panel"
+    ],
+    [
+     "Hawa",
+     "naya",
+     "wind mill"
+    ],
+    [
+     "Petroleum",
+     "parmpragat",
+     "petrol, diesel"
+    ]
+   ],
+   "widths": [
+    150,
+    160,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Solar audit",
+   "text": "Apne ghar me roz kitni bijli lagti hai (bulb/fan) - list banao. Ek solar panel kahan laga sakte ho?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "khanij",
+    "urja",
+    "renewable",
+    "solar",
+    "conservation"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Koyal",
+     "parmpragat"
+    ],
+    [
+     "Suraj",
+     "naya (renewable)"
+    ],
+    [
+     "Hawa",
+     "naya"
+    ],
+    [
+     "Petroleum",
+     "parmpragat"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Srot: Koyal - parmpragat; Suraj - naya (renewable); Hawa - naya; Petroleum - parmpragat",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Koyal ka prakar kya hai?",
+         "a": "parmpragat"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Suraj ka prakar kya hai?",
+         "a": "naya (renewable)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Srot ke aadhaar par srot aur prakar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: khanij ke naam + urja ke srot - table banake yaad karo."
+  }
+ ]
+}

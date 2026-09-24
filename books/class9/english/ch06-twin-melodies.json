@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "Twin Melodies | A Friend Found in Music",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Twin Melodies | A Friend Found in Music",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 6"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: melody, harmony, music, companion",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi."
+  },
+  {
+   "type": "p",
+   "text": "Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me."
+  },
+  {
+   "type": "p",
+   "text": "Gaon ke mela me unhone imaandaari se pesh kiya; logon ne kaha - \"Do sur, ek dil.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Unhone sikhaya - kala se rishte bante hain, aur sangeet sabko jodta hai."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"A Friend Found in Music\": Sangit wo dost hai jo kabhi saath nahi chhodta; suron me sukoon aur himmat milti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: melody, harmony, music, companion",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "melody",
+     "sur, dhun"
+    ],
+    [
+     "harmony",
+     "surtal"
+    ],
+    [
+     "rhythm",
+     "taal"
+    ],
+    [
+     "companion",
+     "saathi"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Music diary",
+   "text": "Ek hafte tak roz ek gaana suno aur likho - kis din kis gaane se kya mehsoos hua (2 line daily)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "melody",
+    "harmony",
+    "music",
+    "companion"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "melody",
+     "sur, dhun"
+    ],
+    [
+     "harmony",
+     "surtal"
+    ],
+    [
+     "rhythm",
+     "taal"
+    ],
+    [
+     "companion",
+     "saathi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: melody - sur, dhun; harmony - surtal; rhythm - taal; companion - saathi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar melody ka matlab kya hai?",
+         "a": "sur, dhun"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar harmony ka matlab kya hai?",
+         "a": "surtal"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sangit dilon ka sabse purana pul hai."
+  }
+ ]
+}

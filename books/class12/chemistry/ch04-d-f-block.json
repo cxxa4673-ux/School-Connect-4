@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 4,
+  "chapterTitle": "The d- and f-Block Elements",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The d- and f-Block Elements",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "The d- and f-Block Elements - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the d- and f-block elements",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "d-block (transition) elements - 3d, 4d, 5d shreni; f-block (inner transition) - lanthanide aur actinide."
+  },
+  {
+   "type": "p",
+   "text": "Transition elements ke gun: ashuddh (variable) oxidation avastha, rang, chumbakatva, catalysing."
+  },
+  {
+   "type": "p",
+   "text": "Electronic vinyas (n-1)d^1-10 ns^1-2 - isliye niyam ke apvaad."
+  },
+  {
+   "type": "p",
+   "text": "Rang ka kaaran d-d sankraman (transition)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the d- and f-block elements"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ashuddh oxidation - Fe: +2, +3; Mn: +2 se +7."
+  },
+  {
+   "type": "p",
+   "text": "Lanthanide sankuchan (contraction) aur uske prabhav."
+  },
+  {
+   "type": "p",
+   "text": "KMnO4 (permanganate) aur K2Cr2O7 (dichromate) - banane ke tarike aur upyog."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Gharelu cheezein jaise haldi, gulab jal, iron ka keel - kis ka rang kaise badalta hai? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Udyog me upyog: steel, catalyst, glass colour, aur battery."
+  },
+  {
+   "type": "p",
+   "text": "f-block: lanthanide (4f) - chhota, sundar rang, aur actinide (5f) - radioaktiv."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tatva",
+    "Dharmi oxidation"
+   ],
+   "rows": [
+    [
+     "Fe",
+     "+2, +3"
+    ],
+    [
+     "Mn",
+     "+2 to +7"
+    ],
+    [
+     "Cu",
+     "+1, +2"
+    ],
+    [
+     "Cr",
+     "+2 to +6"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Colour test",
+   "text": "Gharelu cheezein jaise haldi, gulab jal, iron ka keel - kis ka rang kaise badalta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the d- and f-block elements"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Fe",
+     "+2, +3"
+    ],
+    [
+     "Mn",
+     "+2 to +7"
+    ],
+    [
+     "Cu",
+     "+1, +2"
+    ],
+    [
+     "Cr",
+     "+2 to +6"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Tatva: Fe - +2, +3; Mn - +2 to +7; Cu - +1, +2; Cr - +2 to +6",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Fe ka dharmi oxidation kya hai?",
+         "a": "+2, +3"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Mn ka dharmi oxidation kya hai?",
+         "a": "+2 to +7"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Tatva ke aadhaar par tatva aur dharmi oxidation ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: transition element ke gun aur KMnO4/K2Cr2O7 - board me poochha jaata hai."
+  }
+ ]
+}

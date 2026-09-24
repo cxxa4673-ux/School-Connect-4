@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 9,
+  "chapterTitle": "Mechanical Properties of Fluids",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Mechanical Properties of Fluids",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mechanical Properties of Fluids - concept + numerical, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: mechanical properties of fluids",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Drav (fluid) me saila (dam) aur dabav (pressure) - dabav P = F/A; gehrai par dabav P = rho g h."
+  },
+  {
+   "type": "p",
+   "text": "Pascal ka niyam: dabav har disha me barabar - hydraulic lift isi par chalti hai."
+  },
+  {
+   "type": "p",
+   "text": "Aplavan (buoyancy): Archimedes ka siddhant - adh-vaasa (immersed) vastu par upar ki taraf bal = hataya gaya drav ka bhaar."
+  },
+  {
+   "type": "p",
+   "text": "Tairna (floating) tab jab vastu ka ghanatva drav se kam ho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: mechanical properties of fluids"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Satal (streamline) pravah aur vikshubdh (turbulent) pravah me farak."
+  },
+  {
+   "type": "p",
+   "text": "Satalta ka samikaran (equation of continuity): A1 v1 = A2 v2 - pipe patli to chaal tez."
+  },
+  {
+   "type": "p",
+   "text": "Bernoulli ka pramey: P + (1/2) rho v^2 + rho g h = sthir; chaal tez to dabav kam."
+  },
+  {
+   "type": "p",
+   "text": "Shyyanata (viscosity): drav ki andar ki ragad; Stokes ka niyam F = 6 pi eta r v."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek santra chhilke ke saath aur bina chhilke paani me daalo - kya hua? 5 line likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prisht tanao (surface tension): drav ki satah jaise parda - bunde gol aur kiran (capillary) me paani chadhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Reynolds number (Re) se batata hai pravah satal hoga ya vikshubdh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Siddhant",
+    "Sutra",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Dabav",
+     "P = rho g h",
+     "dam ka paani"
+    ],
+    [
+     "Aplavan",
+     "F = rho V g",
+     "nau (ship)"
+    ],
+    [
+     "Bernoulli",
+     "P + 1/2 rho v^2 = sthir",
+     "aeroplane ka pal"
+    ],
+    [
+     "Stokes",
+     "F = 6 pi eta r v",
+     "bundey ka girna"
+    ]
+   ],
+   "widths": [
+    150,
+    220,
+    113
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Float test",
+   "text": "Ek santra chhilke ke saath aur bina chhilke paani me daalo - kya hua? 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mechanical properties of fluids"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Dabav",
+     "P = rho g h"
+    ],
+    [
+     "Aplavan",
+     "F = rho V g"
+    ],
+    [
+     "Bernoulli",
+     "P + 1/2 rho v^2 = sthir"
+    ],
+    [
+     "Stokes",
+     "F = 6 pi eta r v"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Siddhant: Dabav - P = rho g h; Aplavan - F = rho V g; Bernoulli - P + 1/2 rho v^2 = sthir; Stokes - F = 6 pi eta r v",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Dabav ka sutra kya hai?",
+         "a": "P = rho g h"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Aplavan ka sutra kya hai?",
+         "a": "F = rho V g"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Siddhant ke aadhaar par siddhant aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Archimedes aur Bernoulli - dono ke statements + numerical."
+  }
+ ]
+}

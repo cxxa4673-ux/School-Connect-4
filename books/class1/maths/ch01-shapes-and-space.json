@@ -1,0 +1,146 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Shapes and Space",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Shapes and Space",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Idhar dekho! Sooraj gol hai. Udhar chat teen kone wali. Tumhare aas-paas har jagah shapes hain. Chalo sab shapes ko pehchaanein."
+  },
+  {
+   "type": "p",
+   "text": "Kuch cheezein gol hoti hain, kuch mein kone hote hain. Jis shape ka koi kona nahi hota, wo circle hai. Jis shape ke teen kone hote hain, wo triangle hai."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/class1-maths-shapes-playground.jpg",
+   "frac": 0.74,
+   "caption": "Is chitra me dekho: sooraj, ghar, ped aur patang. Kya-kya shapes dikh rahe hain?"
+  },
+  {
+   "type": "h2",
+   "text": "1. Shapes ke naam"
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Circle ka kona nahi, square ke 4 barabar bhuja, triangle ki 3 bhuja, rectangle ki 2 lambi aur 2 chhoti bhuja."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare tiffin box ka shape kya hai?",
+    "Circle jaisi do cheezein ghar me dhoondo.",
+    "Square aur rectangle me kya farak hai?"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "2. Ghar me aur school me shapes"
+  },
+  {
+   "type": "diagram",
+   "name": "shape_hunt",
+   "caption": "Chat = triangle, khidki = square, sooraj = circle, patang = diamond, ped = triangle + rectangle."
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Khel - shapes dhoondo",
+   "text": "Apne bag me dekho aur bolo: ye circle hai ya square? Dost ke saath race karo - kaun pehle 5 shapes batata hai?"
+  },
+  {
+   "type": "box",
+   "kind": "fun",
+   "title": "Mazedaar baat",
+   "text": "Shapes ke bina kuch bhi nahi ban sakta! Ghadi circle hai, darwaza rectangle, chat triangle. Isi liye humara ghar khada rehta hai."
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "circle (gol)",
+    "square (barabar 4 bhuja)",
+    "triangle (3 bhuja)",
+    "rectangle (lamba-chaura)",
+    "kona (corner)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Circle me kitne kone hote hain?",
+       "options": [
+        "0",
+        "3",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chat ka shape kya hota hai?",
+       "options": [
+        "triangle",
+        "circle",
+        "square"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Carrom board ka shape kya hai?",
+       "options": [
+        "square",
+        "circle",
+        "triangle"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek square me kitne kone hote hain?",
+       "a": "Chaar kone."
+      },
+      {
+       "q": "Rectangle me kitni lambi bhuja hoti hai?",
+       "a": "Do lambi aur do chhoti bhuja hoti hai."
+      },
+      {
+       "q": "Circle jaisi ek cheez apne ghar se batao.",
+       "a": "Thali / ghadi / roti (koi bhi gol cheez)."
+      }
+     ]
+    },
+    {
+     "name": "C. Kar ke dekho",
+     "items": [
+      "Apne haath se hawa me ek triangle banao.",
+      "Pencil se ek circle aur ek square banake unme rang bharo."
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Circle - kona nahi. Triangle - 3 kone. Square - 4 barabar kone. Rectangle - 2 lambi, 2 chhoti bhuja."
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Rain",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Rain",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Baarish aayi - chhata lo, aur baarish ka maza lo!"
+  },
+  {
+   "type": "p",
+   "text": "Rain on the green grass,"
+  },
+  {
+   "type": "p",
+   "text": "rain on the tree,"
+  },
+  {
+   "type": "p",
+   "text": "rain on the rooftop"
+  },
+  {
+   "type": "p",
+   "text": "but not on me!"
+  },
+  {
+   "type": "p",
+   "text": "Rain on the flowers,"
+  },
+  {
+   "type": "p",
+   "text": "rain on the street,"
+  },
+  {
+   "type": "p",
+   "text": "my little red umbrella"
+  },
+  {
+   "type": "p",
+   "text": "keeps me dry and neat."
+  },
+  {
+   "type": "h2",
+   "text": "Rainy day words"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Word",
+    "Use"
+   ],
+   "rows": [
+    [
+     "umbrella",
+     "baarish se bachata hai"
+    ],
+    [
+     "raincoat",
+     "poora sharir sukha rakhta hai"
+    ],
+    [
+     "puddle",
+     "paani ka chhota gada"
+    ],
+    [
+     "rainbow",
+     "baarish ke baad"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Baarish kis-kis par girti hai?",
+    "Bachche ko baarish se kaun bachaata hai?",
+    "Baarish ke baad kya dikhta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rainy day drawing",
+   "text": "Baarish ka chitra banao - badal, chhata, keechad aur ek chhota bachcha. Neeche likho: \"I like the rain!\""
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rain",
+    "umbrella",
+    "grass",
+    "puddle",
+    "rainbow"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The umbrella keeps the child ___",
+       "options": [
+        "wet",
+        "dry",
+        "cold"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The rain falls on the ___",
+       "options": [
+        "books",
+        "tree",
+        "bed"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "After the rain we may see a ___",
+       "options": [
+        "rainbow",
+        "moon",
+        "star"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What colour is the umbrella in the poem?",
+       "a": "Red."
+      },
+      {
+       "q": "Name two things we use in the rain.",
+       "a": "Umbrella and raincoat."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write two lines about what you do on a rainy day.",
+       "a": "Apne shabdon me likho: Rain on the green grass, rain on the tree,"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Baarish ka maza lo, par bheegne se bacho - thandi lag sakti hai."
+  }
+ ]
+}

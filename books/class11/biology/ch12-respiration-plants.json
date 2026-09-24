@@ -1,0 +1,187 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 12,
+  "chapterTitle": "Respiration in Plants",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Respiration in Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Respiration in Plants - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: respiration in plants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana."
+  },
+  {
+   "type": "p",
+   "text": "Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina)."
+  },
+  {
+   "type": "p",
+   "text": "Glycolysis: cytoplasm me - glucose se 2 pyruvate; ATP ka shuddh labh 2."
+  },
+  {
+   "type": "p",
+   "text": "Krebs chakra (mitochondria): pyruvate se CO2, ATP, NADH."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: respiration in plants"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "ETC (electron transport chain): NADH se ATP - oxidative phosphorylation."
+  },
+  {
+   "type": "p",
+   "text": "Anaerobi shaans (fermentation): yeast me alcohol, muscle me lactic acid."
+  },
+  {
+   "type": "p",
+   "text": "Shaans gunank (RQ) = uchchhalit CO2 / grahan O2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Cheeni paani me yeast mila kar 1 ghante rakho - bubbles aaye? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Podhon me shaans 24 ghante hoti hai - din me photosynthesis tez chalti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Sthal",
+    "Utpad"
+   ],
+   "rows": [
+    [
+     "Glycolysis",
+     "cytoplasm",
+     "pyruvate + ATP"
+    ],
+    [
+     "Krebs",
+     "mitochondria",
+     "CO2 + NADH"
+    ],
+    [
+     "ETC",
+     "mitochondria",
+     "ATP + paani"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Yeast test",
+   "text": "Cheeni paani me yeast mila kar 1 ghante rakho - bubbles aaye? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "respiration in plants"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Glycolysis",
+     "cytoplasm"
+    ],
+    [
+     "Krebs",
+     "mitochondria"
+    ],
+    [
+     "ETC",
+     "mitochondria"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Charan: Glycolysis - cytoplasm; Krebs - mitochondria; ETC - mitochondria",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Glycolysis ka sthal kya hai?",
+         "a": "cytoplasm"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Krebs ka sthal kya hai?",
+         "a": "mitochondria"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Charan ke aadhaar par charan aur sthal ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: glycolysis, Krebs aur ETC - teenon charan aur unke sthal yaad rakho."
+  }
+ ]
+}

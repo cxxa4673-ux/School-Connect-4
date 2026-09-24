@@ -1,0 +1,159 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 5,
+  "chapterTitle": "Kabir ke Dohe",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Kabir ke Dohe",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kabir ke Dohe - dohe | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kabir ke dohe - nirgun bhakti aur samajik sandesh."
+  },
+  {
+   "type": "p",
+   "text": "Sadguru, satsang aur mann ki shuddhi."
+  },
+  {
+   "type": "p",
+   "text": "Andhvishwas (superstition) ka virodh."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha - sadhukkadi (mix of Hindi dialects)."
+  },
+  {
+   "type": "p",
+   "text": "Udaharan: \"bura jo dekhan main chala, bura na milya koye\"."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: niti, bhakti aur samajik drishti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Doha ka bhav",
+    "Seekh"
+   ],
+   "rows": [
+    [
+     "Bura jo dekhan main chala",
+     "apne andar dekho"
+    ],
+    [
+     "Kaal kare so aaj kar",
+     "samay ka sadupyog"
+    ]
+   ],
+   "widths": [
+    220,
+    263
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kabir ke dohe ka vishay?",
+    "Sadhukkadi bhasha kya hai?",
+    "Ek doha likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kabir corner",
+   "text": "Ek doha likh kar chipkao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kabir",
+    "doha",
+    "satsang",
+    "andhvishwas"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Kabir ke dohe - nirgun bhakti aur samajik sandesh",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Sadguru, satsang aur mann ki shuddhi",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Kabir ke dohe - nirgun bhakti aur samajik sandesh. Sadguru, satsang aur mann ki shuddhi."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Kabir ke dohe - nirgun bhakti aur samajik sandesh. Sadguru, satsang aur mann ki shuddhi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Kabir ke dohe - nirgun bhakti aur samajik sandesh. Sadguru, satsang aur mann ki shuddhi."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: doha likh kar yaad karo - matra ka dhyan rakho."
+  }
+ ]
+}

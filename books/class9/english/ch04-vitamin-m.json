@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "Vitamin-M | I Cannot Remember My Mother",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Vitamin-M | I Cannot Remember My Mother",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 4"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: care, emotion, memories, poem",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
+  },
+  {
+   "type": "p",
+   "text": "Doctor ne kaha - \"Iske liye sabse zaroori dawa Vitamin-M hai - M for Mother.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachcha samjha - maa ki dekh-rekh, pyaar aur samay hi asli tonic hai."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"I Cannot Remember My Mother\": Kabhi kabhi maa ki shakal yaad nahi rehti, par uski awaaz, uski khushbu aur uski mamta hamesha saath rehti hai. Kavita ka saar: maa yaadon me hamesha zinda rehti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: care, emotion, memories, poem",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Vitamin-M",
+     "maa ka pyaar (mother)"
+    ],
+    [
+     "care",
+     "dekh-rekh"
+    ],
+    [
+     "memories",
+     "yaadein"
+    ],
+    [
+     "bond",
+     "rishta"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Thank you, maa",
+   "text": "Apni maa/palne wale ke liye 6 line ka letter likho - unke kaam ke liye dhanyavaad."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "care",
+    "emotion",
+    "memories",
+    "poem"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Vitamin-M",
+     "maa ka pyaar (mother)"
+    ],
+    [
+     "care",
+     "dekh-rekh"
+    ],
+    [
+     "memories",
+     "yaadein"
+    ],
+    [
+     "bond",
+     "rishta"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Vitamin-M - maa ka pyaar (mother); care - dekh-rekh; memories - yaadein; bond - rishta",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Vitamin-M ka matlab kya hai?",
+         "a": "maa ka pyaar (mother)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar care ka matlab kya hai?",
+         "a": "dekh-rekh"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Maa ka pyaar - sabse badi dawa."
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 16,
+  "chapterTitle": "Evans Tries an O-level & Memories of Childhood",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Evans Tries an O-level & Memories of Childhood",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vistas - 7 aur 8"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: evans tries an o-level & memories of childhood",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"Evans Tries an O-level\" (Colin Dexter) - jail ka kaidi Evans pariksha dena chahta hai."
+  },
+  {
+   "type": "p",
+   "text": "Governor (jail adhikari) aur shikshak ke saath tayaari."
+  },
+  {
+   "type": "p",
+   "text": "Pariksha ke din Evans dhokha deta hai - bhaag jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Ant me pakda jaata hai - par vardi (dress) ka raaz."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vyang: kaid ka chatur dimag aur adhikariyon ki laparwahi."
+  },
+  {
+   "type": "p",
+   "text": "\"Memories of Childhood\" - do aatmkathayein: Zitkala-Sa aur Bama."
+  },
+  {
+   "type": "p",
+   "text": "Zitkala-Sa - Native American ladki ka school me baalon ka katna."
+  },
+  {
+   "type": "p",
+   "text": "Bama - Dalit ladki ka anyay aur shiksha ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: evans tries an o-level & memories of childhood",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dono rachnaayen: bachpan ki yaadein, anyay aur samman ki bhookh."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"memoir aur samajik anyay\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rachna",
+    "Vishay"
+   ],
+   "rows": [
+    [
+     "Evans",
+     "jaanjach aur dhokha"
+    ],
+    [
+     "Zitkala-Sa",
+     "asamman"
+    ],
+    [
+     "Bama",
+     "jati aur shiksha"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mood diary",
+   "text": "Apne bachpan ki 3 yaadein likho - khushi, dukh, seekh."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "evans tries an o-level & memories of childhood"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Evans",
+     "jaanjach aur dhokha"
+    ],
+    [
+     "Zitkala-Sa",
+     "asamman"
+    ],
+    [
+     "Bama",
+     "jati aur shiksha"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rachna: Evans - jaanjach aur dhokha; Zitkala-Sa - asamman; Bama - jati aur shiksha",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Evans ka vishay kya hai?",
+         "a": "jaanjach aur dhokha"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Zitkala-Sa ka vishay kya hai?",
+         "a": "asamman"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rachna ke aadhaar par rachna aur vishay ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Evans ka ant aur do aatmkathayein - 5 mark ke sawaal me poochha jaata hai."
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 14,
+  "chapterTitle": "Semiconductor Electronics",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Semiconductor Electronics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Semiconductor Electronics - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: semiconductor electronics",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator)."
+  },
+  {
+   "type": "p",
+   "text": "Intrinsic (shuddh) semiconductor: Si, Ge - khaali (holes) aur electron dono."
+  },
+  {
+   "type": "p",
+   "text": "N-type: paanch-valent doping (P, As) - bahul (majority) electron."
+  },
+  {
+   "type": "p",
+   "text": "P-type: teen-valent doping (B, Al) - bahul khaali."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: semiconductor electronics"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "P-N junction diode: ek disha me dhaara, doosri me nahi - rectifier."
+  },
+  {
+   "type": "p",
+   "text": "Diode ke upyog: rectifier, LED, photodiode, solar cell."
+  },
+  {
+   "type": "p",
+   "text": "Zener diode: voltage regulator."
+  },
+  {
+   "type": "p",
+   "text": "Transistor (npn/pnP): do junction; ek chhota signal bada kar sakta hai (amplifier)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek LED ko battery se jodo (resistor ke saath) - kis disha me jalta hai? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Logic gates: AND, OR, NOT, NAND, NOR aur unke truth table."
+  },
+  {
+   "type": "p",
+   "text": "Integrated circuit (IC) - chhote chip par lakho transistor."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Yantra",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Diode",
+     "ek disha dhaara"
+    ],
+    [
+     "Zener",
+     "voltage sthir"
+    ],
+    [
+     "Transistor",
+     "amplifier/switch"
+    ],
+    [
+     "LED",
+     "light"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "LED test",
+   "text": "Ek LED ko battery se jodo (resistor ke saath) - kis disha me jalta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "semiconductor electronics"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Diode",
+     "ek disha dhaara"
+    ],
+    [
+     "Zener",
+     "voltage sthir"
+    ],
+    [
+     "Transistor",
+     "amplifier/switch"
+    ],
+    [
+     "LED",
+     "light"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Yantra: Diode - ek disha dhaara; Zener - voltage sthir; Transistor - amplifier/switch; LED - light",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Diode ka kaam kya hai?",
+         "a": "ek disha dhaara"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Zener ka kaam kya hai?",
+         "a": "voltage sthir"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Yantra ke aadhaar par yantra aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: diode aur transistor ki karyavidhi + logic gate - board me zaroori."
+  }
+ ]
+}

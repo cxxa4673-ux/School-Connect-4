@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 7,
+  "chapterTitle": "Mitra ko Patra (Patra)",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Mitra ko Patra (Patra)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mitra ko Patra (Patra) - patra | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Mitra (friend) ko likha gaya patra."
+  },
+  {
+   "type": "p",
+   "text": "Patra me pata, sambodhan aur vishay."
+  },
+  {
+   "type": "p",
+   "text": "Patra se door rehne wale se baat hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Patra likhne se bhasha sudharti hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: patra lekhan aur mitrata."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hisse",
+    "Likho"
+   ],
+   "rows": [
+    [
+     "Pata",
+     "ghar ka pata"
+    ],
+    [
+     "Sambodhan",
+     "priya mitra"
+    ],
+    [
+     "Ant",
+     "naam aur pranam"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Patra me pehle kya likhte hain?",
+    "Patra kise likh sakte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Letter to friend",
+   "text": "Mitra ko patra likho aur de do."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "patra",
+    "mitra",
+    "pata",
+    "sambodhan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Patra ke ant me kya likhte hain?",
+       "options": [
+        "naam",
+        "vishay",
+        "pata"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Patra ka pehla hissa?",
+       "options": [
+        "pata",
+        "ant",
+        "naam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sambodhan ka matlab likho.",
+       "a": "Bulaane ka tarika."
+      },
+      {
+       "q": "Ek patra ka naam likho.",
+       "a": "Mitra ko patra."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne mitra ko 6 line ka patra likho.",
+       "a": "Apne shabdon me likho: Mitra (friend) ko likha gaya patra. Patra me pata, sambodhan aur vishay."
+      },
+      {
+       "q": "Patra ke hisse likho (4 line).",
+       "a": "Apne shabdon me likho: Mitra (friend) ko likha gaya patra. Patra me pata, sambodhan aur vishay."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne mitra ko patra likho aur usse jawaab maango.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: patra likhne ke baad ek baar padho - galti sudhro."
+  }
+ ]
+}

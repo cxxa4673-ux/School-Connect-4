@@ -1,0 +1,186 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Relations and Functions",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Relations and Functions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Relations and Functions - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: relations and functions",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sambandh (relation) - do samuchay (sets) ke elements ke beech jodi."
+  },
+  {
+   "type": "p",
+   "text": "Sambandh ke prakar: tatstha (reflexive), samasit (symmetric), sancharak (transitive)."
+  },
+  {
+   "type": "p",
+   "text": "Tulyata sambandh (equivalence relation) - teenon gun ek saath."
+  },
+  {
+   "type": "p",
+   "text": "Falan (function) - har input ka ek hi output; domain, co-domain, range."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: relations and functions"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Falan ke prakar: ek-aik (one-one), aachchhadak (onto), aik-aik aur aachchhadak."
+  },
+  {
+   "type": "p",
+   "text": "Inverse function f^-1 - sirf one-one onto ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Falanon ka sanyojan (composition): (fog)(x) = f(g(x))."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne parivar ke naam ke aadhar par ek sambandh banao - reflexive hai? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan ka sambandh inverse se - (fog)^-1 = g^-1 o f^-1."
+  },
+  {
+   "type": "p",
+   "text": "Binary operation aur unke gun - kram-vinimay (commutative), sahayak (associative)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Reflexive",
+     "(a,a) sabhi a ke liye"
+    ],
+    [
+     "Symmetric",
+     "(a,b) to (b,a)"
+    ],
+    [
+     "Transitive",
+     "(a,b) aur (b,c) to (a,c)"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Relation map",
+   "text": "Apne parivar ke naam ke aadhar par ek sambandh banao - reflexive hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "relations and functions"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Reflexive",
+     "(a,a) sabhi a ke liye"
+    ],
+    [
+     "Symmetric",
+     "(a,b) to (b,a)"
+    ],
+    [
+     "Transitive",
+     "(a,b) aur (b,c) to (a,c)"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Gun: Reflexive - (a,a) sabhi a ke liye; Symmetric - (a,b) to (b,a); Transitive - (a,b) aur (b,c) to (a,c)",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Reflexive ka matlab kya hai?",
+         "a": "(a,a) sabhi a ke liye"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Symmetric ka matlab kya hai?",
+         "a": "(a,b) to (b,a)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Gun ke aadhaar par gun aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: equivalence relation aur inverse function ke sawaal - 2-3 mark me pakka."
+  }
+ ]
+}

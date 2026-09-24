@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "The Sermon at Benares",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "The Sermon at Benares",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 8"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Buddha, dukh, karuna, shanti",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam."
+  },
+  {
+   "type": "p",
+   "text": "Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Saat saal ki tapasya ke baad usne Bodh Gaya me peepal ke ped ke neeche gyaan (enlightenment) paya."
+  },
+  {
+   "type": "p",
+   "text": "Unhone samjha - dukh (suffering) jeevan ka hissa hai; uski jad ichha (desire) hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kisa Gautami apne mare hue bete ko lekar unke paas aayi - usne kaha, \"Wo ghar dhoondho jahan koi nahi mara ho.\""
+  },
+  {
+   "type": "p",
+   "text": "Kisa ko samajh aaya - mrityu sabke liye hai; dukh se bacha nahi ja sakta."
+  },
+  {
+   "type": "p",
+   "text": "Buddha ka updesh: karuna (compassion) aur mann ki shanti se dukh halka hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Buddha, dukh, karuna, shanti",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Yeh chapter \"life, death and peace\" par board me poochha jaata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Buddha ki baat",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Dukh",
+     "jeevan ka hissa"
+    ],
+    [
+     "Ichha",
+     "dukh ki jad"
+    ],
+    [
+     "Shanti",
+     "mann ko shaant rakhna"
+    ],
+    [
+     "Karuna",
+     "sab par daya"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kindness day",
+   "text": "Aaj kisi ek vyakti ki madad bina bataye karo. Shaam ko 5 line likho - kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Buddha",
+    "dukh",
+    "karuna",
+    "shanti",
+    "sermon"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Dukh",
+     "jeevan ka hissa"
+    ],
+    [
+     "Ichha",
+     "dukh ki jad"
+    ],
+    [
+     "Shanti",
+     "mann ko shaant rakhna"
+    ],
+    [
+     "Karuna",
+     "sab par daya"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Buddha ki baat: Dukh - jeevan ka hissa; Ichha - dukh ki jad; Shanti - mann ko shaant rakhna; Karuna - sab par daya",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Dukh ka matlab kya hai?",
+         "a": "jeevan ka hissa"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Ichha ka matlab kya hai?",
+         "a": "dukh ki jad"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Buddha ki baat ke aadhaar par buddha ki baat aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Buddha ke updesh aur Kisa Gautami ki kahani - dono likho."
+  }
+ ]
+}

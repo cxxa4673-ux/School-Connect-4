@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "From the Diary of Anne Frank",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "From the Diary of Anne Frank",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 4"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: diary, war, hope, Nazi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anne Frank ek 13 saal ki Yahudi ladki thi jo Netherlands me rehti thi."
+  },
+  {
+   "type": "p",
+   "text": "Nazi (Hitler) ke atyachar se bachne ke liye uske parivar ne ek chhipi hui jagah (Secret Annexe) me jaa kar rehna shuru kiya."
+  },
+  {
+   "type": "p",
+   "text": "Anne ko ek diary mili - usne usko \"Kitty\" naam diya aur roz likhne lagi."
+  },
+  {
+   "type": "p",
+   "text": "Usne likha - \"Paper ink se zyada sabra (patience) rakhta hai.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Diary me usne apne parivar, Mr. Dussel, aur apne sapne likhe."
+  },
+  {
+   "type": "p",
+   "text": "Anne ne likha ki wo likhne se apne vichaar saaf kar sakti hai."
+  },
+  {
+   "type": "p",
+   "text": "Uska sandesh - manushya andar se bhala hai, chaahe bahar kitna bhi andhera ho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: diary, war, hope, Nazi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1944 me unhe pakad liya gaya; Anne ki diary duniya bhar me padhi jaati hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay",
+    "Anne ka vichaar"
+   ],
+   "rows": [
+    [
+     "Diary",
+     "ek saccha dost"
+    ],
+    [
+     "Likhaai",
+     "vichaar saaf hote hain"
+    ],
+    [
+     "Yahud",
+     "atyachar sahana"
+    ],
+    [
+     "Aasha",
+     "manushya bhala hai"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My diary",
+   "text": "Apna ek chhota diary page likho (5 line) - aaj ki sabse achhi aur sabse mushkil baat."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "diary",
+    "war",
+    "hope",
+    "Nazi",
+    "courage"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Diary",
+     "ek saccha dost"
+    ],
+    [
+     "Likhaai",
+     "vichaar saaf hote hain"
+    ],
+    [
+     "Yahud",
+     "atyachar sahana"
+    ],
+    [
+     "Aasha",
+     "manushya bhala hai"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Vishay: Diary - ek saccha dost; Likhaai - vichaar saaf hote hain; Yahud - atyachar sahana; Aasha - manushya bhala hai",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Diary ka anne ka vichaar kya hai?",
+         "a": "ek saccha dost"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Likhaai ka anne ka vichaar kya hai?",
+         "a": "vichaar saaf hote hain"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Vishay ke aadhaar par vishay aur anne ka vichaar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Anne Frank me diary ka mahatva aur sandesh - dono likho."
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 10,
+  "chapterTitle": "Sound Waves: Characteristics and Applications",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Sound Waves: Characteristics and Applications",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Awaaz ka safar - tarang, aavritti aur pratidhwani."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: tarang, aavritti, echo, sonar",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sound ek yantrik tarang (mechanical wave) hai jo madhyam (hawa, paani, thos) me chalti hai; nirvayat (vacuum) me nahi."
+  },
+  {
+   "type": "p",
+   "text": "Aavritti (frequency) Hz me - shruti (audible) range 20 Hz se 20,000 Hz."
+  },
+  {
+   "type": "p",
+   "text": "Infrasonic (< 20 Hz) aur ultrasonic (> 20,000 Hz) - bat ke bachche ultrasonic sunte hain."
+  },
+  {
+   "type": "p",
+   "text": "Sound ki chaal hawa me ~343 m/s, paani me ~1500 m/s, loha me ~5000 m/s."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pratidhwani (echo): sound ko ja kar wapas aane me 0.1 s se zyada lage - isliye 17 m se zyada doori chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Awaaz ke gun: uchchata (pitch - aavritti se), pravartan (loudness - aamplitude se), gunvatta (timbre)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: sonar (samundar ki gehrai), chaikitsik ultravigyan (ultrasound), aur bat ka navigation."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: tarang, aavritti, echo, sonar",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pradushan: 80 dB se zyada awaaz kaan ke liye hanikarak."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Matlab",
+    "Unit"
+   ],
+   "rows": [
+    [
+     "Aavritti",
+     "ek second me kampan",
+     "hertz"
+    ],
+    [
+     "Aayam (amplitude)",
+     "tarang ki unchai",
+     "meter"
+    ],
+    [
+     "Tarangadhaiv (wavelength)",
+     "do shikhar ka antar",
+     "meter"
+    ],
+    [
+     "Chaal",
+     "tarang x aavritti",
+     "m/s"
+    ]
+   ],
+   "widths": [
+    170,
+    160,
+    133
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Echo test",
+   "text": "Kisi khali kamre ya pahadi ke paas taali baja kar pratidhwani suno. Samay naap kar doori nikaalo (d = v x t / 2)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tarang",
+    "aavritti",
+    "echo",
+    "sonar",
+    "decibel"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Aavritti",
+     "ek second me kampan"
+    ],
+    [
+     "Aayam (amplitude)",
+     "tarang ki unchai"
+    ],
+    [
+     "Tarangadhaiv (wavelength)",
+     "do shikhar ka antar"
+    ],
+    [
+     "Chaal",
+     "tarang x aavritti"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Aavritti - ek second me kampan; Aayam (amplitude) - tarang ki unchai; Tarangadhaiv (wavelength) - do shikhar ka antar; Chaal - tarang x aavritti",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Aavritti ka matlab kya hai?",
+         "a": "ek second me kampan"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Aayam (amplitude) ka matlab kya hai?",
+         "a": "tarang ki unchai"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sound ke liye madhyam zaroori hai - nirvayat me khamoshi."
+  }
+ ]
+}

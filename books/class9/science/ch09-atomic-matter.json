@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 9,
+  "chapterTitle": "Atomic Foundation of Matter",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Atomic Foundation of Matter",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kan, mol aur santulan - rasayan ka ganit."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, mol, Avogadro sankhya, molar mass, santulan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain."
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik samikaran me santulan zaroori hai - dravyaman sanrakshan niyam."
+  },
+  {
+   "type": "p",
+   "text": "Mol: 6.022 x 10^23 kan (Avogadro sankhya) - ek mol = gram me dravyaman sankhya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mol sankhya = diya hua dravyaman / molar dravyaman."
+  },
+  {
+   "type": "p",
+   "text": "Molar dravyaman = sabhi parmanuon ka dravyaman jod (unit g/mol)."
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik sutra: aavesh aur dravyaman ko mila kar formula banao (jaise Al2O3)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, mol, Avogadro sankhya, molar mass, santulan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Numerical tip: pehle molar mass nikaalo, phir mol, phir kan ki sankhya."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "18 g paani me kitne mol aur kitne molecule hain?",
+   "text": "Molar mass H2O = 18 g/mol; mol = 18/18 = 1; molecule = 6.022 x 10^23."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Padarth",
+    "Formula",
+    "Molar mass"
+   ],
+   "rows": [
+    [
+     "Paani",
+     "H2O",
+     "18 g/mol"
+    ],
+    [
+     "Carbon dioxide",
+     "CO2",
+     "44 g/mol"
+    ],
+    [
+     "Namak",
+     "NaCl",
+     "58.5 g/mol"
+    ],
+    [
+     "Oxygen",
+     "O2",
+     "32 g/mol"
+    ]
+   ],
+   "widths": [
+    160,
+    130,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Molar mass",
+   "text": "CO2, CaCO3 aur NaOH ka molar mass khud nikaalo (periodic table se)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mol",
+    "Avogadro sankhya",
+    "molar mass",
+    "santulan",
+    "ion"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Paani",
+     "H2O"
+    ],
+    [
+     "Carbon dioxide",
+     "CO2"
+    ],
+    [
+     "Namak",
+     "NaCl"
+    ],
+    [
+     "Oxygen",
+     "O2"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Padarth: Paani - H2O; Carbon dioxide - CO2; Namak - NaCl; Oxygen - O2",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Paani ka formula kya hai?",
+         "a": "H2O"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Carbon dioxide ka formula kya hai?",
+         "a": "CO2"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Padarth ke aadhaar par padarth aur formula ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Mol concept - chemistry ka sabse bada shortcut."
+  }
+ ]
+}

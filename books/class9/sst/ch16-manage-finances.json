@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 16,
+  "chapterTitle": "Smart Ways to Manage Your Finances",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Smart Ways to Manage Your Finances",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paisa samajhdaari se - bachat, budget aur nivesh!"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: aay, kharch, bachat, nivesh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai."
+  },
+  {
+   "type": "p",
+   "text": "Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return."
+  },
+  {
+   "type": "p",
+   "text": "Budget: aay ko khaarchon me baantna - zaroorat (need) pehle, phir ichha (want)."
+  },
+  {
+   "type": "p",
+   "text": "Bachat (saving) rozana thoda-thoda karke badi hoti hai - \"chhota chhota paisa bada ban jaata hai\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bank me khata (account): bachat khata, recurring deposit (RD), fixed deposit (FD)."
+  },
+  {
+   "type": "p",
+   "text": "Nivesh (investment): FD, SIP (mutual fund), sarkari yojana, aur PPF - jokhim aur labh dekho."
+  },
+  {
+   "type": "p",
+   "text": "UDHAAR (loan) lete waqt byaaj (interest) dekho - byaaj ke saath paisa wapas karna padta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: aay, kharch, bachat, nivesh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Digital suraksha: OTP kisi ko na batao, ashleel link par click na karo, PIN gupt rakho."
+  },
+  {
+   "type": "p",
+   "text": "Yojana: Jan Dhan khata, Atal Pension Yojana, aur sukanya samriddhi - sab ghar ki bachat ke liye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Aay",
+     "jo milta hai",
+     "tankhwah"
+    ],
+    [
+     "Kharch",
+     "jo kharch hota hai",
+     "khana, kirya"
+    ],
+    [
+     "Bachat",
+     "jo bacha",
+     "50 rupaye roz"
+    ],
+    [
+     "Nivesh",
+     "bachat ko badhana",
+     "FD, SIP"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My budget",
+   "text": "Apna maasik kharch likho (jeb kharch). 100 rupaye me se 20 bachane ka plan banao - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aay",
+    "kharch",
+    "bachat",
+    "nivesh",
+    "budget"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Aay",
+     "jo milta hai"
+    ],
+    [
+     "Kharch",
+     "jo kharch hota hai"
+    ],
+    [
+     "Bachat",
+     "jo bacha"
+    ],
+    [
+     "Nivesh",
+     "bachat ko badhana"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Aay - jo milta hai; Kharch - jo kharch hota hai; Bachat - jo bacha; Nivesh - bachat ko badhana",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Aay ka matlab kya hai?",
+         "a": "jo milta hai"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Kharch ka matlab kya hai?",
+         "a": "jo kharch hota hai"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chhoti bachat hi badi daulat banati hai."
+  }
+ ]
+}

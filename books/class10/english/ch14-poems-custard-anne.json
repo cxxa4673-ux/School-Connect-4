@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "Poems: The Tale of Custard the Dragon, For Anne Gregory",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Poems: The Tale of Custard the Dragon, For Anne Gregory",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Poems"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: courage, appearance, beauty, humour",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha."
+  },
+  {
+   "type": "p",
+   "text": "Custard bada darpok (coward) tha - sab usse mazaak karte the."
+  },
+  {
+   "type": "p",
+   "text": "Din me chor (pirate) aaya - sab chhip gaye, par Custard ne bahaduri dikhayi."
+  },
+  {
+   "type": "p",
+   "text": "Sabse darpok dikhne wala hi sabse bahadur nikla - yeh kahani ka sabak hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"For Anne Gregory\" - W.B. Yeats: ek ladki Anne apne baal (hair) ke rang par charcha karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavi kehte hain - koi insaan \"baalon ke rang\" se pyaar nahi kar sakta, sirf tumse."
+  },
+  {
+   "type": "p",
+   "text": "Sandesh: asli sundarta andar ki baat hai, bahari rang nahi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: courage, appearance, beauty, humour",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dono poems \"dikhawa aur sacchai\" par hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Patra",
+    "Sandesh"
+   ],
+   "rows": [
+    [
+     "Custard",
+     "dragon",
+     "bahaduri chhupi hoti hai"
+    ],
+    [
+     "For Anne Gregory",
+     "Anne",
+     "sundarta andar ki"
+    ]
+   ],
+   "widths": [
+    190,
+    130,
+    163
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hero in disguise",
+   "text": "Apne aas ke kisi shaant vyakti ki ek bahaduri likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "courage",
+    "appearance",
+    "beauty",
+    "humour"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Custard",
+     "dragon"
+    ],
+    [
+     "For Anne Gregory",
+     "Anne"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Custard ka double meaning - \"coward\" par bahadur."
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 12,
+  "chapterTitle": "Ecosystem",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Ecosystem",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ecosystem - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: ecosystem",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pariytantra (ecosystem) = jeev + bhautik paryavaran."
+  },
+  {
+   "type": "p",
+   "text": "Components: abhiotic (hawa, paani, mitti) aur biotic (paudhe, jaanvar, microbes)."
+  },
+  {
+   "type": "p",
+   "text": "Kharja (energy) ka pravah - sooraj se shuru, ek disha me."
+  },
+  {
+   "type": "p",
+   "text": "Kharja piramid - number, biomass aur energy ki piramid."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bhojan shrinkhla (food chain) aur bhojan jaal (web)."
+  },
+  {
+   "type": "p",
+   "text": "Utpadak (producer), uplabhakta (consumer), apghatak (decomposer)."
+  },
+  {
+   "type": "p",
+   "text": "Stithi (productivity): primary aur secondary."
+  },
+  {
+   "type": "p",
+   "text": "Upbhoga-samarth (decomposition) ke charan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: ecosystem",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Poshak chakra (nutrient cycle): carbon, phosphorus."
+  },
+  {
+   "type": "p",
+   "text": "Utsarge (ecological succession) aur climax community."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Staar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Producer",
+     "paudhe"
+    ],
+    [
+     "Herbivore",
+     "ghas khane wale"
+    ],
+    [
+     "Carnivore",
+     "mansahari"
+    ],
+    [
+     "Decomposer",
+     "bacteria/fungi"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Food web",
+   "text": "Apne aas-paas ka ek chhota food web banao - 6 jeev likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ecosystem"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Producer",
+     "paudhe"
+    ],
+    [
+     "Herbivore",
+     "ghas khane wale"
+    ],
+    [
+     "Carnivore",
+     "mansahari"
+    ],
+    [
+     "Decomposer",
+     "bacteria/fungi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Staar: Producer - paudhe; Herbivore - ghas khane wale; Carnivore - mansahari; Decomposer - bacteria/fungi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Producer ka udaharan kya hai?",
+         "a": "paudhe"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Herbivore ka udaharan kya hai?",
+         "a": "ghas khane wale"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Staar ke aadhaar par staar aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: food chain/web aur energy piramid - diagram banao to marks pakke."
+  }
+ ]
+}

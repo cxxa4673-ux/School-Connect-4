@@ -1,0 +1,156 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Who is Heavier?",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Who is Heavier?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek kilo loki ya ek kilo bhindi - dono bhaari, par ek kilo hi!"
+  },
+  {
+   "type": "p",
+   "text": "Aam taur par chawal, aata aur sabzi kilogram (kg) me naapte hain; chhoti cheezein gram (g) me. 1 kg = 1000 g."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Andaaza"
+   ],
+   "rows": [
+    [
+     "Amrood",
+     "100 g"
+    ],
+    [
+     "Kela",
+     "150 g"
+    ],
+    [
+     "Chawal ka bora",
+     "25 kg"
+    ],
+    [
+     "School bag",
+     "2 kg"
+    ],
+    [
+     "Football",
+     "400 g"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhara bag kitne kg ka hai? Bade se poochho.",
+    "1 kg me kitne gram hote hain?",
+    "Kya 1 kg rui aur 1 kg loha barabar bhaari hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Haath se taul",
+   "text": "Ek bag me ek kitaab daalo, doosre me do. Dono haath se uthao aur batao kaun bhaari hai. Phir chawal se check karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhaar (weight)",
+    "kilogram (kg)",
+    "gram (g)",
+    "taulna (to weigh)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 kg me kitne gram hote hain?",
+       "options": [
+        "100",
+        "500",
+        "1000"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Sabzi kis me naapte hain?",
+       "options": [
+        "kg",
+        "litre",
+        "second"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek football ka bhaar lagbhag:",
+       "options": [
+        "4 g",
+        "400 g",
+        "40 kg"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Aadha kg me kitne gram?",
+       "a": "500 g."
+      },
+      {
+       "q": "Do cheezein batao jo 1 kg se bhaari hoti hain.",
+       "a": "Chawal ka bora, school bag."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "2 kg 500 g ko gram me likho.",
+       "a": "2500 g."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek kilo loha aur ek kilo rui me kya barabar hai?",
+       "a": "Bhaar barabar hai - dono 1 kilo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "1 kg = 1000 g. Bhaar dekh kar, na ki size dekh kar andaaza lagao."
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 17,
+  "chapterTitle": "Books",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Books",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kitaabein bhi dost hain - bolti nahi, par sab kuch sikhati hain!"
+  },
+  {
+   "type": "p",
+   "text": "Come, little friend, and sit with me,"
+  },
+  {
+   "type": "p",
+   "text": "open a book and you will see"
+  },
+  {
+   "type": "p",
+   "text": "a ship, a forest, a mountain high,"
+  },
+  {
+   "type": "p",
+   "text": "a rocket flying in the sky."
+  },
+  {
+   "type": "p",
+   "text": "Books are quiet, books are kind,"
+  },
+  {
+   "type": "p",
+   "text": "they keep the treasures in your mind."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "treasure - khazana",
+    "quiet - shaant",
+    "rocket - rocket",
+    "mind - dimaag"
+   ]
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/kids-reading.jpg",
+   "caption": "Ped ke neeche baithkar padhna.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kitaab kholne par kya-kya dikhta hai?",
+    "Kitaabein kaisi hoti hain?",
+    "Tumhe kaun si kitaab pasand hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Book review",
+   "text": "Apni pasand ki ek kitaab ke baare me 5 line likho - naam, kya achha laga, kisko padhne ko kahoge."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "book",
+    "read",
+    "treasure",
+    "friend"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Books keep treasures in your ___",
+       "options": [
+        "mind",
+        "bag",
+        "box"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Books are ___",
+       "options": [
+        "quiet and kind",
+        "loud",
+        "heavy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A book can show you a ___",
+       "options": [
+        "rocket",
+        "song",
+        "shoe"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why are books called friends?",
+       "a": "They stay with us and teach us without hurting us."
+      },
+      {
+       "q": "What can you see inside a book?",
+       "a": "Ships, forests, mountains and rockets."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Which book would you like to write one day? 4 lines.",
+       "a": "Apne shabdon me likho: Come, little friend, and sit with me, open a book and you will see"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Roz thoda padho - kitaabein zindagi bhar saath rehti hain."
+  }
+ ]
+}

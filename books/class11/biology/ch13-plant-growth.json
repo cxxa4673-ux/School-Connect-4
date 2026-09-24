@@ -1,0 +1,210 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 13,
+  "chapterTitle": "Plant Growth and Development",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Plant Growth and Development",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Plant Growth and Development - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: plant growth and development",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra."
+  },
+  {
+   "type": "p",
+   "text": "Vriddhi ki dar: arithmetical aur geometrical."
+  },
+  {
+   "type": "p",
+   "text": "Vriddhi ka maap: lambai, bhaar, kshetrafal se."
+  },
+  {
+   "type": "p",
+   "text": "Vriddhi ke charan: vilamb (lag), turant (log) aur sthira (stationary) phase."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Paanch pramukh paudh hormon: auxin, gibberellin, cytokinin, abscisic acid, ethylene."
+  },
+  {
+   "type": "p",
+   "text": "Auxin: tana badhta hai, apikal prabhutva (dominance) me kaam."
+  },
+  {
+   "type": "p",
+   "text": "Gibberellin: tanabind ki lambai aur beej ke ankur."
+  },
+  {
+   "type": "p",
+   "text": "Abscisic acid (ABA): vriddhi ko rokti hai - \"stress hormone\"; ethylene: pakna aur jhadna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: plant growth and development",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prakash avdhi-vad (photoperiodism) - podh din/raat ki lambai se phool dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Vernalisation: sardi ka asar phool aane par; dormancy (susupti) bhi ek chunauti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hormon",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Auxin",
+     "tana ki lambai"
+    ],
+    [
+     "Gibberellin",
+     "lambai aur ankur"
+    ],
+    [
+     "Cytokinin",
+     "koshika vibhajan"
+    ],
+    [
+     "ABA",
+     "vriddhi rok"
+    ],
+    [
+     "Ethylene",
+     "pakna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Growth log",
+   "text": "Ek bean (sem) ke beej ko geeli rui me ugao aur 5 din tak lambai naapo. Graaf banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "plant growth and development"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Auxin",
+     "tana ki lambai"
+    ],
+    [
+     "Gibberellin",
+     "lambai aur ankur"
+    ],
+    [
+     "Cytokinin",
+     "koshika vibhajan"
+    ],
+    [
+     "ABA",
+     "vriddhi rok"
+    ],
+    [
+     "Ethylene",
+     "pakna"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Hormon: Auxin - tana ki lambai; Gibberellin - lambai aur ankur; Cytokinin - koshika vibhajan; ABA - vriddhi rok",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Auxin ka kaam kya hai?",
+         "a": "tana ki lambai"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Gibberellin ka kaam kya hai?",
+         "a": "lambai aur ankur"
+        },
+        {
+         "label": "(c)",
+         "q": "Table me ABA ke baad kaun sa hormon aata hai?",
+         "a": "Ethylene"
+        },
+        {
+         "label": "(d)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Hormon ke aadhaar par hormon aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: paanch hormon aur unke kaam - table bana kar yaad karo."
+  }
+ ]
+}

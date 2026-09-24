@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 12,
+  "chapterTitle": "Kaidi aur Kokila (Kavita)",
+  "level": "secondary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Kaidi aur Kokila (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kaidi aur Kokila (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: kaidi, kokila, azaadi, karuna",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jail me kaidi (prisoner) aur kokila (cuckoo) ka samvad."
+  },
+  {
+   "type": "p",
+   "text": "Swatantrata ka dukh aur aakash ki chah."
+  },
+  {
+   "type": "p",
+   "text": "Pinjre aur kaide ki tulna (comparison)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kavi ka desh prem aur balidan."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me karuna aur veerta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: kaidi, kokila, azaadi, karuna",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: swatantrata, dukh aur desh prem."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Kaidi",
+     "prisoner"
+    ],
+    [
+     "Kokila",
+     "cuckoo"
+    ],
+    [
+     "Tulna",
+     "comparison"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Freedom talk",
+   "text": "Swatantrata ka mahatva 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kaidi",
+    "kokila",
+    "azaadi",
+    "karuna"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Kaidi",
+     "prisoner"
+    ],
+    [
+     "Kokila",
+     "cuckoo"
+    ],
+    [
+     "Tulna",
+     "comparison"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Kaidi - prisoner; Kokila - cuckoo; Tulna - comparison",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Kaidi ka arth kya hai?",
+         "a": "prisoner"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Kokila ka arth kya hai?",
+         "a": "cuckoo"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: pratik (symbol) pehchan kar likho."
+  }
+ ]
+}

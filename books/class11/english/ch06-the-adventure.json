@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "The Adventure",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "The Adventure",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 6"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the adventure",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani."
+  },
+  {
+   "type": "p",
+   "text": "Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Hosh aane par wo ek aisi duniya me hain jahan itihaas alag hai - Maratha rajya vijay hua."
+  },
+  {
+   "type": "p",
+   "text": "Wahan ke log \"Bharat\" ka itihaas doosri tarah likhte hain - aur wo usme mahatvapurn hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gaitonde ko samajh aata hai - yeh parallel universe (samanantar duniya) hai."
+  },
+  {
+   "type": "p",
+   "text": "Theory: kai samanantar duniya ho sakti hain - kisi ek ghatna ke alag parinaam."
+  },
+  {
+   "type": "p",
+   "text": "Gaitonde wapas aa jaate hain par itihaas ke baare me sochte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: the adventure",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Katha batati hai - vigyan, itihaas aur kalpana ka sangam."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "Vivaran"
+   ],
+   "rows": [
+    [
+     "Lekhak",
+     "Jayant Narlikar"
+    ],
+    [
+     "Vishay",
+     "parallel universe"
+    ],
+    [
+     "Nayak",
+     "Professor Gaitonde"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "What if",
+   "text": "Ek \"kya hota agar...\" likho (jaise: agar koi aavishkar na hota) - 6 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the adventure"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Lekhak",
+     "Jayant Narlikar"
+    ],
+    [
+     "Vishay",
+     "parallel universe"
+    ],
+    [
+     "Nayak",
+     "Professor Gaitonde"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bindu: Lekhak - Jayant Narlikar; Vishay - parallel universe; Nayak - Professor Gaitonde",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Lekhak ka vivaran kya hai?",
+         "a": "Jayant Narlikar"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Vishay ka vivaran kya hai?",
+         "a": "parallel universe"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Bindu ke aadhaar par bindu aur vivaran ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: parallel universe aur Gaitonde ke anubhav - 5 mark me aata hai."
+  }
+ ]
+}

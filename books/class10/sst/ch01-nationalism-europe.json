@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 1,
+  "chapterTitle": "The Rise of Nationalism in Europe",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "The Rise of Nationalism in Europe",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part A - History"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: rashtravad, Civil Code, unification, Balkans",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1789 ki French kraanti ne \"rashtra\" (nation) ka vichaar duniya ko diya - log raja ke nahi, desh ke nagrik ban gaye."
+  },
+  {
+   "type": "p",
+   "text": "Frederic Sorrieu (1848) ne ek chitr banaya jisme duniya ke log rashtriya jhande lekar ek saath chale - rashtravad ki kalpana."
+  },
+  {
+   "type": "p",
+   "text": "Napoleon ke daur me Civil Code (1804) aaya - samanata, sampatti ka adhikar aur kanoon ka raaj."
+  },
+  {
+   "type": "p",
+   "text": "1848 me Europe me kraanti ki lehar aayi - Germany aur Italy ek rashtra banane ke liye lade."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Italy: Mazzini (Young Italy), Garibaldi aur Cavour; Germany: Bismarck (\"khoon aur loha\" ki neeti)."
+  },
+  {
+   "type": "p",
+   "text": "Britain me rashtravad ve (state) se pehle bana - Anglican church aur English bhasha se ek pehchaan bani."
+  },
+  {
+   "type": "p",
+   "text": "Balkans me rashtravad ne vivaad badhaya - aur pehla vishwa yuddh (1914) ki jadein bani."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: rashtravad, Civil Code, unification, Balkans",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rashtravad ke prateek: jhanda, rashtragaan, desh-bhakti ke chitr aur samarak."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Desh",
+    "Neta",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Italy",
+     "Mazzini, Garibaldi, Cavour",
+     "ek rashtra"
+    ],
+    [
+     "Germany",
+     "Bismarck",
+     "unification"
+    ],
+    [
+     "France",
+     "Napoleon",
+     "Civil Code"
+    ]
+   ],
+   "widths": [
+    130,
+    200,
+    143
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Symbol study",
+   "text": "Kisi ek desh ka jhanda decode karo - rang ka matlab, chinh ka matlab. 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rashtravad",
+    "Civil Code",
+    "unification",
+    "Balkans",
+    "prateek"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Italy",
+     "Mazzini, Garibaldi, Cavour"
+    ],
+    [
+     "Germany",
+     "Bismarck"
+    ],
+    [
+     "France",
+     "Napoleon"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Desh: Italy - Mazzini, Garibaldi, Cavour; Germany - Bismarck; France - Napoleon",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Italy ka neta kya hai?",
+         "a": "Mazzini, Garibaldi, Cavour"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Germany ka neta kya hai?",
+         "a": "Bismarck"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Desh ke aadhaar par desh aur neta ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: rashtravad ke prateek aur netaon ki table yaad rakho - 3 mark."
+  }
+ ]
+}

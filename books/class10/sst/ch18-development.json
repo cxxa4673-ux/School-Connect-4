@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 18,
+  "chapterTitle": "Development",
+  "level": "senior"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Development",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part D - Economics"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vikas, aay, HDI, sustaintable",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vikas (development) ka matlab alag logon ke liye alag hota hai - kisan ke liye paani, mazdoor ke liye kaam."
+  },
+  {
+   "type": "p",
+   "text": "Vikas ki maap (measure): aay (income), saaksharta, swasthya, aur samanata."
+  },
+  {
+   "type": "p",
+   "text": "Rashtriya aay (national income) average hai - isse garibi aur beth chhupti hai."
+  },
+  {
+   "type": "p",
+   "text": "HDI (Human Development Index) me saaksharta, umar aur aay - teenon hoti hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sustaintable development: aaj ki zaroorat poori karo par kal ke liye bacha rakhna."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me vikas ka lakshya: garibi hataana, shiksha, swasthya, aur rojgar."
+  },
+  {
+   "type": "p",
+   "text": "Vikas me paryavaran ka dhyan rakhna zaroori - pradushan se tabahi hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: vikas, aay, HDI, sustaintable",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sabke liye vikas (inclusive growth) hi asli vikas hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Maap",
+    "Kya dikhata hai"
+   ],
+   "rows": [
+    [
+     "Aay",
+     "paisa"
+    ],
+    [
+     "Saaksharta",
+     "padhai"
+    ],
+    [
+     "Swasthya",
+     "jeene ka samay"
+    ],
+    [
+     "HDI",
+     "teenon milkar"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My goal",
+   "text": "Apne parivar ke liye \"vikas\" ka matlab 5 line me likho (shiksha, ghar, swasthya, paani)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vikas",
+    "aay",
+    "HDI",
+    "sustaintable",
+    "inclusive"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Aay",
+     "paisa"
+    ],
+    [
+     "Saaksharta",
+     "padhai"
+    ],
+    [
+     "Swasthya",
+     "jeene ka samay"
+    ],
+    [
+     "HDI",
+     "teenon milkar"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Maap: Aay - paisa; Saaksharta - padhai; Swasthya - jeene ka samay; HDI - teenon milkar",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Aay ka kya dikhata hai kya hai?",
+         "a": "paisa"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Saaksharta ka kya dikhata hai kya hai?",
+         "a": "padhai"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Maap ke aadhaar par maap aur kya dikhata hai ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vikas ki maap aur sustainable development - 3 mark ka sawaal."
+  }
+ ]
+}

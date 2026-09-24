@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 9,
+  "chapterTitle": "Lines and Shapes",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Lines and Shapes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Lines and Shapes (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Chitr (drawing) rekhaon (lines) se shuru hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Seedhi, tedi aur ghoomti rekha - teen prakar."
+  },
+  {
+   "type": "p",
+   "text": "Aakaar (shapes): gola (circle), chaukor (square), tribhuj (triangle)."
+  },
+  {
+   "type": "p",
+   "text": "Har cheez ko aakaar se banaya ja sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Pencil halke se chalao - phir gehra karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakaar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Gola",
+     "suraj, gend"
+    ],
+    [
+     "Chaukor",
+     "kitab, biscuit"
+    ],
+    [
+     "Tribhuj",
+     "saman parvat, tent"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kitne aakaar jaante ho?",
+    "Ghar ka chitr kis aakaar se banega?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shape art",
+   "text": "Gola, chaukor aur tribhuj se ghar banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rekha",
+    "gola",
+    "chaukor",
+    "tribhuj"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lines and Shapes ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Chitr (drawing) rekhaon (lines) se shuru hota hai",
+        "Ye baat paath me nahi aati",
+        "Iska Lines and Shapes se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lines and Shapes ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Seedhi, tedi aur ghoomti rekha - teen prakar",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Lines and Shapes ke bare me ek line likho.",
+       "a": "Chitr (drawing) rekhaon (lines) se shuru hota hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: rekha"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Lines and Shapes par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

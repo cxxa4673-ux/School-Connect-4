@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 7,
+  "chapterTitle": "Work, Energy and Simple Machines",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Work, Energy and Simple Machines",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kaam, oorja aur saral yantra - rozana ka physics."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, kaam, oorja, shakti, saral yantra",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W = F x s; unit joule (J)."
+  },
+  {
+   "type": "p",
+   "text": "Agar bal aur visthapan lambavat (90°) hon to kaam shunya - jaise sir par bojh utha kar chalna."
+  },
+  {
+   "type": "p",
+   "text": "Oorja (energy) kaam karne ki khamta hai; prakar - gatij (kinetic), sthitij (potential), rasayanik, taap, praksh, vidyut."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, kaam, oorja, shakti, saral yantra"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gatij oorja KE = (1/2)mv^2; sthitij oorja PE = mgh."
+  },
+  {
+   "type": "p",
+   "text": "Oorja sanrakshan niyam: oorja banti ya khatam nahi hoti, sirf roop badalti hai."
+  },
+  {
+   "type": "p",
+   "text": "Shakti (power) = kaam/samay; unit watt (W), 1 W = 1 J/s."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek dhage aur spool se pulley banao. Isse kitaab utha kar dekho - kitna bal lagta hai? Simple pulley ka fayda likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Saral yantra: jhukav tal (inclined plane), lever, pulley, wedge aur wheel-axle - bal ya disha badalte hain, oorja nahi banate."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "10 kg vastu 5 m upar uthane me kitna kaam? (g = 10 m/s^2)",
+   "text": "W = mgh = 10 x 10 x 5 = 500 J."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Unit"
+   ],
+   "rows": [
+    [
+     "Kaam",
+     "F x s",
+     "joule"
+    ],
+    [
+     "Gatij oorja",
+     "(1/2)mv^2",
+     "joule"
+    ],
+    [
+     "Sthitij oorja",
+     "mgh",
+     "joule"
+    ],
+    [
+     "Shakti",
+     "W/t",
+     "watt"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    163
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pulley banao",
+   "text": "Ek dhage aur spool se pulley banao. Isse kitaab utha kar dekho - kitna bal lagta hai? Simple pulley ka fayda likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kaam",
+    "oorja",
+    "shakti",
+    "saral yantra",
+    "pulley"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Kaam",
+     "F x s"
+    ],
+    [
+     "Gatij oorja",
+     "(1/2)mv^2"
+    ],
+    [
+     "Sthitij oorja",
+     "mgh"
+    ],
+    [
+     "Shakti",
+     "W/t"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Kaam - F x s; Gatij oorja - (1/2)mv^2; Sthitij oorja - mgh; Shakti - W/t",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Kaam ka sutra kya hai?",
+         "a": "F x s"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Gatij oorja ka sutra kya hai?",
+         "a": "(1/2)mv^2"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kaam aur oorja ek doosre se jude hain - bina oorja kaam nahi."
+  }
+ ]
+}

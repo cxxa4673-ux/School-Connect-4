@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Why?",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Why?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Har bachche ke mann me ek \"kyun?\" hota hai - wahi seekhne ki chaabi hai!"
+  },
+  {
+   "type": "p",
+   "text": "Why does the sky so blue turn grey?"
+  },
+  {
+   "type": "p",
+   "text": "Why does the night turn into day?"
+  },
+  {
+   "type": "p",
+   "text": "Why does the river run to the sea?"
+  },
+  {
+   "type": "p",
+   "text": "Why is the mango sweet for me?"
+  },
+  {
+   "type": "p",
+   "text": "Ask and ask - that is the way"
+  },
+  {
+   "type": "p",
+   "text": "for a small child to learn one day."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "grey - bhoora/slate",
+    "river - nadi",
+    "learn - seekhna",
+    "ask - poochhna"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me kaun-kaun se sawaal hain?",
+    "Sawaal poochhna achha hai ya bura?",
+    "Tumhare mann me kaun sa sawaal hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Question box",
+   "text": "Roz 2 sawaal likh kar dibbe me daalo. Hafte ke ant me teacher se poochho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "why",
+    "question",
+    "answer",
+    "learn"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Why does the night turn into ___",
+       "options": [
+        "day",
+        "rain",
+        "snow"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The river runs to the ___",
+       "options": [
+        "sea",
+        "hill",
+        "home"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Asking questions helps us to ___",
+       "options": [
+        "learn",
+        "sleep",
+        "shout"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Write any two questions from the poem.",
+       "a": "Any two lines from the poem."
+      },
+      {
+       "q": "Why is asking questions good?",
+       "a": "It helps us understand things better."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write four \"Why\" questions of your own.",
+       "a": "Apne shabdon me likho: Why does the sky so blue turn grey? Why does the night turn into day?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sawaal poochhne me sharm nahi - isi se seekhna hota hai."
+  }
+ ]
+}

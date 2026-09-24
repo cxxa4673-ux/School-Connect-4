@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 9,
+  "chapterTitle": "Amines",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Amines",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Amines - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: amines",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Amine - nitrogen wala organic base; R-NH2 (primary), R2NH (secondary), R3N (tertiary)."
+  },
+  {
+   "type": "p",
+   "text": "Nomenclature: methanamine, N-methylmethanamine, aniline."
+  },
+  {
+   "type": "p",
+   "text": "Banane ke tarike: haloalkane se (ammonia ke saath), nitro se reduction, aur nitrile se."
+  },
+  {
+   "type": "p",
+   "text": "Amine ki ksarakta (basic) - paani me OH- banana; aliphatic > aromatic."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kriyaayein: diazonium salt ka banna aur uske upyog."
+  },
+  {
+   "type": "p",
+   "text": "Carbylamine test (isonitrile) - primary amine ke liye khaas."
+  },
+  {
+   "type": "p",
+   "text": "Hinsberg reagent aur nitrous acid test se amine pehchaan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: amines",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Diazonium salt se azo-dye, phenol, aur haloarene banana."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: dawa, dye, aur nylon jaisa polymer."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Amine",
+    "Basic ksarakta"
+   ],
+   "rows": [
+    [
+     "Aliphatic primary",
+     "sabse zyada"
+    ],
+    [
+     "Aromatic",
+     "kam"
+    ],
+    [
+     "Tertiary",
+     "madhyam"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Smell test",
+   "text": "Machhli aur pakaye hue khaane ki gandh ka kaaran likho - amine (3 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "amines"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Aliphatic primary",
+     "sabse zyada"
+    ],
+    [
+     "Aromatic",
+     "kam"
+    ],
+    [
+     "Tertiary",
+     "madhyam"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Amine: Aliphatic primary - sabse zyada; Aromatic - kam; Tertiary - madhyam",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Aliphatic primary ka basic ksarakta kya hai?",
+         "a": "sabse zyada"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Aromatic ka basic ksarakta kya hai?",
+         "a": "kam"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Amine ke aadhaar par amine aur basic ksarakta ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: basic ksarakta ka kram aur amine ke tests - dono yaad rakho."
+  }
+ ]
+}

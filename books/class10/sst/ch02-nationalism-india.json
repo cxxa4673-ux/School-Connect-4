@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 2,
+  "chapterTitle": "Nationalism in India",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Nationalism in India",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part A - History"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Asahyog, satyagrah, swadeshi, Quit India",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me rashtravad angrezi mirchi se badha - 1919 Rowlatt Act aur Jallianwala Bagh hatyakand ne desh ko hila diya."
+  },
+  {
+   "type": "p",
+   "text": "1920 me Asahyog andolan - Gandhi ji ne angrezi school-kal, adalat aur titl chhodo (boycott) ki baat kahi."
+  },
+  {
+   "type": "p",
+   "text": "1921-22 me andolan - charkha, khadi aur swadeshi ka prateek ban gaya."
+  },
+  {
+   "type": "p",
+   "text": "1930 Dandi yatra se namak kanoon toda - \"Namak satyagrah\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1931 Gandhi-Irwin samjhauta; 1935 ka Government of India Act."
+  },
+  {
+   "type": "p",
+   "text": "1942 Quit India - \"Karo ya maro\"; 1947 azaadi (aur batwara)."
+  },
+  {
+   "type": "p",
+   "text": "Dalit, Muslim, mahila aur kisan andolan - sab rashtriya aandolan ka hissa bane."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Asahyog, satyagrah, swadeshi, Quit India",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rashtravad ke prateek: \"Vande Mataram\", Bharat Mata ki chhavi aur jhanda."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Varsh",
+    "Ghatna",
+    "Neta"
+   ],
+   "rows": [
+    [
+     "1919",
+     "Jallianwala Bagh",
+     "Gandhi, Nehru"
+    ],
+    [
+     "1920-22",
+     "Asahyog",
+     "Gandhi"
+    ],
+    [
+     "1930",
+     "Dandi yatra",
+     "Gandhi"
+    ],
+    [
+     "1942",
+     "Quit India",
+     "Gandhi, Patel"
+    ]
+   ],
+   "widths": [
+    120,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Timeline",
+   "text": "1919 se 1947 tak 8 ghatnayein timeline par lagao aur unke beech ka sambandh 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Asahyog",
+    "satyagrah",
+    "swadeshi",
+    "Quit India",
+    "batwara"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "1919",
+     "Jallianwala Bagh"
+    ],
+    [
+     "1920-22",
+     "Asahyog"
+    ],
+    [
+     "1930",
+     "Dandi yatra"
+    ],
+    [
+     "1942",
+     "Quit India"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Varsh: 1919 - Jallianwala Bagh; 1920-22 - Asahyog; 1930 - Dandi yatra; 1942 - Quit India",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar 1919 ka ghatna kya hai?",
+         "a": "Jallianwala Bagh"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar 1920-22 ka ghatna kya hai?",
+         "a": "Asahyog"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Varsh ke aadhaar par varsh aur ghatna ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: 1919-1947 ki timeline banao - itihaas ke 5 mark yahin se aate hain."
+  }
+ ]
+}

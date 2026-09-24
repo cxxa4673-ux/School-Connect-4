@@ -1,0 +1,214 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "Flamingo Poems: My Mother at Sixty-six, An Elementary School Classroom in a Slum, Keeping Quiet, A Thing of Beauty, A Roadside Stand, Aunt Jennifer's Tigers",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Flamingo Poems: My Mother at Sixty-six, An Elementary School Classroom in a Slum, Keeping Quiet, A Thing of Beauty, A Roadside Stand, Aunt Jennifer's Tigers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Poems"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: flamingo poems: my mother at sixty-six, an elementary school classroom in a slum, keeping quiet, a thing of beauty, a roadside stand, aunt jennifer's tigers",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr."
+  },
+  {
+   "type": "p",
+   "text": "\"An Elementary School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne."
+  },
+  {
+   "type": "p",
+   "text": "\"Keeping Quiet\" (Pablo Neruda) - thodi shanti aur apne andar jhaankna."
+  },
+  {
+   "type": "p",
+   "text": "\"A Thing of Beauty\" (John Keats) - sundarta ke aage dukh dheere pad jaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"A Roadside Stand\" (Robert Frost) - gareeb kisan ke sapne aur shahar ki udaseenta."
+  },
+  {
+   "type": "p",
+   "text": "\"Aunt Jennifer's Tigers\" (Adrienne Rich) - auraat ki azaadi aur purush-pradhan samaj."
+  },
+  {
+   "type": "p",
+   "text": "Sab kavitaon me bhaav, pratik (symbol) aur chhanda (rhyme) - board me yehi poochha jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: flamingo poems: my mother at sixty-six, an elementary school classroom in a slum, keeping quiet, a thing of beauty, a roadside stand, aunt jennifer's tigers",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Poem ke \"central idea\" 3 line me likhna seekho."
+  },
+  {
+   "type": "p",
+   "text": "Board me appreciation aur inference wale sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Mool bhav"
+   ],
+   "rows": [
+    [
+     "My Mother",
+     "moh aur darr"
+    ],
+    [
+     "Slum",
+     "gareebi aur sapne"
+    ],
+    [
+     "Keeping Quiet",
+     "shanti aur ekta"
+    ],
+    [
+     "Thing of Beauty",
+     "sundarta"
+    ],
+    [
+     "Roadside Stand",
+     "kisan ka dukh"
+    ],
+    [
+     "Aunt Jennifer",
+     "aurat ki azaadi"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Poem audio",
+   "text": "Ek kavita zor se padho aur record karo - 5 line likho, kya mehsoos hua."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "flamingo poems: my mother at sixty-six, an elementary school classroom in a slum, keeping quiet, a thing of beauty, a roadside stand, aunt jennifer's tigers"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "My Mother",
+     "moh aur darr"
+    ],
+    [
+     "Slum",
+     "gareebi aur sapne"
+    ],
+    [
+     "Keeping Quiet",
+     "shanti aur ekta"
+    ],
+    [
+     "Thing of Beauty",
+     "sundarta"
+    ],
+    [
+     "Roadside Stand",
+     "kisan ka dukh"
+    ],
+    [
+     "Aunt Jennifer",
+     "aurat ki azaadi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kavita: My Mother - moh aur darr; Slum - gareebi aur sapne; Keeping Quiet - shanti aur ekta; Thing of Beauty - sundarta",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar My Mother ka mool bhav kya hai?",
+         "a": "moh aur darr"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Slum ka mool bhav kya hai?",
+         "a": "gareebi aur sapne"
+        },
+        {
+         "label": "(c)",
+         "q": "Table me Thing of Beauty ke baad kaun sa kavita aata hai?",
+         "a": "Roadside Stand"
+        },
+        {
+         "label": "(d)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kavita ke aadhaar par kavita aur mool bhav ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chhah kavitaon ke kavi aur theme - table bana kar yaad karo."
+  }
+ ]
+}

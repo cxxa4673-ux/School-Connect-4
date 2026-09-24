@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 16,
+  "chapterTitle": "Chandrayaan (Samvad)",
+  "level": "primary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Chandrayaan (Samvad)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chandrayaan (Samvad) - samvad | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Chandrayaan - Bharat ka chaand (moon) mission."
+  },
+  {
+   "type": "p",
+   "text": "Samvaad (dialogue) ke roop me jaankari."
+  },
+  {
+   "type": "p",
+   "text": "Vigyan (science) aur antariksh (space) ki jaankari."
+  },
+  {
+   "type": "p",
+   "text": "ISRO ke vaigyanikon ka parishram."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: vigyan, shodh aur rashtra gaurav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chandrayaan",
+     "moon mission"
+    ],
+    [
+     "Antariksh",
+     "space"
+    ],
+    [
+     "Shodh",
+     "research"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chandrayaan kaun bhejta hai?",
+    "Chaand par kya mila?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Space quiz",
+   "text": "5 sawaal banao antariksh par."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chandrayaan",
+    "chaand",
+    "isro",
+    "vigyan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chandrayaan kya hai?",
+       "options": [
+        "chaand mission",
+        "bus",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ISRO kya hai?",
+       "options": [
+        "space agency",
+        "school",
+        "hospital"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Chaand ka doosra naam likho.",
+       "a": "Chandrama."
+      },
+      {
+       "q": "Ek grah ka naam likho.",
+       "a": "Prithvi, Mangal."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Chandrayaan par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Samvad ke 4 line likho (2 dost).",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Raat ko chaand dekho aur uska aakaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: vigyan ke naam aur saal yaad karo."
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 4,
+  "chapterTitle": "Laws of Motion",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Laws of Motion",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Laws of Motion - concept + numerical, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: laws of motion",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Newton ka pehla niyam (jaedta / inertia): vastu apni avastha nahi badalti jab tak bahri bal na lage."
+  },
+  {
+   "type": "p",
+   "text": "Doosra niyam: F = ma; bal, tvaran ki disha me lagta hai; a = F / m."
+  },
+  {
+   "type": "p",
+   "text": "Teesra niyam: har kriya (action) ka barabar aur ulta pratikriya (reaction) hota hai - par dono alag vastuon par lagte hain."
+  },
+  {
+   "type": "p",
+   "text": "Samveg (momentum) p = mv; doosra niyam ka asli roop: F = dp/dt."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: laws of motion"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samveg sanrakshan (conservation of momentum): bahri bal 0 ho to kul samveg sthir - rocket, bandook ki pichhaat (recoil)."
+  },
+  {
+   "type": "p",
+   "text": "Gharshap (friction): rukh (opposing) bal; ragadee (static) > saraek (kinetic). Gharshap gunank (mu) surface par nirbhar karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vritt gati ke liye aavashyak kendraabhimukhi bal: F = mv^2/r (road friction ya rassi ka tension)."
+  },
+  {
+   "type": "p",
+   "text": "Raste par mod (banking) - theta = tan^-1(v^2/rg) se tez ghumne me suraksha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek kitaab ko miz par dhakelne ki koshish karo - kaun sa surface aasan laga? 5 line likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Impulse = bal x samay = samveg me badlav - chhote bal se lamba samay, ya bada bal se chhota samay."
+  },
+  {
+   "type": "p",
+   "text": "Weight aur mass: mass kg me (sthir), weight newton me (sthaan ke hisaab se badalta hai)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Sutra",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Pehla (jaedta)",
+     "v = sthir",
+     "seat belt, bus ka jhatka"
+    ],
+    [
+     "Doosra",
+     "F = dp/dt = ma",
+     "numerical"
+    ],
+    [
+     "Teesra",
+     "F12 = -F21",
+     "rocket, chalna"
+    ]
+   ],
+   "widths": [
+    180,
+    150,
+    163
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Friction test",
+   "text": "Ek kitaab ko miz par dhakelne ki koshish karo - kaun sa surface aasan laga? 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "laws of motion"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Pehla (jaedta)",
+     "v = sthir"
+    ],
+    [
+     "Doosra",
+     "F = dp/dt = ma"
+    ],
+    [
+     "Teesra",
+     "F12 = -F21"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Niyam: Pehla (jaedta) - v = sthir; Doosra - F = dp/dt = ma; Teesra - F12 = -F21",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Pehla (jaedta) ka sutra kya hai?",
+         "a": "v = sthir"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Doosra ka sutra kya hai?",
+         "a": "F = dp/dt = ma"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Niyam ke aadhaar par niyam aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: F = ma aur momentum wale numerical + teesre niyam ka udaharan - pakke karo."
+  }
+ ]
+}

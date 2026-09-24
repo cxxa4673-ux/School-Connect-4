@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 19,
+  "chapterTitle": "How Creatures Move",
+  "level": "primary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "How Creatures Move",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sher daudta hai, mendhak koodta hai, saanp rengta hai - har jeev apne tarike se chalta hai!"
+  },
+  {
+   "type": "p",
+   "text": "The lion walks with the proudest stride,"
+  },
+  {
+   "type": "p",
+   "text": "the frog goes hopping, hop and glide."
+  },
+  {
+   "type": "p",
+   "text": "The snake goes winding, round and round,"
+  },
+  {
+   "type": "p",
+   "text": "the monkey swings without a sound."
+  },
+  {
+   "type": "p",
+   "text": "The fish goes swimming, swish and sway,"
+  },
+  {
+   "type": "p",
+   "text": "the bird goes flying far away."
+  },
+  {
+   "type": "p",
+   "text": "The worm goes wriggling on the ground -"
+  },
+  {
+   "type": "p",
+   "text": "how many ways to move are found!"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Creature",
+    "How it moves"
+   ],
+   "rows": [
+    [
+     "lion",
+     "walks / strides"
+    ],
+    [
+     "frog",
+     "hops"
+    ],
+    [
+     "snake",
+     "winds / slides"
+    ],
+    [
+     "monkey",
+     "swings"
+    ],
+    [
+     "fish",
+     "swims"
+    ],
+    [
+     "worm",
+     "wriggles"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Saap kaise chalta hai?",
+    "Bandar kaise chalta hai?",
+    "Keeda (worm) kaise chalta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Move like me",
+   "text": "Har bachcha ek jeev choose kare aur uska movement dikhaye - mendhak, saanp, bandar, machhli, pakshi. Baaki log pehchanein."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "stride",
+    "hop",
+    "wind",
+    "swing",
+    "wriggle"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The frog goes ___",
+       "options": [
+        "hopping",
+        "flying",
+        "sliding"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The monkey ___ without a sound.",
+       "options": [
+        "swings",
+        "swims",
+        "wriggles"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The snake goes ___",
+       "options": [
+        "winding",
+        "hopping",
+        "striding"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "How does a fish move?",
+       "a": "It swims."
+      },
+      {
+       "q": "How does a worm move?",
+       "a": "It wriggles."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write two creatures and how they move - words of your own.",
+       "a": "Apne shabdon me likho: The lion walks with the proudest stride, the frog goes hopping, hop and glide."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har jeev ka apna tarika hai - tarike alag, zindagi ek."
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 11,
+  "chapterTitle": "Thermodynamics",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Thermodynamics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Thermodynamics - concept + numerical, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: thermodynamics",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium) me ho to apas me bhi."
+  },
+  {
+   "type": "p",
+   "text": "Pehla niyam: delta Q = delta U + delta W (urja sanrakshan)."
+  },
+  {
+   "type": "p",
+   "text": "Antarik urja (internal energy) U sirf taap par nirbhar (ideal gas ke liye)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: thermodynamics"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaam delta W = P delta V - gas failne par dhanatmak."
+  },
+  {
+   "type": "p",
+   "text": "Doosra niyam: ooshma khud se thande se garam nahi jaati (Clausius); engine ki kshamta 100% nahi ho sakti."
+  },
+  {
+   "type": "p",
+   "text": "Usma engine ki kshamta (efficiency) eta = 1 - Q2/Q1 = 1 - T2/T1 (Carnot)."
+  },
+  {
+   "type": "p",
+   "text": "Carnot chakra (cycle) - sabse achha sambhavit engine; Kelvin scale isi par."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Thande paani ke gilas me garm cheez daalo - taap kaise badalti hai? 5 line likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samshiti (isothermal) aur rudhoshma (adiabatic) prakriya: samshiti me P V = sthir, rudhoshma me P V^gamma = sthir."
+  },
+  {
+   "type": "p",
+   "text": "Samshiti me taap sthir, rudhoshma me ooshma ka aadan-pradan nahi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakriya",
+    "Sthir rehta hai"
+   ],
+   "rows": [
+    [
+     "Samshiti (isothermal)",
+     "taap"
+    ],
+    [
+     "Rudhoshma (adiabatic)",
+     "ooshma 0"
+    ],
+    [
+     "Sthir dabav",
+     "dabav"
+    ],
+    [
+     "Sthir aayatan",
+     "kaam 0"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hot-cold",
+   "text": "Thande paani ke gilas me garm cheez daalo - taap kaise badalti hai? 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "thermodynamics"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Samshiti (isothermal)",
+     "taap"
+    ],
+    [
+     "Rudhoshma (adiabatic)",
+     "ooshma 0"
+    ],
+    [
+     "Sthir dabav",
+     "dabav"
+    ],
+    [
+     "Sthir aayatan",
+     "kaam 0"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prakriya: Samshiti (isothermal) - taap; Rudhoshma (adiabatic) - ooshma 0; Sthir dabav - dabav; Sthir aayatan - kaam 0",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Samshiti (isothermal) ka sthir rehta hai kya hai?",
+         "a": "taap"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Rudhoshma (adiabatic) ka sthir rehta hai kya hai?",
+         "a": "ooshma 0"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Prakriya ke aadhaar par prakriya aur sthir rehta hai ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pehla niyam + Carnot kshamta ka numerical - har saal aata hai."
+  }
+ ]
+}

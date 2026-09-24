@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 13,
+  "chapterTitle": "Power Sharing",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Power Sharing",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part C - Democratic Politics"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: power sharing, federalism, panchayat, samooh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Loktantra me satta baantni padti hai - warna ek samooh sab kuch apne paas rakh lega."
+  },
+  {
+   "type": "p",
+   "text": "Belgium me duniya ka sabse achha udaharan hai - vidhayika me Dutch aur French dono ki barabar bhaagidari."
+  },
+  {
+   "type": "p",
+   "text": "Sri Lanka me bahusankhyak (majority) ne Tamil ko nazarandaz kiya - aur yuddh ki sthiti bani."
+  },
+  {
+   "type": "p",
+   "text": "Power sharing ke prakar: vidhayika ke sthar par, sarkar ke angon me, samajik samoohon me aur raajnitik dalon me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: power sharing, federalism, panchayat, samooh"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me union list, state list aur concurrent list - dono sarkaron ke paas adhikar."
+  },
+  {
+   "type": "p",
+   "text": "Panchayat raaj (73rd amendment) se gaon ko satta mili."
+  },
+  {
+   "type": "p",
+   "text": "Satta baantne se santulan, samman aur loktantra majboot hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne school me satta kaise batti hai - monitor, teacher, principal? Chart banao aur 5 line likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Judge (nyaypalika) ki swatantrya bhi power sharing hi hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Desh",
+    "Vyavastha",
+    "Parinam"
+   ],
+   "rows": [
+    [
+     "Belgium",
+     "saman bhaagidari",
+     "shanti"
+    ],
+    [
+     "Sri Lanka",
+     "bahusankhyak raj",
+     "yuddh"
+    ],
+    [
+     "Bharat",
+     "sanghvad (federal)",
+     "ekta"
+    ]
+   ],
+   "widths": [
+    130,
+    170,
+    193
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "School sharing",
+   "text": "Apne school me satta kaise batti hai - monitor, teacher, principal? Chart banao aur 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "power sharing",
+    "federalism",
+    "panchayat",
+    "samooh"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Belgium",
+     "saman bhaagidari"
+    ],
+    [
+     "Sri Lanka",
+     "bahusankhyak raj"
+    ],
+    [
+     "Bharat",
+     "sanghvad (federal)"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Desh: Belgium - saman bhaagidari; Sri Lanka - bahusankhyak raj; Bharat - sanghvad (federal)",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Belgium ka vyavastha kya hai?",
+         "a": "saman bhaagidari"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Sri Lanka ka vyavastha kya hai?",
+         "a": "bahusankhyak raj"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Desh ke aadhaar par desh aur vyavastha ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Belgium vs Sri Lanka - tulna wala sawaal zaroor aata hai."
+  }
+ ]
+}

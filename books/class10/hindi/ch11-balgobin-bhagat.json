@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 11,
+  "chapterTitle": "Ramvriksha Benipuri - Balgobin Bhagat",
+  "level": "secondary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Ramvriksha Benipuri - Balgobin Bhagat",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ramvriksha Benipuri - Balgobin Bhagat - kahani | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: balgobin, charitra, gaon, sangharsh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Benipuri ki kahani - Balgobin Bhagat."
+  },
+  {
+   "type": "p",
+   "text": "Gaon ka samaj aur swatantrata ke baad ke badlav."
+  },
+  {
+   "type": "p",
+   "text": "Satya aur sangharsh ka charitra."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vyakti ka dridh nishchay (firm resolve)."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me sahajata aur praan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: balgobin, charitra, gaon, sangharsh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: charitra, sangharsh aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bhagat",
+     "devotee"
+    ],
+    [
+     "Nishchay",
+     "resolve"
+    ],
+    [
+     "Sangharsh",
+     "struggle"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Character sketch",
+   "text": "Ek vyakti ka charitra 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "balgobin",
+    "charitra",
+    "gaon",
+    "sangharsh"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Bhagat",
+     "devotee"
+    ],
+    [
+     "Nishchay",
+     "resolve"
+    ],
+    [
+     "Sangharsh",
+     "struggle"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Bhagat - devotee; Nishchay - resolve; Sangharsh - struggle",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Bhagat ka arth kya hai?",
+         "a": "devotee"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Nishchay ka arth kya hai?",
+         "a": "resolve"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: charitra-chitran wale prashn me gun aur udaharan likho."
+  }
+ ]
+}

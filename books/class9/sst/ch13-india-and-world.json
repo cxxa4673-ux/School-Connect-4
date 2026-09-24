@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 13,
+  "chapterTitle": "India and the World-I (1900 BCE-1200 CE)",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "India and the World-I (1900 BCE-1200 CE)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bharat ka duniya se jod - vyapar, vichaar aur safar!"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Silk Route, bandargah, Faxian, Xuanzang",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se."
+  },
+  {
+   "type": "p",
+   "text": "Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut."
+  },
+  {
+   "type": "p",
+   "text": "Roman samrajya se vyapar: masale, kapda, ratna jaate; sona, kaanch aate."
+  },
+  {
+   "type": "p",
+   "text": "Sone ka rasta (Silk Route) se Bharat ka vyapar China, Persia aur Europe tak pahuncha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Buddhism China, Japan, Korea aur Sri Lanka tak pahuncha; kaee yatri (Faxian, Xuanzang) Bharat aaye."
+  },
+  {
+   "type": "p",
+   "text": "Hindu-shahi aur rajya ke raste se kala, ganit aur vidya bhi phaili - shunya, dashamlav paddhati."
+  },
+  {
+   "type": "p",
+   "text": "Bandargah: Tamralipti, Bharuch, Muziris, Korkai - samudri vyapar ke kendra."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Silk Route, bandargah, Faxian, Xuanzang",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Bharat se gaya",
+    "Bharat me aaya"
+   ],
+   "rows": [
+    [
+     "Vyapar",
+     "masale, kapda, ratna",
+     "sona, kaanch, ghoda"
+    ],
+    [
+     "Dharm",
+     "Buddhism",
+     "Sufi vichaar"
+    ],
+    [
+     "Vidya",
+     "shunya, ganit",
+     "vartmaan ghyan (astronomy)"
+    ]
+   ],
+   "widths": [
+    130,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trade map",
+   "text": "Ek duniya ka naksha banao aur usme 5 vyapar rasta (Silk Route, samudri rasta) record karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Silk Route",
+    "bandargah",
+    "Faxian",
+    "Xuanzang",
+    "shunya"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Vyapar",
+     "masale, kapda, ratna"
+    ],
+    [
+     "Dharm",
+     "Buddhism"
+    ],
+    [
+     "Vidya",
+     "shunya, ganit"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kshetra: Vyapar - masale, kapda, ratna; Dharm - Buddhism; Vidya - shunya, ganit",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Vyapar ka bharat se gaya kya hai?",
+         "a": "masale, kapda, ratna"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Dharm ka bharat se gaya kya hai?",
+         "a": "Buddhism"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kshetra ke aadhaar par kshetra aur bharat se gaya ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bharat sada se duniya se juda raha - vyapar aur vichaar se."
+  }
+ ]
+}

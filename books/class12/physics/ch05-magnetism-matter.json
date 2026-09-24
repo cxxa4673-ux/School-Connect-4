@@ -1,0 +1,182 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 5,
+  "chapterTitle": "Magnetism and Matter",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Magnetism and Matter",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Magnetism and Matter - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: magnetism and matter",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet aakarshit."
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar magnet)."
+  },
+  {
+   "type": "p",
+   "text": "Dharti ka chumbakiya kshetra - dhaatviya (declination), aavarti (dip) aur kshetriya ghanatva."
+  },
+  {
+   "type": "p",
+   "text": "Padarth ke chumbakiya gun: pratchumbakiya (diamagnetic), anuchumbakiya (paramagnetic), lauh-chumbakiya (ferromagnetic)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: magnetism and matter"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hysteresis - lauh-chumbakiya padarth ka chakra; sthir chumb (permanent magnet) isi se."
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya parivesh (permeability) aur sanvedan-shilta (susceptibility)."
+  },
+  {
+   "type": "p",
+   "text": "Chumb (magnet) banana - steel se; aur Retentivity/coercivity ka matlab."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek chumb se pins, taamba ke taar aur pencil ko chhuo - kya chipakta hai? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya padarth ke upyog: transformer core, hard disk, MRI, aur kompas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Vyaavhaar"
+   ],
+   "rows": [
+    [
+     "Diamagnetic",
+     "kamzor pratikarshan"
+    ],
+    [
+     "Paramagnetic",
+     "kamzor aakarshan"
+    ],
+    [
+     "Ferromagnetic",
+     "tez aakarshan"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Magnet test",
+   "text": "Ek chumb se pins, taamba ke taar aur pencil ko chhuo - kya chipakta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "magnetism and matter"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Diamagnetic",
+     "kamzor pratikarshan"
+    ],
+    [
+     "Paramagnetic",
+     "kamzor aakarshan"
+    ],
+    [
+     "Ferromagnetic",
+     "tez aakarshan"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prakar: Diamagnetic - kamzor pratikarshan; Paramagnetic - kamzor aakarshan; Ferromagnetic - tez aakarshan",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Diamagnetic ka vyaavhaar kya hai?",
+         "a": "kamzor pratikarshan"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Paramagnetic ka vyaavhaar kya hai?",
+         "a": "kamzor aakarshan"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Prakar ke aadhaar par prakar aur vyaavhaar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen chumbakiya padarth aur hysteresis - dono yaad rakho."
+  }
+ ]
+}

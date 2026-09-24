@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 18,
+  "chapterTitle": "The Tailor and His Friend",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "The Tailor and His Friend",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek darzi aur uske dost hatti ki kahani - dosti aur imaandaari ki seekh."
+  },
+  {
+   "type": "p",
+   "text": "A tailor lived in a small town. He had a big elephant friend."
+  },
+  {
+   "type": "p",
+   "text": "The tailor sewed clothes all day. The elephant helped him carry the bundles."
+  },
+  {
+   "type": "p",
+   "text": "One day a rich man gave the tailor a golden button to sew on his coat."
+  },
+  {
+   "type": "p",
+   "text": "The tailor put the button in his pocket and forgot about it."
+  },
+  {
+   "type": "p",
+   "text": "At night the elephant found the button on the floor and put it on the coat."
+  },
+  {
+   "type": "p",
+   "text": "In the morning, the tailor saw his mistake."
+  },
+  {
+   "type": "p",
+   "text": "\"Thank you, my friend,\" he said. \"You saved my name.\""
+  },
+  {
+   "type": "p",
+   "text": "The rich man was happy. So were the tailor and the elephant."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Darzi ka bada dost kaun tha?",
+    "Darzi ki galti kya thi?",
+    "Hatti ne kya kar ke madad ki?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "tailor (darzi)",
+    "elephant (hathi)",
+    "button",
+    "coat",
+    "friend",
+    "help"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Grammar time - doing words (past)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Today I sew. Yesterday I sewed.",
+    "Today I help. Yesterday I helped.",
+    "Bolo apne kal ke do kaam: Yesterday I played. Yesterday I read."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dost ki madad",
+   "text": "Aaj kisi ek dost ki bina bole madad karo - bag uthana, pencil dena, ya kitab lana. Kal class me batao kya kiya."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The tailor’s friend was a ___",
+       "options": [
+        "crow",
+        "monkey",
+        "elephant"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "The rich man gave the tailor a golden ___",
+       "options": [
+        "button",
+        "ring",
+        "coin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who put the button on the coat?",
+       "options": [
+        "the elephant",
+        "the tailor",
+        "the rich man"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What work did the tailor do?",
+       "a": "He sewed clothes."
+      },
+      {
+       "q": "How did the tailor feel in the morning?",
+       "a": "He was thankful to his friend."
+      },
+      {
+       "q": "What did you learn from this story?",
+       "a": "Good friends help us and we should do our work carefully."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write: My best friend is ___.",
+       "a": "My best friend is ___ (naam likho)."
+      },
+      {
+       "q": "Write two ways to help a friend.",
+       "a": "Share my things; help with homework."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Apna kaam dhyaan se karo aur dost ki madad karo."
+  }
+ ]
+}

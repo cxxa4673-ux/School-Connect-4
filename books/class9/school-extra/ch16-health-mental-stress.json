@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 16,
+  "chapterTitle": "Health: Mental Health and Stress Management",
+  "level": "secondary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Health: Mental Health and Stress Management",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Health: Mental Health and Stress Management (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: stress, journaling, counsellor, lakshan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mansik swasthya - bhaavna aur soch ka santulan."
+  },
+  {
+   "type": "p",
+   "text": "Stress ke kaaran - pariksha, apeksha, social media."
+  },
+  {
+   "type": "p",
+   "text": "Tareeke - deep breathing, vyayam, journaling."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Baat karna - dost, maa-papa, counsellor."
+  },
+  {
+   "type": "p",
+   "text": "Depression ke lakshan par turant madad lo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: stress, journaling, counsellor, lakshan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaaran",
+    "Upay"
+   ],
+   "rows": [
+    [
+     "Pariksha",
+     "plan"
+    ],
+    [
+     "Social media",
+     "screen time"
+    ],
+    [
+     "Akelapan",
+     "baat karo"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mood journal",
+   "text": "5 din apna mood aur kaaran likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "stress",
+    "journaling",
+    "counsellor",
+    "lakshan"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Pariksha",
+     "plan"
+    ],
+    [
+     "Social media",
+     "screen time"
+    ],
+    [
+     "Akelapan",
+     "baat karo"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kaaran: Pariksha - plan; Social media - screen time; Akelapan - baat karo",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Pariksha ka upay kya hai?",
+         "a": "plan"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Social media ka upay kya hai?",
+         "a": "screen time"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kaaran ke aadhaar par kaaran aur upay ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

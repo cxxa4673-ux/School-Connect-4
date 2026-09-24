@@ -1,0 +1,152 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Introduction to Three Dimensional Geometry",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Introduction to Three Dimensional Geometry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Introduction to Three Dimensional Geometry - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: introduction to three dimensional geometry",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "3D me bindu (x, y, z) se batate hain - teen aksh (axes) aur teen saal (planes)."
+  },
+  {
+   "type": "p",
+   "text": "Do binduon ke beech doori: sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)."
+  },
+  {
+   "type": "p",
+   "text": "Sthal (octant) 8 hote hain - chinh ke aadhar par."
+  },
+  {
+   "type": "p",
+   "text": "Khandan (section formula): ek bindu do binduon ko m : n me baant-ta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Madhya bindu (midpoint) ka sutra: ((x1+x2)/2, (y1+y2)/2, (z1+z2)/2)."
+  },
+  {
+   "type": "p",
+   "text": "Binduon ka kendrak (centroid): ((x1+x2+x3)/3, ...)."
+  },
+  {
+   "type": "p",
+   "text": "Akshon par binduon ke nirdeshank: x-aksh par (x, 0, 0)."
+  },
+  {
+   "type": "p",
+   "text": "Doori ka sutra 2D ka vistaar hai - Pythagoras do baar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: introduction to three dimensional geometry",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Upyog: 3D printing, animation, architecture aur drone ki udaan."
+  },
+  {
+   "type": "p",
+   "text": "Graaf par 3D bindu dikhane ke liye box (kokh) banate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "Doori ka sutra"
+   ],
+   "rows": [
+    [
+     "2D",
+     "sqrt((x2-x1)^2 + (y2-y1)^2)"
+    ],
+    [
+     "3D",
+     "sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Room 3D",
+   "text": "Apne kamre ke 4 kone lo aur unke 3D nirdeshank likho (origin darwaze ko maano). 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "introduction to three dimensional geometry"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "2D",
+     "sqrt((x2-x1)^2 + (y2-y1)^2)"
+    ],
+    [
+     "3D",
+     "sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: doori aur section formula - dono ke numerical zaroori."
+  }
+ ]
+}

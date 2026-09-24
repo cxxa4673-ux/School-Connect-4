@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 8,
+  "chapterTitle": "Building Blocks in Economics: The Problem of Choice",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Building Blocks in Economics: The Problem of Choice",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Zaroorat anant, srot simit - isliye chunna padta hai!"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: arthashastra, simit srot, avsar lagat, mishrit vyavastha",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti."
+  },
+  {
+   "type": "p",
+   "text": "Avsar lagat (opportunity cost): ek cheez chunne par doosri chhodni padti hai - us chhode hue ka maan."
+  },
+  {
+   "type": "p",
+   "text": "Teen bade sawaal: kya utpadan karein? kaise utpadan karein? kiske liye utpadan karein?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Arthik vyavastha ke prakar: bazaar (market) vyavastha, kendriya niyojit (planned) aur mishrit (mixed) - Bharat mixed hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me mishrit vyavastha hai - sarkar aur niji kshetra dono kaam karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Sankalan (budget) se parivar apna paisa baantta hai - yahi chhota arthashastra hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: arthashastra, simit srot, avsar lagat, mishrit vyavastha",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kar (tax), subsidy aur yojnaon se sarkar samajik nyay laati hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sawaal",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Kya utpadan karein",
+     "gehoon ya karkhana"
+    ],
+    [
+     "Kaise utpadan karein",
+     "mashin ya mazdoor"
+    ],
+    [
+     "Kiske liye",
+     "sabke liye ya amiron ke liye"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Spend wisely",
+   "text": "Maan lo tumhe 200 rupaye mile. 5 cheezein chuno aur likho ki kaun si chhodi aur kyun (opportunity cost)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "arthashastra",
+    "simit srot",
+    "avsar lagat",
+    "mishrit vyavastha"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Kya utpadan karein",
+     "gehoon ya karkhana"
+    ],
+    [
+     "Kaise utpadan karein",
+     "mashin ya mazdoor"
+    ],
+    [
+     "Kiske liye",
+     "sabke liye ya amiron ke liye"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sawaal: Kya utpadan karein - gehoon ya karkhana; Kaise utpadan karein - mashin ya mazdoor; Kiske liye - sabke liye ya amiron ke liye",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Kya utpadan karein ka udaharan kya hai?",
+         "a": "gehoon ya karkhana"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Kaise utpadan karein ka udaharan kya hai?",
+         "a": "mashin ya mazdoor"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sawaal ke aadhaar par sawaal aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chunav karna hi economics hai - kyunki srot simit hai."
+  }
+ ]
+}

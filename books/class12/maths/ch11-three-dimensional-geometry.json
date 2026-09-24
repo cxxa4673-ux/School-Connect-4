@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Three Dimensional Geometry",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Three Dimensional Geometry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Three Dimensional Geometry - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: three dimensional geometry",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bindu ke nirdeshank (coordinates): (x, y, z)."
+  },
+  {
+   "type": "p",
+   "text": "Do binduon ke beech doori = sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)."
+  },
+  {
+   "type": "p",
+   "text": "Rekha ki disha-kosain aur samikaran: (x-x1)/a = (y-y1)/b = (z-z1)/c."
+  },
+  {
+   "type": "p",
+   "text": "Do rekhayein: samantar, lambavat ya pratichchhedi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samaanantar (plane) ka samikaran: ax + by + cz = d."
+  },
+  {
+   "type": "p",
+   "text": "Plane ka abhilamb (normal) vector (a, b, c)."
+  },
+  {
+   "type": "p",
+   "text": "Do samtalon ke beech ka kon aur doori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: three dimensional geometry",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rekha aur samtal ke beech ka kon."
+  },
+  {
+   "type": "p",
+   "text": "Bindu se samtal ki doori = |ax1 + by1 + cz1 - d| / sqrt(a^2 + b^2 + c^2)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Rekha",
+     "(x-x1)/a = (y-y1)/b"
+    ],
+    [
+     "Plane",
+     "ax + by + cz = d"
+    ],
+    [
+     "Doori",
+     "|ax1+by1+cz1-d|/|n|"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Room coordinates",
+   "text": "Apne kamre ke ek kone ko origin maan kar 3 cheezon ke coordinates likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "three dimensional geometry"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Rekha",
+     "(x-x1)/a = (y-y1)/b"
+    ],
+    [
+     "Plane",
+     "ax + by + cz = d"
+    ],
+    [
+     "Doori",
+     "|ax1+by1+cz1-d|/|n|"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Rekha - (x-x1)/a = (y-y1)/b; Plane - ax + by + cz = d; Doori - |ax1+by1+cz1-d|/|n|",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Rekha ka sutra kya hai?",
+         "a": "(x-x1)/a = (y-y1)/b"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Plane ka sutra kya hai?",
+         "a": "ax + by + cz = d"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: rekhayein aur samtal - samikaran aur kon ke sawaal aate hain."
+  }
+ ]
+}

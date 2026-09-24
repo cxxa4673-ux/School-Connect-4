@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 14,
+  "chapterTitle": "Breathing and Exchange of Gases",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Breathing and Exchange of Gases",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Breathing and Exchange of Gases - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: breathing and exchange of gases",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shaans (breathing) me O2 lena aur CO2 chhodna - gas ka aadan-pradan."
+  },
+  {
+   "type": "p",
+   "text": "Manav ke shaans ang: naak, gala (pharynx), swashnali (trachea), bronchi, phuphphus (lungs)."
+  },
+  {
+   "type": "p",
+   "text": "Phuphphus me alveoli - gas ka aadan-pradan yahin hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Shaans ki kriya: prabhav (inspiration) aur nichhvas (expiration) - diaphargm aur pasliyon se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shaans ki maatra (tidal volume 500 mL, vital capacity 4000-4500 mL)."
+  },
+  {
+   "type": "p",
+   "text": "Gas ka parivahan: O2 haemoglobin se, CO2 plasma aur bikarbonat se."
+  },
+  {
+   "type": "p",
+   "text": "Shaans ka niyantran medulla oblongata se - CO2 ki matra se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: breathing and exchange of gases",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shaans rog: asthma, emphysema, aur dhue se hone wale rog."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Maatra"
+   ],
+   "rows": [
+    [
+     "Tidal volume",
+     "500 mL"
+    ],
+    [
+     "Vital capacity",
+     "4000-4500 mL"
+    ],
+    [
+     "O2 haemoglobin",
+     "4 anu O2"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Breath rate",
+   "text": "Baithkar aur 20 jumping ke baad shaans ki dar naapo - farak likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "breathing and exchange of gases"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Tidal volume",
+     "500 mL"
+    ],
+    [
+     "Vital capacity",
+     "4000-4500 mL"
+    ],
+    [
+     "O2 haemoglobin",
+     "4 anu O2"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Tidal volume - 500 mL; Vital capacity - 4000-4500 mL; O2 haemoglobin - 4 anu O2",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Tidal volume ka maatra kya hai?",
+         "a": "500 mL"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Vital capacity ka maatra kya hai?",
+         "a": "4000-4500 mL"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur maatra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: shaans ki maatra (volume) aur gas parivahan - numerical wale sawaal."
+  }
+ ]
+}

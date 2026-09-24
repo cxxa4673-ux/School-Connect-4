@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 3,
+  "chapterTitle": "Tissues in Action",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Tissues in Action",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek jaise cellon ka samooh - tissue aur unka kaam."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: tissue, xylem, phloem, epithelial",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tissue ek jaise cellon ka samooh hai jo ek hi kaam karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Paudha tissue: meristem (badhne wala), parenchyma (bharne wala), collenchyma (lacheelapan), sclerenchyma (mazboot), xylem (paani), phloem (khana)."
+  },
+  {
+   "type": "p",
+   "text": "Jantu tissue ke 4 prakar: epithelial (dhakna), connective (jodna), muscular (hilana), nervous (signal)."
+  },
+  {
+   "type": "p",
+   "text": "Epithelial tissue sharir ko dhakta hai aur pachan me avshoshan karta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Connective tissue: blood, bone, cartilage, ligament, tendon."
+  },
+  {
+   "type": "p",
+   "text": "Muscular tissue: streakit (voluntary), smooth (involuntary), hriday (cardiac)."
+  },
+  {
+   "type": "p",
+   "text": "Nervous tissue signal bhejta hai - neuron sabse chhota kaam karne wali ikai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: tissue, xylem, phloem, epithelial",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Paudha tissue nirjiv material se madad paate hain, jantu tissue zyada active hote hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tissue",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Epithelial",
+     "dhakna/avshoshan",
+     "twacha (skin)"
+    ],
+    [
+     "Connective",
+     "jodna/sahara",
+     "haddi, khoon"
+    ],
+    [
+     "Muscular",
+     "sanchochan",
+     "haath ki muscle"
+    ],
+    [
+     "Nervous",
+     "signal",
+     "neuron"
+    ]
+   ],
+   "widths": [
+    150,
+    170,
+    153
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Slide study",
+   "text": "Haath ke pichhe ki twacha ko halke se dabao aur badal dekho. Ya pathar (leaf) ka cross-section ka chitra banao - tissue dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tissue",
+    "xylem",
+    "phloem",
+    "epithelial",
+    "neuron"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Epithelial",
+     "dhakna/avshoshan"
+    ],
+    [
+     "Connective",
+     "jodna/sahara"
+    ],
+    [
+     "Muscular",
+     "sanchochan"
+    ],
+    [
+     "Nervous",
+     "signal"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Tissue: Epithelial - dhakna/avshoshan; Connective - jodna/sahara; Muscular - sanchochan; Nervous - signal",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Epithelial ka kaam kya hai?",
+         "a": "dhakna/avshoshan"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Connective ka kaam kya hai?",
+         "a": "jodna/sahara"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Tissue ke aadhaar par tissue aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Tissue milkar ang banate hain - ang milkar jeev."
+  }
+ ]
+}

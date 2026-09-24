@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Areas Related to Circles",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Areas Related to Circles",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vritt ka kshetrafal, chaap aur ttriya-khand."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, trijya, ttriya-khand, chhap, vritt-khand",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vritt ki paridhi = 2pir; kshetrafal = pir^2."
+  },
+  {
+   "type": "p",
+   "text": "Chhap (arc) ki lambai = (theta/360) x 2pir; ttriya-khand (sector) ka area = (theta/360) x pir^2."
+  },
+  {
+   "type": "p",
+   "text": "Vritt-khand (segment) ka area = ttriya-khand ka area - trikon ka area."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vritton ka mel (ring): bahar aur andar ke vritt ke kshetrafal ka antar = pi(R^2 - r^2)."
+  },
+  {
+   "type": "p",
+   "text": "Aam samasyaein: ghadi ki sui ka kshetrafal, clock face, khet ki gool (circular) bed, pizza slice jaise ttriya-khand."
+  },
+  {
+   "type": "p",
+   "text": "pi = 22/7 ya 3.14 - sawaal me jo diya ho wahi use karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, trijya, ttriya-khand, chhap, vritt-khand",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board tip: theta/360 ka anupat likhna mat bhoolo - warna poora kshetrafal galat aa jaata hai."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Ek vritt ki trijya 7 cm hai; 90° ke ttriya-khand ka area nikaalo.",
+   "text": "Area = (90/360) x (22/7) x 49 = (1/4) x 154 = 38.5 cm^2."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Kshetrafal",
+     "pir^2"
+    ],
+    [
+     "Paridhi",
+     "2pir"
+    ],
+    [
+     "Sector ka area",
+     "(theta/360)pir^2"
+    ],
+    [
+     "Arc ki lambai",
+     "(theta/360)2pir"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Clock area",
+   "text": "Apni ghadi ke 6 baje ke ttriya-khand (180°) ka area nikaalo (trijya naapo)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "trijya",
+    "ttriya-khand",
+    "chhap",
+    "vritt-khand",
+    "pi"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Kshetrafal",
+     "pir^2"
+    ],
+    [
+     "Paridhi",
+     "2pir"
+    ],
+    [
+     "Sector ka area",
+     "(theta/360)pir^2"
+    ],
+    [
+     "Arc ki lambai",
+     "(theta/360)2pir"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Kshetrafal - pir^2; Paridhi - 2pir; Sector ka area - (theta/360)pir^2; Arc ki lambai - (theta/360)2pir",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Kshetrafal ka sutra kya hai?",
+         "a": "pir^2"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Paridhi ka sutra kya hai?",
+         "a": "2pir"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: sector ke sawaal me theta/360 anupat likho - 1 mark ka shortcut."
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 15,
+  "chapterTitle": "Health: First Aid and Emergency Care",
+  "level": "secondary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Health: First Aid and Emergency Care",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Health: First Aid and Emergency Care (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: cpr, rice, burn, saanp",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "First aid ke 3 P - Preserve life, Prevent injury, Promote recovery."
+  },
+  {
+   "type": "p",
+   "text": "CPR ka basic idea."
+  },
+  {
+   "type": "p",
+   "text": "Chot me RICE - Rest, Ice, Compression, Elevation."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Burn (jalan) - thanda paani, patti."
+  },
+  {
+   "type": "p",
+   "text": "Snake bite - kata hua ang na hilaao, doctor ke paas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: cpr, rice, burn, saanp",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Karo"
+   ],
+   "rows": [
+    [
+     "Chot",
+     "RICE"
+    ],
+    [
+     "Jalan",
+     "thanda paani"
+    ],
+    [
+     "Saanp kata",
+     "hilaao mat"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "First aid kit",
+   "text": "School ke liye first aid kit ki list banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cpr",
+    "rice",
+    "burn",
+    "saanp"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Chot",
+     "RICE"
+    ],
+    [
+     "Jalan",
+     "thanda paani"
+    ],
+    [
+     "Saanp kata",
+     "hilaao mat"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sthiti: Chot - RICE; Jalan - thanda paani; Saanp kata - hilaao mat",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Chot ka karo kya hai?",
+         "a": "RICE"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Jalan ka karo kya hai?",
+         "a": "thanda paani"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sthiti ke aadhaar par sthiti aur karo ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

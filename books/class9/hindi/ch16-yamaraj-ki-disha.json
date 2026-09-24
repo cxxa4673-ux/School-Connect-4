@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 16,
+  "chapterTitle": "Yamaraj ki Disha (Kavita)",
+  "level": "secondary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Yamaraj ki Disha (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Yamaraj ki Disha (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: mrityu, jeevan, chintan, disha",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chandrakant Devtale ki kavita - mrityu (death) ka vichaar."
+  },
+  {
+   "type": "p",
+   "text": "Jeevan aur mrityu ke beech ke aarth (meaning)."
+  },
+  {
+   "type": "p",
+   "text": "Naash (destruction) aur punar-janm ki soch."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kavi ka darshanik (philosophical) drishtikon."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me gambhirta (gravity)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: mrityu, jeevan, chintan, disha",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: jeevan darshan, dukh aur chintan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Disha",
+     "direction"
+    ],
+    [
+     "Naash",
+     "destruction"
+    ],
+    [
+     "Darshanik",
+     "philosophical"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Life talk",
+   "text": "Jeevan ka ek safal niyam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mrityu",
+    "jeevan",
+    "chintan",
+    "disha"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Disha",
+     "direction"
+    ],
+    [
+     "Naash",
+     "destruction"
+    ],
+    [
+     "Darshanik",
+     "philosophical"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Disha - direction; Naash - destruction; Darshanik - philosophical",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Disha ka arth kya hai?",
+         "a": "direction"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Naash ka arth kya hai?",
+         "a": "destruction"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: gambhir kavita me dheere padho - arth khulega."
+  }
+ ]
+}

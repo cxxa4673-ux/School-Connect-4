@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 5,
+  "chapterTitle": "Work, Energy and Power",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Work, Energy and Power",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Work, Energy and Power - concept + numerical, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: work, energy and power",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta. Kaam scalar hai."
+  },
+  {
+   "type": "p",
+   "text": "Kaam ke prakar: dhanatmak (curve me aage badhna), rinatmak (gharshap ka kaam), aur zero (theta = 90° ya visthapan 0)."
+  },
+  {
+   "type": "p",
+   "text": "Gati urja (kinetic energy) KE = (1/2)mv^2; sthitij urja (potential energy) PE = mgh."
+  },
+  {
+   "type": "p",
+   "text": "Kaam-urja pramey (work-energy theorem): kul kaam = gati urja me badlav (KE final - KE initial)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Urja sanrakshan: urja na banti hai na nasht hoti hai, keval roop badalti hai - swatantra patan me PE se KE."
+  },
+  {
+   "type": "p",
+   "text": "Sthitij urja: gravitation ke liye mgh; spring ke liye (1/2)kx^2."
+  },
+  {
+   "type": "p",
+   "text": "Shakti (power) = kaam / samay; 1 watt = 1 joule/second; 1 horsepower = 746 watt."
+  },
+  {
+   "type": "p",
+   "text": "Takraav (collision): elastic me urja aur samveg dono sthir; inelastic me urja ka kuch hissa chala jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: work, energy and power",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Elastic takraav me samveg sanrakshan aur gati urja sanrakshan - dono lagao."
+  },
+  {
+   "type": "p",
+   "text": "Practical: bijli ka bill kWh me - 1 kWh = 3.6 x 10^6 J."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Unit"
+   ],
+   "rows": [
+    [
+     "Kaam",
+     "F s cos theta",
+     "joule"
+    ],
+    [
+     "Gati urja",
+     "(1/2) m v^2",
+     "joule"
+    ],
+    [
+     "Sthitij urja",
+     "m g h",
+     "joule"
+    ],
+    [
+     "Shakti",
+     "W / t",
+     "watt"
+    ]
+   ],
+   "widths": [
+    150,
+    190,
+    143
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Stairs power",
+   "text": "Seedi chadh kar apni shakti nikaalo: W = mgh, P = W/t. 3 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "work, energy and power"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Kaam",
+     "F s cos theta"
+    ],
+    [
+     "Gati urja",
+     "(1/2) m v^2"
+    ],
+    [
+     "Sthitij urja",
+     "m g h"
+    ],
+    [
+     "Shakti",
+     "W / t"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Kaam - F s cos theta; Gati urja - (1/2) m v^2; Sthitij urja - m g h; Shakti - W / t",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Kaam ka sutra kya hai?",
+         "a": "F s cos theta"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Gati urja ka sutra kya hai?",
+         "a": "(1/2) m v^2"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: kaam-urja pramey aur elastic-inelastic takraav me kaam ki jaanch - numerical me pakke."
+  }
+ ]
+}

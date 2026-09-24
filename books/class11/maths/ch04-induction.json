@@ -1,0 +1,152 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Principle of Mathematical Induction",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Principle of Mathematical Induction",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Principle of Mathematical Induction - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: principle of mathematical induction",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ganitiy aagman (induction) se sabhi prakritik sankhyaon ke liye satya ka pramaan hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Pehla charan: kathan (statement) n = 1 ke liye satya dikhao."
+  },
+  {
+   "type": "p",
+   "text": "Doosra charan: n = k ke liye satya maano aur n = k + 1 ke liye satya siddh karo."
+  },
+  {
+   "type": "p",
+   "text": "Pehla charan base case hai, doosra induction step."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Udaharan: 1 + 2 + ... + n = n(n + 1)/2 - induction se siddh."
+  },
+  {
+   "type": "p",
+   "text": "Doosra udaharan: 2^n > n - induction se siddh."
+  },
+  {
+   "type": "p",
+   "text": "Teesra: n^3 + 2n, 3 se vibhajya (divisible) hai."
+  },
+  {
+   "type": "p",
+   "text": "Nishkarsh (conclusion): kathan sab n  in  N ke liye satya hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: principle of mathematical induction",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Galti se bacho - base case chhoda to poora pramaan kamzor."
+  },
+  {
+   "type": "p",
+   "text": "Induction ka upyog: shrinkhala (series), vibhajyata (divisibility) aur asamikaran me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "1. Base case",
+     "n = 1 ke liye satya dikhao"
+    ],
+    [
+     "2. Inductive step",
+     "n = k maankar n = k + 1 siddh karo"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pattern proof",
+   "text": "Induction se dikhao ki pehle n visham (odd) sankhyaon ka jod n^2 hota hai - 3 udaharan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "principle of mathematical induction"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "1. Base case",
+     "n = 1 ke liye satya dikhao"
+    ],
+    [
+     "2. Inductive step",
+     "n = k maankar n = k + 1 siddh karo"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: induction me do charan likhna zaroori - warna marks katte hain."
+  }
+ ]
+}

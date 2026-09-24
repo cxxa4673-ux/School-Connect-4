@@ -1,0 +1,149 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "After a Bath",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "After a Bath",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nahane ke baad hum kaise lagte hain? Ye kavita padho."
+  },
+  {
+   "type": "p",
+   "text": "After a bath I try and try"
+  },
+  {
+   "type": "p",
+   "text": "to wipe my body dry."
+  },
+  {
+   "type": "p",
+   "text": "My head is wet, my toes are wet,"
+  },
+  {
+   "type": "p",
+   "text": "my hands are wet as wet can get."
+  },
+  {
+   "type": "p",
+   "text": "I shake my hands, I shake my toes!"
+  },
+  {
+   "type": "p",
+   "text": "And then I say, \"Look, now I am dry!\""
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nahane ke baad kaun kaun se ang geela rehta hai?",
+    "\"Dry\" ka matlab kya hai?",
+    "Bachcha apne haath kaise sukhaata hai?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "bath",
+    "wipe (ponchhna)",
+    "wet (geela)",
+    "dry (sookha)",
+    "toes"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Grammar time - my"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "my head, my hands, my toes - \"my\" apni cheez ke liye hota hai.",
+    "Your turn: my ____ (apne ang ka naam bolo)."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Geela-sookha khel",
+   "text": "Ek tauliya paani me geela karo, phir hawa me lehrao. Dekho: geela se sookha kaise banta hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The child is ___ after a bath.",
+       "options": [
+        "wet",
+        "dry",
+        "sleepy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The child shakes his ___",
+       "options": [
+        "bag",
+        "hands and toes",
+        "book"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The opposite of wet is ___",
+       "options": [
+        "dry",
+        "cold",
+        "clean"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What do we use to wipe our body?",
+       "a": "A towel."
+      },
+      {
+       "q": "Which two parts are named in the poem?",
+       "a": "Head and toes (also hands)."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write three things you use at bath time.",
+       "a": "Soap, water, towel."
+      },
+      {
+       "q": "Complete: After a bath I am ___",
+       "a": "After a bath I am clean."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Roj nahana aur shareer sookha karna acchi aadat hai."
+  }
+ ]
+}

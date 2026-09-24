@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 20,
+  "chapterTitle": "Rangoli Pattern",
+  "level": "primary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Rangoli Pattern",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rangoli Pattern (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Rangoli tyohaar par banai jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Bindu (dot) se pattern shuru hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Gola, patti aur phool ke design banao."
+  },
+  {
+   "type": "p",
+   "text": "Rang saaf-suthre bharein."
+  },
+  {
+   "type": "p",
+   "text": "Rangoli ka sabse pahla niyam - sabra (patience)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Design",
+    "Kaise"
+   ],
+   "rows": [
+    [
+     "Gola",
+     "bindu ke ghere"
+    ],
+    [
+     "Patti",
+     "lehar"
+    ],
+    [
+     "Phool",
+     "pankhudi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rangoli kis avsar par banate hain?",
+    "Pattern kaise banta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rangoli design",
+   "text": "Kaagaz par rangoli pattern banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rangoli",
+    "pattern",
+    "rang",
+    "tyohaar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rangoli Pattern ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Rangoli tyohaar par banai jaati hai",
+        "Ye baat paath me nahi aati",
+        "Iska Rangoli Pattern se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rangoli Pattern ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Bindu (dot) se pattern shuru hota hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Rangoli Pattern ke bare me ek line likho.",
+       "a": "Rangoli tyohaar par banai jaati hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: rangoli"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Rangoli Pattern par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

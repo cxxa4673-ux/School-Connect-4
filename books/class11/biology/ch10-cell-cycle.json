@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 10,
+  "chapterTitle": "Cell Cycle and Cell Division",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Cell Cycle and Cell Division",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Cell Cycle and Cell Division - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: cell cycle and cell division",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase."
+  },
+  {
+   "type": "p",
+   "text": "S-phase me DNA ka dublikaran (replication) hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Mitosis: samaveshi (equational) vibhajan - 4 charan: prophase, metaphase, anaphase, telophase."
+  },
+  {
+   "type": "p",
+   "text": "Mitosis se shareer ki vriddhi aur ghaav bhar jaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Meiosis: ardh-vibhajan (reductional) - do baar vibhajan, 4 haploid koshikayein."
+  },
+  {
+   "type": "p",
+   "text": "Meiosis me anuvanshik vividhta (variation) badhti hai - crossing over se."
+  },
+  {
+   "type": "p",
+   "text": "Chiasmata aur crossing over ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: cell cycle and cell division",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kendra ki vibhajan ke chakra aur unki visheshtayein."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "G1",
+     "koshika badhti hai"
+    ],
+    [
+     "S",
+     "DNA dublikaran"
+    ],
+    [
+     "G2",
+     "taiyari"
+    ],
+    [
+     "M",
+     "vibhajan"
+    ]
+   ],
+   "widths": [
+    130,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cell division model",
+   "text": "Dhaage/chalk se mitosis ke 4 charan banao aur photo/khich kar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cell cycle and cell division"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "G1",
+     "koshika badhti hai"
+    ],
+    [
+     "S",
+     "DNA dublikaran"
+    ],
+    [
+     "G2",
+     "taiyari"
+    ],
+    [
+     "M",
+     "vibhajan"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bhaag: G1 - koshika badhti hai; S - DNA dublikaran; G2 - taiyari; M - vibhajan",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar G1 ka khaas kya hai?",
+         "a": "koshika badhti hai"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar S ka khaas kya hai?",
+         "a": "DNA dublikaran"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Bhaag ke aadhaar par bhaag aur khaas ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: mitosis ke charan aur meiosis ke 2 vibhajan - diagram ke saath yaad karo."
+  }
+ ]
+}

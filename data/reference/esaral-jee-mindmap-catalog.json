@@ -1,0 +1,706 @@
+{
+  "source": {
+    "name": "eSaral — JEE Main Mind Maps (Physics, Chemistry, Maths)",
+    "indexUrl": "https://www.esaral.com/revision-videos-physics-chemistry-and-maths-download-mind-maps/",
+    "readOn": "2026-09-22",
+    "format": "Chapter-wise PDFs, free (no login). Majority have a real text layer, so their content can be read as text; a few are image-only scans.",
+    "urlPattern": "https://www.esaral.com/media/uploads/2026/8/3/<file>.pdf"
+  },
+  "totals": {
+    "physics": 38,
+    "chemistry": 36,
+    "maths": 34,
+    "all": 108,
+    "readText": 89,
+    "readViaImage": 19,
+    "fetchFailed": 0,
+    "pending": 0
+  },
+  "statusLegend": {
+    "read": "PDF ka text layer poora padha gaya (branch-by-branch notes: docs/JEE_MINDMAP_CHAPTER_READING.md).",
+    "read-image": "PDF scanned/image-only tha — usi chapter ka equivalent mind map / eSaral revision notes padha gaya (readVia field dekho)."
+  },
+  "physics": [
+    {
+      "chapter": "Units and Dimensions",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/144024-1.%20UD%20mind%20map-V3-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Errors and Measurement",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143124-1.%20Errors%20-mind%20map%201-V1.1-Inayat.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Vectors",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/144038-1.%20Vector%20mind%20map-V1.2-SS.pdf",
+      "status": "read-image",
+      "readVia": "eSaral Vectors mind-map poster image + esaral.com/vectors-and-two-dimensional-motion-class-11-physics/"
+    },
+    {
+      "chapter": "Kinematics 1D",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143422-1.%20Kinematics%201D%20mind%20map-V2.2-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Kinematics 2D",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143442-1.%20Kinematics%202D%20mind%20map-V2.3-SS.pdf",
+      "status": "read-image",
+      "readVia": "eSaral Kinematics-2D mind-map poster image + same 2D-motion notes page"
+    },
+    {
+      "chapter": "Newton's Laws of Motion",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143553-1.%20NLM-Mind%20map-V2.2-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Friction",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143311-1.%20Friction-Mind%20map-V2.2-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Circular Motion",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/142840-1.%20Circular%20motion-Mind%20map-V2.1-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Work, Power and Energy",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/144142-1.%20WPE-Mind%20map-V2.1-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Centre of Mass",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/142928-1.%20COM-Mind%20map-V2.3-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Rotational Motion",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/14389-1.%20Rotation%20motion-mind%20map-V2-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Gravitation",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143332-1.%20Gravitation-Mind%20map-V2.3-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Elasticity",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/142959-1.%20Elasticity-Mind%20map-V2.1-Shubhangi.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Fluid Mechanics (Viscosity & Surface Tension)",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143214-1.%20Fluid%20-viscosity%20and%20surface%20ension%20mind%20map.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Thermal Expansion",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143930-1.%20Thermal%20expansion-Mind%20map-V2.1-shubhangi.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Calorimetry",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/142746-1.%20Calorimetry-Mind%20map-V2.2-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Kinetic Theory of Gases",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143457-1.%20KTG-Mind%20map-V1.1-Shubhangi.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Thermodynamics",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143955-1.%20Thermodynamics%20mind%20map-V1.1-Shubhangi.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Heat Transfer",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143352-1.%20Heat%20Transfer-Mind%20map-V2.4-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Simple Harmonic Motion",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143857-1.%20SHM-%20mind%20map-V2.2-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Wave on String",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/144058-1.%20Wave%20on%20string-Mind%20Map-V3.2-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Sound Wave",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143915-1.%20Sound%20wave-full%20chapter%20revision-V3.2-SS.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Electrostatics",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143026-1.%20Electrostatics-%20mind%20map-v2.1-Nikhil.pdf",
+      "status": "read-image",
+      "readVia": "EduRev Mind Map: Electric Charges and Fields (full poster) + eSaral blog branches"
+    },
+    {
+      "chapter": "Capacitor",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/14286-1.%20Capacitor%20mind%20map%20file-v2-shubhangi-%20No%20Corr.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Current Electricity",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/142823-1.%20CE%20mind%20map-v1.1-Priya.pdf",
+      "status": "read-image",
+      "readVia": "EduRev Mind Map: Current Electricity (full poster) + eSaral blog formula table"
+    },
+    {
+      "chapter": "Magnetic Effects of Current",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143531-1.%20MEC%20mind%20map-v2.1-Priya.pdf",
+      "status": "read-image",
+      "readVia": "EduRev Mind Map: Moving Charges and Magnetism (full poster) + eSaral MEC notes page"
+    },
+    {
+      "chapter": "Magnetism and Matter",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143513-1.%20Magnetism%20and%20matter%20mind%20map-v2.1-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Electromagnetic Induction",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143045-1.%20EMI-v1.1-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Alternating Current",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/142714-1.%20AC-v1.1-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Electromagnetic Waves",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/14316-1.%20EMW-mind%20map.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Ray Optics",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143748-1.%20Ray%20optics-V1.1-Sohel.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Wave Optics",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/144122-1.%20Wave%20Optics-mindmap%20ppts-V2.1-Sohel.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Atomic Structure (Modern Physics)",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/142727-1.%20Atomic%20structure%20mind%20map%20modified-V2.1-Sohel.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Dual Nature of Radiation and Matter",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/142944-1.%20Dual%20nature-mind%20map-V2.4-Sohel.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Radioactivity",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143712-1.%20Radio%20activity%20mind%20map-V2.3-Sohel.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Semiconductor Devices",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143833-1.%20Semiconductor-Mind%20map-V2.1-Sohel.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Nuclear Physics",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/143638-1.%20Nuclear%20physics%20mind%20map-v1-shubhangi-Not%20Required.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "X-Rays",
+      "subject": "Physics",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/14422-1.%20X-rays%20mind%20map-v2.2-shubhangi-Not%20Required.pdf",
+      "status": "read-image",
+      "readVia": "eSaral X-Rays mind-map poster image (Moseley, Bragg, absorption)"
+    }
+  ],
+  "chemistry": [
+    {
+      "chapter": "Mole Concept",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/15464-1.%20Mole%20concept-Mind%20map-V2.0-Shubhangi.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Atomic Structure",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/153055-1.%20AS-%20Mind%20map-V2.1-Anubhav.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Chemical Bonding",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/153547-1.%20Chemical%20Bonding-Mind%20map-V1.2-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "States of Matter",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155326-1.%20States%20of%20Matter-Mind%20map-V2.0-Anubhav.pdf",
+      "status": "read-image",
+      "readVia": "eSaral NEET chemistry notes gas-law/formula set + PV-isotherm graph sets (~90%)"
+    },
+    {
+      "chapter": "Liquid Solution",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/154515-1.%20Liquid%20Solution-v1.0-Anubhav.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Solid State",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/15535-1.%20Solid%20States%20(Mind%20map)-V1.1.-Anubhav.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Thermodynamics",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155445-1.%20Thermodynamics-REV-Mind%20map-V1.0-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Thermochemistry",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/15548-1.%20Thermochemistry-Mind%20map-V1.3-Roshan.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Chemical Equilibrium",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/15377-1.%20Chemical%20Equilibriumt-Mind%20map-V2.2-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Ionic Equilibrium",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/154341-1.%20Ionic%20Equilibrium-Mind%20map-V1.4-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Redox Reactions",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155147-1.%20Redox-%20Mind%20map-V1-Jitendra.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Electrochemistry",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/154144-1.%20Electrochemistry-REV-Mind%20map-V1.1-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Chemical Kinetics",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/153732-1.%20CK-Mind%20map-V1.1-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Surface Chemistry",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155348-1.%20Surface%20Chemistry%20%20L-1-V1.3-Neha.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Periodic Table",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155046-1.%20Periodic%20Table-Mind%20map-V1.0-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "s-Block Elements",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155245-1.%20s-block-Mind%20map-V1.0-Priya.pdf",
+      "status": "read-image",
+      "readVia": "eSaral NEET revision-notes PDF (full chapter text)"
+    },
+    {
+      "chapter": "P-Block Elements (Group 13-14)",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/154939-1.%20P-Block(13-14)-Mind%20map-V1.1-Priya.pdf",
+      "status": "read-image",
+      "readVia": "eSaral NEET p-block revision notes (Group 13 & 14 full)"
+    },
+    {
+      "chapter": "P-Block Elements (Group 15-18)",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155021-1.%20P-Block(15-18)-Mind%20map-V2.0-shubhangi.pdf",
+      "status": "read-image",
+      "readVia": "EduRev Mind Map: p-Block Elements (full poster) + eSaral notes"
+    },
+    {
+      "chapter": "Hydrogen",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/154256-1.%20Hydrogen-Mind%20map-V1.0-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "d-Block Elements",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/15393-1.%20D-block-Mind%20map-V1.0-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Coordination Compounds",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/153828-1.%20Coordination%20Compounds-Mind%20map-V2.1-Priya.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Metallurgy",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/154545-1.%20Metallurgy-Mind%20map-V2.0-shubhangi.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Salt Analysis",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155223-1.%20Salt%20analysis-Mind%20map-V2.3-Archi.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "IUPAC Nomenclature",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/154447-1.%20IUPAC-v1.0-Anubhav.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "General Organic Chemistry",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/15425-1.%20GOC%20Revision%20mind%20map%201-v1.1-Neha.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Isomerism",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/154414-1.%20Isomerism-V1.1-Inayat.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Optical Isomerism",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/154639-1.%20Optical%20isomerism-%20mind%20map-V1-Neha.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Purification of Organic Compounds",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/15517-1.%20Purification-%20Mind%20map-V1-Archi.pdf",
+      "status": "read-image",
+      "readVia": "Covered inside GOC text read (chromatography/Kjeldahl/Dumas/Carius) + slideshare check"
+    },
+    {
+      "chapter": "Hydrocarbons",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/154321-1.%20HYROCARBON-Revision-Mind%20Map-V1-Neha.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Haloalkanes and Haloarenes",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/154236-1.%20Haloalkane%20and%20haloarenes%20mind%20map%20-v1.1-Neha.pdf",
+      "status": "read-image",
+      "readVia": "EduRev Mind Map: Haloalkanes and Haloarenes (full poster)"
+    },
+    {
+      "chapter": "Alcohol, Phenol and Ether",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/153019-1.%20Alcohol,Phenol,%20Ether%20-%20Revision%20mind%20map-V1.2-Jatin.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Carbonyl Compounds",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/153516-1.%20Carbonyl%20Compound%20mind%20map-%20v1.2-Jatin.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Carboxylic Acid",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/153532-1.%20Caroxylic%20Acid%20Revision-%20mind%20map-V1.1-Neha.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Environmental Chemistry",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/15405-1.%20EC1-V1.1-Danish.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Oxidation",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/154710-1.%20Oxidation%20Revision-mind%20map-v1.1-Neha.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Biomolecules",
+      "subject": "Chemistry",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/153452-1.%20BM-Revision%20mind%20map-v1.2-Jatin.pdf",
+      "status": "read"
+    }
+  ],
+  "maths": [
+    {
+      "chapter": "Sets",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16818-1.%20SET-%20Mind%20map-V1.2-Jatin.pdf",
+      "status": "read-image",
+      "readVia": "eSaral Class-11 Maths revision-notes summary + EduRev/Jagran map"
+    },
+    {
+      "chapter": "Relations",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/1683-1.%20Relation-mind%20map-V2.3-Sohel.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Functions",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16214-1.%20Function-Mind%20Map-V2.3-Jatin.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Complex Numbers",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155730-1.%20CN-Mind%20map-V1.1-Inayat.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Quadratic Equations",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16740-1.%20QE-Rev-Mind%20Map-V2.4-Nikhil.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Matrices",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16513-1.%20Matrices-Mind%20map-V3.1-Jatin.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Determinants",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155920-1.%20Determinant-Mind%20map-V2-Akash.pdf",
+      "status": "read-image",
+      "readVia": "eSaral Class-12 Maths revision-notes PDF (expansion, properties, adj/inverse, Cramer)"
+    },
+    {
+      "chapter": "Permutation and Combination",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16638-1.%20Permutation%20&%20Combination-Mind%20map-V1.3-Danish.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Binomial Theorem",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/15577-1.%20BT-Mind%20map-V1.1-Danish.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Sequence and Series",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16854-1.%20SS-REV-Mind%20Map-V1.4-Inayat.pdf",
+      "status": "read-image",
+      "readVia": "eSaral Class-11 Maths notes (AP/GP/AM/GM/HM) + eSaral SS mind-map page"
+    },
+    {
+      "chapter": "Logarithm",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16445-1.%20Logarithm-REV-mind%20map-V2.5-Inayat.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Modulus Function",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16535-1.%20MOD-Mind%20Map-V2.0-SP.pdf",
+      "status": "read-image",
+      "readVia": "eSaral C&D revision notes + eSaral MOD mind-map page (modulus equations/inequalities)",
+      "catalogNameNote": "Methods of Differentiation (file 16535)"
+    },
+    {
+      "chapter": "Limits",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16425-1.%20LIMIT-Mind%20Map-V1.2-Jatin.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Continuity",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155844-1.%20Continuity-Mind%20Map-V1.3-Nikhil.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Differentiation",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155956-1.%20Diff-Mind%20Map-V1.1-Neha-Strip%20Add.pdf",
+      "status": "read-image",
+      "readVia": "eSaral Class-12 Continuity & Differentiability revision-notes PDF (covers differentiation methods)",
+      "catalogNameNote": "Differentiability / Methods of Differentiation"
+    },
+    {
+      "chapter": "Application of Derivatives",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155633-1.%20AOD-Mind%20Map-PART-1,2,3-V2.2-Jatin.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Indefinite Integration",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16315-1.%20INDEFNITE-REV-Mind%20Map-V1.3-Jatin.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Definite Integration",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16040-1.%20DINT-Mind%20map-V1.3-Jatin.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Area Under the Curve",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155652-1.%20Area%20Under%20the%20Curve-Mind%20map-V1.2-Jatin.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Differential Equations",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155938-1.%20Differential%20Equation-Mind%20map-V1.2-Jatin.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Point",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/1674-1.%20Point-Mind%20map-V1.6-Nikhil.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Straight Line",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16938-1.%20Straight%20Line-Mind%20map-V1.7-Inayat.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Circle",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/15595-1.%20CR-Mind%20map-V1.4-Archi.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Parabola",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16618-1.%20Parabola-REV-Mind%20map-V1.8-Inayat.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Ellipse",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16058-1.%20Ellipse%20Mind%20Map.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Hyperbola",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/1632-1.%20HYPERBOLA-REV-Mind%20map-V1.5-Sohel.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Vectors",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/161016-1.%20VEC02-VEC09-RFS-REV-mind%20map-1-V2.1-Archi.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Compound Angle",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155751-1.%20Compound%20Angle-Cover%20Page.pdf",
+      "status": "read-image",
+      "readVia": "eSaral Trigonometry Formula sheet page + Comp-Angle mind-map page (Parts 1-4)"
+    },
+    {
+      "chapter": "Trigonometric Equations",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16953-1.%20TE-REV-Mind%20Map-V2.1-SP.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Inverse Trigonometric Functions",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16358-1.%20ITF-Mind%20Map-V1.2-Jatin.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Solution of Triangle",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16833-1.%20SOT-Mind%20map-Inayat-V1.pdf",
+      "status": "read-image",
+      "readVia": "eSaral SOT mind-map page (sine/cosine rule, projection, area, m-n theorem) + Trig formula sheet"
+    },
+    {
+      "chapter": "Statistics",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16915-1.%20Statistics-REV-Mind%20map-V1.1-Inayat.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "Probability",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/16724-1.%20Probability-Mind%20map-V1.2-Archi.pdf",
+      "status": "read"
+    },
+    {
+      "chapter": "3D Geometry",
+      "subject": "Maths",
+      "pdfUrl": "https://www.esaral.com/media/uploads/2026/8/3/155523-1.%203D11-3D19-REV-RFS-mind%20map-1-V2.2-Nikhil.pdf",
+      "status": "read"
+    }
+  ],
+  "notes": [
+    "Har map ek hi template par hai: centre = chapter ka naam, phir 6-12 branches (definitions, laws, formulas, special cases, exceptions) chips/boxes me.",
+    "Physics/Maths maps formula-first hote hain; Chemistry maps reaction/rule-first (physical chemistry = formulas, inorganic = facts, organic = reactions + mechanisms).",
+    "eSaral page ka apna revision method bhi verify kiya: 1st pass chapter ke turant baad, 2nd pass 7-10 din baad blank page par recall, monthly subject-block revision, last 15-20 din me 3-5 min/chapter."
+  ],
+  "imageOnlyNote": "19 eSaral PDFs me text layer nahi hai (scan). Unka content alternate free sources se branch-by-branch padha gaya; per-chapter source readVia me hai aur table docs/JEE_MINDMAP_CHAPTER_READING.md §4 me.",
+  "readingLog": "docs/JEE_MINDMAP_CHAPTER_READING.md",
+  "lastReadPass": "2026-09-22 (poora 108/108 — 89 text, 19 via alternate map/notes; 0 failed, 0 pending)"
+}

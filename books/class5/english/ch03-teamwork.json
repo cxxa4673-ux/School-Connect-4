@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Teamwork",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Teamwork",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek tili aasan se tooti - par 10 tiliyan ek saath nahi tootengi!"
+  },
+  {
+   "type": "p",
+   "text": "Ten little sticks in a bundle tight,"
+  },
+  {
+   "type": "p",
+   "text": "no one can break them with all his might."
+  },
+  {
+   "type": "p",
+   "text": "One little stick is weak and thin,"
+  },
+  {
+   "type": "p",
+   "text": "it snaps in a second and falls in the bin."
+  },
+  {
+   "type": "p",
+   "text": "So be the bundle, strong and true -"
+  },
+  {
+   "type": "p",
+   "text": "I need my friends and they need you!"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "bundle - gaddi",
+    "might - taakat",
+    "snap - tootna",
+    "weak - kamzor"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ek akeli tili kyun toot jaati hai?",
+    "Team me kaam karne se kya faayda hai?",
+    "Tumhari class ne milkar kya kiya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Team task",
+   "text": "Class me 5-5 ke group banao aur milkar ek poster banao - \"Saaf school\". Kis ne kya kaam kiya likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "teamwork",
+    "together",
+    "bundle",
+    "strong"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "A single stick is ___",
+       "options": [
+        "weak",
+        "strong",
+        "heavy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A bundle of sticks is ___",
+       "options": [
+        "strong",
+        "thin",
+        "light"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The poem teaches us to work ___",
+       "options": [
+        "together",
+        "alone",
+        "silently"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What happens to one stick?",
+       "a": "It snaps easily."
+      },
+      {
+       "q": "What is the poem about?",
+       "a": "The strength of teamwork."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines about a time you and your friends worked together.",
+       "a": "Apne shabdon me likho: Ten little sticks in a bundle tight, no one can break them with all his might."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Milkar kaam karo - akele mushkil, saath me aasan."
+  }
+ ]
+}

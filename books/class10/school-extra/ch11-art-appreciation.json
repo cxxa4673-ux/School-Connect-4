@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 11,
+  "chapterTitle": "Art: Art Appreciation and Portfolio",
+  "level": "secondary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Art: Art Appreciation and Portfolio",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Art: Art Appreciation and Portfolio (Art Education) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: appreciation, portfolio, exhibition, tippani",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Art appreciation - kala ko dekhna aur samajhna."
+  },
+  {
+   "type": "p",
+   "text": "Rang, rekha aur composition par tippani."
+  },
+  {
+   "type": "p",
+   "text": "Portfolio - apne kaam ka sangrah."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Har kaam par date aur title likho."
+  },
+  {
+   "type": "p",
+   "text": "Exhibition se atm-vishwas badhta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: appreciation, portfolio, exhibition, tippani",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kya"
+   ],
+   "rows": [
+    [
+     "Title",
+     "naam"
+    ],
+    [
+     "Medium",
+     "saman"
+    ],
+    [
+     "Date",
+     "samay"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Portfolio page",
+   "text": "Apne 5 kaam ka portfolio banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "appreciation",
+    "portfolio",
+    "exhibition",
+    "tippani"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Title",
+     "naam"
+    ],
+    [
+     "Medium",
+     "saman"
+    ],
+    [
+     "Date",
+     "samay"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Hissa: Title - naam; Medium - saman; Date - samay",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Title ka kya kya hai?",
+         "a": "naam"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Medium ka kya kya hai?",
+         "a": "saman"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Hissa ke aadhaar par hissa aur kya ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

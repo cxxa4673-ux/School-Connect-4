@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 14,
+  "chapterTitle": "Federalism",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Federalism",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part C - Democratic Politics"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: federalism, union list, state list, decentralisation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Federalism me satta do ya zyada sthar par bantii hai - kendra aur rajya."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me teen list: Union List (defence, foreign), State List (police, kheti), Concurrent List (shiksha, jangal)."
+  },
+  {
+   "type": "p",
+   "text": "Agar vivaad ho to Supreme Court nirnay deta hai - yahi federal ka rakshak hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me bhashaon ke aadhar par rajya banane ke liye 1956 ka States Reorganisation Act aaya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rajya Sabha rajyaon ke adhikar ki raksha karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Coalition sarkar aur rajya ke adhikar - federalism ki asli pehchaan."
+  },
+  {
+   "type": "p",
+   "text": "Decentralisation: panchayat aur nagar nigam tak satta pahunchti hai (73rd aur 74th amendment)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: federalism, union list, state list, decentralisation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Federalism ka fayda: vividhta ko samman, aur vikas sab tak pahunche."
+  },
+  {
+   "type": "table",
+   "head": [
+    "List",
+    "Udaharan",
+    "Kaun banata hai"
+   ],
+   "rows": [
+    [
+     "Union List",
+     "defence, currency",
+     "kendra"
+    ],
+    [
+     "State List",
+     "police, kheti",
+     "rajya"
+    ],
+    [
+     "Concurrent",
+     "shiksha, jangal",
+     "dono"
+    ]
+   ],
+   "widths": [
+    150,
+    170,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rajya specialities",
+   "text": "Bharat ke 5 rajya aur unki ek khaas baat likho (bhasha, tyohaar, fasal)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "federalism",
+    "union list",
+    "state list",
+    "decentralisation"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Union List",
+     "defence, currency"
+    ],
+    [
+     "State List",
+     "police, kheti"
+    ],
+    [
+     "Concurrent",
+     "shiksha, jangal"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. List: Union List - defence, currency; State List - police, kheti; Concurrent - shiksha, jangal",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Union List ka udaharan kya hai?",
+         "a": "defence, currency"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar State List ka udaharan kya hai?",
+         "a": "police, kheti"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "List ke aadhaar par list aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen list (Union/State/Concurrent) ki table yaad rakho."
+  }
+ ]
+}

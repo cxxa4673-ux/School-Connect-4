@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 15,
+  "chapterTitle": "From Ideas to Startups",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "From Ideas to Startups",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vichaar se ustaad - startup kaise banta hai!"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: startup, entrepreneur, business plan, MSME",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari."
+  },
+  {
+   "type": "p",
+   "text": "Entrepreneur wo hota hai jo jokhim (risk) le kar naya kaam shuru karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Udaharan: Amul (sahakari), Infosys, Zomato, Ola, Paper Boat, Chai Point - aur gaon ke chhote startup."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Business plan: kya bechna, kisko, kitne daam par, kitna kharch, aur kitna labh."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me \"Make in India\", MSME aur Standup India startups ko madad dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Digital India ne UPI, mobile aur internet se chhote vyapariyon ko bazaar diya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: startup, entrepreneur, business plan, MSME",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Creative destruction: purani takneek ki jagah nayi kareeb - jaise taxi ki jagah app cab."
+  },
+  {
+   "type": "p",
+   "text": "Fail hona bhi seekhna hai - phir sudhaar kar aage badho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaarak",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Vichaar",
+     "naya product"
+    ],
+    [
+     "Punji",
+     "paisa, mashin"
+    ],
+    [
+     "Shram",
+     "team ka kaam"
+    ],
+    [
+     "Bazaar",
+     "grahak kaun"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My startup",
+   "text": "Ek chhota startup socho (jaise school ke liye tiffin service). Business plan 6 point me likho - grahak, daam, kharch, labh."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "startup",
+    "entrepreneur",
+    "business plan",
+    "MSME",
+    "Make in India"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Vichaar",
+     "naya product"
+    ],
+    [
+     "Punji",
+     "paisa, mashin"
+    ],
+    [
+     "Shram",
+     "team ka kaam"
+    ],
+    [
+     "Bazaar",
+     "grahak kaun"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kaarak: Vichaar - naya product; Punji - paisa, mashin; Shram - team ka kaam; Bazaar - grahak kaun",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Vichaar ka udaharan kya hai?",
+         "a": "naya product"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Punji ka udaharan kya hai?",
+         "a": "paisa, mashin"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kaarak ke aadhaar par kaarak aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vichaar chhota ho ya bada - mehnat se hi bada hota hai."
+  }
+ ]
+}

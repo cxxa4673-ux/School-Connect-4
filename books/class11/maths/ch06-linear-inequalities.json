@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "Linear Inequalities",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Linear Inequalities",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Linear Inequalities - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: linear inequalities",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Asamikaran (inequality) me <, >, <=, >= ke chinh hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Sankhya rekha par asamikaran ka hal dikhaya jaata hai - khule aur bharay bindu."
+  },
+  {
+   "type": "p",
+   "text": "Dono taraf ek hi dhanatmak (positive) sankhya se guna karne par chinh nahi badalta."
+  },
+  {
+   "type": "p",
+   "text": "Rinatmak (negative) sankhya se guna karne par chinh palat jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Do chalar wale asamikaran ka hal kshetra (region) hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek-charal asamikaran ka hal: 3x + 5 < 11 -> x < 2."
+  },
+  {
+   "type": "p",
+   "text": "Ghat (modulus) wale asamikaran: |x| < a ka matlab -a < x < a."
+  },
+  {
+   "type": "p",
+   "text": "Vyavharik udaharan: budget, tankhwah (wage), khel ke niyam aur dawa ki matra."
+  },
+  {
+   "type": "p",
+   "text": "Nirupan (solution set) ko antaral (interval) me likhna: (2, 5], [-3, infinity)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: linear inequalities",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Graaf par kshetra shade karke hal dikhaate hain - doosra kshetra nahi."
+  },
+  {
+   "type": "p",
+   "text": "Asamikaran ke niyam yeh hain: add/subtract se chinh nahi badalta, multiply/divide rinatmak se badalta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Asamikaran",
+    "Hal ka antaral"
+   ],
+   "rows": [
+    [
+     "x > 3",
+     "(3, infinity)"
+    ],
+    [
+     "x <= -2",
+     "(-infinity, -2]"
+    ],
+    [
+     "-1 < x <= 4",
+     "(-1, 4]"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Budget plan",
+   "text": "Apne mahine ke kharch ka asamikaran banao - khaana + yatayat <= jeb kharch. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "linear inequalities"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "x > 3",
+     "(3, infinity)"
+    ],
+    [
+     "x <= -2",
+     "(-infinity, -2]"
+    ],
+    [
+     "-1 < x <= 4",
+     "(-1, 4]"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Asamikaran: x > 3 - (3, infinity); x <= -2 - (-infinity, -2]; -1 < x <= 4 - (-1, 4]",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar x > 3 ka hal ka antaral kya hai?",
+         "a": "(3, infinity)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar x <= -2 ka hal ka antaral kya hai?",
+         "a": "(-infinity, -2]"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Asamikaran ke aadhaar par asamikaran aur hal ka antaral ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chinh palatne ka niyam aur interval notation - dono likhna zaroori."
+  }
+ ]
+}

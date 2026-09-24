@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 8,
+  "chapterTitle": "Mechanical Properties of Solids",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Mechanical Properties of Solids",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mechanical Properties of Solids - concept + numerical, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: mechanical properties of solids",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Thos (solid) me pratyastata (elasticity) - bal hatane par aakar wapas."
+  },
+  {
+   "type": "p",
+   "text": "Pratibal (stress) = bal / kshetrafal (F/A); vikriti (strain) = lambai me badlav / mool lambai."
+  },
+  {
+   "type": "p",
+   "text": "Hook ka niyam: pratibal ~ vikriti (chhoti seema me); pratibal = E x vikriti."
+  },
+  {
+   "type": "p",
+   "text": "Young modulus (Y) = (F/A) / (delta L / L) - lambai (stretch) ke liye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: mechanical properties of solids"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bulk modulus (B) = dabav / aayatan vikriti; aayatan ghatne par rinatmak."
+  },
+  {
+   "type": "p",
+   "text": "Shear (aprupi) modulus: sirf mudne (shape) me lagta hai."
+  },
+  {
+   "type": "p",
+   "text": "Pratibal-vikriti graaf: 0-A proporsional (Hook niyam), A-B plastic, B-D teot (fracture)."
+  },
+  {
+   "type": "p",
+   "text": "Lachila (ductile) padarth - lamba khinch sakte hain; bhagn (brittle) - turant toot jaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Rubber band aur dhaage ko kheencho - kaunsa zyada khinchta hai? 4 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Steel ka Y rubber se zyada hota hai - steel kam khinchta hai."
+  },
+  {
+   "type": "p",
+   "text": "Practical: bridge ka design, lift ki taar, aur pipe - sab Y aur safe stress par bane hote hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Matrak (unit)"
+   ],
+   "rows": [
+    [
+     "Pratibal",
+     "F / A",
+     "N/m^2"
+    ],
+    [
+     "Vikriti",
+     "delta L / L",
+     "koi nahi"
+    ],
+    [
+     "Young modulus",
+     "pratibal / vikriti",
+     "N/m^2"
+    ]
+   ],
+   "widths": [
+    170,
+    180,
+    133
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Stretch test",
+   "text": "Rubber band aur dhaage ko kheencho - kaunsa zyada khinchta hai? 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mechanical properties of solids"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Pratibal",
+     "F / A"
+    ],
+    [
+     "Vikriti",
+     "delta L / L"
+    ],
+    [
+     "Young modulus",
+     "pratibal / vikriti"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Pratibal - F / A; Vikriti - delta L / L; Young modulus - pratibal / vikriti",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Pratibal ka sutra kya hai?",
+         "a": "F / A"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Vikriti ka sutra kya hai?",
+         "a": "delta L / L"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pratibal, vikriti aur Y ke numerical + graaf ke naam - pakke karo."
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 4,
+  "chapterTitle": "The Age of Industrialisation",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The Age of Industrialisation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part A - History"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: industrialisation, textile, gomastha, Swadeshi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Industrialisation se karkhane bane aur utpadan tez badha - pehle Britain me (18ve sadi ke ant me)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 1850 tak kapda udyog (textile) ka bada kendra tha - Surat, Dhaka, Masulipatnam."
+  },
+  {
+   "type": "p",
+   "text": "Angrezi kanoon ne Bharatiya kapda mahanga kiya aur British kapde ko sasta - gharelu udyog tabah hoe."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me pehli cotton mill 1854 me Mumbai me lagi; 1860 ke baad Tata, Birla jaise udyog aaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: industrialisation, textile, gomastha, Swadeshi"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "19ve sadi me Britain me kaam ki sthiti kharab thi - chhote bachche karkhane me kaam karte; kanoon se sudhar aaya."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me gomastha (agents), weavers aur shramik - teenon angrezi vyapari ke jaal me phanse."
+  },
+  {
+   "type": "p",
+   "text": "Swadeshi andolan (1905) ne Bharatiya udyog ko phir se madad di."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne ghar ke 10 samaan dekho - kitne \"Made in India\" hain? Table banao aur 5 line likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ye daur batata hai: tech aati hai, par kaam ki sthiti aur nagrik ke adhikar bhi dekho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Varsh",
+    "Ghatna",
+    "Asar"
+   ],
+   "rows": [
+    [
+     "1854",
+     "pehli cotton mill",
+     "Bharat me udyog"
+    ],
+    [
+     "1860s",
+     "Tata/Birla",
+     "naye udyog"
+    ],
+    [
+     "1905",
+     "Swadeshi",
+     "desi udyog ko madad"
+    ]
+   ],
+   "widths": [
+    120,
+    180,
+    183
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Product check",
+   "text": "Apne ghar ke 10 samaan dekho - kitne \"Made in India\" hain? Table banao aur 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "industrialisation",
+    "textile",
+    "gomastha",
+    "Swadeshi",
+    "mill"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "1854",
+     "pehli cotton mill"
+    ],
+    [
+     "1860s",
+     "Tata/Birla"
+    ],
+    [
+     "1905",
+     "Swadeshi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Varsh: 1854 - pehli cotton mill; 1860s - Tata/Birla; 1905 - Swadeshi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar 1854 ka ghatna kya hai?",
+         "a": "pehli cotton mill"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar 1860s ka ghatna kya hai?",
+         "a": "Tata/Birla"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Varsh ke aadhaar par varsh aur ghatna ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: \"pehli mill\", \"1905 Swadeshi\" aur \"gomastha\" - teen point pakke."
+  }
+ ]
+}

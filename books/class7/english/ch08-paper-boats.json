@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "Paper Boats (Unit 3)",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Paper Boats (Unit 3)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kagaz ki kashti - baarish ke paani me safar!"
+  },
+  {
+   "type": "p",
+   "text": "I fold a sheet and make a boat,"
+  },
+  {
+   "type": "p",
+   "text": "and send it down the street;"
+  },
+  {
+   "type": "p",
+   "text": "it sails through puddles, brave and small,"
+  },
+  {
+   "type": "p",
+   "text": "with paper flags so neat."
+  },
+  {
+   "type": "p",
+   "text": "Come rain, come wind - it may go down,"
+  },
+  {
+   "type": "p",
+   "text": "I will fold another one."
+  },
+  {
+   "type": "p",
+   "text": "For every stream, for every dream,"
+  },
+  {
+   "type": "p",
+   "text": "a new boat will be done."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "puddle - paani ka gaddha",
+    "sail - chalna",
+    "fold - modna",
+    "dream - sapna"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kagaz ki kashti kaise banti hai?",
+    "Kashti doobne par bachcha kya karta hai?",
+    "Kashti ne kya sikhaaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Boat race",
+   "text": "Kagaz ki 3 kashti banao - alag-alag size. Ek hauz me chala kar dekho kaunsi tez chalti hai aur kaunsi jaldi doobti hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "boat",
+    "paper",
+    "rain",
+    "dream"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The boat sails through ___",
+       "options": [
+        "puddles",
+        "mountains",
+        "deserts"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "When the boat goes down, the child folds ___",
+       "options": [
+        "another one",
+        "nothing",
+        "a hat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The poem compares every stream to a ___",
+       "options": [
+        "dream",
+        "star",
+        "road"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What does the child do with the paper boat?",
+       "a": "He sends it down the street."
+      },
+      {
+       "q": "What is the poem's spirit?",
+       "a": "Keep trying and keep dreaming."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines about something you make with paper.",
+       "a": "Apne shabdon me likho: I fold a sheet and make a boat, and send it down the street;"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har girne ke baad nayi kashti banao - har sapne ke liye."
+  }
+ ]
+}

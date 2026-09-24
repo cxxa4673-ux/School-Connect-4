@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "The Third Level",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "The Third Level",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vistas - 1"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the third level",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jack Finney ki kahani - Grand Central Station ka \"teesra star\" (third level)."
+  },
+  {
+   "type": "p",
+   "text": "Charley ko teesre star par 1894 ki duniya milti hai - purani America."
+  },
+  {
+   "type": "p",
+   "text": "Wahan se usne gaadi (currency) badal kar tikat khareedi."
+  },
+  {
+   "type": "p",
+   "text": "Sam (dost) ne kaha - teesra star sirf kalpna hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Charley ki patni Louisa ko bhi sapna aata hai - 1894."
+  },
+  {
+   "type": "p",
+   "text": "Sam gayab ho jaata hai - shayad teesre star me chala gaya."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: samay ki yatra, bhagna (escape) aur kalpna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: the third level",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me \"fantasy aur reality\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Baat"
+   ],
+   "rows": [
+    [
+     "Third level",
+     "1894 ki duniya"
+    ],
+    [
+     "Sam",
+     "gayab"
+    ],
+    [
+     "Charley",
+     "hairan"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Time travel",
+   "text": "Apne shahar ka 1910 aur 2026 ka chitra soch kar likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the third level"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Third level",
+     "1894 ki duniya"
+    ],
+    [
+     "Sam",
+     "gayab"
+    ],
+    [
+     "Charley",
+     "hairan"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Charan: Third level - 1894 ki duniya; Sam - gayab; Charley - hairan",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Third level ka baat kya hai?",
+         "a": "1894 ki duniya"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Sam ka baat kya hai?",
+         "a": "gayab"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Charan ke aadhaar par charan aur baat ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: third level ka varnan aur fantasy ka vishleshan - 5 mark."
+  }
+ ]
+}

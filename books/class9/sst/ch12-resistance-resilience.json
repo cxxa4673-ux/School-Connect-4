@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 12,
+  "chapterTitle": "Resistance and Resilience (1000 CE-1700 CE)",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Resistance and Resilience (1000 CE-1700 CE)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat!"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Delhi Sultanat, Mughal, Vijayanagar, Bhakti",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar."
+  },
+  {
+   "type": "p",
+   "text": "Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh."
+  },
+  {
+   "type": "p",
+   "text": "Resilience (sthairya): har badlav ke baad samaj aur sanskriti phir se khadi hoti rahi - kala, bhasha aur vyapar aage badhe."
+  },
+  {
+   "type": "p",
+   "text": "1500 ke aas-paas Mughal samrajya (Babur se Aurangzeb) - kheti, kar, mansabdari aur sainya vyavastha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vijayanagar (Hampi) dakshin ka bada raajya - Krishnadevaraya ke raaj me kala aur vyapar."
+  },
+  {
+   "type": "p",
+   "text": "Bhakti aur Sufi parampara: Kabir, Mirabai, Tulsidas, Guru Nanak, Khwaja Moinuddin Chishti - prem aur samanata."
+  },
+  {
+   "type": "p",
+   "text": "Kala aur sthapatya: mandir (gopuram, shikhara), kila (forts), miniature painting aur sangeet."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Delhi Sultanat, Mughal, Vijayanagar, Bhakti",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vyapar aur shahar bade - Surat, Cambay, Hampi, Masulipatnam; samudri vyapar Arab, Malay aur Europe se."
+  },
+  {
+   "type": "p",
+   "text": "Yeh daur batata hai: samaj girta nahi - badalta hai aur aage badhta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Ghatna/vyakti",
+    "Yogdaan"
+   ],
+   "rows": [
+    [
+     "Pratirodh",
+     "Rajput, Vijayanagar",
+     "sovereignty ki raksha"
+    ],
+    [
+     "Sthairya",
+     "Bhakti-Sufi",
+     "samanata aur prem"
+    ],
+    [
+     "Kala",
+     "mandir, kila, painting",
+     "sanskritik dharohar"
+    ],
+    [
+     "Vyapar",
+     "Surat, Hampi",
+     "artha-vriddhi"
+    ]
+   ],
+   "widths": [
+    130,
+    200,
+    143
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fort study",
+   "text": "Kisi ek kila (Chittorgarh, Golconda, Daulatabad, Mehrangarh) ka chitra dekho aur uske 5 bhaag likho (khai, burj, darwaza, bazaar, mandir/masjid)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Delhi Sultanat",
+    "Mughal",
+    "Vijayanagar",
+    "Bhakti",
+    "kila"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Pratirodh",
+     "Rajput, Vijayanagar"
+    ],
+    [
+     "Sthairya",
+     "Bhakti-Sufi"
+    ],
+    [
+     "Kala",
+     "mandir, kila, painting"
+    ],
+    [
+     "Vyapar",
+     "Surat, Hampi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kshetra: Pratirodh - Rajput, Vijayanagar; Sthairya - Bhakti-Sufi; Kala - mandir, kila, painting; Vyapar - Surat, Hampi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Pratirodh ka ghatna/vyakti kya hai?",
+         "a": "Rajput, Vijayanagar"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Sthairya ka ghatna/vyakti kya hai?",
+         "a": "Bhakti-Sufi"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kshetra ke aadhaar par kshetra aur ghatna/vyakti ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sangharsh ke baad hi sanskriti aur mazboot hoti hai."
+  }
+ ]
+}

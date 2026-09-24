@@ -1,0 +1,146 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Patterns",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Patterns",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Lal, neela, lal, neela... agla rang kya hoga? Ye hai pattern!"
+  },
+  {
+   "type": "p",
+   "text": "Jab koi cheez ek hi tarah baar-baar dohrayi jaati hai, use pattern kehte hain. Pattern rang me, shape me aur numbers me bhi hota hai."
+  },
+  {
+   "type": "objects",
+   "shape": "apple",
+   "count": 4,
+   "caption": "Ek shirt, ek ball, ek shirt, ek ball - yeh pattern hai. Agla kya aayega? Shirt!"
+  },
+  {
+   "type": "numberline",
+   "from": 0,
+   "to": 10,
+   "step": 2,
+   "caption": "Number pattern: 0, 2, 4, 6, 8, 10. Har baar 2 add ho raha hai."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Numbers me pattern: 1, 3, 5, 7 (har baar 2 zyada)",
+    "Shape me pattern: circle, square, circle, square",
+    "Rang me pattern: lal, peela, lal, peela"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "2, 4, 6, ... agla number kya hoga?",
+    "Tumhare sweater me koi pattern hai? Batao.",
+    "Circle, square, circle, ... agla shape kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pattern banao",
+   "text": "Rangin kagaz ke do rang lein. Ek lal, ek peela - ek ke baad ek chipkao. Apna pattern dost ko dikhao aur poocho: agla kya?"
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "pattern (dohrana)",
+    "agla (next)",
+    "number pattern",
+    "shape pattern"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "5, 10, 15, ? - agla number:",
+       "options": [
+        "16",
+        "20",
+        "25"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "1, 2, 1, 2, 1, ? - agla:",
+       "options": [
+        "1",
+        "2",
+        "3"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Pattern me kya dohraya jaata hai?",
+       "options": [
+        "sirf rang",
+        "koi bhi cheez",
+        "kuch nahi"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Poora karo",
+     "items": [
+      {
+       "q": "3, 6, 9, ___",
+       "a": "12"
+      },
+      {
+       "q": "10, 20, 30, ___",
+       "a": "40"
+      },
+      {
+       "q": "A, B, A, B, ___",
+       "a": "A"
+      },
+      {
+       "q": "circle, square, circle, ___",
+       "a": "square"
+      }
+     ]
+    },
+    {
+     "name": "C. Sochne wala",
+     "items": [
+      {
+       "q": "Apne naam ke akshar ka pattern banao (jaise Ra-jan, Ra-jan).",
+       "a": "Jawaab apne naam se."
+      },
+      {
+       "q": "Farsh ki tile me koi pattern dhoondo.",
+       "a": "Jo pattern dikhe, usko likho - jaise lal-neela-lal-neela."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Pattern me cheezein ek hi kram me dohrayi jaati hain. Pattern ko dekhkar agla padhna aasan ho jaata hai."
+  }
+ ]
+}

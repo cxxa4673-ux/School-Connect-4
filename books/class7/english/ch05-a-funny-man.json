@@ -1,0 +1,134 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "A Funny Man (Unit 2)",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "A Funny Man (Unit 2)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek aadmi jo har baat me hasi dhoondh leta tha!"
+  },
+  {
+   "type": "p",
+   "text": "In a village lived Hari, a funny man. He laughed at small things - a duck walking, a donkey braying, a child learning to whistle."
+  },
+  {
+   "type": "p",
+   "text": "When the flour spilled, he said, \"Today the floor is eating like a king!\""
+  },
+  {
+   "type": "p",
+   "text": "When rain spoiled his clothes, he said, \"The sky has washed them for free!\""
+  },
+  {
+   "type": "p",
+   "text": "Some people got angry with his jokes. But when the village had troubles, Hari's laughter made everyone brave."
+  },
+  {
+   "type": "p",
+   "text": "During the flood, he carried children on his back and kept a funny story going all the way to the hill."
+  },
+  {
+   "type": "p",
+   "text": "The headman said, \"Laughter is also a big help.\""
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hari kis baat par hastaa tha?",
+    "Log unse naraz kyun hote the?",
+    "Baadh ke samay Hari ne kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Funny story",
+   "text": "Apne saath hui ek mazedaar ghatna likho (5 line). Kaksha me sunao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "humour",
+    "laughter",
+    "courage",
+    "cheerful"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Hari was a ___ man.",
+       "options": [
+        "funny",
+        "silent",
+        "angry"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "During the flood Hari carried ___",
+       "options": [
+        "children",
+        "plants",
+        "books"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The headman said laughter is also a big ___",
+       "options": [
+        "help",
+        "problem",
+        "waste"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What did Hari say when flour spilled?",
+       "a": "That the floor is eating like a king."
+      },
+      {
+       "q": "How did Hari help in trouble?",
+       "a": "He kept people cheerful and helped carry children."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines on why laughter is good for health.",
+       "a": "Apne shabdon me likho: In a village lived Hari, a funny man. He laughed at small things - a duck walking, a donkey braying, a child learning to whistle. When the flour spilled, he said, \"Today the floor is eating like a king!\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Hansi dil ki dawa hai - use baantte raho."
+  }
+ ]
+}

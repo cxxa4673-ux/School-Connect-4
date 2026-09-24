@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 16,
+  "chapterTitle": "Yatindra Mishra - Naubatkhane me Ibadat",
+  "level": "secondary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Yatindra Mishra - Naubatkhane me Ibadat",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Yatindra Mishra - Naubatkhane me Ibadat - nibandh | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: sangeet, ibadat, kala, sadhana",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nibandh - sangeet aur aadhyatmikta (spirituality)."
+  },
+  {
+   "type": "p",
+   "text": "Bismillah Khan jaise kalakar aur unki sadhana."
+  },
+  {
+   "type": "p",
+   "text": "Sangeet aur bhakti ka sambandh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kala ka samman aur parampara."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me bhaavukata aur chitran."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: sangeet, ibadat, kala, sadhana",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: kala, sangeet aur shraddha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Ibadat",
+     "worship"
+    ],
+    [
+     "Sadhana",
+     "devoted practice"
+    ],
+    [
+     "Parampara",
+     "tradition"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Music mood",
+   "text": "Apna pasandida geet aur kyun - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sangeet",
+    "ibadat",
+    "kala",
+    "sadhana"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Ibadat",
+     "worship"
+    ],
+    [
+     "Sadhana",
+     "devoted practice"
+    ],
+    [
+     "Parampara",
+     "tradition"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Ibadat - worship; Sadhana - devoted practice; Parampara - tradition",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Ibadat ka arth kya hai?",
+         "a": "worship"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Sadhana ka arth kya hai?",
+         "a": "devoted practice"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: kala wale prashn me kalakar ka naam zaroor likho."
+  }
+ ]
+}

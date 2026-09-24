@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Quadrilaterals and Their Properties",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Quadrilaterals and Their Properties",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Char bhujaon wali band aakriti - quadrilateral aur uske khaas roop."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, quadrilateral, parallelogram, rhombus, trapezium",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Quadrilateral ke char bhuja, char shirsh (vertices) aur char kon hote hain; konon ka jod 360 degree."
+  },
+  {
+   "type": "p",
+   "text": "Samantar chaturbhuj (parallelogram): sammukh bhujayein barabar aur samantar."
+  },
+  {
+   "type": "p",
+   "text": "Aayat (rectangle): char samkon; varg (square): char samkon + char barabar bhujayein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samasan chaturbhuj (rhombus): char barabar bhujayein; samantar bhujaon ka jod 180 degree."
+  },
+  {
+   "type": "p",
+   "text": "Trapiziyam: ek jodi samantar bhujayein; samdwandwa (kite) me do jodi barabar bhujayein."
+  },
+  {
+   "type": "p",
+   "text": "Diagonal ke gun: samantar chaturbhuj ke diagonal ek doosre ko samdvibhajit karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, quadrilateral, parallelogram, rhombus, trapezium",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Upyog: tiling, frame banana, nakshe me khet ka area nikaalna."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Ek samantar chaturbhuj me ek kon 70 degree hai - baaki kon nikaalo.",
+   "text": "Sammukh kon barabar: 70, 70. Baaki do = (360 - 140)/2 = 110 degree each."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakriti",
+    "Vishesh",
+    "Diagonal"
+   ],
+   "rows": [
+    [
+     "Parallelogram",
+     "sammukh bhuja saman",
+     "samdvibhajit"
+    ],
+    [
+     "Rhombus",
+     "char bhuja saman",
+     "samkon par milte"
+    ],
+    [
+     "Rectangle",
+     "char samkon",
+     "barabar"
+    ],
+    [
+     "Square",
+     "sab saman",
+     "barabar + samkon"
+    ]
+   ],
+   "widths": [
+    150,
+    200,
+    133
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shape hunt",
+   "text": "Ghar me 5 chaturbhuj aakritiyan dhoondo aur unka naam likho (kitabein, darwaza, tile)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "quadrilateral",
+    "parallelogram",
+    "rhombus",
+    "trapezium",
+    "diagonal"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Parallelogram",
+     "sammukh bhuja saman"
+    ],
+    [
+     "Rhombus",
+     "char bhuja saman"
+    ],
+    [
+     "Rectangle",
+     "char samkon"
+    ],
+    [
+     "Square",
+     "sab saman"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Aakriti: Parallelogram - sammukh bhuja saman; Rhombus - char bhuja saman; Rectangle - char samkon; Square - sab saman",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Parallelogram ka vishesh kya hai?",
+         "a": "sammukh bhuja saman"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Rhombus ka vishesh kya hai?",
+         "a": "char bhuja saman"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Aakriti ke aadhaar par aakriti aur vishesh ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Aakriti ka naam dekh kar gun yaad karo - formula khud ban jayega."
+  }
+ ]
+}

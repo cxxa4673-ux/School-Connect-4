@@ -1,0 +1,134 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "Rip Van Winkle",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Rip Van Winkle",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek aadmi 20 saal ki neend soya - aur jaag kar dekha duniya badal gayi!"
+  },
+  {
+   "type": "p",
+   "text": "Rip Van Winkle lived in a small village near the hills. He was kind but never worked at home."
+  },
+  {
+   "type": "p",
+   "text": "One afternoon he walked into the hills with his dog and met strange old men playing nine-pins."
+  },
+  {
+   "type": "p",
+   "text": "They gave him a drink. Rip drank and fell fast asleep under a tree."
+  },
+  {
+   "type": "p",
+   "text": "When he woke up, his beard had grown long and his dog was gone."
+  },
+  {
+   "type": "p",
+   "text": "He walked back to the village. The houses had changed and people wore different clothes."
+  },
+  {
+   "type": "p",
+   "text": "A young woman stopped him. \"You have slept for twenty years!\" she said. She was his daughter."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rip kahan soya?",
+    "Uthne par kya-kya badla tha?",
+    "Usne kitne saal ki neend soyi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Time capsule",
+   "text": "Ek list banao - 5 cheezein jo tum 20 saal baad dekhna chahoge. Likho kyun."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sleep - neend",
+    "village",
+    "grown - bada",
+    "change - badlav"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rip slept for ___ years.",
+       "options": [
+        "twenty",
+        "ten",
+        "two"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He met strange men in the ___",
+       "options": [
+        "hills",
+        "market",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who recognised Rip?",
+       "options": [
+        "his daughter",
+        "his dog",
+        "his teacher"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why was Rip a favourite in the village?",
+       "a": "He was kind and helpful."
+      },
+      {
+       "q": "What had changed in the village?",
+       "a": "Houses, clothes and people."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "If you slept for 20 years, what would you like to see changed for the better? 4 lines.",
+       "a": "Apne shabdon me likho: Rip Van Winkle lived in a small village near the hills. He was kind but never worked at home. One afternoon he walked into the hills with his dog and met strange old men playing nine-pins."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Samay rukta nahi - isliye aaj hi kaam karo."
+  }
+ ]
+}

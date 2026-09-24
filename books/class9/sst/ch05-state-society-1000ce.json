@@ -1,0 +1,200 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 5,
+  "chapterTitle": "State and Society up to 1000 CE",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "State and Society up to 1000 CE",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rajya, dharm aur samaj - Janpada se Rajputon tak!"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: mahajanapada, Maurya, Gupta, Chola",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali."
+  },
+  {
+   "type": "p",
+   "text": "Maurya samrajya (321 BCE) - Chandragupta Maurya, Chanakya (Kautilya) aur Arthashastra; Ashoka ka dhamma."
+  },
+  {
+   "type": "p",
+   "text": "Ashoka ke stambh aur shilalekh (edicts) - samajik aur dharmik sandesh."
+  },
+  {
+   "type": "p",
+   "text": "Gupta daur (4th-6th sadi CE) - vigyan, kala aur saahitya ka swarn yug; Aryabhatta, Kalidasa."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: mahajanapada, Maurya, Gupta, Chola"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dakshin Bharat me Chola, Pallava, Chalukya - mandir kala aur samudri vyapar."
+  },
+  {
+   "type": "p",
+   "text": "Rajput raajvansh (8ve-12ve sadi) - kila, samanta (feudal) vyavastha aur kala."
+  },
+  {
+   "type": "p",
+   "text": "Samaj me varna vyavastha thi; vyapari, kisan, shilpi aur shudra - sab apne kaam me lage the."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ashoka ke ek shilalekh ka saral matlab likho (jaise \"sab jeevon par daya\"). Kaun sa sandesh aaj bhi kaam ka hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Daur",
+    "Shasak",
+    "Khaas kaam"
+   ],
+   "rows": [
+    [
+     "Maurya",
+     "Chandragupta, Ashoka",
+     "Arthashastra, dhamma"
+    ],
+    [
+     "Gupta",
+     "Samudragupta, Chandragupta II",
+     "vigyan-kala"
+    ],
+    [
+     "Chola",
+     "Rajaraja, Rajendra",
+     "mandir, samudri vyapar"
+    ],
+    [
+     "Rajput",
+     "Prithviraj Chauhan",
+     "kile, kala"
+    ]
+   ],
+   "widths": [
+    130,
+    200,
+    143
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Edict reading",
+   "text": "Ashoka ke ek shilalekh ka saral matlab likho (jaise \"sab jeevon par daya\"). Kaun sa sandesh aaj bhi kaam ka hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mahajanapada",
+    "Maurya",
+    "Gupta",
+    "Chola",
+    "dhamma"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Maurya",
+     "Chandragupta, Ashoka"
+    ],
+    [
+     "Gupta",
+     "Samudragupta, Chandragupta II"
+    ],
+    [
+     "Chola",
+     "Rajaraja, Rajendra"
+    ],
+    [
+     "Rajput",
+     "Prithviraj Chauhan"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Daur: Maurya - Chandragupta, Ashoka; Gupta - Samudragupta, Chandragupta II; Chola - Rajaraja, Rajendra; Rajput - Prithviraj Chauhan",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Maurya ka shasak kya hai?",
+         "a": "Chandragupta, Ashoka"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Gupta ka shasak kya hai?",
+         "a": "Samudragupta, Chandragupta II"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Daur ke aadhaar par daur aur shasak ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Rajya badalte rahe, parampara chalti rahi."
+  }
+ ]
+}

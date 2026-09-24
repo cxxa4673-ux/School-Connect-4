@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "IT Basics: Computer System and Peripherals",
+  "level": "secondary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "IT Basics: Computer System and Peripherals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT Basics: Computer System and Peripherals (Information Technology) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: peripheral, cpu, driver, storage",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Computer system - input, process, output, storage."
+  },
+  {
+   "type": "p",
+   "text": "CPU, memory aur storage ka sanyojan (combination)."
+  },
+  {
+   "type": "p",
+   "text": "Peripherals - printer, scanner, projector, speaker."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Plug and play device - seedha jur jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Device driver - hardware ko chalane wala software."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: peripheral, cpu, driver, storage",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Device",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Scanner",
+     "input"
+    ],
+    [
+     "Printer",
+     "output"
+    ],
+    [
+     "HDD",
+     "storage"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Device table",
+   "text": "8 devices ko unke kaam ke saath likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "peripheral",
+    "cpu",
+    "driver",
+    "storage"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Scanner",
+     "input"
+    ],
+    [
+     "Printer",
+     "output"
+    ],
+    [
+     "HDD",
+     "storage"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Device: Scanner - input; Printer - output; HDD - storage",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Scanner ka kaam kya hai?",
+         "a": "input"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Printer ka kaam kya hai?",
+         "a": "output"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Device ke aadhaar par device aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

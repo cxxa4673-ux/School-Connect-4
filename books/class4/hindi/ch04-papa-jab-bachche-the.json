@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Papa Jab Bachche The (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Papa Jab Bachche The (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Papa Jab Bachche The (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me bachche apne papa ke bachpan ke bare me sochte hain."
+  },
+  {
+   "type": "p",
+   "text": "Papa bhi bachche the - khelte, daudte, girte the."
+  },
+  {
+   "type": "p",
+   "text": "Bachpan aur badhapan (adulthood) me farak."
+  },
+  {
+   "type": "p",
+   "text": "Papa aaj sakht lagte hain par unka bachpan bhi masoom tha."
+  },
+  {
+   "type": "p",
+   "text": "Samay badalta hai, par pyaar wahi rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ki jijnyasa (curiosity) - poochhna achhi baat hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me hasya (humour) aur pyaar ka mel."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bachpan",
+     "bachche ki avastha"
+    ],
+    [
+     "Masoom",
+     "saral aur bhola"
+    ],
+    [
+     "Badhapan",
+     "bade hona"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Papa bachpan me kaisa khel khelte the?",
+    "Bachpan aur badhapan me kya farak?",
+    "Kavita ka bhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family story",
+   "text": "Papa/mummy ki bachpan ki ek kahani likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bachpan",
+    "masoom",
+    "papa",
+    "samay",
+    "hasya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita me kaun bachcha tha?",
+       "options": [
+        "papa",
+        "dadi",
+        "mummy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Papa bachpan me kya karte the?",
+       "options": [
+        "khelte the",
+        "sirf padhte",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Badhapan ka matlab?",
+       "options": [
+        "bade hona",
+        "chhota hona",
+        "budhapa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Bachpan ka matlab likho.",
+       "a": "Bachche hone ki avastha."
+      },
+      {
+       "q": "Kavita ka mool bhav likho.",
+       "a": "Bade bhi bachche the."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 5 line me likho.",
+       "a": "Saar: Kavita me bachche apne papa ke bachpan ke bare me sochte hain. Papa bhi bachche the - khelte, daudte, girte the."
+      },
+      {
+       "q": "Apne papa ya mummy ke bachpan ke bare me poochh kar 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar walon se ek purani mazedaar baat poochho aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: bhav (feeling) ke saath kavita padho."
+  }
+ ]
+}

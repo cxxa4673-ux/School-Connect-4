@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 2,
+  "chapterTitle": "Cell: The Building Block of Life",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Cell: The Building Block of Life",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Itni chhoti ki aankh se na dikhe - par poori zindagi isi se."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: cell, nucleus, cytoplasm, mitochondria",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Cell jeevan ki sabse chhoti ikai hai - sab jeev ek ya zyada cellon se bane hain."
+  },
+  {
+   "type": "p",
+   "text": "Cell theory: sab jeev cellon se bane hain; naya cell purane cell se hi banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Cell ke bhaag: cell membrane (chunavi parda), cytoplasm (jelly), nucleus (nirdesh kendra), mitochondria (oorja), ribosome (protein), vacuole (bhandar), chloroplast (paudhon me)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prokaryotic cell me nucleus nahi hota (bacteria); eukaryotic cell me nucleus hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Paudha cell me cell wall aur chloroplast hote hain; jantu cell me nahi."
+  },
+  {
+   "type": "p",
+   "text": "Nucleus me chromosome hote hain jinme DNA hota hai - yahi gun aur nirdesh rakhta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: cell, nucleus, cytoplasm, mitochondria",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Cell ka aakar kaam ke hisaab se hota hai: nerve cell lamba, RBC gool, muscle cell stretchayman."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Kaam",
+    "Paudha/Jantu"
+   ],
+   "rows": [
+    [
+     "Cell membrane",
+     "andar-bahar niyantran",
+     "dono"
+    ],
+    [
+     "Mitochondria",
+     "oorja (ATP)",
+     "dono"
+    ],
+    [
+     "Chloroplast",
+     "photosynthesis",
+     "sirf paudha"
+    ],
+    [
+     "Cell wall",
+     "aakar aur raksha",
+     "sirf paudha"
+    ]
+   ],
+   "widths": [
+    160,
+    160,
+    153
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Onion peel",
+   "text": "Pyaz ka chilka utaar kar slide par rakho (methyl blue ki ek boond) aur microscope me dekho. Cell wall aur nucleus dikhega."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cell",
+    "nucleus",
+    "cytoplasm",
+    "mitochondria",
+    "chloroplast"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Cell membrane",
+     "andar-bahar niyantran"
+    ],
+    [
+     "Mitochondria",
+     "oorja (ATP)"
+    ],
+    [
+     "Chloroplast",
+     "photosynthesis"
+    ],
+    [
+     "Cell wall",
+     "aakar aur raksha"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bhaag: Cell membrane - andar-bahar niyantran; Mitochondria - oorja (ATP); Chloroplast - photosynthesis; Cell wall - aakar aur raksha",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Cell membrane ka kaam kya hai?",
+         "a": "andar-bahar niyantran"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Mitochondria ka kaam kya hai?",
+         "a": "oorja (ATP)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Bhaag ke aadhaar par bhaag aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Cell chhoti hai par poora kaam isi me hota hai."
+  }
+ ]
+}

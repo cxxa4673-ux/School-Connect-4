@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Once I Saw a Little Bird",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Once I Saw a Little Bird",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek din ek chhoti chidiya dikhi. Uske saath kya hua? Padho."
+  },
+  {
+   "type": "p",
+   "text": "Once I saw a little bird"
+  },
+  {
+   "type": "p",
+   "text": "come hop, hop, hop."
+  },
+  {
+   "type": "p",
+   "text": "So I called out, \"Little bird,"
+  },
+  {
+   "type": "p",
+   "text": "will you stop, stop, stop?\""
+  },
+  {
+   "type": "p",
+   "text": "I was going to the window"
+  },
+  {
+   "type": "p",
+   "text": "to say, \"How do you do?\""
+  },
+  {
+   "type": "p",
+   "text": "But the little bird shook his tail"
+  },
+  {
+   "type": "p",
+   "text": "and away he flew!"
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-parrot-peacock.jpg",
+   "caption": "Tota aur mor - rangeen pakshi.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chidiya kaise aayi - chal kar ya phudak kar?",
+    "Bachcha chidiya se kya kehna chaahta tha?",
+    "Chidiya kyun udh gayi?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "bird",
+    "hop",
+    "stop",
+    "window",
+    "flew (udh gayi)"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Grammar time - action words"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "hop, stop, fly, sing - ye sab \"kya kiya\" wale shabd hain.",
+    "Bolo: A bird FLIES. A dog RUNS. A baby CRIES."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Phudak-phudak",
+   "text": "Class me 5 phudak lagao aur bolo \"hop, hop, hop\". Phir ruk kar bolo \"stop!\""
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The bird came ___",
+       "options": [
+        "hop, hop, hop",
+        "swim, swim",
+        "run, run"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The child was going to the ___",
+       "options": [
+        "door",
+        "window",
+        "well"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The bird shook his ___",
+       "options": [
+        "tail",
+        "book",
+        "hand"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Who is \"I\" in this poem - a child or a bird?",
+       "a": "A child."
+      },
+      {
+       "q": "What did the bird do in the end?",
+       "a": "It flew away."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write three action words.",
+       "a": "hop, stop, fly"
+      },
+      {
+       "q": "Write one line: The little bird ___ away.",
+       "a": "The little bird flew away."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chidiya ko pinjre me na rakho - udhne do, kyunki udna hi uska kaam hai."
+  }
+ ]
+}

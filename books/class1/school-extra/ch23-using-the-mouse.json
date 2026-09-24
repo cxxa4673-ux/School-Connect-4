@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 23,
+  "chapterTitle": "Using the Mouse",
+  "level": "primary"
+ },
+ "chapterNo": 23,
+ "chapterTitle": "Using the Mouse",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Using the Mouse (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Mouse se arrow (pointer) chalta hai."
+  },
+  {
+   "type": "p",
+   "text": "Left click - kuch chunna (select)."
+  },
+  {
+   "type": "p",
+   "text": "Double click - kholna (open)."
+  },
+  {
+   "type": "p",
+   "text": "Right click - menu khulta."
+  },
+  {
+   "type": "p",
+   "text": "Mouse dheere chalao - control me rahega."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Click",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Left",
+     "select"
+    ],
+    [
+     "Double",
+     "open"
+    ],
+    [
+     "Right",
+     "menu"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Click se kya hota hai?",
+    "pointer kahan dikhta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Click practice",
+   "text": "Paint kholo aur mouse se chitr banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mouse",
+    "click",
+    "pointer",
+    "select"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Using the Mouse ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Mouse se arrow (pointer) chalta hai",
+        "Ye baat paath me nahi aati",
+        "Iska Using the Mouse se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Using the Mouse ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Left click - kuch chunna (select)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Using the Mouse ke bare me ek line likho.",
+       "a": "Mouse se arrow (pointer) chalta hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: mouse"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Using the Mouse par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

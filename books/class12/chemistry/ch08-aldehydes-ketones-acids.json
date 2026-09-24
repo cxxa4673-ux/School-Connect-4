@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 8,
+  "chapterTitle": "Aldehydes, Ketones and Carboxylic Acids",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Aldehydes, Ketones and Carboxylic Acids",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aldehydes, Ketones and Carboxylic Acids - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: aldehydes, ketones and carboxylic acids",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Carbonyl group (C=O) - aldehyde me ek taraf H, ketone me dono taraf R."
+  },
+  {
+   "type": "p",
+   "text": "Nomenclature: methanal (formaldehyde), ethanal, propanone (acetone), ethanoic acid."
+  },
+  {
+   "type": "p",
+   "text": "Banane ke tarike: alcohol ka oxidation, ozonolysis, aur Rosenmund reduction."
+  },
+  {
+   "type": "p",
+   "text": "Carbonyl ka nucleophilic addition - HCN, NaHSO3, alcohol se addition."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aldehyde aur ketone me farak ke test: Tollens, Fehling, Benedict, aur iodoform."
+  },
+  {
+   "type": "p",
+   "text": "Aldol condensation aur Cannizzaro reaction."
+  },
+  {
+   "type": "p",
+   "text": "Carboxylic acid (R-COOH) - aml gun; banane ke tarike."
+  },
+  {
+   "type": "p",
+   "text": "Aml ke gun: acidity, esterification, decarboxylation."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: aldehydes, ketones and carboxylic acids",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ester ka upyog: phal (fruit) ki khushbu, flavour aur solvent."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: formaldehyde (preservative), acetone (solvent), vinegar (acetic acid)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Test",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Tollens",
+     "aldehyde detect"
+    ],
+    [
+     "Fehling",
+     "aldehyde detect"
+    ],
+    [
+     "Iodoform",
+     "CH3CO- detect"
+    ],
+    [
+     "NaHCO3",
+     "acid detect"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Aldol idea",
+   "text": "Pakaye hue khaane me khushbu (vanilla) wali cheez dhoondho - ester ka kaam."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aldehydes, ketones and carboxylic acids"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Tollens",
+     "aldehyde detect"
+    ],
+    [
+     "Fehling",
+     "aldehyde detect"
+    ],
+    [
+     "Iodoform",
+     "CH3CO- detect"
+    ],
+    [
+     "NaHCO3",
+     "acid detect"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Test: Tollens - aldehyde detect; Fehling - aldehyde detect; Iodoform - CH3CO- detect; NaHCO3 - acid detect",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Tollens ka kaam kya hai?",
+         "a": "aldehyde detect"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Fehling ka kaam kya hai?",
+         "a": "aldehyde detect"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Test ke aadhaar par test aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Tollens/Fehling/iodoform tests aur aldol - board me zaroori."
+  }
+ ]
+}

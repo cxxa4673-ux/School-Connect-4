@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 14,
+  "chapterTitle": "Probability",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Probability",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sambhavna - \"kitne chances?\" ka ganit."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: samnbhavna, anukool parinaam, purak ghatna, taash",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar prayog kiya."
+  },
+  {
+   "type": "p",
+   "text": "Saidhantik (theoretical) samnbhavna = anukool parinaam / kul parinaam."
+  },
+  {
+   "type": "p",
+   "text": "0 <= P(E) <= 1; P(E) + P(not E) = 1 - isse ulta sawaal aasan ho jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sikka (coin): P(head) = 1/2; paasa (die): har number ka 1/6; taash (cards): 52 patte, 4 rang."
+  },
+  {
+   "type": "p",
+   "text": "Taash ke patte: 26 laal (heart, diamond), 26 kaale (spade, club); 12 mukhya patte (face cards), 4 ikka."
+  },
+  {
+   "type": "p",
+   "text": "Ghatnaayein: nishchit (P = 1), asambhav (P = 0), aur purak (complementary) ghatnaayein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: samnbhavna, anukool parinaam, purak ghatna, taash",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: \"kam se kam ek\", \"dono\" aur \"ya\" wale sawaal - inme gutne (counting) soch-samajh kar karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prayog",
+    "Kul parinaam"
+   ],
+   "rows": [
+    [
+     "Ek sikka",
+     "2"
+    ],
+    [
+     "Do sikke",
+     "4"
+    ],
+    [
+     "Ek paasa",
+     "6"
+    ],
+    [
+     "Do paase",
+     "36"
+    ],
+    [
+     "Taash ke patte",
+     "52"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dice experiment",
+   "text": "Ek paasa 30 baar uchhaalo aur 1-6 ki baar likho. Experimental samnbhavna nikaalo aur 1/6 se tulo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "samnbhavna",
+    "anukool parinaam",
+    "purak ghatna",
+    "taash"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Ek sikka",
+     "2"
+    ],
+    [
+     "Do sikke",
+     "4"
+    ],
+    [
+     "Ek paasa",
+     "6"
+    ],
+    [
+     "Do paase",
+     "36"
+    ],
+    [
+     "Taash ke patte",
+     "52"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prayog: Ek sikka - 2; Do sikke - 4; Ek paasa - 6; Do paase - 36",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Ek sikka ka kul parinaam kya hai?",
+         "a": "2"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Do sikke ka kul parinaam kya hai?",
+         "a": "4"
+        },
+        {
+         "label": "(c)",
+         "q": "Table me Do paase ke baad kaun sa prayog aata hai?",
+         "a": "Taash ke patte"
+        },
+        {
+         "label": "(d)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Prayog ke aadhaar par prayog aur kul parinaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: \"kam se kam ek\" ke sawaal me 1 - P(none) use karo - time bachta hai."
+  }
+ ]
+}

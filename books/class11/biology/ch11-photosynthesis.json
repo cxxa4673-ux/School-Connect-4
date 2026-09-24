@@ -1,0 +1,148 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 11,
+  "chapterTitle": "Photosynthesis in Higher Plants",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Photosynthesis in Higher Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Photosynthesis in Higher Plants - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: photosynthesis in higher plants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prakash sanshleshan (photosynthesis): paani + CO2 + roshni -> glucose + O2."
+  },
+  {
+   "type": "p",
+   "text": "Patta (leaf) iska mukhya sthal (site); chloroplast me hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Klorofil-a mukhya varnak (pigment); sahayak: klorofil-b, carotenoid."
+  },
+  {
+   "type": "p",
+   "text": "Prakash abhikriya (light reaction): stroma ke thylakoid me - ATP aur NADPH bante hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Andhkar abhikriya (dark reaction): Calvin chakra me CO2 ka nirupan - RuBisCO enzyme."
+  },
+  {
+   "type": "p",
+   "text": "C3 aur C4 podhe: C4 me Hatch-Slack pathway; C4 zyada kushal (efficient) garmi me."
+  },
+  {
+   "type": "p",
+   "text": "Prakash shaans (photorespiration) C3 podhon me nuksaan karta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: photosynthesis in higher plants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Photosynthesis ko prabhavit karne wale kaarak: roshni, CO2, temperature, paani."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Char an",
+    "Sthal",
+    "Utpad"
+   ],
+   "rows": [
+    [
+     "Light reaction",
+     "thylakoid",
+     "ATP + NADPH"
+    ],
+    [
+     "Dark reaction",
+     "stroma",
+     "sugar (glucose)"
+    ]
+   ],
+   "widths": [
+    170,
+    160,
+    183
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bubble watch",
+   "text": "Ek aquatic plant (hydrilla) paani me rakho aur dhoop me oxygen ke bubbles dekho. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "photosynthesis in higher plants"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Light reaction",
+     "thylakoid"
+    ],
+    [
+     "Dark reaction",
+     "stroma"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: light aur dark reaction ka sambandh + C3-C4 farak - dono important."
+  }
+ ]
+}

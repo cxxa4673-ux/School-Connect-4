@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 12,
+  "chapterTitle": "Patterns in Life: Diversity and Classification",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Patterns in Life: Diversity and Classification",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Duniya ke jeevon ka parichay - vargikaran ke kanoon."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vividhta, vargikaran, binomial, kingdom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain."
+  },
+  {
+   "type": "p",
+   "text": "Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath."
+  },
+  {
+   "type": "p",
+   "text": "Aaj ka vargikaran: kingdom, phylum, class, order, family, genus, species."
+  },
+  {
+   "type": "p",
+   "text": "Paanch kingdom (Whittaker): Monera, Protista, Fungi, Plantae, Animalia."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Paanch rajya ke udaharan: bacteria (Monera), Amoeba (Protista), mushroom (Fungi), paudhe (Plantae), jantu (Animalia)."
+  },
+  {
+   "type": "p",
+   "text": "Kul naamon ka tarika: do-naam paddhati (binomial nomenclature) - Homo sapiens, Mangifera indica."
+  },
+  {
+   "type": "p",
+   "text": "Sanrakshan (conservation): forest, wildlife sanctuary, national park aur biosphere reserve - jeev vividhta bachane ke liye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: vividhta, vargikaran, binomial, kingdom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kingdom",
+    "Udaharan",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Monera",
+     "bacteria",
+     "nucleus nahi"
+    ],
+    [
+     "Protista",
+     "Amoeba",
+     "ek cell"
+    ],
+    [
+     "Fungi",
+     "mushroom",
+     "khud khana nahi banate"
+    ],
+    [
+     "Plantae",
+     "neem",
+     "photosynthesis"
+    ]
+   ],
+   "widths": [
+    150,
+    140,
+    183
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Diversity walk",
+   "text": "Apne aas-paas 20 jeev (paudhe aur jantu) ki list banao aur unhe kingdom ke hisaab se alag karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vividhta",
+    "vargikaran",
+    "binomial",
+    "kingdom",
+    "sanrakshan"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Monera",
+     "bacteria"
+    ],
+    [
+     "Protista",
+     "Amoeba"
+    ],
+    [
+     "Fungi",
+     "mushroom"
+    ],
+    [
+     "Plantae",
+     "neem"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kingdom: Monera - bacteria; Protista - Amoeba; Fungi - mushroom; Plantae - neem",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Monera ka udaharan kya hai?",
+         "a": "bacteria"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Protista ka udaharan kya hai?",
+         "a": "Amoeba"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kingdom ke aadhaar par kingdom aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vividhta hi zindagi ki khoobsurti hai - bachao."
+  }
+ ]
+}

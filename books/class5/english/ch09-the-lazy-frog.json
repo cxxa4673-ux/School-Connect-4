@@ -1,0 +1,140 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "The Lazy Frog",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "The Lazy Frog",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek mendhak jo din bhar sota rehta hai - kaam se bhagna!"
+  },
+  {
+   "type": "p",
+   "text": "There was a frog who lived in a green pond."
+  },
+  {
+   "type": "p",
+   "text": "Other frogs caught flies, jumped on lotus leaves and sang all day."
+  },
+  {
+   "type": "p",
+   "text": "But this frog only slept. \"I will do it tomorrow,\" he said for every work."
+  },
+  {
+   "type": "p",
+   "text": "One day the pond began to dry. All the frogs moved to a bigger pond."
+  },
+  {
+   "type": "p",
+   "text": "\"Come with us!\" they called. \"Tomorrow,\" said the lazy frog and turned over."
+  },
+  {
+   "type": "p",
+   "text": "When he woke up, the pond was almost dry. He jumped and jumped till he reached the new pond - and he was never lazy again."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-fish-water.jpg",
+   "caption": "Talab me machhli, kachhua aur mendhak.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mendhak kaam kyun nahi karta tha?",
+    "Pond sookhne par kya hua?",
+    "Kaam talne ki aadat se kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "No-tomorrow day",
+   "text": "Ek din aisa banao jab tum apne saare kaam aaj hi karo. Shaam ko likho kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lazy - aalsi",
+    "pond - talaab",
+    "tomorrow - kal",
+    "hardworking"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The frog lived in a green ___",
+       "options": [
+        "pond",
+        "tree",
+        "house"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The frog always said ___",
+       "options": [
+        "tomorrow",
+        "today",
+        "now"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "When the pond dried, the frogs moved to a ___ pond.",
+       "options": [
+        "bigger",
+        "smaller",
+        "dirty"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why did the other frogs leave?",
+       "a": "The pond was drying up."
+      },
+      {
+       "q": "What did the lazy frog learn?",
+       "a": "Not to put off work for tomorrow."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write about a time you finished your work on time. 3 lines.",
+       "a": "Apne shabdon me likho: There was a frog who lived in a green pond. Other frogs caught flies, jumped on lotus leaves and sang all day."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Aaj ka kaam aaj - kal par mat chhodo."
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 9,
+  "chapterTitle": "Biotechnology: Principles and Processes",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Biotechnology: Principles and Processes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biotechnology: Principles and Processes - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biotechnology: principles and processes",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jaiv praudyogiki (biotechnology) - jeevon se upyogi cheez banana."
+  },
+  {
+   "type": "p",
+   "text": "Do mukhya tarike: traditional (fermentation) aur modern (rDNA)."
+  },
+  {
+   "type": "p",
+   "text": "Tool: restriction enzyme (kainchi) - DNA ko nishchit jagah kaatna."
+  },
+  {
+   "type": "p",
+   "text": "Palindrome (ulam) sequence aur sticky ends."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vector (vahan) - plasmid, bacteriophage; gene ko cell me pahunchana."
+  },
+  {
+   "type": "p",
+   "text": "Recombinant DNA (rDNA) - gene ko jodna."
+  },
+  {
+   "type": "p",
+   "text": "PCR (polymerase chain reaction) - DNA ki nakal; dna ka amplification."
+  },
+  {
+   "type": "p",
+   "text": "Gel electrophoresis - DNA ke tukdon ko alag karna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: biotechnology: principles and processes",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bioreactor aur downstream processing - bade paymane par utpad."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"steps of rDNA technology\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Auzaar",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Restriction enzyme",
+     "DNA kaatna"
+    ],
+    [
+     "Vector",
+     "gene pahunchana"
+    ],
+    [
+     "PCR",
+     "DNA badhana"
+    ],
+    [
+     "Gel electrophoresis",
+     "DNA alag karna"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "DNA print",
+   "text": "Ek kaagaz par apna DNA sequence banao (A-T-G-C) palindromic banane ki koshish karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biotechnology: principles and processes"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Restriction enzyme",
+     "DNA kaatna"
+    ],
+    [
+     "Vector",
+     "gene pahunchana"
+    ],
+    [
+     "PCR",
+     "DNA badhana"
+    ],
+    [
+     "Gel electrophoresis",
+     "DNA alag karna"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Auzaar: Restriction enzyme - DNA kaatna; Vector - gene pahunchana; PCR - DNA badhana; Gel electrophoresis - DNA alag karna",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Restriction enzyme ka kaam kya hai?",
+         "a": "DNA kaatna"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Vector ka kaam kya hai?",
+         "a": "gene pahunchana"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Auzaar ke aadhaar par auzaar aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: rDNA steps, PCR aur gel electrophoresis - likhne me aasaan marks."
+  }
+ ]
+}

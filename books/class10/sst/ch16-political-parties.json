@@ -1,0 +1,192 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 16,
+  "chapterTitle": "Political Parties",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Political Parties",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part C - Democratic Politics"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: rajnitik dal, chunav, virodh, paardarshita",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rajnitik dal (political party) logon ka samooh hai jo chunav lada kar satta paana chahta hai."
+  },
+  {
+   "type": "p",
+   "text": "Dal ke kaam: niti (policy) banana, ummedwar chunna, kanoon banane me madad, sarkar chalana, aur virodh karna."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me kaee dal hain - rashtriya (national) aur rajya (state) dal."
+  },
+  {
+   "type": "p",
+   "text": "Dal ka prakar: ek-dal, do-dal aur bahu-dal vyavastha; Bharat me bahu-dal vyavastha hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dal ki chunautiyaan: andar ki loktantra, paisa-shakti, aur parivar-vad (dynasty)."
+  },
+  {
+   "type": "p",
+   "text": "Kanoon: dal ko nirvachan aayog me register hona padta hai; khaata (audit) aur aay ka batana zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Achhe dal ke gun: logon ki bhaagidari, paardarshita, aur imaandaari."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: rajnitik dal, chunav, virodh, paardarshita",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dal ke bina loktantra chal nahi sakta - par sudhar zaroori hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Dal ke kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Niti banana",
+     "shiksha niti"
+    ],
+    [
+     "Ummedwar",
+     "chunav ladna"
+    ],
+    [
+     "Virodh",
+     "sarkar se sawaal"
+    ],
+    [
+     "Sarkar chalana",
+     "mantri mandal"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dal poster",
+   "text": "Ek kalpnik dal banao - naam, chinh, 3 vaade. Poster banao aur 6 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rajnitik dal",
+    "chunav",
+    "virodh",
+    "paardarshita"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Niti banana",
+     "shiksha niti"
+    ],
+    [
+     "Ummedwar",
+     "chunav ladna"
+    ],
+    [
+     "Virodh",
+     "sarkar se sawaal"
+    ],
+    [
+     "Sarkar chalana",
+     "mantri mandal"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Dal ke kaam: Niti banana - shiksha niti; Ummedwar - chunav ladna; Virodh - sarkar se sawaal; Sarkar chalana - mantri mandal",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Niti banana ka udaharan kya hai?",
+         "a": "shiksha niti"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Ummedwar ka udaharan kya hai?",
+         "a": "chunav ladna"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Dal ke kaam ke aadhaar par dal ke kaam aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dal ke kaam + chunautiyaan - dono likhna."
+  }
+ ]
+}

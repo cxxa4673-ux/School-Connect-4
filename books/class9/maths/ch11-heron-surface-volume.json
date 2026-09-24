@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Heron's Formula, Surface Area and Volume",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Heron's Formula, Surface Area and Volume",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Tribhuj ka area bina unchai, aur thos (solid) ka kshetrafal-volume."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, Heron, ardh-parimap, aayatan, prishth",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Heron's formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap)."
+  },
+  {
+   "type": "p",
+   "text": "Formula tab kaam aata hai jab teen bhujayein malum ho aur unchai nahi."
+  },
+  {
+   "type": "p",
+   "text": "Ghan (cube): aayatan = a^3, prishth (surface) = 6a^2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghanabh (cuboid): aayatan = l x b x h, prishth = 2(lb + bh + hl)."
+  },
+  {
+   "type": "p",
+   "text": "Belan (cylinder): aayatan = pi r^2 h, vakr prishth = 2 pi r h."
+  },
+  {
+   "type": "p",
+   "text": "Shanku (cone): aayatan = (1/3) pi r^2 h, vakr prishth = pi r l (l = slant height)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, Heron, ardh-parimap, aayatan, prishth",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gola (sphere): aayatan = (4/3) pi r^3, prishth = 4 pi r^2."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Bhujayein 13, 14, 15 wale tribhuj ka area nikaalo.",
+   "text": "s = (13+14+15)/2 = 21; area = sqrt(21 x 8 x 7 x 6) = sqrt(7056) = 84 square units."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakriti",
+    "Aayatan",
+    "Prishth"
+   ],
+   "rows": [
+    [
+     "Ghan",
+     "a^3",
+     "6a^2"
+    ],
+    [
+     "Ghanabh",
+     "l b h",
+     "2(lb+bh+hl)"
+    ],
+    [
+     "Belan",
+     "pi r^2 h",
+     "2 pi r h"
+    ],
+    [
+     "Gola",
+     "(4/3) pi r^3",
+     "4 pi r^2"
+    ]
+   ],
+   "widths": [
+    140,
+    165,
+    178
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Measure and calculate",
+   "text": "Ghar ke ek dabbe (cuboid) ki lambai-chaudai-unchai naapo aur aayatan nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Heron",
+    "ardh-parimap",
+    "aayatan",
+    "prishth",
+    "vakr prishth"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Ghan",
+     "a^3"
+    ],
+    [
+     "Ghanabh",
+     "l b h"
+    ],
+    [
+     "Belan",
+     "pi r^2 h"
+    ],
+    [
+     "Gola",
+     "(4/3) pi r^3"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Aakriti: Ghan - a^3; Ghanabh - l b h; Belan - pi r^2 h; Gola - (4/3) pi r^3",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Ghan ka aayatan kya hai?",
+         "a": "a^3"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Ghanabh ka aayatan kya hai?",
+         "a": "l b h"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Aakriti ke aadhaar par aakriti aur aayatan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Khet, tanki, pipe - sab me yahi formula lagte hain."
+  }
+ ]
+}

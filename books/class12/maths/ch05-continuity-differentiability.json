@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "Continuity and Differentiability",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Continuity and Differentiability",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Continuity and Differentiability - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: continuity and differentiability",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a)."
+  },
+  {
+   "type": "p",
+   "text": "Vibhedyata (differentiability) - derivative ka hona."
+  },
+  {
+   "type": "p",
+   "text": "Har differentiable function continuous hota hai, par ulta zaroori nahi."
+  },
+  {
+   "type": "p",
+   "text": "Chain niyam (chain rule): dy/dx = dy/du x du/dx."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Logarithmic differentiation - f(x)^g(x) ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Implicit aur parametric falan ka derivative."
+  },
+  {
+   "type": "p",
+   "text": "Vyutkram (inverse) trig falan ka derivative yaad rakho."
+  },
+  {
+   "type": "p",
+   "text": "Roll's aur Lagrange's mean value theorem - board me statement aur verify."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: continuity and differentiability",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Second order derivative aur uska matlab (acceleration, curvature)."
+  },
+  {
+   "type": "p",
+   "text": "Derivative ke upyog: rate of change, tangent, approximation."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Falan",
+    "Derivative"
+   ],
+   "rows": [
+    [
+     "sin x",
+     "cos x"
+    ],
+    [
+     "sin^-1 x",
+     "1/sqrt(1-x^2)"
+    ],
+    [
+     "ln x",
+     "1/x"
+    ],
+    [
+     "tan^-1 x",
+     "1/(1+x^2)"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Slope hunt",
+   "text": "Apne ghar ki seedhi (staircase) ka slope naapo - rise/run likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "continuity and differentiability"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "sin x",
+     "cos x"
+    ],
+    [
+     "sin^-1 x",
+     "1/sqrt(1-x^2)"
+    ],
+    [
+     "ln x",
+     "1/x"
+    ],
+    [
+     "tan^-1 x",
+     "1/(1+x^2)"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Falan: sin x - cos x; sin^-1 x - 1/sqrt(1-x^2); ln x - 1/x; tan^-1 x - 1/(1+x^2)",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar sin x ka derivative kya hai?",
+         "a": "cos x"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar sin^-1 x ka derivative kya hai?",
+         "a": "1/sqrt(1-x^2)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Falan ke aadhaar par falan aur derivative ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chain rule, log differentiation aur MVT verify - board me zaroori."
+  }
+ ]
+}

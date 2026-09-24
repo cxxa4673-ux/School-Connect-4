@@ -1,0 +1,171 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 15,
+  "chapterTitle": "Bibha Chowdhuri - A Scientist Ahead of Her Time",
+  "level": "middle"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Bibha Chowdhuri - A Scientist Ahead of Her Time",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 5 - Science and Curiosity"
+  },
+  {
+   "type": "p",
+   "text": "1913 me Kolkata me janmi Bibha Chowdhuri bharat ki pehli mahila physicist me se ek thi."
+  },
+  {
+   "type": "p",
+   "text": "Unhone 1940s me cosmic rays par kaam kiya - unke papers aaj bhi vigyan ki duniya me padhe jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Us daur me mahilaon ko lab me jagah milna mushkil tha; phir bhi unhone Homi Bhabha ke saath Tata Institute of Fundamental Research me kaam kiya."
+  },
+  {
+   "type": "p",
+   "text": "Unhone particle physics me \"meson\" jaise kaam me yogdaan diya - aur unka naam (KGF, cosmic rays) research me likha gaya."
+  },
+  {
+   "type": "p",
+   "text": "Siksha: Kolkata, Paris; unke guru (mentor) me Debendra Mohan Bose shamil the."
+  },
+  {
+   "type": "p",
+   "text": "Bibha ne sabit kiya - jigyaasa (curiosity) aur mehnat ke aage koi rukawat nahi."
+  },
+  {
+   "type": "p",
+   "text": "Aaj bhi unki kahani bachchiyon ko science me aage badhne ki prerna deti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "physicist",
+     "bhautik vigyani"
+    ],
+    [
+     "cosmic rays",
+     "aakash se aane wali kirnein"
+    ],
+    [
+     "research",
+     "khoj, anusandhan"
+    ],
+    [
+     "inspiration",
+     "prerna"
+    ]
+   ],
+   "widths": [
+    150,
+    353
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bibha Chowdhuri kis kshetra ki scientist thi?",
+    "Unhone kahan kaam kiya?",
+    "Unki kahani se kya seekh milti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Girls in science",
+   "text": "3 bharatiya mahila vaigyanik ke naam dhoondho aur unka ek-ek yogdaan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "physicist",
+    "cosmic rays",
+    "research",
+    "inspiration"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bibha ka janm kis saal?",
+       "options": [
+        "1913",
+        "1923",
+        "1903"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unka kshetra?",
+       "options": [
+        "physics",
+        "chemistry",
+        "biology"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unke guru kaun the?",
+       "options": [
+        "D. M. Bose",
+        "Newton",
+        "Einstein"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Physicist\" ka matlab?",
+       "a": "Bhautik vigyani."
+      },
+      {
+       "q": "Bibha ne kis par kaam kiya?",
+       "a": "Cosmic rays."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Bibha ki kahani se 4 sabak likho.",
+       "a": "Mehnat, himmat, jigyaasa, ladkiyon ki shakti."
+      },
+      {
+       "q": "Ek mahila scientist ke bare me 8 line likho.",
+       "a": "Apne shabdon me likho: 1913 me Kolkata me janmi Bibha Chowdhuri bharat ki pehli mahila physicist me se ek thi. Unhone 1940s me cosmic rays par kaam kiya - unke papers aaj bhi vigyan ki duniya me padhe jaate hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jigyaasa aur mehnat - rukawat nahi rok sakti."
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 19,
+  "chapterTitle": "Chemical Coordination and Integration",
+  "level": "senior"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Chemical Coordination and Integration",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chemical Coordination and Integration - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: chemical coordination and integration",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Hypothalamus aur pituitary (pradhan granthi) - baaki granthiyon ko niyantrit karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Thyroid: thyroxin - metabolism; iodine ki kami se goitre."
+  },
+  {
+   "type": "p",
+   "text": "Parathyroid: calcium ka santulan; adrenal: emergency (adrenalin) - \"fight or flight\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pancreas: insulin (sugar kam) aur glucagon (sugar badh)."
+  },
+  {
+   "type": "p",
+   "text": "Testis (testosterone) aur ovary (estrogen, progesterone) - janan aur gun."
+  },
+  {
+   "type": "p",
+   "text": "Hormone ki kami ya adhikta se rog: diabetes, goitre, dwarfism, gigantism."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: chemical coordination and integration",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Antahsravi aur tantrika (nervous) tantra ka saath - coordination ke liye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Granthi",
+    "Hormon",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Thyroid",
+     "thyroxin",
+     "metabolism"
+    ],
+    [
+     "Pancreas",
+     "insulin",
+     "sugar kam"
+    ],
+    [
+     "Adrenal",
+     "adrenalin",
+     "emergency"
+    ],
+    [
+     "Pituitary",
+     "growth hormone",
+     "vriddhi"
+    ]
+   ],
+   "widths": [
+    150,
+    170,
+    183
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hormone chart",
+   "text": "Antahsravi granthiyon ka chart banao - naam, hormon, kaam."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chemical coordination and integration"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Thyroid",
+     "thyroxin"
+    ],
+    [
+     "Pancreas",
+     "insulin"
+    ],
+    [
+     "Adrenal",
+     "adrenalin"
+    ],
+    [
+     "Pituitary",
+     "growth hormone"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Granthi: Thyroid - thyroxin; Pancreas - insulin; Adrenal - adrenalin; Pituitary - growth hormone",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Thyroid ka hormon kya hai?",
+         "a": "thyroxin"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Pancreas ka hormon kya hai?",
+         "a": "insulin"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Granthi ke aadhaar par granthi aur hormon ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: granthi-hormon-rog ki table - board me har saal."
+  }
+ ]
+}

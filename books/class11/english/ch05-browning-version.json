@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "The Browning Version",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "The Browning Version",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Play"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the browning version",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr. Crocker-Harris ki kahani."
+  },
+  {
+   "type": "p",
+   "text": "Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain."
+  },
+  {
+   "type": "p",
+   "text": "Unka health kharab hai aur wo school chhod rahe hain."
+  },
+  {
+   "type": "p",
+   "text": "Vidyarthi Taplow unke baare me bura bolta hai - unki copy kharab likhne ki baat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mrs. Crocker-Harris ka vyavhaar pati (husband) se thanda hai - woodni (Millie) unhe neecha dikhati hai."
+  },
+  {
+   "type": "p",
+   "text": "Taplow unhe \"Agamemnon\" ki translation ka gift deta hai - Crocker-Harris bhaavuk (emotional) ho jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Natak dikhata hai - insaan ki andar ki khoobi aur samman ki bhookh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: the browning version",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me \"character and sympathy\" par sawaal aata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Crocker-Harris",
+     "sakht par imaandar"
+    ],
+    [
+     "Taplow",
+     "darta par samvedanshil"
+    ],
+    [
+     "Mrs. Crocker-Harris",
+     "thanda vyavhaar"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Teacher tribute",
+   "text": "Apne kisi pasandida adhyaapak ke liye 6 line ka thank-you note likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the browning version"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Crocker-Harris",
+     "sakht par imaandar"
+    ],
+    [
+     "Taplow",
+     "darta par samvedanshil"
+    ],
+    [
+     "Mrs. Crocker-Harris",
+     "thanda vyavhaar"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Patra: Crocker-Harris - sakht par imaandar; Taplow - darta par samvedanshil; Mrs. Crocker-Harris - thanda vyavhaar",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Crocker-Harris ka khaas baat kya hai?",
+         "a": "sakht par imaandar"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Taplow ka khaas baat kya hai?",
+         "a": "darta par samvedanshil"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Patra ke aadhaar par patra aur khaas baat ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Crocker-Harris ka charitran aur Taplow ka bhaav - 5 mark me."
+  }
+ ]
+}

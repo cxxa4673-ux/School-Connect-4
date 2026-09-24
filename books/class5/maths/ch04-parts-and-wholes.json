@@ -1,0 +1,157 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Parts and Wholes",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Parts and Wholes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek roti 4 hisson me - tumhe kitna hissa mila?"
+  },
+  {
+   "type": "p",
+   "text": "Jab ek cheez ko barabar hisson me baantte hain, to har hissa ek bhinn (fraction) kahlata hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek roti ke 4 barabar hisse - har hissa 1/4. Do hisse liye to 2/4 = 1/2."
+  },
+  {
+   "type": "p",
+   "text": "Bhinn ke oopar wala number ansh (numerator) aur neeche wala har (denominator) kehlata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhinn",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "1/2",
+     "aadha"
+    ],
+    [
+     "1/4",
+     "chauthai"
+    ],
+    [
+     "3/4",
+     "teen chauthai"
+    ],
+    [
+     "1/3",
+     "ek tihai"
+    ]
+   ],
+   "widths": [
+    120,
+    363
+   ]
+  },
+  {
+   "type": "objects",
+   "shape": "apple",
+   "count": 4,
+   "caption": "Ek seb ke 4 barabar tukde - har tukda 1/4 hai."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aadha roti kaise likhenge?",
+    "1/2 aur 2/4 - kaun bada hai?",
+    "Tumhare ghar me cheezein kaise baanti jaati hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Paper fractions",
+   "text": "Kagaz ki 4 pattiyan lo - aadha, chauthai, tihai aur aathva hissa banao aur rang do."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhinn (fraction)",
+    "ansh (numerator)",
+    "har (denominator)",
+    "barabar (equal)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Aadha ko kaise likhte hain?",
+       "options": [
+        "1/2",
+        "2/1",
+        "1/4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1/4 ko kya kehte hain?",
+       "options": [
+        "chauthai",
+        "aadha",
+        "tihai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1/2 aur 1/4 me kaun bada?",
+       "options": [
+        "1/2",
+        "1/4",
+        "barabar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek chapati ke 6 barabar hisse - ek hissa kitna?",
+       "a": "1/6."
+      },
+      {
+       "q": "2/4 ko chhote roop me likho.",
+       "a": "1/2."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek cake 8 hisson me baanta. Tumne 3 hisse khaye - kitna hissa khaya?",
+       "a": "3/8."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bhinn me neeche wala number jitna bada, hissa utna chhota."
+  }
+ ]
+}

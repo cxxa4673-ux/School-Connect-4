@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 9,
+  "chapterTitle": "Mangalesh Dabral - Sangatkar",
+  "level": "secondary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Mangalesh Dabral - Sangatkar",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mangalesh Dabral - Sangatkar - kavita | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: sangatkar, sangh, samman, samaj",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dabral ki kavita - sangatkar (accompanist) ki bhumika."
+  },
+  {
+   "type": "p",
+   "text": "Pramukh (main) ke saath chhote sah-yogi ka yogdan."
+  },
+  {
+   "type": "p",
+   "text": "Sangat ka mahatva aur samman."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samaj me chhote vyakti ki bhumika."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me saadgi aur pratik."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: sangatkar, sangh, samman, samaj",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sangh, samman aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sangatkar",
+     "accompanist"
+    ],
+    [
+     "Bhumika",
+     "role"
+    ],
+    [
+     "Yogdan",
+     "contribution"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Team role",
+   "text": "Team me chhote yogdan ki list banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sangatkar",
+    "sangh",
+    "samman",
+    "samaj"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Sangatkar",
+     "accompanist"
+    ],
+    [
+     "Bhumika",
+     "role"
+    ],
+    [
+     "Yogdan",
+     "contribution"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Sangatkar - accompanist; Bhumika - role; Yogdan - contribution",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Sangatkar ka arth kya hai?",
+         "a": "accompanist"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Bhumika ka arth kya hai?",
+         "a": "role"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: sangatkar ka pratik likhna zaroori hai."
+  }
+ ]
+}

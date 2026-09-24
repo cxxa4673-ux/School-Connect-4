@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 10,
+  "chapterTitle": "Biotechnology and its Applications",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Biotechnology and its Applications",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biotechnology and its Applications - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biotechnology and its applications",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal."
+  },
+  {
+   "type": "p",
+   "text": "Bt toxin - Bacillus thuringiensis se; keede ko maarta hai."
+  },
+  {
+   "type": "p",
+   "text": "Pest-resistant aur rog-resistant fasal - kam keetnashak."
+  },
+  {
+   "type": "p",
+   "text": "Aahaar me sudhar: golden rice (vitamin A), tomato ki shelf life."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biotechnology and its applications"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dawa (medicine): insulin, human growth hormone, vaccine, aur gene therapy."
+  },
+  {
+   "type": "p",
+   "text": "Gene therapy - ADA (severe combined immunodeficiency) ka ilaaj."
+  },
+  {
+   "type": "p",
+   "text": "Molecular diagnosis: PCR, ELISA se bimari ki jaldi pehchaan."
+  },
+  {
+   "type": "p",
+   "text": "Transgenic jaanvar - dawa aur protein ke liye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ghar ke kisi packed food ka label padho - kya GM ka zikr hai? 5 line likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Biotech ke naitik (ethical) aur suraksha mudde."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me biotech - regulator aur kanoon (GEAC)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Upyog",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "GM fasal",
+     "Bt cotton"
+    ],
+    [
+     "Dawa",
+     "insulin"
+    ],
+    [
+     "Diagnosis",
+     "ELISA"
+    ],
+    [
+     "Gene therapy",
+     "ADA"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Label reading",
+   "text": "Ghar ke kisi packed food ka label padho - kya GM ka zikr hai? 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biotechnology and its applications"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "GM fasal",
+     "Bt cotton"
+    ],
+    [
+     "Dawa",
+     "insulin"
+    ],
+    [
+     "Diagnosis",
+     "ELISA"
+    ],
+    [
+     "Gene therapy",
+     "ADA"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Upyog: GM fasal - Bt cotton; Dawa - insulin; Diagnosis - ELISA; Gene therapy - ADA",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar GM fasal ka udaharan kya hai?",
+         "a": "Bt cotton"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Dawa ka udaharan kya hai?",
+         "a": "insulin"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Upyog ke aadhaar par upyog aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Bt cotton, gene therapy aur ELISA - teenon board me aate hain."
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 2,
+  "chapterTitle": "Biological Classification",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Biological Classification",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biological Classification - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biological classification",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia."
+  },
+  {
+   "type": "p",
+   "text": "Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar: archaebacteria aur eubacteria."
+  },
+  {
+   "type": "p",
+   "text": "Protista: ek-koshiki (unicellular) yukaryot - amoeba, paramecium, euglena."
+  },
+  {
+   "type": "p",
+   "text": "Fungi: saprophyte ya parasite; dhaage (hyphae) se bane - ascomycetes, basidiomycetes, deuteromycetes."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Lichens (fungi + algae ka sahabhar) aur mycorrhiza (fungi + root)."
+  },
+  {
+   "type": "p",
+   "text": "Virus: jeev aur nirjeev ke beech - keval protein coat aur nucleic acid; HIV, TMV."
+  },
+  {
+   "type": "p",
+   "text": "Viroids (sirf RNA) aur prions (protein) - rog ke kaaran."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: biological classification",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jagat Plantae aur Animalia ka parichay."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jagat",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Monera",
+     "prokaryote"
+    ],
+    [
+     "Protista",
+     "unicellular eukaryote"
+    ],
+    [
+     "Fungi",
+     "saprophyte"
+    ],
+    [
+     "Plantae",
+     "photosynthesis"
+    ],
+    [
+     "Animalia",
+     "holozoic"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Microbe hunt",
+   "text": "Dahi, achar, bread me kaun jaivik karya ho raha hai - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biological classification"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Monera",
+     "prokaryote"
+    ],
+    [
+     "Protista",
+     "unicellular eukaryote"
+    ],
+    [
+     "Fungi",
+     "saprophyte"
+    ],
+    [
+     "Plantae",
+     "photosynthesis"
+    ],
+    [
+     "Animalia",
+     "holozoic"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Jagat: Monera - prokaryote; Protista - unicellular eukaryote; Fungi - saprophyte; Plantae - photosynthesis",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Monera ka khaas kya hai?",
+         "a": "prokaryote"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Protista ka khaas kya hai?",
+         "a": "unicellular eukaryote"
+        },
+        {
+         "label": "(c)",
+         "q": "Table me Plantae ke baad kaun sa jagat aata hai?",
+         "a": "Animalia"
+        },
+        {
+         "label": "(d)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Jagat ke aadhaar par jagat aur khaas ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: 5 jagat aur virus/viroid/prion ka farak - dono likho."
+  }
+ ]
+}

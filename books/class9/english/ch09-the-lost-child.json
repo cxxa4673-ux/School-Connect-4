@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "The Lost Child | A Day in the Fair",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "The Lost Child | A Day in the Fair",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 9"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: lost, crowd, stranger, safety",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "lead",
+   "text": "Mela me kho jaane wale bachche ki kahani - Mulk Raj Anand."
+  },
+  {
+   "type": "p",
+   "text": "Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya."
+  },
+  {
+   "type": "p",
+   "text": "Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Bheed me wo apne maa-baap se alag ho jaata hai - usse darr aur rona aata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek dayalu aadmi usse poochhta hai: kya chahiye? Wo ab gubbare aur mithaai bhool chuka hai."
+  },
+  {
+   "type": "p",
+   "text": "Mool bhav: suraksha aur maa-baap ka pyaar har cheez se badhkar hai."
+  },
+  {
+   "type": "p",
+   "text": "Language focus: simple past tense, \"he wanted\", \"he had lost\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: lost, crowd, stranger, safety",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hamein bheed me savdhani rakhni chahiye aur bade ki baat maanni chahiye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "fair",
+     "mela"
+    ],
+    [
+     "crowd",
+     "bheed"
+    ],
+    [
+     "lost",
+     "kho jaana"
+    ],
+    [
+     "stranger",
+     "ajnabi"
+    ],
+    [
+     "safe",
+     "surakshit"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Safety list",
+   "text": "Bheed wale sthaan par kho na jaane ke liye 5 niyam likho aur apne parivar ko batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lost",
+    "crowd",
+    "stranger",
+    "safety",
+    "comfort"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "fair",
+     "mela"
+    ],
+    [
+     "crowd",
+     "bheed"
+    ],
+    [
+     "lost",
+     "kho jaana"
+    ],
+    [
+     "stranger",
+     "ajnabi"
+    ],
+    [
+     "safe",
+     "surakshit"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: fair - mela; crowd - bheed; lost - kho jaana; stranger - ajnabi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar fair ka matlab kya hai?",
+         "a": "mela"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar crowd ka matlab kya hai?",
+         "a": "bheed"
+        },
+        {
+         "label": "(c)",
+         "q": "Table me stranger ke baad kaun sa shabd aata hai?",
+         "a": "safe"
+        },
+        {
+         "label": "(d)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bheed me bade ka haath pakde rakho - suraksha pehle."
+  }
+ ]
+}

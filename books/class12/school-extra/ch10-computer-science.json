@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 10,
+  "chapterTitle": "Computer Science / Informatics Practices",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Computer Science / Informatics Practices",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Computer Science / Informatics Practices - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: computer science / informatics practices",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Python me functions - def, argument, return value."
+  },
+  {
+   "type": "p",
+   "text": "File handling - text file kholna, padhna, likhna."
+  },
+  {
+   "type": "p",
+   "text": "Data structures: list, tuple, dictionary aur unke methods."
+  },
+  {
+   "type": "p",
+   "text": "Stack aur queue - data ka aavagman."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Database (SQL): table banana, INSERT, SELECT, WHERE."
+  },
+  {
+   "type": "p",
+   "text": "Joins aur aggregate functions (SUM, AVG, COUNT)."
+  },
+  {
+   "type": "p",
+   "text": "Computer networks: protocol, IP address, topologies."
+  },
+  {
+   "type": "p",
+   "text": "Data communication: bandwidth, switching, aur modem."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: computer science / informatics practices",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Cyber kanoon aur suraksha - IT Act, privacy."
+  },
+  {
+   "type": "p",
+   "text": "Project work - data se report banana."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Function",
+     "kaam ka block"
+    ],
+    [
+     "SQL",
+     "database ki bhasha"
+    ],
+    [
+     "Protocol",
+     "baatcheet ke niyam"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mini program",
+   "text": "Python me apne 5 vishay ke marks ka list banao - average nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "computer science / informatics practices"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Function",
+     "kaam ka block"
+    ],
+    [
+     "SQL",
+     "database ki bhasha"
+    ],
+    [
+     "Protocol",
+     "baatcheet ke niyam"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Function - kaam ka block; SQL - database ki bhasha; Protocol - baatcheet ke niyam",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Function ka matlab kya hai?",
+         "a": "kaam ka block"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar SQL ka matlab kya hai?",
+         "a": "database ki bhasha"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: program aur SQL query likhne ke baad output likho - warna marks kat te hain."
+  }
+ ]
+}

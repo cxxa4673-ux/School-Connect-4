@@ -1,0 +1,164 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Bhalu ne Kheli Football (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Bhalu ne Kheli Football (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bhalu ne Kheli Football (Kavita) - kavita | padho, samjho aur maza karo."
+  },
+  {
+   "type": "p",
+   "text": "Bhalu (bear) ne football khela - mazedaar khel."
+  },
+  {
+   "type": "p",
+   "text": "Bhalu bhaari-bharkam (heavy) par khel me tez."
+  },
+  {
+   "type": "p",
+   "text": "Gend udti hai - bhalu daudta hai."
+  },
+  {
+   "type": "p",
+   "text": "Khel me hasi aur maza."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: khel, hasya aur sharirik shakti."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/kids-play.jpg",
+   "caption": "Bacche maidan me khelte hue.",
+   "frac": 0.86
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bhalu",
+     "bear"
+    ],
+    [
+     "Gend",
+     "ball"
+    ],
+    [
+     "Tez",
+     "fast"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bhalu ne kya khela?",
+    "Khel kaisa laga?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Play a game",
+   "text": "Aaj ek khel khelo aur doori naapo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhalu",
+    "gend",
+    "khel",
+    "maza"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bhalu ne kaun sa khel khela?",
+       "options": [
+        "football",
+        "cricket",
+        "kabaddi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhalu kaisa hai?",
+       "options": [
+        "bhaari par tez",
+        "chhota",
+        "dubla"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Khel ka naam likho.",
+       "a": "Football."
+      },
+      {
+       "q": "Khel se kya milta hai?",
+       "a": "Khushi aur shakti."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 3 line me likho.",
+       "a": "Saar: Bhalu (bear) ne football khela - mazedaar khel. Bhalu bhaari-bharkam (heavy) par khel me tez."
+      },
+      {
+       "q": "Apna pasandida khel 3 line me likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek khel me apne dost ke saath hissa lo aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: khel wali kavita zor se padho."
+  }
+ ]
+}

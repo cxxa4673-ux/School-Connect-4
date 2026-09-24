@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 6,
+  "chapterTitle": "How Forces Affect Motion",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "How Forces Affect Motion",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bal, jadatva aur Newton ke teen niyam."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, bal, jadatva, Newton ke niyam, sanveg",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bal (force) dhakka ya khinchav hai - unit newton (N)."
+  },
+  {
+   "type": "p",
+   "text": "Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage."
+  },
+  {
+   "type": "p",
+   "text": "Newton ka doosra niyam: F = ma - bal se tvaran paida hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, bal, jadatva, Newton ke niyam, sanveg"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Newton ka teesra niyam: har kriya ki barabar aur viprit pratikriya hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Bal ke prakar: santulit (net bal 0) aur asantulit (net bal != 0)."
+  },
+  {
+   "type": "p",
+   "text": "Sanveg (momentum) p = mv; bal = sanveg me badlav / samay."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek glass ke oopar card aur uspar sikka rakho. Card ko tez jhatke se kheencho - sikka glass me gir jayega. Kyun?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghar me: rassi kheench, geeda dhakka, cycle ka brake - sab Newton ke niyam."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "2 kg vastu par 10 N bal lagta hai. Tvaran nikaalo.",
+   "text": "F = ma -> a = F/m = 10/2 = 5 m/s^2."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Kahani",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Pehla",
+     "jadatva",
+     "bas ruk jaaye to hum aage jhukte hain"
+    ],
+    [
+     "Doosra",
+     "F = ma",
+     "bhaari geeda dhakna mushkil"
+    ],
+    [
+     "Teesra",
+     "action-reaction",
+     "nauka chhodne par peeche"
+    ]
+   ],
+   "widths": [
+    120,
+    130,
+    183
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Inertia trick",
+   "text": "Ek glass ke oopar card aur uspar sikka rakho. Card ko tez jhatke se kheencho - sikka glass me gir jayega. Kyun?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bal",
+    "jadatva",
+    "Newton ke niyam",
+    "sanveg",
+    "tvaran"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Pehla",
+     "jadatva"
+    ],
+    [
+     "Doosra",
+     "F = ma"
+    ],
+    [
+     "Teesra",
+     "action-reaction"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Niyam: Pehla - jadatva; Doosra - F = ma; Teesra - action-reaction",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Pehla ka kahani kya hai?",
+         "a": "jadatva"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Doosra ka kahani kya hai?",
+         "a": "F = ma"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Niyam ke aadhaar par niyam aur kahani ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Newton ke 3 niyam - gati ke teen stambh."
+  }
+ ]
+}

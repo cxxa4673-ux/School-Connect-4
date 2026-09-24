@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 15,
+  "chapterTitle": "A Watering Rhyme",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "A Watering Rhyme",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paudhon ko paani dena - roz thoda-thoda, pyaar se!"
+  },
+  {
+   "type": "p",
+   "text": "Water the flowers, water the trees,"
+  },
+  {
+   "type": "p",
+   "text": "water the plants in the morning breeze."
+  },
+  {
+   "type": "p",
+   "text": "Little by little, not too much,"
+  },
+  {
+   "type": "p",
+   "text": "the roots like the water's gentle touch."
+  },
+  {
+   "type": "p",
+   "text": "If you care for them every day,"
+  },
+  {
+   "type": "p",
+   "text": "green and fresh they will always stay."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "breeze - halki hawa",
+    "roots - jaadein",
+    "gentle - narm",
+    "fresh - taaza"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paudhon ko paani kab dena chahiye?",
+    "Zyada paani dene se kya hota hai?",
+    "Tum ghar me kaun se paudhon ko paani dete ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water chart",
+   "text": "Ek hafte tak 2 paudhon ko paani do aur likho - patte kaise lag rahe hain."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "water",
+    "plant",
+    "roots",
+    "grow"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "We should water plants ___",
+       "options": [
+        "little by little",
+        "all at once",
+        "once a month"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The ___ like the water's gentle touch.",
+       "options": [
+        "roots",
+        "flowers",
+        "birds"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Plants stay green if we care for them ___",
+       "options": [
+        "every day",
+        "never",
+        "once a year"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "When is the best time to water plants?",
+       "a": "Morning or evening."
+      },
+      {
+       "q": "What happens if we give too much water?",
+       "a": "The roots may rot."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines on how you take care of a plant.",
+       "a": "Apne shabdon me likho: Water the flowers, water the trees, water the plants in the morning breeze."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Paudhon ki dekhbhal roz karo - paani aur pyaar dono."
+  }
+ ]
+}

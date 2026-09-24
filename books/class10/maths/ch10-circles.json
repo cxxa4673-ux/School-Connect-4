@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Circles",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Circles",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sparsh rekha, sparsh bindu aur tangent ke gun."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vritt, sparsh rekha, sparsh bindu, trijya",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vritt (circle) ke saath rekha ke sambandh: chhedne wali (secant) aur sparsh karne wali (tangent)."
+  },
+  {
+   "type": "p",
+   "text": "Sparsh rekha (tangent) vritt ko ek hi bindu par chhooti hai - sparsh bindu (point of contact)."
+  },
+  {
+   "type": "p",
+   "text": "Pramey: tangent sparsh bindu par trijya ke lambavat (perpendicular) hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Do tangent bahari bindu se barabar lambai ke hote hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pramey (do tangent): bahari bindu se khinche do tangent ki lambaiyaan barabar hoti hain - isse kaee sawaal bante hain."
+  },
+  {
+   "type": "p",
+   "text": "Kon aur tangent: tangent aur chord ke beech ka kona, viprit chhap (alternate segment) ke kone ke barabar."
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: pramey ke proof, do tangent wale sawaal, aur trijya-tangent ke sambandh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: vritt, sparsh rekha, sparsh bindu, trijya",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Vritt, trijya, sparsh rekha aur sparsh bindu."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pad",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Trijya (r)",
+     "kendra se doori"
+    ],
+    [
+     "Sparsh rekha",
+     "ek bindu par chhooti rekha"
+    ],
+    [
+     "Jya (chord)",
+     "do bindu ko jodne wali rekha"
+    ],
+    [
+     "Vyas",
+     "2r"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tangent banao",
+   "text": "Ek glass ki thali (circle) rakho aur scale se aisi rekha banao jo ek hi bindu chhue. Phir do tangents ka diagram banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vritt",
+    "sparsh rekha",
+    "sparsh bindu",
+    "trijya",
+    "jya"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Trijya (r)",
+     "kendra se doori"
+    ],
+    [
+     "Sparsh rekha",
+     "ek bindu par chhooti rekha"
+    ],
+    [
+     "Jya (chord)",
+     "do bindu ko jodne wali rekha"
+    ],
+    [
+     "Vyas",
+     "2r"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Pad: Trijya (r) - kendra se doori; Sparsh rekha - ek bindu par chhooti rekha; Jya (chord) - do bindu ko jodne wali rekha; Vyas - 2r",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Trijya (r) ka matlab kya hai?",
+         "a": "kendra se doori"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Sparsh rekha ka matlab kya hai?",
+         "a": "ek bindu par chhooti rekha"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Pad ke aadhaar par pad aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: circle ke pramey proof me \"diya hua - banana - sidh karna\" ka format likho."
+  }
+ ]
+}

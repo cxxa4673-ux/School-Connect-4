@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 5,
+  "chapterTitle": "Morphology of Flowering Plants",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Morphology of Flowering Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Morphology of Flowering Plants - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: morphology of flowering plants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Morphology ka matlab bahari aakar aur uske bhaag."
+  },
+  {
+   "type": "p",
+   "text": "Jad (root): mool jad, apradhan (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad."
+  },
+  {
+   "type": "p",
+   "text": "Tanabind (stem): kaanv (node), antara (internode), kalika (bud); sanchit bhandar - alu (potato)."
+  },
+  {
+   "type": "p",
+   "text": "Patra (leaf): pattra-dand (petiole), blade, shirika (venation) - jalmagg (reticulate) aur samantr (parallel)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Phool (flower) ke chaar chakra: bahiryad (calyx), dal (corolla), pumang (androecium), mool-ya (gynoecium)."
+  },
+  {
+   "type": "p",
+   "text": "Phool ka aadhar par vargikaran - purn (complete), apurn, eklingi (unisexual) aur ubhaylingi."
+  },
+  {
+   "type": "p",
+   "text": "Phal (fruit) ke prakar: saras (fleshy) aur sookhe; beej (seed) ke bhaag."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: morphology of flowering plants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Podhon ke khane yogya bhaag: jad (gaajar), tana (aloo), patta (palak), phool (gobhi)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Jad",
+     "sinchai ke liye"
+    ],
+    [
+     "Tanabind",
+     "khada rakhta hai"
+    ],
+    [
+     "Patra",
+     "bhojan banaata hai"
+    ],
+    [
+     "Phool",
+     "janan ke liye"
+    ],
+    [
+     "Phal",
+     "beej ki raksha"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Flower dissection",
+   "text": "Ek phool ke bhaag alag karo aur naam likho (bade ki madad se)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "morphology of flowering plants"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Jad",
+     "sinchai ke liye"
+    ],
+    [
+     "Tanabind",
+     "khada rakhta hai"
+    ],
+    [
+     "Patra",
+     "bhojan banaata hai"
+    ],
+    [
+     "Phool",
+     "janan ke liye"
+    ],
+    [
+     "Phal",
+     "beej ki raksha"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bhaag: Jad - sinchai ke liye; Tanabind - khada rakhta hai; Patra - bhojan banaata hai; Phool - janan ke liye",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Jad ka khaas kya hai?",
+         "a": "sinchai ke liye"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Tanabind ka khaas kya hai?",
+         "a": "khada rakhta hai"
+        },
+        {
+         "label": "(c)",
+         "q": "Table me Phool ke baad kaun sa bhaag aata hai?",
+         "a": "Phal"
+        },
+        {
+         "label": "(d)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Bhaag ke aadhaar par bhaag aur khaas ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: jad, tana, patra, phool ke udaharan - table bana kar yaad karo."
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Lhasa ki Or (Yatra-vritant)",
+  "level": "secondary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Lhasa ki Or (Yatra-vritant)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Lhasa ki Or (Yatra-vritant) - yatra-vritant | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: lhasa, tibet, yatra, pahad",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rahul Sankrityayan ka Tibet yatra ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Pahad, barf aur unchai ka safar."
+  },
+  {
+   "type": "p",
+   "text": "Alag sanskriti, bhasha aur log."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Safar me mushkilein aur anubhav."
+  },
+  {
+   "type": "p",
+   "text": "Yatra se sahanshilta (patience) aur gyaan."
+  },
+  {
+   "type": "p",
+   "text": "Bharat-Tibet ke sambandh aur itihaas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: lhasa, tibet, yatra, pahad",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: yatra, sahanshilta aur vividhata."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Yatra",
+     "journey"
+    ],
+    [
+     "Vritant",
+     "account"
+    ],
+    [
+     "Sahanshilta",
+     "patience"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Travel map",
+   "text": "Apni yatra ka naksha banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lhasa",
+    "tibet",
+    "yatra",
+    "pahad"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Yatra",
+     "journey"
+    ],
+    [
+     "Vritant",
+     "account"
+    ],
+    [
+     "Sahanshilta",
+     "patience"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Yatra - journey; Vritant - account; Sahanshilta - patience",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Yatra ka arth kya hai?",
+         "a": "journey"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Vritant ka arth kya hai?",
+         "a": "account"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: yatra-vritant me sthaan aur samay likho."
+  }
+ ]
+}

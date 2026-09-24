@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 7,
+  "chapterTitle": "Forest and Wildlife Resources",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Forest and Wildlife Resources",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biodiversity, sanctuary, Project Tiger, vanvasi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar."
+  },
+  {
+   "type": "p",
+   "text": "Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai."
+  },
+  {
+   "type": "p",
+   "text": "Khatra: jangal katai, shikar, pradushan, aur shehron ka failao."
+  },
+  {
+   "type": "p",
+   "text": "Sanrakshit chetre: national park, wildlife sanctuary, biosphere reserve aur tiger reserve."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 100+ national parks aur 500+ sanctuaries hain (Project Tiger 1973 se)."
+  },
+  {
+   "type": "p",
+   "text": "Forest Rights Act (2006) vanvasiyon ke adhikar deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Samudayik van prabandhan (joint forest management) me gaon wale jungle ki raksha karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: biodiversity, sanctuary, Project Tiger, vanvasi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hum sab ka kartavya: ped lagana, kachra na phenkna, aur shikar ka virodh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanrakshan",
+    "Udaharan",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "National park",
+     "Jim Corbett",
+     "sabse purana (1936)"
+    ],
+    [
+     "Sanctuary",
+     "Bharatpur",
+     "pakshiyon ke liye"
+    ],
+    [
+     "Biosphere",
+     "Nilgiri",
+     "sab jeev"
+    ]
+   ],
+   "widths": [
+    150,
+    160,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bird list",
+   "text": "Apne aas-paas 10 pakshi jeev likho aur batao wo kis mausam me dikhte hain (sthaniya/pravasi)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biodiversity",
+    "sanctuary",
+    "Project Tiger",
+    "vanvasi",
+    "sanrakshan"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "National park",
+     "Jim Corbett"
+    ],
+    [
+     "Sanctuary",
+     "Bharatpur"
+    ],
+    [
+     "Biosphere",
+     "Nilgiri"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sanrakshan: National park - Jim Corbett; Sanctuary - Bharatpur; Biosphere - Nilgiri",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar National park ka udaharan kya hai?",
+         "a": "Jim Corbett"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Sanctuary ka udaharan kya hai?",
+         "a": "Bharatpur"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sanrakshan ke aadhaar par sanrakshan aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: national park/sanctuary ke naam aur Project Tiger - yaad rakeh."
+  }
+ ]
+}

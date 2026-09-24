@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Quadratic Equations",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Quadratic Equations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "ax^2 + bx + c = 0 - trick se sutra tak."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, dviaat samikaran, vivikhtak, shreedharacharya, mul",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dviaat samikaran ka roop: ax^2 + bx + c = 0 (a != 0); ghaat 2 tak hi chalar ho."
+  },
+  {
+   "type": "p",
+   "text": "Hal ke tarike: gunankhandan (splitting middle term), poorna varg banana, aur shreedharacharya sutra."
+  },
+  {
+   "type": "p",
+   "text": "Shreedharacharya: x = [-b +/- sqrt(b^2 - 4ac)] / 2a."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vivikhtak (discriminant) D = b^2 - 4ac: D > 0 - do anokhe mul; D = 0 - do barabar mul; D < 0 - koi vastavik mul nahi."
+  },
+  {
+   "type": "p",
+   "text": "Mul ka sambandh: sum = -b/a, product = c/a."
+  },
+  {
+   "type": "p",
+   "text": "Shabd samasyaein: kshetrafal, chaal-samay, umar aur kaam-percentage wali samasyaein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, dviaat samikaran, vivikhtak, shreedharacharya, mul",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board tip: samikaran banane ke baad check karo ki hal samasya me sambhav hai ya nahi (negative umar nahi hoti)."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "x^2 - 7x + 12 = 0 hal karo.",
+   "text": "Splitting: x^2 - 3x - 4x + 12 = 0 -> x(x-3) - 4(x-3) = 0 -> (x-3)(x-4) = 0 -> x = 3, 4."
+  },
+  {
+   "type": "table",
+   "head": [
+    "D = b^2 - 4ac",
+    "Mul ka prakar"
+   ],
+   "rows": [
+    [
+     "D > 0",
+     "do anokhe vastavik mul"
+    ],
+    [
+     "D = 0",
+     "do barabar mul"
+    ],
+    [
+     "D < 0",
+     "vastavik mul nahi"
+    ],
+    [
+     "D poorna varg",
+     "parimey mul"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sutra practice",
+   "text": "x^2 + 5x + 6 = 0 aur 2x^2 - 7x + 3 = 0 dono sutra se hal karo. Answers phir gunankhandan se jaancho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dviaat samikaran",
+    "vivikhtak",
+    "shreedharacharya",
+    "mul"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "D > 0",
+     "do anokhe vastavik mul"
+    ],
+    [
+     "D = 0",
+     "do barabar mul"
+    ],
+    [
+     "D < 0",
+     "vastavik mul nahi"
+    ],
+    [
+     "D poorna varg",
+     "parimey mul"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. D = b^2 - 4ac: D > 0 - do anokhe vastavik mul; D = 0 - do barabar mul; D < 0 - vastavik mul nahi; D poorna varg - parimey mul",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar D > 0 ka mul ka prakar kya hai?",
+         "a": "do anokhe vastavik mul"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar D = 0 ka mul ka prakar kya hai?",
+         "a": "do barabar mul"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "D = b^2 - 4ac ke aadhaar par d = b^2 - 4ac aur mul ka prakar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: word problem me samikaran banane ke baad \"sambhav\" check karo."
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "In the Kingdom of Fools | The King and the Guru",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "In the Kingdom of Fools | The King and the Guru",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 10"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: kingdom, fool, order, wisdom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "lead",
+   "text": "Murkhon ka rajya - ek mazedaar lok-katha."
+  },
+  {
+   "type": "p",
+   "text": "Ek rajya me raja aur uske mantri murkh the - unke ajeeb aadesh chalte hain."
+  },
+  {
+   "type": "p",
+   "text": "Raja ne aadesh diya: din me sab soyein aur raat me kaam karein."
+  },
+  {
+   "type": "p",
+   "text": "Ek guru aur unka chela us rajya me aate hain aur unhe rok kar theek kar dete hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dhokhe se unhe saza di jaati hai, par guru apni buddhi se bach jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Mool bhav: murkhon ka rajya tab tak chalta hai jab tak sabra aur buddhi kaam na aaye."
+  },
+  {
+   "type": "p",
+   "text": "Language focus: exclamation, direct speech and time order words."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: kingdom, fool, order, wisdom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sabak: niyam ajeeb ho to soch samajh kar chalna chahiye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "kingdom",
+     "rajya"
+    ],
+    [
+     "fool",
+     "murkh"
+    ],
+    [
+     "order",
+     "aadesh"
+    ],
+    [
+     "guru",
+     "adhyapak"
+    ],
+    [
+     "punishment",
+     "saza"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Think and write",
+   "text": "Ek aisa niyam likho jo tumhe ajeeb lagta hai aur uske badalne ka sujhav do."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kingdom",
+    "fool",
+    "order",
+    "wisdom",
+    "punishment"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "kingdom",
+     "rajya"
+    ],
+    [
+     "fool",
+     "murkh"
+    ],
+    [
+     "order",
+     "aadesh"
+    ],
+    [
+     "guru",
+     "adhyapak"
+    ],
+    [
+     "punishment",
+     "saza"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: kingdom - rajya; fool - murkh; order - aadesh; guru - adhyapak",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar kingdom ka matlab kya hai?",
+         "a": "rajya"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar fool ka matlab kya hai?",
+         "a": "murkh"
+        },
+        {
+         "label": "(c)",
+         "q": "Table me guru ke baad kaun sa shabd aata hai?",
+         "a": "punishment"
+        },
+        {
+         "label": "(d)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Buddhi aur sabra - do sabse bade hathiyar."
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 9,
+  "chapterTitle": "Sakhiyan evam Sabad (Kabir)",
+  "level": "secondary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Sakhiyan evam Sabad (Kabir)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sakhiyan evam Sabad (Kabir) - pad | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: kabir, sabad, sakhi, bhakti",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kabir ki sakhiyan (doha) aur sabad (pad) - nirgun bhakti."
+  },
+  {
+   "type": "p",
+   "text": "Sadguru, satsang aur mann ki shuddhi."
+  },
+  {
+   "type": "p",
+   "text": "Andhvishwas aur riti-riwaz ka virodh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bhasha: sadhukkadi - Braj, Avadhi, Rajasthani ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Bhakti me vinamrata (humility) zaroori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: kabir, sabad, sakhi, bhakti",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: niti, bhakti aur samajik sandesh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sabad",
+     "shabd/pad"
+    ],
+    [
+     "Sakhi",
+     "doha"
+    ],
+    [
+     "Sadhukkadi",
+     "mixed Hindi"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kabir corner",
+   "text": "Ek sabad ya doha likh kar chipkao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kabir",
+    "sabad",
+    "sakhi",
+    "bhakti"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Sabad",
+     "shabd/pad"
+    ],
+    [
+     "Sakhi",
+     "doha"
+    ],
+    [
+     "Sadhukkadi",
+     "mixed Hindi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Sabad - shabd/pad; Sakhi - doha; Sadhukkadi - mixed Hindi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Sabad ka arth kya hai?",
+         "a": "shabd/pad"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Sakhi ka arth kya hai?",
+         "a": "doha"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: sabad ko lay me padho - bhav khulega."
+  }
+ ]
+}

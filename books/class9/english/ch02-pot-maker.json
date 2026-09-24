@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "The Pot Maker | Gifts of Grace",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "The Pot Maker | Gifts of Grace",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 2"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: craft, artisan, dignity of labour, design",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek kumbhar (pot maker) roz subah mitti lekar chak par baithta hai - aur mudde se bartan banata hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek din ek seth uski dukaan par aaya: \"Machine se bartan banao, zyada paisa milega.\""
+  },
+  {
+   "type": "p",
+   "text": "Kumbhar ne kaha - \"Machine sasti banayegi, par kala nahi sikha degi.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: craft, artisan, dignity of labour, design"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Usne mitti se ek ghada banaya - us par nahi (river) ke lehron ka design khoda."
+  },
+  {
+   "type": "p",
+   "text": "Wo ghada bade baazaar me sabase mehnga bika - log bole, \"iski kala nirali hai.\""
+  },
+  {
+   "type": "p",
+   "text": "Kumbhar ne seekha - haath ki kaarigari aur mehnat, dono anmol hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Mitti ya aate ki goli se ek bartan banao. Us par koi design banao aur 5 line likho ki kis se seekha?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Gifts of Grace\": Har kaam ka apna samman hai - kisaan, kumbhar, sunaar, aur hamare un kaamon ke log jo hamara jeevan sajaate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "potter",
+     "kumbhar"
+    ],
+    [
+     "craft",
+     "kaarigari"
+    ],
+    [
+     "dignity of labour",
+     "shram ka samman"
+    ],
+    [
+     "design",
+     "nakkashi"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Clay craft",
+   "text": "Mitti ya aate ki goli se ek bartan banao. Us par koi design banao aur 5 line likho ki kis se seekha?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "craft",
+    "artisan",
+    "dignity of labour",
+    "design"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "potter",
+     "kumbhar"
+    ],
+    [
+     "craft",
+     "kaarigari"
+    ],
+    [
+     "dignity of labour",
+     "shram ka samman"
+    ],
+    [
+     "design",
+     "nakkashi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: potter - kumbhar; craft - kaarigari; dignity of labour - shram ka samman; design - nakkashi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar potter ka matlab kya hai?",
+         "a": "kumbhar"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar craft ka matlab kya hai?",
+         "a": "kaarigari"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har mehnat ka apna samman - kaarigari ko zinda rakho."
+  }
+ ]
+}

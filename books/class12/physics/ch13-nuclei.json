@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 13,
+  "chapterTitle": "Nuclei",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Nuclei",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nuclei - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: nuclei",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kendra (nucleus) = proton + neutron; tvaran kramank (atomic number) Z aur dravya sankhya (mass) A."
+  },
+  {
+   "type": "p",
+   "text": "Kendra ki trijya R = R0 A^(1/3); R0 = 1.2 x 10^-15 m."
+  },
+  {
+   "type": "p",
+   "text": "Dravya vikriti (mass defect) aur bandhan urja (binding energy) - E = delta m c^2."
+  },
+  {
+   "type": "p",
+   "text": "Prati-nucleon bandhan urja sabse zyada iron (Fe-56) ke paas - nuclear stability."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: nuclei"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vibhajan (fission): bhaari kendra toot-ta hai; urja nikalta hai (U-235)."
+  },
+  {
+   "type": "p",
+   "text": "Sanlagan (fusion): halke kendra judte hain (sooraj me hydrogen fusion)."
+  },
+  {
+   "type": "p",
+   "text": "Radio-aktiv (radioactive) kshaya ka niyam: N = N0 e^(-lambda t); ardha-ayush (half life)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek kaagaz ko baar-baar aadha kaato (4 baar) - kitna bacha? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Alpha, beta aur gamma kshaya ke gun aur unka bhedan shakti."
+  },
+  {
+   "type": "p",
+   "text": "Upyog aur savdhani: bijli (reactor), dawa, carbon dating aur radiation safety."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Kendra trijya",
+     "R0 A^(1/3)"
+    ],
+    [
+     "Kshaya",
+     "N = N0 e^(-lambda t)"
+    ],
+    [
+     "Ardha-ayush",
+     "t1/2 = 0.693/lambda"
+    ],
+    [
+     "Bandhan urja",
+     "delta m c^2"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Half life demo",
+   "text": "Ek kaagaz ko baar-baar aadha kaato (4 baar) - kitna bacha? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nuclei"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Kendra trijya",
+     "R0 A^(1/3)"
+    ],
+    [
+     "Kshaya",
+     "N = N0 e^(-lambda t)"
+    ],
+    [
+     "Ardha-ayush",
+     "t1/2 = 0.693/lambda"
+    ],
+    [
+     "Bandhan urja",
+     "delta m c^2"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Kendra trijya - R0 A^(1/3); Kshaya - N = N0 e^(-lambda t); Ardha-ayush - t1/2 = 0.693/lambda; Bandhan urja - delta m c^2",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Kendra trijya ka sutra kya hai?",
+         "a": "R0 A^(1/3)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Kshaya ka sutra kya hai?",
+         "a": "N = N0 e^(-lambda t)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: half life aur bandhan urja ke numerical - pakke karo."
+  }
+ ]
+}

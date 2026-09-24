@@ -1,0 +1,164 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 9,
+  "chapterTitle": "Bandar aur Gilahari (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Bandar aur Gilahari (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bandar aur Gilahari (Kahani) - kahani | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "p",
+   "text": "Bandar (monkey) aur gilahari (squirrel) ki dosti."
+  },
+  {
+   "type": "p",
+   "text": "Dono mil kar kaam karte hain - ekta (unity)."
+  },
+  {
+   "type": "p",
+   "text": "Chhota jaanvar bhi badi madad kar sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Dosti me bhed-bhav nahi."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: dosti, ekta aur madad."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-monkey.jpg",
+   "caption": "Bandar aur gilhari - ped par mazedaar khel.",
+   "frac": 0.86
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bandar",
+     "monkey"
+    ],
+    [
+     "Gilahari",
+     "squirrel"
+    ],
+    [
+     "Ekta",
+     "unity"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bandar aur gilahari ne kya kiya?",
+    "Chhote se kya seekha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Friendship",
+   "text": "Apne dost ka naam likho aur ek achhi baat likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bandar",
+    "gilahari",
+    "dosti",
+    "ekta"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Bandar (monkey) aur gilahari (squirrel) ki dosti. Dono mil kar kaam karte hain - ekta (unity)."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Bandar (monkey) aur gilahari (squirrel) ki dosti. Dono mil kar kaam karte hain - ekta (unity)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Bandar (monkey) aur gilahari (squirrel) ki dosti. Dono mil kar kaam karte hain - ekta (unity)."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: dosti wale shabd likho (sathi, mitra)."
+  }
+ ]
+}

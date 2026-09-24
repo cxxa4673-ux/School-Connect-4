@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 8,
+  "chapterTitle": "Organic Chemistry: Some Basic Principles and Techniques",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Organic Chemistry: Some Basic Principles and Techniques",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Organic Chemistry: Some Basic Principles and Techniques - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: organic chemistry: some basic principles and techniques",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai."
+  },
+  {
+   "type": "p",
+   "text": "Karbon ka chatur-sanyojakta (tetravalency) aur katne (catenation) - lambi shrinkhala bana sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vargeekaran (classification): khand (chain), shakha (branched), chakra (cyclic) aur sugandhi (aromatic)."
+  },
+  {
+   "type": "p",
+   "text": "Samrudhh (functional) samooh: alkohol (-OH), aldehyde (-CHO), ketone (-CO-), tezaab (-COOH), amine (-NH2)."
+  },
+  {
+   "type": "p",
+   "text": "Samghat (isomerism): saman sutra par alag sanrachna - chain, position, functional aur stereo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samrup (homologous) shreni: ek hi samooh, CH2 ka antar - gun milte-julte."
+  },
+  {
+   "type": "p",
+   "text": "Electron ka khinchav: prerna (inductive), anugundhan (resonance) aur hyperconjugation."
+  },
+  {
+   "type": "p",
+   "text": "Toot-phoot (fission): homolysis (free radical) aur heterolysis (carbocation aur carbanion)."
+  },
+  {
+   "type": "p",
+   "text": "Kriya ke prakar: substitution, addition, elimination aur rearrangement."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: organic chemistry: some basic principles and techniques",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shudhikaran (purification): distillation, crystallisation, sublimation aur chromatography."
+  },
+  {
+   "type": "p",
+   "text": "Karbanik yogik ki pehchaan: qualitative (Lassaigne) aur quantitative (Kjeldahl) vishleshan."
+  },
+  {
+   "type": "p",
+   "text": "IUPAC naamkaran ke niyam - sabse lambi shrinkhala chuno aur number do."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samooh",
+    "Naam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "-OH",
+     "alkohol",
+     "ethanol"
+    ],
+    [
+     "-CHO",
+     "aldehyde",
+     "ethanal"
+    ],
+    [
+     "-COOH",
+     "carboxylic acid",
+     "ethanoic acid"
+    ],
+    [
+     "-NH2",
+     "amine",
+     "methylamine"
+    ]
+   ],
+   "widths": [
+    140,
+    180,
+    163
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Soap making",
+   "text": "Tel aur sabun ka ghonsla (soap) banao (naariyal tel + kshaar) - 5 line likho (bade ki nigrani me)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "organic chemistry: some basic principles and techniques"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "-OH",
+     "alkohol"
+    ],
+    [
+     "-CHO",
+     "aldehyde"
+    ],
+    [
+     "-COOH",
+     "carboxylic acid"
+    ],
+    [
+     "-NH2",
+     "amine"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Samooh: -OH - alkohol; -CHO - aldehyde; -COOH - carboxylic acid; -NH2 - amine",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar -OH ka naam kya hai?",
+         "a": "alkohol"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar -CHO ka naam kya hai?",
+         "a": "aldehyde"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Samooh ke aadhaar par samooh aur naam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: functional groups + IUPAC naam - organic ka aadhar."
+  }
+ ]
+}

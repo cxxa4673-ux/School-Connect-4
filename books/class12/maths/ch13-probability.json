@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 13,
+  "chapterTitle": "Probability",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Probability",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Probability - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: probability",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prayikta (probability) - kisi ghatna ke hone ka bharosa."
+  },
+  {
+   "type": "p",
+   "text": "Conditional probability: P(A|B) = P(A  N  B) / P(B)."
+  },
+  {
+   "type": "p",
+   "text": "Swatantra (independent) ghatnaayein: P(A  N  B) = P(A) P(B)."
+  },
+  {
+   "type": "p",
+   "text": "Gunan niyam (multiplication theorem) aur total probability."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: probability"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bayes ka pramey (theorem) - karan (cause) ki prayikta."
+  },
+  {
+   "type": "p",
+   "text": "Aasthik (random) chal aur uski prayikta bantaran (distribution)."
+  },
+  {
+   "type": "p",
+   "text": "Mean (expected value) = Sum x P(x); variance = Sum x^2 P(x) - mean^2."
+  },
+  {
+   "type": "p",
+   "text": "Bernoulli trials aur binomial distribution."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "20 baar sikka uchhalo aur head/tail ki sankhya likho - nazdik 10/10 aaya?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Binomial me P(X = r) = nCr p^r q^(n-r)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: dawa ke parikshan, cricket, mausam ka anumaan, aur business."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Conditional",
+     "P(A|B) = P(A N B)/P(B)"
+    ],
+    [
+     "Independent",
+     "P(A N B) = P(A)P(B)"
+    ],
+    [
+     "Binomial",
+     "nCr p^r q^(n-r)"
+    ],
+    [
+     "Mean",
+     "Sum x P(x)"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Probability game",
+   "text": "20 baar sikka uchhalo aur head/tail ki sankhya likho - nazdik 10/10 aaya?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "probability"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Conditional",
+     "P(A|B) = P(A N B)/P(B)"
+    ],
+    [
+     "Independent",
+     "P(A N B) = P(A)P(B)"
+    ],
+    [
+     "Binomial",
+     "nCr p^r q^(n-r)"
+    ],
+    [
+     "Mean",
+     "Sum x P(x)"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Conditional - P(A|B) = P(A N B)/P(B); Independent - P(A N B) = P(A)P(B); Binomial - nCr p^r q^(n-r); Mean - Sum x P(x)",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Conditional ka sutra kya hai?",
+         "a": "P(A|B) = P(A N B)/P(B)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Independent ka sutra kya hai?",
+         "a": "P(A N B) = P(A)P(B)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Bayes theorem aur binomial distribution - board me poochha jaata hai."
+  }
+ ]
+}

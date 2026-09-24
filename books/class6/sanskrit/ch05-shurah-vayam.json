@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 5,
+  "chapterTitle": "Shurah Vayam Dhirah Vayam (Veerta)",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Shurah Vayam Dhirah Vayam (Veerta)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Shurah Vayam Dhirah Vayam (Veerta) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Shurah vayam dhirah vayam\" - hum shurveer hain."
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit ka shlok - atm-vishwas ka sandesh."
+  },
+  {
+   "type": "p",
+   "text": "Shura (veer), dhira (dhairyavan), vinamra (humble) - gun."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me veerta aur desh prem ka bhav."
+  },
+  {
+   "type": "p",
+   "text": "Shloka ko lay me padho - maza aayega."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: veerta, atm-vishwas aur shlok path."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "shurah",
+     "veer"
+    ],
+    [
+     "vayam",
+     "hum"
+    ],
+    [
+     "dhirah",
+     "dhairyavan"
+    ],
+    [
+     "vinamrah",
+     "vinamra"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Vayam\" ka arth?",
+    "Shura aur dhira ka matlab?",
+    "Shlok lay me padho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Recite shlok",
+   "text": "Shlok zor se padho aur rikord karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "shurah",
+    "vayam",
+    "dhirah",
+    "vinamrah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "shurah ka matlab kya hai?",
+       "options": [
+        "shurah - veer",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "\"Shurah vayam dhirah vayam\" - hum shurveer hain",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Shurah vayam dhirah vayam\" - hum shurveer hain. Sanskrit ka shlok - atm-vishwas ka sandesh."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Shurah vayam dhirah vayam\" - hum shurveer hain. Sanskrit ka shlok - atm-vishwas ka sandesh."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: \"Shurah vayam dhirah vayam\" - hum shurveer hain. Sanskrit ka shlok - atm-vishwas ka sandesh."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Shurah vayam dhirah vayam\" - hum shurveer hain. Sanskrit ka shlok - atm-vishwas ka sandesh."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: shlok 5 baar zor se padho - yaad ho jayega."
+  }
+ ]
+}

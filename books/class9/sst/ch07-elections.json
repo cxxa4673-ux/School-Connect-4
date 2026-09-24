@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 7,
+  "chapterTitle": "Elections",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Elections",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vote ka safar - chunav kaise hote hain!"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: nirvachan aayog, EVM, VVPAT, NOTA",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chunav wo tarika hai jisse janta apne pratinidhi chunti hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me Lok Sabha, Vidhan Sabha aur Panchayat chunav hote hain; Rajya Sabha aur Rashtrapati ka chunav apratyakch hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Nirvachan aayog (Election Commission) chunav ka sanchalan karta hai - mukhya nirvachan aayukt ke netritva me."
+  },
+  {
+   "type": "p",
+   "text": "Chunav ke charan: matdata suchi banana, naamankan (nomination), prachar, matdan, ginti aur elaan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Matdan 18 saal se; EVM aur VVPAT use hoti hai; NOTA ka option bhi hai."
+  },
+  {
+   "type": "p",
+   "text": "Aachar sanhita (model code of conduct) chunav ke elaan se lagu hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Nirwachan kshetra (constituency) me matdata vote daalte hain; delimitation se seema tay hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: nirvachan aayog, EVM, VVPAT, NOTA",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chunav ki chunautiyaan: paisa-shakti, jhuthe vade, aur jati-dharm ka istemaal - in par nazar rakhna nagrik ka kaam hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Election",
+    "Kaun chunta hai",
+    "Kaun chune jaate hain"
+   ],
+   "rows": [
+    [
+     "Lok Sabha",
+     "sab nagrik",
+     "MP"
+    ],
+    [
+     "Vidhan Sabha",
+     "rajya ke nagrik",
+     "MLA"
+    ],
+    [
+     "Panchayat",
+     "gaon ke nagrik",
+     "sarpanch, panch"
+    ],
+    [
+     "Rajya Sabha",
+     "vidhayak",
+     "MP (rajya)"
+    ]
+   ],
+   "widths": [
+    160,
+    170,
+    153
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mock election",
+   "text": "Class me 3 ummedwar, 1 nirvachan aayukt aur matdata banao. Chunav karwao, vote gino aur natija likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nirvachan aayog",
+    "EVM",
+    "VVPAT",
+    "NOTA",
+    "constituency"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Lok Sabha",
+     "sab nagrik"
+    ],
+    [
+     "Vidhan Sabha",
+     "rajya ke nagrik"
+    ],
+    [
+     "Panchayat",
+     "gaon ke nagrik"
+    ],
+    [
+     "Rajya Sabha",
+     "vidhayak"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Election: Lok Sabha - sab nagrik; Vidhan Sabha - rajya ke nagrik; Panchayat - gaon ke nagrik; Rajya Sabha - vidhayak",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Lok Sabha ka kaun chunta hai kya hai?",
+         "a": "sab nagrik"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Vidhan Sabha ka kaun chunta hai kya hai?",
+         "a": "rajya ke nagrik"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Election ke aadhaar par election aur kaun chunta hai ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vote kagaz nahi - badlav ka hathiyar hai."
+  }
+ ]
+}

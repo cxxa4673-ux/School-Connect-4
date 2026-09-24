@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "The World of Limitless Possibilities | Nine Gold Medals",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "The World of Limitless Possibilities | Nine Gold Medals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 5"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: dream, possibility, hard work, sportsmanship",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara."
+  },
+  {
+   "type": "p",
+   "text": "Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+  },
+  {
+   "type": "p",
+   "text": "Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sapna ne kadi mehnat ki, scholarship mili, aur wo ISRO me scientist ban gayi."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: sapne ki koi had (limit) nahi hoti - par zidd aur mehnat chahiye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: dream, possibility, hard work, sportsmanship",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Nine Gold Medals\": Ek daud me ek khiladi gira; baaki sab ruk gaye, usko uthaya, aur saath daud kar finish ki - sabne meda jeeta. Kavita ka saar: jeet se bada hai saath."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "limitless",
+     "anant, behad"
+    ],
+    [
+     "possibility",
+     "sambhavna"
+    ],
+    [
+     "scholarship",
+     "chhatravritti"
+    ],
+    [
+     "sportsmanship",
+     "khel-bhavna"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dream map",
+   "text": "Apna ek bada sapna likho. Uske liye 5 chhote kadam likho (jo aaj se kar sakte ho)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dream",
+    "possibility",
+    "hard work",
+    "sportsmanship"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "limitless",
+     "anant, behad"
+    ],
+    [
+     "possibility",
+     "sambhavna"
+    ],
+    [
+     "scholarship",
+     "chhatravritti"
+    ],
+    [
+     "sportsmanship",
+     "khel-bhavna"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: limitless - anant, behad; possibility - sambhavna; scholarship - chhatravritti; sportsmanship - khel-bhavna",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar limitless ka matlab kya hai?",
+         "a": "anant, behad"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar possibility ka matlab kya hai?",
+         "a": "sambhavna"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sapne badi soch se - mehnat se poore."
+  }
+ ]
+}

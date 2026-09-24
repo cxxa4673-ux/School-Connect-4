@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 18,
+  "chapterTitle": "Craft: Best out of Waste",
+  "level": "middle"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Craft: Best out of Waste",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Craft: Best out of Waste (Art Education) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Kachre se upyogi cheezein banao."
+  },
+  {
+   "type": "p",
+   "text": "Plastic bottle se pot ya bird feeder."
+  },
+  {
+   "type": "p",
+   "text": "Purane akhbaar se paper bag."
+  },
+  {
+   "type": "p",
+   "text": "Purane kapde se thaila (bag)."
+  },
+  {
+   "type": "p",
+   "text": "Creativity + paryavaran raksha - dono fayde."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Purana",
+    "Naya"
+   ],
+   "rows": [
+    [
+     "Bottle",
+     "feeder/pot"
+    ],
+    [
+     "Akhbaar",
+     "paper bag"
+    ],
+    [
+     "Kapda",
+     "thaila"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bird feeder kaise banate hain?",
+    "Waste kam karne ke upay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make a bird feeder",
+   "text": "Bottle se bird feeder banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "waste",
+    "reuse",
+    "craft",
+    "recycle"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Craft: Best out of Waste ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Kachre se upyogi cheezein banao",
+        "Ye baat paath me nahi aati",
+        "Iska Craft: Best out of Waste se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Craft: Best out of Waste ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Plastic bottle se pot ya bird feeder",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Craft: Best out of Waste ke bare me ek line likho.",
+       "a": "Kachre se upyogi cheezein banao"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: waste"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Craft: Best out of Waste par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

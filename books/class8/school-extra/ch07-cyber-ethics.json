@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 7,
+  "chapterTitle": "Cyber Ethics and Security",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Cyber Ethics and Security",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Cyber Ethics and Security (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Cyber ethics - online sahi vyavhaar."
+  },
+  {
+   "type": "p",
+   "text": "Software piracy - nakli copy, galat hai."
+  },
+  {
+   "type": "p",
+   "text": "Plagiarism - dusre ka kaam apna batana, galat."
+  },
+  {
+   "type": "p",
+   "text": "Firewall aur antivirus ki suraksha."
+  },
+  {
+   "type": "p",
+   "text": "Cyber crime ki shaayata (report) zaroori."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Galat kaam",
+    "Sahi tareeka"
+   ],
+   "rows": [
+    [
+     "Piracy",
+     "licensed software"
+    ],
+    [
+     "Plagiarism",
+     "credit dena"
+    ],
+    [
+     "Hacking",
+     "report karna"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Piracy kyun galat?",
+    "Antivirus ka kaam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ethics case",
+   "text": "Ek cyber ethics ki sthiti likho aur sahi faisla batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ethics",
+    "piracy",
+    "plagiarism",
+    "antivirus"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Cyber Ethics and Security ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Cyber ethics - online sahi vyavhaar",
+        "Ye baat paath me nahi aati",
+        "Iska Cyber Ethics and Security se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cyber Ethics and Security ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Software piracy - nakli copy, galat hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Cyber Ethics and Security ke bare me ek line likho.",
+       "a": "Cyber ethics - online sahi vyavhaar"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: ethics"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Cyber Ethics and Security par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

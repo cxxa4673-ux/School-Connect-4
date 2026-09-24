@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "The World of Numbers",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "The World of Numbers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sankhyaon ki duniya - aparimey, vargmul aur dashamlav."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: parimey, aparimey, vargmul, scientific notation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey."
+  },
+  {
+   "type": "p",
+   "text": "HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike."
+  },
+  {
+   "type": "p",
+   "text": "Vargmul (sqrt) aur ghanmul (cbrt) - sqrt ka matlab wo sankhya jiska varg diya ho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: parimey, aparimey, vargmul, scientific notation"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aparimey sankhya (irrational): sqrt2, sqrt3, pi - inhe p/q me nahi likh sakte."
+  },
+  {
+   "type": "p",
+   "text": "Dashamlav (decimal) parimey ke sant ya aavarti hote hain; aparimey asanta aur apaunravarti."
+  },
+  {
+   "type": "p",
+   "text": "Vigyanik sankhyankan (scientific notation): bade/small numbers - 3.4 x 10^5."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Sankhya rekha par sqrt2 (1.414) aur sqrt3 (1.732) ka sthan banao - 1 se 2 ke beech kidhar?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Prakar",
+    "Kaaran"
+   ],
+   "rows": [
+    [
+     "3/4",
+     "parimey",
+     "p/q roop"
+    ],
+    [
+     "sqrt7",
+     "aparimey",
+     "p/q nahi"
+    ],
+    [
+     "0.25",
+     "parimey",
+     "25/100"
+    ],
+    [
+     "pi",
+     "aparimey",
+     "asanta, apaunravarti"
+    ]
+   ],
+   "widths": [
+    140,
+    130,
+    213
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Number line",
+   "text": "Sankhya rekha par sqrt2 (1.414) aur sqrt3 (1.732) ka sthan banao - 1 se 2 ke beech kidhar?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "parimey",
+    "aparimey",
+    "vargmul",
+    "scientific notation"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "3/4",
+     "parimey"
+    ],
+    [
+     "sqrt7",
+     "aparimey"
+    ],
+    [
+     "0.25",
+     "parimey"
+    ],
+    [
+     "pi",
+     "aparimey"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sankhya: 3/4 - parimey; sqrt7 - aparimey; 0.25 - parimey; pi - aparimey",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar 3/4 ka prakar kya hai?",
+         "a": "parimey"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar sqrt7 ka prakar kya hai?",
+         "a": "aparimey"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sankhya ke aadhaar par sankhya aur prakar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sankhyaon ke prakar alag pehchaano - tabhi sawaal aasan hote hain."
+  }
+ ]
+}

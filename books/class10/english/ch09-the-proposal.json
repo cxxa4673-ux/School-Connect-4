@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "The Proposal",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "The Proposal",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 9 (Drama)"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: proposal, satire, landowner, quarrel",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me."
+  },
+  {
+   "type": "p",
+   "text": "Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene."
+  },
+  {
+   "type": "p",
+   "text": "Baatein shuru hoti hain - Oxen Meadows ki zameen par jhagda chhidi jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Jhagda tez hota hai - dono gaaliyan dene lagte hain. Lomov ki tabiyat kharab ho jaati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Natalya ko pata chalta hai ki Lomov prastaav de raha hai - wo bhi shaadi maan leti hai."
+  },
+  {
+   "type": "p",
+   "text": "Phir \"kutta\" (Squeezer vs Guess) par jhagda shuru - phir bhool jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Natak dikhata hai - chhoti baaton par ladai, aur shaadi bhi ek \"sauda\" ban jaati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: proposal, satire, landowner, quarrel",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vyang (satire) ke liye yeh play board me pasandida hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Lomov",
+     "nervous, zameendaar"
+    ],
+    [
+     "Natalya",
+     "ladne wali, par shaadi taiyar"
+    ],
+    [
+     "Chubukov",
+     "natkhat pita"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Role play",
+   "text": "Do-teen doston ke saath ek chhota natak banao (2 minute) - ek chhoti baat par jhagda aur phir sulah."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "proposal",
+    "satire",
+    "landowner",
+    "quarrel"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Lomov",
+     "nervous, zameendaar"
+    ],
+    [
+     "Natalya",
+     "ladne wali, par shaadi taiyar"
+    ],
+    [
+     "Chubukov",
+     "natkhat pita"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Patra: Lomov - nervous, zameendaar; Natalya - ladne wali, par shaadi taiyar; Chubukov - natkhat pita",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Lomov ka khaas kya hai?",
+         "a": "nervous, zameendaar"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Natalya ka khaas kya hai?",
+         "a": "ladne wali, par shaadi taiyar"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Patra ke aadhaar par patra aur khaas ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: play ke teen charitra aur vyang ka point - yaad rakho."
+  }
+ ]
+}

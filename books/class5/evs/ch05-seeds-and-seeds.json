@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 5,
+  "chapterTitle": "Seeds and Seeds",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Seeds and Seeds",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek chhote se beej me poora ped chhupa hota hai!"
+  },
+  {
+   "type": "p",
+   "text": "Har beej (seed) me ek chhota putla - bhroon - chhupa hota hai, uska khana aur ek chilka."
+  },
+  {
+   "type": "p",
+   "text": "Beej ko ugne ke liye paani, hawa aur sahi taapman chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Kuch beej hawa se, kuch paani se, kuch janwaron ke pairo se door-door pahunchte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Beej kaise failta hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Hawa se",
+     "dandelion, aak"
+    ],
+    [
+     "Paani se",
+     "nariyal"
+    ],
+    [
+     "Janwar se",
+     "aam"
+    ],
+    [
+     "Burst se",
+     "phali"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Beej me kya hota hai?",
+    "Beej ugne ke liye kya-kya chahiye?",
+    "Beej kitni door tak jaa sakte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Seed sprout race",
+   "text": "3 chane, 3 moong aur 3 makka geeli ruii me rakho. Roz 5 din tak lambai naapo aur table banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "beej (seed)",
+    "ugna (sprout)",
+    "bhroon (embryo)",
+    "failna (dispersal)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Beej ko ugne ke liye kya chahiye?",
+       "options": [
+        "paani aur hawa",
+        "sirf dhoop",
+        "sirf mitti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nariyal ka beej kaise failta hai?",
+       "options": [
+        "paani se",
+        "hawa se",
+        "insaan se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Beej me chhupa putla kya kehlata hai?",
+       "options": [
+        "bhroon",
+        "jadd",
+        "patte"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Beej failne ke 3 tarike likho.",
+       "a": "Hawa, paani, janwar."
+      },
+      {
+       "q": "Beej ko kya kharab kar sakta hai?",
+       "a": "Zyada paani, keede, kharab mitti."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Chana uga kar dekho aur 5 din ka observation table banao.",
+       "a": "Apne shabdon me likho: Har beej (seed) me ek chhota putla - bhroon - chhupa hota hai, uska khana aur ek chilka. Beej ko ugne ke liye paani, hawa aur sahi taapman chahiye."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ek beej se sau daane - ye sabse bada jaadu hai."
+  }
+ ]
+}

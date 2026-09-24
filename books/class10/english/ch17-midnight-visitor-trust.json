@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 17,
+  "chapterTitle": "The Midnight Visitor & A Question of Trust",
+  "level": "senior"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "The Midnight Visitor & A Question of Trust",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Footprints without Feet - 3 & 4"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: wit, suspense, crime, trust",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha."
+  },
+  {
+   "type": "p",
+   "text": "Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta."
+  },
+  {
+   "type": "p",
+   "text": "Ek armed aadmi (Max) unke kamre me ghusa - \"papers chahiye\"."
+  },
+  {
+   "type": "p",
+   "text": "Ausable ne shant rahkar kaha - \"Balkon se police aane wali hai.\" Max ghabra gaya aur balcony se kooda - aur gir gaya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sach ye tha ki balcony hi nahi thi - Ausable ne apni buddhi se kaam liya."
+  },
+  {
+   "type": "p",
+   "text": "\"A Question of Trust\" - Horace Danby ek \"honest thief\" tha - saal me ek chori."
+  },
+  {
+   "type": "p",
+   "text": "Usne ek \"grihani\" se mila - wo police ki chief thi; ne \"unke gehne chura liye\" aur Horace fas gaya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: wit, suspense, crime, trust",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dono kahaniyan batati hain - \"dikhawa bhram paida karta hai\" aur \"kaun sahi kaun galat\"."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kahani",
+    "Nayak",
+    "Sabak"
+   ],
+   "rows": [
+    [
+     "The Midnight Visitor",
+     "Ausable",
+     "buddhi se jeet"
+    ],
+    [
+     "A Question of Trust",
+     "Horace Danby",
+     "galat raste ka ant bura"
+    ]
+   ],
+   "widths": [
+    190,
+    150,
+    143
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Smart thinking",
+   "text": "Ek paheli (riddle) banao jisme buddhi se jawaab mile - 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "wit",
+    "suspense",
+    "crime",
+    "trust"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "The Midnight Visitor",
+     "Ausable"
+    ],
+    [
+     "A Question of Trust",
+     "Horace Danby"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Ausable ki buddhi aur Horace ka ant - dono kahaniyon ke point."
+  }
+ ]
+}

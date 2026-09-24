@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 10,
+  "chapterTitle": "Miran ke Pad",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Miran ke Pad",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Miran ke Pad - pad | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Miran (Meera Bai) ke pad - bhakti ka shikhar."
+  },
+  {
+   "type": "p",
+   "text": "Krishna ke liye unki lagan aur tyag."
+  },
+  {
+   "type": "p",
+   "text": "Sansar ke vyang (criticism) ka saamna."
+  },
+  {
+   "type": "p",
+   "text": "Bhakti me aanand aur virah."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha - Rajasthani aur Braj ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bhakti, prem aur sahas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Pad",
+     "bhajan"
+    ],
+    [
+     "Virah",
+     "judaai ki pida"
+    ],
+    [
+     "Bhakti",
+     "devotion"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Miran kaun thi?",
+    "Unke pad ka bhav?",
+    "Bhakti me kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bhajan time",
+   "text": "Ek bhajan suno aur uska bhav likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "miran",
+    "pad",
+    "bhakti",
+    "krishna"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Miran kis ki bhakt thi?",
+       "options": [
+        "Krishna",
+        "Ram",
+        "Shiva"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Miran ke pad kis bhasha me?",
+       "options": [
+        "Rajasthani-Braj",
+        "Tamil",
+        "Bengali"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Virah ka matlab likho.",
+       "a": "Judaai ki pida."
+      },
+      {
+       "q": "Bhakti ka matlab likho.",
+       "a": "Ishwar se prem."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Miran ke pad ka bhav 5 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Meera Bai ke jeevan par 5 line likho.",
+       "a": "Apne shabdon me likho: Miran (Meera Bai) ke pad - bhakti ka shikhar. Krishna ke liye unki lagan aur tyag."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek bhajan ya pad gaao aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: pad ko sur me gaakar yaad karo."
+  }
+ ]
+}

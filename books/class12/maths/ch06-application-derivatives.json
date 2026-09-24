@@ -1,0 +1,186 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "Application of Derivatives",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Application of Derivatives",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Application of Derivatives - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: application of derivatives",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Badhti (increasing) aur ghatti (decreasing) falan - dy/dx ka chinh."
+  },
+  {
+   "type": "p",
+   "text": "Sthaniya adhiktam (local maximum) aur nyuntam (minimum) - first derivative test."
+  },
+  {
+   "type": "p",
+   "text": "Second derivative test: f''(x) < 0 max, f''(x) > 0 min."
+  },
+  {
+   "type": "p",
+   "text": "Vishisht (critical) bindu dhoondhne ka tarika."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: application of derivatives"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sparsh rekha (tangent) aur abhilamb (normal) ke samikaran."
+  },
+  {
+   "type": "p",
+   "text": "Sabse bada aur sabse chhota maan (absolute max/min) - band antaral me."
+  },
+  {
+   "type": "p",
+   "text": "Rate of change: dA/dt, dV/dt - sambandhit char badalte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "24 cm ka dhaaga se alag-alag aayat banao - sabse bada area kaun sa? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anumaan (approximation) - chhote parivartan ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: sabse kam kharch, sabse bada kshetrafal, aur sabse kam samay."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Test",
+    "Natija"
+   ],
+   "rows": [
+    [
+     "f'(x) = 0 aur f'' < 0",
+     "maximum"
+    ],
+    [
+     "f'(x) = 0 aur f'' > 0",
+     "minimum"
+    ],
+    [
+     "f'(x) > 0",
+     "increasing"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Max area",
+   "text": "24 cm ka dhaaga se alag-alag aayat banao - sabse bada area kaun sa? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "application of derivatives"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "f'(x) = 0 aur f'' < 0",
+     "maximum"
+    ],
+    [
+     "f'(x) = 0 aur f'' > 0",
+     "minimum"
+    ],
+    [
+     "f'(x) > 0",
+     "increasing"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Test: f'(x) = 0 aur f'' < 0 - maximum; f'(x) = 0 aur f'' > 0 - minimum; f'(x) > 0 - increasing",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar f'(x) = 0 aur f'' < 0 ka natija kya hai?",
+         "a": "maximum"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar f'(x) = 0 aur f'' > 0 ka natija kya hai?",
+         "a": "minimum"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Test ke aadhaar par test aur natija ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: maxima-minima aur rate of change ke word problems - har saal."
+  }
+ ]
+}

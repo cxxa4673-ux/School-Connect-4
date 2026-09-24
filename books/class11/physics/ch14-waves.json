@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 14,
+  "chapterTitle": "Waves",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Waves",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Waves - concept + numerical, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: waves",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tarang (wave) - urja aur sandesh ek sthaan se doosre tak bina padarth ke."
+  },
+  {
+   "type": "p",
+   "text": "Anupreshi (longitudinal) aur anuprasth (transverse) tarang: dhwani anupreshi, prakash anuprasth."
+  },
+  {
+   "type": "p",
+   "text": "Tarang ki rashi: aayam (A), tatkalamb (wavelength lambda), aavritti (f), chaal v = f lambda."
+  },
+  {
+   "type": "p",
+   "text": "Tarang ke kism: yantrik (mechanical) aur vidyut-chumbakiya (EM)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: waves"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Superposition ka siddhant: do tarangon ka jod - vyatikaran (interference) banti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kampan (standing) tarang: node (shant bindu) aur antinode (adhiktam)."
+  },
+  {
+   "type": "p",
+   "text": "Dhwani (sound) ki chaal: thos me sabse tez, drav me madhyam, gais me dheemi; hawa me lagbhag 340 m/s."
+  },
+  {
+   "type": "p",
+   "text": "Dhwani ka partav (reflection) se pratidhwani (echo); 17 m se zyada doori chahiye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Kisi khali kamre ya deewar ke saamne taali bajao - pratidhwani sunai di? 5 line likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Beech (beat) - do sameep aavritti ki tarang se; beat frequency = f1 - f2."
+  },
+  {
+   "type": "p",
+   "text": "Doppler prabhav: paas aati dhwani tez (uchch swar), door jaati dheemi - ambulance ka siren."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Madhyam",
+    "Dhwani ki chaal"
+   ],
+   "rows": [
+    [
+     "Thos (steel)",
+     "sabse tez"
+    ],
+    [
+     "Drav (paani)",
+     "madhyam"
+    ],
+    [
+     "Gais (hawa)",
+     "340 m/s"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Echo timing",
+   "text": "Kisi khali kamre ya deewar ke saamne taali bajao - pratidhwani sunai di? 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "waves"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Thos (steel)",
+     "sabse tez"
+    ],
+    [
+     "Drav (paani)",
+     "madhyam"
+    ],
+    [
+     "Gais (hawa)",
+     "340 m/s"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Madhyam: Thos (steel) - sabse tez; Drav (paani) - madhyam; Gais (hawa) - 340 m/s",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Thos (steel) ka dhwani ki chaal kya hai?",
+         "a": "sabse tez"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Drav (paani) ka dhwani ki chaal kya hai?",
+         "a": "madhyam"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Madhyam ke aadhaar par madhyam aur dhwani ki chaal ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: v = f lambda, beat aur Doppler - teen sawaalon ki taiyari karo."
+  }
+ ]
+}

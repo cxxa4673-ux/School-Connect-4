@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 8,
+  "chapterTitle": "Journey Inside the Atom",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Journey Inside the Atom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Atom ke andar - electron, proton aur neutron."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: atom, proton, neutron, electron",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Atom padarth ki sabse chhoti ikai hai jo rasayanik abhikriya me bhaag leta hai."
+  },
+  {
+   "type": "p",
+   "text": "Atom ke andar: proton (dhan), neutron (udaseen) nucleus me aur electron (rin) bahar chakkar lagate hain."
+  },
+  {
+   "type": "p",
+   "text": "Parmanu sankhya (Z) = protonon ki sankhya; dravyaman sankhya (A) = proton + neutron."
+  },
+  {
+   "type": "p",
+   "text": "Bohr ka model: electron nishchit kakshaon (shells) me chalte hain - K, L, M, N."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Valence electron sabse bahari kaksha ke electron hote hain - inhi se bond banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Isotope: same proton, alag neutron (H, D, T); isobar: same dravyaman sankhya."
+  },
+  {
+   "type": "p",
+   "text": "Rutherford ka gold foil experiment se nucleus ki khoj hui; Chadwick ne neutron khoja."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: atom, proton, neutron, electron",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: electron distribution likhna, valence electron nikaalna, isotope ke upyog."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kan",
+    "Aavesh",
+    "Kahan"
+   ],
+   "rows": [
+    [
+     "Proton",
+     "+1",
+     "nucleus"
+    ],
+    [
+     "Neutron",
+     "0",
+     "nucleus"
+    ],
+    [
+     "Electron",
+     "-1",
+     "kaksha me"
+    ]
+   ],
+   "widths": [
+    140,
+    120,
+    183
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shell filling",
+   "text": "Carbon (Z = 6), Oxygen (Z = 8) aur Sodium (Z = 11) ke electron distribution sheet par likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "atom",
+    "proton",
+    "neutron",
+    "electron",
+    "isotope",
+    "valence"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Proton",
+     "+1"
+    ],
+    [
+     "Neutron",
+     "0"
+    ],
+    [
+     "Electron",
+     "-1"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kan: Proton - +1; Neutron - 0; Electron - -1",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Proton ka aavesh kya hai?",
+         "a": "+1"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Neutron ka aavesh kya hai?",
+         "a": "0"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kan ke aadhaar par kan aur aavesh ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Atom ka chhota pura structure - kakshaon me likhna seekho."
+  }
+ ]
+}

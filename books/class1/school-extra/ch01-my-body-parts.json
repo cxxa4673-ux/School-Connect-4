@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "My Body Parts",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "My Body Parts",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "My Body Parts (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Hamare sharir ke bahut se ang (parts) hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Aankh se dekhte, kaan se sunte, naak se sunghte hain."
+  },
+  {
+   "type": "p",
+   "text": "Haath se pakadte, pair se chalte hain."
+  },
+  {
+   "type": "p",
+   "text": "Muh se khate, daant se chabate hain."
+  },
+  {
+   "type": "p",
+   "text": "Sharir ki safai (cleanliness) roz karni chahiye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ang",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Aankh",
+     "dekhna"
+    ],
+    [
+     "Kaan",
+     "sunna"
+    ],
+    [
+     "Naak",
+     "sungna"
+    ],
+    [
+     "Haath",
+     "pakadna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kitne angon ke naam jaante ho?",
+    "Safai kyun zaroori hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Body clap",
+   "text": "Apne angon ko chhu kar naam bolo - 10 baar."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aankh",
+    "kaan",
+    "naak",
+    "haath",
+    "pair"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "My Body Parts ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Hamare sharir ke bahut se ang (parts) hote hain",
+        "Ye baat paath me nahi aati",
+        "Iska My Body Parts se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "My Body Parts ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Aankh se dekhte, kaan se sunte, naak se sunghte hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "My Body Parts ke bare me ek line likho.",
+       "a": "Hamare sharir ke bahut se ang (parts) hote hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: aankh"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "My Body Parts par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

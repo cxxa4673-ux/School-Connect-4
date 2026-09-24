@@ -1,0 +1,161 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Science",
+  "chapterNo": 2,
+  "chapterTitle": "Exploring Substances: Acidic, Basic and Neutral",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Exploring Substances: Acidic, Basic and Neutral",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nimbu khatta, sabun chikna, paani neutral - acid, base aur neutral!"
+  },
+  {
+   "type": "p",
+   "text": "Jin padarthon ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka."
+  },
+  {
+   "type": "p",
+   "text": "Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko neela karte hain, wo kshaariya (base) hote hain - sabun, chuna, baking soda."
+  },
+  {
+   "type": "p",
+   "text": "Jo na amliya na kshaariya hon, wo udasin (neutral) hain - paani, namak ka ghol."
+  },
+  {
+   "type": "p",
+   "text": "Acid aur base milne par lavan (salt) aur paani banta hai - ise udasinikaran kehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Natural indicators: haldi (base me laal), laal patta gobhi ka ras, gulab ki pankhudi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Padarth",
+    "Prakar",
+    "Litmus par"
+   ],
+   "rows": [
+    [
+     "Nimbu ka ras",
+     "acid",
+     "neela -> laal"
+    ],
+    [
+     "Sabun ka ghol",
+     "base",
+     "laal -> neela"
+    ],
+    [
+     "Namak ka paani",
+     "neutral",
+     "koi badlav nahi"
+    ]
+   ],
+   "widths": [
+    180,
+    130,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Acid aur base me kya farak hai?",
+    "Litmus paper kis kaam aata hai?",
+    "Acid aur base milne par kya banta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kitchen test",
+   "text": "Ghar se 6 cheezein lo (nimbu, sabun, doodh, soda, sirka, paani) aur litmus paper se unhe acid/base/neutral me baanto."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "amliya (acid)",
+    "kshaariya (base)",
+    "udasin (neutral)",
+    "litmus",
+    "salt"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Nimbu ka ras kis prakar ka hai?",
+       "options": [
+        "amliya",
+        "kshaariya",
+        "udasin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Laal litmus kis me neela hota hai?",
+       "options": [
+        "base",
+        "acid",
+        "neutral"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Acid + base se kya banta hai?",
+       "options": [
+        "salt aur paani",
+        "sirf gas",
+        "sirf acid"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do natural indicators ke naam likho.",
+       "a": "Haldi aur laal patta gobhi ka ras."
+      },
+      {
+       "q": "Acid ko chakhna kyun khatarnak hai?",
+       "a": "Tez acid jalaan kar sakta hai aur daant kharab karta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ghar ke 5 padarth acid/base me baanto aur ek test likhkar batao.",
+       "a": "Apne shabdon me likho: Jin padarthon ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka. Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko neela karte hain, wo kshaariya (base) hote hain - sabun, chuna, baking soda."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Tez acid/base ko haath mat lagao - safety pehle."
+  }
+ ]
+}

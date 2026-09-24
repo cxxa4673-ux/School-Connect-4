@@ -1,0 +1,196 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 9,
+  "chapterTitle": "Biomolecules",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Biomolecules",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biomolecules - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biomolecules",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids."
+  },
+  {
+   "type": "p",
+   "text": "Carbohydrate: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose)."
+  },
+  {
+   "type": "p",
+   "text": "Protein: amino acid ke polymer; 20 amino acids; peptide bond."
+  },
+  {
+   "type": "p",
+   "text": "Lipid: fatty acid aur glycerol - urja bhandar aur membrane ke liye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biomolecules"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nucleic acid: DNA aur RNA - nucleotide (base + sugar + phosphate)."
+  },
+  {
+   "type": "p",
+   "text": "Enzyme: protein ki tarah ka utprek (catalyst) - kriya ko tez karta hai, kam urja me."
+  },
+  {
+   "type": "p",
+   "text": "Enzyme ke gun: vishesh (specific), temperature aur pH se prabhavit."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Khaane me starch test karo (aatalu/iodine) - rang badla? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Metabolizm: catabolism (todna) aur anabolism (banaana)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Biomolecule",
+    "Monomer",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Carbohydrate",
+     "monosaccharide",
+     "urja"
+    ],
+    [
+     "Protein",
+     "amino acid",
+     "nirman aur enzyme"
+    ],
+    [
+     "Lipid",
+     "fatty acid + glycerol",
+     "urja bhandar"
+    ],
+    [
+     "Nucleic acid",
+     "nucleotide",
+     "vansh (heredity)"
+    ]
+   ],
+   "widths": [
+    170,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Food test",
+   "text": "Khaane me starch test karo (aatalu/iodine) - rang badla? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biomolecules"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Carbohydrate",
+     "monosaccharide"
+    ],
+    [
+     "Protein",
+     "amino acid"
+    ],
+    [
+     "Lipid",
+     "fatty acid + glycerol"
+    ],
+    [
+     "Nucleic acid",
+     "nucleotide"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Biomolecule: Carbohydrate - monosaccharide; Protein - amino acid; Lipid - fatty acid + glycerol; Nucleic acid - nucleotide",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Carbohydrate ka monomer kya hai?",
+         "a": "monosaccharide"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Protein ka monomer kya hai?",
+         "a": "amino acid"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Biomolecule ke aadhaar par biomolecule aur monomer ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: biomolecules ka monomer + enzyme ke gun - table bana kar yaad karo."
+  }
+ ]
+}

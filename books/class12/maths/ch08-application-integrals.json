@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Application of Integrals",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Application of Integrals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Application of Integrals - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: application of integrals",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Curve ke neeche ka kshetrafal (area) - integral se."
+  },
+  {
+   "type": "p",
+   "text": "X-axis ke upar ka area = int y dx."
+  },
+  {
+   "type": "p",
+   "text": "Do curves ke beech ka area = int (upper - lower) dx."
+  },
+  {
+   "type": "p",
+   "text": "Kshetrafal nikaalne ka tarika: graph banao, seemayein (limits) dhoondho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Simple curves: y = x^2, y^2 = 4ax, x^2 + y^2 = r^2 (circle), ellipse."
+  },
+  {
+   "type": "p",
+   "text": "Circle ka area integral se nikaalna (pi r^2 verify)."
+  },
+  {
+   "type": "p",
+   "text": "Parv (parabola) aur rekha ke beech ka area."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: application of integrals",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ellipse ka area = pi a b."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bhoomi (land) ka kshetrafal, design aur physics me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Kshetrafal"
+   ],
+   "rows": [
+    [
+     "Circle",
+     "pi r^2"
+    ],
+    [
+     "Ellipse",
+     "pi a b"
+    ],
+    [
+     "Do curve",
+     "int (y1 - y2) dx"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Graph area",
+   "text": "Graph paper par y = x^2 0 se 2 tak banao aur squares gin kar area nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "application of integrals"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Circle",
+     "pi r^2"
+    ],
+    [
+     "Ellipse",
+     "pi a b"
+    ],
+    [
+     "Do curve",
+     "int (y1 - y2) dx"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Aakar: Circle - pi r^2; Ellipse - pi a b; Do curve - int (y1 - y2) dx",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Circle ka kshetrafal kya hai?",
+         "a": "pi r^2"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Ellipse ka kshetrafal kya hai?",
+         "a": "pi a b"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Aakar ke aadhaar par aakar aur kshetrafal ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: graph banao aur limits likho - area wale sawaal me marks yahin milte hain."
+  }
+ ]
+}

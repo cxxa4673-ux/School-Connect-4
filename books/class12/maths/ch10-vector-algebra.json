@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Vector Algebra",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Vector Algebra",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vector Algebra - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vector algebra",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf magnitude."
+  },
+  {
+   "type": "p",
+   "text": "Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi (collinear)."
+  },
+  {
+   "type": "p",
+   "text": "Sadish ka jod (triangle aur parallelogram niyam)."
+  },
+  {
+   "type": "p",
+   "text": "Ghatak (components): a = a1 i + a2 j + a3 k."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Disha-kosain (direction cosines) - l, m, n; l^2 + m^2 + n^2 = 1."
+  },
+  {
+   "type": "p",
+   "text": "Bindu gunan (dot product): a.b = |a||b| cos theta; kaam W = F.d."
+  },
+  {
+   "type": "p",
+   "text": "Cross gunan (a x b) = |a||b| sin theta n; area nikaalne me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: vector algebra",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Do vectors lambavat (perpendicular) ho to a.b = 0; samrekhi ho to a x b = 0."
+  },
+  {
+   "type": "p",
+   "text": "Sadish ka prayog: geometry (area, volume) aur physics (force, velocity)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gunan",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Dot",
+     "|a||b| cos theta"
+    ],
+    [
+     "Cross",
+     "|a||b| sin theta"
+    ],
+    [
+     "Unit vector",
+     "a/|a|"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Vector walk",
+   "text": "Ghar se school tak ki disha aur doori ko vector banao (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vector algebra"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Dot",
+     "|a||b| cos theta"
+    ],
+    [
+     "Cross",
+     "|a||b| sin theta"
+    ],
+    [
+     "Unit vector",
+     "a/|a|"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Gunan: Dot - |a||b| cos theta; Cross - |a||b| sin theta; Unit vector - a/|a|",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Dot ka sutra kya hai?",
+         "a": "|a||b| cos theta"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Cross ka sutra kya hai?",
+         "a": "|a||b| sin theta"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Gunan ke aadhaar par gunan aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dot/cross ke numerical aur direction cosines - board me pakke."
+  }
+ ]
+}

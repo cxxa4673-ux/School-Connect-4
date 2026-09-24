@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 20,
+  "chapterTitle": "Saana-Saana Haath Jodi (Yatra-vritant - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Saana-Saana Haath Jodi (Yatra-vritant - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Saana-Saana Haath Jodi (Yatra-vritant - Kritika) - yatra-vritant | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: bastar, adivasi, vikas, sanskriti",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Madhu Kankariya ka yatra-vritant - Bastar ki yatra."
+  },
+  {
+   "type": "p",
+   "text": "Adivasi jeevan aur unki sanskriti."
+  },
+  {
+   "type": "p",
+   "text": "Vikas (development) aur visthapan (displacement)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prakriti aur parampara ka samman."
+  },
+  {
+   "type": "p",
+   "text": "Lekhika ki samvedansheel (sensitive) drishti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: bastar, adivasi, vikas, sanskriti",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: adivasi, vikas aur manav adhikar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Adivasi",
+     "tribal"
+    ],
+    [
+     "Visthapan",
+     "displacement"
+    ],
+    [
+     "Samvedansheel",
+     "sensitive"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tribal talk",
+   "text": "Kisi adivasi samaj ki 4 baatein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bastar",
+    "adivasi",
+    "vikas",
+    "sanskriti"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Adivasi",
+     "tribal"
+    ],
+    [
+     "Visthapan",
+     "displacement"
+    ],
+    [
+     "Samvedansheel",
+     "sensitive"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Adivasi - tribal; Visthapan - displacement; Samvedansheel - sensitive",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Adivasi ka arth kya hai?",
+         "a": "tribal"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Visthapan ka arth kya hai?",
+         "a": "displacement"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: yatra-vritant me sthaan, log aur anubhav - teeno likho."
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 10,
+  "chapterTitle": "Hu Tu Tu, Hu Tu Tu",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Hu Tu Tu, Hu Tu Tu",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kabaddi! Ek shaan - aur awaaz \"hu-tu-tu\"!"
+  },
+  {
+   "type": "p",
+   "text": "Kabaddi ek bharatiya khel hai. Ek khiladi saans rok kar doosri team ke ghere me jaata hai aur \"kabaddi-kabaddi\" kehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Agar wo khiladi wapas apni line par aa jaata hai aur kisi ko chhu leta hai, to team ko point milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Is khel me taakat, saans aur akal - teenon chahiye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kabaddi me",
+    "Kitna"
+   ],
+   "rows": [
+    [
+     "Ek team me khiladi",
+     "7"
+    ],
+    [
+     "Maidan",
+     "13 m x 10 m"
+    ],
+    [
+     "Ek khiladi ka samay",
+     "30 second"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kabaddi me khiladi kya kehta hai?",
+    "Point kaise milta hai?",
+    "Is khel me kya-kya chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kabaddi khelo",
+   "text": "Class me do team banao aur chhote maidan me kabaddi khelo. Niyam pehle padho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kabaddi",
+    "team",
+    "point",
+    "niyam (rule)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kabaddi me ek team me kitne khiladi?",
+       "options": [
+        "7",
+        "5",
+        "11"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kabaddi me khiladi kya kehta hai?",
+       "options": [
+        "hu-tu-tu",
+        "goal",
+        "sixer"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kabaddi khel me kya chahiye?",
+       "options": [
+        "saans aur taakat",
+        "bat",
+        "net"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Kabaddi kis desh ka khel hai?",
+       "a": "Bharat (bharatiya khel)."
+      },
+      {
+       "q": "Kabaddi me point kaise milta hai?",
+       "a": "Doosri team ke khiladi ko chhu kar apni line par wapas aana."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kabaddi ke 4 niyam likho.",
+       "a": "Ek khiladi ek baar; 30 second; chhuna zaroori; line cross nahi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Khel me taakat ke saath akal bhi chahiye."
+  }
+ ]
+}

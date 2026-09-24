@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Polynomials",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Polynomials",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bahupad ke shunyak, gunankhand aur graaf."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, bahupad, shunyak, gunankhand, parabola",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bahupad (polynomial) me chalar (variable) ki ghaat poorn sankhya hoti hai - jaise 2x^2 - 5x + 3."
+  },
+  {
+   "type": "p",
+   "text": "Ghaat (degree) ke aadhar par: raikhiya (1), dviaat (2), trighaat (3)."
+  },
+  {
+   "type": "p",
+   "text": "Shunyak (zeroes) wo maan hain jahan bahupad 0 ho jaata hai - graaf x-aksh ko wahin kaatta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, bahupad, shunyak, gunankhand, parabola"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shunyak aur gunank: ax^2 + bx + c ke liye sum = -b/a, product = c/a."
+  },
+  {
+   "type": "p",
+   "text": "Gunankhand pramey: agar p(x) ka shunyak k hai to (x - k), p(x) ka gunankhand hai."
+  },
+  {
+   "type": "p",
+   "text": "Raikhiya bahupad ka graaf seedhi rekha hoti hai; dviaat ka parabola (U ya nar (na) shape)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "y = x^2 - 4 ka graaf banao (x = -3 se 3). Graaf kitne baar x-aksh ko kaatta hai? Zeroes likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: zeroes nikaalna, zeroes aur coefficients ka sambandh, aur graaf padhna."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "p(x) = x^2 - 5x + 6 ke zeroes nikaalo aur sambandh jaancho.",
+   "text": "x^2 - 5x + 6 = (x - 2)(x - 3) -> zeroes 2 aur 3. Sum = 5 = -(-5)/1, product = 6 = 6/1. Sahi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bahupad",
+    "Ghaat",
+    "Shunyak"
+   ],
+   "rows": [
+    [
+     "2x + 5",
+     "1",
+     "x = -5/2"
+    ],
+    [
+     "x^2 - 9",
+     "2",
+     "+/-3"
+    ],
+    [
+     "x^3 - 8",
+     "3",
+     "2"
+    ],
+    [
+     "x^2 + 4",
+     "2",
+     "koi vastavik nahi"
+    ]
+   ],
+   "widths": [
+    150,
+    100,
+    203
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Graph draw",
+   "text": "y = x^2 - 4 ka graaf banao (x = -3 se 3). Graaf kitne baar x-aksh ko kaatta hai? Zeroes likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bahupad",
+    "shunyak",
+    "gunankhand",
+    "parabola",
+    "ghaat"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "2x + 5",
+     "1"
+    ],
+    [
+     "x^2 - 9",
+     "2"
+    ],
+    [
+     "x^3 - 8",
+     "3"
+    ],
+    [
+     "x^2 + 4",
+     "2"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bahupad: 2x + 5 - 1; x^2 - 9 - 2; x^3 - 8 - 3; x^2 + 4 - 2",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar 2x + 5 ka ghaat kya hai?",
+         "a": "1"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar x^2 - 9 ka ghaat kya hai?",
+         "a": "2"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Bahupad ke aadhaar par bahupad aur ghaat ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: zeroes aur coefficient ka table yaad rakho - 1 mark guaranteed."
+  }
+ ]
+}

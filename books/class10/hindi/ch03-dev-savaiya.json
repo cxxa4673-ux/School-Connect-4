@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 3,
+  "chapterTitle": "Dev - Savaiya",
+  "level": "secondary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Dev - Savaiya",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Dev - Savaiya - kavita | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: dev, savaiya, shringar, braj",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dev ke savaiye - shringar aur ritikal ki kavita."
+  },
+  {
+   "type": "p",
+   "text": "Dev ke prem aur vivah ke varnan."
+  },
+  {
+   "type": "p",
+   "text": "Shringar ras (erotic devotional) ka prakar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bhasha: Braj bhasha ka chhand."
+  },
+  {
+   "type": "p",
+   "text": "Dev ka vilakshan (unique) andaaz."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: dev, savaiya, shringar, braj",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: ritikal, shringar aur kala."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Shringar",
+     "beauty/love"
+    ],
+    [
+     "Ritikal",
+     "period"
+    ],
+    [
+     "Chhand",
+     "metre"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Metre clap",
+   "text": "Chhand ki taal par taali bajao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dev",
+    "savaiya",
+    "shringar",
+    "braj"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Shringar",
+     "beauty/love"
+    ],
+    [
+     "Ritikal",
+     "period"
+    ],
+    [
+     "Chhand",
+     "metre"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Shringar - beauty/love; Ritikal - period; Chhand - metre",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Shringar ka arth kya hai?",
+         "a": "beauty/love"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Ritikal ka arth kya hai?",
+         "a": "period"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: kavi ka kaal (ritikal) aur ras likho - 2 marks."
+  }
+ ]
+}

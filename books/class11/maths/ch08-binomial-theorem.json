@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Binomial Theorem",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Binomial Theorem",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Binomial Theorem - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: binomial theorem",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dvipad (binomial) pramey: (a + b)^n ka vistar n + 1 padon me hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Saamaanya pad (general term): T(r+1) = nCr a^(n-r) b^r."
+  },
+  {
+   "type": "p",
+   "text": "Binomiy gunank (coefficient): nC0, nC1, ..., nCn."
+  },
+  {
+   "type": "p",
+   "text": "Madhya pad: n sam (even) ho to ek madhya pad; n visham ho to do madhya pad."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vistar me padon ki sankhya n + 1 hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Sab gunankon ka jod = 2^n (a = b = 1 rakh kar)."
+  },
+  {
+   "type": "p",
+   "text": "Visham aur sam padon ka jod bhi a = 1, b = -1 se milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kisi vishesh ghaat (power) ka gunank nikaalne ke liye T(r+1) ka sutra use karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: binomial theorem",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bade ghaat ke liye Pascal ka tribhuj (triangle) ya nCr ka hisaab."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: (1.01)^5 jaise aankde (numbers) ka andaza, aur probability me binomial distribution."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Vistar",
+     "(a + b)^n = Sum nCr a^(n-r) b^r"
+    ],
+    [
+     "General term",
+     "T(r+1) = nCr a^(n-r) b^r"
+    ],
+    [
+     "Gunankon ka jod",
+     "2^n"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pascal triangle",
+   "text": "Pascal ka tribhuj 6 panktiyon tak banao aur gunank likho. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "binomial theorem"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Vistar",
+     "(a + b)^n = Sum nCr a^(n-r) b^r"
+    ],
+    [
+     "General term",
+     "T(r+1) = nCr a^(n-r) b^r"
+    ],
+    [
+     "Gunankon ka jod",
+     "2^n"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Vistar - (a + b)^n = Sum nCr a^(n-r) b^r; General term - T(r+1) = nCr a^(n-r) b^r; Gunankon ka jod - 2^n",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Vistar ka sutra kya hai?",
+         "a": "(a + b)^n = Sum nCr a^(n-r) b^r"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar General term ka sutra kya hai?",
+         "a": "T(r+1) = nCr a^(n-r) b^r"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: general term T(r+1) aur madhya pad - dono ke sawaal aate hain."
+  }
+ ]
+}

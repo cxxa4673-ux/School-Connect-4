@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 15,
+  "chapterTitle": "On the Face of It",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "On the Face of It",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vistas - 6"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: on the face of it",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Susan Hill ka natak - Derry (chehre par nishan) aur Mr. Lamb (aka pair)."
+  },
+  {
+   "type": "p",
+   "text": "Derry society se door - log usse dar kar door rehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Mr. Lamb ki jhopdi - seb ke ped, makkhiyan aur ek ajeeb santosh."
+  },
+  {
+   "type": "p",
+   "text": "Mr. Lamb kehta hai - andar dekho, bahar nahi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Derry dhire-dhire khul jaata hai - nayi soch."
+  },
+  {
+   "type": "p",
+   "text": "Ant me Mr. Lamb ki maut (seedhi se gir kar) - Derry ka sabak."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sharirik kamzori se badhkar andar ki khoobi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: on the face of it",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me \"disability aur samajik drishti\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Vishwas"
+   ],
+   "rows": [
+    [
+     "Derry",
+     "kadwa sach"
+    ],
+    [
+     "Lamb",
+     "sakaratmak soch"
+    ],
+    [
+     "Society",
+     "gair-zimmedar"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Empathy walk",
+   "text": "Ek din kisi divyang ki zaroorat samjho aur madad karo - 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "on the face of it"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Derry",
+     "kadwa sach"
+    ],
+    [
+     "Lamb",
+     "sakaratmak soch"
+    ],
+    [
+     "Society",
+     "gair-zimmedar"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Patra: Derry - kadwa sach; Lamb - sakaratmak soch; Society - gair-zimmedar",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Derry ka vishwas kya hai?",
+         "a": "kadwa sach"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Lamb ka vishwas kya hai?",
+         "a": "sakaratmak soch"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Patra ke aadhaar par patra aur vishwas ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Derry ka badlav aur Mr. Lamb ka sandesh - 5 mark."
+  }
+ ]
+}

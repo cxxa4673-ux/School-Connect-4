@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 4,
+  "chapterTitle": "Animal Kingdom",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Animal Kingdom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Animal Kingdom - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: animal kingdom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Animal vargikaran ka aadhar: koshika ki sankhya, koshika-sthariya (tissue), shaariy (coelom), bhaag."
+  },
+  {
+   "type": "p",
+   "text": "Porifera (sponge) se lekar Chordata tak kram me vargikaran."
+  },
+  {
+   "type": "p",
+   "text": "Coelenterata (jellyfish), Ctenophora, Platyhelminthes (flatworm), Aschelminthes (roundworm)."
+  },
+  {
+   "type": "p",
+   "text": "Annelida (kainchua), Arthropoda (sabse bada sangh - keede, makkhi), Mollusca (snaayil), Echinodermata (starfish)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hemichordata, Chordata: Protochordata, Vertebrata (machhli, mendhak, sarisrap, pakshi, stanapayi)."
+  },
+  {
+   "type": "p",
+   "text": "Vertebrata ke 5 varga: Pisces, Amphibia, Reptilia, Aves, Mammalia."
+  },
+  {
+   "type": "p",
+   "text": "Symmetry (kram-rachana), khokhle (body cavity) aur bhaag (segments) ke naam sahi likho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: animal kingdom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Animal kingdom ka manav jeevan me mahatva (khaana, dawa, paryavaran)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sangh",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Arthropoda",
+     "keede, makkhi, jhinga"
+    ],
+    [
+     "Annelida",
+     "kainchua"
+    ],
+    [
+     "Mollusca",
+     "snaayil, octopus"
+    ],
+    [
+     "Chordata",
+     "machhli, pakshi, manushya"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Animal chart",
+   "text": "Kisi ek sangh ka chhota chart banao - 5 jaanwar aur unke gun."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "animal kingdom"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Arthropoda",
+     "keede, makkhi, jhinga"
+    ],
+    [
+     "Annelida",
+     "kainchua"
+    ],
+    [
+     "Mollusca",
+     "snaayil, octopus"
+    ],
+    [
+     "Chordata",
+     "machhli, pakshi, manushya"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sangh: Arthropoda - keede, makkhi, jhinga; Annelida - kainchua; Mollusca - snaayil, octopus; Chordata - machhli, pakshi, manushya",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Arthropoda ka udaharan kya hai?",
+         "a": "keede, makkhi, jhinga"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Annelida ka udaharan kya hai?",
+         "a": "kainchua"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sangh ke aadhaar par sangh aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Arthropods/Annelida/Mollusca/Chordata ke udaharan - yaad rakho."
+  }
+ ]
+}

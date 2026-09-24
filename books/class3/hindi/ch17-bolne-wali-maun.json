@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 17,
+  "chapterTitle": "Bolne Wali Maun (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Bolne Wali Maun (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bolne Wali Maun (Kahani) - kahani | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "\"Bolne wali maun (silence)\" - mazedaar aur gehri kahani."
+  },
+  {
+   "type": "p",
+   "text": "Kabhi chup rehna bhi bolna hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Samajh aur sabra se baat samajh aati hai."
+  },
+  {
+   "type": "p",
+   "text": "Kalpana (imagination) aur hasya ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: samvaad, samajh aur kalpana."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Maun",
+     "silence"
+    ],
+    [
+     "Samvaad",
+     "dialogue"
+    ],
+    [
+     "Sabra",
+     "patience"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Maun kaise bolti hai?",
+    "Kahani ka sandesh kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Silence minute",
+   "text": "1 minute chup raho aur aawazein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "maun",
+    "bolna",
+    "samajh",
+    "kahani"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"Maun\" ka matlab?",
+       "options": [
+        "chup",
+        "shor",
+        "gaana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kabhi chup rehna kaisa hai?",
+       "options": [
+        "achha",
+        "bura",
+        "galat"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Samvaad ka matlab likho.",
+       "a": "Baat-cheet."
+      },
+      {
+       "q": "Chup rehne ka ek fayda likho.",
+       "a": "Galti kam hoti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: \"Bolne wali maun (silence)\" - mazedaar aur gehri kahani. Kabhi chup rehna bhi bolna hota hai."
+      },
+      {
+       "q": "Chup rehne aur bolne par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "5 minute chup raho aur kya sunai diya likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ke sandesh ko ek line me likho."
+  }
+ ]
+}

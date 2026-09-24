@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 1,
+  "chapterTitle": "Solutions",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Solutions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Solutions - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: solutions",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vilayan (solution) = vilayak (solvent) + vilay (solute); do ya zyada padarth ka sammishran."
+  },
+  {
+   "type": "p",
+   "text": "Sammishran ke prakar: thos, drav aur gas me vilayan; 9 prakar ke vilayan."
+  },
+  {
+   "type": "p",
+   "text": "Sadrata (concentration) ke prakar: dravyaman pratishat, molarta, molalata, ppm."
+  },
+  {
+   "type": "p",
+   "text": "Molarta M = mole solute / litre solution; molalata m = mole solute / kg solvent."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: solutions"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Raoult ka niyam: p = p0 x x(solvent); vaashp dabav ke saath sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Aadarsh aur anaadarsh vilayan - dhanatmak aur rinatmak vichalan."
+  },
+  {
+   "type": "p",
+   "text": "Colligative gun (sankhya par nirbhar): vaashp dabav ka giraavat, kvaank badhna, himank girna, parishravan (osmosis)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Aadha glass paani me 3 chammach namak/cheeni gholo - kaunsi jaldi ghulti hai? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Van't Hoff gunak (i) - dissociate/associate hone par theek karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: salting, blood me osmosis, aur anti-freeze."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Molarta",
+     "mole / L"
+    ],
+    [
+     "Raoult",
+     "p = p0 x"
+    ],
+    [
+     "Himank giraavat",
+     "dTf = Kf m"
+    ],
+    [
+     "Osmotic dabav",
+     "pi = C R T"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Salt effect",
+   "text": "Aadha glass paani me 3 chammach namak/cheeni gholo - kaunsi jaldi ghulti hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "solutions"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Molarta",
+     "mole / L"
+    ],
+    [
+     "Raoult",
+     "p = p0 x"
+    ],
+    [
+     "Himank giraavat",
+     "dTf = Kf m"
+    ],
+    [
+     "Osmotic dabav",
+     "pi = C R T"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Molarta - mole / L; Raoult - p = p0 x; Himank giraavat - dTf = Kf m; Osmotic dabav - pi = C R T",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Molarta ka sutra kya hai?",
+         "a": "mole / L"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Raoult ka sutra kya hai?",
+         "a": "p = p0 x"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: molarta, Raoult aur colligative ke numerical - pakke karo."
+  }
+ ]
+}

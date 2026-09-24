@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 7,
+  "chapterTitle": "Atithidevo Bhava (Atithi Satkar)",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Atithidevo Bhava (Atithi Satkar)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Atithidevo Bhava (Atithi Satkar) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Atithidevo bhava\" - atithi bhagwan ke samaan."
+  },
+  {
+   "type": "p",
+   "text": "Atithi ka samman aur seva hamari sanskriti."
+  },
+  {
+   "type": "p",
+   "text": "Atithi, satkar, swagat - shabd."
+  },
+  {
+   "type": "p",
+   "text": "Mehman ke saath vinamrata (humility)."
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit me aadar ke vakya banao."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sanskriti aur samman."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "atithih",
+     "mehman"
+    ],
+    [
+     "devah",
+     "bhagwan"
+    ],
+    [
+     "bhava",
+     "bano"
+    ],
+    [
+     "satkarah",
+     "satkar"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Atithidevo bhava\" ka arth?",
+    "Atithi ka samman kaise karein?",
+    "Ek vakya banao?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Welcome line",
+   "text": "Mehman ko swagat ka Sanskrit vakya bolo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "atithih",
+    "devah",
+    "satkarah",
+    "swagatam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "atithih ka matlab kya hai?",
+       "options": [
+        "atithih - mehman",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "\"Atithidevo bhava\" - atithi bhagwan ke samaan",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Atithidevo bhava\" - atithi bhagwan ke samaan. Atithi ka samman aur seva hamari sanskriti."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Atithidevo bhava\" - atithi bhagwan ke samaan. Atithi ka samman aur seva hamari sanskriti."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: \"Atithidevo bhava\" - atithi bhagwan ke samaan. Atithi ka samman aur seva hamari sanskriti."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Atithidevo bhava\" - atithi bhagwan ke samaan. Atithi ka samman aur seva hamari sanskriti."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: ek purana vaakya ya Sanskrit subhashit yaad karo."
+  }
+ ]
+}

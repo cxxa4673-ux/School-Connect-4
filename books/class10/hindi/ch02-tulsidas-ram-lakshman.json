@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Tulsidas - Ram-Lakshman-Parshuram Samvad",
+  "level": "secondary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Tulsidas - Ram-Lakshman-Parshuram Samvad",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: tulsidas, ram, parshuram, awadhi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad."
+  },
+  {
+   "type": "p",
+   "text": "Parshuram ka krodh aur Ram ka dhairya."
+  },
+  {
+   "type": "p",
+   "text": "Vinamrata (humility) aur veerta ka mel."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Awadhi bhasha aur doha-chaupai."
+  },
+  {
+   "type": "p",
+   "text": "Ram ka charitra - maryada purushottam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: tulsidas, ram, parshuram, awadhi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: itihas, charitra aur bhakti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Samvad",
+     "dialogue"
+    ],
+    [
+     "Krodh",
+     "anger"
+    ],
+    [
+     "Maryada",
+     "dignity"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dialogue act",
+   "text": "2 dost ke beech samvad likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tulsidas",
+    "ram",
+    "parshuram",
+    "awadhi"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Samvad",
+     "dialogue"
+    ],
+    [
+     "Krodh",
+     "anger"
+    ],
+    [
+     "Maryada",
+     "dignity"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Samvad - dialogue; Krodh - anger; Maryada - dignity",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Samvad ka arth kya hai?",
+         "a": "dialogue"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Krodh ka arth kya hai?",
+         "a": "anger"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chhand (doha-chaupai) aur bhasha (Awadhi) likho."
+  }
+ ]
+}

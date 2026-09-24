@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 12,
+  "chapterTitle": "Atoms",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Atoms",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Atoms - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: atoms",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak."
+  },
+  {
+   "type": "p",
+   "text": "Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum."
+  },
+  {
+   "type": "p",
+   "text": "Bohr ka model: sthir kakshaayein (stationary orbits); urja ka quantization."
+  },
+  {
+   "type": "p",
+   "text": "Kakhya ki trijya r_n = n^2 x 0.53 angstrom (hydrogen)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Urja: E_n = -13.6/n^2 eV."
+  },
+  {
+   "type": "p",
+   "text": "Hydrogen spectrum ki shreniyaan: Lyman (UV), Balmer (visible), Paschen (IR)."
+  },
+  {
+   "type": "p",
+   "text": "Foton ka utsarg (emission) aur avshoshan (absorption) - spectrum me rekhaayein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: atoms",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "De Broglie aur Bohr model ka mel - tarang aur kan dono."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: laser, atomic clock aur spectroscopy."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shreni",
+    "Kshetra"
+   ],
+   "rows": [
+    [
+     "Lyman",
+     "ultraviolet"
+    ],
+    [
+     "Balmer",
+     "visible"
+    ],
+    [
+     "Paschen",
+     "infrared"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Spectrum look",
+   "text": "Neon bulb aur sodium lamp ki roshni ka rang likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "atoms"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Lyman",
+     "ultraviolet"
+    ],
+    [
+     "Balmer",
+     "visible"
+    ],
+    [
+     "Paschen",
+     "infrared"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shreni: Lyman - ultraviolet; Balmer - visible; Paschen - infrared",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Lyman ka kshetra kya hai?",
+         "a": "ultraviolet"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Balmer ka kshetra kya hai?",
+         "a": "visible"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shreni ke aadhaar par shreni aur kshetra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: E_n = -13.6/n^2 aur spectrum shreniyaan - bahut poochha jaata hai."
+  }
+ ]
+}

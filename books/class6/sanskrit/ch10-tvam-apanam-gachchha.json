@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 10,
+  "chapterTitle": "Tvam Apanam Gachchha (Bazaar)",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Tvam Apanam Gachchha (Bazaar)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Tvam Apanam Gachchha (Bazaar) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Tvam apanam gachchha\" - tum dukaan par jaao."
+  },
+  {
+   "type": "p",
+   "text": "Aapana (dukaan) me kya-kya milta hai?"
+  },
+  {
+   "type": "p",
+   "text": "Kray-vikray (kharidna-bechana) ke shabd."
+  },
+  {
+   "type": "p",
+   "text": "Mulya (price) poochhne ke vakya - \"kati mulyam?\""
+  },
+  {
+   "type": "p",
+   "text": "Vinamrata se baat karo."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: vyavhaar aur samvad."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "apanam",
+     "dukaan"
+    ],
+    [
+     "gachchha",
+     "jaao"
+    ],
+    [
+     "mulyam",
+     "price"
+    ],
+    [
+     "kray",
+     "kharidna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dukaan ko Sanskrit me kya kehte hain?",
+    "Price poochhne ka vakya banao?",
+    "Samvad likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Market talk",
+   "text": "Dukaan ka 4 line samvad Sanskrit me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "apanam",
+    "gachchha",
+    "mulyam",
+    "kray"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "apanam ka matlab kya hai?",
+       "options": [
+        "apanam - dukaan",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "\"Tvam apanam gachchha\" - tum dukaan par jaao",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Tvam apanam gachchha\" - tum dukaan par jaao. Aapana (dukaan) me kya-kya milta hai?"
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Tvam apanam gachchha\" - tum dukaan par jaao. Aapana (dukaan) me kya-kya milta hai?"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: \"Tvam apanam gachchha\" - tum dukaan par jaao. Aapana (dukaan) me kya-kya milta hai?"
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Tvam apanam gachchha\" - tum dukaan par jaao. Aapana (dukaan) me kya-kya milta hai?"
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: samvad jodi me bol kar abhyas karo."
+  }
+ ]
+}

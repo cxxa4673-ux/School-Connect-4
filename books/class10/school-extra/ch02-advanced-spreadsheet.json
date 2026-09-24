@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 2,
+  "chapterTitle": "IT 402: Electronic Spreadsheet (Advanced)",
+  "level": "secondary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "IT 402: Electronic Spreadsheet (Advanced)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT 402: Electronic Spreadsheet (Advanced) (Information Technology (IT 402)) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vlookup, macro, consolidate, reference",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Cell reference - relative, absolute ($A$1), mixed."
+  },
+  {
+   "type": "p",
+   "text": "Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF."
+  },
+  {
+   "type": "p",
+   "text": "Consolidating aur linking sheets."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sort, filter aur conditional formatting."
+  },
+  {
+   "type": "p",
+   "text": "Macro se dohraya jaane wala kaam automatic."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: vlookup, macro, consolidate, reference",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Function",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "VLOOKUP",
+     "line me dhoondhna"
+    ],
+    [
+     "SUMIF",
+     "shart se jod"
+    ],
+    [
+     "Macro",
+     "automatic kaam"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Lookup demo",
+   "text": "Table se VLOOKUP ke saath marks nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vlookup",
+    "macro",
+    "consolidate",
+    "reference"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "VLOOKUP",
+     "line me dhoondhna"
+    ],
+    [
+     "SUMIF",
+     "shart se jod"
+    ],
+    [
+     "Macro",
+     "automatic kaam"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Function: VLOOKUP - line me dhoondhna; SUMIF - shart se jod; Macro - automatic kaam",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar VLOOKUP ka kaam kya hai?",
+         "a": "line me dhoondhna"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar SUMIF ka kaam kya hai?",
+         "a": "shart se jod"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Function ke aadhaar par function aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 6,
+  "chapterTitle": "Political Science (Rajnitishastra)",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Political Science (Rajnitishastra)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Political Science (Rajnitishastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: political science (rajnitishastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rajneeti vigyan - satta (power), shasan aur samaj."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ka samvidhan (constitution) - 1950 me lagu."
+  },
+  {
+   "type": "p",
+   "text": "Samvidhan sabha aur Dr. B.R. Ambedkar ka yogdan."
+  },
+  {
+   "type": "p",
+   "text": "Mool adhikar (fundamental rights) aur mool kartavya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Loktantra (democracy) - janta ka shasan, chunav aur samanata."
+  },
+  {
+   "type": "p",
+   "text": "Rajya ke ang: vidhayika, karyapalika, nyaypalika."
+  },
+  {
+   "type": "p",
+   "text": "Sanghvad (federalism) - kendra aur rajya ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Rajneetik siddhant (theory): swatantrata, samanata, nyay."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: political science (rajnitishastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Panchayati raj aur sthaaniya shasan."
+  },
+  {
+   "type": "p",
+   "text": "Nagrik (citizen) ki bhumika - vote, jaagrukta, aur kanoon ka palan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sangathan",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Vidhayika",
+     "kanoon banana"
+    ],
+    [
+     "Karyapalika",
+     "lagu karna"
+    ],
+    [
+     "Nyaypalika",
+     "nyay dena"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rights chart",
+   "text": "Apni class ke liye 5 adhikar aur 3 kartavya likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "political science (rajnitishastra)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Vidhayika",
+     "kanoon banana"
+    ],
+    [
+     "Karyapalika",
+     "lagu karna"
+    ],
+    [
+     "Nyaypalika",
+     "nyay dena"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sangathan: Vidhayika - kanoon banana; Karyapalika - lagu karna; Nyaypalika - nyay dena",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Vidhayika ka kaam kya hai?",
+         "a": "kanoon banana"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Karyapalika ka kaam kya hai?",
+         "a": "lagu karna"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sangathan ke aadhaar par sangathan aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: adhikar, kartavya aur samvidhan ke anuchchhed - yaad rakho."
+  }
+ ]
+}

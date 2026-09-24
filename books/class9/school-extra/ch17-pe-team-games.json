@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 17,
+  "chapterTitle": "Physical Education: Team Games and Rules",
+  "level": "secondary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Physical Education: Team Games and Rules",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Physical Education: Team Games and Rules (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: invasion, rotation, sportsmanship, scoring",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khel ke prakar - invasion, net, striking, target."
+  },
+  {
+   "type": "p",
+   "text": "Cricket, hockey, football ke main rules."
+  },
+  {
+   "type": "p",
+   "text": "Volleyball aur basketball me rotation aur scoring."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Fair play aur sportsmanship."
+  },
+  {
+   "type": "p",
+   "text": "Umpire/referee ka samman karna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: invasion, rotation, sportsmanship, scoring",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khel",
+    "Khiladi"
+   ],
+   "rows": [
+    [
+     "Football",
+     "11"
+    ],
+    [
+     "Basketball",
+     "5"
+    ],
+    [
+     "Volleyball",
+     "6"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make a court",
+   "text": "Ek khel ka court diagram banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "invasion",
+    "rotation",
+    "sportsmanship",
+    "scoring"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Football",
+     "11"
+    ],
+    [
+     "Basketball",
+     "5"
+    ],
+    [
+     "Volleyball",
+     "6"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Khel: Football - 11; Basketball - 5; Volleyball - 6",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Football ka khiladi kya hai?",
+         "a": "11"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Basketball ka khiladi kya hai?",
+         "a": "5"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Khel ke aadhaar par khel aur khiladi ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

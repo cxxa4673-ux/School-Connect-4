@@ -1,0 +1,147 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Poems: The Ball Poem, Amanda",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Poems: The Ball Poem, Amanda",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Poems"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: loss, responsibility, freedom, nagging",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi."
+  },
+  {
+   "type": "p",
+   "text": "Kavi kehte hain - \"money is external\", dhan (money) se sab kuch wapas nahi milta."
+  },
+  {
+   "type": "p",
+   "text": "Yeh pehli baar hai jab ladka \"loss\" ka dukh samajhta hai - yeh seekh growing up ka hissa hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"Amanda\" - Robin Klein: ek maa apni beti ko bahut taane (nagging) de rahi hai."
+  },
+  {
+   "type": "p",
+   "text": "Amanda ke sapne - mermaid, orphan, aur azaad rahna."
+  },
+  {
+   "type": "p",
+   "text": "Kavita kehti hai - bachchon ko khud se rehne do, unke sapne maaro mat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: loss, responsibility, freedom, nagging",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dono kavitaon me bachche ke mann ki baat hai - \"dukh aur azaadi\"."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Bachche ka bhav"
+   ],
+   "rows": [
+    [
+     "The Ball Poem",
+     "pehli baar dukh"
+    ],
+    [
+     "Amanda",
+     "taane se pareshaan"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Loss lesson",
+   "text": "Ek cheez likho jo tumne khoi aur usse kya seekha (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "loss",
+    "responsibility",
+    "freedom",
+    "nagging"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "The Ball Poem",
+     "pehli baar dukh"
+    ],
+    [
+     "Amanda",
+     "taane se pareshaan"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: \"loss\" aur \"freedom\" - dono kavitaon ka theme."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Pathan Samagri aur Abhyas",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Pathan Samagri aur Abhyas",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pathan Samagri aur Abhyas - pathan | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Aatmkatha aur sansmaran padhne ka anand."
+  },
+  {
+   "type": "p",
+   "text": "Safarnama (travelogue) - yatra ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Samvad (dialogue) likhne ka tarika."
+  },
+  {
+   "type": "p",
+   "text": "Vigyapan (advertisement) aur vigyapti."
+  },
+  {
+   "type": "p",
+   "text": "Sankshep me likhna (summarising)."
+  },
+  {
+   "type": "p",
+   "text": "Abhyas: padh kar 5 line me saar likho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vidha",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Aatmkatha",
+     "main ke roop me"
+    ],
+    [
+     "Safarnama",
+     "yatra varnan"
+    ],
+    [
+     "Samvad",
+     "do logon ki baat"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aatmkatha aur jeevani me farak?",
+    "Safarnama me kya likhte hain?",
+    "Sankshep kaise likhein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make an ad",
+   "text": "Ek chhoti vastu ka vigyapan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aatmkatha",
+    "safarnama",
+    "samvad",
+    "vigyapan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Aatmkatha kis purush me?",
+       "options": [
+        "pratham",
+        "dvitiya",
+        "tritiya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Safarnama kya hai?",
+       "options": [
+        "yatra varnan",
+        "kahani",
+        "kavita"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sankshep ka matlab likho.",
+       "a": "Chhota saar."
+      },
+      {
+       "q": "Samvad kya hai?",
+       "a": "Do vyaktiyon ki baat-cheet."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek aatmkatha ki 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Ek safarnama likho (6 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek vigyapan banao kisi cheez ka (5 line).",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: samvad me vakya chhote rakho."
+  }
+ ]
+}

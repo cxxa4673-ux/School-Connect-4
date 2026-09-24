@@ -1,0 +1,209 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Predicting What Comes Next: Sequences and Progressions",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Predicting What Comes Next: Sequences and Progressions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Anukram aur shreni - agla number kaun?"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, sequence, AP, GP, Fibonacci",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anukram (sequence) sankhyaon ki suchi hai jisme kram (order) ka matlab hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Samaan antar wali shreni = AP (arithmetic progression); jaise 3, 7, 11, 15 (d = 4)."
+  },
+  {
+   "type": "p",
+   "text": "AP ka nth pad: an = a + (n - 1)d."
+  },
+  {
+   "type": "p",
+   "text": "n pado ka jod: Sn = n/2 [2a + (n - 1)d] ya n/2 (a + l)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Guna-antar (geometric progression, GP): har pad pichhle ko ek hi sankhya se guna karta hai - 2, 6, 18 (r = 3)."
+  },
+  {
+   "type": "p",
+   "text": "Varg sankhyaon ka anukram: 1, 4, 9, 16 - antar badalta hai (1, 3, 5, 7) - yeh AP nahi."
+  },
+  {
+   "type": "p",
+   "text": "Pattern dhoondhna ganit ki asli taakat hai - agla pad, padon ka jod aur niyam nikaalna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, sequence, AP, GP, Fibonacci",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bachat yojana, seedhi ke podon ka ghera, aur population growth."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "AP 5, 9, 13, ... ka 10va pad nikaalo.",
+   "text": "a = 5, d = 4; a10 = 5 + 9x4 = 41."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Anukram",
+    "Prakar",
+    "Niyam"
+   ],
+   "rows": [
+    [
+     "2, 4, 6, 8",
+     "AP (d = 2)",
+     "an = 2n"
+    ],
+    [
+     "3, 9, 27",
+     "GP (r = 3)",
+     "an = 3^n"
+    ],
+    [
+     "1, 4, 9, 16",
+     "varg",
+     "an = n^2"
+    ],
+    [
+     "1, 1, 2, 3, 5",
+     "Fibonacci",
+     "an = a(n-1) + a(n-2)"
+    ]
+   ],
+   "widths": [
+    150,
+    140,
+    193
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Save smart",
+   "text": "Ek parivar har mahine 100 rupaye se bachat shuru karta hai aur har mahine 50 badhata hai. 12 mahine me kul bachat nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sequence",
+    "AP",
+    "GP",
+    "Fibonacci",
+    "sum"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "2, 4, 6, 8",
+     "AP (d = 2)"
+    ],
+    [
+     "3, 9, 27",
+     "GP (r = 3)"
+    ],
+    [
+     "1, 4, 9, 16",
+     "varg"
+    ],
+    [
+     "1, 1, 2, 3, 5",
+     "Fibonacci"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Anukram: 2, 4, 6, 8 - AP (d = 2); 3, 9, 27 - GP (r = 3); 1, 4, 9, 16 - varg; 1, 1, 2, 3, 5 - Fibonacci",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar 2, 4, 6, 8 ka prakar kya hai?",
+         "a": "AP (d = 2)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar 3, 9, 27 ka prakar kya hai?",
+         "a": "GP (r = 3)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Anukram ke aadhaar par anukram aur prakar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Pattern pehchaano - ganit khud jawaab de dega."
+  }
+ ]
+}

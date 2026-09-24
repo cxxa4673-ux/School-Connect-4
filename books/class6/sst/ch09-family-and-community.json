@@ -1,0 +1,155 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "chapterNo": 9,
+  "chapterTitle": "Family and Community",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Family and Community",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Parivaar chhota ho ya bada - sabse pehli paathshala!"
+  },
+  {
+   "type": "p",
+   "text": "Parivaar ke prakar: ekal (nuclear - maa-baap-bachche) aur sanyukt (joint - dada-dadi, chacha-chachi ke saath)."
+  },
+  {
+   "type": "p",
+   "text": "Parivaar me hum bhasha, aadar, sahajog aur parampara seekhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Samuday (community) ek bade parivaar jaisa hota hai - padosi, mohalla, gaon, muhalla."
+  },
+  {
+   "type": "p",
+   "text": "Samuday ki bhalai ke liye panchayat, mohalla samiti, samaroh aur sahyog kaam karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Migrating parivaar naye samuday me jaate hain - aur naye riti-riwaz seekhte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Parivaar",
+    "Sadasya"
+   ],
+   "rows": [
+    [
+     "Ekal (nuclear)",
+     "maa, papa, bachche"
+    ],
+    [
+     "Sanyukt (joint)",
+     "dada-dadi, chacha, cousins"
+    ],
+    [
+     "Samuday",
+     "padosi, mohalla, gaon"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ekal aur sanyukt parivaar me farak batao.",
+    "Samuday kya hota hai?",
+    "Parivaar me hum kya seekhte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family tree",
+   "text": "Apne parivaar ka vriksh (tree) banao - dada-dadi se lekar tum tak. Har naam ke aage kaam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "parivaar (family)",
+    "samuday (community)",
+    "sahayog (cooperation)",
+    "parampara (tradition)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ekal parivaar me kitne log hote hain?",
+       "options": [
+        "maa-papa-bachche",
+        "poora gaon",
+        "sirf dada-dadi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samuday ka udaharan?",
+       "options": [
+        "mohalla",
+        "ek vyakti",
+        "ek kamra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parivaar ki sabse badi seekh?",
+       "options": [
+        "aadar aur sahyog",
+        "jhagda",
+        "chup rehna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sanyukt parivaar me kaun-kaun rehte hain?",
+       "a": "Dada-dadi, maa-papa, chacha-chachi, bachche."
+      },
+      {
+       "q": "Samuday me kaise madad milti hai?",
+       "a": "Padosi, panchayat aur swayansevak mil kar madad karte hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne parivaar ke 5 sadasya likho aur ek-ek ki khaas baat likho.",
+       "a": "Apne shabdon me likho: Parivaar ke prakar: ekal (nuclear - maa-baap-bachche) aur sanyukt (joint - dada-dadi, chacha-chachi ke saath). Parivaar me hum bhasha, aadar, sahajog aur parampara seekhte hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Parivaar aur samuday - dono se hum seekhte hain."
+  }
+ ]
+}

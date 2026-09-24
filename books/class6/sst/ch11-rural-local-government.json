@@ -1,0 +1,159 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "chapterNo": 11,
+  "chapterTitle": "Grassroots Democracy – Part 2: Local Government in Rural Areas",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Grassroots Democracy – Part 2: Local Government in Rural Areas",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gram Panchayat - gaon ki apni sarkar!"
+  },
+  {
+   "type": "p",
+   "text": "Gaon ki sarkar ko Gram Panchayat kehte hain. Iske pramukh Sarpanch (ya Gram Pradhan) hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Gram Panchayat ke kaam: sadak, naali, street light, paani, safai, school aur swasthya ki suvidha."
+  },
+  {
+   "type": "p",
+   "text": "Gram Sabha ke saare vayask gaon-wale milte hain aur faisle lete hain. Panchayat ke kharch ka hisaab Gram Sabha me rakha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Gram Panchayat ko sarkar se paisa milta hai aur gaon ke log bhi \"shramdaan\" karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Panchayat ke chunav me 1/3 seat mahilaon ke liye aarakshit hoti hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Kaun kare"
+   ],
+   "rows": [
+    [
+     "Sadak aur naali",
+     "Panchayat"
+    ],
+    [
+     "School",
+     "Panchayat + sarkar"
+    ],
+    [
+     "Safai aur paani",
+     "Panchayat"
+    ],
+    [
+     "Faisla",
+     "Gram Sabha"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sarpanch ka kaam kya hai?",
+    "Gram Sabha me kaun-kaun shaamil hote hain?",
+    "Mahilaon ke liye kitni seat aarakshit hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Gaon plan",
+   "text": "Apne gaon/mohalle me 3 samasya likho aur unke 3 sujhav. Batao panchayat kaun sa kaam kar sakti hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gram panchayat",
+    "sarpanch",
+    "gram sabha",
+    "shramdaan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Gaon ki sarkar ka pramukh?",
+       "options": [
+        "sarpanch",
+        "sachiv",
+        "sipahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gram Sabha me kaun shaamil hote hain?",
+       "options": [
+        "gaon ke vayask",
+        "sirf bachche",
+        "sirf panchayat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Panchayat ke chunav me mahilaon ke liye kitna aarakshan?",
+       "options": [
+        "1/3",
+        "1/2",
+        "koi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Panchayat ke 3 kaam likho.",
+       "a": "Sadak, paani, safai/school."
+      },
+      {
+       "q": "Shramdaan kya hai?",
+       "a": "Gaon-walon ka apne haathon se milkar kaam karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek gaon ki samasya chuno aur likho panchayat usko kaise theek kar sakti hai - 4 line.",
+       "a": "Apne shabdon me likho: Gaon ki sarkar ko Gram Panchayat kehte hain. Iske pramukh Sarpanch (ya Gram Pradhan) hote hain. Gram Panchayat ke kaam: sadak, naali, street light, paani, safai, school aur swasthya ki suvidha."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Gaon ki samasya gaon wale milkar hi suljha sakte hain."
+  }
+ ]
+}

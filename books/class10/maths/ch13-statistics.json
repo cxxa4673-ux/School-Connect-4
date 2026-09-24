@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 13,
+  "chapterTitle": "Statistics",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Statistics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Data se nateeja - mean, median aur mode."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, mean, median, mode, bahulyak varg",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mean (ausat) = sabhi maan ka jod / kul sankhya (pratyaksh vidhi)."
+  },
+  {
+   "type": "p",
+   "text": "Median: data ko kram me lagao; n visham to ((n+1)/2)va maan; n sam to beech ke do ka average."
+  },
+  {
+   "type": "p",
+   "text": "Mode: sabse zyada baar aane wala maan (ya badhati varg)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Varg (class) wale data me: varg-chinh (class mark) = (nimn + uchch seema)/2; mean = Sum(fi xi)/Sumfi."
+  },
+  {
+   "type": "p",
+   "text": "Bahulyak (modal class): sabse zyada aavritti wala varg; bahulyak = l + [(f1-f0)/(2f1-f0-f2)] x h."
+  },
+  {
+   "type": "p",
+   "text": "Madhyak (median) varg wale data me: median = l + [(n/2 - cf)/f] x h."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, mean, median, mode, bahulyak varg",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board tip: mean-median-mode me formula likhna aur table banana - dono ke marks milte hain."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Data 2, 4, 4, 6, 9 ka mean, median aur mode nikaalo.",
+   "text": "Mean = 25/5 = 5; median (5 maan) = 4; mode = 4 (sabse zyada baar)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Kab use karein"
+   ],
+   "rows": [
+    [
+     "Mean",
+     "aam ausat"
+    ],
+    [
+     "Median",
+     "beech ka maan"
+    ],
+    [
+     "Mode",
+     "sabse aam maan"
+    ]
+   ],
+   "widths": [
+    130,
+    353
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class survey",
+   "text": "Apni class ke 20 bachchon ki unchaai naapo. Mean, median aur mode nikaalo aur tulo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mean",
+    "median",
+    "mode",
+    "bahulyak varg",
+    "varg-chinh"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Mean",
+     "aam ausat"
+    ],
+    [
+     "Median",
+     "beech ka maan"
+    ],
+    [
+     "Mode",
+     "sabse aam maan"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Mean - aam ausat; Median - beech ka maan; Mode - sabse aam maan",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Mean ka kab use karein kya hai?",
+         "a": "aam ausat"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Median ka kab use karein kya hai?",
+         "a": "beech ka maan"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur kab use karein ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: statistics me table banane se 2 mark pakka milte hain."
+  }
+ ]
+}

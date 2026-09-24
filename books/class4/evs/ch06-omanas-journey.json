@@ -1,0 +1,126 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 6,
+  "chapterTitle": "Omana's Journey",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Omana's Journey",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Omana pehli baar train me baithi - station, ticket, berth, sab naya!"
+  },
+  {
+   "type": "p",
+   "text": "Omana apne maa-baap ke saath Kerala se Ahmedabad jaa rahi thi."
+  },
+  {
+   "type": "p",
+   "text": "Station par bahut bheed thi - gaadiyan, coolie, chart dekhne wale log."
+  },
+  {
+   "type": "p",
+   "text": "Train me usne bistar bichhaya, khana khaaya aur khidki se bahar dekha."
+  },
+  {
+   "type": "p",
+   "text": "Usne seekha: ticket sambhal kar rakhna aur apne samaan ka dhyaan rakhna."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Omana kahan jaa rahi thi?",
+    "Station par usne kya-kya dekha?",
+    "Train me safar ke liye kya zaroori hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Safar list",
+   "text": "Train safar ke liye 6 cheezein likho jo saath rakhna zaroori hai (ticket, paani, khana...). Chitra banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "train",
+    "station",
+    "ticket",
+    "berth"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Omana kis gaadi me safar kar rahi thi?",
+       "options": [
+        "train",
+        "bus",
+        "hawai jahaz"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Train me sone ki jagah ko kya kehte hain?",
+       "options": [
+        "berth",
+        "seat",
+        "platform"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Safar me kya sambhal kar rakhna chahiye?",
+       "options": [
+        "ticket aur samaan",
+        "khel",
+        "kitaab"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Station par kaam karne wale do logon ke naam likho.",
+       "a": "Coolie aur ticket checker."
+      },
+      {
+       "q": "Omana ne khidki se kya dekha?",
+       "a": "Khet, gaadiyan aur nadi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne kisi safar ke baare me 4 line likho.",
+       "a": "Apne shabdon me likho: Omana apne maa-baap ke saath Kerala se Ahmedabad jaa rahi thi. Station par bahut bheed thi - gaadiyan, coolie, chart dekhne wale log."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Safar me ticket aur samaan ka dhyaan rakho - aur maza bhi lo."
+  }
+ ]
+}

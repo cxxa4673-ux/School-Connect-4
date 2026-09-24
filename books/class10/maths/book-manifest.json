@@ -1,0 +1,57 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "tagline": "Board exam ke liye - NCERT 10 Maths ke 14 adhyayon par apni writing, solved examples aur tips ke saath",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class10/maths/ch01-real-numbers.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch02-polynomials.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch03-linear-equations.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch04-quadratic-equations.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch05-arithmetic-progressions.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch06-triangles.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch07-coordinate-geometry.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch08-trigonometry.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch09-applications-trigonometry.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch10-circles.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch11-areas-related-circles.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch12-surface-areas-volumes.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch13-statistics.json",
+  "/home/user/School-Connect-4/books/class10/maths/ch14-probability.json"
+ ],
+ "coverArt": "books/assets/senior-maths-board.jpg",
+ "howToUse": "Har chapter me pehle concept padho, solved example khud dobara karo, phir Abhyas likho. Formula ka ek alag register banao - board se pehle wahin se revise karo. Answer key har chapter ke ant me hai.",
+ "boardPattern": [
+  [
+   "Section A",
+   "20 MCQ + assertion-reason (1 mark)",
+   "20"
+  ],
+  [
+   "Section B",
+   "5 very short answer (2 marks)",
+   "10"
+  ],
+  [
+   "Section C",
+   "6 short answer (3 marks)",
+   "18"
+  ],
+  [
+   "Section D",
+   "4 long answer (5 marks)",
+   "20"
+  ],
+  [
+   "Section E",
+   "3 case-study based (4 marks)",
+   "12"
+  ]
+ ],
+ "boardTotal": "80 marks theory + 20 internal  |  3 hours  |  38 questions"
+}

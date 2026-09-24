@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 5,
+  "chapterTitle": "Molecular Basis of Inheritance",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Molecular Basis of Inheritance",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Molecular Basis of Inheritance - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: molecular basis of inheritance",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anuvanshikta ka aadhar DNA; DNA ek polymer - nucleotide se banta."
+  },
+  {
+   "type": "p",
+   "text": "DNA ka dhanch (Watson-Crick): double helix, antiparallel, base pairing A-T aur G-C."
+  },
+  {
+   "type": "p",
+   "text": "DNA ka aakar 2 nm chauda; ek chakkar me 10 base pair."
+  },
+  {
+   "type": "p",
+   "text": "DNA ki dvitva-kriya (replication) - semi-conservative."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "DNA se RNA (transcription) - RNA polymerase; promoter aur terminator."
+  },
+  {
+   "type": "p",
+   "text": "Genetic code - triplet, 64 codons, AUG start aur UAA/UAG/UGA stop."
+  },
+  {
+   "type": "p",
+   "text": "Translation (protein synthesis) - ribosome aur tRNA."
+  },
+  {
+   "type": "p",
+   "text": "Gene regulation - lac operon ka udaharan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: molecular basis of inheritance",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Human Genome Project (HGP) - goal aur natije."
+  },
+  {
+   "type": "p",
+   "text": "DNA fingerprinting - khoj aur adalat me upyog."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kriya",
+    "Natija"
+   ],
+   "rows": [
+    [
+     "Replication",
+     "DNA se DNA"
+    ],
+    [
+     "Transcription",
+     "DNA se RNA"
+    ],
+    [
+     "Translation",
+     "RNA se protein"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Code breaker",
+   "text": "DNA ka ek tukda likho (A-T-G-C) aur uska mRNA aur protein banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "molecular basis of inheritance"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Replication",
+     "DNA se DNA"
+    ],
+    [
+     "Transcription",
+     "DNA se RNA"
+    ],
+    [
+     "Translation",
+     "RNA se protein"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kriya: Replication - DNA se DNA; Transcription - DNA se RNA; Translation - RNA se protein",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Replication ka natija kya hai?",
+         "a": "DNA se DNA"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Transcription ka natija kya hai?",
+         "a": "DNA se RNA"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kriya ke aadhaar par kriya aur natija ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: replication, transcription aur translation - teenon ka table banao."
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 7,
+  "chapterTitle": "Alcohols, Phenols and Ethers",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Alcohols, Phenols and Ethers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Alcohols, Phenols and Ethers - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: alcohols, phenols and ethers",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Alcohol (R-OH), phenol (Ar-OH), ether (R-O-R') - oxygen wale kriya-sheel group."
+  },
+  {
+   "type": "p",
+   "text": "Nomenclature: ethanol, propan-2-ol, phenol, methoxyethane."
+  },
+  {
+   "type": "p",
+   "text": "Banane ke tarike: alkene se hydration, haloalkane se, aur carbonyl se reduction."
+  },
+  {
+   "type": "p",
+   "text": "Alcohol ke gun: H-bond ke karan uchch kvaank; paani me ghol."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: alcohols, phenols and ethers"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Phenol ka rang aur aml (acidic) - resonance ke karan H+ dena."
+  },
+  {
+   "type": "p",
+   "text": "Kriyaayein: Lucas test, oxidation (primary -> aldehyde -> acid), esterification."
+  },
+  {
+   "type": "p",
+   "text": "Phenol ki kriyaayein: electrophilic substitution (bromination, nitration), Reimer-Tiemann."
+  },
+  {
+   "type": "p",
+   "text": "Ether ke gun: kam kvaank, kam kriya-sheel, solvent ke roop me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Gud/cheeni ke ghol me yeast daal kar 1 din rakh do - kya hota hai? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Williamson synthesis se ether banta hai (SN2)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: dawa (aspirin), antiseptic (phenyl), spirit, aur solvent."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Padarth",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Alcohol",
+     "H-bond, high bp"
+    ],
+    [
+     "Phenol",
+     "acidic"
+    ],
+    [
+     "Ether",
+     "inert solvent"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fermentation",
+   "text": "Gud/cheeni ke ghol me yeast daal kar 1 din rakh do - kya hota hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "alcohols, phenols and ethers"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Alcohol",
+     "H-bond, high bp"
+    ],
+    [
+     "Phenol",
+     "acidic"
+    ],
+    [
+     "Ether",
+     "inert solvent"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Padarth: Alcohol - H-bond, high bp; Phenol - acidic; Ether - inert solvent",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Alcohol ka khaas baat kya hai?",
+         "a": "H-bond, high bp"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Phenol ka khaas baat kya hai?",
+         "a": "acidic"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Padarth ke aadhaar par padarth aur khaas baat ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: phenol ki acidity aur oxidation ke utpad - board me poochha jaata hai."
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "The Tunnel (Unit 4: Travel and Adventure)",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "The Tunnel (Unit 4: Travel and Adventure)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pahad ke andar se guzarta tunnel - andhera bhi, himmat bhi!"
+  },
+  {
+   "type": "p",
+   "text": "A train was going through the mountains. Just before a long tunnel, the lights went out."
+  },
+  {
+   "type": "p",
+   "text": "A little girl, Asha, began to cry. Her father held her hand and said, \"Look, we can still hear the wheels singing.\""
+  },
+  {
+   "type": "p",
+   "text": "The boy next to them started counting: \"One, two, three...\" Soon the whole coach joined in."
+  },
+  {
+   "type": "p",
+   "text": "Someone sang a folk song. Another told a funny story about a goat on a train."
+  },
+  {
+   "type": "p",
+   "text": "When the train came out of the tunnel, bright sunlight filled the coach and everyone clapped."
+  },
+  {
+   "type": "p",
+   "text": "Asha looked back at the dark mouth of the tunnel and said, \"It was not so long after all.\""
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tunnel me kya hua?",
+    "Logon ne andhera kaise kaata?",
+    "Asha ne ant me kya kaha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Counting game",
+   "text": "Aankh band karke 30 tak gino aur dekho kaun sabse sahi number par rukta hai. Team me khelo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tunnel",
+    "darkness",
+    "courage",
+    "company"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The lights went out before a ___",
+       "options": [
+        "tunnel",
+        "station",
+        "bridge"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The boy started ___",
+       "options": [
+        "counting",
+        "shouting",
+        "sleeping"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The coach was filled with ___ after the tunnel.",
+       "options": [
+        "sunlight",
+        "rain",
+        "smoke"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why did Asha cry?",
+       "a": "She was afraid in the dark tunnel."
+      },
+      {
+       "q": "How did the passengers help each other?",
+       "a": "They counted, sang and told stories."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines on how you stay calm in a difficult situation.",
+       "a": "Apne shabdon me likho: A train was going through the mountains. Just before a long tunnel, the lights went out. A little girl, Asha, began to cry. Her father held her hand and said, \"Look, we can still hear the wheels singing.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Andhere me saath ho to raasta chhota lagta hai."
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "The Last Lesson",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "The Last Lesson",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 1"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the last lesson",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad Alsace-Lorraine par Germany ka kabza."
+  },
+  {
+   "type": "p",
+   "text": "Franz school jaate hue darta hai - M. Hamel ne participle ke bare me poochha tha."
+  },
+  {
+   "type": "p",
+   "text": "School me ajeeb shanti - bachche shaant, gaon ke bade log peeche baithe hain."
+  },
+  {
+   "type": "p",
+   "text": "M. Hamel ne bataya - aaj French ki aakhri paath (last lesson) hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Franz ko apni laparwahi (carelessness) par pachhtava hota hai."
+  },
+  {
+   "type": "p",
+   "text": "M. Hamel ne kaha - apni bhasha ko pakad kar rakho, yeh azaadi ki kunji hai."
+  },
+  {
+   "type": "p",
+   "text": "Aakhir me M. Hamel ne blackboard par likha: \"Vive La France!\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: the last lesson",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kahani bhasha, rashtriyata aur pachhtaave ki bhaavna dikhati hai."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"Franz ka badlav aur M. Hamel ka charitran\" par sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Franz",
+     "laparwahi se pachtava"
+    ],
+    [
+     "M. Hamel",
+     "deshbhakt adhyaapak"
+    ],
+    [
+     "Gaon ke log",
+     "samman aur dukh"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Language diary",
+   "text": "Apni maatrubhasha ke 5 shabd likho jinhe tum roz bolte ho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the last lesson"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Franz",
+     "laparwahi se pachtava"
+    ],
+    [
+     "M. Hamel",
+     "deshbhakt adhyaapak"
+    ],
+    [
+     "Gaon ke log",
+     "samman aur dukh"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Patra: Franz - laparwahi se pachtava; M. Hamel - deshbhakt adhyaapak; Gaon ke log - samman aur dukh",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Franz ka khaas baat kya hai?",
+         "a": "laparwahi se pachtava"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar M. Hamel ka khaas baat kya hai?",
+         "a": "deshbhakt adhyaapak"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Patra ke aadhaar par patra aur khaas baat ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Franz aur M. Hamel ka charitran - 5-6 mark me poochha jaata hai."
+  }
+ ]
+}

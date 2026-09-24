@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 8,
+  "chapterTitle": "Water Resources",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Water Resources",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: jal sanchay, multipurpose project, bhoomigat jal, sinchai",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Paani jeevan hai - kheti, peene aur udyog ke liye zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me paani ke srot: nadi, jhilein, bhoomigat jal (ground water) aur barish."
+  },
+  {
+   "type": "p",
+   "text": "Multipurpose projects: Bhakra Nangal, Hirakud, Damodar Valley - bijli, sinchai aur flood control."
+  },
+  {
+   "type": "p",
+   "text": "Dam ke nuksaan bhi hote hain - visthapan (displacement), mitti ksharan aur nadi kae poora nahi rehna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: jal sanchay, multipurpose project, bhoomigat jal, sinchai"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jal sanchay (rainwater harvesting): chhat ka paani, talab, gaddhe, aur kuan recharge."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me bhoomigat jal (ground water) tez ghat raha hai - borewell ke karan."
+  },
+  {
+   "type": "p",
+   "text": "Rajasthan me \"tankas\" aur \"khadin\" jaise purane tarike aaj bhi kaam aate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek din me ghar me kitna paani kharch hota hai? Anuman lagao (balti gino) aur bachane ke 5 tarike likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Paani bachana har nagrik ki zimmedari hai - brush karte waqt tap band, leak theek karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Srot",
+    "Udaharan",
+    "Upyog"
+   ],
+   "rows": [
+    [
+     "Nadi",
+     "Ganga, Godavari",
+     "sinchai, peena"
+    ],
+    [
+     "Talab",
+     "Rajasthan",
+     "sanchay"
+    ],
+    [
+     "Barish",
+     "chhat jal",
+     "recharge"
+    ]
+   ],
+   "widths": [
+    130,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water audit",
+   "text": "Ek din me ghar me kitna paani kharch hota hai? Anuman lagao (balti gino) aur bachane ke 5 tarike likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jal sanchay",
+    "multipurpose project",
+    "bhoomigat jal",
+    "sinchai"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Nadi",
+     "Ganga, Godavari"
+    ],
+    [
+     "Talab",
+     "Rajasthan"
+    ],
+    [
+     "Barish",
+     "chhat jal"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Srot: Nadi - Ganga, Godavari; Talab - Rajasthan; Barish - chhat jal",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Nadi ka udaharan kya hai?",
+         "a": "Ganga, Godavari"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Talab ka udaharan kya hai?",
+         "a": "Rajasthan"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Srot ke aadhaar par srot aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dam ke fayde-nuksaan wala sawaal board me aam hai."
+  }
+ ]
+}

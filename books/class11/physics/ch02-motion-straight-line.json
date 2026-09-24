@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 2,
+  "chapterTitle": "Motion in a Straight Line",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Motion in a Straight Line",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Motion in a Straight Line - concept + numerical, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: motion in a straight line",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle."
+  },
+  {
+   "type": "p",
+   "text": "Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector)."
+  },
+  {
+   "type": "p",
+   "text": "Chaal (speed) = duri / samay; veg (velocity) = visthapan / samay."
+  },
+  {
+   "type": "p",
+   "text": "Ausat veg = kul visthapan / kul samay; tatkalik (instantaneous) veg = chhote samay me veg."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tvaran (acceleration) = veg me badlav / samay. Yadi veg ghat rahi ho to tvaran rit (opposite) me hota hai (retardation)."
+  },
+  {
+   "type": "p",
+   "text": "Ek samaan tvaran ke samikaran: v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as."
+  },
+  {
+   "type": "p",
+   "text": "Swatantra patan (free fall): tvaran g (9.8 m/s^2) - niche ki taraf."
+  },
+  {
+   "type": "p",
+   "text": "Graaf: veg-samay graaf ki dhalan (slope) = tvaran; sthaan-samay graaf ki dhalan = veg; graaf ke neeche ka kshetrafal = duri."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: motion in a straight line",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vardhatmak dhalan (increasing slope) = tvaran; rit dhalan = mandan."
+  },
+  {
+   "type": "p",
+   "text": "Chaar graaf seekho: sthir veg (seedhi rekha), sthir tvaran (parabola), nirantar mandan, vaapas aana (do-disha yaatra)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samikaran",
+    "Kahan kaam aata hai"
+   ],
+   "rows": [
+    [
+     "v = u + at",
+     "veg nikaalna"
+    ],
+    [
+     "s = ut + 1/2 at^2",
+     "duri nikaalna"
+    ],
+    [
+     "v^2 = u^2 + 2as",
+     "jab samay na ho"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Walking speed",
+   "text": "10 m ki doori chalo aur samay naapo. Apni ausat chaal m/s me nikaalo - 3 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "motion in a straight line"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "v = u + at",
+     "veg nikaalna"
+    ],
+    [
+     "s = ut + 1/2 at^2",
+     "duri nikaalna"
+    ],
+    [
+     "v^2 = u^2 + 2as",
+     "jab samay na ho"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Samikaran: v = u + at - veg nikaalna; s = ut + 1/2 at^2 - duri nikaalna; v^2 = u^2 + 2as - jab samay na ho",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar v = u + at ka kahan kaam aata hai kya hai?",
+         "a": "veg nikaalna"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar s = ut + 1/2 at^2 ka kahan kaam aata hai kya hai?",
+         "a": "duri nikaalna"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Samikaran ke aadhaar par samikaran aur kahan kaam aata hai ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen samikaran (v, s, v^2) aur graaf ki dhalan - har numerical me kaam aate hain."
+  }
+ ]
+}

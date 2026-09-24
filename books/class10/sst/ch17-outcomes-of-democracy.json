@@ -1,0 +1,192 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 17,
+  "chapterTitle": "Outcomes of Democracy",
+  "level": "senior"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Outcomes of Democracy",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part C - Democratic Politics"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: outcome, jawabdehi, paardarshita, samajik nyay",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (outcome) dekhna chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra me sarkar jawabdeh hoti hai, faisle ki prakriya khuli hoti hai, aur nagrikon ko samman milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Arthik vikas me loktantra gair-loktantra se peeche nahi - par garibi aur beth (inequality) ghatana zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra me samajik vividhta ka samman hota hai aur vivaad shanti se suljhate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kamzori: der se faisla, bhuashtachar, aur vote bank ki rajneeti."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ki safalta ke liye shiksha, jaankari aur nagrik ki bhaagidari chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ki madad se hi bhedbhav kam hota hai - jaise adhikaron aur aarakshan ke zariye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: outcome, jawabdehi, paardarshita, samajik nyay",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ek \"behtar sarkar ka tay\" nahi - wo ek bhavishya hai jise hum banate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Achhayi",
+    "Kamzori"
+   ],
+   "rows": [
+    [
+     "Jawabdehi",
+     "der se faisla"
+    ],
+    [
+     "Samman",
+     "bhuashtachar"
+    ],
+    [
+     "Khula faisla",
+     "vote bank"
+    ],
+    [
+     "Vivaad sulajhna",
+     "garibi"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Report card",
+   "text": "Apne mohalle ke kaam ka \"report card\" banao - sadak, paani, safai, school. 5 line me likho kya sudhaarna hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "outcome",
+    "jawabdehi",
+    "paardarshita",
+    "samajik nyay"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Jawabdehi",
+     "der se faisla"
+    ],
+    [
+     "Samman",
+     "bhuashtachar"
+    ],
+    [
+     "Khula faisla",
+     "vote bank"
+    ],
+    [
+     "Vivaad sulajhna",
+     "garibi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Achhayi: Jawabdehi - der se faisla; Samman - bhuashtachar; Khula faisla - vote bank; Vivaad sulajhna - garibi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Jawabdehi ka kamzori kya hai?",
+         "a": "der se faisla"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Samman ka kamzori kya hai?",
+         "a": "bhuashtachar"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Achhayi ke aadhaar par achhayi aur kamzori ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: \"outcomes of democracy\" me achhayi-kamzori ki tulna likho."
+  }
+ ]
+}

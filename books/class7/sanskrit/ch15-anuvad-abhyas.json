@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 15,
+  "chapterTitle": "Anuvad Abhyas: Vakya Rachna",
+  "level": "middle"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Anuvad Abhyas: Vakya Rachna",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Anuvad Abhyas: Vakya Rachna - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Anuvad - ek bhasha se doosri me badalna."
+  },
+  {
+   "type": "p",
+   "text": "Hindi vakya ko Sanskrit me likhna."
+  },
+  {
+   "type": "p",
+   "text": "Udaharan: main padhta hoon = aham pathami."
+  },
+  {
+   "type": "p",
+   "text": "Karta, karm aur kriya ka kram yaad rakho."
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit me kriya aant me aati hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: anuvad aur vakya rachna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hindi",
+    "Sanskrit"
+   ],
+   "rows": [
+    [
+     "main padhta hoon",
+     "aham pathami"
+    ],
+    [
+     "tum khelte ho",
+     "tvam kridasi"
+    ],
+    [
+     "wo jata hai",
+     "sah gachchhati"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Anuvad kya hai?",
+    "Sanskrit me kriya kahan aati hai?",
+    "Do vakya anuvad karo?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Translate 5",
+   "text": "5 Hindi vakya Sanskrit me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "anuvadah",
+    "vakyam",
+    "kriya",
+    "rachna"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "anuvadah ka matlab kya hai?",
+       "options": [
+        "Anuvad - ek bhasha se doosri me badalna",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "Hindi vakya ko Sanskrit me likhna",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Anuvad - ek bhasha se doosri me badalna. Hindi vakya ko Sanskrit me likhna."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Anuvad - ek bhasha se doosri me badalna. Hindi vakya ko Sanskrit me likhna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: Anuvad - ek bhasha se doosri me badalna. Hindi vakya ko Sanskrit me likhna."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Anuvad - ek bhasha se doosri me badalna. Hindi vakya ko Sanskrit me likhna."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 5 vakya Hindi se Sanskrit me likho."
+  }
+ ]
+}

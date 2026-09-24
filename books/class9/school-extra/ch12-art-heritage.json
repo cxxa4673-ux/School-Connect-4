@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 12,
+  "chapterTitle": "Art: Indian Art Heritage and Appreciation",
+  "level": "secondary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Art: Indian Art Heritage and Appreciation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Art: Indian Art Heritage and Appreciation (Art Education) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: ajanta, mughal, tanjore, conservation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ajanta-Ellora ki chitrakala - jataka kathayein."
+  },
+  {
+   "type": "p",
+   "text": "Mughal, Rajput aur Pahadi shaili."
+  },
+  {
+   "type": "p",
+   "text": "Tanjore aur Mysore painting."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke lok-kala roop."
+  },
+  {
+   "type": "p",
+   "text": "Kala ka samman aur sanrakshan (conservation)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: ajanta, mughal, tanjore, conservation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shaili",
+    "Rajya/Kaal"
+   ],
+   "rows": [
+    [
+     "Ajanta",
+     "Maharashtra"
+    ],
+    [
+     "Tanjore",
+     "Tamil Nadu"
+    ],
+    [
+     "Pahadi",
+     "Himachal"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Art report",
+   "text": "Ek kala-shaili par 1 page report likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ajanta",
+    "mughal",
+    "tanjore",
+    "conservation"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Ajanta",
+     "Maharashtra"
+    ],
+    [
+     "Tanjore",
+     "Tamil Nadu"
+    ],
+    [
+     "Pahadi",
+     "Himachal"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shaili: Ajanta - Maharashtra; Tanjore - Tamil Nadu; Pahadi - Himachal",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Ajanta ka rajya/kaal kya hai?",
+         "a": "Maharashtra"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Tanjore ka rajya/kaal kya hai?",
+         "a": "Tamil Nadu"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shaili ke aadhaar par shaili aur rajya/kaal ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

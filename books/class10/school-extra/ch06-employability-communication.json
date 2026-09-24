@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 6,
+  "chapterTitle": "IT 402: Employability Skills - Communication",
+  "level": "secondary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "IT 402: Employability Skills - Communication",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT 402: Employability Skills - Communication (Information Technology (IT 402)) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: etiquette, feedback, interview, teamwork",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sambhashan ke 3 prakar - verbal, non-verbal, written."
+  },
+  {
+   "type": "p",
+   "text": "Active listening aur feedback."
+  },
+  {
+   "type": "p",
+   "text": "Professional email aur telephone etiquette."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Interview ki tayari - parichay aur body language."
+  },
+  {
+   "type": "p",
+   "text": "Team me kaam karne ke kaushal (skills)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: etiquette, feedback, interview, teamwork",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Kaushal"
+   ],
+   "rows": [
+    [
+     "Email",
+     "saaf vishay"
+    ],
+    [
+     "Interview",
+     "atm-vishwas"
+    ],
+    [
+     "Team",
+     "sunna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mock interview",
+   "text": "Dost ke saath mock interview karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "etiquette",
+    "feedback",
+    "interview",
+    "teamwork"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Email",
+     "saaf vishay"
+    ],
+    [
+     "Interview",
+     "atm-vishwas"
+    ],
+    [
+     "Team",
+     "sunna"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kshetra: Email - saaf vishay; Interview - atm-vishwas; Team - sunna",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Email ka kaushal kya hai?",
+         "a": "saaf vishay"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Interview ka kaushal kya hai?",
+         "a": "atm-vishwas"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kshetra ke aadhaar par kshetra aur kaushal ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 5,
+  "chapterTitle": "Computer Networks",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Computer Networks",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Computer Networks (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Network - do ya adhik computer jude hue."
+  },
+  {
+   "type": "p",
+   "text": "LAN - chhota area (school, ghar)."
+  },
+  {
+   "type": "p",
+   "text": "WAN - bada area (desh, duniya) - Internet bhi."
+  },
+  {
+   "type": "p",
+   "text": "Wireless network - Wi-Fi se bina taar."
+  },
+  {
+   "type": "p",
+   "text": "Network se file, printer aur internet share hote hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakaar",
+    "Kshetra"
+   ],
+   "rows": [
+    [
+     "LAN",
+     "building"
+    ],
+    [
+     "WAN",
+     "desh/duniya"
+    ],
+    [
+     "Wi-Fi",
+     "wireless"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "LAN aur WAN me farak?",
+    "Wi-Fi kaise kaam karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Network map",
+   "text": "Ghar/school ka network chitr banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "network",
+    "lan",
+    "wan",
+    "wifi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Computer Networks ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Network - do ya adhik computer jude hue",
+        "Ye baat paath me nahi aati",
+        "Iska Computer Networks se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Computer Networks ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "LAN - chhota area (school, ghar)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Computer Networks ke bare me ek line likho.",
+       "a": "Network - do ya adhik computer jude hue"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: network"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Computer Networks par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 2,
+  "chapterTitle": "Structure of Atom",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Structure of Atom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Structure of Atom - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: structure of atom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui."
+  },
+  {
+   "type": "p",
+   "text": "Electron: J.J. Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se charge 1.602 x 10^-19 C."
+  },
+  {
+   "type": "p",
+   "text": "Proton: Goldstein (1886) aur Rutherford; neutron: Chadwick (1932)."
+  },
+  {
+   "type": "p",
+   "text": "Rutherford ka alpha-scattering pramey: parmanu ka bahut chhota kendra (nucleus) dhanatmak, baaki khaali."
+  },
+  {
+   "type": "p",
+   "text": "Bohr ka model: electron keval nishchit urja kach (shell) me chalte hain; urja ka oochna ya nichli kach me aana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: structure of atom"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bohr ke aavart kaal, chakra ki trijya aur urja ke sutra; hydrogen ke liye energy levels negative."
+  },
+  {
+   "type": "p",
+   "text": "Parimanik (quantum) sankhyein: n (kach), l (upkach), m (disha), s (chakra)."
+  },
+  {
+   "type": "p",
+   "text": "Orbital: 1s, 2s, 2p, 3s... Aufbau siddhant ke hisaab se injan (filling) hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Hund ke niyam: ek hi upkach me pehle alag-alag orbital me single electron bharo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek prism ya CD se sooraj ki roshni ka rang dekho - kis-kis rang ki patti banti hai? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Paul ka apvarg (exclusion) siddhant: 4 parimanik sankhya ek jaisi nahi ho sakti - 2 electron ek orbital me."
+  },
+  {
+   "type": "p",
+   "text": "Heisenberg ka anishchitata (uncertainty) siddhant: sthiti aur samveg dono sateek nahi - orbital ki soch achhi."
+  },
+  {
+   "type": "p",
+   "text": "Electronic vinyas (configuration) aur aavart sarni (periodic table) ka sambandh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Parimanik sankhya",
+    "Kya batati hai"
+   ],
+   "rows": [
+    [
+     "n",
+     "kach (shell) aur aakar"
+    ],
+    [
+     "l",
+     "upkach (s, p, d)"
+    ],
+    [
+     "m",
+     "orbital ki disha"
+    ],
+    [
+     "s",
+     "chakra (+1/2, -1/2)"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Spectrum fun",
+   "text": "Ek prism ya CD se sooraj ki roshni ka rang dekho - kis-kis rang ki patti banti hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "structure of atom"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "n",
+     "kach (shell) aur aakar"
+    ],
+    [
+     "l",
+     "upkach (s, p, d)"
+    ],
+    [
+     "m",
+     "orbital ki disha"
+    ],
+    [
+     "s",
+     "chakra (+1/2, -1/2)"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Parimanik sankhya: n - kach (shell) aur aakar; l - upkach (s, p, d); m - orbital ki disha; s - chakra (+1/2, -1/2)",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar n ka kya batati hai kya hai?",
+         "a": "kach (shell) aur aakar"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar l ka kya batati hai kya hai?",
+         "a": "upkach (s, p, d)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Parimanik sankhya ke aadhaar par parimanik sankhya aur kya batati hai ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: parimanik sankhya aur electronic vinyas - chemistry ka pehla adhyay."
+  }
+ ]
+}

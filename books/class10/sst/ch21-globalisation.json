@@ -1,0 +1,149 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 21,
+  "chapterTitle": "Globalisation and the Indian Economy",
+  "level": "senior"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "Globalisation and the Indian Economy",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part D - Economics"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: globalisation, MNC, WTO, LPG",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Globalisation matlab deshon ke beech vyapar aur nivesh ka judna - duniya ek bazaar ban gayi."
+  },
+  {
+   "type": "p",
+   "text": "MNC (multinational corporation) apna kaam kaee deshon me failati hai - sasta shram aur bazaar dhoondhkar."
+  },
+  {
+   "type": "p",
+   "text": "1991 me Bharat ne udarikaran (LPG - liberalisation, privatisation, globalisation) apnaya."
+  },
+  {
+   "type": "p",
+   "text": "Fayde: nayi technology, sasta saamaan, naye rozgaar, aur videshi nivesh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: globalisation, MNC, WTO, LPG"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nuksaan: chhote udyog par daba, kaam me asuraksha, aur saanskrtik prabhav."
+  },
+  {
+   "type": "p",
+   "text": "WTO deshon ke vyapar ke niyam banata hai - par amir deshon ka daba bhi hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me IT, pharma aur auto-parts ne global bazaar me jagah banayi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne ghar ke 5 videshi brand aur 5 bharatiya brand likho. Kaun sa behter lagta hai aur kyun?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Santulan: vyapar kholo par local udyog aur mazdoor ki raksha karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Paksh",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Fayda",
+     "sasta mobile, IT jobs"
+    ],
+    [
+     "Nuksaan",
+     "chhote udyog band, asuraksha"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Global brand",
+   "text": "Apne ghar ke 5 videshi brand aur 5 bharatiya brand likho. Kaun sa behter lagta hai aur kyun?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "globalisation",
+    "MNC",
+    "WTO",
+    "LPG",
+    "nivesh"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Fayda",
+     "sasta mobile, IT jobs"
+    ],
+    [
+     "Nuksaan",
+     "chhote udyog band, asuraksha"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: globalisation ke fayde-nuksaan wala sawaal board me aata hai."
+  }
+ ]
+}

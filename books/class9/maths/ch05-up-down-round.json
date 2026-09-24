@@ -1,0 +1,196 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "I am Up and Down, and Round and Round",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "I am Up and Down, and Round and Round",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chalna, mudna aur symmetric - transformations aur circles."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: translation, reflection, rotation, symmetry",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna)."
+  },
+  {
+   "type": "p",
+   "text": "Rotation ke kendra aur kona (angle) nikaalna - 90, 180, 270, 360 degrees."
+  },
+  {
+   "type": "p",
+   "text": "Symmetric (symmetry) - jal rekha (mirror line) par aakar ek jaisa dikhta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: translation, reflection, rotation, symmetry"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vritt (circle): kendra, trijya (r), vyas (2r), jya (chord) aur sparsh rekha (tangent)."
+  },
+  {
+   "type": "p",
+   "text": "Vritt ke gun: barabar jya barabar kendra se doori rakhti hain; tangent sparsh bindu par trijya ke lambavat."
+  },
+  {
+   "type": "p",
+   "text": "Vritt ka paridhi = 2 x pi x r; kshetrafal = pi x r x r."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne ghar ke 10 samaan me jal-symmetry dhoondho (butterfly, darpan, kitab). Har ek me kitni jal rekha hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rozana: jhoola (up-down), pankha (round-round), pahiye (rotation) - sab yahi hai."
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Vritt ke bhaag aur transformation ka aakar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Transformation",
+    "Parinam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Translation",
+     "sarakna",
+     "bus chalti hai"
+    ],
+    [
+     "Reflection",
+     "palatna",
+     "darpan"
+    ],
+    [
+     "Rotation",
+     "mudna",
+     "ghadi ki sui"
+    ]
+   ],
+   "widths": [
+    160,
+    130,
+    193
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Symmetry hunt",
+   "text": "Apne ghar ke 10 samaan me jal-symmetry dhoondho (butterfly, darpan, kitab). Har ek me kitni jal rekha hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "translation",
+    "reflection",
+    "rotation",
+    "symmetry",
+    "tangent"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Translation",
+     "sarakna"
+    ],
+    [
+     "Reflection",
+     "palatna"
+    ],
+    [
+     "Rotation",
+     "mudna"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Transformation: Translation - sarakna; Reflection - palatna; Rotation - mudna",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Translation ka parinam kya hai?",
+         "a": "sarakna"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Reflection ka parinam kya hai?",
+         "a": "palatna"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Transformation ke aadhaar par transformation aur parinam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har hilna, mudna aur palatna - geometry hai."
+  }
+ ]
+}

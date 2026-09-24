@@ -1,0 +1,350 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 13,
+  "chapterTitle": "Our Environment",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Our Environment",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paryavaran ka hisaab - kachra, ozon aur santulan."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, assertion-reason, khady shreni (food chain), ozone ke khatre, case study ke prashn aate hain.",
+    "Zaroori: khady shreni aur khady jal (food web), 10% niyam (energy flow), ozone ki parat aur uski hani, kooda-karkat (waste) nistaran",
+    "Board me marks: 4-5"
+   ],
+   "lines": [
+    [
+     "Unit",
+     "Unit V - Natural Resources"
+    ],
+    [
+     "Marks in paper",
+     "4-5"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran ke ghatak: jeevit (biotic) aur nirjeev (abiotic - hawa, paani, mitti, taapman)."
+  },
+  {
+   "type": "p",
+   "text": "Khadya shreni (food chain): utpadak -> prathmik upbhokta -> dvitiyak upbhokta; khadya jaal (food web) me kaee shreniyaan judi hoti hain."
+  },
+  {
+   "type": "p",
+   "text": "Oorja ka 10% niyam: har level par oorja ka lagbhag 10% hi aage jaata hai; isliye chain chhoti hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran me pravaah (flow): oorja ek-tarfa (one-way), padarth chakriya (cyclic - carbon, nitrogen cycles)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Urja khady shreni me kaise chalti hai?",
+    "Ozone ki parat ka kya kaam hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Manav ke kaam ke prabhav: ozone parat ka ksharan (CFC), greenhouse gases, plastic, kachra, jangal kaatna."
+  },
+  {
+   "type": "p",
+   "text": "Kachra prabandhan: biodegradable (khadyajanit) aur non-biodegradable (apaachyajanit) kachra alag karo; 3R apnao."
+  },
+  {
+   "type": "p",
+   "text": "Ozone (O3) parat UV kirne rokta hai; CFC (refrigerator, AC) ise todte hain - Montreal Protocol se rok."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Kooda kam karne ke liye tum kya karoge?",
+    "Ek jeev khady shreni me kai jagah kaise aa sakta hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me swachhata abhiyaan, plastic ban aur punahchakran (recycling) jaise kadam chal rahe hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kachra",
+    "Prakar",
+    "Anaupcharik - kya karna"
+   ],
+   "rows": [
+    [
+     "Sabzi ke chhilke",
+     "biodegradable",
+     "khadd banane ke liye"
+    ],
+    [
+     "Plastic bottle",
+     "non-biodegradable",
+     "recycle/kam karo"
+    ],
+    [
+     "Kagaz",
+     "biodegradable",
+     "recycle"
+    ],
+    [
+     "EWaste (mobile)",
+     "non-biodegradable",
+     "authorised centre"
+    ]
+   ],
+   "widths": [
+    160,
+    170,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Food chain me oorja ka 10% niyam kya hai?",
+    "Ozone parat ka kaam kya hai?",
+    "Biodegradable aur non-biodegradable me 2 farak likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Waste audit",
+   "text": "Ek din ka ghar ka kachra alag karo - gila (biodegradable) aur sookha (non-biodegradable). Kitna plastic nikla? Kam karne ke 3 tarike likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "food chain",
+    "10% niyam",
+    "ozone",
+    "biodegradable",
+    "recycling"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "mistake",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Khady shreni me arrow ki disha ulti likhna - arrow urja ke bahav ki taraf hoti hai.",
+    "Ozone aur greenhouse effect ko ek maan lena - ye alag samasyayein hain.",
+    "10% niyam me \"100%\" ya \"50%\" likh dena."
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Khady shreni",
+     "Utpadak -> prathmik upbhokta -> doyeeya -> apghatak (decomposer)"
+    ],
+    [
+     "10% niyam",
+     "Har level par 10% urja pahunchti hai"
+    ],
+    [
+     "Ozone",
+     "O3; UV rokta hai; CFC se khatra; Montreal Protocol"
+    ],
+    [
+     "Waste",
+     "Biodegradable aur non-biodegradable"
+    ],
+    [
+     "Nistaran",
+     "Composting, recycling, plasma, bhoomi bharan"
+    ],
+    [
+     "Paryaavaran",
+     "Biotic aur abiotic component milkar"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Khady shreni ka diagram banao aur arrow se urja ki disha dikhao - photo-synthesis aur 10% niyam likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Assertion-Reason",
+     "marks": "1",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Assertion (A): Khady shreni me urja ka bahav ek-disha hota hai.   Reason (R): Sooraj se paudhon, paudhon se jaanvar - urja hamesha ek hi disha me chalti hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Ozone ki parat sooraj ki parA-violet kiranon (UV) ko rokti hai.   Reason (R): Ozone (O3) UV kiranon ko sokh kar jeevon ko bachati hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Kooda nistaran me nakad (plasma) aur bhoomi bharan dono barabar achhe hain.   Reason (R): Plasma se zaharili gas nikal sakti hai aur bhoomi bharan se mitti pradushit hoti hai - dono ke nuksaan hain.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Assertion (A): Khady shreni me har level par urja kam hoti jaati hai.   Reason (R): Lagbhag 10% urja hi agale level par pahunchti hai - baaki ushma ban kar nikal jaati hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      }
+     ],
+     "instruction": "Dono kathan padho aur sahi vikalp chuno."
+    },
+    {
+     "name": "Section B. Bahut chhote uttar",
+     "marks": "1",
+     "items": [
+      {
+       "q": "Khady shreni ka ek udaharan likho.",
+       "a": "Ghaas -> hiran -> sher."
+      },
+      {
+       "q": "Ozone hole kaun se kshetra me sabse zyada hai?",
+       "a": "Antarctica ke upar (sabse zyada patla)."
+      },
+      {
+       "q": "Khady shreni me pehla aur aakhri padaav likho.",
+       "a": "Sooraj/paudhe (utpadak) aur shikari (top carnivore)."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "3",
+     "items": [
+      {
+       "q": "Khady shreni aur khady jal me do antar likho.",
+       "a": "Khady shreni ek seedhi line hai; khady jal kai shreniyon ka jal hai - ek jeev kai jagah khata hai."
+      },
+      {
+       "q": "Khady shreni me urja ka bahav kaise hota hai? 10% niyam likho.",
+       "a": "Sooraj -> utpadak -> upbhokta. Har level par 10% urja agale level ko milti hai, isliye shreni chhoti hoti hai."
+      },
+      {
+       "q": "Ozone ki parat ke liye khatra ke do kaaran likho aur bachav ka upay.",
+       "a": "CFC (refrigerator, AC, spray), halon. Upay: CFC ka istemaal band karna (Montreal Protocol)."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Ek talab me algae, chhoti machhliyan (zooplankton) aur badi machhliyan hain. Kuch samay baad kisaan ne kheton me adhik khad aur keetnashak daala, jo barish se talab me chala gaya.",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Kheti ke rasayan se talab par kya asar padega?",
+         "a": "Paani me poshk tatva badh kar algae tez badhenge - jal-jeev par bura asar."
+        },
+        {
+         "label": "(b)",
+         "q": "Khady shreni likho.",
+         "a": "Algae -> zooplankton -> chhoti machhli -> badi machhli."
+        },
+        {
+         "label": "(c)",
+         "q": "Machhliyan kam ho gayi to shreni par kya asar?",
+         "a": "Khady shreni tootegi aur uske upar wale jeev bhi kam honge."
+        },
+        {
+         "label": "(d)",
+         "q": "Isse bachne ka ek upay likho.",
+         "a": "Jiv-bedhiya (organic) kheti, khad kam, talab ke chaaron taraf buffer patti."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Prayog / practical adharit prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Kooda nistaran ke do tarike likho jo ghar par use kar sakte hain.",
+       "a": "Geela-sukha kooda alg karna, khaad (compost) banana, reuse/recycle."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Kaushal (competency) adharit prashn",
+     "marks": "4",
+     "items": [
+      {
+       "q": "Ek gaon me sab jagah polythene dikh raha hai - iske teen nuksaan likho aur ek samadhan.",
+       "a": "Mitti ki upjau shakti kam, janvaron ki maut, naaliyan band. Samadhan: kapde ka thaila, plastic ka punah-chakran."
+      },
+      {
+       "q": "Kyun sher (top carnivore) ki sankhya sabse kam hoti hai?",
+       "a": "Kyunki urja ke 10% niyam se sabse kam urja us level tak pahunchti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: 10% niyam aur ozone ke sawaal har saal aate hain - yaad rakho."
+  }
+ ]
+}

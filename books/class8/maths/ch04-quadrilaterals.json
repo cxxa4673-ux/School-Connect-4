@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Quadrilaterals",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Quadrilaterals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chaar bhuja wale aakar - square se lekar rhombus tak!"
+  },
+  {
+   "type": "p",
+   "text": "Quadrilateral wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), samachaturbhuj (rhombus), trapejaaium, patang (kite)."
+  },
+  {
+   "type": "p",
+   "text": "Quadrilateral ke andar ke kono ka jod 360° hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Parallelogram me aamne-saamne ki bhujaayein barabar aur samantar hoti hain; aamne-saamne ke kone barabar."
+  },
+  {
+   "type": "p",
+   "text": "Rectangle ke saare kone 90°; square me saare kone 90° aur saari bhujaayein barabar; rhombus me saari bhujaayein barabar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Samantar chaturbhuj",
+     "aamne-saamne bhujaayein barabar"
+    ],
+    [
+     "Aayat",
+     "chaaron kone 90°"
+    ],
+    [
+     "Varg",
+     "kone 90° + bhujaayein barabar"
+    ],
+    [
+     "Rhombus",
+     "bhujaayein barabar, kone nahi"
+    ],
+    [
+     "Trapejaaium",
+     "ek jodi bhuja samantar"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Quadrilateral ke kono ka jod kitna?",
+    "Square aur rhombus me kya farak hai?",
+    "Parallelogram ki khaas baat kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shape sort",
+   "text": "Kagaz par 6 quadrilateral banao. Unke kone naapo aur table banao - kaun sa kona kitna hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chaturbhuj (quadrilateral)",
+    "samantar (parallel)",
+    "aayat (rectangle)",
+    "rhombus"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Quadrilateral ke kono ka jod?",
+       "options": [
+        "360°",
+        "180°",
+        "90°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rhombus me kya barabar hota hai?",
+       "options": [
+        "bhujaayein",
+        "kone",
+        "karn"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Trapejaaium me kitni bhujaayein samantar?",
+       "options": [
+        "ek jodi",
+        "do jodi",
+        "koi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Square aur aayat me kya farak hai?",
+       "a": "Square me chaaron bhujaayein barabar, aayat me nahi."
+      },
+      {
+       "q": "Parallelogram ke aamne-saamne kono ka rishta?",
+       "a": "Barabar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek parallelogram ka diagram banao aur uske 4 gun likho.",
+       "a": "Apne shabdon me likho: Quadrilateral wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain. Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), samachaturbhuj (rhombus), trapejaaium, patang (kite)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Quadrilateral ke kono ka jod hamesha 360° - yaad rakho."
+  }
+ ]
+}

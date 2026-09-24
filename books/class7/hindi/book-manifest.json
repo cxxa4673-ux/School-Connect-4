@@ -1,0 +1,28 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "tagline": "Class 7 Hindi (Malhar 7) - 10 paath + vyakaran, rachna aur pathan samagri, saral bhasha me",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class7/hindi/ch01-maa-kah-ek-kahani.json",
+  "/home/user/School-Connect-4/books/class7/hindi/ch02-teen-buddhiman.json",
+  "/home/user/School-Connect-4/books/class7/hindi/ch03-phool-aur-kante.json",
+  "/home/user/School-Connect-4/books/class7/hindi/ch04-paani-re-paani.json",
+  "/home/user/School-Connect-4/books/class7/hindi/ch05-nahin-hona-bimar.json",
+  "/home/user/School-Connect-4/books/class7/hindi/ch06-kundaliya.json",
+  "/home/user/School-Connect-4/books/class7/hindi/ch07-varsha-bahar.json",
+  "/home/user/School-Connect-4/books/class7/hindi/ch08-birbal-sakshatkar.json",
+  "/home/user/School-Connect-4/books/class7/hindi/ch09-chidiya.json",
+  "/home/user/School-Connect-4/books/class7/hindi/ch10-miran-ke-pad.json",
+  "/home/user/School-Connect-4/books/class7/hindi/ch11-vyakaran.json",
+  "/home/user/School-Connect-4/books/class7/hindi/ch12-rachna-lekhan.json",
+  "/home/user/School-Connect-4/books/class7/hindi/ch13-pathan-samagri.json"
+ ],
+ "coverArt": "books/assets/hindi-middle-cover.jpg",
+ "howToUse": "Paath padho, shabd-arth likho, phir abhyas karo. Vyakaran ke niyam roz dohrao."
+}

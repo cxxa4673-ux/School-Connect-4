@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 6,
+  "chapterTitle": "Giridhar Kaviray ki Kundaliya (Kundaliya)",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Giridhar Kaviray ki Kundaliya (Kundaliya)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Giridhar Kaviray ki Kundaliya (Kundaliya) - kundaliya | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kundaliya chhand - Giridhar Kaviray ka khaas andaaz."
+  },
+  {
+   "type": "p",
+   "text": "Kundaliya kundal (ring) jaise ghoom kar bandh hoti hai - pehli aur aakhri line same."
+  },
+  {
+   "type": "p",
+   "text": "Niti (ethics) aur jeevan ki seekh."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha - Braj ki mithaas aur dohare shabd."
+  },
+  {
+   "type": "p",
+   "text": "Kundaliya likhne ka niyam."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: niti, bhasha aur kala."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Kundaliya",
+     "niti chhand"
+    ],
+    [
+     "Kundal",
+     "ring"
+    ],
+    [
+     "Sadupyog",
+     "sahi istemal"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kundaliya kya hai?",
+    "Iska khaas niyam kya hai?",
+    "Ek kundaliya likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ring poem",
+   "text": "Ek 4 line ki niti kavita likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kundaliya",
+    "chhand",
+    "niti",
+    "braj"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kundaliya me pehli line?",
+       "options": [
+        "aakhri me dohrayi jaati",
+        "chhoot jaati",
+        "badal jaati"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kundaliya kis bhasha me?",
+       "options": [
+        "Braj",
+        "Tamil",
+        "Urdu"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Niti ka matlab likho.",
+       "a": "Sahi vyavhaar ki seekh."
+      },
+      {
+       "q": "Samay ka sadupyog kaise?",
+       "a": "Kaam aaj hi karo."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek kundaliya likho aur arth likho.",
+       "a": "Kundaliya ka arth: niti chhand."
+      },
+      {
+       "q": "Kundaliya ke chhand ka varnan likho (5 line).",
+       "a": "Kundaliya ka arth: niti chhand."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek niti wali chaupai likho.",
+       "a": "Apne shabdon me likho: Kundaliya chhand - Giridhar Kaviray ka khaas andaaz. Kundaliya kundal (ring) jaise ghoom kar bandh hoti hai - pehli aur aakhri line same."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kundaliya ka niyam yaad karo - dohrane wali line."
+  }
+ ]
+}

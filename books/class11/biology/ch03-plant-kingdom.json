@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 3,
+  "chapterTitle": "Plant Kingdom",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Plant Kingdom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Plant Kingdom - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: plant kingdom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae."
+  },
+  {
+   "type": "p",
+   "text": "Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi."
+  },
+  {
+   "type": "p",
+   "text": "Pteridophytes: pehle samvahan (vascular) podhe - fern; beej ke bina."
+  },
+  {
+   "type": "p",
+   "text": "Gymnosperms (nagnbeej): beej khaal (fruit) ke bina - pine, cycas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: plant kingdom"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Angiosperms (pushpi podhe): phool aur phal ke saath - sabse vikasit."
+  },
+  {
+   "type": "p",
+   "text": "Angiosperms ke do varga: dicot aur monocot."
+  },
+  {
+   "type": "p",
+   "text": "Podhon ke janan me peedhi (generation) ka ekantaran (alternation)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "5 patte lo aur unke aakar/tanabind (veins) likho - monocot ya dicot?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Har samooh ke udaharan aur unke arthik mahatva (khaana, dawa, kagaz)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samooh",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Algae",
+     "jal, chlorophyll"
+    ],
+    [
+     "Bryophyte",
+     "jal par nirbhar"
+    ],
+    [
+     "Pteridophyte",
+     "vascular"
+    ],
+    [
+     "Gymnosperm",
+     "nagn beej"
+    ],
+    [
+     "Angiosperm",
+     "phool aur phal"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Leaf study",
+   "text": "5 patte lo aur unke aakar/tanabind (veins) likho - monocot ya dicot?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "plant kingdom"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Algae",
+     "jal, chlorophyll"
+    ],
+    [
+     "Bryophyte",
+     "jal par nirbhar"
+    ],
+    [
+     "Pteridophyte",
+     "vascular"
+    ],
+    [
+     "Gymnosperm",
+     "nagn beej"
+    ],
+    [
+     "Angiosperm",
+     "phool aur phal"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Samooh: Algae - jal, chlorophyll; Bryophyte - jal par nirbhar; Pteridophyte - vascular; Gymnosperm - nagn beej",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Algae ka khaas kya hai?",
+         "a": "jal, chlorophyll"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Bryophyte ka khaas kya hai?",
+         "a": "jal par nirbhar"
+        },
+        {
+         "label": "(c)",
+         "q": "Table me Gymnosperm ke baad kaun sa samooh aata hai?",
+         "a": "Angiosperm"
+        },
+        {
+         "label": "(d)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Samooh ke aadhaar par samooh aur khaas ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: podh samooh ke kram aur udaharan - table bana kar yaad karo."
+  }
+ ]
+}

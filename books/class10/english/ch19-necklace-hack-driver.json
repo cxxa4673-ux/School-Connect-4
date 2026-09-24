@@ -1,0 +1,156 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 19,
+  "chapterTitle": "The Necklace & The Hack Driver",
+  "level": "senior"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "The Necklace & The Hack Driver",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Footprints without Feet - 7 & 8"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: honesty, deception, contentment, judgement",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"The Necklace\" - Matilda ek saadhaaran ladki thi par uski chah thi ki wo ameeri jiya (jeeye)."
+  },
+  {
+   "type": "p",
+   "text": "Usne apni dost se ek heera ka haar (necklace) udhaar liya - ek shaam ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Raaste me haar kho gaya - dono ne naya haar kharida, karz chukaya 10 saal tak."
+  },
+  {
+   "type": "p",
+   "text": "10 saal baad dost ne kaha - \"wo doosra (fake) tha\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: honesty, deception, contentment, judgement"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sabak: dikhaave (show off) ke pichhe ghar mein mann udaasi hoti hai; chhoti baat par bada nuksaan."
+  },
+  {
+   "type": "p",
+   "text": "The Hack Driver - ek vakeel (lawyer) ko New Mullion jaana padta hai - ek sammon (summons) dene."
+  },
+  {
+   "type": "p",
+   "text": "Ek khushmizaj gaadi driver (hack driver) usse milta hai - wo usko naye dost jaisa lagta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apni 5 icchayein (wants) aur 5 zarooratein (needs) likho - kaun zyada zaroori hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Baad me pata chala - wo gaadi wala hi us aadmi ka bhai tha jise wo dhoondh raha tha."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: dhokhebaaz log bhi pyaar se milte hain - saavdhani zaroori hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kahani",
+    "Nayak",
+    "Sabak"
+   ],
+   "rows": [
+    [
+     "The Necklace",
+     "Matilda",
+     "dikhaava mehnga padta hai"
+    ],
+    [
+     "The Hack Driver",
+     "clerk",
+     "dhokha pehchaano"
+    ]
+   ],
+   "widths": [
+    170,
+    140,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Needs vs wants",
+   "text": "Apni 5 icchayein (wants) aur 5 zarooratein (needs) likho - kaun zyada zaroori hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "honesty",
+    "deception",
+    "contentment",
+    "judgement"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "The Necklace",
+     "Matilda"
+    ],
+    [
+     "The Hack Driver",
+     "clerk"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Matilda ka character aur moral - 5 mark ke liye."
+  }
+ ]
+}

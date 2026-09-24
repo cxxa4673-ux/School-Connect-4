@@ -1,0 +1,179 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "The Enormous Turnip",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "The Enormous Turnip",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek shalgam itna bada ki koi akela nahi ukhaad paya - phir sab ne mil kar kya kiya?"
+  },
+  {
+   "type": "p",
+   "text": "An old man planted a turnip. It grew and grew and became enormous."
+  },
+  {
+   "type": "p",
+   "text": "The old man pulled. He pulled and pulled - but it did not come out."
+  },
+  {
+   "type": "p",
+   "text": "He called the old woman. She held him, he held the turnip - pull! Still nothing."
+  },
+  {
+   "type": "p",
+   "text": "They called the boy. The boy held the old woman... still nothing."
+  },
+  {
+   "type": "p",
+   "text": "They called the girl. Then the dog. Then the cat. Then the little mouse."
+  },
+  {
+   "type": "p",
+   "text": "Together they pulled: \"Heave-ho! Heave-ho!\""
+  },
+  {
+   "type": "p",
+   "text": "And out came the enormous turnip!"
+  },
+  {
+   "type": "p",
+   "text": "That night everyone had turnip soup - and everyone smiled."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Who pulled",
+    "In what order"
+   ],
+   "rows": [
+    [
+     "old man",
+     "1st"
+    ],
+    [
+     "old woman",
+     "2nd"
+    ],
+    [
+     "boy",
+     "3rd"
+    ],
+    [
+     "girl",
+     "4th"
+    ],
+    [
+     "dog",
+     "5th"
+    ],
+    [
+     "cat + mouse",
+     "6th"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Shalgam kitna bada ho gaya?",
+    "Kaun-kaun khicha?",
+    "Aakhir me shalgam kaise nikla?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tug of war",
+   "text": "Class me ek lambi rassi lo aur 5-5 bachchon ki do team banao. Sab milkar khicho - dekho team work se kya hota hai!"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "enormous (bahut bada)",
+    "turnip (shalgam)",
+    "pull (khichna)",
+    "together"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The turnip was ___",
+       "options": [
+        "enormous",
+        "tiny",
+        "rotten"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who was called first after the old man?",
+       "options": [
+        "the old woman",
+        "the dog",
+        "the girl"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The turnip came out when ___ pulled.",
+       "options": [
+        "one person",
+        "everyone together",
+        "the mouse alone"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What did they make with the turnip?",
+       "a": "Turnip soup."
+      },
+      {
+       "q": "Write the order of three helpers.",
+       "a": "Old woman, boy, girl (order as in the story)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "What does this story teach about teamwork?",
+       "a": "That even the smallest help matters and together we can do big things."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Akela kuch nahi, mil kar sab kuch - teamwork ki taakat."
+  }
+ ]
+}

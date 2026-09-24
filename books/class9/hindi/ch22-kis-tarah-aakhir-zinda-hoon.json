@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 22,
+  "chapterTitle": "Kis Tarah Aakhir Zinda Hoon (Kavita - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 22,
+ "chapterTitle": "Kis Tarah Aakhir Zinda Hoon (Kavita - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kis Tarah Aakhir Zinda Hoon (Kavita - Kritika) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: jeevan, sahitya, aasha, chintan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aadhunik kavita - sahitya aur jeevan ka sangharsh."
+  },
+  {
+   "type": "p",
+   "text": "Kavi ki atm-chintaa (introspection)."
+  },
+  {
+   "type": "p",
+   "text": "Sahitya se vyakti ka rishta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samasyaon ke beech bhi aasha (hope)."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me pratik aur bimb (imagery)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: jeevan, sahitya, aasha, chintan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: jeevan darshan, sangharsh aur aasha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Atm-chintaa",
+     "introspection"
+    ],
+    [
+     "Pratik",
+     "symbol"
+    ],
+    [
+     "Aasha",
+     "hope"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hope note",
+   "text": "Apni ek aasha likho jo mushkil me saath de."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jeevan",
+    "sahitya",
+    "aasha",
+    "chintan"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Atm-chintaa",
+     "introspection"
+    ],
+    [
+     "Pratik",
+     "symbol"
+    ],
+    [
+     "Aasha",
+     "hope"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Atm-chintaa - introspection; Pratik - symbol; Aasha - hope",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Atm-chintaa ka arth kya hai?",
+         "a": "introspection"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Pratik ka arth kya hai?",
+         "a": "symbol"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka aakhiri bindu likh kar saar banao."
+  }
+ ]
+}

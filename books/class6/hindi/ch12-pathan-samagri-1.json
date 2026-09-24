@@ -1,0 +1,159 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 12,
+  "chapterTitle": "Padhne ke liye: Pushp ki Abhilasha aur Ek Daud Aisi Bhi",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Padhne ke liye: Pushp ki Abhilasha aur Ek Daud Aisi Bhi",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Padhne ke liye: Pushp ki Abhilasha aur Ek Daud Aisi Bhi - pathan samagri | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Pushp ki Abhilasha\" (Makhanlal Chaturvedi) - phool ki ichchha."
+  },
+  {
+   "type": "p",
+   "text": "Phool veer ke mastak par chadhna chahta hai, maala ban kar nahi."
+  },
+  {
+   "type": "p",
+   "text": "\"Ek Daud Aisi Bhi\" - aisi daud jisme sab saath chalte hain."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me tyag aur desh prem ka bhav."
+  },
+  {
+   "type": "p",
+   "text": "Anupras aur chitran ka saundarya."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: tyag, desh prem aur sahyog."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rachna",
+    "Lekhak"
+   ],
+   "rows": [
+    [
+     "Pushp ki Abhilasha",
+     "Makhanlal Chaturvedi"
+    ],
+    [
+     "Ek Daud Aisi Bhi",
+     "pathan samagri"
+    ]
+   ],
+   "widths": [
+    220,
+    263
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Phool kya chahta hai?",
+    "\"Ek daud aisi bhi\" ka aashay?",
+    "Tyag ka mahatva?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Read aloud",
+   "text": "Ek kavita zor se padho aur likho kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pushp",
+    "abhilasha",
+    "tyag",
+    "daud"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"Pushp ki Abhilasha\" ke kavi?",
+       "options": [
+        "Makhanlal Chaturvedi",
+        "Surdas",
+        "Rahim"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Phool kya nahin chahta?",
+       "options": [
+        "maala banna",
+        "veer ke mastak",
+        "khilna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Abhilasha ka matlab likho.",
+       "a": "Ichchha."
+      },
+      {
+       "q": "Anupras kya hai?",
+       "a": "Ek hi akshar ki aavritti."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Pushp ki Abhilasha\" ka bhav 5 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Ek daud aisi bhi par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek kavita likho tyag par (4 line).",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: rachna ka naam aur lekhak saath yaad karo."
+  }
+ ]
+}

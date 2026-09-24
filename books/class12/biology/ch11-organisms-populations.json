@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 11,
+  "chapterTitle": "Organisms and Populations",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Organisms and Populations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Organisms and Populations - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: organisms and populations",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jeev ka anukulan (adaptation) - registan, pahad, samudra me."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya (population) - ek jagah ek hi jaati ke jeev."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya ke gun: janm-dar, mrityu-dar, pravasan (migration)."
+  },
+  {
+   "type": "p",
+   "text": "Vriddhi model: exponential aur logistic (S-akar)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya ghanatva (density) aur usse prabhavit hone wale kaarak."
+  },
+  {
+   "type": "p",
+   "text": "Sahyog (mutualism), sahyogita (commensalism), pravog (parasitism), preydation."
+  },
+  {
+   "type": "p",
+   "text": "Interspecific (antarjatiya) aur intraspecific sambandh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: organisms and populations",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jeev aur paryavaran - niche aur habitat me farak."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: fasal, machhli palan, aur sanrakshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sambandh",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Mutualism",
+     "dono ko fayda"
+    ],
+    [
+     "Commensalism",
+     "ek ko fayda, doosre ko nahi"
+    ],
+    [
+     "Parasitism",
+     "ek ko fayda, doosre ko hani"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Population count",
+   "text": "Apne mohalle me ek ped par 5 min me kitne pakshi aaye - ginti karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "organisms and populations"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Mutualism",
+     "dono ko fayda"
+    ],
+    [
+     "Commensalism",
+     "ek ko fayda, doosre ko nahi"
+    ],
+    [
+     "Parasitism",
+     "ek ko fayda, doosre ko hani"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sambandh: Mutualism - dono ko fayda; Commensalism - ek ko fayda, doosre ko nahi; Parasitism - ek ko fayda, doosre ko hani",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Mutualism ka matlab kya hai?",
+         "a": "dono ko fayda"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Commensalism ka matlab kya hai?",
+         "a": "ek ko fayda, doosre ko nahi"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sambandh ke aadhaar par sambandh aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vriddhi model aur sambandh ke prakar - dono table me yaad karo."
+  }
+ ]
+}

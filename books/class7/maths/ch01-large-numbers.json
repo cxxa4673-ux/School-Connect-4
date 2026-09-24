@@ -1,0 +1,161 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Large Numbers Around Us",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Large Numbers Around Us",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Crore, arab aur kharab - bade numbers ki duniya!"
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki jansankhya 140 crore se zyada hai. Aise bade numbers ko padhne ke liye sthaan-man (place value) samajhna zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharatiya paddhati: hazaar, lakh, crore, arab, kharab. Antarrashtriya paddhati: thousand, million, billion."
+  },
+  {
+   "type": "p",
+   "text": "1 lakh = 1,00,000; 1 crore = 1,00,00,000; 1 arab = 100 crore."
+  },
+  {
+   "type": "p",
+   "text": "Bade numbers ko aasani se padhne ke liye 3-2-2 ke group me comma lagate hain: 34,56,78,910."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bharatiya",
+    "Antarrashtriya",
+    "Sankhya"
+   ],
+   "rows": [
+    [
+     "1 hazaar",
+     "1 thousand",
+     "1,000"
+    ],
+    [
+     "1 lakh",
+     "100 thousand",
+     "1,00,000"
+    ],
+    [
+     "1 crore",
+     "10 million",
+     "1,00,00,000"
+    ],
+    [
+     "1 arab",
+     "1 billion",
+     "1,00,00,00,000"
+    ]
+   ],
+   "widths": [
+    150,
+    170,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "1 crore me kitne lakh hote hain?",
+    "Antarrashtriya paddhati me 10 million kya hai?",
+    "Bharat ki jansankhya lagbhag kitni hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Big number hunt",
+   "text": "Apne ilaake ke 5 bade numbers dhoondo (jansankhya, sadak ki lambai, bijli unit). Unhe shabdon me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sthaan-man (place value)",
+    "lakh",
+    "crore",
+    "arab"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 crore me kitne lakh?",
+       "options": [
+        "100",
+        "10",
+        "1000"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 arab = kitne crore?",
+       "options": [
+        "100",
+        "10",
+        "1000"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "7,45,23,600 me hazaar ka sthaan kaun sa ankh hai?",
+       "options": [
+        "3",
+        "6",
+        "4"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "2 crore 30 lakh ko ankon me likho.",
+       "a": "2,30,00,000."
+      },
+      {
+       "q": "Antarrashtriya paddhati me 1 lakh ko kya kehte hain?",
+       "a": "100 thousand."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek shehar ki jansankhya 12,45,678 hai. Ise shabdon me likho aur batao 10 saal me dugni hone par kitni hogi.",
+       "a": "Baarah lakh paintalis hazaar chhe sau aathattar; dugni 24,91,356."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Comma laga kar padhna seekho - bade number aasan ho jaate hain."
+  }
+ ]
+}

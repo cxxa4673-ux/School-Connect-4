@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "Poems: The Trees, Fog",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Poems: The Trees, Fog",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Poems"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: imagery, metaphor, personification, freedom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe (roots) ka kaam karna."
+  },
+  {
+   "type": "p",
+   "text": "Kavi kehte hain - nayi pattiyan taron tak pahunchengi - azaadi ka sanket."
+  },
+  {
+   "type": "p",
+   "text": "\"Fog\" - Carl Sandburg: kavita bahut chhoti hai, dhoondh (fog) ko billi (cat) se tulna ki gayi hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dhoondh bilkul billi ki tarah aata hai - chupke, baithta hai, paas dekhta hai, phir chala jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Dono kavitaon me imagery (chitra) ka jaadu - metaphor se cheez jeevan milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me \"personification\" (cheezon ko insaan jaisa banana) ka udaharan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: imagery, metaphor, personification, freedom",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me poetry me metaphor aur imagery poochhe jaate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Alankar",
+    "Bhav"
+   ],
+   "rows": [
+    [
+     "The Trees",
+     "personification",
+     "azaadi"
+    ],
+    [
+     "Fog",
+     "metaphor (billi)",
+     "shaant gati"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Metaphor game",
+   "text": "Ek cheez ko kisi jaanwar se tulna karo (jaise: dhoop = billi, baarish = tabla). 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "imagery",
+    "metaphor",
+    "personification",
+    "freedom"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "The Trees",
+     "personification"
+    ],
+    [
+     "Fog",
+     "metaphor (billi)"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: alankar ke naam (metaphor/personification) likhna na bhoolo."
+  }
+ ]
+}

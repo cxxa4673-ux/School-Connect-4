@@ -1,0 +1,139 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "The Wind and the Sun",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "The Wind and the Sun",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hawa aur sooraj me takkar - kaun jeeta? Ye kahani padho."
+  },
+  {
+   "type": "p",
+   "text": "The wind and the sun had an argument. \"I am stronger,\" said the wind."
+  },
+  {
+   "type": "p",
+   "text": "\"Let us see,\" said the sun. \"That traveller has a coat. Whoever makes him take it off is stronger.\""
+  },
+  {
+   "type": "p",
+   "text": "The wind blew hard. The traveller held his coat tight."
+  },
+  {
+   "type": "p",
+   "text": "The wind blew harder. The traveller pulled his coat closer."
+  },
+  {
+   "type": "p",
+   "text": "Then the sun came out. It shone warm and bright."
+  },
+  {
+   "type": "p",
+   "text": "The traveller opened his coat, then took it off and sat under a tree."
+  },
+  {
+   "type": "p",
+   "text": "\"Kindness is stronger than force,\" said the sun. The wind had no answer."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hawa ne kya kaha?",
+    "Sooraj ne kaise jeet dikhayi?",
+    "Kahani ki seekh kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Garam-thanda khel",
+   "text": "Kagaz ke do pankhe banao - ek par \"wind\", ek par \"sun\" likho. Batao kis mausam me konsa use karte hain."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "wind (hawa)",
+    "sun (sooraj)",
+    "coat",
+    "strong",
+    "kindness"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The traveller was wearing a ___",
+       "options": [
+        "coat",
+        "cap",
+        "shoe"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who won the argument?",
+       "options": [
+        "the wind",
+        "the sun",
+        "the traveller"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What made the traveller take off his coat?",
+       "options": [
+        "force",
+        "warmth",
+        "rain"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What did the wind try to do?",
+       "a": "It tried to blow the coat off."
+      },
+      {
+       "q": "What is the lesson of the story?",
+       "a": "Kindness is stronger than force."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Have you ever seen the sun and the wind both on the same day? Tell about it.",
+       "a": "Apne shabdon me likho: The wind and the sun had an argument. \"I am stronger,\" said the wind. \"Let us see,\" said the sun. \"That traveller has a coat. Whoever makes him take it off is stronger.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Zor se nahi, pyaar aur narmi se kaam hota hai."
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 5,
+  "chapterTitle": "Freedom Fighters",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Freedom Fighters",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Freedom Fighters (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "1857 ka pehla swatantrata sangram."
+  },
+  {
+   "type": "p",
+   "text": "Mahatma Gandhi - Dandi Yatra, ahimsa."
+  },
+  {
+   "type": "p",
+   "text": "Subhash Chandra Bose - Azad Hind Fauj."
+  },
+  {
+   "type": "p",
+   "text": "Chandrashekhar Azad, Bhagat Singh - kranti."
+  },
+  {
+   "type": "p",
+   "text": "15 August 1947 - azadi ka din."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vyakti",
+    "Yogdan"
+   ],
+   "rows": [
+    [
+     "Gandhi",
+     "ahimsa"
+    ],
+    [
+     "Bose",
+     "fauj"
+    ],
+    [
+     "Bhagat Singh",
+     "kranti"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "15 August kab aaya?",
+    "Dandi Yatra kisne ki?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Timeline",
+   "text": "Swatantrata ke 5 bindu likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "swatantrata",
+    "gandhi",
+    "bose",
+    "azadi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Freedom Fighters ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "1857 ka pehla swatantrata sangram",
+        "Ye baat paath me nahi aati",
+        "Iska Freedom Fighters se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Freedom Fighters ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Mahatma Gandhi - Dandi Yatra, ahimsa",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Freedom Fighters ke bare me ek line likho.",
+       "a": "1857 ka pehla swatantrata sangram"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: swatantrata"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Freedom Fighters par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

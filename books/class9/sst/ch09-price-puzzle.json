@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 9,
+  "chapterTitle": "The Price Puzzle: What Drives the Market",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "The Price Puzzle: What Drives the Market",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Daam kaise banta hai - manga aur purti ka khel!"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: manga, purti, santulan daam, mehngai",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Manga badhne par daam badhta hai; purti badhne par daam ghatta hai."
+  },
+  {
+   "type": "p",
+   "text": "Santulan daam (equilibrium price): jahan manga = purti."
+  },
+  {
+   "type": "p",
+   "text": "Badlav ke kaarak: aay, ruchi, mausam, tech, kar, aur aas-paas ke bazaar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purti ki uchit lagat (cost of production) se neeche vyapari bechna nahi chahta."
+  },
+  {
+   "type": "p",
+   "text": "Sarkar zaroori cheezon par najar rakhti hai - khaadya tel, chini, daal; MSP kisanon ko daam deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Mudra (money) badhne se mehngai (inflation) badhti hai - rupee ki keemat ghatti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: manga, purti, santulan daam, mehngai",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Upbhokta ka adhikaar: sahi daam, jaankari, aur shikayat ka mauka."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Badlav",
+    "Daam par asar"
+   ],
+   "rows": [
+    [
+     "Manga badhi",
+     "daam badha"
+    ],
+    [
+     "Purti badhi",
+     "daam ghata"
+    ],
+    [
+     "Mehngai",
+     "rupee ki keemat ghati"
+    ],
+    [
+     "MSP",
+     "kisan ko daam"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rate survey",
+   "text": "Apne mohalle me 3 sabzi ka daam poochho. Phir bazaar me ja kar tulo. Antar kyun hai - 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "manga",
+    "purti",
+    "santulan daam",
+    "mehngai",
+    "MSP"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Manga badhi",
+     "daam badha"
+    ],
+    [
+     "Purti badhi",
+     "daam ghata"
+    ],
+    [
+     "Mehngai",
+     "rupee ki keemat ghati"
+    ],
+    [
+     "MSP",
+     "kisan ko daam"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Badlav: Manga badhi - daam badha; Purti badhi - daam ghata; Mehngai - rupee ki keemat ghati; MSP - kisan ko daam",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Manga badhi ka daam par asar kya hai?",
+         "a": "daam badha"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Purti badhi ka daam par asar kya hai?",
+         "a": "daam ghata"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Badlav ke aadhaar par badlav aur daam par asar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Daam hi bazaar ki bhasha hai - manga-purti se banti hai."
+  }
+ ]
+}

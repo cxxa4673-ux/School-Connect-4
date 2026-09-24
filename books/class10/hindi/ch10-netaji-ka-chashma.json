@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 10,
+  "chapterTitle": "Swayam Prakash - Netaji ka Chashma",
+  "level": "secondary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Swayam Prakash - Netaji ka Chashma",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Swayam Prakash - Netaji ka Chashma - kahani | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: netaji, chashma, desh, samman",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Netaji (Subhash Chandra Bose) ka chashma - kahani."
+  },
+  {
+   "type": "p",
+   "text": "Gaon ke log aur unki bhaavna."
+  },
+  {
+   "type": "p",
+   "text": "Rashtra prem aur samman."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Murti aur smarak ke peeche ka arth."
+  },
+  {
+   "type": "p",
+   "text": "Hasya aur karuna ka mel."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: netaji, chashma, desh, samman",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: desh prem, smriti aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chashma",
+     "spectacles"
+    ],
+    [
+     "Smarak",
+     "memorial"
+    ],
+    [
+     "Bhaavna",
+     "emotion"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Statue visit",
+   "text": "Apne kshetra ki murti/smarak ka varnan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "netaji",
+    "chashma",
+    "desh",
+    "samman"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Chashma",
+     "spectacles"
+    ],
+    [
+     "Smarak",
+     "memorial"
+    ],
+    [
+     "Bhaavna",
+     "emotion"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Chashma - spectacles; Smarak - memorial; Bhaavna - emotion",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Chashma ka arth kya hai?",
+         "a": "spectacles"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Smarak ka arth kya hai?",
+         "a": "memorial"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: desh prem wale prashn me udaharan zaroor do."
+  }
+ ]
+}

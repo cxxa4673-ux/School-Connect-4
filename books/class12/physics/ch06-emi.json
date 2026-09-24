@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 6,
+  "chapterTitle": "Electromagnetic Induction",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Electromagnetic Induction",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Electromagnetic Induction - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: electromagnetic induction",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vidyut-chumbakiya preran (induction): badalte chumbakiya flux se EMF paida hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Faraday ke niyam: e = -d(flux)/dt; Lenz ka niyam rit (opposing) disha batata hai."
+  },
+  {
+   "type": "p",
+   "text": "Flux (phi) = B A cos theta; ek Weber = 1 T m^2."
+  },
+  {
+   "type": "p",
+   "text": "Gati (motional) EMF: e = B v L."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: electromagnetic induction"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Swapr (self) preran: e = -L dI/dt; inductance ka unit henry."
+  },
+  {
+   "type": "p",
+   "text": "Paraspar (mutual) preran: ek coil me dhaara badalne se doosri coil me EMF."
+  },
+  {
+   "type": "p",
+   "text": "Urja bhandar: U = (1/2) L I^2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek chumb ko coil ke andar-peeche hilao (torch/tester ke saath) - kya hota hai? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "AC generator aur DC generator - kaam ka tarika."
+  },
+  {
+   "type": "p",
+   "text": "Eddy currents aur unke upyog (induction heating) aur bachav (lamination)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Faraday niyam",
+     "e = -d flux/dt"
+    ],
+    [
+     "Motional EMF",
+     "B v L"
+    ],
+    [
+     "Self EMF",
+     "e = -L dI/dt"
+    ],
+    [
+     "Inductor urja",
+     "(1/2) L I^2"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Induction demo",
+   "text": "Ek chumb ko coil ke andar-peeche hilao (torch/tester ke saath) - kya hota hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "electromagnetic induction"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Faraday niyam",
+     "e = -d flux/dt"
+    ],
+    [
+     "Motional EMF",
+     "B v L"
+    ],
+    [
+     "Self EMF",
+     "e = -L dI/dt"
+    ],
+    [
+     "Inductor urja",
+     "(1/2) L I^2"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Faraday niyam - e = -d flux/dt; Motional EMF - B v L; Self EMF - e = -L dI/dt; Inductor urja - (1/2) L I^2",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Faraday niyam ka sutra kya hai?",
+         "a": "e = -d flux/dt"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Motional EMF ka sutra kya hai?",
+         "a": "B v L"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Faraday ka niyam aur motional EMF - numerical me pakka sawaal."
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 4,
+  "chapterTitle": "Our First School",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Our First School",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pehla school ghar hai, pehle teacher maa-baap hain!"
+  },
+  {
+   "type": "p",
+   "text": "Ghar me hum chalna, bolna, khana aur adab seekhte hain. Parivaar ke bade log humare pehle teacher hote hain."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ghar me tumne kya-kya seekha?",
+    "Sabse pehle tumhe kaun utha kar chalta tha?",
+    "Ghar ke kaun se kaam me tum madad karte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Parivaar ka chitra",
+   "text": "Apne parivaar ka chitra banao aur har sadasya ka naam likho. Neeche likho: \"I learnt ___ from ___.\""
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "parivaar (family)",
+    "teacher",
+    "seekhna (learn)",
+    "madad (help)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Humara pehla school kya hai?",
+       "options": [
+        "ghar",
+        "bazaar",
+        "park"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghar me hum kya seekhte hain?",
+       "options": [
+        "adab aur kaam",
+        "sirf khel",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bade logon ki madad karni chahiye?",
+       "options": [
+        "haan",
+        "nahi",
+        "kabhi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do kaam batao jo tum ghar me karte ho.",
+       "a": "Kapde teh karna; bartan sajane me madad."
+      },
+      {
+       "q": "Ghar ke kaun kaun tumhare teacher hain?",
+       "a": "Maa, papa, dadi, bhai-behen."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek baat likho jo tumne apne parivaar se seekhi.",
+       "a": "Apne shabdon me likho: Ghar me hum chalna, bolna, khana aur adab seekhte hain. Parivaar ke bade log humare pehle teacher hote hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ghar ki baatein aur adab zindagi bhar kaam aate hain."
+  }
+ ]
+}

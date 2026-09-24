@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Surface Areas and Volumes",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Surface Areas and Volumes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ghan, belan, shanku aur goom - kshetrafal aur aayatan."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, vakr kshetrafal, aayatan, belan, shanku",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghan (cube): kshetrafal 6a^2, aayatan a^3; dhanakaar (cuboid): 2(lb + bh + hl), aayatan lbh."
+  },
+  {
+   "type": "p",
+   "text": "Belan (cylinder): vakr kshetrafal 2pirh, kul 2pir(r + h), aayatan pir^2h."
+  },
+  {
+   "type": "p",
+   "text": "Shanku (cone): tirchhi unchai l = sqrt(r^2 + h^2); vakr kshetrafal pirl, kul pir(l + r), aayatan (1/3)pir^2h."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Goom (sphere): kshetrafal 4pir^2, aayatan (4/3)pir^3; ardha-goom (hemisphere): 3pir^2, (2/3)pir^3."
+  },
+  {
+   "type": "p",
+   "text": "Mila hua aakar (jaise shanku + belan, goom + belan) me hisse alag-alag jodo."
+  },
+  {
+   "type": "p",
+   "text": "Samroop aakar: agar r badal jaaye to aayatan r^3 ke anupat me badalta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, vakr kshetrafal, aayatan, belan, shanku",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: ek hi dhaatu (metal) ko pighla kar naya aakar - aayatan same rehta hai."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "7 cm trijya aur 10 cm unchai wale belan ka vakr kshetrafal nikaalo (pi = 22/7).",
+   "text": "CSA = 2pirh = 2 x (22/7) x 7 x 10 = 440 cm^2."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Kshetrafal",
+    "Aayatan"
+   ],
+   "rows": [
+    [
+     "Ghan",
+     "6a^2",
+     "a^3"
+    ],
+    [
+     "Belan",
+     "2pirh",
+     "pir^2h"
+    ],
+    [
+     "Shanku",
+     "pirl",
+     "(1/3)pir^2h"
+    ],
+    [
+     "Goom",
+     "4pir^2",
+     "(4/3)pir^3"
+    ]
+   ],
+   "widths": [
+    140,
+    150,
+    193
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Volume check",
+   "text": "Ek belan wala glass aur ek goom (ball) lo. Paani ke athavle (displacement) se aayatan nikaalo aur sutra se jaancho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vakr kshetrafal",
+    "aayatan",
+    "belan",
+    "shanku",
+    "goom"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Ghan",
+     "6a^2"
+    ],
+    [
+     "Belan",
+     "2pirh"
+    ],
+    [
+     "Shanku",
+     "pirl"
+    ],
+    [
+     "Goom",
+     "4pir^2"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Aakar: Ghan - 6a^2; Belan - 2pirh; Shanku - pirl; Goom - 4pir^2",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Ghan ka kshetrafal kya hai?",
+         "a": "6a^2"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Belan ka kshetrafal kya hai?",
+         "a": "2pirh"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Aakar ke aadhaar par aakar aur kshetrafal ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pi ki value wahi use karo jo sawaal me di ho - warna answer match nahi karega."
+  }
+ ]
+}

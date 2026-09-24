@@ -1,0 +1,350 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 10,
+  "chapterTitle": "The Human Eye and the Colourful World",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "The Human Eye and the Colourful World",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aankh ka camera, indradhanush aur taro ka jhilmil."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, assertion-reason, diagram, drishti dosh, case study ke prashn aate hain.",
+    "Zaroori: aankh ke bhaag aur unke kaam, drishti dosh aur unke nivaran, prism se prakash ka vikiran, aakash ka neela rang aur sooraj ka laal rang",
+    "Board me marks: 3-5"
+   ],
+   "lines": [
+    [
+     "Unit",
+     "Unit III - Natural Phenomena"
+    ],
+    [
+     "Marks in paper",
+     "3-5"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aankh ke bhaag: cornea (praksh andar), iris (putli ka aakar), lens (focus), retina (pratibimb), optic nerve (signal brain tak)."
+  },
+  {
+   "type": "p",
+   "text": "Cornea se lens tak praksh apvartit hota hai; lens ki focus doori badalne ki khamta - samanvayan (accommodation)."
+  },
+  {
+   "type": "p",
+   "text": "Dosh: myopia (paas dikhta hai, door nahi - avatal/concave lens), hypermetropia (door dikhta hai, paas nahi - convex lens), presbyopia (umar ke saath)."
+  },
+  {
+   "type": "p",
+   "text": "Prakash ka vikiran (dispersion): safed praksh prism se guzarne par 7 rangon me bat jaata hai (VIBGYOR)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Aankh ke kaun se hisse roshni ko niyantrit karte hain?",
+    "Chashma kaun kaun se drishti dosh me zaroori hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vayumandal ka apvartan: taaron ka jhilmil (scintillation), suraj ka pehle dikhna (advanced sunrise) aur der tak dikhna."
+  },
+  {
+   "type": "p",
+   "text": "Aakash ka neela rang - chhote kan (molecules) neeli roshni ko zyada phailate hain (Rayleigh scattering)."
+  },
+  {
+   "type": "p",
+   "text": "Khatra: suraj ko seedha dekhna nahi, welder ka chashma, aur soorya grahan (solar eclipse) me surakshit tarika use karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Sunrise ke samay suraj laal kyun dikhta hai?",
+    "Aakash neela hone ka asli kaaran kya hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tyndall effect se dhool/smoke me praksh ka rasta dikhta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Dosh",
+    "Kami",
+    "Lens"
+   ],
+   "rows": [
+    [
+     "Myopia",
+     "door dikhna",
+     "concave"
+    ],
+    [
+     "Hypermetropia",
+     "paas dikhna",
+     "convex"
+    ],
+    [
+     "Presbyopia",
+     "dono (umar)",
+     "bifocal"
+    ],
+    [
+     "Astigmatism",
+     "silindar",
+     "cylindrical"
+    ]
+   ],
+   "widths": [
+    150,
+    160,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aankh ke 4 bhaag likho.",
+    "Myopia ka karan aur ilaaj likho.",
+    "Aakash neela kyun dikhta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rainbow",
+   "text": "Paani me sheesha rakh kar dhoop me rang banao. Ya CD par praksh daal kar rang dekho - kaun kaun se rang?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cornea",
+    "accommodation",
+    "dispersion",
+    "scattering",
+    "Tyndall"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "mistake",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Myopia aur hypermetropia ke lens ulta likh dena - myopia: concave, hypermetropia: convex.",
+    "Aankh ke chitr me cornea aur lens ke naam badal dena.",
+    "Aakash ke neele rang ka kaaran \"reflection\" likh dena - kaaran scattering hai."
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Cornea",
+     "Roshni andar, sabse zyada apvartan yahin"
+    ],
+    [
+     "Iris/Putli",
+     "Roshni ka niyantran"
+    ],
+    [
+     "Lens",
+     "Focus - ciliary muscles se badalta hai"
+    ],
+    [
+     "Retina",
+     "Pratibimb + optic nerve"
+    ],
+    [
+     "Myopia",
+     "Door ki cheezein dhundhli - antar lens"
+    ],
+    [
+     "Hypermetropia",
+     "Paas ki cheezein dhundhli - sangam lens"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aankh ka diagram bada banao aur saare label (cornea, lens, retina, optic nerve) likho - 3-mark prashn me diagram se aadhe marks aate hain."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Assertion-Reason",
+     "marks": "1",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Assertion (A): Aankh me pratibimb retina par banta hai.   Reason (R): Lens light ko retina par kendrakart (focus) karta hai, jahan pratibimb banta hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Nikat drishti dosh me door ki cheezein dhundhli dikhti hain.   Reason (R): Is dosh me pratibimb retina ke aage banta hai - isliye door ki cheez spasht nahi dikhti.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Aakash ka rang neela dikhta hai.   Reason (R): Vaamandal me neeli light zyada bikhrati (scatter) hai, isliye aakash neela dikhta hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Drishti dosh ke nivaran ke liye lens ki power bahut kam-chhota honi chahiye.   Reason (R): Bina chashme ke bhi lens ki power chhota nahi hota - nivaran ke liye sahi power ka lens chahiye.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 3
+      }
+     ],
+     "instruction": "Dono kathan padho aur sahi vikalp chuno."
+    },
+    {
+     "name": "Section B. Bahut chhote uttar",
+     "marks": "1",
+     "items": [
+      {
+       "q": "Aankh me roshni ka niyantran kaun karta hai?",
+       "a": "Iris (aur putli ka size)."
+      },
+      {
+       "q": "Nikat drishti dosh ka nivaran kis lens se hota hai?",
+       "a": "Antar (concave) lens se."
+      },
+      {
+       "q": "Prism me safed light kitne rango me batati hai?",
+       "a": "Saat rang (VIBGYOR)."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "3",
+     "items": [
+      {
+       "q": "Aankh ke teen pramukh bhaag likho aur unke kaam batao.",
+       "a": "Cornea - roshni andar bhejti hai; Lens - focus karta hai; Retina - pratibimb aur optic nerve."
+      },
+      {
+       "q": "Nikat drishti dosh ke do kaaran likho aur unka nivaran batao.",
+       "a": "Lens ki unchaai badh jaana ya eyeball ka lamba hona; nivaran: antar lens."
+      },
+      {
+       "q": "Sooraj ubne aur doobne ke samay laal kyun dikhta hai?",
+       "a": "Prakash ko vaamandal ki mote parat me se zyada door chakkar lagana padta hai; neeli light bikhar jaati hai, sirf laal bachti hai."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Ek vyakti ko door ki cheezein dhundhli dikhti hain par paas ki saaf. Doctor ne usse -2.5 D ki power wala chashma diya.",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Ye kaun sa drishti dosh hai?",
+         "a": "Nikat drishti (myopia) - door ki cheezein dhundhli."
+        },
+        {
+         "label": "(b)",
+         "q": "Chashme ka lens kaun sa hai?",
+         "a": "Antar (concave) lens - power -ve hoti hai."
+        },
+        {
+         "label": "(c)",
+         "q": "Is dosh me pratibimb kahan banta hai?",
+         "a": "Retina ke aage - isliye dhundhla dikhta hai."
+        },
+        {
+         "label": "(d)",
+         "q": "Focal length nikalo.",
+         "a": "f = 1/P = 1/(-2.5) = -0.4 m = -40 cm."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Prayog / practical adharit prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Sooraj ka prakash prism se guzaarne par kya hota hai?",
+       "a": "Safed light saat rango me bat jati hai - ise vikiran (dispersion) kehte hain."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Kaushal (competency) adharit prashn",
+     "marks": "4",
+     "items": [
+      {
+       "q": "Budhaape me log paas ki cheezein door rakh kar padhte hain - kaaran aur nivaran likho.",
+       "a": "Durdarshi dosh (presbyopia) - lens ki flexibility kam ho jaati hai; nivaran: bifocal (sangam + antar) lens."
+      },
+      {
+       "q": "Chetavni (danger) signal laal rang ke kyun hote hain?",
+       "a": "Laal light ka wavelength sabse zyada hota hai, isliye ye kam bikhrati hai aur door tak dikhti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: eye defects ki table + dispersion diagram - 3 mark ka favourite."
+  }
+ ]
+}

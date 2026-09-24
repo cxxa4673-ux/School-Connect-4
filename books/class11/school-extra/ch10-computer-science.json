@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 10,
+  "chapterTitle": "Computer Science / Informatics Practices",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Computer Science / Informatics Practices",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Computer Science / Informatics Practices - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: computer science / informatics practices",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Computer system - CPU, memory, input, output."
+  },
+  {
+   "type": "p",
+   "text": "Software: system (OS) aur application (MS Word, browser)."
+  },
+  {
+   "type": "p",
+   "text": "Python ke mul (basics): variable, data type, input/output."
+  },
+  {
+   "type": "p",
+   "text": "Operators: arithmetic, relational, logical."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Control: if-else, loop (for, while)."
+  },
+  {
+   "type": "p",
+   "text": "Data structures: list, tuple, dictionary."
+  },
+  {
+   "type": "p",
+   "text": "Functions aur modules - code ka punah prayog."
+  },
+  {
+   "type": "p",
+   "text": "Database basics: table, row, column, SQL ke simple command."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: computer science / informatics practices",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Computer networks: LAN, WAN, internet aur suraksha."
+  },
+  {
+   "type": "p",
+   "text": "Cyber suraksha - password, virus, phishing se bachav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "CPU",
+     "dimaag"
+    ],
+    [
+     "RAM",
+     "asthayi yaad"
+    ],
+    [
+     "OS",
+     "system software"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tiny program",
+   "text": "Python me apna naam 5 baar print karne ka program likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "computer science / informatics practices"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "CPU",
+     "dimaag"
+    ],
+    [
+     "RAM",
+     "asthayi yaad"
+    ],
+    [
+     "OS",
+     "system software"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: CPU - dimaag; RAM - asthayi yaad; OS - system software",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar CPU ka matlab kya hai?",
+         "a": "dimaag"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar RAM ka matlab kya hai?",
+         "a": "asthayi yaad"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: program likhne ke baad output bhi likho - warna marks kat te hain."
+  }
+ ]
+}

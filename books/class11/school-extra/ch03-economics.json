@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 3,
+  "chapterTitle": "Economics (Arthashastra)",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Economics (Arthashastra)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Economics (Arthashastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: economics (arthashastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Arthashastra - sadhano (resources) ka seemit hona aur chunav."
+  },
+  {
+   "type": "p",
+   "text": "Micro economics - vyakti, parivar aur firm ke faisle."
+  },
+  {
+   "type": "p",
+   "text": "Macro economics - desh ki kul aay, mehngai, rojgar."
+  },
+  {
+   "type": "p",
+   "text": "Mangi (demand) aur poori (supply) - keemat ka niyam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Santanulan (equilibrium) - jahan mangi = poori."
+  },
+  {
+   "type": "p",
+   "text": "Lachilapan (elasticity) - mangi keemat par kitni badalti hai."
+  },
+  {
+   "type": "p",
+   "text": "Laghutam (utility) - upbhokta ka santosh; diminishing utility ka niyam."
+  },
+  {
+   "type": "p",
+   "text": "Utpadan ke sadhan: bhoomi, shram, poonji, udyami."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: economics (arthashastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aankde (data) aur statistics - Class 11 me sankhyiki bhi."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki arthavyavastha - krishi, udyog, seva."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Demand",
+     "kitna kharidenge"
+    ],
+    [
+     "Supply",
+     "kitna bechenge"
+    ],
+    [
+     "Elasticity",
+     "kitna badlega"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Price survey",
+   "text": "Saptah me 3 sabzi ki keemat likho - pattern banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "economics (arthashastra)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Demand",
+     "kitna kharidenge"
+    ],
+    [
+     "Supply",
+     "kitna bechenge"
+    ],
+    [
+     "Elasticity",
+     "kitna badlega"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Demand - kitna kharidenge; Supply - kitna bechenge; Elasticity - kitna badlega",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Demand ka matlab kya hai?",
+         "a": "kitna kharidenge"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Supply ka matlab kya hai?",
+         "a": "kitna bechenge"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: definition + diagram + example - teen likhne par poore marks."
+  }
+ ]
+}

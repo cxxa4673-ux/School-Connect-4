@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 11,
+  "chapterTitle": "Prithivyam Trini Ratnani (Ratna)",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Prithivyam Trini Ratnani (Ratna)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Prithivyam Trini Ratnani (Ratna) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Prithivyam trini ratnani\" - prithvi par teen ratna."
+  },
+  {
+   "type": "p",
+   "text": "Ratna - jal, anna aur subhashit (kehte hain)."
+  },
+  {
+   "type": "p",
+   "text": "Jal (paani) aur anna (anaj) jeevan ka aadhar."
+  },
+  {
+   "type": "p",
+   "text": "Subhashit (achhi baat) mann ko sudhaarti hai."
+  },
+  {
+   "type": "p",
+   "text": "Inko bachana hamara kartavya."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: mulya, jal-anna sanrakshan aur niti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "prithivyam",
+     "prithvi par"
+    ],
+    [
+     "trini",
+     "teen"
+    ],
+    [
+     "ratnani",
+     "ratna"
+    ],
+    [
+     "annam",
+     "anaj"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Teen ratna kaun se?",
+    "Jal aur anna kyun zaroori?",
+    "Subhashit ka matlab?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Save list",
+   "text": "Jal aur anna bachane ke 3 upay likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "prithivyam",
+    "trini",
+    "ratnani",
+    "annam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "prithivyam ka matlab kya hai?",
+       "options": [
+        "prithivyam - prithvi par",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "\"Prithivyam trini ratnani\" - prithvi par teen ratna",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Prithivyam trini ratnani\" - prithvi par teen ratna. Ratna - jal, anna aur subhashit (kehte hain)."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Prithivyam trini ratnani\" - prithvi par teen ratna. Ratna - jal, anna aur subhashit (kehte hain)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: \"Prithivyam trini ratnani\" - prithvi par teen ratna. Ratna - jal, anna aur subhashit (kehte hain)."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Prithivyam trini ratnani\" - prithvi par teen ratna. Ratna - jal, anna aur subhashit (kehte hain)."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: shlok ke saath arth likho - dono yaad rahega."
+  }
+ ]
+}

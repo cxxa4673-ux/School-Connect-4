@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 5,
+  "chapterTitle": "Thermodynamics (Chemistry)",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Thermodynamics (Chemistry)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Thermodynamics (Chemistry) - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: thermodynamics (chemistry)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik ooshma-gati vigyan: urja ka badlav rasayanik kriyaon me."
+  },
+  {
+   "type": "p",
+   "text": "Nikaay (system) aur parivesh (surroundings); khula, band aur vigyat (isolated) nikaay."
+  },
+  {
+   "type": "p",
+   "text": "Antarik urja (U) aur enthalpi (H = U + PV)."
+  },
+  {
+   "type": "p",
+   "text": "Pehla niyam: delta U = q + w; kriyaon me chinh (sign) ke niyam."
+  },
+  {
+   "type": "p",
+   "text": "Bhathi-kalap (exothermic) kriya me ooshma nikalta hai (delta H rinatmak); bhathi-shosh (endothermic) me lagta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishesh ooshma aur mol ooshma; kalorimitri se maap."
+  },
+  {
+   "type": "p",
+   "text": "Hess ka niyam: kul enthalpi badlav raaste par nirbhar nahi - path independent."
+  },
+  {
+   "type": "p",
+   "text": "Bandh enthapi (bond enthalpy) se kriya ki delta H nikaalna."
+  },
+  {
+   "type": "p",
+   "text": "Entropy (S): bekhoyi (disorder) ka maap - randomness badhne par delta S dhanatmak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: thermodynamics (chemistry)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gibbs urja: delta G = delta H - T delta S; delta G rinatmak = sphoort (spontaneous)."
+  },
+  {
+   "type": "p",
+   "text": "Santulan (equilibrium) par delta G = 0; isse K aur delta G ka sambandh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Pehla niyam",
+     "delta U = q + w"
+    ],
+    [
+     "Enthalpi",
+     "H = U + P V"
+    ],
+    [
+     "Gibbs urja",
+     "delta G = delta H - T delta S"
+    ],
+    [
+     "Sphoort kriya",
+     "delta G < 0"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hot or cold",
+   "text": "Ek gilas me sirka (vinegar) aur baking soda daalo - taap chhoo kar dekho. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "thermodynamics (chemistry)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Pehla niyam",
+     "delta U = q + w"
+    ],
+    [
+     "Enthalpi",
+     "H = U + P V"
+    ],
+    [
+     "Gibbs urja",
+     "delta G = delta H - T delta S"
+    ],
+    [
+     "Sphoort kriya",
+     "delta G < 0"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Pehla niyam - delta U = q + w; Enthalpi - H = U + P V; Gibbs urja - delta G = delta H - T delta S; Sphoort kriya - delta G < 0",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Pehla niyam ka sutra kya hai?",
+         "a": "delta U = q + w"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Enthalpi ka sutra kya hai?",
+         "a": "H = U + P V"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: delta G = delta H - T delta S ka use + sign convention - numerical me pakke."
+  }
+ ]
+}

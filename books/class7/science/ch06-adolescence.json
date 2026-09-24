@@ -1,0 +1,168 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Science",
+  "chapterNo": 6,
+  "chapterTitle": "Adolescence: A Stage of Growth and Change",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Adolescence: A Stage of Growth and Change",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bade hone ka samay - sharir aur mann dono badalte hain!"
+  },
+  {
+   "type": "p",
+   "text": "Adolescence wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal."
+  },
+  {
+   "type": "p",
+   "text": "Is samay lambai tezi se badhti hai, awaaz badalti hai, aur sharir naye tarike se badalna shuru karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Ladkiyon me lagbhag 10-12 saal aur ladkon me 12-14 saal ki umar me ye badlav dikhne lagte hain - par har bachche ka samay alag hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Is samay poshan aur safai bahut zaroori hai: santulit khana, 8 ghante neend, roz nahi-na, aur saaf sharir."
+  },
+  {
+   "type": "p",
+   "text": "Mann bhi badalta hai - mood badalna, doston ka asar, nayi cheezein seekhne ka mann. Bade se baat karna chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Nasha (tambaku, guthka, alcohol) sharir ko bahut nuksan pahunchata hai - isse door raho."
+  },
+  {
+   "type": "p",
+   "text": "Is samay hormones kaam karte hain - ye sharir ke control aur growth ke rasayanik sandesh hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Badlav",
+    "Ladki",
+    "Ladka"
+   ],
+   "rows": [
+    [
+     "Awaaz",
+     "patli ho jaati hai",
+     "bhaari ho jaati hai"
+    ],
+    [
+     "Lambai",
+     "tezi se badhti hai",
+     "tezi se badhti hai"
+    ],
+    [
+     "Sharir ke baal",
+     "badhna shuru",
+     "badhna shuru"
+    ]
+   ],
+   "widths": [
+    150,
+    160,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Adolescence kis umar me aata hai?",
+    "Is samay kaun kaun se badlav hote hain?",
+    "Safai aur poshan kyun zaroori hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My health plan",
+   "text": "Apne liye ek hafte ka plan banao - 8 ghante neend, 2 ghante khel, santulit khana, roz nahi-na."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "adolescence",
+    "hormones",
+    "poshan (nutrition)",
+    "safai (hygiene)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Adolescence lagbhag kis umar me?",
+       "options": [
+        "10-19 saal",
+        "5-8 saal",
+        "25-30 saal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladkiyon me badlav kab shuru hote hain?",
+       "options": [
+        "10-12 saal",
+        "15-17 saal",
+        "20 saal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neend kitne ghante chahiye?",
+       "options": [
+        "8",
+        "4",
+        "12"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Adolescence me khaana kaisa hona chahiye?",
+       "a": "Santulit - dal, sabzi, doodh, phal."
+      },
+      {
+       "q": "Nasha kyun galat hai?",
+       "a": "Sharir aur dimaag dono ko nuksan pahunchata hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne bade hone ke 4 badlav likho aur likho tum unhe kaise sambhaalo ge.",
+       "a": "Apne shabdon me likho: Adolescence wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal. Is samay lambai tezi se badhti hai, awaaz badalti hai, aur sharir naye tarike se badalna shuru karta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bade hona normal hai - safai, poshan aur aaram ka dhyaan rakho."
+  }
+ ]
+}

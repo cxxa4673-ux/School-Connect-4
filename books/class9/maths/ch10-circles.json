@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Circles: Chords, Arcs and Angles",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Circles: Chords, Arcs and Angles",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vritt (circle) aur uske bhag - jya, chhap aur kon."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, circle, radius, chord, arc",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r."
+  },
+  {
+   "type": "p",
+   "text": "Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas (diameter) = 2r."
+  },
+  {
+   "type": "p",
+   "text": "Kendra se jya par khincha lamb (perpendicular) jya ko samdvibhajit karta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek hi chhap (arc) ke kon kendra par dugne hote hain (central angle = 2 x inscribed angle)."
+  },
+  {
+   "type": "p",
+   "text": "Ardhvritt (semicircle) ka kon 90 degree hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Cyclic quadrilateral ke sammukh konon ka jod 180 degree."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, circle, radius, chord, arc",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Upyog: pahiya, ghoomta fan, khel ka maidan, aur architecture ke dome."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Vritt ki trijya 13 cm hai aur kendra se jya ki doori 5 cm - jya ki lambai?",
+   "text": "Aadhi jya = sqrt(13^2 - 5^2) = sqrt(144) = 12 cm; poori jya = 24 cm."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Trijya",
+     "kendra se vritt tak"
+    ],
+    [
+     "Jya",
+     "do binduon ko jodne wali rekha"
+    ],
+    [
+     "Chhap",
+     "vritt ka bhag"
+    ],
+    [
+     "Dhanush",
+     "chhap aur jya ka kshetra"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Circle design",
+   "text": "Kaagaz par circular design banao - trijya, jya aur dhanush alag rang me dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "circle",
+    "radius",
+    "chord",
+    "arc",
+    "segment"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Trijya",
+     "kendra se vritt tak"
+    ],
+    [
+     "Jya",
+     "do binduon ko jodne wali rekha"
+    ],
+    [
+     "Chhap",
+     "vritt ka bhag"
+    ],
+    [
+     "Dhanush",
+     "chhap aur jya ka kshetra"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Trijya - kendra se vritt tak; Jya - do binduon ko jodne wali rekha; Chhap - vritt ka bhag; Dhanush - chhap aur jya ka kshetra",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Trijya ka arth kya hai?",
+         "a": "kendra se vritt tak"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Jya ka arth kya hai?",
+         "a": "do binduon ko jodne wali rekha"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kendra se lamb jya ko aadha karta hai - yeh sabse zyada kaam aata hai."
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 9,
+  "chapterTitle": "Physical Education (Sharirik Shiksha)",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Physical Education (Sharirik Shiksha)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Physical Education (Sharirik Shiksha) - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: physical education (sharirik shiksha)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khel me niyojan (planning) - kaaryakram banana."
+  },
+  {
+   "type": "p",
+   "text": "Khel aur poshan (sports nutrition) - macro aur micro poshak tatva."
+  },
+  {
+   "type": "p",
+   "text": "Yoga aur jeevan shaili - aasan aur unke labh."
+  },
+  {
+   "type": "p",
+   "text": "Divyang (CWSN) bachchon ke liye sharirik shiksha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khel me mahilaayein (women in sports) - chunautiyaan aur avsar."
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ke liye khel - growth aur development."
+  },
+  {
+   "type": "p",
+   "text": "Parikshan aur maap (test & measurement) - fitness test."
+  },
+  {
+   "type": "p",
+   "text": "Physiology aur chot (injuries) - first aid aur punarvas (rehabilitation)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: physical education (sharirik shiksha)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khel me manovigyan - focus, anxiety aur motivation."
+  },
+  {
+   "type": "p",
+   "text": "Prashikshan (training) ke siddhant - load, rest aur recovery."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Baat"
+   ],
+   "rows": [
+    [
+     "Nutrition",
+     "protein, carb, fat"
+    ],
+    [
+     "Yoga",
+     "aasan aur pranayam"
+    ],
+    [
+     "Injury",
+     "ice, rest, support"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Yoga chart",
+   "text": "5 aasan ke naam aur labh likho - roz practice karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "physical education (sharirik shiksha)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Nutrition",
+     "protein, carb, fat"
+    ],
+    [
+     "Yoga",
+     "aasan aur pranayam"
+    ],
+    [
+     "Injury",
+     "ice, rest, support"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kshetra: Nutrition - protein, carb, fat; Yoga - aasan aur pranayam; Injury - ice, rest, support",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Nutrition ka baat kya hai?",
+         "a": "protein, carb, fat"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Yoga ka baat kya hai?",
+         "a": "aasan aur pranayam"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kshetra ke aadhaar par kshetra aur baat ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: yoga ke aasan, nutrition aur injury - teenon board me poochhe jaate hain."
+  }
+ ]
+}

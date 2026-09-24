@@ -1,0 +1,135 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 4,
+  "chapterTitle": "IT 402: Web Applications and HTML",
+  "level": "secondary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "IT 402: Web Applications and HTML",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT 402: Web Applications and HTML (Information Technology (IT 402)) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: html, css, static, hosting",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Static aur dynamic web page ka farak."
+  },
+  {
+   "type": "p",
+   "text": "HTML structure - html, head, title, body."
+  },
+  {
+   "type": "p",
+   "text": "Tags - heading, paragraph, list, image, link."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "CSS se rang aur layout."
+  },
+  {
+   "type": "p",
+   "text": "Publish karne ke liye hosting aur domain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: html, css, static, hosting",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakaar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Static",
+     "HTML page"
+    ],
+    [
+     "Dynamic",
+     "search result"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Web page",
+   "text": "Ek web page banao jisme heading, para, image aur link ho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "html",
+    "css",
+    "static",
+    "hosting"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Static",
+     "HTML page"
+    ],
+    [
+     "Dynamic",
+     "search result"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

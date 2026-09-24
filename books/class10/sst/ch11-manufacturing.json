@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 11,
+  "chapterTitle": "Manufacturing Industries",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Manufacturing Industries",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vinirman, pradushan, MSME, IT",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vinirman (manufacturing) kachcha maal ko tayyar maal me badalta hai - jaise kapas se kapda, loha se machine."
+  },
+  {
+   "type": "p",
+   "text": "Vinirman krishi se behtar hai - isse rozgaar, vyapar aur vikas badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Sthaan (location) ke kaarak: kachcha maal, bijli, paani, sadaq, bazaar aur shram."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me udyog: loha-ispat (Jamshedpur, Bhilai), sutti kapda (Mumbai, Ahmedabad), patsan (Kolkata), cheeni (UP, Maharashtra), information technology (Bengaluru, Hyderabad)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pradushan: hawa, paani, dhuaan aur dhwani - udyog se paryavaran par asar."
+  },
+  {
+   "type": "p",
+   "text": "Bachav: scrubber, water treatment plant, aur NTPC jaisa \"green\" udyog."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me MSME aur \"Make in India\" se udyog badh rahe hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: vinirman, pradushan, MSME, IT",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "IT aur pharma Bharat ke naye udyog - sabse tez badhne wale kshetra."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Udyog",
+    "Kahan",
+    "Kya"
+   ],
+   "rows": [
+    [
+     "Loha-ispat",
+     "Jamshedpur, Bhilai",
+     "rail, auzaar"
+    ],
+    [
+     "Sutti kapda",
+     "Mumbai, Ahmedabad",
+     "kapde"
+    ],
+    [
+     "IT",
+     "Bengaluru, Hyderabad",
+     "software"
+    ],
+    [
+     "Cheeni",
+     "UP, Maharashtra",
+     "chini"
+    ]
+   ],
+   "widths": [
+    150,
+    190,
+    143
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Factory trail",
+   "text": "Apne ghar ka koi ek tayyar saamaan lo (soap, shirt) aur uske banne ke 5 kadam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vinirman",
+    "pradushan",
+    "MSME",
+    "IT",
+    "location"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Loha-ispat",
+     "Jamshedpur, Bhilai"
+    ],
+    [
+     "Sutti kapda",
+     "Mumbai, Ahmedabad"
+    ],
+    [
+     "IT",
+     "Bengaluru, Hyderabad"
+    ],
+    [
+     "Cheeni",
+     "UP, Maharashtra"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Udyog: Loha-ispat - Jamshedpur, Bhilai; Sutti kapda - Mumbai, Ahmedabad; IT - Bengaluru, Hyderabad; Cheeni - UP, Maharashtra",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Loha-ispat ka kahan kya hai?",
+         "a": "Jamshedpur, Bhilai"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Sutti kapda ka kahan kya hai?",
+         "a": "Mumbai, Ahmedabad"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Udyog ke aadhaar par udyog aur kahan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: udyog ke kendra aur pradushan ke upay yaad rakho."
+  }
+ ]
+}

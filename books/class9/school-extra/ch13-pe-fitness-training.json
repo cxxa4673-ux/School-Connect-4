@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 13,
+  "chapterTitle": "Physical Education: Fitness and Training",
+  "level": "secondary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Physical Education: Fitness and Training",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Physical Education: Fitness and Training (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: fitness, overload, bmi, recovery",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Fitness ke component - strength, endurance, flexibility, speed, coordination."
+  },
+  {
+   "type": "p",
+   "text": "Training principle - overload, progression, recovery."
+  },
+  {
+   "type": "p",
+   "text": "Roz warm-up aur cool-down."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Heart rate aur BMI ka basic idea."
+  },
+  {
+   "type": "p",
+   "text": "Aahar, neend aur vyayam ka santulan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: fitness, overload, bmi, recovery",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Component",
+    "Test"
+   ],
+   "rows": [
+    [
+     "Strength",
+     "push-up"
+    ],
+    [
+     "Endurance",
+     "12 min daura"
+    ],
+    [
+     "Flexibility",
+     "sit and reach"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Track fitness",
+   "text": "Apna BMI nikalo aur 3 sudhaar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "fitness",
+    "overload",
+    "bmi",
+    "recovery"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Strength",
+     "push-up"
+    ],
+    [
+     "Endurance",
+     "12 min daura"
+    ],
+    [
+     "Flexibility",
+     "sit and reach"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Component: Strength - push-up; Endurance - 12 min daura; Flexibility - sit and reach",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Strength ka test kya hai?",
+         "a": "push-up"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Endurance ka test kya hai?",
+         "a": "12 min daura"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Component ke aadhaar par component aur test ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

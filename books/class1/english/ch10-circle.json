@@ -1,0 +1,156 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "Circle",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Circle",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Duniya me gol cheezein kahin bhi dhoondo. Ye kavita padho aur gino."
+  },
+  {
+   "type": "p",
+   "text": "A circle, a circle,"
+  },
+  {
+   "type": "p",
+   "text": "a big round sun."
+  },
+  {
+   "type": "p",
+   "text": "A circle, a circle,"
+  },
+  {
+   "type": "p",
+   "text": "a ball for fun."
+  },
+  {
+   "type": "p",
+   "text": "A circle, a circle,"
+  },
+  {
+   "type": "p",
+   "text": "a wheel of a car."
+  },
+  {
+   "type": "p",
+   "text": "A circle, a circle,"
+  },
+  {
+   "type": "p",
+   "text": "a moon so far."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me kaun kaun si gol cheez hai?",
+    "Car ka pahiya kis shape ka hota hai?",
+    "Aur ek gol cheez batao jo kavita me nahi hai."
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "circle (gol)",
+    "round",
+    "sun",
+    "ball",
+    "wheel (pahiya)",
+    "moon"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Shape time"
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Circle ka koi kona nahi hota - ise gol shape kehte hain."
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Gol dhoondo",
+   "text": "Ghar ya class me 6 gol cheezein dhoondo aur bolo: plate is a circle, clock is a circle."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The sun is a big round ___",
+       "options": [
+        "circle",
+        "square",
+        "triangle"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A circle has ___ corners.",
+       "options": [
+        "no",
+        "three",
+        "four"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The wheel of a car is a ___",
+       "options": [
+        "circle",
+        "star",
+        "square"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Name three round things at home.",
+       "a": "Plate, clock, chapati (any three)."
+      },
+      {
+       "q": "Is a book a circle?",
+       "a": "No, a book is a rectangle."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Draw a circle and write its name.",
+       "a": "This is a circle."
+      },
+      {
+       "q": "Write: The moon looks like a ___.",
+       "a": "The moon looks like a circle."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Circle = gol, kona nahi. Sun, moon, ball, wheel - sab circle jaisa."
+  }
+ ]
+}

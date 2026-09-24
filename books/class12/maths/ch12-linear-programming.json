@@ -1,0 +1,186 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Linear Programming",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Linear Programming",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Linear Programming - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: linear programming",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rekhik pranayan (linear programming) - sabse kam/sabse zyada ka ganit."
+  },
+  {
+   "type": "p",
+   "text": "Uddeshya falan (objective function) Z = ax + by - maximise/minimise."
+  },
+  {
+   "type": "p",
+   "text": "Badha (constraints) - x >= 0, y >= 0 aur anya shartein."
+  },
+  {
+   "type": "p",
+   "text": "Sambhavy kshetra (feasible region) - sabhi badhaone ka samanya hissa."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: linear programming"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gun: sabse achha hal sambhavy kshetra ke kone (corner) par milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Hal karne ke kadam: badha likho, graph banao, konon ke nirdeshank dhoondho, Z nikaalo, chuno."
+  },
+  {
+   "type": "p",
+   "text": "Feasible aur infeasible kshetra me farak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne 100 rupaye ke pocket money ka plan banao - sabse zyada fayda kaise?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Upyog: kharch kam karna, labh badhana, aahaar ka plan."
+  },
+  {
+   "type": "p",
+   "text": "Rekhik pranayan ka itihaas - Dantzig ka simplex method."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Objective",
+     "Z jise best karna hai"
+    ],
+    [
+     "Constraints",
+     "shartein"
+    ],
+    [
+     "Feasible",
+     "sabhi shartein poori karne wala area"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Budget plan",
+   "text": "Apne 100 rupaye ke pocket money ka plan banao - sabse zyada fayda kaise?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "linear programming"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Objective",
+     "Z jise best karna hai"
+    ],
+    [
+     "Constraints",
+     "shartein"
+    ],
+    [
+     "Feasible",
+     "sabhi shartein poori karne wala area"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Objective - Z jise best karna hai; Constraints - shartein; Feasible - sabhi shartein poori karne wala area",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Objective ka matlab kya hai?",
+         "a": "Z jise best karna hai"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Constraints ka matlab kya hai?",
+         "a": "shartein"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: graph aur corner points - dono likhne par hi poore marks milte hain."
+  }
+ ]
+}

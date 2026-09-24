@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 12,
+  "chapterTitle": "Lifelines of National Economy",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Lifelines of National Economy",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: lifeline, national highway, bandargah, tourism",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sadaq, rail, hawai, jal aur pipeline - yeh arthavyavastha ki lifelines (jeevan rekhaayein) hain."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me rail ka sabse bada network Asia me hai - 1853 me Mumbai se Thane tak pehli rail."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 4 prakar ke raste: National Highway (NH), State Highway, District Road aur gramin (village) road."
+  },
+  {
+   "type": "p",
+   "text": "Bandargah (ports): Kandla, Mumbai, JNPT, Chennai, Kolkata, Paradip, Vizag, Kochi - vyapar ke dwar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hawai: Indira Gandhi International (Delhi), Mumbai, Kolkata, Chennai - sabse vyast."
+  },
+  {
+   "type": "p",
+   "text": "Telecom aur internet aaj sabse tez badhne wali \"lifeline\" hai."
+  },
+  {
+   "type": "p",
+   "text": "Paryatan: sbi (tourism) se rozgaar aur paisa milta hai - Bharat me dharmik aur prakritik sthal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: lifeline, national highway, bandargah, tourism",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Digital India, UPI aur mobile ne vyapar ko aasan kiya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sadh",
+    "Udaharan",
+    "Upyog"
+   ],
+   "rows": [
+    [
+     "Rail",
+     "Mumbai-Thane (1853)",
+     "safar, maal"
+    ],
+    [
+     "NH",
+     "NH-44",
+     "sadak vyapar"
+    ],
+    [
+     "Bandargah",
+     "JNPT, Kandla",
+     "samudri vyapar"
+    ],
+    [
+     "Hawai",
+     "Delhi airport",
+     "door safar"
+    ]
+   ],
+   "widths": [
+    130,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Route plan",
+   "text": "Apne ghar se kisi ek sheher tak ka safar plan banao - rail/bus, samay, kharch. 6 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lifeline",
+    "national highway",
+    "bandargah",
+    "tourism",
+    "telecom"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Rail",
+     "Mumbai-Thane (1853)"
+    ],
+    [
+     "NH",
+     "NH-44"
+    ],
+    [
+     "Bandargah",
+     "JNPT, Kandla"
+    ],
+    [
+     "Hawai",
+     "Delhi airport"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sadh: Rail - Mumbai-Thane (1853); NH - NH-44; Bandargah - JNPT, Kandla; Hawai - Delhi airport",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Rail ka udaharan kya hai?",
+         "a": "Mumbai-Thane (1853)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar NH ka udaharan kya hai?",
+         "a": "NH-44"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sadh ke aadhaar par sadh aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: transport ke prakar aur bandargah ke naam - 3 mark pakke."
+  }
+ ]
+}

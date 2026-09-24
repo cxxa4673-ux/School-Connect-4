@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Real Numbers",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Real Numbers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Euclid se HCF tak, aur aparimey sankhyaon ki khoj."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, parimey, aparimey, Euclid lemma, LCM",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vastavik sankhya (real numbers) = parimey (rational) + aparimey (irrational). Parimey ko p/q (q != 0) me likha ja sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Euclid ka vibhajan lemma: a = bq + r, jahan 0 <= r < b - isi se HCF nikaalte hain."
+  },
+  {
+   "type": "p",
+   "text": "Abhajya gunankhandan ki fundamental theorem: har poorn sankhya ko abhajya sankhyaon ke gunanphal ke roop me likha ja sakta hai (kram chhod kar)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, parimey, aparimey, Euclid lemma, LCM"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "HCF x LCM = do sankhyaon ka gunanphal (do sankhyaon ke liye)."
+  },
+  {
+   "type": "p",
+   "text": "sqrt2 aparimey hai - proof contradiction se hota hai (maan lo p/q hai, phir virodh milta hai)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Do 3-ank wali sankhyaein lo. Euclid lemma se HCF aur phir LCM nikaalo. Kya HCF x LCM = gunanphal aaya?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me aksar: HCF/LCM nikaalo, sqrtp aparimey sabit karo, aur dashamlav ka vistaar parimey/aparimey batana."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "HCF nikaalo: 96 aur 404 (Euclid lemma se)",
+   "text": "404 = 96 x 4 + 20; 96 = 20 x 4 + 16; 20 = 16 x 1 + 4; 16 = 4 x 4 + 0 -> HCF = 4."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Prakar",
+    "Dashamlav"
+   ],
+   "rows": [
+    [
+     "3/8",
+     "parimey",
+     "0.375 (sant)"
+    ],
+    [
+     "1/7",
+     "parimey",
+     "0.142857... (asanta)"
+    ],
+    [
+     "sqrt5",
+     "aparimey",
+     "asanta, apaunravarti"
+    ],
+    [
+     "0.1010010001...",
+     "aparimey",
+     "asanta, apaunravarti"
+    ]
+   ],
+   "widths": [
+    170,
+    120,
+    183
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "HCF hunt",
+   "text": "Do 3-ank wali sankhyaein lo. Euclid lemma se HCF aur phir LCM nikaalo. Kya HCF x LCM = gunanphal aaya?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "parimey",
+    "aparimey",
+    "Euclid lemma",
+    "LCM",
+    "HCF"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "3/8",
+     "parimey"
+    ],
+    [
+     "1/7",
+     "parimey"
+    ],
+    [
+     "sqrt5",
+     "aparimey"
+    ],
+    [
+     "0.1010010001...",
+     "aparimey"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sankhya: 3/8 - parimey; 1/7 - parimey; sqrt5 - aparimey; 0.1010010001... - aparimey",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar 3/8 ka prakar kya hai?",
+         "a": "parimey"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar 1/7 ka prakar kya hai?",
+         "a": "parimey"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sankhya ke aadhaar par sankhya aur prakar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: aparimey ka proof hamesha contradiction se likho - 3 mark ka sawaal hai."
+  }
+ ]
+}

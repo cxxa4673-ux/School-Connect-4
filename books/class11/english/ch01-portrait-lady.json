@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "The Portrait of a Lady",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "The Portrait of a Lady",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 1"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the portrait of a lady",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Lekhak Khushwant Singh apni dadi (grandmother) ka chitr (portrait) banate hain."
+  },
+  {
+   "type": "p",
+   "text": "Dadi ka shareer kamzor tha par aatma (spirit) majboot - roz mandir aur Gurudwara."
+  },
+  {
+   "type": "p",
+   "text": "Bachpan me lekhak dadi ke saath rehte the - subah ki prarthana aur dopahar ka khaana."
+  },
+  {
+   "type": "p",
+   "text": "Shahar jaane ke baad rishta badla - dadi ki aadat bhi badli, lekin pyaar wahi raha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dadi ne rajma (panjiri) khilana chhoda kyunki lekhak ko pasand nahi tha - chhoti si baat."
+  },
+  {
+   "type": "p",
+   "text": "Dadi ki mrityu (death) ke samay lekhak bahar the - chidiyaon ka shaant ghoonsla ka pratik."
+  },
+  {
+   "type": "p",
+   "text": "Lekhak ki maa ka bhi varnan hai - dadi ka nidhan (death) shanti se hua."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: the portrait of a lady",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka mool bhav: pyaar, samman aur badalte samay ka dukh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Bachpan",
+     "dadi ke saath rehna"
+    ],
+    [
+     "Shahar",
+     "doori aur badlav"
+    ],
+    [
+     "Ant",
+     "shaant mrityu"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family interview",
+   "text": "Apne daadi/nani se unke bachpan ke baare me poochho aur 6 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the portrait of a lady"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Bachpan",
+     "dadi ke saath rehna"
+    ],
+    [
+     "Shahar",
+     "doori aur badlav"
+    ],
+    [
+     "Ant",
+     "shaant mrityu"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Charan: Bachpan - dadi ke saath rehna; Shahar - doori aur badlav; Ant - shaant mrityu",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Bachpan ka khaas baat kya hai?",
+         "a": "dadi ke saath rehna"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Shahar ka khaas baat kya hai?",
+         "a": "doori aur badlav"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Charan ke aadhaar par charan aur khaas baat ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dadi ka charitran aur ant ka pratik - 5 mark ka sawaal."
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Adhik Balwan Kaun? (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Adhik Balwan Kaun? (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Adhik Balwan Kaun? (Kahani) - kahani | padho, samjho aur maza karo."
+  },
+  {
+   "type": "p",
+   "text": "Kaun sabse balwan (strong) - ye sawaal kahani ka kendra."
+  },
+  {
+   "type": "p",
+   "text": "Haathi, sher aur bijli ki baatein."
+  },
+  {
+   "type": "p",
+   "text": "Shakti (power) ke saath buddhi (wisdom) zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Chhota prani buddhi se bada ban sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bal aur buddhi ka mel."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Balwan",
+     "strong"
+    ],
+    [
+     "Buddhi",
+     "wisdom"
+    ],
+    [
+     "Shakti",
+     "power"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sabse balwan kaun tha?",
+    "Kahani ki seekh kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Strength quiz",
+   "text": "Paanch cheezon me se sabse strong chuno."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "balwan",
+    "buddhi",
+    "shakti",
+    "kaun"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani me sabse balwan kaun nikla?",
+       "options": [
+        "buddhi wala",
+        "haathi",
+        "sher"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shakti ke saath kya zaroori?",
+       "options": [
+        "buddhi",
+        "gussa",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Balwan ka matlab likho.",
+       "a": "Shakti wala."
+      },
+      {
+       "q": "Ek balwan jaanvar ka naam likho.",
+       "a": "Haathi/sher."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 4 line me likho.",
+       "a": "Saar: Kaun sabse balwan (strong) - ye sawaal kahani ka kendra. Haathi, sher aur bijli ki baatein."
+      },
+      {
+       "q": "Buddhi aur bal par 3 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek kaam batao jo buddhi se aasan ho jaata hai.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ka ant apne shabdon me likho."
+  }
+ ]
+}

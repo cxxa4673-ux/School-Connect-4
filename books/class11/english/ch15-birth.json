@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 15,
+  "chapterTitle": "Birth",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Birth",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Snapshots - 6"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: birth",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "A.J. Cronin ki kahani - Dr. Andrew Manson ek naye daktar hain."
+  },
+  {
+   "type": "p",
+   "text": "Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (birth) ho rahi thi."
+  },
+  {
+   "type": "p",
+   "text": "Bachcha mara pada (stillborn) tha - koi umeed nahi thi."
+  },
+  {
+   "type": "p",
+   "text": "Dr. Manson ne himmat nahi hari - CPR jaisi koshish ki (paani aur thand)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kai minute ki koshish ke baad bachche ne saans li - jeevan laut aaya."
+  },
+  {
+   "type": "p",
+   "text": "Doctor ki khushi aur gaon walon ka vishwas - sabse bada inaam."
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - himmat aur prayas se chamaatkar ho sakta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: birth",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me \"doctor ki duty aur himmat\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Bhaav"
+   ],
+   "rows": [
+    [
+     "Call",
+     "tension"
+    ],
+    [
+     "Mara bachcha",
+     "dukh"
+    ],
+    [
+     "Koshish",
+     "umeed"
+    ],
+    [
+     "Saans",
+     "khushi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "First aid",
+   "text": "Basic first aid ke 5 kadam likho (kaat lagna, jalna, zukam)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "birth"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Call",
+     "tension"
+    ],
+    [
+     "Mara bachcha",
+     "dukh"
+    ],
+    [
+     "Koshish",
+     "umeed"
+    ],
+    [
+     "Saans",
+     "khushi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Charan: Call - tension; Mara bachcha - dukh; Koshish - umeed; Saans - khushi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Call ka bhaav kya hai?",
+         "a": "tension"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Mara bachcha ka bhaav kya hai?",
+         "a": "dukh"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Charan ke aadhaar par charan aur bhaav ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Dr. Manson ki himmat aur ant ka chamatkar - 5 mark."
+  }
+ ]
+}

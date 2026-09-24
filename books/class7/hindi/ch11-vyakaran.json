@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 11,
+  "chapterTitle": "Vyakaran: Sandhi, Samas aur Muhavare",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Vyakaran: Sandhi, Samas aur Muhavare",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vyakaran: Sandhi, Samas aur Muhavare - vyakaran | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Sandhi - do shabd milkar ek (vidya + alay = vidyalay)."
+  },
+  {
+   "type": "p",
+   "text": "Samas - do shabd se naya shabd (raja-putra)."
+  },
+  {
+   "type": "p",
+   "text": "Muhavare - lakshanik arth (aankh ka tara)."
+  },
+  {
+   "type": "p",
+   "text": "Lokoktiyan - kahavat (ek aur ek gyarah)."
+  },
+  {
+   "type": "p",
+   "text": "Vilom aur paryayvachi shabd."
+  },
+  {
+   "type": "p",
+   "text": "Abhyas: 10 muhavare aur 10 paryayvachi likho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vyakaran",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Sandhi",
+     "surya + uday = suryoday"
+    ],
+    [
+     "Samas",
+     "raja-putra"
+    ],
+    [
+     "Muhavara",
+     "nau-do-gyarah"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sandhi kya hai?",
+    "Muhavara aur lokokti me farak?",
+    "Paryayvachi kya hote hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Idiom game",
+   "text": "Dost ke saath muhavare ka khel khelo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sandhi",
+    "samas",
+    "muhavara",
+    "lokokti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"Vidyalay\" ka sandhi?",
+       "options": [
+        "vidya + alay",
+        "vid + yalay",
+        "vidya + lay"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Muhavare ka arth kaisa?",
+       "options": [
+        "lakshanik",
+        "shabdaarth",
+        "koi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Paryayvachi ka matlab likho.",
+       "a": "Samanarthi shabd."
+      },
+      {
+       "q": "Vilom ka matlab likho.",
+       "a": "Ulta shabd."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "10 muhavare likho aur arth likho.",
+       "a": "Apne shabdon me likho: Sandhi - do shabd milkar ek (vidya + alay = vidyalay). Samas - do shabd se naya shabd (raja-putra)."
+      },
+      {
+       "q": "5 sandhi aur 5 samas likho.",
+       "a": "Sandhi ka arth: surya + uday = suryoday."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek lokokti likho jo tumhe pasand hai.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: muhavare vaakya me use karke likho."
+  }
+ ]
+}

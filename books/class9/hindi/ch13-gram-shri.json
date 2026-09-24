@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Gram Shri (Kavita)",
+  "level": "secondary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Gram Shri (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gram Shri (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: gaon, prakriti, khet, chitran",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sumitranandan Pant ka gaon ka chitr."
+  },
+  {
+   "type": "p",
+   "text": "Gaon ki subah, dhool, khet aur jeevan."
+  },
+  {
+   "type": "p",
+   "text": "Shahar aur gaon ka farak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prakriti aur manushya ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Chitran (imagery) aur anupras (alliteration) ki sundarta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: gaon, prakriti, khet, chitran",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: gaon, prakriti aur sanskriti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chitran",
+     "imagery"
+    ],
+    [
+     "Anupras",
+     "alliteration"
+    ],
+    [
+     "Sanskriti",
+     "culture"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Village sketch",
+   "text": "Apne gaon/mohalle ka varnan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gaon",
+    "prakriti",
+    "khet",
+    "chitran"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Chitran",
+     "imagery"
+    ],
+    [
+     "Anupras",
+     "alliteration"
+    ],
+    [
+     "Sanskriti",
+     "culture"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Chitran - imagery; Anupras - alliteration; Sanskriti - culture",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Chitran ka arth kya hai?",
+         "a": "imagery"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Anupras ka arth kya hai?",
+         "a": "alliteration"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ke chitran likho - marks milenge."
+  }
+ ]
+}

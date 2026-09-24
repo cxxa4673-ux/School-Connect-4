@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Carrier of Words | Words",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Carrier of Words | Words",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 7"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: message, letters, power of words, kindness",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati."
+  },
+  {
+   "type": "p",
+   "text": "Daakiya ne khud unke bete ko chitthi likhi - \"Aapki maa roz aapka naam leti hai.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kuch dinon me bete ka patra aaya - maa ki aankhen bhar aayin. Daakiya ne seekha - shabd jodte hain."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Words\": Shabd chhote hote hain par unmein badi taakat hoti hai - koi shabd zakhm deta hai, koi jeevan bacha leta hai. Saar: shabdon ka samman karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: message, letters, power of words, kindness",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "postman",
+     "daakiya"
+    ],
+    [
+     "carrier",
+     "pahunchane wala"
+    ],
+    [
+     "message",
+     "sandesh"
+    ],
+    [
+     "power of words",
+     "shabdon ki taakat"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Letter day",
+   "text": "Apne kisi door ke rishtedaar ko ek chitthi likho - 8 line. Usme ek achhi baat zaroor likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "message",
+    "letters",
+    "power of words",
+    "kindness"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "postman",
+     "daakiya"
+    ],
+    [
+     "carrier",
+     "pahunchane wala"
+    ],
+    [
+     "message",
+     "sandesh"
+    ],
+    [
+     "power of words",
+     "shabdon ki taakat"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: postman - daakiya; carrier - pahunchane wala; message - sandesh; power of words - shabdon ki taakat",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar postman ka matlab kya hai?",
+         "a": "daakiya"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar carrier ka matlab kya hai?",
+         "a": "pahunchane wala"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Shabd chote - taakat badi."
+  }
+ ]
+}

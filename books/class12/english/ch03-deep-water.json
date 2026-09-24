@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Deep Water",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Deep Water",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 3"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: deep water",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "William Douglas ki aatmkatha (autobiography) ka ansh."
+  },
+  {
+   "type": "p",
+   "text": "Bachpan me samudra-tat par lehar ne use dabaya - darr baith gaya."
+  },
+  {
+   "type": "p",
+   "text": "California ke YMCA pool me kisi ne paani me dhakel diya - darr gehra hua."
+  },
+  {
+   "type": "p",
+   "text": "Har jagah paani se darr - Yosemite ki jheel, boating."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Usne darr ko haraane ka faisla kiya - instructor se seekha."
+  },
+  {
+   "type": "p",
+   "text": "Rope, breath aur practice se paani me sahas (confidence) aaya."
+  },
+  {
+   "type": "p",
+   "text": "Ant me wo jheel par akela tair (swim) paata hai - darr khatm."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: deep water",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: darr ko kaise haraayein - himmat aur practice se."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"fear aur courage\" par sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Bhaav"
+   ],
+   "rows": [
+    [
+     "Bachpan",
+     "darr shuru"
+    ],
+    [
+     "YMCA",
+     "darr gehra"
+    ],
+    [
+     "Practice",
+     "himmat"
+    ],
+    [
+     "Jheel",
+     "jeet"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fear ladder",
+   "text": "Apna ek darr likho aur 3 kadam banao usse haraane ke liye."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "deep water"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Bachpan",
+     "darr shuru"
+    ],
+    [
+     "YMCA",
+     "darr gehra"
+    ],
+    [
+     "Practice",
+     "himmat"
+    ],
+    [
+     "Jheel",
+     "jeet"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Charan: Bachpan - darr shuru; YMCA - darr gehra; Practice - himmat; Jheel - jeet",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Bachpan ka bhaav kya hai?",
+         "a": "darr shuru"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar YMCA ka bhaav kya hai?",
+         "a": "darr gehra"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Charan ke aadhaar par charan aur bhaav ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: fear-to-courage ka safar - 5 mark me poochha jaata hai."
+  }
+ ]
+}

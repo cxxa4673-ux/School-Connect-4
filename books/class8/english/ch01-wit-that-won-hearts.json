@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "The Wit that Won Hearts",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "The Wit that Won Hearts",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 1 - Wit and Wisdom"
+  },
+  {
+   "type": "p",
+   "text": "Yeh kahani Birbal jaisi soojh-boojh ki hai - jahan buddhi se bade se bade jhagde sulajh jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Ek aaya (aya) Raja ke darbar me pehuncha aur bhaari bori lekar bola - \"Main is bori ko patle patte par todkar dikha dunga agar naam ho to.\""
+  },
+  {
+   "type": "p",
+   "text": "Darbari hasne lage. Raja ne poochha - \"Koi hai jo ant aane wala jawaab de sake?\""
+  },
+  {
+   "type": "p",
+   "text": "Chhota sipahi Birju aage aaya. Usne bori kholi - usme kapas (cotton) tha. Bola - \"Paatte par nahi, hawa par nahi, balki hona hi nahi - isliye yeh bori kisi pinhar se nahi tootegi.\""
+  },
+  {
+   "type": "p",
+   "text": "Sawaal hi galat tha - aur yeh samajhna sabse badi buddhi hai."
+  },
+  {
+   "type": "p",
+   "text": "Raja ne Birju ko inaam diya aur kaha - \"Sahi jawaab wohi hota hai jo sawaal ko hi sudhaar de.\""
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka sabak: bade bol se nahi, soch se jeet hoti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "wit",
+     "soojh-boojh, hoshiyari"
+    ],
+    [
+     "darbar",
+     "raja ka sabha-ghar"
+    ],
+    [
+     "pinhar",
+     "cotton beating stick"
+    ],
+    [
+     "sabak",
+     "moral, seekh"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aaya kya karne ki baat kar raha tha?",
+    "Birju ne kya jawaab diya?",
+    "Tumhare school me aisa koi sawaal kabhi aaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Wit practice",
+   "text": "Apne dost se ek paheli banao jiska jawaab sawaal ko sudhaar kar hi mile. Class me sunao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "wit",
+    "darbar",
+    "inam",
+    "sabak"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Aaya ne bori me kya rakha tha?",
+       "options": [
+        "kapas",
+        "loha",
+        "patte"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Birju ka sahi jawaab kya tha?",
+       "options": [
+        "sawaal hi galat tha",
+        "bori patli hai",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka sabak?",
+       "options": [
+        "soch se jeet",
+        "daulat se jeet",
+        "shakti se jeet"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Wit\" ka matlab kya hai?",
+       "a": "Soojh-boojh, hoshiyari."
+      },
+      {
+       "q": "Raja ne Birju ko kya diya?",
+       "a": "Inaam."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ko apne shabdon me 6 line me likho.",
+       "a": "Apne shabdon me likho: Yeh kahani Birbal jaisi soojh-boojh ki hai - jahan buddhi se bade se bade jhagde sulajh jaate hain. Ek aaya (aya) Raja ke darbar me pehuncha aur bhaari bori lekar bola - \"Main is bori ko patle patte par todkar dikha dunga agar naam ho to.\""
+      },
+      {
+       "q": "\"Bade bol se jeet nahi hoti\" - 4 line me apne vichaar likho.",
+       "a": "Apne shabdon me likho: Yeh kahani Birbal jaisi soojh-boojh ki hai - jahan buddhi se bade se bade jhagde sulajh jaate hain. Ek aaya (aya) Raja ke darbar me pehuncha aur bhaari bori lekar bola - \"Main is bori ko patle patte par todkar dikha dunga agar naam ho to.\""
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Do aise sawaal banao jinse jawaab hi badal jaaye.",
+       "a": "Apne shabdon me likho: Yeh kahani Birbal jaisi soojh-boojh ki hai - jahan buddhi se bade se bade jhagde sulajh jaate hain. Ek aaya (aya) Raja ke darbar me pehuncha aur bhaari bori lekar bola - \"Main is bori ko patle patte par todkar dikha dunga agar naam ho to.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sahi sawaal, sahi jawaab - buddhi se bada kaam hota hai."
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "Poems: A Tiger in the Zoo, How to Tell Wild Animals",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Poems: A Tiger in the Zoo, How to Tell Wild Animals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Poems"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: freedom, captivity, humour, wildlife",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\" par chal nahi sakta."
+  },
+  {
+   "type": "p",
+   "text": "Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak hai."
+  },
+  {
+   "type": "p",
+   "text": "Uski asli duniya jungle hai - wahan wo dar (terror) banata hai."
+  },
+  {
+   "type": "p",
+   "text": "Sandesh: jaanwar ko pinjre me rakhna unse unki azaadi chhinna hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"How to Tell Wild Animals\" - Carolyn Wells: hasya kavita - kavita me jaanwar pehchaane ke mazedaar tarike."
+  },
+  {
+   "type": "p",
+   "text": "Sher, tapir, leopard, bear, hyena, crocodile, chameleon - sab ka mazedaar varnan."
+  },
+  {
+   "type": "p",
+   "text": "Hasi ke pichhe ek sandesh - jaanwar ko door se dekhna behtar hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: freedom, captivity, humour, wildlife",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dono poems \"animals aur freedom\" par baat karti hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Kavi",
+    "Vishay"
+   ],
+   "rows": [
+    [
+     "A Tiger in the Zoo",
+     "Leslie Norris",
+     "azaadi aur pinjra"
+    ],
+    [
+     "How to Tell Wild Animals",
+     "Carolyn Wells",
+     "hasya varnan"
+    ]
+   ],
+   "widths": [
+    190,
+    140,
+    153
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Zoo visit",
+   "text": "Kisi zoo ya national park ki yaad likho - kis jaanwar ko dekhkar kya laga (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "freedom",
+    "captivity",
+    "humour",
+    "wildlife"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "A Tiger in the Zoo",
+     "Leslie Norris"
+    ],
+    [
+     "How to Tell Wild Animals",
+     "Carolyn Wells"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: poems me kavi ka naam + symbol - dono likho."
+  }
+ ]
+}

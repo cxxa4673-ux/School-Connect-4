@@ -1,0 +1,147 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "How Heavy? How Light?",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "How Heavy? How Light?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kilo, gram aur tarazu - wazan ka khel!"
+  },
+  {
+   "type": "p",
+   "text": "Wazan kilogram (kg) aur gram (g) me naapte hain. 1 kg = 1000 g."
+  },
+  {
+   "type": "p",
+   "text": "Badi cheezein kg me (aata, chawal), chhoti cheezein g me (mirch, masala)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Wazan"
+   ],
+   "rows": [
+    [
+     "Aata (1 packet)",
+     "5 kg"
+    ],
+    [
+     "Cheeni (1 bowl)",
+     "500 g"
+    ],
+    [
+     "Chawal (1 katori)",
+     "150 g"
+    ],
+    [
+     "Tamatar (1)",
+     "80 g"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "1 kg me kitne gram hote hain?",
+    "Tumhara school bag kitna bhaari hai?",
+    "Kaun bhaari - 1 kg loha ya 1 kg rui?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Weight guess",
+   "text": "Ghar ki 6 cheezein uthao aur andaza lagao (kg/g me). Phir tarazu se check karo - kitne sahi nikale?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "wazan (weight)",
+    "kilo",
+    "gram",
+    "tarazu (balance)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 kg = kitne gram?",
+       "options": [
+        "1000",
+        "100",
+        "10"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "500 g + 500 g = kitna?",
+       "options": [
+        "1 kg",
+        "500 g",
+        "2 kg"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun bhaari - 1 kg loha ya 1 kg rui?",
+       "options": [
+        "barabar",
+        "loha",
+        "rui"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "3 kg me kitne gram hote hain?",
+       "a": "3000 g."
+      },
+      {
+       "q": "Aadha kilo kitne gram ka hota hai?",
+       "a": "500 g."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek bag me 2 kg 500 g aata aur 1 kg 500 g cheeni hai. Kul wazan kitna?",
+       "a": "4 kg."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Wazan naapne ke liye barabar tarazu chahiye."
+  }
+ ]
+}

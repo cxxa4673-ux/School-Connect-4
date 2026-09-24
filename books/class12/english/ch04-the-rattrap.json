@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "The Rattrap",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The Rattrap",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 4"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the rattrap",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Selma Lagerlof ki kahani - ek pedlar (phiriwala) rattrap (chuhedani) bechta hai."
+  },
+  {
+   "type": "p",
+   "text": "Pedlar duniya ko ek bada rattrap samajh ta hai - jaal jisme sab phans jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Wo chor ki tarah sone ke sikke chura leta hai - raat ko galti se zameendar ke ghar."
+  },
+  {
+   "type": "p",
+   "text": "Edla Willmansson (beti) uski izzat karti hai - usse bhai ki tarah."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pedlar ne chori ki baat maani - par Edla ne phir bhi usse rakha."
+  },
+  {
+   "type": "p",
+   "text": "Ant me pedlar ne sone ki sikke wapas kar diye - imaandaari ki jeet."
+  },
+  {
+   "type": "p",
+   "text": "Edla ka vishwas pedlar ko achha insaan bana deta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: the rattrap",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: daya, vishwas aur imaandaar hone ka badlav."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"character aur transformation\" par sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Pedlar",
+     "shak wala, badla"
+    ],
+    [
+     "Edla",
+     "dayalu"
+    ],
+    [
+     "Firon (father)",
+     "sakht"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trust test",
+   "text": "Kisi dost ko chhoti zimmedari do - 5 line likho, kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the rattrap"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Pedlar",
+     "shak wala, badla"
+    ],
+    [
+     "Edla",
+     "dayalu"
+    ],
+    [
+     "Firon (father)",
+     "sakht"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Patra: Pedlar - shak wala, badla; Edla - dayalu; Firon (father) - sakht",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Pedlar ka khaas kya hai?",
+         "a": "shak wala, badla"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Edla ka khaas kya hai?",
+         "a": "dayalu"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Patra ke aadhaar par patra aur khaas ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pedlar ka transformation aur Edla ki bhumika - 5 mark me poochha jaata hai."
+  }
+ ]
+}

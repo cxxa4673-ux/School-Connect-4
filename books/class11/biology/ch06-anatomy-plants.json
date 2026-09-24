@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 6,
+  "chapterTitle": "Anatomy of Flowering Plants",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Anatomy of Flowering Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Anatomy of Flowering Plants - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: anatomy of flowering plants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Uttak (tissue) kya hai - saman koshikaon ka samooh."
+  },
+  {
+   "type": "p",
+   "text": "Vibhajan (meristematic) uttak: shirsh (apical), visthapit (lateral, cambium), aur adhaar (intercalary)."
+  },
+  {
+   "type": "p",
+   "text": "Sthayi (permanent) uttak: saral (simple) - parenchyma, collenchyma, sclerenchyma."
+  },
+  {
+   "type": "p",
+   "text": "Sanyukt (complex) uttak: xylem (paani le jaata hai) aur phloem (khana le jaata hai)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: anatomy of flowering plants"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Epidermis, periderm aur cork (kaapu) - bahari raksha."
+  },
+  {
+   "type": "p",
+   "text": "Ek-beejpatri (monocot) aur do-beejpatri (dicot) jad aur tana me farak."
+  },
+  {
+   "type": "p",
+   "text": "Divtiyik vriddhi (secondary growth) - cambium se tana mota hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek dhaage ke paudhe (dhaniya) ka tana kaato aur lobe se dekho - uttak dikhte hain?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaasth (wood) ke chakra (annual rings) se umar ka andaza."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Uttak",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Xylem",
+     "paani aur khanij"
+    ],
+    [
+     "Phloem",
+     "bhojan (sucrose)"
+    ],
+    [
+     "Cambium",
+     "nayi koshikayein"
+    ],
+    [
+     "Epidermis",
+     "raksha"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Stem slice",
+   "text": "Ek dhaage ke paudhe (dhaniya) ka tana kaato aur lobe se dekho - uttak dikhte hain?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "anatomy of flowering plants"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Xylem",
+     "paani aur khanij"
+    ],
+    [
+     "Phloem",
+     "bhojan (sucrose)"
+    ],
+    [
+     "Cambium",
+     "nayi koshikayein"
+    ],
+    [
+     "Epidermis",
+     "raksha"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Uttak: Xylem - paani aur khanij; Phloem - bhojan (sucrose); Cambium - nayi koshikayein; Epidermis - raksha",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Xylem ka kaam kya hai?",
+         "a": "paani aur khanij"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Phloem ka kaam kya hai?",
+         "a": "bhojan (sucrose)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Uttak ke aadhaar par uttak aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: xylem-phloem ke kaam aur monocot-dicot farak - dono zaroori."
+  }
+ ]
+}

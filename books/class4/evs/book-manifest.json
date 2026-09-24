@@ -1,0 +1,42 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "tagline": "Aas-paas ki duniya, safar, kheti, kapda, paani aur log - Looking Around 4 ke adhyayon par apni writing",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class4/evs/ch01-going-to-school.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch02-ear-to-ear.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch03-a-day-with-nandu.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch04-the-story-of-amrita.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch05-anita-and-the-honeybees.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch06-omanas-journey.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch07-from-the-window.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch08-reaching-grandmothers-house.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch09-changing-families.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch10-hu-tu-tu.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch11-valley-of-flowers.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch12-changing-times.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch13-a-rivers-tale.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch14-basvas-farm.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch15-from-market-to-home.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch16-a-busy-month.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch17-nandita-in-mumbai.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch18-too-much-water.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch19-abdul-in-the-garden.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch20-eating-together.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch21-food-and-fun.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch22-world-in-my-home.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch23-pochampalli.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch24-home-and-abroad.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch25-spicy-riddles.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch26-defence-officer-wahida.json",
+  "/home/user/School-Connect-4/books/class4/evs/ch27-chuskit-goes-to-school.json"
+ ],
+ "coverArt": "books/assets/class1-english-playing.jpg",
+ "howToUse": "EVS me baahar dekho aur poochho - bade logon se sawaal karne ki aadat dalo. Har chapter ka \"Activity\" zaroor karo, phir \"Abhyas\" likho. Answer key chapter ke ant me hai."
+}

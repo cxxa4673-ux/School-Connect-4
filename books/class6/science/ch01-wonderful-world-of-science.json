@@ -1,0 +1,164 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Science",
+  "chapterNo": 1,
+  "chapterTitle": "The Wonderful World of Science",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "The Wonderful World of Science",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Science kya hai? Sawaal poochhne ka tarika!"
+  },
+  {
+   "type": "p",
+   "text": "Science wo tarika hai jisme hum dekhte hain (observation), sawaal poochhte hain aur pariksha (experiment) karke jawaab dhoondhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Hamare aas-paas sab kuch science hai - khana pakna, bijli jalna, baarish aana, aur humara saans lena."
+  },
+  {
+   "type": "p",
+   "text": "Scientific method: nirikshan -> sawaal -> hypothesis -> prayog -> nateeja."
+  },
+  {
+   "type": "p",
+   "text": "Science ki teen shakhaayein: Physics (gati, bal, oorja), Chemistry (padarth), Biology (jeev)."
+  },
+  {
+   "type": "p",
+   "text": "Kuch bade vaigyanik: Aryabhatta, C.V. Raman, Marie Curie, A.P.J. Abdul Kalam."
+  },
+  {
+   "type": "p",
+   "text": "Science ka vaada: jigyaasa (curiosity) kabhi khatam nahi hoti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shakha",
+    "Kya padhti hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Physics",
+     "gati aur oorja",
+     "chakri ghoomna"
+    ],
+    [
+     "Chemistry",
+     "padarth aur badlav",
+     "khana pakna"
+    ],
+    [
+     "Biology",
+     "jeev",
+     "paudha badhna"
+    ]
+   ],
+   "widths": [
+    140,
+    150,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Science ka tareeka kya hai?",
+    "Physics kis bare me padhti hai?",
+    "Ek sawaal jo tum science se poochhna chahte ho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Curiosity list",
+   "text": "Apne aas-paas ki 10 cheezein dekho aur unke bare me ek-ek sawaal likho. Aaj hi ek ka jawaab dhoondho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "science",
+    "observation",
+    "experiment",
+    "jigyaasa"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Khana pakna kis shakha me?",
+       "options": [
+        "chemistry",
+        "physics",
+        "biology"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paudha badhna kis me?",
+       "options": [
+        "biology",
+        "physics",
+        "chemistry"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Scientific method ka pehla step?",
+       "options": [
+        "nirikshan",
+        "nateeja",
+        "hypothesis"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Experiment kyun karte hain?",
+       "a": "Hypothesis ko jaanchne ke liye."
+      },
+      {
+       "q": "Ek bharatiya vaigyanik ka naam likho.",
+       "a": "C.V. Raman / A.P.J. Abdul Kalam."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ek din ke 5 kaam likho jahan science kaam aati hai.",
+       "a": "Apne shabdon me likho: Science wo tarika hai jisme hum dekhte hain (observation), sawaal poochhte hain aur pariksha (experiment) karke jawaab dhoondhte hain. Hamare aas-paas sab kuch science hai - khana pakna, bijli jalna, baarish aana, aur humara saans lena."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Poochhna seekho - science wahi se shuru hoti hai."
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 14,
+  "chapterTitle": "Health: Nutrition and Lifestyle Diseases",
+  "level": "secondary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Health: Nutrition and Lifestyle Diseases",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Health: Nutrition and Lifestyle Diseases (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: nutrient, hydration, fibre, screening",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Macro aur micro nutrient ka farak."
+  },
+  {
+   "type": "p",
+   "text": "Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai protein."
+  },
+  {
+   "type": "p",
+   "text": "Asantulit aahar se diabetes, obesity, hypertension."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pani (hydration) aur fibre ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Screening (jaanch) se bimari pehle pakdi jaati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: nutrient, hydration, fibre, screening",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Problem",
+    "Bachav"
+   ],
+   "rows": [
+    [
+     "Obesity",
+     "vyayam"
+    ],
+    [
+     "Diabetes",
+     "kam cheeni"
+    ],
+    [
+     "Anaemia",
+     "iron rich food"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Diet plan",
+   "text": "Apna 1 din ka santulit diet plan banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nutrient",
+    "hydration",
+    "fibre",
+    "screening"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Obesity",
+     "vyayam"
+    ],
+    [
+     "Diabetes",
+     "kam cheeni"
+    ],
+    [
+     "Anaemia",
+     "iron rich food"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Problem: Obesity - vyayam; Diabetes - kam cheeni; Anaemia - iron rich food",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Obesity ka bachav kya hai?",
+         "a": "vyayam"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Diabetes ka bachav kya hai?",
+         "a": "kam cheeni"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Problem ke aadhaar par problem aur bachav ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

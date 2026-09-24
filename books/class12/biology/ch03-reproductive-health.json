@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 3,
+  "chapterTitle": "Reproductive Health",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Reproductive Health",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Reproductive Health - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: reproductive health",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prajanan swasthya - shaaririk, mansik aur samajik swasthya."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya vriddhi (population growth) - vishv me sabse bada mudda."
+  },
+  {
+   "type": "p",
+   "text": "Parivar kalyan (family planning) ke tarike: goli, condom, IUD, nasbandi."
+  },
+  {
+   "type": "p",
+   "text": "MTP (medical termination of pregnancy) - kanoon aur suraksha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "STD/RTI - surakshit sambandh aur jaanch ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Napunsakta (infertility) aur ilaaj: IVF, ZIFT, GIFT, IUI."
+  },
+  {
+   "type": "p",
+   "text": "ART (assisted reproductive technology) - test tube baby aur surrogacy."
+  },
+  {
+   "type": "p",
+   "text": "Kishoravastha (adolescence) me badlav aur shaikshik jaankari."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: reproductive health",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ling bhed-bhav (gender issue) aur samajik jaagrukta."
+  },
+  {
+   "type": "p",
+   "text": "Sahi jaankari, sahi samay par - bimari se bachav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Condom",
+     "garbhdharan rokna aur STD se bachav"
+    ],
+    [
+     "IVF",
+     "test tube baby"
+    ],
+    [
+     "MTP",
+     "pregnancy samapt karna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Health fact",
+   "text": "Ek poster banau: \"Sahi jaankari, surakshit jeevan\" - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "reproductive health"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Condom",
+     "garbhdharan rokna aur STD se bachav"
+    ],
+    [
+     "IVF",
+     "test tube baby"
+    ],
+    [
+     "MTP",
+     "pregnancy samapt karna"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Tarika: Condom - garbhdharan rokna aur STD se bachav; IVF - test tube baby; MTP - pregnancy samapt karna",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Condom ka kaam kya hai?",
+         "a": "garbhdharan rokna aur STD se bachav"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar IVF ka kaam kya hai?",
+         "a": "test tube baby"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Tarika ke aadhaar par tarika aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: family planning aur ART - board me 3 mark ke sawaal."
+  }
+ ]
+}

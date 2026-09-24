@@ -1,0 +1,183 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Swami ki Dadi (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Swami ki Dadi (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Swami ki Dadi (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Swami (ladka) aur uski dadi (grandmother) ka rishta."
+  },
+  {
+   "type": "p",
+   "text": "Dadi ke saath ek din ka safar aur ghatayein."
+  },
+  {
+   "type": "p",
+   "text": "Dadi ka anubhav (experience) aur samajhdari."
+  },
+  {
+   "type": "p",
+   "text": "Bachche dadi-nani se bahut seekhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Hasya (humour) ke saath samajik vyavhaar."
+  },
+  {
+   "type": "p",
+   "text": "Bado ki baat sunna aur unka samman."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka bhav: parivar aur prem."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/story-swing.jpg",
+   "caption": "Jhule par jhoolti bacchi aur dadi.",
+   "frac": 0.74
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Dadi",
+     "grandmother"
+    ],
+    [
+     "Anubhav",
+     "experience"
+    ],
+    [
+     "Vyavhaar",
+     "behaviour"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Swami aur dadi kaise jaate hain?",
+    "Dadi ne kya samjhaya?",
+    "Kahani ka hasya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family interview",
+   "text": "Dadi/nani se 5 sawaal poochho aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "swami",
+    "dadi",
+    "anubhav",
+    "safar",
+    "prem"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Swami kis ke saath gaya?",
+       "options": [
+        "dadi",
+        "dost",
+        "guru"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dadi ka gun?",
+       "options": [
+        "anubhav",
+        "jaldi",
+        "gussa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "parivar aur prem",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Dadi ka matlab likho.",
+       "a": "Pita/maa ki maa."
+      },
+      {
+       "q": "Bado se kya seekhein?",
+       "a": "Anubhav aur samajhdari."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Swami (ladka) aur uski dadi (grandmother) ka rishta. Dadi ke saath ek din ka safar aur ghatayein."
+      },
+      {
+       "q": "Apni dadi/nani ke saath ki ek yaad likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni dadi/nani se unki jawani ki kahani poochho aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: samvad (dialogue) ko sahi chihn ke saath likho."
+  }
+ ]
+}

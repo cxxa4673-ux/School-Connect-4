@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 9,
+  "chapterTitle": "Swatantrata ki Or (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Swatantrata ki Or (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Swatantrata ki Or (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Swatantrata (freedom) ke liye ki gayi koshishon ki kahani."
+  },
+  {
+   "type": "p",
+   "text": "Angrezi shasan ke samay aam logon ki sthiti."
+  },
+  {
+   "type": "p",
+   "text": "Sahasi (brave) log aur unka balidan (sacrifice)."
+  },
+  {
+   "type": "p",
+   "text": "Nirbhay (fearless) hone ka matlab."
+  },
+  {
+   "type": "p",
+   "text": "Chhote-chhote kadam bhi aandolan (movement) ban sakte hain."
+  },
+  {
+   "type": "p",
+   "text": "Netritva (leadership) aur jan-sahbhagita (participation)."
+  },
+  {
+   "type": "p",
+   "text": "Azaadi ka mahatva - aaj hum kya karein?"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Swatantrata",
+     "azaadi"
+    ],
+    [
+     "Balidan",
+     "tyag"
+    ],
+    [
+     "Aandolan",
+     "movement"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Angrezi shasan me log kaise rehte the?",
+    "Kisne balidan diya?",
+    "Azaadi ka mahatva?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Flag salute",
+   "text": "Tiranga banao aur 5 line likho - kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "swatantrata",
+    "balidan",
+    "aandolan",
+    "netritva",
+    "azaadi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Angrezi shasan me log?",
+       "options": [
+        "pareshan",
+        "khush",
+        "dhanwan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aandolan ka matlab?",
+       "options": [
+        "movement",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Balidan ka matlab?",
+       "options": [
+        "tyag",
+        "labh",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Swatantrata ka matlab likho.",
+       "a": "Azaadi."
+      },
+      {
+       "q": "Ek swatantrata senani ka naam likho.",
+       "a": "Swatantrata ka arth: azaadi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Azaadi ki ladai ki 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Aaj hum desh ke liye kya kar sakte hain - 4 kadam.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Swatantrata Diwas par anubhav likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: saal (dates) yaad karo - 15 Aug 1947, 26 Jan 1950."
+  }
+ ]
+}

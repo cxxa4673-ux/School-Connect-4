@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 3,
+  "chapterTitle": "Classification of Elements and Periodicity in Properties",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Classification of Elements and Periodicity in Properties",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Classification of Elements and Periodicity in Properties - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: classification of elements and periodicity in properties",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha."
+  },
+  {
+   "type": "p",
+   "text": "Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke kaam se."
+  },
+  {
+   "type": "p",
+   "text": "Saata (periods) 7 aur samooh (groups) 18; p-block, s-block, d-block aur f-block me baant."
+  },
+  {
+   "type": "p",
+   "text": "Aavart gun (periodic properties): parmanu trijya, ayanan (ionisation) enthalpi, electron gain enthalpi, vidyut-rinata."
+  },
+  {
+   "type": "p",
+   "text": "Parmanu trijya: jaate-jaate (left se right) ghatti hai, niche badhti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ayanan urja: jaate-jaate badhti, niche ghatti hai - helium sabse zyada."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut-rinata (electronegativity): fluorine sabse zyada (4.0)."
+  },
+  {
+   "type": "p",
+   "text": "Dhatu (metal), adhatu (non-metal) aur up-dhatu (metalloid) ke gun."
+  },
+  {
+   "type": "p",
+   "text": "Aavart pravrittiyaan: oksaid ki prakriti, hydride, aur hydroxide ki khasiyat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: classification of elements and periodicity in properties",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anomaly (vilakshan vyaavhaar): d-block me trijya ka bada badlav nahi; lanthanide sanvahan (contraction)."
+  },
+  {
+   "type": "p",
+   "text": "Practical upyog: sulfur, chlorine, argon, aur metalloid silicon ke roop."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Left se right",
+    "Upar se neeche"
+   ],
+   "rows": [
+    [
+     "Parmanu trijya",
+     "ghatti",
+     "badhti"
+    ],
+    [
+     "Ayanan urja",
+     "badhti",
+     "ghatti"
+    ],
+    [
+     "Vidyut-rinata",
+     "badhti",
+     "ghatti"
+    ]
+   ],
+   "widths": [
+    180,
+    150,
+    153
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Periodic hunt",
+   "text": "Aavart sarni se 5 tatv chuno jo hamare jeevan me kaam aate hain - naam aur upyog likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "classification of elements and periodicity in properties"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Parmanu trijya",
+     "ghatti"
+    ],
+    [
+     "Ayanan urja",
+     "badhti"
+    ],
+    [
+     "Vidyut-rinata",
+     "badhti"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Gun: Parmanu trijya - ghatti; Ayanan urja - badhti; Vidyut-rinata - badhti",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Parmanu trijya ka left se right kya hai?",
+         "a": "ghatti"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Ayanan urja ka left se right kya hai?",
+         "a": "badhti"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Gun ke aadhaar par gun aur left se right ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen trend (trijya, ayanan, vidyut-rinata) aur unke kaaran - pakke."
+  }
+ ]
+}

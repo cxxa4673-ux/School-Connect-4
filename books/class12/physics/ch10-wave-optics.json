@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 10,
+  "chapterTitle": "Wave Optics",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Wave Optics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Wave Optics - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: wave optics",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant."
+  },
+  {
+   "type": "p",
+   "text": "Vyatikaran (interference) - tarang milne se chamak aur andhera; sagat (coherent) srot chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Yang ka dvi-shirachhidra (double slit) pramey: fringe chaudai beta = lambda D / d."
+  },
+  {
+   "type": "p",
+   "text": "Vivartan (diffraction) - chhoti chhidra/kinare se tarang ka mudna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vivartan me madhya adhiktam (central maximum) chauda hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Dhruvak (polarisation) - tarang ke kampan ki disha; Malus ka niyam I = I0 cos^2 theta."
+  },
+  {
+   "type": "p",
+   "text": "Brewster ka niyam: tan theta_p = n."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: wave optics",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prakash ka rang wavelength par nirbhar; interference se rang dikhte hain (sabun ka bulbula)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: CD/DVD, anti-reflective coating aur holography."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Fringe chaudai",
+     "beta = lambda D / d"
+    ],
+    [
+     "Malus niyam",
+     "I = I0 cos^2 theta"
+    ],
+    [
+     "Brewster",
+     "tan theta_p = n"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bubble colours",
+   "text": "Sabun ke bulbule ki taraf dhoop me dekho - rang likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "wave optics"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Fringe chaudai",
+     "beta = lambda D / d"
+    ],
+    [
+     "Malus niyam",
+     "I = I0 cos^2 theta"
+    ],
+    [
+     "Brewster",
+     "tan theta_p = n"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Fringe chaudai - beta = lambda D / d; Malus niyam - I = I0 cos^2 theta; Brewster - tan theta_p = n",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Fringe chaudai ka sutra kya hai?",
+         "a": "beta = lambda D / d"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Malus niyam ka sutra kya hai?",
+         "a": "I = I0 cos^2 theta"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: fringe chaudai ka numerical aur polarisation - dono aa sakte hain."
+  }
+ ]
+}

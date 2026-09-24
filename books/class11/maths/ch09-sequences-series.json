@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Sequences and Series",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Sequences and Series",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sequences and Series - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: sequences and series",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anukram (sequence) sankhyaon ka kram hai; shreni (series) unka jod hai."
+  },
+  {
+   "type": "p",
+   "text": "Samantar shreni (AP): a, a + d, a + 2d, ...; nth pad an = a + (n - 1)d."
+  },
+  {
+   "type": "p",
+   "text": "AP ka jod: Sn = n/2 [2a + (n - 1)d] = n/2 (a + l)."
+  },
+  {
+   "type": "p",
+   "text": "Gunanantar shreni (GP): a, ar, ar^2, ...; nth pad an = a r^(n-1)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "GP ka jod: Sn = a(r^n - 1)/(r - 1), r != 1 ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Anant (infinite) GP ka jod: S = a/(1 - r) jab |r| < 1."
+  },
+  {
+   "type": "p",
+   "text": "AP aur GP ka ausat (mean): AP me 2b = a + c; GP me b^2 = ac."
+  },
+  {
+   "type": "p",
+   "text": "Samantar (harmonic) shreni: jinke vyutkram AP me hote hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: sequences and series",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishesh jod: 1 + 2 + ... + n = n(n+1)/2; 1^2 + ... + n^2 = n(n+1)(2n+1)/6."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bachat yojana, seedhi ke pod, aur fasal ka utpadan badhna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shreni",
+    "nth pad",
+    "Jod"
+   ],
+   "rows": [
+    [
+     "AP",
+     "a + (n-1)d",
+     "n/2 [2a + (n-1)d]"
+    ],
+    [
+     "GP",
+     "a r^(n-1)",
+     "a(r^n - 1)/(r - 1)"
+    ],
+    [
+     "Infinite GP (|r|<1)",
+     "-",
+     "a/(1 - r)"
+    ]
+   ],
+   "widths": [
+    200,
+    150,
+    153
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Saving chain",
+   "text": "Apni bachat ka AP banao (pehla mahina 200, har mahine 50 badhao) - 6 mahine ka jod nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sequences and series"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "AP",
+     "a + (n-1)d"
+    ],
+    [
+     "GP",
+     "a r^(n-1)"
+    ],
+    [
+     "Infinite GP (|r|<1)",
+     "-"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shreni: AP - a + (n-1)d; GP - a r^(n-1); Infinite GP (|r|<1) - -",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar AP ka nth pad kya hai?",
+         "a": "a + (n-1)d"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar GP ka nth pad kya hai?",
+         "a": "a r^(n-1)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shreni ke aadhaar par shreni aur nth pad ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: AP-GP ke sutra + infinite GP ki shart |r| < 1 - yaad rakho."
+  }
+ ]
+}

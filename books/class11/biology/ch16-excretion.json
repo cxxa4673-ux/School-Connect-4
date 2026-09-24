@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 16,
+  "chapterTitle": "Excretory Products and their Elimination",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Excretory Products and their Elimination",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Excretory Products and their Elimination - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: excretory products and their elimination",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Utsarjan (excretion) - shareer se vaij (waste) nikalna."
+  },
+  {
+   "type": "p",
+   "text": "Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga."
+  },
+  {
+   "type": "p",
+   "text": "Nefron gurde ki mool ikai hai - filter karta hai (glomerulus aur tubule)."
+  },
+  {
+   "type": "p",
+   "text": "Mootra (urine) banna: filtration, punah-shoshan (reabsorption), sraav (secretion)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Normal mootra me 95% paani aur urea; gurde B.P. aur pH bhi santulit karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Vridhhiyaan (adhiktam) prakar: ammonia (bony fish), urea (mammal), uric acid (pakshi)."
+  },
+  {
+   "type": "p",
+   "text": "Anya utsarjan: pasina (skin), CO2 (phuphphus), pitta (liver)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: excretory products and their elimination",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gurde rog aur dialysis - gurde ki nakaami par khun saaf karna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Utsarji",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Ammonotelic",
+     "machhli"
+    ],
+    [
+     "Ureotelic",
+     "manushya"
+    ],
+    [
+     "Uricotelic",
+     "pakshi, sarisrap"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water log",
+   "text": "Ek din tak apna paani peena aur mootra (approx) likho - 5 line me sambandh batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "excretory products and their elimination"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Ammonotelic",
+     "machhli"
+    ],
+    [
+     "Ureotelic",
+     "manushya"
+    ],
+    [
+     "Uricotelic",
+     "pakshi, sarisrap"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Utsarji: Ammonotelic - machhli; Ureotelic - manushya; Uricotelic - pakshi, sarisrap",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Ammonotelic ka udaharan kya hai?",
+         "a": "machhli"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Ureotelic ka udaharan kya hai?",
+         "a": "manushya"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Utsarji ke aadhaar par utsarji aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: nefron aur urine formation ke charan - board me pakka sawaal."
+  }
+ ]
+}

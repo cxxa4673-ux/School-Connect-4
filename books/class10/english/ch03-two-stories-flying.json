@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Two Stories about Flying",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Two Stories about Flying",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 3"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: courage, trust, mystery, flight",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara."
+  },
+  {
+   "type": "p",
+   "text": "Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya."
+  },
+  {
+   "type": "p",
+   "text": "Kahani 2 - \"Black Aeroplane\": ek pilot raat me badalon ke beech fas gaya tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek kaala hawai jahaaz usko raasta dikhane laga - usne pairi (fuel) ki kami ke baad bhi ground tak pahunchaya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Control room me kisi ne kaala jahaaz nahi dekha - pilot ke liye wo \"bhagwan ka farishta\" tha."
+  },
+  {
+   "type": "p",
+   "text": "Dono kahaniyan himmat aur vishwas ki baat karti hain - dar ke aage udaan."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: kisi ek ki madad se aage badhne ki himmat milti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: courage, trust, mystery, flight",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me yeh kahani \"courage, trust aur mystery\" ke liye khasiyaad hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kahani",
+    "Nayak",
+    "Sabak"
+   ],
+   "rows": [
+    [
+     "His First Flight",
+     "seagull",
+     "pehla kadam hi udaan"
+    ],
+    [
+     "Black Aeroplane",
+     "pilot",
+     "vishwas aur madad"
+    ]
+   ],
+   "widths": [
+    170,
+    130,
+    183
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "First try",
+   "text": "Aisi ek cheez likho jo pehli baar karne me dar lagta hai (cycle, stage, talaash). Use kaise kaabu karoge - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "courage",
+    "trust",
+    "mystery",
+    "flight"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "His First Flight",
+     "seagull"
+    ],
+    [
+     "Black Aeroplane",
+     "pilot"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dono kahaniyan ek saath padho - comparison sawaal aata hai."
+  }
+ ]
+}

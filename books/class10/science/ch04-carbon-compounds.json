@@ -1,0 +1,366 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 4,
+  "chapterTitle": "Carbon and its Compounds",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Carbon and its Compounds",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Carbon - jeevan ka tatva, chaar bond ka jaadu."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, assertion-reason, functional group, nomenclature, case study ke prashn aate hain.",
+    "Zaroori: carbon ke chatushsanyojak (catenation) aur chaturvalenta, samghaniya aur asamghaniya yugm, homologous shreni, functional group aur IUPAC naam",
+    "Board me marks: 6-7"
+   ],
+   "lines": [
+    [
+     "Unit",
+     "Unit I - Chemical Substances: Nature and Behaviour"
+    ],
+    [
+     "Marks in paper",
+     "6-7"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4 single, 2 double, 1 triple ya 1 double + 2 single."
+  },
+  {
+   "type": "p",
+   "text": "Catenation: carbon apne hi parmaanu se lambi shreni (chain) aur chakra (ring) bana sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Sanyojakta (covalent bond) me electrons share hote hain - gala aur kvaathankan kam hone ke karan sanyojak yogik kamre ke taapman par gas/dravia ya narm thos hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Hydrocarbon: alkane (CnH2n+2), alkene (CnH2n), alkyne (CnH2n-2); samrupiy shreni (homologous series) me -CH2- ka antar hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Carbon ke kitne bandh banate hain? Isse kya laabh hai?",
+    "Ethanol aur ethanoic acid me kaun sa functional group hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Functional group: alcohol (-OH), aldehyde (-CHO), ketone (-CO-), carboxylic acid (-COOH), halo (-Cl, -Br)."
+  },
+  {
+   "type": "p",
+   "text": "Naamkaran: prefix + root + suffix (jaise propan-1-ol, ethanoic acid, chloroethane)."
+  },
+  {
+   "type": "p",
+   "text": "Ethanol aur ethanoic acid ke upyog: sanitiser, sharaab, sirka; ester banna - gandh wale padarth (perfume)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Soap paani ki satah par kaise kaam karta hai?",
+    "Detergent sabun se alag kaise hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sabun aur abhishkavak (detergent): sabun hard paani me jhaag kam deta hai; detergent ke saath jhaag zyada."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Yogik",
+    "Formula",
+    "Naam-kram"
+   ],
+   "rows": [
+    [
+     "Methane",
+     "CH4",
+     "alkane"
+    ],
+    [
+     "Ethene",
+     "C2H4",
+     "alkene"
+    ],
+    [
+     "Ethyne",
+     "C2H2",
+     "alkyne"
+    ],
+    [
+     "Ethanol",
+     "C2H5OH",
+     "alcohol"
+    ],
+    [
+     "Ethanoic acid",
+     "CH3COOH",
+     "carboxylic acid"
+    ]
+   ],
+   "widths": [
+    150,
+    150,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Carbon ke 4 bond kaise bante hain?",
+    "Catenation kya hai?",
+    "Samrupiy shreni me kya sabse khaas hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bubble test",
+   "text": "Sirka me baking soda daalo, gas ko chune ke paani me le jao - doodhiya hona dikhega. Ye CO2 hai - carbon ka saakshya."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sanyojak bandh",
+    "catenation",
+    "samrupiy shreni",
+    "functional group",
+    "sabun"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "mistake",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "IUPAC naam me functional group ka number galat likhna - sabse chhota number hi shuru me lo.",
+    "Homologous shreni me do se zyada bar badlav galti se likh dena - sirf ek CH2 ka farak hota hai.",
+    "Soap aur detergent ke upyog badal dena - sabun narm paani, detergent kathor paani."
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Chaturvalenta",
+     "Carbon ke 4 bandh"
+    ],
+    [
+     "Catenation",
+     "Carbon ki apne aap se lambi shreni banane ki kshamta"
+    ],
+    [
+     "Samghaniya",
+     "CH4, C2H6 - ek bandh, kam kriyashil"
+    ],
+    [
+     "Asamghaniya",
+     "C2H4, C2H2 - double/triple bandh, zyada kriyashil"
+    ],
+    [
+     "Homologous shreni",
+     "Same functional group, CH2 ka farak"
+    ],
+    [
+     "Functional group",
+     "-OH alcohol, -COOH acid, -CHO aldehyde, -CO- ketone"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Structural formula zaroor banao - carbon ke compounds me board par structure banane ke alag ankh milte hain."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Assertion-Reason",
+     "marks": "1",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Assertion (A): Carbon chaar bandh bana sakta hai.   Reason (R): Carbon ki valency 4 hai aur ye catenation dikhata hai, isliye lambi shreniyan banti hain.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Ethanol aur ethanoic acid homologous shreni ke sadasya hain.   Reason (R): Dono ka functional group alag hai, isliye ye homologous nahi hain - ye alag-alag shreni ke hain.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Assertion (A): Sodium chloride ka galnank bahut uncha hota hai.   Reason (R): NaCl aaynik yugm hai jisme ionon ke beech prabal sthiravidyut aakarshan hota hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Adhiktar carbon yugm vidyut ke kushalak hote hain (graphite ke alawa).   Reason (R): Carbon ke yugm me mukta electron nahi hote, isliye ye kushalak hote hain.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      }
+     ],
+     "instruction": "Dono kathan padho aur sahi vikalp chuno."
+    },
+    {
+     "name": "Section B. Bahut chhote uttar",
+     "marks": "1",
+     "items": [
+      {
+       "q": "Methane ka structural formula likho.",
+       "a": "CH4 - carbon ke chaaron taraf hydrogen."
+      },
+      {
+       "q": "Ethanoic acid ka functional group batao.",
+       "a": "-COOH (carboxylic acid)."
+      },
+      {
+       "q": "Soap molecule ka kya naam hai jo paani se chipakta hai?",
+       "a": "Hydrophilic (siropriya) sira."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek hydrocarbon C3H8 hai. Iska molecular mass aur IUPAC naam likho. (C=12, H=1)",
+       "a": "44 u; IUPAC naam propane."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section D. Laghu uttariya prashn",
+     "marks": "3",
+     "items": [
+      {
+       "q": "Homologous shreni kya hai? Ethanol ki agali do sadasya likho aur unka farak batao.",
+       "a": "Ek hi functional group wale yugm jinka formula CH2 se badhta hai. Agali: propanol, butanol - har baar ek C aur do H badhta hai."
+      },
+      {
+       "q": "Sabun aur detergent me kya farak hai? Ek-ek udaharan likho.",
+       "a": "Sabun praakritik tel/vasa se banta hai aur kathor paani me jhaag kam deta hai; detergent sanyashit hai aur kathor paani me bhi jhaag deta hai."
+      },
+      {
+       "q": "Micelle ka chitr banane ke liye do line likho aur batao ye mail kaise hatata hai.",
+       "a": "Sabun ke hydrophobic sire tel ki gandagi se jude rehte hain aur hydrophilic sire paani me - mail micelle me band hokar paani me aasani se hat jaati hai."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Ethanol ko 443 K par adhik sanyantrit H2SO4 ke saath garam kiya jaata hai. Ek gas nikalti hai jo biyam (bromine water) ka rang uddeti hai.",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Kaun si gas nikalti hai?",
+         "a": "Ethene (CH2=CH2) - asamghaniya hydrocarbon."
+        },
+        {
+         "label": "(b)",
+         "q": "Ye kaun si abhikriya hai?",
+         "a": "Viyojan/jal-vimochan (dehydration) abhikriya - H2SO4 nirjalakarak ka kaam karta hai."
+        },
+        {
+         "label": "(c)",
+         "q": "Ye gas biyam paani ka rang kyun uddeti hai?",
+         "a": "Asamghaniya yugm add-on (sanojn) abhikriya deta hai, isliye rang halka pad jaata hai."
+        },
+        {
+         "label": "(d)",
+         "q": "Is gas ka ek upyog likho.",
+         "a": "Phal pakane (ripening) me ya polyethylene banane me."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section F. Prayog / practical adharit prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ethanoic acid par sodium bicarbonate daalne par kya hota hai? Gas ka naam batao.",
+       "a": "Jhaag ke saath CO2 gas nikalti hai - isse ethanoic acid ki jaanch hoti hai."
+      }
+     ]
+    },
+    {
+     "name": "Section G. Kaushal (competency) adharit prashn",
+     "marks": "4",
+     "items": [
+      {
+       "q": "Sabun ki jhaag kathor paani me kam hoti hai - kaaran aur upay likho.",
+       "a": "Kathor paani me Ca2+/Mg2+ ion hain jo sabun ke saath avileya scum banate hain; upay - detergent ya soft paani."
+      },
+      {
+       "q": "Spirit aur paani aapas me mix ho jaate hain par tel nahi - kyun?",
+       "a": "Ethanol aur paani dhrubiya (polar) hain, isliye hydrogen bond banata hai; tel apola hai, isliye alag rehta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: functional group aur naamkaran - dono ka practice zaroori hai."
+  }
+ ]
+}

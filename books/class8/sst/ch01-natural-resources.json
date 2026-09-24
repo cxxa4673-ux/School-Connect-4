@@ -1,0 +1,173 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 1,
+  "chapterTitle": "Natural Resources and Their Use",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Natural Resources and Their Use",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Prakriti ka khazana - sambhal kar istemaal karo!"
+  },
+  {
+   "type": "p",
+   "text": "Prakriti se milne wali cheezein jo hamare kaam aati hain - wo natural resources hain: mitti, paani, hawa, khanij, jungle."
+  },
+  {
+   "type": "p",
+   "text": "Prakar: navikarniya (renewable - dhoop, hawa, paani) aur anavikarniya (non-renewable - koyal, petroleum, khanij)."
+  },
+  {
+   "type": "p",
+   "text": "Khanij do tarah ke: dhatvik (loha, bauxite, taamba) aur adhatvik (abhrak, chuna)."
+  },
+  {
+   "type": "p",
+   "text": "Anavikarniya resources ek din khatam ho jayenge - isliye bachat zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me loha Odisha-Jharkhand, koyal Jharkhand-Bengal, petroleum Assam-Gujarat-Mumbai High me."
+  },
+  {
+   "type": "p",
+   "text": "Soorya urja, pawan urja aur jal urja - saaf aur anant (unlimited) urja ke srot."
+  },
+  {
+   "type": "p",
+   "text": "3R formula: Reduce (kam karo), Reuse (dobara use), Recycle (naya banao)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Resource",
+    "Prakar",
+    "Kahan milta hai"
+   ],
+   "rows": [
+    [
+     "Loha (iron)",
+     "dhatvik",
+     "Odisha, Jharkhand"
+    ],
+    [
+     "Koyal (coal)",
+     "adhatvik",
+     "Jharkhand, Bengal"
+    ],
+    [
+     "Dhoop",
+     "navikarniya",
+     "poore Bharat me"
+    ],
+    [
+     "Petroleum",
+     "anavikarniya",
+     "Assam, Gujarat"
+    ]
+   ],
+   "widths": [
+    160,
+    140,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Renewable aur non-renewable me kya farak hai?",
+    "3R ka matlab kya hai?",
+    "Bharat me loha kahan milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Resource audit",
+   "text": "Apne ghar ke 10 samaan likho aur batao wo kis resource se bane hain. Kaun se anavikarniya hain?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "natural resource",
+    "renewable",
+    "khanij",
+    "3R"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Dhoop kaun sa resource hai?",
+       "options": [
+        "navikarniya",
+        "anavikarniya",
+        "khanij"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Coal kahan milta hai?",
+       "options": [
+        "Jharkhand-Bengal",
+        "Kerala",
+        "Goa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Reuse ka matlab?",
+       "options": [
+        "dobara istemaal",
+        "phenk dena",
+        "tod dena"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Adhatvik khanij ka ek naam likho.",
+       "a": "Abhrak ya chuna."
+      },
+      {
+       "q": "Kyun bachat zaroori hai?",
+       "a": "Anavikarniya resources khatam ho jayenge."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ghar ke 5 kaam likho jinse bijli/paani bache.",
+       "a": "Apne shabdon me likho: Prakriti se milne wali cheezein jo hamare kaam aati hain - wo natural resources hain: mitti, paani, hawa, khanij, jungle. Prakar: navikarniya (renewable - dhoop, hawa, paani) aur anavikarniya (non-renewable - koyal, petroleum, khanij)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Prakriti ka khazana anant nahi - bachat karo."
+  }
+ ]
+}

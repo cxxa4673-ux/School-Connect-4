@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 5,
+  "chapterTitle": "Nahin Hona Bimar (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Nahin Hona Bimar (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nahin Hona Bimar (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Bimari se bachne ka sandesh - \"nahin hona bimar\"."
+  },
+  {
+   "type": "p",
+   "text": "Safai aur swasthya ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Santulit aahaar, neend aur vyayam."
+  },
+  {
+   "type": "p",
+   "text": "Bachav - saaf paani, haath dhona, tika (vaccine)."
+  },
+  {
+   "type": "p",
+   "text": "Mansik swasthya ka bhi dhyan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: swasthya, safai aur aadat."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bimar",
+     "rogi"
+    ],
+    [
+     "Safai",
+     "cleanliness"
+    ],
+    [
+     "Santulit",
+     "balanced"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bimari se kaise bachein?",
+    "Safai ka mahatva?",
+    "Mansik swasthya kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Health diary",
+   "text": "7 din apni neend aur vyayam ka record likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "swasthya",
+    "safai",
+    "aahar",
+    "vyayam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bimari se bachne ka upay?",
+       "options": [
+        "saaf paani aur haath",
+        "gandagi",
+        "bhookh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Swasthya ke liye?",
+       "options": [
+        "vyayam aur neend",
+        "sirf dawa",
+        "sirf khana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Santulit aahaar kya hai?",
+       "a": "Sab poshak tatva wala bhojan."
+      },
+      {
+       "q": "Ek safai niyam likho.",
+       "a": "Khaane se pehle haath dhona."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Swasth rahne ke 5 niyam likho.",
+       "a": "Apne shabdon me likho: Bimari se bachne ka sandesh - \"nahin hona bimar\". Safai aur swasthya ka sambandh."
+      },
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Bimari se bachne ka sandesh - \"nahin hona bimar\". Safai aur swasthya ka sambandh."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek hafte apni aadatein likho (neend, vyayam, paani).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: bimari-kaaran aur bachav ki jodi likho."
+  }
+ ]
+}

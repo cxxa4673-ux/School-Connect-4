@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 4,
+  "chapterTitle": "Chemical Bonding and Molecular Structure",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Chemical Bonding and Molecular Structure",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chemical Bonding and Molecular Structure - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: chemical bonding and molecular structure",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik bandh (bond) - do paramanu ke beech aakarshan jo sthir yogik banata hai."
+  },
+  {
+   "type": "p",
+   "text": "Ayanik (ionic) bandh: electron ka pura hatna - dhatu se adhatu; jaise NaCl."
+  },
+  {
+   "type": "p",
+   "text": "Sahyojak (covalent) bandh: electron ka saanjha - Lewis sanket se dikhate hain."
+  },
+  {
+   "type": "p",
+   "text": "Bindu (octet) niyam: 8 electron ki sthiti noble gas jaisi."
+  },
+  {
+   "type": "p",
+   "text": "Bandh koti (bond order) = (bandhi electron - virodhi electron)/2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bandh lambai aur bandh urja: chhoti lambai = zyada urja."
+  },
+  {
+   "type": "p",
+   "text": "VSEPR: aakar electron jodiyaan (pairs) ke dhakelav se tay hota hai."
+  },
+  {
+   "type": "p",
+   "text": "CH4 tetrahedral (109.5°), NH3 pyramidal (107°), H2O bent (104.5°) - akela joda (lone pair) kone ko ghatata hai."
+  },
+  {
+   "type": "p",
+   "text": "Sanhyojakta (hybridisation): sp (seedha 180°), sp2 (traykon 120°), sp3 (chaturbhuj 109.5°)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: chemical bonding and molecular structure",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anugundhan (resonance): O3, CO3^2- me; MO siddhant se O2 ka anuchumbakiya vyaavhaar samjha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "H-bond: paani, HF, aur DNA me; isse ubalnaank (boiling point) badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Dipolar (polar) aur apolar anu: vidyut-rinata antar se polarity."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Anu",
+    "Aakar",
+    "Kona"
+   ],
+   "rows": [
+    [
+     "CH4",
+     "tetrahedral",
+     "109.5°"
+    ],
+    [
+     "NH3",
+     "pyramidal",
+     "107°"
+    ],
+    [
+     "H2O",
+     "bent",
+     "104.5°"
+    ],
+    [
+     "CO2",
+     "linear",
+     "180°"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ball and stick",
+   "text": "Matchstick/toothpick aur mitti se paani (H2O) ka model banao - kona dikhao. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chemical bonding and molecular structure"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "CH4",
+     "tetrahedral"
+    ],
+    [
+     "NH3",
+     "pyramidal"
+    ],
+    [
+     "H2O",
+     "bent"
+    ],
+    [
+     "CO2",
+     "linear"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Anu: CH4 - tetrahedral; NH3 - pyramidal; H2O - bent; CO2 - linear",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar CH4 ka aakar kya hai?",
+         "a": "tetrahedral"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar NH3 ka aakar kya hai?",
+         "a": "pyramidal"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Anu ke aadhaar par anu aur aakar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: VSEPR shapes aur hybridisation ki table - har saal ka sawaal."
+  }
+ ]
+}

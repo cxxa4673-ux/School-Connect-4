@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 5,
+  "chapterTitle": "Dost ki Madad (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Dost ki Madad (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Dost ki Madad (Kahani) - kahani | padho, samjho aur maza karo."
+  },
+  {
+   "type": "p",
+   "text": "Ek dost doosre ki madad karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Mushkil samay me saath dena hi dosti."
+  },
+  {
+   "type": "p",
+   "text": "Chhote kaam bhi badi madad ban jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Dosti me bhed-bhav nahi."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: dosti, sahyog aur vishwas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Madad",
+     "help"
+    ],
+    [
+     "Mushkil",
+     "difficulty"
+    ],
+    [
+     "Sahyog",
+     "support"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dost ne kya madad ki?",
+    "Dosti me kya zaroori hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Help a friend",
+   "text": "Dost ki ek madad karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dost",
+    "madad",
+    "sahyog",
+    "dosti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sachcha dost kaisa?",
+       "options": [
+        "madad karta hai",
+        "chhod deta hai",
+        "hasta hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Madad se kya milta hai?",
+       "options": [
+        "khushi",
+        "nuksaan",
+        "darr"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sahyog ka matlab likho.",
+       "a": "Saath dena."
+      },
+      {
+       "q": "Ek madad ka kaam likho.",
+       "a": "Madad ka arth: help."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 4 line me likho.",
+       "a": "Saar: Ek dost doosre ki madad karta hai. Mushkil samay me saath dena hi dosti."
+      },
+      {
+       "q": "Apne dost se ki gayi madad likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Aaj kisi dost ki ek madad karo aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: madad wale answers me udaharan do."
+  }
+ ]
+}

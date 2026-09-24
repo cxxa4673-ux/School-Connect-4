@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 4,
+  "chapterTitle": "Spreadsheet: Data Analysis",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Spreadsheet: Data Analysis",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Spreadsheet: Data Analysis (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Formula aur function se ginti aasan."
+  },
+  {
+   "type": "p",
+   "text": "Logical function - IF, AND, OR."
+  },
+  {
+   "type": "p",
+   "text": "Filter se data me se chunna."
+  },
+  {
+   "type": "p",
+   "text": "Conditional formatting se rang badalna."
+  },
+  {
+   "type": "p",
+   "text": "Pivot table se summary banti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Function",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "IF",
+     "shart"
+    ],
+    [
+     "AND",
+     "dono sach"
+    ],
+    [
+     "OR",
+     "ek sach"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "IF ka kaam?",
+    "Filter se kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "IF practice",
+   "text": "IF formula se pass/fail nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "if",
+    "filter",
+    "formatting",
+    "pivot"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Spreadsheet: Data Analysis ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Formula aur function se ginti aasan",
+        "Ye baat paath me nahi aati",
+        "Iska Spreadsheet: Data Analysis se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Spreadsheet: Data Analysis ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Logical function - IF, AND, OR",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Spreadsheet: Data Analysis ke bare me ek line likho.",
+       "a": "Formula aur function se ginti aasan"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: if"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Spreadsheet: Data Analysis par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

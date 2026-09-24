@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Science",
+  "chapterNo": 10,
+  "chapterTitle": "Life Processes in Plants",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Life Processes in Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paudhe khana banate hain, paani pahunchate hain - chhooa nahi jaata!"
+  },
+  {
+   "type": "p",
+   "text": "Prakaash-sanshleshan (photosynthesis): patte me chlorophyll, dhoop, paani aur carbon dioxide se glucose banta hai; oxygen bahar nikalta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vahan (transpiration): paudhe ke patton se paani bhaap bankar nikalta hai - isse paani ka kheenchav bana rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Jal-parivahan (transport): jad paani aur khanij leti hai; zailm (xylem) upar pahunchata hai; phloem khana bantta hai."
+  },
+  {
+   "type": "p",
+   "text": "Paudhon me poshan: autotroph (khud banana), parjeevi (jaise amarbel), keet-bhakshi (pitcher plant), mrit-bhakshi (mushroom)."
+  },
+  {
+   "type": "p",
+   "text": "Nishchetan (respiration) raat-din chalta rehta hai; photosynthesis sirf dhoop me hota hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Karya",
+    "Kahan",
+    "Kya hota hai"
+   ],
+   "rows": [
+    [
+     "Photosynthesis",
+     "patte",
+     "khana banta hai"
+    ],
+    [
+     "Transpiration",
+     "patte",
+     "paani bhaap banta"
+    ],
+    [
+     "Jal-parivahan",
+     "zailm",
+     "paani upar jaata hai"
+    ],
+    [
+     "Khana bantna",
+     "phloem",
+     "khana har hisse tak"
+    ]
+   ],
+   "widths": [
+    160,
+    120,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Photosynthesis ke liye kya chahiye?",
+    "Zailm aur phloem me kya farak hai?",
+    "Amarbel kaise khana leta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Starch test",
+   "text": "Ek paudhe ke patte par bade ke saath iodine ki boond lagao - neela-kaala rang aaye to starch hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "prakaash-sanshleshan",
+    "zailm (xylem)",
+    "phloem",
+    "vahan (transpiration)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Photosynthesis kahan hota hai?",
+       "options": [
+        "patte",
+        "jad",
+        "phool"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paani upar pahunchane wala hissa?",
+       "options": [
+        "zailm",
+        "phloem",
+        "chhaal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pitcher plant kaisa paudha hai?",
+       "options": [
+        "keet-bhakshi",
+        "parjeevi",
+        "autotroph"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Photosynthesis ka samikaran likho.",
+       "a": "CO2 + paani + dhoop -> glucose + oxygen."
+      },
+      {
+       "q": "Paudhe raat me kya karte hain?",
+       "a": "Shwasan - oxygen lekar carbon dioxide chhodte hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek paudhe ka diagram banao aur uske hisson ke kaam likho (jad, tana, patta, phool).",
+       "a": "Apne shabdon me likho: Prakaash-sanshleshan (photosynthesis): patte me chlorophyll, dhoop, paani aur carbon dioxide se glucose banta hai; oxygen bahar nikalta hai. Vahan (transpiration): paudhe ke patton se paani bhaap bankar nikalta hai - isse paani ka kheenchav bana rehta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Paudhe duniya ke asli khana-banane wale hain - unhe bachao."
+  }
+ ]
+}

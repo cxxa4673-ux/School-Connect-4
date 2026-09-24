@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Surdas - Pad",
+  "level": "secondary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Surdas - Pad",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Surdas - Pad - pad | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: surdas, krishna, vatsalya, braj",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Surdas ke pad - Krishna bhakti aur bal leela."
+  },
+  {
+   "type": "p",
+   "text": "Gwalon ke roop me Krishna ki maa Yashoda ko shikayat."
+  },
+  {
+   "type": "p",
+   "text": "Krishna ki masoomiyat aur maa ki mamta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Braj bhasha ki mithaas aur bhav."
+  },
+  {
+   "type": "p",
+   "text": "Bhakti aur vatsalya (parental love) ras."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: surdas, krishna, vatsalya, braj",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bhakti, bal-katha aur bhasha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Gwal",
+     "cowherd"
+    ],
+    [
+     "Vatsalya",
+     "parental love"
+    ],
+    [
+     "Leela",
+     "divine play"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pad recite",
+   "text": "Ek Surdas pad suno aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "surdas",
+    "krishna",
+    "vatsalya",
+    "braj"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Gwal",
+     "cowherd"
+    ],
+    [
+     "Vatsalya",
+     "parental love"
+    ],
+    [
+     "Leela",
+     "divine play"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Gwal - cowherd; Vatsalya - parental love; Leela - divine play",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Gwal ka arth kya hai?",
+         "a": "cowherd"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Vatsalya ka arth kya hai?",
+         "a": "parental love"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pad ka ras aur bhav likhna zaroori - 3 marks pakke."
+  }
+ ]
+}

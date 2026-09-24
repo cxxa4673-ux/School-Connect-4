@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 9,
+  "chapterTitle": "Hydrocarbons",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Hydrocarbons",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hydrocarbons - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: hydrocarbons",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hydrocarbon = karbon + hydrogen; prakar: alkane, alkene, alkyne aur arene."
+  },
+  {
+   "type": "p",
+   "text": "Alkane (CnH2n+2): satu (saturated) - keval ek baandh; sp3; substitution kriya dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Alkene (CnH2n): ek dvi baandh; sp2; addition kriya - Markovnikov ka niyam."
+  },
+  {
+   "type": "p",
+   "text": "Alkyne (CnH2n-2): tri baandh; sp; addition aur acidity."
+  },
+  {
+   "type": "p",
+   "text": "Arenes (benzene): sugandhi (aromatic) - resonance se sthir; electrophilic substitution."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: hydrocarbons"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Benzene ki sanrachna: 6 karbon ka chakra, baiju (delocalised) 6 pi electron."
+  },
+  {
+   "type": "p",
+   "text": "Kriya ke prakar: substitution (alkane), addition (alkene/alkyne), elimination."
+  },
+  {
+   "type": "p",
+   "text": "Markovnikov ka niyam: hydrogen us karbon par jaata hai jahan pehle se zyada hydrogen ho."
+  },
+  {
+   "type": "p",
+   "text": "Peroksaid prabhav (peroxide effect) - antipar Markovnikov (Kharasch)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ghar me LPG cylinder ka label dekho - kis gais ka naam likha hai? 4 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Cracking aur reforming se petroleum se hydrocarbon milte hain."
+  },
+  {
+   "type": "p",
+   "text": "Rozana upyog: LPG (butane/propane), CNG (methane), petrol, diesel, aur plastic ka kachcha maal."
+  },
+  {
+   "type": "p",
+   "text": "Pradushan: hydrocarbon ka adhura jalan se karbon monoxide aur dhuaan - saaf idhan zaroori."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Sutra",
+    "Bandh"
+   ],
+   "rows": [
+    [
+     "Alkane",
+     "CnH2n+2",
+     "single"
+    ],
+    [
+     "Alkene",
+     "CnH2n",
+     "double"
+    ],
+    [
+     "Alkyne",
+     "CnH2n-2",
+     "triple"
+    ]
+   ],
+   "widths": [
+    140,
+    180,
+    163
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fuel check",
+   "text": "Ghar me LPG cylinder ka label dekho - kis gais ka naam likha hai? 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "hydrocarbons"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Alkane",
+     "CnH2n+2"
+    ],
+    [
+     "Alkene",
+     "CnH2n"
+    ],
+    [
+     "Alkyne",
+     "CnH2n-2"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prakar: Alkane - CnH2n+2; Alkene - CnH2n; Alkyne - CnH2n-2",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Alkane ka sutra kya hai?",
+         "a": "CnH2n+2"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Alkene ka sutra kya hai?",
+         "a": "CnH2n"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Prakar ke aadhaar par prakar aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: alkane/alkene/alkyne ke sutra aur Markovnikov - bahut poochha jaata hai."
+  }
+ ]
+}

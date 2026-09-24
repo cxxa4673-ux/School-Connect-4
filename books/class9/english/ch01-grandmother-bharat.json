@@ -1,0 +1,188 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "How I Taught My Grandmother to Read | Bharat Our Land",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "How I Taught My Grandmother to Read | Bharat Our Land",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 1"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: literacy, determination, legacy, poem",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
+  },
+  {
+   "type": "p",
+   "text": "Ek din patrika band ho gayi. Dadi udaas ho gayi - \"Main kabhi padhna nahi seekh paayi.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaveri ne kaha - \"Dadi, main aapko padhna sikhaungi.\" Roz raat dono baithte - akshar se shabd, shabd se vaakya."
+  },
+  {
+   "type": "p",
+   "text": "Kuch mahine me Dadi apni patrika khud padhne lagi. Uski aankhon me aansu the."
+  },
+  {
+   "type": "p",
+   "text": "Kaveri ne seekha - padhna sirf kitaab nahi, azaadi hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: literacy, determination, legacy, poem",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Bharat Our Land\": Hamara desh pahad, nadiyaan, khet aur samundar ka desh hai; yahan ki mitti me hi hamara mann basta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "weekly",
+     "saptahik"
+    ],
+    [
+     "determination",
+     "sankalp"
+    ],
+    [
+     "literacy",
+     "sakshar hona"
+    ],
+    [
+     "legacy",
+     "virasat"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Teach someone",
+   "text": "Kisi badon ya chhote ko ek naya shabd ya ginti sikhao. Unka reaction 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "literacy",
+    "determination",
+    "legacy",
+    "poem"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "weekly",
+     "saptahik"
+    ],
+    [
+     "determination",
+     "sankalp"
+    ],
+    [
+     "literacy",
+     "sakshar hona"
+    ],
+    [
+     "legacy",
+     "virasat"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: weekly - saptahik; determination - sankalp; literacy - sakshar hona; legacy - virasat",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar weekly ka matlab kya hai?",
+         "a": "saptahik"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar determination ka matlab kya hai?",
+         "a": "sankalp"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Padhna sikhaana - sabse bada tohfa."
+  }
+ ]
+}

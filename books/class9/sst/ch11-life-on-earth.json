@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 11,
+  "chapterTitle": "Life on Earth",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Life on Earth",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biomes aur jeev - prithvi ke bade parivesh!"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biome, biodiversity, biosphere reserve, vanvasi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban)."
+  },
+  {
+   "type": "p",
+   "text": "Sundarban duniya ka sabse bada mangrove jungle hai - Royal Bengal Tiger yahan rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Jeev vividhta (biodiversity): alag-alag prakritik parivesh me alag jeev - isliye sanrakshan zaroori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Biosphere reserve: jeevon aur unke parivesh ka sanrakshit chetra - jaise Nilgiri, Sundarban, Nanda Devi."
+  },
+  {
+   "type": "p",
+   "text": "Jungle me rahne wale log (vanvasi) jungle se khaana, dawa aur Rozgaar paate hain - unke adhikar zaroori hain."
+  },
+  {
+   "type": "p",
+   "text": "Ecotourism: jungle dekho par bina nuksaan - kaachra na phenko, awaaz na karo, ped na todo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: biome, biodiversity, biosphere reserve, vanvasi",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Biome",
+    "Jeev",
+    "Bharat me"
+   ],
+   "rows": [
+    [
+     "Tropical forest",
+     "hathi, bandar",
+     "Western Ghats"
+    ],
+    [
+     "Desert",
+     "oont, gainda",
+     "Thar"
+    ],
+    [
+     "Mangrove",
+     "magar, machhli",
+     "Sundarban"
+    ],
+    [
+     "Alpine",
+     "bharal, snow leopard",
+     "Himalaya"
+    ]
+   ],
+   "widths": [
+    150,
+    150,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Biome chart",
+   "text": "Bharat ke 5 biome aur unke 3-3 jeev likho. Ek biome ka chitra banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biome",
+    "biodiversity",
+    "biosphere reserve",
+    "vanvasi",
+    "ecotourism"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Tropical forest",
+     "hathi, bandar"
+    ],
+    [
+     "Desert",
+     "oont, gainda"
+    ],
+    [
+     "Mangrove",
+     "magar, machhli"
+    ],
+    [
+     "Alpine",
+     "bharal, snow leopard"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Biome: Tropical forest - hathi, bandar; Desert - oont, gainda; Mangrove - magar, machhli; Alpine - bharal, snow leopard",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Tropical forest ka jeev kya hai?",
+         "a": "hathi, bandar"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Desert ka jeev kya hai?",
+         "a": "oont, gainda"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Biome ke aadhaar par biome aur jeev ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jungle aur jeev ek doosre ke saathi - dono ko bachao."
+  }
+ ]
+}

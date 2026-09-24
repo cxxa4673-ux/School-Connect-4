@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "The Tiger King",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "The Tiger King",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vistas - 2"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the tiger king",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kalki ki vyang (satire) kahani - Pratibandapuram ka Maharaja."
+  },
+  {
+   "type": "p",
+   "text": "Janm ke samay jyotishi (astrologer) ne kaha - maut tiger se hogi."
+  },
+  {
+   "type": "p",
+   "text": "Maharaja ne 99 tiger maar daale - khatra door karne ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Rashtriy (state) me tiger khatm - doosre rajya se mangwaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek buudha tiger (100th) bacha - Maharaja ne use maara."
+  },
+  {
+   "type": "p",
+   "text": "Ant me maut - kataa (surgical) blade se, jo \"tiger\" ke naam wale dhaatu se."
+  },
+  {
+   "type": "p",
+   "text": "Vyang: shakti ka ghamand aur bhagya (destiny) ka aage chalna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: the tiger king",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me \"satire aur irony\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Vyang"
+   ],
+   "rows": [
+    [
+     "99 tiger",
+     "shakti ka dikhava"
+    ],
+    [
+     "100th tiger",
+     "khel"
+    ],
+    [
+     "Maut",
+     "irony"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Wildlife thought",
+   "text": "Ek poster banao: \"Baghon ko bachao\" - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the tiger king"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "99 tiger",
+     "shakti ka dikhava"
+    ],
+    [
+     "100th tiger",
+     "khel"
+    ],
+    [
+     "Maut",
+     "irony"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Ghatna: 99 tiger - shakti ka dikhava; 100th tiger - khel; Maut - irony",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar 99 tiger ka vyang kya hai?",
+         "a": "shakti ka dikhava"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar 100th tiger ka vyang kya hai?",
+         "a": "khel"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Ghatna ke aadhaar par ghatna aur vyang ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: satire aur irony ke udaharan - 5 mark me poochha jaata hai."
+  }
+ ]
+}

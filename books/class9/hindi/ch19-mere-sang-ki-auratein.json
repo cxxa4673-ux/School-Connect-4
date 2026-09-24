@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 19,
+  "chapterTitle": "Mere Sang ki Auratein (Nibandh - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Mere Sang ki Auratein (Nibandh - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mere Sang ki Auratein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: aurat, samaj, adhikar, vimarsh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mridula Garg ka nibandh - stri ki sthiti aur samaj."
+  },
+  {
+   "type": "p",
+   "text": "Aurat ke anubhav aur sangharsh."
+  },
+  {
+   "type": "p",
+   "text": "Parivar aur samaj me aurat ki bhumika."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Stri-vimarsh (feminist thought) ka parichay."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me satya aur sahajata."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: aurat, samaj, adhikar, vimarsh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: samaj, stri adhikar aur vichar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Vimarsh",
+     "discourse"
+    ],
+    [
+     "Sahajata",
+     "simplicity"
+    ],
+    [
+     "Bhumika",
+     "role"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Equal talk",
+   "text": "Ghar me barabar kaam par 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aurat",
+    "samaj",
+    "adhikar",
+    "vimarsh"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Vimarsh",
+     "discourse"
+    ],
+    [
+     "Sahajata",
+     "simplicity"
+    ],
+    [
+     "Bhumika",
+     "role"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Vimarsh - discourse; Sahajata - simplicity; Bhumika - role",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Vimarsh ka arth kya hai?",
+         "a": "discourse"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Sahajata ka arth kya hai?",
+         "a": "simplicity"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: samajik vishay par apne vichar bhi jodo."
+  }
+ ]
+}

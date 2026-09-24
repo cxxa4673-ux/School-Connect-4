@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 1,
+  "chapterTitle": "Electric Charges and Fields",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Electric Charges and Fields",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Electric Charges and Fields - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: electric charges and fields",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Do prakar ke aavesh (charges): dhanatmak aur rinatmak; samnaam (like) pratikarshit, vipreet aakarshit."
+  },
+  {
+   "type": "p",
+   "text": "Coulomb ka niyam: F = k q1 q2 / r^2; k = 9 x 10^9 N m^2/C^2."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut kshetra (electric field) E = F/q; bindu aavesh ke liye E = kq/r^2."
+  },
+  {
+   "type": "p",
+   "text": "Kshetra rekhaayein (field lines) - dhanatmak se nikal kar rinatmak me jaati hain, ek doosre ko nahi kaatti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dvi-dhruv (dipole): do barabar aur vipreet aavesh - aaghoorn (torque) = pE sin theta."
+  },
+  {
+   "type": "p",
+   "text": "Gauss ka niyam: kul flux = q/epsilon0 - sammitata (symmetry) se kshetra nikaalna."
+  },
+  {
+   "type": "p",
+   "text": "Gauss ke upyog: anant chapati (sheet) E = sigma/2epsilon0, golaka (sphere) E = kq/r^2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: electric charges and fields",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chapad (conductor) ke andar E = 0; bahar E = sigma/epsilon0."
+  },
+  {
+   "type": "p",
+   "text": "Aavesh sanrakshan (conservation of charge) aur Aaveshan (charging) ke tarike."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Unit"
+   ],
+   "rows": [
+    [
+     "Coulomb bal",
+     "k q1 q2/r^2",
+     "N"
+    ],
+    [
+     "Vidyut kshetra",
+     "F/q",
+     "N/C"
+    ],
+    [
+     "Flux",
+     "q/epsilon0",
+     "N m^2/C"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Static fun",
+   "text": "Ek gubbaare ko ragad kar deewar par chipkao aur kagaz ke tukde uthao - 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "electric charges and fields"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Coulomb bal",
+     "k q1 q2/r^2"
+    ],
+    [
+     "Vidyut kshetra",
+     "F/q"
+    ],
+    [
+     "Flux",
+     "q/epsilon0"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Coulomb bal - k q1 q2/r^2; Vidyut kshetra - F/q; Flux - q/epsilon0",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Coulomb bal ka sutra kya hai?",
+         "a": "k q1 q2/r^2"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Vidyut kshetra ka sutra kya hai?",
+         "a": "F/q"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Coulomb, Gauss aur dipole ke sutra - teenon numerical me aate hain."
+  }
+ ]
+}

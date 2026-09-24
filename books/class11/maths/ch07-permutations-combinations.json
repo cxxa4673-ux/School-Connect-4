@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Permutations and Combinations",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Permutations and Combinations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Permutations and Combinations - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: permutations and combinations",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se."
+  },
+  {
+   "type": "p",
+   "text": "Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi."
+  },
+  {
+   "type": "p",
+   "text": "Permutation: nPr = n! / (n - r)!; Combination: nCr = n! / (r! (n - r)!)."
+  },
+  {
+   "type": "p",
+   "text": "n! = n x (n - 1) x ... x 1; 0! = 1."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: permutations and combinations"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "nCr = nC(n - r) - samanta ka gun."
+  },
+  {
+   "type": "p",
+   "text": "nPr = nCr x r! - dono ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Ek jaise (identical) vastuon ke permutation me n! / (p! q!) wala niyam."
+  },
+  {
+   "type": "p",
+   "text": "Vartul (circular) permutation: (n - 1)!."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne 5 doston ke beech 3 keejian (keys) kitne tareeke se baant sakte ho? Nikaalo."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Do ghatnayein nirbhar (dependent) ho to ganit kam ho jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: seat arrangement, team chunna, password banana, lottery aur cricket team selection."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Kram"
+   ],
+   "rows": [
+    [
+     "nPr",
+     "n!/(n-r)!",
+     "mayne rakhta hai"
+    ],
+    [
+     "nCr",
+     "n!/(r!(n-r)!)",
+     "mayne nahi rakhta"
+    ],
+    [
+     "nPr",
+     "nCr x r!",
+     "sambandh"
+    ]
+   ],
+   "widths": [
+    150,
+    210,
+    143
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Seating puzzle",
+   "text": "Apne 5 doston ke beech 3 keejian (keys) kitne tareeke se baant sakte ho? Nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "permutations and combinations"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "nPr",
+     "n!/(n-r)!"
+    ],
+    [
+     "nCr",
+     "n!/(r!(n-r)!)"
+    ],
+    [
+     "nPr",
+     "nCr x r!"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: nPr - n!/(n-r)!; nCr - n!/(r!(n-r)!); nPr - nCr x r!",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar nPr ka sutra kya hai?",
+         "a": "n!/(n-r)!"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar nCr ka sutra kya hai?",
+         "a": "n!/(r!(n-r)!)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: nPr, nCr ke sutra aur \"order mayne rakhta hai ya nahi\" - yeh faisla karo pehle."
+  }
+ ]
+}

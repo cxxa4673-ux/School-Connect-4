@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 16,
+  "chapterTitle": "A Busy Month",
+  "level": "primary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "A Busy Month",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek mahine me kitne kaam - tyohaar, mehmaan, safai!"
+  },
+  {
+   "type": "p",
+   "text": "Kuch mahine ghar me bahut busy hote hain - safai, rangai, khana banane ki taiyari."
+  },
+  {
+   "type": "p",
+   "text": "Bachche safai me madad karte hain, mehmaan aane par swagat hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Milkar kaam karne se kaam jaldi ho jaata hai aur maza aata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Kaun kar sakta hai"
+   ],
+   "rows": [
+    [
+     "Safai",
+     "sab log"
+    ],
+    [
+     "Rangai",
+     "bade log"
+    ],
+    [
+     "Khana banana",
+     "bade log aur bachche (madad)"
+    ],
+    [
+     "Mehmaan swagat",
+     "sab log"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare ghar me koi khaas mahina kaunsa hai?",
+    "Tum ghar ke kaam me kaise madad karte ho?",
+    "Tyohaar me ghar me kya banate hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Madad chart",
+   "text": "Ek hafte ka chart banao - kaun sa kaam kis din kya. Roz tick lagao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kaam (work)",
+    "tyohaar (festival)",
+    "mehmaan (guest)",
+    "safai (cleaning)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Aise mahine me kaam kaise hota hai?",
+       "options": [
+        "sab milkar",
+        "sirf ek aadmi",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mehmaan aane par kya karte hain?",
+       "options": [
+        "swagat",
+        "darwaza band",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachche ghar ke kaam me madad kar sakte hain?",
+       "options": [
+        "haan",
+        "nahi",
+        "kabhi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do kaam likho jo tum ghar me karte ho.",
+       "a": "Kapde teh karna; jhadu lagane me madad."
+      },
+      {
+       "q": "Milkar kaam karne se kya hota hai?",
+       "a": "Kaam jaldi hota hai aur maza aata hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek tyohaar ka varnan 4 line me likho.",
+       "a": "Apne shabdon me likho: Kuch mahine ghar me bahut busy hote hain - safai, rangai, khana banane ki taiyari. Bachche safai me madad karte hain, mehmaan aane par swagat hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ghar ka kaam sabka hai - milkar karo."
+  }
+ ]
+}

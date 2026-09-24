@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 3,
+  "chapterTitle": "Upbhoktavad ki Sanskriti (Nibandh)",
+  "level": "secondary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Upbhoktavad ki Sanskriti (Nibandh)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Upbhoktavad ki Sanskriti (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: upbhoktavad, vigyapan, aavashyakta, sanyam",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Upbhoktavad (consumerism) ki sanskriti ka vishleshan."
+  },
+  {
+   "type": "p",
+   "text": "Vigyapan (advertisement) se nayi zaruratein banti hain."
+  },
+  {
+   "type": "p",
+   "text": "Cheezon ke bina khushi ki talash."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gandhiji ka \"simplify\" ka sandesh."
+  },
+  {
+   "type": "p",
+   "text": "Aavashyakta (need) aur ichchha (want) ka farak."
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran par upbhog ka asar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: upbhoktavad, vigyapan, aavashyakta, sanyam",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: samajshastra, sanyam aur vichar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Upbhoktavad",
+     "consumerism"
+    ],
+    [
+     "Vigyapan",
+     "advertisement"
+    ],
+    [
+     "Aavashyakta",
+     "need"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ad watch",
+   "text": "Ek vigyapan dekho aur uski appeal likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "upbhoktavad",
+    "vigyapan",
+    "aavashyakta",
+    "sanyam"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Upbhoktavad",
+     "consumerism"
+    ],
+    [
+     "Vigyapan",
+     "advertisement"
+    ],
+    [
+     "Aavashyakta",
+     "need"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Upbhoktavad - consumerism; Vigyapan - advertisement; Aavashyakta - need",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Upbhoktavad ka arth kya hai?",
+         "a": "consumerism"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Vigyapan ka arth kya hai?",
+         "a": "advertisement"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: nibandh ke udaharan apne jeevan se do."
+  }
+ ]
+}

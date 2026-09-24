@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 16,
+  "chapterTitle": "The Tale of Melon City",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "The Tale of Melon City",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Snapshots - 8"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the tale of melon city",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle."
+  },
+  {
+   "type": "p",
+   "text": "Raja ne mehrab (arch) banwaya - wo nichha (low) tha, raja ka taj gir gaya."
+  },
+  {
+   "type": "p",
+   "text": "Raja ne \"dosh\" dhoondhne ko kaha - sab ne nirdosh logon ko blame kiya."
+  },
+  {
+   "type": "p",
+   "text": "Aakhir me raja ne khud apne ko doshi maana - aur \"maut\" ki saza paayi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"Koi bhi doosh nahi\" - to ek melon (tarbuz) ko raja bana diya."
+  },
+  {
+   "type": "p",
+   "text": "Nagrikon ne kaha - melon se achha raja koi nahi (wo chup rehta hai)."
+  },
+  {
+   "type": "p",
+   "text": "Kavita kehti hai - budhiman shasan (wise rule) aur insaaf ka mazaak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: the tale of melon city",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me \"satire aur irony\" ka sawaal aata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Vyang"
+   ],
+   "rows": [
+    [
+     "Taj girna",
+     "choti baat se panchayat"
+    ],
+    [
+     "Saza",
+     "nirdosh par"
+    ],
+    [
+     "Melon raja",
+     "mazaak"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class law",
+   "text": "Apni class ke liye ek mazedaar kanoon banao (2 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the tale of melon city"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Taj girna",
+     "choti baat se panchayat"
+    ],
+    [
+     "Saza",
+     "nirdosh par"
+    ],
+    [
+     "Melon raja",
+     "mazaak"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Ghatna: Taj girna - choti baat se panchayat; Saza - nirdosh par; Melon raja - mazaak",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Taj girna ka vyang kya hai?",
+         "a": "choti baat se panchayat"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Saza ka vyang kya hai?",
+         "a": "nirdosh par"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Ghatna ke aadhaar par ghatna aur vyang ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vyang (satire) aur irony - dono ke udaharan likho."
+  }
+ ]
+}

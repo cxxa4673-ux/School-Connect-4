@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Relations and Functions",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Relations and Functions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Relations and Functions - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: relations and functions",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b)."
+  },
+  {
+   "type": "p",
+   "text": "Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}."
+  },
+  {
+   "type": "p",
+   "text": "Sambandh ke prakar: svararthi (reflexive), sammit (symmetric), sankraman (transitive) - teenon ho to tulyata (equivalence)."
+  },
+  {
+   "type": "p",
+   "text": "Phalan (function) ek vishesh sambandh - har x ke liye keval ek y."
+  },
+  {
+   "type": "p",
+   "text": "Phalan ke prakar: ekek (one-one) aur aneko (onto)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: relations and functions"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Praant (domain) = x ke sambhav maan; parisr (range) = y ke prapt maan."
+  },
+  {
+   "type": "p",
+   "text": "Nitya (constant), tul (identity), bahupad (polynomial), parimey aur vargmul phalan."
+  },
+  {
+   "type": "p",
+   "text": "Sankshep (composite) phalan: (f o g)(x) = f(g(x))."
+  },
+  {
+   "type": "p",
+   "text": "Ulta (inverse) phalan: f^-1 tabhi jab f ekek aur onto ho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne parivar ke naam lo aur \"bhai-behen\" ka sambandh likho. Kya yeh sankraman hai? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Phalan ke graaf aur unke aakar (parabola, rekha, vritt) pehchaano."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bhaav (rate) ka sambandh, kharch aur aay, fasal aur paani."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sambandh ka prakar",
+    "Shart"
+   ],
+   "rows": [
+    [
+     "Svararthi (reflexive)",
+     "(a, a)  in  R"
+    ],
+    [
+     "Sammit (symmetric)",
+     "(a, b)  in  R to (b, a)  in  R"
+    ],
+    [
+     "Sankraman (transitive)",
+     "(a, b), (b, c)  in  R to (a, c)  in  R"
+    ]
+   ],
+   "widths": [
+    220,
+    263
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Relation hunt",
+   "text": "Apne parivar ke naam lo aur \"bhai-behen\" ka sambandh likho. Kya yeh sankraman hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "relations and functions"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Svararthi (reflexive)",
+     "(a, a)  in  R"
+    ],
+    [
+     "Sammit (symmetric)",
+     "(a, b)  in  R to (b, a)  in  R"
+    ],
+    [
+     "Sankraman (transitive)",
+     "(a, b), (b, c)  in  R to (a, c)  in  R"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sambandh ka prakar: Svararthi (reflexive) - (a, a)  in  R; Sammit (symmetric) - (a, b)  in  R to (b, a)  in  R; Sankraman (transitive) - (a, b), (b, c)  in  R to (a, c)  in  R",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Svararthi (reflexive) ka shart kya hai?",
+         "a": "(a, a)  in  R"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Sammit (symmetric) ka shart kya hai?",
+         "a": "(a, b)  in  R to (b, a)  in  R"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sambandh ka prakar ke aadhaar par sambandh ka prakar aur shart ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: tulyata ke 3 gun + composite function ka numerical - pakke karo."
+  }
+ ]
+}

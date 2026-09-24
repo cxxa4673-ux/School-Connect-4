@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 17,
+  "chapterTitle": "Rhyme: Lakdi ki Kathi",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Rhyme: Lakdi ki Kathi",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rhyme: Lakdi ki Kathi (Rhymes) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "\"Lakdi ki kathi, kathi pe ghoda\" - mazedaar rhyme."
+  },
+  {
+   "type": "p",
+   "text": "Ghoda (horse) ki sawari ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Gaon ka drishya rhyme me dikhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Rhyme me hasi aur maza."
+  },
+  {
+   "type": "p",
+   "text": "Rhyme ke saath bhaav dikhao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Lakdi",
+     "wood"
+    ],
+    [
+     "Kathi",
+     "stick"
+    ],
+    [
+     "Ghoda",
+     "horse"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ghoda kis se bana?",
+    "Rhyme me kya-kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hopping horse",
+   "text": "Ghode ki tarah ud kar chalna - 10 kadam."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lakdi",
+    "kathi",
+    "ghoda",
+    "sawari"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rhyme: Lakdi ki Kathi ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "\"Lakdi ki kathi, kathi pe ghoda\" - mazedaar rhyme",
+        "Ye baat paath me nahi aati",
+        "Iska Rhyme: Lakdi ki Kathi se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rhyme: Lakdi ki Kathi ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Ghoda (horse) ki sawari ka varnan",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Rhyme: Lakdi ki Kathi ke bare me ek line likho.",
+       "a": "\"Lakdi ki kathi, kathi pe ghoda\" - mazedaar rhyme"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: lakdi"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Rhyme: Lakdi ki Kathi par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

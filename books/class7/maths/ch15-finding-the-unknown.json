@@ -1,0 +1,161 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 15,
+  "chapterTitle": "Finding the Unknown",
+  "level": "middle"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Finding the Unknown",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Samikaran (equation) - chhupi hui sankhya dhoondhna!"
+  },
+  {
+   "type": "p",
+   "text": "Samikaran me barabar chinh (=) ke dono taraf barabar maan hota hai: x + 5 = 12."
+  },
+  {
+   "type": "p",
+   "text": "Samikaran hal karte samay dono taraf ek hi sankriya karo - tabhi barabari bani rehti hai."
+  },
+  {
+   "type": "p",
+   "text": "x + 5 = 12 -> x = 12 - 5 = 7. 3x = 21 -> x = 21 ÷ 3 = 7."
+  },
+  {
+   "type": "p",
+   "text": "Shabd-samasya ko samikaran me badlo: \"ek sankhya me 4 jodne par 15 aata hai\" -> x + 4 = 15 -> x = 11."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samikaran",
+    "Hal",
+    "Check"
+   ],
+   "rows": [
+    [
+     "x + 5 = 12",
+     "x = 7",
+     "7 + 5 = 12"
+    ],
+    [
+     "3x = 21",
+     "x = 7",
+     "3 x 7 = 21"
+    ],
+    [
+     "x/2 = 6",
+     "x = 12",
+     "12/2 = 6"
+    ],
+    [
+     "2x - 3 = 9",
+     "x = 6",
+     "12 - 3 = 9"
+    ]
+   ],
+   "widths": [
+    140,
+    120,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Samikaran me dono taraf barabar kyun rakhte hain?",
+    "x/4 = 5 me x kya hoga?",
+    "\"5 zyada 3x = 20\" ko samikaran me likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Equation puzzle",
+   "text": "Apne dost ke liye 3 shabd-samasya likho jinhe samikaran bana kar hal kiya ja sake."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "samikaran (equation)",
+    "chhal (variable)",
+    "hal (solve)",
+    "janch (check)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "x + 9 = 15 me x?",
+       "options": [
+        "6",
+        "24",
+        "9"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "4x = 32 me x?",
+       "options": [
+        "8",
+        "28",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x/3 = 7 me x?",
+       "options": [
+        "21",
+        "10",
+        "3"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "2x + 5 = 17 me x batao.",
+       "a": "x = 6."
+      },
+      {
+       "q": "Ek sankhya ka 3 guna 27 hai. Sankhya kya hai?",
+       "a": "9."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek maa ki umar beti se 25 saal zyada hai. Beti 12 saal ki hai to maa ki umar samikaran se nikaalo.",
+       "a": "x = 12 + 25 = 37 saal."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Dono taraf same kaam karo - samikaran santulan me rehta hai."
+  }
+ ]
+}

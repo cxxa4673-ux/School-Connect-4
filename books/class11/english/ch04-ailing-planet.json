@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "The Ailing Planet: the Green Movement's Role",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The Ailing Planet: the Green Movement's Role",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 4"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the ailing planet: the green movement's role",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain."
+  },
+  {
+   "type": "p",
+   "text": "Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm."
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran ka \"hastaantar (transfer)\" - ek peedhi se doosri tak."
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran ka vikalp nahi - yeh vishwa virasat (world heritage) hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran ke saath vikas - sustainable development ki zaroorat."
+  },
+  {
+   "type": "p",
+   "text": "Green movement (paryavaran andolan) ka yogdan - kanoon aur jaagrukta."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me paryavaran adalat, forest conservation act jaise kadam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: the ailing planet: the green movement's role",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya (population) badhne se paryavaran par dabav."
+  },
+  {
+   "type": "p",
+   "text": "Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samashya",
+    "Kaaran"
+   ],
+   "rows": [
+    [
+     "Jangal katai",
+     "kapas/kheti aur nirmaan"
+    ],
+    [
+     "Pradushan",
+     "gaadi udyog"
+    ],
+    [
+     "Kilk lupt",
+     "shikar aur aawas"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Green audit",
+   "text": "Apne ghar/school me 3 cheezein likho jo paryavaran ko nuksaan pahuncha rahi hain - samadhan ke saath."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the ailing planet: the green movement's role"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Jangal katai",
+     "kapas/kheti aur nirmaan"
+    ],
+    [
+     "Pradushan",
+     "gaadi udyog"
+    ],
+    [
+     "Kilk lupt",
+     "shikar aur aawas"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Samashya: Jangal katai - kapas/kheti aur nirmaan; Pradushan - gaadi udyog; Kilk lupt - shikar aur aawas",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Jangal katai ka kaaran kya hai?",
+         "a": "kapas/kheti aur nirmaan"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Pradushan ka kaaran kya hai?",
+         "a": "gaadi udyog"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Samashya ke aadhaar par samashya aur kaaran ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: sustainable development aur green movement - dono likho."
+  }
+ ]
+}

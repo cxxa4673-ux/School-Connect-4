@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Albert Einstein at School",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Albert Einstein at School",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Snapshots - 4"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: albert einstein at school",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the."
+  },
+  {
+   "type": "p",
+   "text": "Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the."
+  },
+  {
+   "type": "p",
+   "text": "Adhyaapak unhe \"bewakoof\" kehte the - par Albert ko vigyan (science) pasand tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek adhyaapak ne kaha - \"tum fail ho jaoge\" to shahar chhod do."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Albert ne Germany chhodkar Italy jaane ka faisla kiya - par medical certificate chahiye tha."
+  },
+  {
+   "type": "p",
+   "text": "Doctor ne unhe anxiety ki advice di - aur Albert ne school chhoda."
+  },
+  {
+   "type": "p",
+   "text": "Aage chal kar wo duniya ke sabse bade vaigyanik bane."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: albert einstein at school",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - sabke liye ek hi tarika theek nahi hota."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "Vivaran"
+   ],
+   "rows": [
+    [
+     "Albert ka gun",
+     "sochna, sawaal poochhna"
+    ],
+    [
+     "School",
+     "ratne par zor"
+    ],
+    [
+     "Aage",
+     "mahan vaigyanik"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Question box",
+   "text": "Vigyan ke 5 sawaal likho jinka jawaab tum jaanna chahte ho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "albert einstein at school"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Albert ka gun",
+     "sochna, sawaal poochhna"
+    ],
+    [
+     "School",
+     "ratne par zor"
+    ],
+    [
+     "Aage",
+     "mahan vaigyanik"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bindu: Albert ka gun - sochna, sawaal poochhna; School - ratne par zor; Aage - mahan vaigyanik",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Albert ka gun ka vivaran kya hai?",
+         "a": "sochna, sawaal poochhna"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar School ka vivaran kya hai?",
+         "a": "ratne par zor"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Bindu ke aadhaar par bindu aur vivaran ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Einstein ki soch aur school ka farak - 5 mark."
+  }
+ ]
+}

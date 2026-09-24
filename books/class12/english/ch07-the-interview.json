@@ -1,0 +1,182 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "The Interview",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "The Interview",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 7"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the interview",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Christopher Silvester ki rachna - interview ek kala (art) hai ya nagin jaisi cheez?"
+  },
+  {
+   "type": "p",
+   "text": "Kuch log interview ko akraman (invasion) maante hain - kuch isse prasiddhi (fame) samajhte hain."
+  },
+  {
+   "type": "p",
+   "text": "H.G. Wells, Rudyard Kipling aur Shaw ke vichaar."
+  },
+  {
+   "type": "p",
+   "text": "Umberto Eco ka interview - nausar ka daora aur Cambridge."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the interview"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Eco ki pustakein aur unki diye jawaab - ek lambi baatcheet."
+  },
+  {
+   "type": "p",
+   "text": "Interviewer ke sawaal ki kala aur interviewee ki sharm."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: interview ka dvi-pakshiya svaroop aur sahity me uska sthaan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne dost ka ek 5 sawaal ka interview lo aur likho - kya jaana?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me \"viewpoint aur content\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Roop",
+    "Soch"
+   ],
+   "rows": [
+    [
+     "Art",
+     "baatcheet se samajh"
+    ],
+    [
+     "Invasion",
+     "nijata me dakhal"
+    ],
+    [
+     "Fame",
+     "prasiddhi ka zariya"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Interview practice",
+   "text": "Apne dost ka ek 5 sawaal ka interview lo aur likho - kya jaana?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the interview"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Art",
+     "baatcheet se samajh"
+    ],
+    [
+     "Invasion",
+     "nijata me dakhal"
+    ],
+    [
+     "Fame",
+     "prasiddhi ka zariya"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Roop: Art - baatcheet se samajh; Invasion - nijata me dakhal; Fame - prasiddhi ka zariya",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Art ka soch kya hai?",
+         "a": "baatcheet se samajh"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Invasion ka soch kya hai?",
+         "a": "nijata me dakhal"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Roop ke aadhaar par roop aur soch ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: interview ke do roop aur Eco ke jawaab - 5 mark me."
+  }
+ ]
+}

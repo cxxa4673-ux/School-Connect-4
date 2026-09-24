@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Weathering the Storm in Ersama | Courage in a Cyclone",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Weathering the Storm in Ersama | Courage in a Cyclone",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 12"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: cyclone, shelter, relief, courage",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "lead",
+   "text": "Toofan ke baad ki report - Harsh Mander."
+  },
+  {
+   "type": "p",
+   "text": "Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Wo gaon lauta kar dekhta hai - ghar toote, rakhein bikhri."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Wo bachchon ke liye ashray (shelter) aur bhojan ka prabandh karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Mool bhav: aapda me sahas, sahyog aur netritva (leadership) sabse zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Language focus: report writing, past tense narration, emergency vocabulary."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: cyclone, shelter, relief, courage",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sabak: taiyari aur ekta se badi aapda ka saamna hota hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "cyclone",
+     "toofan"
+    ],
+    [
+     "storm",
+     "aandhi"
+    ],
+    [
+     "shelter",
+     "ashray"
+    ],
+    [
+     "relief",
+     "rahat"
+    ],
+    [
+     "courage",
+     "sahas"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Emergency plan",
+   "text": "Apne ghar ka aapda plan banao - 4 cheezein saath rakhne ki list likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cyclone",
+    "shelter",
+    "relief",
+    "courage",
+    "leadership"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "cyclone",
+     "toofan"
+    ],
+    [
+     "storm",
+     "aandhi"
+    ],
+    [
+     "shelter",
+     "ashray"
+    ],
+    [
+     "relief",
+     "rahat"
+    ],
+    [
+     "courage",
+     "sahas"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: cyclone - toofan; storm - aandhi; shelter - ashray; relief - rahat",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar cyclone ka matlab kya hai?",
+         "a": "toofan"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar storm ka matlab kya hai?",
+         "a": "aandhi"
+        },
+        {
+         "label": "(c)",
+         "q": "Table me relief ke baad kaun sa shabd aata hai?",
+         "a": "courage"
+        },
+        {
+         "label": "(d)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Aapda me ghabrana nahi - plan, sahyog aur sahas."
+  }
+ ]
+}

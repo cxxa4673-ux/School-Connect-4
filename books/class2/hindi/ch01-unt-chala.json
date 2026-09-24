@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Unt Chala (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Unt Chala (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unt Chala (Kavita) - kavita | padho, samjho aur maza karo."
+  },
+  {
+   "type": "p",
+   "text": "Unt (camel) chala - chhap-chhap karti chaal."
+  },
+  {
+   "type": "p",
+   "text": "Unt registan (desert) me rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Unt ko paani kam milta hai - phir bhi strong."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me unt ki chaal aur aadat ka mazedaar varnan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: jaanvar aur unki visheshta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Unt",
+     "camel"
+    ],
+    [
+     "Registan",
+     "desert"
+    ],
+    [
+     "Chaal",
+     "gait"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Unt kahan rehta hai?",
+    "Unt ki chaal kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Camel walk",
+   "text": "Unt ki chaal ki nakal karo aur ankhein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "unt",
+    "registan",
+    "chaal",
+    "paani"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Unt kahan rehta hai?",
+       "options": [
+        "registan",
+        "jungle",
+        "samudra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unt kaisa jaanvar hai?",
+       "options": [
+        "bada aur sabra wala",
+        "chhota",
+        "darr wala"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Unt ki ek visheshta likho.",
+       "a": "Paani kam me jee leta hai."
+      },
+      {
+       "q": "Ek registan ka naam likho.",
+       "a": "Thar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 3 line me likho.",
+       "a": "Saar: Unt (camel) chala - chhap-chhap karti chaal. Unt registan (desert) me rehta hai."
+      },
+      {
+       "q": "Unt ke bare me 3 line likho.",
+       "a": "Unt ka arth: camel."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Unt ki madad se kaam karne wale logon ke bare me poochho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita me jaanvar ki chaal ki nakal karke padho."
+  }
+ ]
+}

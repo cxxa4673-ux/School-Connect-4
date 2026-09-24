@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 13,
+  "chapterTitle": "Earth as a System: Energy, Matter, and Life",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Earth as a System: Energy, Matter, and Life",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Prithvi - ek poora system, jisme sab jude hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vayumandal, jalmandal, bhumandal, jeevmandal",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere)."
+  },
+  {
+   "type": "p",
+   "text": "Ye chaaron ek doosre se jude hain - paani bhaap banta hai, badal barasta hai, mitti banti hai, jeev badhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Oorja ka srot sooraj hai - photosynthesis se khana, hawa ka chalna, aur paani ka chakra sab sooraj se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kaarbon chakra, nitrogen chakra aur jal chakra prithvi ko santulit rakhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Manav ke kaam: jangal kaatna, pradushan, plastic, greenhouse gas - santulan bigadta hai."
+  },
+  {
+   "type": "p",
+   "text": "Sanrakshan ke upay: 3R, safai, ped lagana, urja bachat, jal sanchay."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: vayumandal, jalmandal, bhumandal, jeevmandal",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aur isi system ka mahatvapoorn hissa hamare paas bhi hai: hum bhi prithvi ke ek bhaag hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mandal",
+    "Kya hai",
+    "Hamare liye"
+   ],
+   "rows": [
+    [
+     "Vayumandal",
+     "hawa ki parat",
+     "saans lena"
+    ],
+    [
+     "Jalmandal",
+     "paani",
+     "peena, kheti"
+    ],
+    [
+     "Bhumandal",
+     "mitti-pathar",
+     "ghar, kheti"
+    ],
+    [
+     "Jeevmandal",
+     "jeev",
+     "khana, jeevan"
+    ]
+   ],
+   "widths": [
+    150,
+    140,
+    183
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "System map",
+   "text": "Ek kaagaz par prithvi ke chaar mandal ka chitra banao aur unke aapas me judne wale 5 raste likho (jaise barish, photosynthesis)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vayumandal",
+    "jalmandal",
+    "bhumandal",
+    "jeevmandal",
+    "chakra"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Vayumandal",
+     "hawa ki parat"
+    ],
+    [
+     "Jalmandal",
+     "paani"
+    ],
+    [
+     "Bhumandal",
+     "mitti-pathar"
+    ],
+    [
+     "Jeevmandal",
+     "jeev"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Mandal: Vayumandal - hawa ki parat; Jalmandal - paani; Bhumandal - mitti-pathar; Jeevmandal - jeev",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Vayumandal ka kya hai kya hai?",
+         "a": "hawa ki parat"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Jalmandal ka kya hai kya hai?",
+         "a": "paani"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Mandal ke aadhaar par mandal aur kya hai ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Prithvi ek system hai - har kaam ka asar poore system par padta hai."
+  }
+ ]
+}

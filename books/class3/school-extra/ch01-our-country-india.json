@@ -1,0 +1,166 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "Our Country India",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Our Country India",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Our Country India (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Bharat hamara desh hai - Asia mahadeep me."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki rajdhani Nayi Dilli hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 28 rajya aur 8 kendra shasit pradesh hain."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me anek bhashayein aur tyohaar hain."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ka naksha (map) dekho - samudra chaaron or."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Naam"
+   ],
+   "rows": [
+    [
+     "Desh",
+     "Bharat"
+    ],
+    [
+     "Rajdhani",
+     "Nayi Dilli"
+    ],
+    [
+     "Mahadeep",
+     "Asia"
+    ],
+    [
+     "Rashtragaan",
+     "Jan Gan Man"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bharat ki rajdhani kaun si?",
+    "Bharat kis mahadeep me hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "India map",
+   "text": "Bharat ka naksha banao aur rajdhani likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bharat",
+    "rajdhani",
+    "rajya",
+    "naksha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Our Country India ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Bharat hamara desh hai - Asia mahadeep me",
+        "Ye baat paath me nahi aati",
+        "Iska Our Country India se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Our Country India ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Bharat ki rajdhani Nayi Dilli hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Our Country India ke bare me ek line likho.",
+       "a": "Bharat hamara desh hai - Asia mahadeep me"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: bharat"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Our Country India par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

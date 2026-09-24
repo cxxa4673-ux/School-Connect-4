@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 7,
+  "chapterTitle": "Structural Organisation in Animals",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Structural Organisation in Animals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Structural Organisation in Animals - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: structural organisation in animals",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi (muscular), tantrika (nervous)."
+  },
+  {
+   "type": "p",
+   "text": "Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan (absorption), sraav (secretion)."
+  },
+  {
+   "type": "p",
+   "text": "Sanyojak uttak: kasth (bone), upastiy (cartilage), rakt (blood), vasa (adipose)."
+  },
+  {
+   "type": "p",
+   "text": "Manspeshi uttak: rekhadar (striated), chikna (smooth), hriday (cardiac)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: structural organisation in animals"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tantrika uttak: neuron - tantu (dendrite), aayu (axon), synapse."
+  },
+  {
+   "type": "p",
+   "text": "Kainchua (earthworm) ka adhyayan - shareer ke bhaag, kheti me upyog."
+  },
+  {
+   "type": "p",
+   "text": "Mendhak (frog) ka adhyayan - shaans, hriday, pachan tantra."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apni kalai par naadi (pulse) dekho - 1 minute me kitni baar? 4 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jaivik tantra (organ system) - ek saath milkar kaam karte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Uttak",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Epithelial",
+     "tva (skin)"
+    ],
+    [
+     "Connective",
+     "rakt, asthi"
+    ],
+    [
+     "Muscular",
+     "manspeshi"
+    ],
+    [
+     "Nervous",
+     "neuron"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pulse check",
+   "text": "Apni kalai par naadi (pulse) dekho - 1 minute me kitni baar? 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "structural organisation in animals"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Epithelial",
+     "tva (skin)"
+    ],
+    [
+     "Connective",
+     "rakt, asthi"
+    ],
+    [
+     "Muscular",
+     "manspeshi"
+    ],
+    [
+     "Nervous",
+     "neuron"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Uttak: Epithelial - tva (skin); Connective - rakt, asthi; Muscular - manspeshi; Nervous - neuron",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Epithelial ka udaharan kya hai?",
+         "a": "tva (skin)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Connective ka udaharan kya hai?",
+         "a": "rakt, asthi"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Uttak ke aadhaar par uttak aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chaar uttak + unke udaharan - sabse zyada poochha jaata hai."
+  }
+ ]
+}

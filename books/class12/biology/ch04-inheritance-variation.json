@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 4,
+  "chapterTitle": "Principles of Inheritance and Variation",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Principles of Inheritance and Variation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Principles of Inheritance and Variation - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: principles of inheritance and variation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aanuvanshikta (inheritance) - gun (trait) ek peedhi se doosri me."
+  },
+  {
+   "type": "p",
+   "text": "Mendel ke niyam: prabhavita (dominance), viyojan (segregation), swatantra apvyanjan (independent assortment)."
+  },
+  {
+   "type": "p",
+   "text": "Genotype aur phenotype me farak."
+  },
+  {
+   "type": "p",
+   "text": "Monohybrid 3:1 aur dihybrid 9:3:3:1 ka anupat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sah-prabhavita (co-dominance) aur apurna prabhavita (incomplete dominance)."
+  },
+  {
+   "type": "p",
+   "text": "Bahuvikalp (multiple alleles) - blood group ABO."
+  },
+  {
+   "type": "p",
+   "text": "Ling-sambandhit (sex-linked) rog: haemophilia, colour blindness."
+  },
+  {
+   "type": "p",
+   "text": "Chromosome vikriti (disorder): Down, Klinefelter, Turner."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: principles of inheritance and variation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pedigree analysis - vansh-vriksh ka adhyayan."
+  },
+  {
+   "type": "p",
+   "text": "Mutation (utparyavartan) aur variation ke kaaran."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rog",
+    "Kaaran"
+   ],
+   "rows": [
+    [
+     "Haemophilia",
+     "X-linked recessive"
+    ],
+    [
+     "Down",
+     "extra 21"
+    ],
+    [
+     "Colour blindness",
+     "X-linked"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trait survey",
+   "text": "Apne 5 parivarjanon ke blood group ya aankh ka rang likho - pattern dhundo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "principles of inheritance and variation"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Haemophilia",
+     "X-linked recessive"
+    ],
+    [
+     "Down",
+     "extra 21"
+    ],
+    [
+     "Colour blindness",
+     "X-linked"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rog: Haemophilia - X-linked recessive; Down - extra 21; Colour blindness - X-linked",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Haemophilia ka kaaran kya hai?",
+         "a": "X-linked recessive"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Down ka kaaran kya hai?",
+         "a": "extra 21"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rog ke aadhaar par rog aur kaaran ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: cross ka Punnett square aur ratio - likhne par aadhe marks pakke."
+  }
+ ]
+}

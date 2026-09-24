@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Conic Sections",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Conic Sections",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Conic Sections - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: conic sections",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shanku (cone) ko kaatne se vritt (circle), paravalay (parabola), deerghavritt (ellipse) aur atiparavalay (hyperbola) bante hain."
+  },
+  {
+   "type": "p",
+   "text": "Vritt: (x - h)^2 + (y - k)^2 = r^2; kendra (h, k), trijya r."
+  },
+  {
+   "type": "p",
+   "text": "Paravalay: y^2 = 4ax; nabhilamb (latus rectum) = 4a."
+  },
+  {
+   "type": "p",
+   "text": "Deerghavritt: x^2/a^2 + y^2/b^2 = 1; uchchatam (eccentricity) e < 1."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: conic sections"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Atiparavalay: x^2/a^2 - y^2/b^2 = 1; e > 1."
+  },
+  {
+   "type": "p",
+   "text": "Niyantrika (directrix) aur nabhilamb (focus) se conic ki paribhasha."
+  },
+  {
+   "type": "p",
+   "text": "Uchchatam (eccentricity) e: vritt 0, paravalay 1, deerghavritt 0 < e < 1, atiparavalay e > 1."
+  },
+  {
+   "type": "p",
+   "text": "Nabhilamb (latus rectum) ki lambai 2b^2/a (deerghavritt) aur 4a (paravalay)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Torch ki roshni ko deewar par alag kon par girao - kaun sa aakar banta hai? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Atiparavalay ke do shaakh (branches) hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: upgrah ki kaksha, telescope, sarveshan (searchlight) aur saatellite dish."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Conic",
+    "Samikaran",
+    "e"
+   ],
+   "rows": [
+    [
+     "Vritt",
+     "x^2 + y^2 = r^2",
+     "0"
+    ],
+    [
+     "Paravalay",
+     "y^2 = 4ax",
+     "1"
+    ],
+    [
+     "Deerghavritt",
+     "x^2/a^2 + y^2/b^2 = 1",
+     "< 1"
+    ],
+    [
+     "Atiparavalay",
+     "x^2/a^2 - y^2/b^2 = 1",
+     "> 1"
+    ]
+   ],
+   "widths": [
+    160,
+    220,
+    123
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shadow conic",
+   "text": "Torch ki roshni ko deewar par alag kon par girao - kaun sa aakar banta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "conic sections"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Vritt",
+     "x^2 + y^2 = r^2"
+    ],
+    [
+     "Paravalay",
+     "y^2 = 4ax"
+    ],
+    [
+     "Deerghavritt",
+     "x^2/a^2 + y^2/b^2 = 1"
+    ],
+    [
+     "Atiparavalay",
+     "x^2/a^2 - y^2/b^2 = 1"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Conic: Vritt - x^2 + y^2 = r^2; Paravalay - y^2 = 4ax; Deerghavritt - x^2/a^2 + y^2/b^2 = 1; Atiparavalay - x^2/a^2 - y^2/b^2 = 1",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Vritt ka samikaran kya hai?",
+         "a": "x^2 + y^2 = r^2"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Paravalay ka samikaran kya hai?",
+         "a": "y^2 = 4ax"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Conic ke aadhaar par conic aur samikaran ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chaar conic ke samikaran + eccentricity - table bana kar yaad karo."
+  }
+ ]
+}

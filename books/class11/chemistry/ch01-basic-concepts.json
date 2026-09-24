@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 1,
+  "chapterTitle": "Some Basic Concepts of Chemistry",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Some Basic Concepts of Chemistry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Some Basic Concepts of Chemistry - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: some basic concepts of chemistry",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rasayan vigyan (chemistry) padarth (matter) ke gun, banaavat aur badlav ka adhyayan hai."
+  },
+  {
+   "type": "p",
+   "text": "Padarth ke 3 avastha: thos, drav, gais; inhe bhaotik (physical) aur rasayanik (chemical) gun se pehchaan te hain."
+  },
+  {
+   "type": "p",
+   "text": "Tatv (element), yogik (compound) aur mishran (mixture) me farak - yogik nishchit anupat (fixed ratio) me judta hai."
+  },
+  {
+   "type": "p",
+   "text": "Dalton ka parmanu (atomic) siddhant: poore (whole) sankhya anupat me judte hain."
+  },
+  {
+   "type": "p",
+   "text": "Paramanu bhaar (atomic mass) carbon-12 ke 1/12 ke roop me napa jaata hai; amu me 1 u = 1.66 x 10^-24 g."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mol: 6.022 x 10^23 (Avogadro sankhya) kan (particles) ka samooh - mol bhaar (molar mass) g/mol me."
+  },
+  {
+   "type": "p",
+   "text": "Mol ganit: mole = diya gaya bhaar / mol bhaar = kan / Avogadro sankhya = aayatan/22.4 L (STP)."
+  },
+  {
+   "type": "p",
+   "text": "Pratishat (percentage) sanrachna: tatv ka bhaar / yogik ka mol bhaar x 100."
+  },
+  {
+   "type": "p",
+   "text": "Moolanupat (empirical) sutra - sabse saral anupat; anupatak (molecular) sutra - asli anupat (n x empirical)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: some basic concepts of chemistry",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ekagrata (concentration): molarity (mol/L), molality (mol/kg), mole fraction aur mass percent."
+  },
+  {
+   "type": "p",
+   "text": "Sarthak ankh (significant figures) aur rasayanik hisaab me unke niyam."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Mole",
+     "bhaar / mol bhaar"
+    ],
+    [
+     "Mol bhaar",
+     "sum of atomic masses"
+    ],
+    [
+     "Molarity",
+     "mole solute / litre solution"
+    ],
+    [
+     "Molality",
+     "mole solute / kg solvent"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kitchen mole",
+   "text": "Ek chamach cheeni (sucrose, 342 g/mol) ka bhaar andaza karo aur mol nikaalo. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "some basic concepts of chemistry"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Mole",
+     "bhaar / mol bhaar"
+    ],
+    [
+     "Mol bhaar",
+     "sum of atomic masses"
+    ],
+    [
+     "Molarity",
+     "mole solute / litre solution"
+    ],
+    [
+     "Molality",
+     "mole solute / kg solvent"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Mole - bhaar / mol bhaar; Mol bhaar - sum of atomic masses; Molarity - mole solute / litre solution; Molality - mole solute / kg solvent",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Mole ka sutra kya hai?",
+         "a": "bhaar / mol bhaar"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Mol bhaar ka sutra kya hai?",
+         "a": "sum of atomic masses"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: mole, molarity aur empirical sutra ke numerical - Class 11 ka aadhar."
+  }
+ ]
+}

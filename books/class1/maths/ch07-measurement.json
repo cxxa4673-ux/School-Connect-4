@@ -1,0 +1,161 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Measurement",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Measurement",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pencil chhoti hai, scale lambi. Haathi bhaari hai, chuha halka. Chalo maapna seekhein!"
+  },
+  {
+   "type": "p",
+   "text": "Hum lambai (length) aur bhaar (weight) dono maapte hain. Lambai ke liye haath ka span, kadam ya scale use karte hain. Bhaar ke liye taul (balance) kaam aata hai."
+  },
+  {
+   "type": "objects",
+   "shape": "pencil",
+   "count": 4,
+   "caption": "Yahan 4 pencil hain. Ek pencil ki lambai apne haath se naapo - kitne span?"
+  },
+  {
+   "type": "h2",
+   "text": "Lamba-chhota, bhaari-halka"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Lambi ya chhoti",
+    "Bhaari ya halka"
+   ],
+   "widths": [
+    150,
+    160,
+    173
+   ],
+   "rows": [
+    [
+     "Scale",
+     "lambi",
+     "halka"
+    ],
+    [
+     "Pencil",
+     "chhoti",
+     "halka"
+    ],
+    [
+     "Bag",
+     "chhota",
+     "bhaari"
+    ],
+    [
+     "Elephant",
+     "lamba",
+     "bahut bhaari"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhari kitaab aur notebook - kaun lambi hai?",
+    "Ek kilo chawal aur ek kilo rui - kaun bhaari hai?",
+    "Apne kadam se kamre ki lambai kaise naapoge?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Haath se naapo",
+   "text": "Apne study table ko haath ke span se naapo. Kitne span hua? Ab dost ke span se naapo - kya jawaab wahi aaya?"
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "lambai (length)",
+    "bhaar (weight)",
+    "span",
+    "kadam (step)",
+    "taul (balance)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kaun lambi cheez hai?",
+       "options": [
+        "scale",
+        "pencil",
+        "rubber"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun sabse bhaari hai?",
+       "options": [
+        "rui",
+        "haathi",
+        "kagaz"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Lambai naapne ka sahi tarika:",
+       "options": [
+        "haath",
+        "aankh",
+        "sirf andaaza"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ghar ki do cheezein likho jo lambi hain.",
+       "a": "Jaise: darwaza, sofa / bed."
+      },
+      {
+       "q": "Ek cheez likho jo halki hai.",
+       "a": "Jaise: rui, kagaz, patti."
+      },
+      {
+       "q": "Kya kitaab bag se bhaari hoti hai?",
+       "a": "Nahi, bag me kitaab hoti hai to bag bhaari hota hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Kar ke dekho",
+     "items": [
+      "Dost ki lambai apne kadam se kahan tak hai, dekho.",
+      "Teen khilone bhaar ke hisaab se sajayo."
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Lambai naapne ke liye scale, span ya kadam use karte hain. Bhaar naapne ke liye taul use karte hain."
+  }
+ ]
+}

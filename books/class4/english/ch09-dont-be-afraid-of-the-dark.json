@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "Don't be Afraid of the Dark",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Don't be Afraid of the Dark",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Raat ka andhera dushman nahi - wo aaram ka samay hai!"
+  },
+  {
+   "type": "p",
+   "text": "Do not fear the dark, my dear,"
+  },
+  {
+   "type": "p",
+   "text": "the moon and stars are always near."
+  },
+  {
+   "type": "p",
+   "text": "The little lamp beside your bed"
+  },
+  {
+   "type": "p",
+   "text": "will shine like sunshine on your head."
+  },
+  {
+   "type": "p",
+   "text": "Close your eyes and count to ten -"
+  },
+  {
+   "type": "p",
+   "text": "the morning sun will come again."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "afraid - dara hua",
+    "lamp - chhoti batti",
+    "near - paas",
+    "morning - subah"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Raat me aasmaan par kya dikhta hai?",
+    "Andhere se darna kyun nahi chahiye?",
+    "Raat me tum kya karte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Night sky",
+   "text": "Raat me bade ke saath 5 minute aasmaan dekho - kitne taare dikhe, likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dark",
+    "moon",
+    "stars",
+    "lamp"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "In the dark, the ___ and stars are near.",
+       "options": [
+        "moon",
+        "sun",
+        "rain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The child has a little ___ near the bed.",
+       "options": [
+        "lamp",
+        "kite",
+        "cat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "After night comes the ___",
+       "options": [
+        "morning",
+        "winter",
+        "rain"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What should we do if we feel afraid of the dark?",
+       "a": "Take deep breaths, keep a small light, call a grown-up."
+      },
+      {
+       "q": "What comes after night?",
+       "a": "Morning."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 3 lines about what you like about the night.",
+       "a": "Apne shabdon me likho: Do not fear the dark, my dear, the moon and stars are always near."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Andhera sirf roshni ki kami hai - darr ki cheez nahi."
+  }
+ ]
+}

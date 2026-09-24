@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "Trigonometric Functions",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Trigonometric Functions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Trigonometric Functions - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: trigonometric functions",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kona (angle) radian aur degree me; 180° = pi radian."
+  },
+  {
+   "type": "p",
+   "text": "Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot."
+  },
+  {
+   "type": "p",
+   "text": "Chakra (unit circle) se kisi bhi kone ke trigonometrik phalan define hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Mool teenon: sin^2(theta) + cos^2(theta) = 1; 1 + tan^2 = sec^2; 1 + cot^2 = cosec^2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Yog aur antar ke sutra: sin(A + B), cos(A - B), tan(A + B)."
+  },
+  {
+   "type": "p",
+   "text": "Do-gun (double) aur aadhe (half) kone ke sutra: sin 2A = 2 sin A cos A; cos 2A = cos^2 A - sin^2 A."
+  },
+  {
+   "type": "p",
+   "text": "Trigonometric samikaran ke samanya hal: sin theta = sin alpha -> theta = n pi + (-1)^n alpha."
+  },
+  {
+   "type": "p",
+   "text": "Sine aur cosine ka graaf - aayam 1, tatkalamb 2 pi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: trigonometric functions",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ghat (period) aur samanta (even-odd) gun: cos even, sin odd."
+  },
+  {
+   "type": "p",
+   "text": "Rozana upyog: imarat ki unchai, pahaad, samudri jahaz, aur survey."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sutra",
+    "Roop"
+   ],
+   "rows": [
+    [
+     "Sin^2 + Cos^2",
+     "= 1"
+    ],
+    [
+     "Sin 2A",
+     "= 2 sin A cos A"
+    ],
+    [
+     "Cos 2A",
+     "= cos^2 A - sin^2 A"
+    ],
+    [
+     "Tan(A + B)",
+     "= (tan A + tan B)/(1 - tan A tan B)"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Height hunt",
+   "text": "Apne school ke gate se ek unchai (flag pole) ka kona andaza karo - tan se unchai nikaalo. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "trigonometric functions"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Sin^2 + Cos^2",
+     "= 1"
+    ],
+    [
+     "Sin 2A",
+     "= 2 sin A cos A"
+    ],
+    [
+     "Cos 2A",
+     "= cos^2 A - sin^2 A"
+    ],
+    [
+     "Tan(A + B)",
+     "= (tan A + tan B)/(1 - tan A tan B)"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sutra: Sin^2 + Cos^2 - = 1; Sin 2A - = 2 sin A cos A; Cos 2A - = cos^2 A - sin^2 A; Tan(A + B) - = (tan A + tan B)/(1 - tan A tan B)",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Sin^2 + Cos^2 ka roop kya hai?",
+         "a": "= 1"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Sin 2A ka roop kya hai?",
+         "a": "= 2 sin A cos A"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sutra ke aadhaar par sutra aur roop ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen mool identity aur 2A ke sutra - trigonometry ki reedh."
+  }
+ ]
+}

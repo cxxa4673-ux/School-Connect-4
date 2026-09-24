@@ -1,0 +1,118 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "The Way The World Looks",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "The Way The World Looks",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Upar se dekho to duniya kaisi dikhti hai - naksha banate hain!"
+  },
+  {
+   "type": "p",
+   "text": "Kisi cheez ko saamne se dekhne aur upar se dekhne me farak hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Glass ke table par cup rakho - saamne se cup dikhta hai, upar se sirf gol.Isi tarah ghar ka naksha banate hain - upar se dekha hua chitra."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Table par rakhi thali upar se kaisi dikhti hai?",
+    "Naksha kya hota hai?",
+    "Ghar ka naksha banane me kya-kya dikhata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Top view",
+   "text": "Apni class ki mez par 4 cheezein rakho. Unka \"upar se dekha\" chitra banao - sab gol, square ya rectangle."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "upar se dikhna (top view)",
+    "naksha (map)",
+    "saamne (front)",
+    "shape"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ek glass upar se kaisa dikhta hai?",
+       "options": [
+        "gol",
+        "square",
+        "triangle"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Naksha kis cheez ka hota hai?",
+       "options": [
+        "upar se dekha chitra",
+        "saamne ka chitra",
+        "sirf rang"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghar ka naksha banane ke liye kya dekhte hain?",
+       "options": [
+        "kamre aur darwaze",
+        "sirf rang",
+        "sirf kapde"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do cheezein likho jo upar se gol dikhti hain.",
+       "a": "Thali, katori, glass."
+      },
+      {
+       "q": "Do cheezein likho jo upar se rectangle dikhti hain.",
+       "a": "Kitab, table, bistar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ghar ka naksha banao (upar se dekha hua) - kamre, darwaza, khidki dikhao.",
+       "a": "Apne shabdon me likho: Kisi cheez ko saamne se dekhne aur upar se dekhne me farak hota hai. Glass ke table par cup rakho - saamne se cup dikhta hai, upar se sirf gol.Isi tarah ghar ka naksha banate hain - upar se dekha hua chitra."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har cheez ka do roop hota hai - saamne ka aur upar ka."
+  }
+ ]
+}

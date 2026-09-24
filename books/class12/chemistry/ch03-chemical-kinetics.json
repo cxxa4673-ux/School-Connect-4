@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 3,
+  "chapterTitle": "Chemical Kinetics",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Chemical Kinetics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chemical Kinetics - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: chemical kinetics",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan."
+  },
+  {
+   "type": "p",
+   "text": "Rate = k [A]^x [B]^y; k = rate constant; x + y = order."
+  },
+  {
+   "type": "p",
+   "text": "Order aur molecularity me farak."
+  },
+  {
+   "type": "p",
+   "text": "Rate ko prabhavit karte hain: sadrata, taap, surface area, aur catalyst."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: chemical kinetics"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shunya order reaction: rate = k (sadhra se swatantra)."
+  },
+  {
+   "type": "p",
+   "text": "Pratham order: k = (2.303/t) log (a / (a - x)); half-life t1/2 = 0.693/k."
+  },
+  {
+   "type": "p",
+   "text": "Arrhenius samikaran: k = A e^(-Ea/RT); log (k2/k1) = Ea/2.303R (1/T1 - 1/T2)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Garam aur thande paani me cheeni ka ghol banau - kaunsi jaldi gholi? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ashkit (activation) urja - Ea kam karne me catalyst ki bhumika."
+  },
+  {
+   "type": "p",
+   "text": "Sanpatti siddhant (collision theory) - sabhi takraav se reaction nahi hota."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Order",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Zero",
+     "k = x/t"
+    ],
+    [
+     "First",
+     "k = (2.303/t) log(a/(a-x))"
+    ],
+    [
+     "Half life (first)",
+     "0.693/k"
+    ],
+    [
+     "Arrhenius",
+     "k = A e^(-Ea/RT)"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rate race",
+   "text": "Garam aur thande paani me cheeni ka ghol banau - kaunsi jaldi gholi? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chemical kinetics"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Zero",
+     "k = x/t"
+    ],
+    [
+     "First",
+     "k = (2.303/t) log(a/(a-x))"
+    ],
+    [
+     "Half life (first)",
+     "0.693/k"
+    ],
+    [
+     "Arrhenius",
+     "k = A e^(-Ea/RT)"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Order: Zero - k = x/t; First - k = (2.303/t) log(a/(a-x)); Half life (first) - 0.693/k; Arrhenius - k = A e^(-Ea/RT)",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Zero ka sutra kya hai?",
+         "a": "k = x/t"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar First ka sutra kya hai?",
+         "a": "k = (2.303/t) log(a/(a-x))"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Order ke aadhaar par order aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: first order ke numerical aur Arrhenius - har saal aate hain."
+  }
+ ]
+}

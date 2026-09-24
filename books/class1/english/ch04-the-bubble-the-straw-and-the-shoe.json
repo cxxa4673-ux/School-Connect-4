@@ -1,0 +1,153 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "The Bubble, the Straw and the Shoe",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The Bubble, the Straw and the Shoe",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek bulbul, ek tinka aur ek joota - teen dost! Ye unki mazedaar kahani hai."
+  },
+  {
+   "type": "p",
+   "text": "One day a bubble, a straw and a shoe met by the river."
+  },
+  {
+   "type": "p",
+   "text": "\"We are friends,\" said the bubble."
+  },
+  {
+   "type": "p",
+   "text": "\"Let us cross the river,\" said the shoe."
+  },
+  {
+   "type": "p",
+   "text": "The straw lay down like a bridge. The shoe sat on it."
+  },
+  {
+   "type": "p",
+   "text": "Then the straw bent. The shoe fell in the water."
+  },
+  {
+   "type": "p",
+   "text": "The bubble laughed and laughed - and pop! It was gone!"
+  },
+  {
+   "type": "p",
+   "text": "Only the shoe was left, wet and sad."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Teen dost kaun the?",
+    "Tinke ka pul kya hua?",
+    "Bulbul phoot kyun gayi?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "bubble (bulbul)",
+    "straw (tinka)",
+    "shoe (joota)",
+    "friend",
+    "laugh"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Grammar time - said"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "The bubble SAID, \"We are friends.\"",
+    "Aise shabdon ko \"saying words\" kehte hain - said, asked, called."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kahani ka natak",
+   "text": "Teen dost banao. Ek bulbul, ek tinka, ek joota. Kahani ko class me act karke dikhao."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The three friends met near a ___",
+       "options": [
+        "tree",
+        "river",
+        "school"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The straw lay down like a ___",
+       "options": [
+        "bridge",
+        "boat",
+        "bed"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The bubble ___ at last.",
+       "options": [
+        "sang",
+        "popped",
+        "flew"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why was the shoe feeling sad?",
+       "a": "Because it fell in the water and was alone and wet."
+      },
+      {
+       "q": "Is it good to laugh at a friend?",
+       "a": "No, it makes the friend sad."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write the names of the three friends.",
+       "a": "Bubble, straw and shoe."
+      },
+      {
+       "q": "Write one line: The shoe fell in the ___.",
+       "a": "The shoe fell in the water."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Dost ki madad karo, mat haso. Chhoti cheezein bhi kaam aati hain."
+  }
+ ]
+}

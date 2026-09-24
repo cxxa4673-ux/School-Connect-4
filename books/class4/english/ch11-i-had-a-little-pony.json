@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "I had a Little Pony",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "I had a Little Pony",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek chhota pony - jo udhaar de kar pachhtana pada!"
+  },
+  {
+   "type": "p",
+   "text": "I had a little pony,"
+  },
+  {
+   "type": "p",
+   "text": "his name was Dapple Grey;"
+  },
+  {
+   "type": "p",
+   "text": "I lent him to a lady"
+  },
+  {
+   "type": "p",
+   "text": "to ride a mile away."
+  },
+  {
+   "type": "p",
+   "text": "She whipped him, she lashed him,"
+  },
+  {
+   "type": "p",
+   "text": "she rode him through the mire;"
+  },
+  {
+   "type": "p",
+   "text": "I would not lend my pony now"
+  },
+  {
+   "type": "p",
+   "text": "for all the lady's hire."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "pony - chhota ghoda",
+    "lent - udhaar diya",
+    "mire - keechad",
+    "hire - kiraya"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pony ka naam kya tha?",
+    "Lady ne pony ke saath kaisa bartav kiya?",
+    "Bachcha dobara pony kyun nahi dena chahta?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Animal care",
+   "text": "Kisi janwar ki dekhbhal ke 5 niyam likho - khana, paani, jagah, safai, pyaar."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pony",
+    "ride",
+    "care",
+    "kindness"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The pony was named ___",
+       "options": [
+        "Dapple Grey",
+        "Black Beauty",
+        "Snowy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The lady rode the pony through the ___",
+       "options": [
+        "mire",
+        "market",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The child decided not to ___ the pony again.",
+       "options": [
+        "lend",
+        "feed",
+        "love"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why did the child stop lending the pony?",
+       "a": "The lady treated him badly."
+      },
+      {
+       "q": "How should we treat animals?",
+       "a": "With kindness and care."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines about an animal you like.",
+       "a": "Apne shabdon me likho: I had a little pony, his name was Dapple Grey;"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Janwaron ke saath pyaar se pesh aao."
+  }
+ ]
+}

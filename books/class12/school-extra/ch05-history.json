@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 5,
+  "chapterTitle": "History (Itihaas)",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "History (Itihaas)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "History (Itihaas) - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: history (itihaas)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Themes in Indian History - Bharat ke itihaas ke 3 hisse."
+  },
+  {
+   "type": "p",
+   "text": "Harappan sabhyata - nagar, vyapar, likhawat aur sanrakshan."
+  },
+  {
+   "type": "p",
+   "text": "Mauryan aur Gupta kaal - shasan, kanoon aur sanskriti."
+  },
+  {
+   "type": "p",
+   "text": "Mughal darbar - Akbar ki niti, sansthayein aur kala."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me upniveshvad (colonialism) aur Company ka raaj."
+  },
+  {
+   "type": "p",
+   "text": "1857 ka vidroh aur uske parinaam."
+  },
+  {
+   "type": "p",
+   "text": "Rashtriya aandolan (national movement) - Gandhi, Nehru, Subhash."
+  },
+  {
+   "type": "p",
+   "text": "Vibhajan (Partition) aur uski smritiyan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: history (itihaas)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samvidhan (Constitution) ka nirmaan - mool bhav aur tayaari."
+  },
+  {
+   "type": "p",
+   "text": "Itihaas ke srot (sources): abhilekh, vidhi-patrak, smritiyan aur mahaabhaarat."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaal",
+    "Vishay"
+   ],
+   "rows": [
+    [
+     "Harappan",
+     "nagar sabhyata"
+    ],
+    [
+     "Maurya",
+     "pehla samrajya"
+    ],
+    [
+     "Aadhunik",
+     "aandolan aur samvidhan"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Local history",
+   "text": "Apne kshetra ki 2 purani cheezein likho jo itihaas batati hain."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "history (itihaas)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Harappan",
+     "nagar sabhyata"
+    ],
+    [
+     "Maurya",
+     "pehla samrajya"
+    ],
+    [
+     "Aadhunik",
+     "aandolan aur samvidhan"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kaal: Harappan - nagar sabhyata; Maurya - pehla samrajya; Aadhunik - aandolan aur samvidhan",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Harappan ka vishay kya hai?",
+         "a": "nagar sabhyata"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Maurya ka vishay kya hai?",
+         "a": "pehla samrajya"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kaal ke aadhaar par kaal aur vishay ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: ghatna ke saath saal (date) likho - itihaas me dates ke marks hote hain."
+  }
+ ]
+}

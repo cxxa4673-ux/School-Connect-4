@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 15,
+  "chapterTitle": "Megh Aaye (Kavita)",
+  "level": "secondary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Megh Aaye (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Megh Aaye (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: megh, barish, prakriti, alankar",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sarveshwar Dayal Saxena ki kavita - badal (clouds) ka aana."
+  },
+  {
+   "type": "p",
+   "text": "Barish se pehle ka mahaul aur khushi."
+  },
+  {
+   "type": "p",
+   "text": "Badal ka manushya ke roop me varnan (personification)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prakriti ka jeevan se sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me hasya aur chanchalata (playfulness)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: megh, barish, prakriti, alankar",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: prakriti, barish aur vyanjan (personification)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Megh",
+     "cloud"
+    ],
+    [
+     "Manavikaran",
+     "personification"
+    ],
+    [
+     "Mahaul",
+     "atmosphere"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cloud watch",
+   "text": "Badal dekh kar unka aakaar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "megh",
+    "barish",
+    "prakriti",
+    "alankar"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Megh",
+     "cloud"
+    ],
+    [
+     "Manavikaran",
+     "personification"
+    ],
+    [
+     "Mahaul",
+     "atmosphere"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Megh - cloud; Manavikaran - personification; Mahaul - atmosphere",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Megh ka arth kya hai?",
+         "a": "cloud"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Manavikaran ka arth kya hai?",
+         "a": "personification"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: alankar (literary device) ka naam likho."
+  }
+ ]
+}

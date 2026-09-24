@@ -1,0 +1,164 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 7,
+  "chapterTitle": "Meri Kitab (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Meri Kitab (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Meri Kitab (Kavita) - kavita | padho, samjho aur maza karo."
+  },
+  {
+   "type": "p",
+   "text": "Kitab (book) - hamari dost aur gyaan ka srot."
+  },
+  {
+   "type": "p",
+   "text": "Kitab padhne se nayi baatein seekhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Kitab ki dekhbhal (care) karni chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Padhna ek achhi aadat (habit)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: gyaan, aadat aur samman."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/kids-reading.jpg",
+   "caption": "Ped ke neeche baithkar padhna.",
+   "frac": 0.86
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Kitab",
+     "book"
+    ],
+    [
+     "Gyaan",
+     "knowledge"
+    ],
+    [
+     "Dekhbhal",
+     "care"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kitab se kya milta hai?",
+    "Kitab ki dekhbhal kaise karein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Book nook",
+   "text": "Apni kitab ke liye jagah saaf karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kitab",
+    "gyaan",
+    "padhna",
+    "dekhbhal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kitab se kya milta hai?",
+       "options": [
+        "gyaan",
+        "paisa",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kitab ki dekhbhal kaise?",
+       "options": [
+        "saaf rakho",
+        "phado",
+        "fenko"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Padhne ki aadat kaise banti hai?",
+       "a": "Roz thoda padhne se."
+      },
+      {
+       "q": "Ek kitab ka naam likho.",
+       "a": "Kitab ka arth: book."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kitab par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Kavita ka saar 3 line me likho.",
+       "a": "Saar: Kitab (book) - hamari dost aur gyaan ka srot. Kitab padhne se nayi baatein seekhte hain."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni pasandida kitab dikhao aur 2 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute kitab padho."
+  }
+ ]
+}

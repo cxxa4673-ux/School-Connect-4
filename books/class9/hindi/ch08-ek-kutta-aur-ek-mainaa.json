@@ -1,0 +1,178 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 8,
+  "chapterTitle": "Ek Kutta aur Ek Maina (Kavita)",
+  "level": "secondary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Ek Kutta aur Ek Maina (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek Kutta aur Ek Maina (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: kutta, maina, bhaav, vyang",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-cat-dog.jpg",
+   "caption": "Billi aur kutta - saath khelte hue.",
+   "frac": 0.74
+  },
+  {
+   "type": "p",
+   "text": "Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron me bhi bhaav aur jealousi."
+  },
+  {
+   "type": "p",
+   "text": "Maanav aur pashu ke sambandh par vyang."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kavita me hasya (humour) aur karuna ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: jaanvar, bhaav aur vyang."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: kutta, maina, bhaav, vyang",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Maina",
+     "myna"
+    ],
+    [
+     "Vyang",
+     "satire"
+    ],
+    [
+     "Bhaav",
+     "emotion"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pets talk",
+   "text": "Apne paas ke jaanvar ka varnan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kutta",
+    "maina",
+    "bhaav",
+    "vyang"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Maina",
+     "myna"
+    ],
+    [
+     "Vyang",
+     "satire"
+    ],
+    [
+     "Bhaav",
+     "emotion"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Maina - myna; Vyang - satire; Bhaav - emotion",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Maina ka arth kya hai?",
+         "a": "myna"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Vyang ka arth kya hai?",
+         "a": "satire"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ke patra ka naqsh (sketch) likho."
+  }
+ ]
+}

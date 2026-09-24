@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 11,
+  "chapterTitle": "Reproduction: How Life Continues",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Reproduction: How Life Continues",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek se do - jeevan ki nirantarta."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: prajanan, pollination, fertilisation, zygote",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain."
+  },
+  {
+   "type": "p",
+   "text": "Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation."
+  },
+  {
+   "type": "p",
+   "text": "Sexual: do gamete milte hain - sperm aur egg; fertilisation ke baad zygote banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Paudhon me: pushp (flower) prajanan ka ang hai - stamen (purush), pistil (stri), pollination, fertilisation, phal aur beej."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Manav me: purush janan tantra (testis, vas deferens) aur stree janan tantra (ovary, fallopian tube, uterus)."
+  },
+  {
+   "type": "p",
+   "text": "Antahsrav (puberty) me sharir me badlav - hormones se; yeh samay safai aur samman ka hai."
+  },
+  {
+   "type": "p",
+   "text": "Family planning aur reproductive health - jab chhota parivar ho to maa ki sehat bhi achhi rehti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: prajanan, pollination, fertilisation, zygote",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: asexual ke prakar, flower ka diagram, aur pollination ke prakar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Udaharan",
+    "Tarika"
+   ],
+   "rows": [
+    [
+     "Binary fission",
+     "Amoeba",
+     "do hisson me"
+    ],
+    [
+     "Budding",
+     "Yeast",
+     "dana"
+    ],
+    [
+     "Vegetative",
+     "Aalu",
+     "aankh se"
+    ],
+    [
+     "Sexual",
+     "Manav",
+     "sperm + egg"
+    ]
+   ],
+   "widths": [
+    150,
+    130,
+    183
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Flower study",
+   "text": "Ek phool (gudhal/hibiscus) kholo aur stamen, pistil aur ovary dhoondho. Chitra banao aur label karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "prajanan",
+    "pollination",
+    "fertilisation",
+    "zygote",
+    "puberty"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Binary fission",
+     "Amoeba"
+    ],
+    [
+     "Budding",
+     "Yeast"
+    ],
+    [
+     "Vegetative",
+     "Aalu"
+    ],
+    [
+     "Sexual",
+     "Manav"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prakar: Binary fission - Amoeba; Budding - Yeast; Vegetative - Aalu; Sexual - Manav",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Binary fission ka udaharan kya hai?",
+         "a": "Amoeba"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Budding ka udaharan kya hai?",
+         "a": "Yeast"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Prakar ke aadhaar par prakar aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Prajanan se prajati zinda rehti hai - aur variation se mazboot hoti hai."
+  }
+ ]
+}

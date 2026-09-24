@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 6,
+  "chapterTitle": "Political Science (Rajnitishastra)",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Political Science (Rajnitishastra)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Political Science (Rajnitishastra) - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: political science (rajnitishastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samkaleen vishv rajniti (contemporary world politics)."
+  },
+  {
+   "type": "p",
+   "text": "Shit-yuddh (Cold War) - do khintro ka samna."
+  },
+  {
+   "type": "p",
+   "text": "Dwidhruviyata ka ant (end of bipolarity) - 1991 USSR ka patan."
+  },
+  {
+   "type": "p",
+   "text": "Ameriki prabhutva (US hegemony) aur uski seemayein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Suraksha ka arth - paramparik aur gair-paramparik (non-traditional)."
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran aur vishv sansthaayein - UNFCCC, Kyoto, Paris samjhauta."
+  },
+  {
+   "type": "p",
+   "text": "Vishvikaran (globalisation) - fayde aur nuksaan."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me rajniti - ek dal varchasv (Congress system) aur uska ant."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: political science (rajnitishastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Krisak, gareebi aur kshanit ki rajniti (emergency)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki videsh niti (foreign policy) aur padosi desh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Saal"
+   ],
+   "rows": [
+    [
+     "Shit-yuddh shuru",
+     "1945"
+    ],
+    [
+     "USSR ka patan",
+     "1991"
+    ],
+    [
+     "Paris samjhauta",
+     "2015"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "News notes",
+   "text": "Ek newspaper se vishv rajniti ki khabar likho aur 5 line me samjhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "political science (rajnitishastra)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Shit-yuddh shuru",
+     "1945"
+    ],
+    [
+     "USSR ka patan",
+     "1991"
+    ],
+    [
+     "Paris samjhauta",
+     "2015"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Ghatna: Shit-yuddh shuru - 1945; USSR ka patan - 1991; Paris samjhauta - 2015",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Shit-yuddh shuru ka saal kya hai?",
+         "a": "1945"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar USSR ka patan ka saal kya hai?",
+         "a": "1991"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Ghatna ke aadhaar par ghatna aur saal ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: ghatna aur saal - table banakar yaad karo; rajniti me isse poore marks."
+  }
+ ]
+}

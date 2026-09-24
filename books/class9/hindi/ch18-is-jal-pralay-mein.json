@@ -1,0 +1,178 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 18,
+  "chapterTitle": "Is Jal Pralay Mein (Nibandh - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Is Jal Pralay Mein (Nibandh - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Is Jal Pralay Mein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: samaj, sahitya, kisan, sangharsh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-fish-water.jpg",
+   "caption": "Talab me machhli, kachhua aur mendhak.",
+   "frac": 0.74
+  },
+  {
+   "type": "p",
+   "text": "Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav."
+  },
+  {
+   "type": "p",
+   "text": "Nadi, baadh (flood) aur kisan ka jeevan."
+  },
+  {
+   "type": "p",
+   "text": "Sahitya ka samaj se rishta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Lekhak ki saadgi aur satya-nishtha."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: samaj, sahitya aur sangharsh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: samaj, sahitya, kisan, sangharsh",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Pralay",
+     "flood/disaster"
+    ],
+    [
+     "Nishtha",
+     "dedication"
+    ],
+    [
+     "Sangharsh",
+     "struggle"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Social note",
+   "text": "Apne kshetra ki ek samasya likho aur hal."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "samaj",
+    "sahitya",
+    "kisan",
+    "sangharsh"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Pralay",
+     "flood/disaster"
+    ],
+    [
+     "Nishtha",
+     "dedication"
+    ],
+    [
+     "Sangharsh",
+     "struggle"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Pralay - flood/disaster; Nishtha - dedication; Sangharsh - struggle",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Pralay ka arth kya hai?",
+         "a": "flood/disaster"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Nishtha ka arth kya hai?",
+         "a": "dedication"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: nibandh ka mool bindu pehle likho."
+  }
+ ]
+}

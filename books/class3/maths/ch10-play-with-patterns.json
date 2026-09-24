@@ -1,0 +1,132 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Play with Patterns",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Play with Patterns",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Number pattern ek paheli hai - agla number batao!"
+  },
+  {
+   "type": "p",
+   "text": "Pattern me har baar ek hi niyam chalta hai - jod, ghatav ya guna. Niyaam pakdo aur aage badho."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "1, 3, 5, 7, ___ (har baar +2)",
+    "2, 4, 8, 16, ___ (har baar x2)",
+    "100, 90, 80, ___ (har baar -10)",
+    "1, 4, 9, 16, ___ (square numbers: 1x1, 2x2, 3x3)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "5, 10, 15, 20, ___ - agla?",
+    "2, 6, 10, 14, ___ - agla?",
+    "Apna pattern banao!"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pattern chain",
+   "text": "Class me ek bachcha number bole, doosra niyam batao (+2, x2), teesra agla number bole. 10 baar khelo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pattern",
+    "niyam (rule)",
+    "agla (next)",
+    "square number"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "3, 6, 9, 12, ___",
+       "options": [
+        "13",
+        "15",
+        "16"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "1, 2, 4, 8, ___",
+       "options": [
+        "10",
+        "12",
+        "16"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "50, 45, 40, ___",
+       "options": [
+        "35",
+        "30",
+        "45"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "20, 19, 18, ___, ___",
+       "a": "17, 16"
+      },
+      {
+       "q": "5, 10, 15, ___, ___",
+       "a": "20, 25"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek pattern banao jisme har number pehle se 3 zyada ho.",
+       "a": "Jaise 3, 6, 9, 12, 15."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Square numbers ke pattern me 25 ke baad kya aayega?",
+       "a": "36 (6x6)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Pattern ka niyam pakdo - phir agla number aasan."
+  }
+ ]
+}

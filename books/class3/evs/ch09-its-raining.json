@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 9,
+  "chapterTitle": "It’s Raining",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "It’s Raining",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Baarish aayi - mehak, keechad aur kagaz ki kashti!"
+  },
+  {
+   "type": "p",
+   "text": "Baarish ke baad mitti ki mehak aati hai. Kaee prakaar ke keede aur mendhak nikal aate hain. Paudhon ko paani milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Baarish se nadi-talab bharte hain aur zameen ke neeche paani jama hota hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Baarish ke baad",
+    "Kya dikhta hai"
+   ],
+   "rows": [
+    [
+     "Mitti",
+     "mehak"
+    ],
+    [
+     "Keechad (puddle)",
+     "paani ke gade"
+    ],
+    [
+     "Mendhak",
+     "awaaz - tarrane"
+    ],
+    [
+     "Indradhanush",
+     "saat rang"
+    ],
+    [
+     "Barish ke keede",
+     "zameen se bahar"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Baarish ke baad mitti se kaisi smell aati hai?",
+    "Baarish ke baad kaun se jeev dikhte hain?",
+    "Indradhanush kab banta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rain journal",
+   "text": "Agli baarish par 10 minute baahar baitho (chhata le kar). Dekho, suno aur likho: kya-kya dikha, kaisi awaaz aayi."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "baarish (rain)",
+    "mehak (smell)",
+    "keechad (puddle)",
+    "indradhanush (rainbow)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Baarish ke baad mitti se kya aati hai?",
+       "options": [
+        "mehak",
+        "dhool",
+        "garam hawa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Indradhanush me kitne rang hote hain?",
+       "options": [
+        "5",
+        "7",
+        "3"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Baarish ke baad kaun nikalta hai?",
+       "options": [
+        "mendhak",
+        "sher",
+        "haathi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Baarish se kya-kya faayda hai?",
+       "a": "Paani milta hai, fasal ugti hai, garmi kam hoti hai."
+      },
+      {
+       "q": "Chhata kis kaam aata hai?",
+       "a": "Bheegne se bachata hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Baarish ka ek din ka varnan 4 line me likho.",
+       "a": "Apne shabdon me likho: Baarish ke baad mitti ki mehak aati hai. Kaee prakaar ke keede aur mendhak nikal aate hain. Paudhon ko paani milta hai. Baarish se nadi-talab bharte hain aur zameen ke neeche paani jama hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Baarish ka paani jama karo - aage kaam aayega."
+  }
+ ]
+}

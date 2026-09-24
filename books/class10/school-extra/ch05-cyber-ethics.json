@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 5,
+  "chapterTitle": "IT 402: Cyber Ethics and Safety",
+  "level": "secondary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "IT 402: Cyber Ethics and Safety",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT 402: Cyber Ethics and Safety (Information Technology (IT 402)) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: ethics, copyright, phishing, 2fa",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Cyber ethics - online niyam aur samman."
+  },
+  {
+   "type": "p",
+   "text": "Copyright aur licence ka palan."
+  },
+  {
+   "type": "p",
+   "text": "Identity theft aur phishing se bachav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Strong password, 2FA aur update."
+  },
+  {
+   "type": "p",
+   "text": "Report - cybercrime.gov.in, helpline 1930."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: ethics, copyright, phishing, 2fa",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Galat",
+    "Sahi"
+   ],
+   "rows": [
+    [
+     "Copy software",
+     "licence lo"
+    ],
+    [
+     "Photo share",
+     "permission lo"
+    ],
+    [
+     "Fake news",
+     "verify karo"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Safety audit",
+   "text": "Apni 5 digital aadatein likho aur sudhaar karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ethics",
+    "copyright",
+    "phishing",
+    "2fa"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Copy software",
+     "licence lo"
+    ],
+    [
+     "Photo share",
+     "permission lo"
+    ],
+    [
+     "Fake news",
+     "verify karo"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Galat: Copy software - licence lo; Photo share - permission lo; Fake news - verify karo",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Copy software ka sahi kya hai?",
+         "a": "licence lo"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Photo share ka sahi kya hai?",
+         "a": "permission lo"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Galat ke aadhaar par galat aur sahi ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

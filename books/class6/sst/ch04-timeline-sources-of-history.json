@@ -1,0 +1,155 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "chapterNo": 4,
+  "chapterTitle": "Timeline and Sources of History",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Timeline and Sources of History",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Itihaas ko jaanne ke liye saboot chahiye - sikke, shilalekh aur imaarat!"
+  },
+  {
+   "type": "p",
+   "text": "Itihaas (history) kisi bhi samay ki jaankari hai jo sabooton se milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Itihaas ke srot (sources): shilalekh (inscriptions), sikke (coins), imaarat, chitrakala, puraani kitaabein, murtiyan, auzaar aur muh ki parampara (oral history)."
+  },
+  {
+   "type": "p",
+   "text": "Timeline ek seedhi lakeer hoti hai jis par samay-ke-anusaar ghatnayein likhi jaati hain - jaise BC (Isa se pehle) aur AD (Isa ke baad)."
+  },
+  {
+   "type": "p",
+   "text": "Puraatatv-vidya (archaeology) sabooton ki khoj karti hai - khudai se bani cheezein milti hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Srot",
+    "Kya batata hai"
+   ],
+   "rows": [
+    [
+     "Sikke",
+     "kis kaale me kis raja ka raaj"
+    ],
+    [
+     "Shilalekh",
+     "raja ke kaam aur samay"
+    ],
+    [
+     "Imaarat",
+     "nirmaan shaili aur samay"
+    ],
+    [
+     "Muh ki kahaniyan",
+     "parampara aur lok katha"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Itihaas ke 4 srote likho.",
+    "Shilalekh kya hota hai?",
+    "Timeline ka faayda kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My timeline",
+   "text": "Apne jeevan ki 6 ghatnaon ki timeline banao - janm, school, dost, safar, inaam, gaana."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "itihaas (history)",
+    "srot (source)",
+    "shilalekh (inscription)",
+    "puraatatv (archaeology)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sikke kis kaam aate hain itihaas me?",
+       "options": [
+        "samay aur raja batane",
+        "khelne",
+        "khane"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Puraatatv-vidya me kya karte hain?",
+       "options": [
+        "khudai aur khoj",
+        "khel",
+        "chitra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Timeline kya dikhata hai?",
+       "options": [
+        "ghatnaon ka kram",
+        "naksha",
+        "khaana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do itihaas ke srot likho.",
+       "a": "Sikke aur shilalekh."
+      },
+      {
+       "q": "BC aur AD me kya farak hai?",
+       "a": "BC (Isa se pehle) pehle, AD (Isa ke baad) baad me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ilaake ki koi puraani cheez (mandir, kuan, purana ghar) dekho aur uske baare me 4 line likho.",
+       "a": "Apne shabdon me likho: Itihaas (history) kisi bhi samay ki jaankari hai jo sabooton se milti hai. Itihaas ke srot (sources): shilalekh (inscriptions), sikke (coins), imaarat, chitrakala, puraani kitaabein, murtiyan, auzaar aur muh ki parampara (oral history)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Itihaas saboot maangta hai - bina saboot kahani sirf kahani hai."
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Determinants",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Determinants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Determinants - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: determinants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sarunik (determinant) - varg matrix se ek sankhya."
+  },
+  {
+   "type": "p",
+   "text": "2x2 ka sarunik = ad - bc."
+  },
+  {
+   "type": "p",
+   "text": "3x3 ka sarunik - pehli pankti se expansion (asaar/cofactor)."
+  },
+  {
+   "type": "p",
+   "text": "Sarunik ke gun: |A'| = |A|, |AB| = |A||B|, |kA| = k^n |A|."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sarunik ke gun se area nikaalna - triangle ka kshetrafal."
+  },
+  {
+   "type": "p",
+   "text": "Adjoint (sahayak) aur vyutkram (inverse) matrix: A^-1 = adj A / |A|."
+  },
+  {
+   "type": "p",
+   "text": "Vyutkram tabhi jab |A| != 0 (asinkular matrix)."
+  },
+  {
+   "type": "p",
+   "text": "Cramer ke niyam se samikaran hal karna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: determinants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rekhik samikaran (linear equations) ka hal matrix method se."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: geometry me area, economics me aur network analysis."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "2x2",
+     "ad - bc"
+    ],
+    [
+     "Inverse",
+     "adj A / |A|"
+    ],
+    [
+     "|AB|",
+     "|A||B|"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Area check",
+   "text": "Ek kaagaz par triangle banao, bindu likho, area nikalo aur naapo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "determinants"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "2x2",
+     "ad - bc"
+    ],
+    [
+     "Inverse",
+     "adj A / |A|"
+    ],
+    [
+     "|AB|",
+     "|A||B|"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: 2x2 - ad - bc; Inverse - adj A / |A|; |AB| - |A||B|",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar 2x2 ka sutra kya hai?",
+         "a": "ad - bc"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Inverse ka sutra kya hai?",
+         "a": "adj A / |A|"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: inverse aur area ke sawaal - numerical me pakke karo."
+  }
+ ]
+}

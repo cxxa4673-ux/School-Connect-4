@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 4,
+  "chapterTitle": "Early Humans and Beginning of Civilisation",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Early Humans and Beginning of Civilisation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pathar ke auzaar se sheher tak - manav ki yatra!"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Palaeolithic, Neolithic, Harappa, sabhyata",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prachin pathar yug (Palaeolithic) me manav shikar karta tha aur gufaon me rehta tha - auzaar patthar ke."
+  },
+  {
+   "type": "p",
+   "text": "Madhyam pathar yug (Mesolithic) me chhote auzaar aur dhanush-baan aaye."
+  },
+  {
+   "type": "p",
+   "text": "Naveen pathar yug (Neolithic) me kheti shuru hui - geehun, jau; jaanvar paale gaye; gaon base."
+  },
+  {
+   "type": "p",
+   "text": "Is badlav ko \"Neolithic kraanti\" kehte hain - kyunki khana dhoondhna chhod kar ugaya jaane laga."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Phir dhatu yug (tamba, kansa, loha) aaya - auzaar mazboot bane, vyapar badha."
+  },
+  {
+   "type": "p",
+   "text": "Harappa aur Mohenjodaro (Sindh) ki sabhyata - pucca ghar, nali, snanagar, anaj ke kothar."
+  },
+  {
+   "type": "p",
+   "text": "Lothal (Gujarat) ek bandargah tha; Dholavira (Kutch) me paani bachane ki vyavastha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Palaeolithic, Neolithic, Harappa, sabhyata",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sabhyata ke kaaran: nadi ka paani, upjaoo mitti, vyapar aur surakshit sthan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Yug",
+    "Auzaar/khaas",
+    "Jeevan"
+   ],
+   "rows": [
+    [
+     "Palaeolithic",
+     "bade patthar auzaar",
+     "shikar, gufa"
+    ],
+    [
+     "Neolithic",
+     "kheti, dhanush",
+     "gaon"
+    ],
+    [
+     "Dhatu yug",
+     "tamba, loha",
+     "vyapar, sheher"
+    ]
+   ],
+   "widths": [
+    150,
+    150,
+    173
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Timeline",
+   "text": "Pathar yug se dhatu yug tak ki 6 ghatnayein timeline par lagao aur unke 3 bade badlav likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Palaeolithic",
+    "Neolithic",
+    "Harappa",
+    "sabhyata"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Palaeolithic",
+     "bade patthar auzaar"
+    ],
+    [
+     "Neolithic",
+     "kheti, dhanush"
+    ],
+    [
+     "Dhatu yug",
+     "tamba, loha"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Yug: Palaeolithic - bade patthar auzaar; Neolithic - kheti, dhanush; Dhatu yug - tamba, loha",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Palaeolithic ka auzaar/khaas kya hai?",
+         "a": "bade patthar auzaar"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Neolithic ka auzaar/khaas kya hai?",
+         "a": "kheti, dhanush"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Yug ke aadhaar par yug aur auzaar/khaas ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kheti ne manav ka jeevan badal diya - gaon se sheher tak."
+  }
+ ]
+}

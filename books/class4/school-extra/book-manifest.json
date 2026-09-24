@@ -1,0 +1,35 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "tagline": "Class 4 School Subjects - GK, Computer aur Drawing (20 units)",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class4/school-extra/ch01-india-states-uts.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch02-rivers-of-india.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch03-great-indian-personalities.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch04-wonders-of-india.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch05-solar-system.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch06-human-body-systems.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch07-plants-parts.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch08-disaster-safety.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch09-hardware-software.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch10-storage-devices.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch11-word-processor.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch12-typing-skills.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch13-internet-email.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch14-cyber-safety.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch15-still-life.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch16-human-figure.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch17-landscape-depth.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch18-poster-design.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch19-paper-craft.json",
+  "/home/user/School-Connect-4/books/class4/school-extra/ch20-clay-modelling.json"
+ ],
+ "coverArt": "books/assets/school-extra-cover.jpg",
+ "howToUse": "Har unit padho, ghar par abhyas karo, phir abhyas ke prashn likho."
+}

@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 19,
+  "chapterTitle": "Keyboard Games",
+  "level": "primary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Keyboard Games",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Keyboard Games (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Keyboard se akshar aur number likhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Home row - a s d f j k l ;"
+  },
+  {
+   "type": "p",
+   "text": "Ungliyan sahi jagah rakho - typing tez hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Space bar se shabd alag karo."
+  },
+  {
+   "type": "p",
+   "text": "Typing ka roz abhyas karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Key",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Letters",
+     "likhna"
+    ],
+    [
+     "Numbers",
+     "ginti"
+    ],
+    [
+     "Space",
+     "shabd alag"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Home row kya hai?",
+    "Typing kaise tez hoti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Typing drill",
+   "text": "10 baar apna naam type karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "keyboard",
+    "home row",
+    "typing",
+    "space"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Keyboard Games ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Keyboard se akshar aur number likhte hain",
+        "Ye baat paath me nahi aati",
+        "Iska Keyboard Games se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Keyboard Games ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Home row - a s d f j k l ;",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Keyboard Games ke bare me ek line likho.",
+       "a": "Keyboard se akshar aur number likhte hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: keyboard"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Keyboard Games par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Silk Road",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Silk Road",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 7"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: silk road",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh."
+  },
+  {
+   "type": "p",
+   "text": "Raasta bahut mushkil tha - thand, unchai aur khaali ilaake."
+  },
+  {
+   "type": "p",
+   "text": "Wo ek Tsetan ke saath SUV me safar karte hain - Lhamo Latso jheel dekhne."
+  },
+  {
+   "type": "p",
+   "text": "Raste me bhojan, aaram aur sthaaniya logon se milna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hor (high altitude sickness) - lekhak bimaar ho gaye, ilaaj ke liye bhi gaye."
+  },
+  {
+   "type": "p",
+   "text": "Ladakh ke log, unka bhojan, aur Sanskriti ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Yatra se lekhak ne seekha - sahanshilta (tolerance) aur sabra."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: silk road",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me \"travelogue aur varnan\" ka sawaal aata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pravas",
+    "Anubhav"
+   ],
+   "rows": [
+    [
+     "Tibet",
+     "unchai aur thand"
+    ],
+    [
+     "Lhamo Latso",
+     "jheel dekhna"
+    ],
+    [
+     "Ladakh",
+     "log aur Sanskriti"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Travel diary",
+   "text": "Apni pichhli yatra ka ek din likho (6 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "silk road"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Tibet",
+     "unchai aur thand"
+    ],
+    [
+     "Lhamo Latso",
+     "jheel dekhna"
+    ],
+    [
+     "Ladakh",
+     "log aur Sanskriti"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Pravas: Tibet - unchai aur thand; Lhamo Latso - jheel dekhna; Ladakh - log aur Sanskriti",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Tibet ka anubhav kya hai?",
+         "a": "unchai aur thand"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Lhamo Latso ka anubhav kya hai?",
+         "a": "jheel dekhna"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Pravas ke aadhaar par pravas aur anubhav ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: silk road ki yatra ke anubhav - varnan wala sawaal."
+  }
+ ]
+}

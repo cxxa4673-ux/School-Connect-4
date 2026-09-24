@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 8,
+  "chapterTitle": "Cell: The Unit of Life",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Cell: The Unit of Life",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Cell: The Unit of Life - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: cell: the unit of life",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi."
+  },
+  {
+   "type": "p",
+   "text": "Koshika siddhant (Schleiden aur Schwann): sab jeev koshikaon se bane hain."
+  },
+  {
+   "type": "p",
+   "text": "Prokaryotic koshika: kendrak nahi, koshikapatal (membrane) hai; ribosome 70S."
+  },
+  {
+   "type": "p",
+   "text": "Eukaryotic koshika: kendra (nucleus), membraned organelles."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Koshikapatal ka taran-saral (fluid mosaic) model - lipid aur protein."
+  },
+  {
+   "type": "p",
+   "text": "Organelles: mitochondria (urja), plastid (photosynthesis), ER, Golgi, lysosome, vacuole."
+  },
+  {
+   "type": "p",
+   "text": "Kendra (nucleus) - DNA, nucleolus, kendrapatal (nuclear membrane)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: cell: the unit of life",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Koshika vibhajan ke liye taiyari - mitosis aur meiosis ka parichay."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Organelle",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Mitochondria",
+     "urja (ATP)"
+    ],
+    [
+     "Ribosome",
+     "protein banane"
+    ],
+    [
+     "Golgi",
+     "packaging"
+    ],
+    [
+     "Lysosome",
+     "pachan (digestion)"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Onion peel",
+   "text": "Pyaz ka parda lekar slide banao aur microscope me dekho (bade ki madad se). 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cell: the unit of life"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Mitochondria",
+     "urja (ATP)"
+    ],
+    [
+     "Ribosome",
+     "protein banane"
+    ],
+    [
+     "Golgi",
+     "packaging"
+    ],
+    [
+     "Lysosome",
+     "pachan (digestion)"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Organelle: Mitochondria - urja (ATP); Ribosome - protein banane; Golgi - packaging; Lysosome - pachan (digestion)",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Mitochondria ka kaam kya hai?",
+         "a": "urja (ATP)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Ribosome ka kaam kya hai?",
+         "a": "protein banane"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Organelle ke aadhaar par organelle aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: organelles ke kaam aur plant-animal cell farak - dono zaroori."
+  }
+ ]
+}

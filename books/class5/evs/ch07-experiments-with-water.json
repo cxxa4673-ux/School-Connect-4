@@ -1,0 +1,155 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 7,
+  "chapterTitle": "Experiments with Water",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Experiments with Water",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paani me cheezein tairti hain ya doobti hain - chalo experiment karein!"
+  },
+  {
+   "type": "p",
+   "text": "Kuch cheezein paani me tairti hain (plastic ki gend, lakdi) aur kuch doob jaati hain (patthar, loha)."
+  },
+  {
+   "type": "p",
+   "text": "Namak paani me ghul jaata hai. Ret nahi ghalti - wo neeche baith jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Tel paani par upar aa jaata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Paani me"
+   ],
+   "rows": [
+    [
+     "Lakdi",
+     "tairti hai"
+    ],
+    [
+     "Loha",
+     "doobta hai"
+    ],
+    [
+     "Namak",
+     "ghalta hai"
+    ],
+    [
+     "Ret",
+     "baith jaati hai"
+    ],
+    [
+     "Tel",
+     "upar aata hai"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kaun si cheezein paani me tairti hain?",
+    "Namak paani me kahan gaya?",
+    "Tel paani me upar kyun aata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Float or sink",
+   "text": "Ghar ki 8 cheezein (patti, coin, cap, rubber, chammach) paani ke glass me daalo aur likho - tairi ya doobi."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tairna (float)",
+    "doobna (sink)",
+    "ghalna (dissolve)",
+    "mishran (mixture)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lakdi paani me ___",
+       "options": [
+        "tairti hai",
+        "doob jaati hai",
+        "ghal jaati hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Namak paani me ___",
+       "options": [
+        "ghalta hai",
+        "doobta hai",
+        "tairta hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tel paani par ___",
+       "options": [
+        "upar aata hai",
+        "neeche jaata hai",
+        "ghalta hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do cheezein likho jo paani me ghalti hain.",
+       "a": "Cheeni, namak."
+      },
+      {
+       "q": "Paani saaf karne ka ek purana tarika?",
+       "a": "Kapde ya ret se nitharna (filtering)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek experiment likho: gande paani se saaf paani kaise banaoge?",
+       "a": "Filter + ubaalna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Experiment karne se sawaal ka jawaab khud milta hai."
+  }
+ ]
+}

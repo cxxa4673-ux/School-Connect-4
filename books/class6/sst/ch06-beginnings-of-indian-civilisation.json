@@ -1,0 +1,135 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "chapterNo": 6,
+  "chapterTitle": "The Beginnings of Indian Civilisation",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "The Beginnings of Indian Civilisation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sindhu ghati ki sabhyata - duniya ki sabse puraani nagar-sabhyataon me se ek!"
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki sabse puraani nagar-sabhyata Sindhu Ghati (Harappa) sabhyata thi - lagbhag 2500 BC."
+  },
+  {
+   "type": "p",
+   "text": "Iski bade sheher: Harappa, Mohenjodaro, Kalibangan, Dholavira, Lothal."
+  },
+  {
+   "type": "p",
+   "text": "Yahan pucca ghar, pakki sadkein, naali (drainage), sarvajanik snan-ghar (Great Bath) aur anaj ke godaam the."
+  },
+  {
+   "type": "p",
+   "text": "Log mitti ke bartan, kapde, gehne aur dhaatu ke auzaar banate the. Vyapaar samundar ke raaste se bhi hota tha."
+  },
+  {
+   "type": "p",
+   "text": "Lothal ek bandargah tha. Harappan lipi (script) aaj tak padhi nahi jaa saki."
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Harappan nagar-plans: seedhi sadkein, naaliyan aur pakke ghar."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sindhu ghati ki sabhyata kab thi?",
+    "Harappan sheheron ki 3 khaas baatein likho.",
+    "Lothal kis liye mashhoor tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Nagar plan",
+   "text": "Kagaz par ek Harappan nagar ka plan banao - sadkein, naali, snan-ghar, godaam. Label karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sabhyata (civilisation)",
+    "naali (drainage)",
+    "bandargah (port)",
+    "lipi (script)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sindhu ghati sabhyata ki bade sheher kaunsa tha?",
+       "options": [
+        "Mohenjodaro",
+        "Delhi",
+        "Pataliputra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lothal kya tha?",
+       "options": [
+        "bandargah",
+        "mandir",
+        "kila"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Harappan lipi padhi jaa saki?",
+       "options": [
+        "nahi",
+        "haan",
+        "thodi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Harappan naali system kaisa tha?",
+       "a": "Pakka, dhakka hua aur sadak ke neeche."
+      },
+      {
+       "q": "Harappan log kaun sa kheti ka anaj ugaate the?",
+       "a": "Gehun, jau, kapas."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Harappan sheher ke 4 khaas lakshan likho.",
+       "a": "Sadkein, naali, pakke ghar, snan-ghar/godaam."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Nagar yojana Hamare desh ki sabse purani shaan hai."
+  }
+ ]
+}

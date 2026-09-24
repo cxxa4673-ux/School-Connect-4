@@ -1,0 +1,173 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 5,
+  "chapterTitle": "Universal Franchise and India's Electoral System",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Universal Franchise and India's Electoral System",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Har vayask ka vote - duniya ka sabse bada loktantra!"
+  },
+  {
+   "type": "p",
+   "text": "Universal adult franchise ka matlab: 18 saal ya usse badi umar ka har nagrik vote daal sakta hai - jati, dharm, ling, dhan ke bina."
+  },
+  {
+   "type": "p",
+   "text": "Vote ka adhikaar sadharan taur par 1893 ke New Zealand me pehli baar mila; Bharat me 1950 me sarvajanik matadhikar mila."
+  },
+  {
+   "type": "p",
+   "text": "Chunav ka sanchalan Election Commission of India karta hai - mukhya chunav aayukt ke netritva me."
+  },
+  {
+   "type": "p",
+   "text": "Chunav ke prakar: Lok Sabha, Vidhan Sabha, Panchayat/Municipal aur Rajya Sabha (vidhayakon dwara)."
+  },
+  {
+   "type": "p",
+   "text": "EVM aur VVPAT se vote daalte hain; NOTA ka option bhi hai."
+  },
+  {
+   "type": "p",
+   "text": "Chunav achar sanhita (Model code of conduct) lagti hai - jhuthe vade, prachar, kharch par niyam."
+  },
+  {
+   "type": "p",
+   "text": "Har vote ki keemat hai - apne adhikaar ko samjho aur aaram se vote karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakaar",
+    "Kaun chunta hai",
+    "Kaun chune jaate hain"
+   ],
+   "rows": [
+    [
+     "Lok Sabha",
+     "sab nagrik",
+     "MP"
+    ],
+    [
+     "Vidhan Sabha",
+     "state ke nagrik",
+     "MLA"
+    ],
+    [
+     "Panchayat",
+     "gaon ke nagrik",
+     "sarpanch, panch"
+    ],
+    [
+     "Rajya Sabha",
+     "vidhayak",
+     "MP (rajya)"
+    ]
+   ],
+   "widths": [
+    140,
+    170,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Universal adult franchise kya hai?",
+    "Chunav kaun karata hai?",
+    "NOTA kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mock election",
+   "text": "Class me 3 doston ko \"ummedwar\" banao. Sab bachche gupt matdan karo. Vote gino aur panchayati kaise banti hai - samjho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "franchise",
+    "EVM",
+    "Election Commission",
+    "model code of conduct"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Vote ki umar?",
+       "options": [
+        "18 saal",
+        "21 saal",
+        "16 saal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chunav ka sanchalan kaun karta hai?",
+       "options": [
+        "Election Commission",
+        "Supreme Court",
+        "PM"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Loak Sabha ke sadasy ko kya kehte hain?",
+       "options": [
+        "MP",
+        "MLA",
+        "sarpanch"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Model code of conduct kab lagti hai?",
+       "a": "Chunav ke elaan se nateeje tak."
+      },
+      {
+       "q": "NOTA ka matlab kya hai?",
+       "a": "None of the above - koi bhi nahi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Chunav me vote daalna kyun zaroori hai - 5 line likho.",
+       "a": "Apne shabdon me likho: Universal adult franchise ka matlab: 18 saal ya usse badi umar ka har nagrik vote daal sakta hai - jati, dharm, ling, dhan ke bina. Vote ka adhikaar sadharan taur par 1893 ke New Zealand me pehli baar mila; Bharat me 1950 me sarvajanik matadhikar mila."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vote sirf kagaz nahi - badlav ka hathiyar hai."
+  }
+ ]
+}

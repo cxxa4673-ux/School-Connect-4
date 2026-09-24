@@ -1,0 +1,363 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 11,
+  "chapterTitle": "Electricity",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Electricity",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Charge, current aur Ohm ke niyam - numericals ka adda."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, assertion-reason, numerical (Ohm ka niyam, power), circuit diagram, case study ke prashn aate hain.",
+    "Zaroori: Ohm ka niyam aur uska graph, shreni aur samantar sanyojan, vidyut shakti aur vidyut urja (kWh), vidyut ka tap (heating) prabhav",
+    "Board me marks: 7-10"
+   ],
+   "lines": [
+    [
+     "Unit",
+     "Unit IV - Effects of Current"
+    ],
+    [
+     "Marks in paper",
+     "7-10"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vidyut aavesh (charge) ka unit coulomb (C); current (I) = charge/samay - unit ampere (A)."
+  },
+  {
+   "type": "p",
+   "text": "Ohm ka niyam: V = I x R (samyog taapman par) - V in volt, I in ampere, R in ohm."
+  },
+  {
+   "type": "p",
+   "text": "Pratirodh (R) badhne wale kaarak: lambai (l zyada - R zyada), chaurai (A zyada - R kam), padarth aur taapman."
+  },
+  {
+   "type": "p",
+   "text": "Shreni (series) me: R = R1 + R2 + R3; dhaara (current) same, voltage bat jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Ohm ka niyam ke anusaar V, I aur R ka sambandh likho.",
+    "Ghar me upkaran shreni me kyun nahi jodte?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samanantar (parallel) me: 1/R = 1/R1 + 1/R2 + ...; voltage same, current bat jaata hai - ghar me parallel hi lagta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut oorja aur shakti: P = V x I = I^2 R = V^2/R; H = I^2 R t (joule)."
+  },
+  {
+   "type": "p",
+   "text": "Bijli ka bill unit me hota hai: 1 unit (kWh) = 1 kW x 1 ghanta = 3.6 x 10^6 J."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Bulb ka filament pighalta kyun nahi?",
+    "Fuse kahan lagaya jaata hai aur kyun?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Numerical tip: pehle saare maan same unit me lo (mA -> A, minute -> second), phir sutra me rakho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanyojan",
+    "Pratirodh",
+    "Current",
+    "Voltage"
+   ],
+   "rows": [
+    [
+     "Shreni",
+     "R = R1 + R2",
+     "same",
+     "bat jaata hai"
+    ],
+    [
+     "Samanantar",
+     "1/R = 1/R1 + 1/R2",
+     "bat jaata hai",
+     "same"
+    ]
+   ],
+   "widths": [
+    130,
+    180,
+    100,
+    123
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ohm ka niyam likho.",
+    "Ghar me samantar sanyojan kyun use hota hai?",
+    "1 kWh kitne joule hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Circuit banana",
+   "text": "Ek torch ki battery, bulb aur taar se circuit banao. Phir do bulb shreni aur samantar me jodo - kaun sa zyada chamakta hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "current",
+    "pratirodh",
+    "Ohm ka niyam",
+    "shakti",
+    "kWh"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "mistake",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Ohm ka niyam me V aur I badal dena; unit (V, A, ohm) likhna bhoolna.",
+    "Samantar ka formula ulta likh dena - R = R1R2/(R1+R2) ya 1/R = 1/R1 + 1/R2.",
+    "kWh aur J ko mix karna - 1 kWh = 3.6 x 10^6 J."
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Ohm ka niyam",
+     "V = IR (sthira taapman)"
+    ],
+    [
+     "Shreni",
+     "R = R1 + R2, ek hi dhara"
+    ],
+    [
+     "Samantar",
+     "1/R = 1/R1 + 1/R2, ek hi voltage"
+    ],
+    [
+     "Power",
+     "P = VI = I^2R = V^2/R"
+    ],
+    [
+     "Energy",
+     "E = P x t; 1 kWh = 3.6 x 10^6 J"
+    ],
+    [
+     "Heating",
+     "H = I^2Rt (Joule ka niyam)"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Numerical me pehle diye gaye maan (Given) likho, phir sutra, phir values - \"step marking\" se adhure answer par bhi marks milte hain."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Assertion-Reason",
+     "marks": "1",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Assertion (A): Ohm ka niyam ke anusaar V = IR hota hai.   Reason (R): Sthir taapman par chalak me vidyut dhara vidyut-vibhav ke samanupati hoti hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Samantar sanyojan me tulnatmak pratirodh (equivalent resistance) badhta hai.   Reason (R): Samantar sanyojan me 1/R = 1/R1 + 1/R2 - isliye equivalent pratirodh har pratirodh se kam hota hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Assertion (A): Vidyut bulb ka filament tungsten ka banta hai.   Reason (R): Tungsten ka galnank bahut uncha (3422 C) hota hai, isliye ye tez roshni ke saath pighalta nahi.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Vidyut ka tap (heating) prabhav H = I^2Rt se nikalta hai.   Reason (R): Vidyut urja ushma me badalti hai - ye tap prabhav hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      }
+     ],
+     "instruction": "Dono kathan padho aur sahi vikalp chuno."
+    },
+    {
+     "name": "Section B. Bahut chhote uttar",
+     "marks": "1",
+     "items": [
+      {
+       "q": "Vidyut dhara ka SI maatrak likho.",
+       "a": "Ampere (A)."
+      },
+      {
+       "q": "1 kWh kitne joule ke barabar hai?",
+       "a": "3.6 x 10^6 J."
+      },
+      {
+       "q": "Fuse ka kaam kya hai?",
+       "a": "Adhik dhara par pighal kar circuit todna - upkaran bachana."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek pratirodh 4 ohm par 2 A dhara bah rahi hai. Vidyut-vibhav aur power nikalo.",
+       "a": "V = IR = 2 x 4 = 8 V; P = VI = 8 x 2 = 16 W."
+      },
+      {
+       "q": "Do pratirodh 6 ohm aur 3 ohm samantar me jude hain. Tulnatmak pratirodh nikalo.",
+       "a": "1/R = 1/6 + 1/3 = 1/2 -> R = 2 ohm."
+      },
+      {
+       "q": "Ek bulb 60 W, 220 V par chalta hai. 5 ghante me kitni energy khapat hogi (kWh)?",
+       "a": "60 W x 5 h = 300 Wh = 0.3 kWh."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section D. Laghu uttariya prashn",
+     "marks": "3",
+     "items": [
+      {
+       "q": "Ohm ka niyam likho aur uska graph kaise dikhta hai.",
+       "a": "V = IR; V aur I ka graph seedhi line hai jo origin se guzarta hai - dhaal = R."
+      },
+      {
+       "q": "Shreni aur samantar sanyojan ke do-do gun likho aur batao ghar me kaun sa use hota hai.",
+       "a": "Shreni: ek hi dhara, pratirodh jura. Samantar: har upakaran par poora voltage, ek kharab hone par baki chalte hain - ghar me samantar."
+      },
+      {
+       "q": "Vidyut ke tap prabhav ke teen upyog likho aur ek-ek udaharan do.",
+       "a": "Vidyut press, electric heater, iron, geyser, bulb - sab I^2Rt par kaam karte hain."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Ek ghar me 100 W ke 4 bulb, 60 W ka 1 pankha aur 1.5 kW ka geyser lagbhag 3 ghante roz chalte hain. Vidyut ka bill 6 rupaye per unit hai.",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Roz ki khapat kitni hogi?",
+         "a": "(400 W + 60 W + 1500 W) x 3 h = 1960 W x 3 h = 5.88 kWh lagbhag 5.9 unit."
+        },
+        {
+         "label": "(b)",
+         "q": "Ek mahine (30 din) ka bill kitna banega?",
+         "a": "5.88 x 30 = 176.4 unit; 176.4 x 6 = 1058.4 rupaye lagbhag."
+        },
+        {
+         "label": "(c)",
+         "q": "Energy bachane ka ek tarika likho.",
+         "a": "LED bulb lagana, geyser ka thermostat kam karna, upkaran band rakhna."
+        },
+        {
+         "label": "(d)",
+         "q": "Geyser sabse zyada energy kyun leta hai?",
+         "a": "Kyunki uski power 1500 W sabse zyada hai aur P = V I."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section F. Prayog / practical adharit prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek metr bridge / voltmeter-amperemeter se resistance kaise nikalte hain?",
+       "a": "V aur I padho, phir R = V/I lagao - graph ka dhaal bhi R deta hai."
+      }
+     ]
+    },
+    {
+     "name": "Section G. Kaushal (competency) adharit prashn",
+     "marks": "4",
+     "items": [
+      {
+       "q": "Ghar ke saare bulb ek hi switch par jude hain aur ek jal jaaye to baaki bhi band - kyun?",
+       "a": "Kyunki ye shreni (series) me jude hain - ek toote to circuit poori band ho jaati hai. Samantar me aisa nahi hota."
+      },
+      {
+       "q": "Fuse ka taar mota kyun nahi hota?",
+       "a": "Mota taar zyada dhara sahan karega aur pighlega nahi - fuse ka kaam hi kam melting point par tootna hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: numericals me formula + unit + steps likho - marks steps par milte hain."
+  }
+ ]
+}

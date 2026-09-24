@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 3,
+  "chapterTitle": "Atmosphere and Climate",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Atmosphere and Climate",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hawa ka kambal - mausam se jalvayu tak!"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vayumandal, mausam, jalvayu, monsoon",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise CO2."
+  },
+  {
+   "type": "p",
+   "text": "Paratein: troposphere (mausam), stratosphere (ozone), mesosphere, thermosphere."
+  },
+  {
+   "type": "p",
+   "text": "Mausam (weather) roz badalta hai; jalvayu (climate) lambhe samay ka average - 30 saal."
+  },
+  {
+   "type": "p",
+   "text": "Taapman ko kaarak: akhshaansh (latitude), unchai, samundar ki doori, hawa ke bahav aur badal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: vayumandal, mausam, jalvayu, monsoon"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ka jalvayu: monsoon (dakshin-pashchim se barish), garmi, sardi aur barish ki rituyein."
+  },
+  {
+   "type": "p",
+   "text": "Monsoon ki anishchitta (variability) se sukha aur baadh aati hai."
+  },
+  {
+   "type": "p",
+   "text": "Jalvayu parivartan (climate change): greenhouse gas badhne se garmi, glacier pighalna, samundar ka sthar badhna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek hafte tak roz taapman, badal aur barish likho. Table banao aur ant me dekho - kya pattern mila?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bachav: urja bachat, praakritik kheti, ped lagana, renewable urja."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaarak",
+    "Asar"
+   ],
+   "rows": [
+    [
+     "Akhshaansh",
+     "equator garam, dhruv thanda"
+    ],
+    [
+     "Unchai",
+     "upar thanda"
+    ],
+    [
+     "Samundar",
+     "paas me sam (moderate) jalvayu"
+    ],
+    [
+     "Hawa",
+     "monsoon ki disha"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Weather diary",
+   "text": "Ek hafte tak roz taapman, badal aur barish likho. Table banao aur ant me dekho - kya pattern mila?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vayumandal",
+    "mausam",
+    "jalvayu",
+    "monsoon",
+    "climate change"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Akhshaansh",
+     "equator garam, dhruv thanda"
+    ],
+    [
+     "Unchai",
+     "upar thanda"
+    ],
+    [
+     "Samundar",
+     "paas me sam (moderate) jalvayu"
+    ],
+    [
+     "Hawa",
+     "monsoon ki disha"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kaarak: Akhshaansh - equator garam, dhruv thanda; Unchai - upar thanda; Samundar - paas me sam (moderate) jalvayu; Hawa - monsoon ki disha",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Akhshaansh ka asar kya hai?",
+         "a": "equator garam, dhruv thanda"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Unchai ka asar kya hai?",
+         "a": "upar thanda"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kaarak ke aadhaar par kaarak aur asar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jalvayu hamare jeevan ka kambal hai - ise bachao."
+  }
+ ]
+}

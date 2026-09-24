@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 16,
+  "chapterTitle": "Health & PE: Sports Rules, Officiating and Tournaments",
+  "level": "secondary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Health & PE: Sports Rules, Officiating and Tournaments",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Health & PE: Sports Rules, Officiating and Tournaments (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: knockout, league, officiating, scorer",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tournament ke prakar - knockout, league, combination."
+  },
+  {
+   "type": "p",
+   "text": "Knockout me haarne par bahar."
+  },
+  {
+   "type": "p",
+   "text": "League me sabse zyada point wala jeeta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Officiating - referee, umpire, scorer ka kaam."
+  },
+  {
+   "type": "p",
+   "text": "Rules ka gyaan khiladi aur official dono ke liye zaroori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: knockout, league, officiating, scorer",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakaar",
+    "Niyam"
+   ],
+   "rows": [
+    [
+     "Knockout",
+     "haar = bahar"
+    ],
+    [
+     "League",
+     "sab se khelo"
+    ],
+    [
+     "Combination",
+     "dono"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Draw a fixture",
+   "text": "8 team ka knockout fixture banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "knockout",
+    "league",
+    "officiating",
+    "scorer"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Knockout",
+     "haar = bahar"
+    ],
+    [
+     "League",
+     "sab se khelo"
+    ],
+    [
+     "Combination",
+     "dono"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prakaar: Knockout - haar = bahar; League - sab se khelo; Combination - dono",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Knockout ka niyam kya hai?",
+         "a": "haar = bahar"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar League ka niyam kya hai?",
+         "a": "sab se khelo"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Prakaar ke aadhaar par prakaar aur niyam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

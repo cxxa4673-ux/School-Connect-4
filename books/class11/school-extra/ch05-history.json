@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 5,
+  "chapterTitle": "History (Itihaas)",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "History (Itihaas)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "History (Itihaas) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: history (itihaas)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Itihaas - atit (past) ko samajhne ka vigyan."
+  },
+  {
+   "type": "p",
+   "text": "Class 11 me \"Themes in World History\" - duniya ka itihaas."
+  },
+  {
+   "type": "p",
+   "text": "Praacheen sabhyataayein: Mesopotamia, Egypt, Indus, China."
+  },
+  {
+   "type": "p",
+   "text": "Yunan aur Rome - ganatantra (republic) aur kanoon."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Islam ka uday aur madhyakaal (medieval) duniya."
+  },
+  {
+   "type": "p",
+   "text": "Europe me punarjagaran (Renaissance) aur dharm sudhar."
+  },
+  {
+   "type": "p",
+   "text": "Audyogik kranti (industrial revolution) - mazdoor, shahar, vyapar."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me Mughal kaal aur Europe ka aana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: history (itihaas)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Itihaas ke srot (sources): abhilekh, sikke, smarak, kitabein."
+  },
+  {
+   "type": "p",
+   "text": "Itihaas padhne ka tarika - tithi, srot, aur drishti (perspective)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaal",
+    "Ghatna"
+   ],
+   "rows": [
+    [
+     "Praacheen",
+     "sabhyataayein"
+    ],
+    [
+     "Madhyakaal",
+     "Islam aur Mughal"
+    ],
+    [
+     "Aadhunik",
+     "kranti aur azaadi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Old place",
+   "text": "Apne kshetra ka ek purana mandir/makatab dekh kar 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "history (itihaas)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Praacheen",
+     "sabhyataayein"
+    ],
+    [
+     "Madhyakaal",
+     "Islam aur Mughal"
+    ],
+    [
+     "Aadhunik",
+     "kranti aur azaadi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kaal: Praacheen - sabhyataayein; Madhyakaal - Islam aur Mughal; Aadhunik - kranti aur azaadi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Praacheen ka ghatna kya hai?",
+         "a": "sabhyataayein"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Madhyakaal ka ghatna kya hai?",
+         "a": "Islam aur Mughal"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kaal ke aadhaar par kaal aur ghatna ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: kaal (dates) yaad rakho aur ghatna ka kaaran-natija likho."
+  }
+ ]
+}

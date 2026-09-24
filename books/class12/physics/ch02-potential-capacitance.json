@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 2,
+  "chapterTitle": "Electrostatic Potential and Capacitance",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Electrostatic Potential and Capacitance",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Electrostatic Potential and Capacitance - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: electrostatic potential and capacitance",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi."
+  },
+  {
+   "type": "p",
+   "text": "Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1)."
+  },
+  {
+   "type": "p",
+   "text": "Samvibhav sthaliya (equipotential surface) - kaam 0, E uske lambavat."
+  },
+  {
+   "type": "p",
+   "text": "Dhaar mak (capacitor): do chapad aur unke beech parivahan (dielectric)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Capacitance C = Q/V; samantar plate ke liye C = epsilon0 A / d."
+  },
+  {
+   "type": "p",
+   "text": "Shreni (series) aur samantar (parallel) sanyojan ke sutra."
+  },
+  {
+   "type": "p",
+   "text": "Dhaar kita (dielectric) ki bhumika - C badhta hai (K gunak se)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: electrostatic potential and capacitance",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Urja: U = (1/2) C V^2; urja ghanatva = (1/2) epsilon0 E^2."
+  },
+  {
+   "type": "p",
+   "text": "Van de Graaff generator aur unke upyog (tvarak-kann)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanyojan",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Shreni",
+     "1/C = 1/C1 + 1/C2"
+    ],
+    [
+     "Samantar",
+     "C = C1 + C2"
+    ],
+    [
+     "Urja",
+     "U = (1/2) C V^2"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Capacitor model",
+   "text": "Aluminium foil aur plastic se ek chhota capacitor model banao - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "electrostatic potential and capacitance"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Shreni",
+     "1/C = 1/C1 + 1/C2"
+    ],
+    [
+     "Samantar",
+     "C = C1 + C2"
+    ],
+    [
+     "Urja",
+     "U = (1/2) C V^2"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sanyojan: Shreni - 1/C = 1/C1 + 1/C2; Samantar - C = C1 + C2; Urja - U = (1/2) C V^2",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Shreni ka sutra kya hai?",
+         "a": "1/C = 1/C1 + 1/C2"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Samantar ka sutra kya hai?",
+         "a": "C = C1 + C2"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sanyojan ke aadhaar par sanyojan aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: shreni-samantar ke sutra aur urja ka numerical - pakke karo."
+  }
+ ]
+}

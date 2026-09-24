@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 15,
+  "chapterTitle": "Mahavir Prasad Dwivedi - Stri Shiksha ke Virodhi Kutarkon ka Khandan",
+  "level": "secondary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Mahavir Prasad Dwivedi - Stri Shiksha ke Virodhi Kutarkon ka Khandan",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mahavir Prasad Dwivedi - Stri Shiksha ke Virodhi Kutarkon ka Khandan - nibandh | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: stri shiksha, kutark, sudhar, adhikar",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dwivedi ka tark-yukta (logical) nibandh."
+  },
+  {
+   "type": "p",
+   "text": "Stri shiksha (women education) ke virodh ka khandan."
+  },
+  {
+   "type": "p",
+   "text": "Poorv-aagrah (prejudice) aur andhvishwas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Shiksha se samaj ka vikas."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me tark aur dridhta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: stri shiksha, kutark, sudhar, adhikar",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: shiksha, adhikar aur samajik sudhar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Kutark",
+     "false argument"
+    ],
+    [
+     "Khandan",
+     "refutation"
+    ],
+    [
+     "Poorv-aagrah",
+     "prejudice"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tark likho",
+   "text": "Ek vichaar ke paksh me 3 kaaran likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "stri shiksha",
+    "kutark",
+    "sudhar",
+    "adhikar"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Kutark",
+     "false argument"
+    ],
+    [
+     "Khandan",
+     "refutation"
+    ],
+    [
+     "Poorv-aagrah",
+     "prejudice"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Kutark - false argument; Khandan - refutation; Poorv-aagrah - prejudice",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Kutark ka arth kya hai?",
+         "a": "false argument"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Khandan ka arth kya hai?",
+         "a": "refutation"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: tark (argument) wale uttar me do kaaran likho."
+  }
+ ]
+}

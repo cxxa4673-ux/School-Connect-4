@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 19,
+  "chapterTitle": "Malu Bhalu",
+  "level": "primary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Malu Bhalu",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek chhota safed bhalu - jo patthar par chadhna seekh raha hai!"
+  },
+  {
+   "type": "p",
+   "text": "Malu Bhalu was a bear so small,"
+  },
+  {
+   "type": "p",
+   "text": "white as snow and round as a ball."
+  },
+  {
+   "type": "p",
+   "text": "She climbed a rock and slipped and fell,"
+  },
+  {
+   "type": "p",
+   "text": "then got up again with a happy yell."
+  },
+  {
+   "type": "p",
+   "text": "\"I will try once more,\" she said,"
+  },
+  {
+   "type": "p",
+   "text": "and found a soft and grassy bed."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "bear - bhalu",
+    "slipped - phisla",
+    "yell - cheekh",
+    "grassy - ghaas wali"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Malu kaun hai?",
+    "Girne ke baad usne kya kiya?",
+    "Maa ne kya kaha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Try again list",
+   "text": "Ek kaam likho jo tum abhi nahi kar paate (cycle, swimming, sum). Roz practice karo aur hafte ke ant me likho kya sudhra."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "try",
+    "fall",
+    "climb",
+    "practice"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Malu was a ___ bear.",
+       "options": [
+        "small white",
+        "big brown",
+        "black"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "She climbed a ___",
+       "options": [
+        "rock",
+        "tree",
+        "wall"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Trying is better than ___",
+       "options": [
+        "crying",
+        "sleeping",
+        "eating"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What did Malu do after she fell?",
+       "a": "She got up and tried again."
+      },
+      {
+       "q": "What does the poem teach us?",
+       "a": "Keep trying and never give up."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write about a thing you learned by trying again and again. 4 lines.",
+       "a": "Apne shabdon me likho: Malu Bhalu was a bear so small, white as snow and round as a ball."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Girna bura nahi - na uthna bura hai."
+  }
+ ]
+}

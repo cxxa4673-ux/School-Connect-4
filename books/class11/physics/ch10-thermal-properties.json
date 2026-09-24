@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 10,
+  "chapterTitle": "Thermal Properties of Matter",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Thermal Properties of Matter",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Thermal Properties of Matter - concept + numerical, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: thermal properties of matter",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Taap (temperature) aur ooshma (heat) alag hain - taap kinetik urja ka maap, ooshma urja ka."
+  },
+  {
+   "type": "p",
+   "text": "Taap ke 3 skel: Celsius, Fahrenheit, Kelvin; K = C + 273.15."
+  },
+  {
+   "type": "p",
+   "text": "Praman (thermal expansion): lambai L = L0(1 + alpha delta T); aayatan V = V0(1 + gamma delta T); gamma = 3 alpha."
+  },
+  {
+   "type": "p",
+   "text": "Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C par rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Ooshma dhairya (heat capacity) S = m s; vishesh ooshma (specific heat) s = Q/(m delta T)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Pani ka specific heat sabse zyada - isliye gaadi ka radiator me paani."
+  },
+  {
+   "type": "p",
+   "text": "Galti (change of state): pighalna (latent heat of fusion) aur ubalna (latent heat of vaporisation)."
+  },
+  {
+   "type": "p",
+   "text": "Baf (steam) me zyada urja hoti hai - isliye baf se jalan zyada hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Ooshma sanchalan (conduction, convection, radiation): conduction thos me, convection drav me, radiation bina maddhyam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: thermal properties of matter",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kirchhoff, Newton ke thanda hone ke niyam: thanda hone ki dar (rate) taap antar par nirbhar."
+  },
+  {
+   "type": "p",
+   "text": "Stefan ka niyam: viksarit urja E = sigma T^4 - bhautik (black body) se."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Vistar",
+     "L = L0 (1 + alpha delta T)"
+    ],
+    [
+     "Vishesh ooshma",
+     "Q = m s delta T"
+    ],
+    [
+     "Latent ooshma",
+     "Q = m L"
+    ],
+    [
+     "Stefan niyam",
+     "E = sigma T^4"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cooling test",
+   "text": "Ek gilas garm paani me taap lega (thermometer/andaza) har 2 minute - 10 minute tak. Graaf banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "thermal properties of matter"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Vistar",
+     "L = L0 (1 + alpha delta T)"
+    ],
+    [
+     "Vishesh ooshma",
+     "Q = m s delta T"
+    ],
+    [
+     "Latent ooshma",
+     "Q = m L"
+    ],
+    [
+     "Stefan niyam",
+     "E = sigma T^4"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Vistar - L = L0 (1 + alpha delta T); Vishesh ooshma - Q = m s delta T; Latent ooshma - Q = m L; Stefan niyam - E = sigma T^4",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Vistar ka sutra kya hai?",
+         "a": "L = L0 (1 + alpha delta T)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Vishesh ooshma ka sutra kya hai?",
+         "a": "Q = m s delta T"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Q = ms delta T aur Q = mL ke numerical + taap badalna - pakke."
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "Nelson Mandela: Long Walk to Freedom",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Nelson Mandela: Long Walk to Freedom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 2"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: apartheid, equality, freedom, bravery",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "10 May 1994 - Nelson Mandela ne South Africa ke pehle loktantrik (democratic) rashtrapati ke roop me shapath li."
+  },
+  {
+   "type": "p",
+   "text": "Samaroh me duniya ke 140 deshon ke neta aaye - \"rainbow gathering\" ban gayi."
+  },
+  {
+   "type": "p",
+   "text": "Mandela ko 27 saal jail me guzaar-ne pade - azaadi lene ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Jail me bhi usne virodh kiya - par apne logo ke saath samman se pesh aaya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: apartheid, equality, freedom, bravery"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Usne kaha - \"Freedom is indivisible\" - kisi ki azaadi chhinna to sabki azaadi khatre me hai."
+  },
+  {
+   "type": "p",
+   "text": "Apartheid (rang-bhed) kanoon ne kala logon ko adhikar se vaanchit rakha."
+  },
+  {
+   "type": "p",
+   "text": "Mandela ne seekha - sahsi (brave) wo nahi jo darrta nahi, balki wo jo darr ka samna karta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apni 5 azaadiyan likho (padhna, khelna, bolna) aur batao - kya sab bachchon ko yeh milti hain?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Uska sandesh - nafrat se nafrat nahi miti; barabar (equality) se milegi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prashn",
+    "Mandela ka vichaar"
+   ],
+   "rows": [
+    [
+     "Azaadi",
+     "sabke liye hi azaadi"
+    ],
+    [
+     "Sahsi",
+     "darr ka samna karna"
+    ],
+    [
+     "Virodh",
+     "shanti aur samman ke saath"
+    ],
+    [
+     "Baandari",
+     "vishwas ki taakat"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Freedom list",
+   "text": "Apni 5 azaadiyan likho (padhna, khelna, bolna) aur batao - kya sab bachchon ko yeh milti hain?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "apartheid",
+    "equality",
+    "freedom",
+    "bravery",
+    "rainbow gathering"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Azaadi",
+     "sabke liye hi azaadi"
+    ],
+    [
+     "Sahsi",
+     "darr ka samna karna"
+    ],
+    [
+     "Virodh",
+     "shanti aur samman ke saath"
+    ],
+    [
+     "Baandari",
+     "vishwas ki taakat"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prashn: Azaadi - sabke liye hi azaadi; Sahsi - darr ka samna karna; Virodh - shanti aur samman ke saath; Baandari - vishwas ki taakat",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Azaadi ka mandela ka vichaar kya hai?",
+         "a": "sabke liye hi azaadi"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Sahsi ka mandela ka vichaar kya hai?",
+         "a": "darr ka samna karna"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Prashn ke aadhaar par prashn aur mandela ka vichaar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: long walk to freedom ka mool bhav = equality aur samman."
+  }
+ ]
+}

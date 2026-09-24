@@ -1,0 +1,152 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 8,
+  "chapterTitle": "Sociology (Samajshastra)",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Sociology (Samajshastra)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sociology (Samajshastra) - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: sociology (samajshastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharatiya samaj - vividhata aur ekta."
+  },
+  {
+   "type": "p",
+   "text": "Samajik sanrachna: jaati, varg, ling aur samuday."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya (demography) - sankhyiki aur parivartan."
+  },
+  {
+   "type": "p",
+   "text": "Samajik sansthaayein: parivar, vivah aur natedari."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samajik parivartan: sanskritikaran (Sanskritisation) aur pashchatikaran (Westernisation)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me samajik sudhar (social reform) ke aandolan."
+  },
+  {
+   "type": "p",
+   "text": "Gramin (rural) aur shahari (urban) jeevan ka farak."
+  },
+  {
+   "type": "p",
+   "text": "Samajik samasyaayein: gareebi, bhedbhav, dalit mudde."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: sociology (samajshastra)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vikas aur visthapan (displacement) ka prabhav."
+  },
+  {
+   "type": "p",
+   "text": "Samajshastra ka prayog: niti nirmaan aur samajik nyay."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankalp",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Sanskritisation",
+     "upar ki jaati ke riwaz apnana"
+    ],
+    [
+     "Westernisation",
+     "pashchatya tarike apnana"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Community map",
+   "text": "Apne mohalle ke 5 prakar ke log (vyavsay) likho - vividhata dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sociology (samajshastra)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Sanskritisation",
+     "upar ki jaati ke riwaz apnana"
+    ],
+    [
+     "Westernisation",
+     "pashchatya tarike apnana"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: definition + udaharan + apni raay - teenon likho."
+  }
+ ]
+}

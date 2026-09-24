@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 19,
+  "chapterTitle": "The Naughty Boy",
+  "level": "primary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "The Naughty Boy",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek shaitan ladka Norway gaya - aur wahan har cheez alag lagi!"
+  },
+  {
+   "type": "p",
+   "text": "There was a naughty boy,"
+  },
+  {
+   "type": "p",
+   "text": "he went to Norway;"
+  },
+  {
+   "type": "p",
+   "text": "he found the streets narrow"
+  },
+  {
+   "type": "p",
+   "text": "and the people full of joy."
+  },
+  {
+   "type": "p",
+   "text": "The trees were tall and thin,"
+  },
+  {
+   "type": "p",
+   "text": "the snow was thick and white;"
+  },
+  {
+   "type": "p",
+   "text": "he skated on the ice"
+  },
+  {
+   "type": "p",
+   "text": "from morning until night."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "naughty - shaitan",
+    "narrow - tang",
+    "skate - barf par chalna",
+    "thick - moti"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ladka kahan gaya?",
+    "Wahan usne kya-kya dekha?",
+    "Usne kaun si baat notice ki?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My place, your place",
+   "text": "Apne ilaake ki 3 khaas baatein likho (khana, mausam, kapde) jo kisi doosre rajya me alag hongi."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Norway",
+    "snow",
+    "skate",
+    "different"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The naughty boy went to ___",
+       "options": [
+        "Norway",
+        "Nepal",
+        "Nagpur"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The streets there were ___",
+       "options": [
+        "narrow",
+        "wide",
+        "dusty"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He skated on the ___",
+       "options": [
+        "ice",
+        "grass",
+        "sand"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What was the snow like?",
+       "a": "Thick and white."
+      },
+      {
+       "q": "What did the boy notice about the people?",
+       "a": "They were full of joy."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Describe your own town in 4 lines - what is special about it?",
+       "a": "Apne shabdon me likho: There was a naughty boy, he went to Norway;"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har jagah ke log aur reet alag hoti hai - sabki apni khaas baat hoti hai."
+  }
+ ]
+}

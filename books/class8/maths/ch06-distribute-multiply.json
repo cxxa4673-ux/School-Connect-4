@@ -1,0 +1,164 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "We Distribute, Yet Things Multiply",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "We Distribute, Yet Things Multiply",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Baantne par bhi badhta hai - kheti, kaam aur paisa!"
+  },
+  {
+   "type": "p",
+   "text": "Kuch cheezein baantne par badhti hain: beej bone par ek beej se sau daane, padhai baantne par gyaan badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik abhikriya me bhi guna hota hai - cell ka baar-baar bantna (mitosis)."
+  },
+  {
+   "type": "p",
+   "text": "Arthashastra me nivesh (investment) baant-baant kar badhta hai - chhoti bachat se bada fund."
+  },
+  {
+   "type": "p",
+   "text": "Ganit me \"distributive law\": a x (b + c) = a x b + a x c - baantne ka niyam."
+  },
+  {
+   "type": "p",
+   "text": "Jaivik janan (reproduction) me ek jeev se kaee jeev bante hain."
+  },
+  {
+   "type": "p",
+   "text": "Simple interest: SI = (P x R x T)/100; chakravriddhi byaaj (compound interest) me paisa tezi se badhta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Saal",
+    "Simple interest",
+    "Compound interest"
+   ],
+   "rows": [
+    [
+     "1",
+     "1000 par 100",
+     "100"
+    ],
+    [
+     "2",
+     "200",
+     "210"
+    ],
+    [
+     "3",
+     "300",
+     "331"
+    ]
+   ],
+   "widths": [
+    120,
+    180,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Distributive law likho.",
+    "Simple aur compound interest me kya farak hai?",
+    "Ek beej se kitne daane ban sakte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Multiplier effect",
+   "text": "Ek beej ki kahani likho - beej se paudha, paudhe se phool, phool se 100 beej. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "baantna (distribute)",
+    "gunan (multiply)",
+    "byaaj (interest)",
+    "nivesh (investment)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "4 x (5 + 3) = ?",
+       "options": [
+        "32",
+        "23",
+        "40"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "SI 1000 par 10% 2 saal ka?",
+       "options": [
+        "200",
+        "100",
+        "210"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chakravriddhi byaaj me paisa kaise badhta hai?",
+       "options": [
+        "tezi se",
+        "dheere",
+        "kam hota hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "6 x 25 ka distributive law se jawaab likho.",
+       "a": "6 x 20 + 6 x 5 = 120 + 30 = 150."
+      },
+      {
+       "q": "Cell ka bantna kya kehlata hai?",
+       "a": "Mitosis."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "500 rupaye 8% par 3 saal ka simple interest aur compound interest nikaalo.",
+       "a": "SI = 120; CI lagbhag 129.86."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Baantne se badhne wali cheezein - beej, gyaan aur bachat."
+  }
+ ]
+}

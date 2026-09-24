@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 7,
+  "chapterTitle": "Human Health and Disease",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Human Health and Disease",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Human Health and Disease - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: human health and disease",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Swasthya - shaaririk aur mansik santulan."
+  },
+  {
+   "type": "p",
+   "text": "Rog ke prakar: sankramak (infectious) aur asankramak."
+  },
+  {
+   "type": "p",
+   "text": "Sankramak rog ke kaaran: bacteria, virus, fungi, protozoa, helminth."
+  },
+  {
+   "type": "p",
+   "text": "Rog ke udaharan: malaria (Plasmodium), typhoid (bacteria), AIDS (HIV), dengue (virus)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rog pratirodhak (immunity) - janmaj (innate) aur arjit (acquired)."
+  },
+  {
+   "type": "p",
+   "text": "Antibody aur antigen ka kaam; vaccine ka siddhant."
+  },
+  {
+   "type": "p",
+   "text": "AIDS - HIV se, CD4 cell ka nash; bachav ke upay."
+  },
+  {
+   "type": "p",
+   "text": "Cancer - uncontrolled cell division; kaaran aur ilaaj."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: human health and disease",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nasha (drug/alcohol) ke dushparinaam aur bachav."
+  },
+  {
+   "type": "p",
+   "text": "Rokna hi sabse achha ilaaj - swachhata, tika (vaccine), aur sahi aahar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rog",
+    "Kaaran"
+   ],
+   "rows": [
+    [
+     "Malaria",
+     "Plasmodium (machhar)"
+    ],
+    [
+     "Typhoid",
+     "Salmonella"
+    ],
+    [
+     "Dengue",
+     "virus (Aedes)"
+    ],
+    [
+     "AIDS",
+     "HIV"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Health pledge",
+   "text": "Apne liye 3 sawasthya niyam likho (neend, aahar, vyayam)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "human health and disease"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Malaria",
+     "Plasmodium (machhar)"
+    ],
+    [
+     "Typhoid",
+     "Salmonella"
+    ],
+    [
+     "Dengue",
+     "virus (Aedes)"
+    ],
+    [
+     "AIDS",
+     "HIV"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rog: Malaria - Plasmodium (machhar); Typhoid - Salmonella; Dengue - virus (Aedes); AIDS - HIV",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Malaria ka kaaran kya hai?",
+         "a": "Plasmodium (machhar)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Typhoid ka kaaran kya hai?",
+         "a": "Salmonella"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rog ke aadhaar par rog aur kaaran ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: rog-kaaran ki table aur immunity - dono yaad rakho."
+  }
+ ]
+}

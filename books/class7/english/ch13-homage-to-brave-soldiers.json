@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "A Homage to Our Brave Soldiers (Unit 5: Bravehearts)",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "A Homage to Our Brave Soldiers (Unit 5: Bravehearts)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Veer sainikon ko shraddhanjali - unki kahaniyan humari virasat!"
+  },
+  {
+   "type": "p",
+   "text": "Every year on 26 January and 15 August we remember the soldiers who guard our country."
+  },
+  {
+   "type": "p",
+   "text": "Soldiers serve in heat, snow, desert and swamp - far from their families for months."
+  },
+  {
+   "type": "p",
+   "text": "In 1947-48, 1962, 1965, 1971 and 1999, soldiers fought bravely to protect the country."
+  },
+  {
+   "type": "p",
+   "text": "Martyrs like Captain Vikram Batra, Major Somnath Sharma and many others gave up their lives."
+  },
+  {
+   "type": "p",
+   "text": "The National War Memorial in Delhi has the names of more than 25,000 soldiers engraved on its walls."
+  },
+  {
+   "type": "p",
+   "text": "We honour them by respecting the flag, being honest citizens and helping the families of soldiers."
+  },
+  {
+   "type": "p",
+   "text": "Their bravery is not only in war - it is also in keeping discipline and duty."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samar/Year",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "1947-48",
+     "Kashmir ki raksha"
+    ],
+    [
+     "1962",
+     "Himalaay seema"
+    ],
+    [
+     "1971",
+     "Bangladesh mukti"
+    ],
+    [
+     "1999",
+     "Kargil Vijay"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sainik kahan-kahan tainat hote hain?",
+    "National War Memorial kahan hai?",
+    "Hum sainikon ka samman kaise kar sakte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Thank you note",
+   "text": "Ek sainik ke naam 5 line ka dhanyavaad patra likho aur kaksha me padho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "soldier",
+    "martyr",
+    "duty",
+    "homage"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The National War Memorial is in ___",
+       "options": [
+        "Delhi",
+        "Dehradun",
+        "Pune"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "In 1999 the war was fought in ___",
+       "options": [
+        "Kargil",
+        "Kashmir valley only",
+        "Kerala"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Soldiers serve away from ___ for months.",
+       "options": [
+        "family",
+        "country",
+        "duty"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What qualities do soldiers show?",
+       "a": "Bravery, discipline and duty."
+      },
+      {
+       "q": "How can students honour soldiers?",
+       "a": "By respecting the flag, being honest and helping families."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 5 lines on \"Freedom is not free.\"",
+       "a": "Apne shabdon me likho: Every year on 26 January and 15 August we remember the soldiers who guard our country. Soldiers serve in heat, snow, desert and swamp - far from their families for months."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jaan laga kar desh bachate hain - unhe kabhi mat bhoolo."
+  }
+ ]
+}

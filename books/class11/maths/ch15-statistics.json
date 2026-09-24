@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 15,
+  "chapterTitle": "Statistics",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Statistics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Statistics - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: statistics",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aankde (data) ka sankalan aur vargikaran (grouping) - varg (class) aur aavritti (frequency)."
+  },
+  {
+   "type": "p",
+   "text": "Madhya (mean) = sum f x / sum f."
+  },
+  {
+   "type": "p",
+   "text": "Madhya sthit (median) - beech ka maan; vargit aankdon me madhya varg."
+  },
+  {
+   "type": "p",
+   "text": "Bahulak (mode) - sabse zyada baar aane wala maan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prasar (range) = adhiktam - nyuntam maan."
+  },
+  {
+   "type": "p",
+   "text": "Madhya vichalan (mean deviation) = sum |x - mean| / n."
+  },
+  {
+   "type": "p",
+   "text": "Prasaran (variance) = sum (x - mean)^2 / n; manak vichalan (SD) = sqrt(variance)."
+  },
+  {
+   "type": "p",
+   "text": "Chaal gunank (coefficient of variation) = (SD / mean) x 100 - tulna ke liye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: statistics",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Do samoohon ki tulna me CV behtar hai (kyunki yeh anupat hai)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: khel ka score, mausam ka data aur pariksha ka result vishleshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Mean",
+     "sum f x / sum f"
+    ],
+    [
+     "Variance",
+     "sum (x - mean)^2 / n"
+    ],
+    [
+     "SD",
+     "sqrt(variance)"
+    ],
+    [
+     "CV",
+     "(SD/mean) x 100"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class data",
+   "text": "Apni class me 10 bachchon ke joote (shoe) ka size poochho - mean aur mode nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "statistics"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Mean",
+     "sum f x / sum f"
+    ],
+    [
+     "Variance",
+     "sum (x - mean)^2 / n"
+    ],
+    [
+     "SD",
+     "sqrt(variance)"
+    ],
+    [
+     "CV",
+     "(SD/mean) x 100"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Mean - sum f x / sum f; Variance - sum (x - mean)^2 / n; SD - sqrt(variance); CV - (SD/mean) x 100",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Mean ka sutra kya hai?",
+         "a": "sum f x / sum f"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Variance ka sutra kya hai?",
+         "a": "sum (x - mean)^2 / n"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: mean, variance, SD, CV - chaaron ke sutra ek saath yaad karo."
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "Follow That Dream | Believe in Yourself",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Follow That Dream | Believe in Yourself",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 8"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: dream, self-belief, perseverance, goal",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi."
+  },
+  {
+   "type": "p",
+   "text": "Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya."
+  },
+  {
+   "type": "p",
+   "text": "Kuch log hansa karte - \"Tum nahi kar paoge.\" Usne kaha - \"Main koshish karta rahunga.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Chaar saal baad wo scholarship se college pahuncha - aur aage chalkar adhyapak bana."
+  },
+  {
+   "type": "p",
+   "text": "Usne seekha - sabse bada sahara apna vishwas hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: dream, self-belief, perseverance, goal",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Believe in Yourself\": Andar ki awaaz suno, baar baar koshish karo; girna bura nahi - uthna zaroori hai. Saar: khud par vishwas rakho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "perseverance",
+     "zidd, lagatar koshish"
+    ],
+    [
+     "self-belief",
+     "atm-vishwas"
+    ],
+    [
+     "believe",
+     "vishwas karna"
+    ],
+    [
+     "goal",
+     "lakshya"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Goal card",
+   "text": "Apna 1 mahine ka lakshya likho aur roz ka chhota kadam likho. 5 din tak follow karo aur likho kya hua."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dream",
+    "self-belief",
+    "perseverance",
+    "goal"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "perseverance",
+     "zidd, lagatar koshish"
+    ],
+    [
+     "self-belief",
+     "atm-vishwas"
+    ],
+    [
+     "believe",
+     "vishwas karna"
+    ],
+    [
+     "goal",
+     "lakshya"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: perseverance - zidd, lagatar koshish; self-belief - atm-vishwas; believe - vishwas karna; goal - lakshya",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar perseverance ka matlab kya hai?",
+         "a": "zidd, lagatar koshish"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar self-belief ka matlab kya hai?",
+         "a": "atm-vishwas"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Khud par vishwas - sabse bada sahara."
+  }
+ ]
+}

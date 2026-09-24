@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Orienting Yourself: The Use of Coordinates",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Orienting Yourself: The Use of Coordinates",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nakshe par jagah dhoondhna - x, y aur quadrant."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, coordinate, quadrant, abscissa, ordinate",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Coordinate system me do akhsh (axes) hote hain - x-aksh (horizontal) aur y-aksh (vertical)."
+  },
+  {
+   "type": "p",
+   "text": "Har bindu do sankhyaon se likha jaata hai: (x, y) - pehle x (abscissa), phir y (ordinate)."
+  },
+  {
+   "type": "p",
+   "text": "Origin (0, 0) wahan hai jahan dono aksh milte hain; isse char quadrant bante hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Quadrant I (+, +), II (-, +), III (-, -), IV (+, -)."
+  },
+  {
+   "type": "p",
+   "text": "Do binduon ke beech ki doori: d = sqrt((x2-x1)^2 + (y2-y1)^2)."
+  },
+  {
+   "type": "p",
+   "text": "Bindu x-aksh par ho to y = 0; y-aksh par ho to x = 0."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, coordinate, quadrant, abscissa, ordinate",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Upyog: nakshe, GPS, cricket ka field, aur computer graph - sab coordinate par chalte hain."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "A(3, 4) aur B(-1, 1) ke beech doori nikaalo.",
+   "text": "d = sqrt((-1-3)^2 + (1-4)^2) = sqrt(16 + 9) = sqrt(25) = 5 units."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "x",
+    "y",
+    "Quadrant"
+   ],
+   "rows": [
+    [
+     "A",
+     "3",
+     "4",
+     "I"
+    ],
+    [
+     "B",
+     "-2",
+     "5",
+     "II"
+    ],
+    [
+     "C",
+     "-4",
+     "-6",
+     "III"
+    ],
+    [
+     "D",
+     "6",
+     "-3",
+     "IV"
+    ]
+   ],
+   "widths": [
+    110,
+    90,
+    90,
+    193
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Map plotting",
+   "text": "Apne ghar ko origin maan kar 5 jagahon ke coordinates likho (madhya vidyalaya, bazaar, aspatal) aur nakshe par plot karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "coordinate",
+    "quadrant",
+    "abscissa",
+    "ordinate",
+    "origin"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "A",
+     "3"
+    ],
+    [
+     "B",
+     "-2"
+    ],
+    [
+     "C",
+     "-4"
+    ],
+    [
+     "D",
+     "6"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bindu: A - 3; B - -2; C - -4; D - 6",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar A ka x kya hai?",
+         "a": "3"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar B ka x kya hai?",
+         "a": "-2"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Bindu ke aadhaar par bindu aur x ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Coordinate = jagah ka pata (x, y)."
+  }
+ ]
+}

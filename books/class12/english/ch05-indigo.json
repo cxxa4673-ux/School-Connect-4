@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "Indigo",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Indigo",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 5"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: indigo",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Louis Fischer ki Lalbihari (indigo) ki kahani - Bihar me 1917."
+  },
+  {
+   "type": "p",
+   "text": "Rajkumar Shukla - shareef shareer, jiddu (persistent) kisan, Gandhi ke paas aaya."
+  },
+  {
+   "type": "p",
+   "text": "Tinakathiya (indigo) ki kheti kisanon ko garib bana rahi thi."
+  },
+  {
+   "type": "p",
+   "text": "Gandhi ne Champaran ka daora kiya - asliye aur hartal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Angrezi landlords ki \"aadha-aadha\" (sharecropping) pratha."
+  },
+  {
+   "type": "p",
+   "text": "Champaran satyagraha - Gandhi ki pehli satyagraha (1917)."
+  },
+  {
+   "type": "p",
+   "text": "Kisanon ko 25% ilaaka aur azaadi mili - kamzori ki jagah himmat."
+  },
+  {
+   "type": "p",
+   "text": "Gandhi ke liye sabse bada dhan - bharosa aur chhota kadam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: indigo",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: satyagraha, nyay aur netritva."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"Champaran satyagraha aur Gandhi\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Ghatna"
+   ],
+   "rows": [
+    [
+     "Shukla",
+     "Gandhi se milna"
+    ],
+    [
+     "Champaran",
+     "jaanch"
+    ],
+    [
+     "Satyagraha",
+     "bharat ka pehla"
+    ],
+    [
+     "Jeet",
+     "25% ilaaka"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Local history",
+   "text": "Apne ilaake me hui ek jaagrukta ki ghatna likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "indigo"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Shukla",
+     "Gandhi se milna"
+    ],
+    [
+     "Champaran",
+     "jaanch"
+    ],
+    [
+     "Satyagraha",
+     "bharat ka pehla"
+    ],
+    [
+     "Jeet",
+     "25% ilaaka"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Charan: Shukla - Gandhi se milna; Champaran - jaanch; Satyagraha - bharat ka pehla; Jeet - 25% ilaaka",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Shukla ka ghatna kya hai?",
+         "a": "Gandhi se milna"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Champaran ka ghatna kya hai?",
+         "a": "jaanch"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Charan ke aadhaar par charan aur ghatna ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Champaran satyagraha aur Shukla ka yogdan - 5 mark."
+  }
+ ]
+}

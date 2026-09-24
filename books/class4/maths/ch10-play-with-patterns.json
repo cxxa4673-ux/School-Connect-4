@@ -1,0 +1,130 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Play with Patterns",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Play with Patterns",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pattern dhoondho - rang me, shakal me, number me!"
+  },
+  {
+   "type": "p",
+   "text": "Pattern ka matlab: ek jaisa dohrana (repeat)."
+  },
+  {
+   "type": "p",
+   "text": "Number pattern: 2, 4, 6, 8 (har baar +2). 5, 10, 15 (har baar +5)."
+  },
+  {
+   "type": "p",
+   "text": "Aakar pattern: gol, square, gol, square..."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "1, 3, 5, 7, 9 - visham numbers ka pattern.",
+    "2, 4, 8, 16 - har baar double.",
+    "A, B, C, A, B, C - akshar ka pattern."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "2, 4, 6, ? me agla number kya hoga?",
+    "Tumhare kapde ya farsh me kaun sa pattern hai?",
+    "10, 20, 30, ? - agla number?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pattern strip",
+   "text": "Kagaz ki patti par rang-birangi aakar ka pattern banao - 3 baar dohrao aur dost se agla batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pattern",
+    "dohrana (repeat)",
+    "kram (sequence)",
+    "agla (next)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1, 4, 7, 10, ? ka agla?",
+       "options": [
+        "13",
+        "12",
+        "11"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2, 4, 8, 16, ? ka agla?",
+       "options": [
+        "32",
+        "24",
+        "20"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A, B, A, B, ? ka agla?",
+       "options": [
+        "A",
+        "B",
+        "C"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "10, 20, 30, 40 ke baad kya aayega?",
+       "a": "50."
+      },
+      {
+       "q": "5, 10, 15 ke baad kya?",
+       "a": "20."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apna ek number pattern banao (5 numbers) aur likho wo kaise badh raha hai.",
+       "a": "Apne shabdon me likho: Pattern ka matlab: ek jaisa dohrana (repeat). Number pattern: 2, 4, 6, 8 (har baar +2). 5, 10, 15 (har baar +5)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Pattern pakadne ke liye dekho - kitna joda ja raha hai."
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Exploring Algebraic Identities",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Exploring Algebraic Identities",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sarvalikaran (identities) - hisaab ka shortcut."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, identity, vistar, gunankhandan, shortcut",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai."
+  },
+  {
+   "type": "p",
+   "text": "(a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2."
+  },
+  {
+   "type": "p",
+   "text": "(a + b)(a - b) = a^2 - b^2."
+  },
+  {
+   "type": "p",
+   "text": "(x + a)(x + b) = x^2 + (a + b)x + ab."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "(a + b)^3 = a^3 + b^3 + 3ab(a + b); (a - b)^3 = a^3 - b^3 - 3ab(a - b)."
+  },
+  {
+   "type": "p",
+   "text": "a^3 + b^3 = (a + b)(a^2 - ab + b^2); a^3 - b^3 = (a - b)(a^2 + ab + b^2)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bade guna aasani se - 99 x 101 = (100 - 1)(100 + 1) = 10000 - 1 = 9999."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, identity, vistar, gunankhandan, shortcut",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gunankhandan (factorisation) me yeh identities reversed use hoti hain."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "103^2 nikaalo identity se.",
+   "text": "(100 + 3)^2 = 10000 + 600 + 9 = 10609."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Identity",
+    "Vistar"
+   ],
+   "rows": [
+    [
+     "(a + b)^2",
+     "a^2 + 2ab + b^2"
+    ],
+    [
+     "(a - b)^2",
+     "a^2 - 2ab + b^2"
+    ],
+    [
+     "a^2 - b^2",
+     "(a + b)(a - b)"
+    ],
+    [
+     "(x + a)(x + b)",
+     "x^2 + (a+b)x + ab"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Speed maths",
+   "text": "Identity se 98^2, 102^2 aur 51 x 49 nikaalo. Ratti se (normally) bhi nikaal kar jaancho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "identity",
+    "vistar",
+    "gunankhandan",
+    "shortcut"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "(a + b)^2",
+     "a^2 + 2ab + b^2"
+    ],
+    [
+     "(a - b)^2",
+     "a^2 - 2ab + b^2"
+    ],
+    [
+     "a^2 - b^2",
+     "(a + b)(a - b)"
+    ],
+    [
+     "(x + a)(x + b)",
+     "x^2 + (a+b)x + ab"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Identity: (a + b)^2 - a^2 + 2ab + b^2; (a - b)^2 - a^2 - 2ab + b^2; a^2 - b^2 - (a + b)(a - b); (x + a)(x + b) - x^2 + (a+b)x + ab",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar (a + b)^2 ka vistar kya hai?",
+         "a": "a^2 + 2ab + b^2"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar (a - b)^2 ka vistar kya hai?",
+         "a": "a^2 - 2ab + b^2"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Identity ke aadhaar par identity aur vistar ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Identities yaad rakho - ganit aadha aasan ho jaata hai."
+  }
+ ]
+}

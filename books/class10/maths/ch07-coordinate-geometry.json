@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Coordinate Geometry",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Coordinate Geometry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bindu, doori aur vibhajan - nakshe par ganit."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, nirdeshank, doori sutra, vibhajan sutra, kshetrafal",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]."
+  },
+  {
+   "type": "p",
+   "text": "Vibhajan sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2))."
+  },
+  {
+   "type": "p",
+   "text": "Madhya bindu (midpoint): ((x1+x2)/2, (y1+y2)/2)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Trikon ka kshetrafal: 1/2 |x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2)|."
+  },
+  {
+   "type": "p",
+   "text": "Khaas baatein: origin se doori sqrt(x^2 + y^2); x-aksh par y = 0, y-aksh par x = 0."
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: doori nikaalo, kya teen bindu ek rekha me hain, aur trikon ka aakar batana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, nirdeshank, doori sutra, vibhajan sutra, kshetrafal",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tip: calculation ke liye x1, y1, x2, y2 pehle likho - galti kam hoti hai."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "A(1, 2) aur B(4, 6) ke beech doori nikaalo.",
+   "text": "d = sqrt[(4-1)^2 + (6-2)^2] = sqrt(9 + 16) = sqrt25 = 5 units."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sutra",
+    "Prayog"
+   ],
+   "rows": [
+    [
+     "Doori sutra",
+     "do bindu ke beech lambai"
+    ],
+    [
+     "Vibhajan sutra",
+     "anupat me bindu"
+    ],
+    [
+     "Madhya bindu",
+     "barabar vibhajan"
+    ],
+    [
+     "Kshetrafal",
+     "trikon ka area"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Map maths",
+   "text": "Apne school ke class ke 4 kone ke nirdesh (coordinates) likho aur do kone ke beech doori nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nirdeshank",
+    "doori sutra",
+    "vibhajan sutra",
+    "kshetrafal"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Doori sutra",
+     "do bindu ke beech lambai"
+    ],
+    [
+     "Vibhajan sutra",
+     "anupat me bindu"
+    ],
+    [
+     "Madhya bindu",
+     "barabar vibhajan"
+    ],
+    [
+     "Kshetrafal",
+     "trikon ka area"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sutra: Doori sutra - do bindu ke beech lambai; Vibhajan sutra - anupat me bindu; Madhya bindu - barabar vibhajan; Kshetrafal - trikon ka area",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Doori sutra ka prayog kya hai?",
+         "a": "do bindu ke beech lambai"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Vibhajan sutra ka prayog kya hai?",
+         "a": "anupat me bindu"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sutra ke aadhaar par sutra aur prayog ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: doori ka answer hamesha simplified karo (sqrt25 = 5)."
+  }
+ ]
+}

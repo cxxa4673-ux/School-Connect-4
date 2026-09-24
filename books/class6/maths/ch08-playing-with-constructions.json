@@ -1,0 +1,156 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Playing with Constructions",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Playing with Constructions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Scale aur compass se aakar banana - construction ka kamaal!"
+  },
+  {
+   "type": "p",
+   "text": "Geometry me aakar banane ko construction kehte hain. Iske auzaar: scale (ruler), compass, protractor, pencil."
+  },
+  {
+   "type": "p",
+   "text": "Compass se hum barabar doori wale bindu banate hain aur circle kheenchte hain."
+  },
+  {
+   "type": "p",
+   "text": "Circle ka kendra (centre) wo bindu hota hai jahan compass ki sui gadi. Kendra se kinare tak ki doori \"trijya\" (radius) kehlati hai."
+  },
+  {
+   "type": "p",
+   "text": "Circle ke aar-paar kendra se jaane wali doori \"vyaas\" (diameter) hoti hai = 2 x trijya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Kendra (centre)",
+     "circle ka beech wala bindu"
+    ],
+    [
+     "Trijya (radius)",
+     "kendra se kinare tak"
+    ],
+    [
+     "Vyaas (diameter)",
+     "2 x trijya"
+    ],
+    [
+     "Paridhi (circumference)",
+     "circle ka ghera"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Compass kis kaam aata hai?",
+    "Trijya aur vyaas me kya rishta hai?",
+    "Circle ka ghera kya kehlata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Circle art",
+   "text": "Compass se 3 alag trijya ke circle banao. Har circle ki trijya aur vyaas likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "construction",
+    "compass",
+    "trijya (radius)",
+    "vyaas (diameter)",
+    "paridhi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Trijya 4 cm ho to vyaas kitna?",
+       "options": [
+        "8 cm",
+        "4 cm",
+        "2 cm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Circle ka ghera kya kehlata hai?",
+       "options": [
+        "paridhi",
+        "kshetrafal",
+        "trijya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Compass se kya banate hain?",
+       "options": [
+        "circle",
+        "khana",
+        "gaana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Vyaas 10 cm ho to trijya kitni?",
+       "a": "5 cm."
+      },
+      {
+       "q": "Ek circle banane ke liye kya zaroori hai?",
+       "a": "Kendra aur trijya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Compass se 6 cm trijya ka circle banao aur usme ek vyaas kheecho. Vyaas naap kar likho.",
+       "a": "Vyaas = 12 cm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Construction me scale se naapna aur compass se ghumana - dono zaroori hai."
+  }
+ ]
+}

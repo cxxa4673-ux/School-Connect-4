@@ -1,0 +1,171 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "The Case of the Fifth Word",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "The Case of the Fifth Word",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 3 - Mystery and Magic"
+  },
+  {
+   "type": "p",
+   "text": "Ek chhoti si gaon me ek bada rahasya tha - ek purane kuven ke paas ek pathar par likhe the sirf chaar shabd."
+  },
+  {
+   "type": "p",
+   "text": "Gaon ke bachche \"char shabd (four words)\" ko padh kar wapas aa gaye - \"Paani lo, mut karo, safai rakho, dhanyavaad.\""
+  },
+  {
+   "type": "p",
+   "text": "Lekin unke ek buzurg ne kaha - \"Yeh chhota pathar nahi, ek message hai - paanchwa shabd hi sabse zaroori hai.\""
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ne socha, khoda, khoja - aur paanchva shabd mila, patthar ke neeche, mitthi me dabba: \"Aage badho (pass it on)\"."
+  },
+  {
+   "type": "p",
+   "text": "Matlab - jo achhi baat mili, use aage badhao. Baat karne se hi paanchwa shabd jeevit rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ne gaon me ek jagriti abhiyaan chalaya - safai, paani, shiksha."
+  },
+  {
+   "type": "p",
+   "text": "Rahasya ka jawaab: gyaan bantta hai, tabhi badhta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "mystery",
+     "rahasya (correct: mystery)"
+    ],
+    [
+     "inscription",
+     "patthar par likha"
+    ],
+    [
+     "pass it on",
+     "aage badhao"
+    ],
+    [
+     "campaign",
+     "abhiyaan"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pathar par kaun se chaar shabd the?",
+    "Paanchwa shabd kahan mila?",
+    "Bachchon ne kya abhiyaan chalaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fifth word",
+   "text": "Apne class ke liye koi ek achhi baat chuno aur usse \"aage badhao\" - 5 doston ko batao. Unke naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mystery",
+    "clue",
+    "message",
+    "gyaan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pathar par kitne shabd the?",
+       "options": [
+        "4",
+        "5",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paanchwa shabd kya tha?",
+       "options": [
+        "Aage badho",
+        "Dhanyavaad",
+        "Safai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rahasya kahan chhupa tha?",
+       "options": [
+        "patthar ke neeche",
+        "kuven me",
+        "mandir me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Mystery\" ka matlab likho.",
+       "a": "Rahasya."
+      },
+      {
+       "q": "Bachchon ne khode hue sthaan par kya paaya?",
+       "a": "Ek dabba jisme paanchwa shabd likha tha."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Rahasya kahani ke 5 tadbhav (elements) likho.",
+       "a": "Rahasya, srot (clue), khoj, samadhaan, sabak."
+      },
+      {
+       "q": "Apni ek rahasya kahani ki 8 line likho.",
+       "a": "Apne shabdon me likho: Ek chhoti si gaon me ek bada rahasya tha - ek purane kuven ke paas ek pathar par likhe the sirf chaar shabd. Gaon ke bachche \"char shabd (four words)\" ko padh kar wapas aa gaye - \"Paani lo, mut karo, safai rakho, dhanyavaad.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Gyaan baantne se badhta hai."
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 2,
+  "chapterTitle": "Business Studies",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Business Studies",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Business Studies - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: business studies",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan."
+  },
+  {
+   "type": "p",
+   "text": "Management ke kaam: planning, organising, staffing, directing, controlling."
+  },
+  {
+   "type": "p",
+   "text": "Prabandhan ke siddhant - Fayol ke 14 siddhant aur Taylor ka scientific management."
+  },
+  {
+   "type": "p",
+   "text": "Vyavsayik paryavaran aur vishvikaran (globalisation) ka prabhav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Niyojan (planning) - uddeshya, strategi, niti aur kaaryakram."
+  },
+  {
+   "type": "p",
+   "text": "Sangathan (organising) - vibhajan, adhikar aur zimmedari, kendrikaran."
+  },
+  {
+   "type": "p",
+   "text": "Karmchari chayan (staffing) aur prashikshan (training)."
+  },
+  {
+   "type": "p",
+   "text": "Nirdeshan (directing) - netritva, prerana (motivation), sanchar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: business studies",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Niyantran (controlling) - manak aur antar, sudhaarak kadam."
+  },
+  {
+   "type": "p",
+   "text": "Vittiya prabandhan, marketing aur upbhokta sanrakshan (consumer protection)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Planning",
+     "kya aur kaise"
+    ],
+    [
+     "Organising",
+     "kaun karega"
+    ],
+    [
+     "Controlling",
+     "kaam sahi hua?"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mini manager",
+   "text": "Apne kamre ke safai ka plan (kaun, kab, kaise) likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "business studies"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Planning",
+     "kya aur kaise"
+    ],
+    [
+     "Organising",
+     "kaun karega"
+    ],
+    [
+     "Controlling",
+     "kaam sahi hua?"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kaam: Planning - kya aur kaise; Organising - kaun karega; Controlling - kaam sahi hua?",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Planning ka matlab kya hai?",
+         "a": "kya aur kaise"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Organising ka matlab kya hai?",
+         "a": "kaun karega"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kaam ke aadhaar par kaam aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: planning-controlling aur marketing mix - board me har saal."
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 8,
+  "chapterTitle": "Employability Skills: Self-management and Entrepreneurship",
+  "level": "secondary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Employability Skills: Self-management and Entrepreneurship",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Employability Skills: Self-management and Entrepreneurship (Information Technology) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: self-management, smart goal, entrepreneur, skill",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Atma-prabandhan - samay aur kaam manage karna."
+  },
+  {
+   "type": "p",
+   "text": "Lakshya (goal) SMART hona chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Udyamita (entrepreneurship) - naya kaam shuru karna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Risk aur mehnat entrepreneur ke saathi."
+  },
+  {
+   "type": "p",
+   "text": "Kaushal (skill) + vichaar = rojgar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: self-management, smart goal, entrepreneur, skill",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "S",
+     "specific"
+    ],
+    [
+     "M",
+     "measurable"
+    ],
+    [
+     "A",
+     "achievable"
+    ],
+    [
+     "T",
+     "time-bound"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My goal",
+   "text": "Apna ek SMART goal likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "self-management",
+    "smart goal",
+    "entrepreneur",
+    "skill"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "S",
+     "specific"
+    ],
+    [
+     "M",
+     "measurable"
+    ],
+    [
+     "A",
+     "achievable"
+    ],
+    [
+     "T",
+     "time-bound"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: S - specific; M - measurable; A - achievable; T - time-bound",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar S ka arth kya hai?",
+         "a": "specific"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar M ka arth kya hai?",
+         "a": "measurable"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

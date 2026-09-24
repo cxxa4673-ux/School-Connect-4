@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "The Address",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "The Address",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Snapshots - 2"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the address",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Marga Minco ki kahani - ek ladki apni maa ki purani dost (Mrs. Dorling) ke ghar jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Yudhh ke samay Mrs. Dorling ne unke ghar se saamaan lekar \"rakh\" liya tha."
+  },
+  {
+   "type": "p",
+   "text": "Ladki ko pata chalta hai - wo saamaan ab unke ghar ki shaan ban gaya hai."
+  },
+  {
+   "type": "p",
+   "text": "Mrs. Dorling ne usse pehchaana nahi - aur ladki ka bharama (trust) toot jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ladki samajh jaati hai - yaadein saamaan me nahi hoti."
+  },
+  {
+   "type": "p",
+   "text": "Ant me wo saamaan lene se inkaar kar deti hai - apne aap ko azaad (free) karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kahani vishwasghaat (betrayal), yaadein aur aatm-samman ki baat karti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: the address",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me \"theme of loss aur identity\" par sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Bhaav"
+   ],
+   "rows": [
+    [
+     "Ghar jaana",
+     "umeed"
+    ],
+    [
+     "Saamaan dekhna",
+     "dukh"
+    ],
+    [
+     "Pehchan na hona",
+     "vishwasghaat"
+    ],
+    [
+     "Chhod dena",
+     "azaadi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Memory box",
+   "text": "Ek purani cheez chuno aur usse judi yaad likho (6 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the address"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Ghar jaana",
+     "umeed"
+    ],
+    [
+     "Saamaan dekhna",
+     "dukh"
+    ],
+    [
+     "Pehchan na hona",
+     "vishwasghaat"
+    ],
+    [
+     "Chhod dena",
+     "azaadi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Charan: Ghar jaana - umeed; Saamaan dekhna - dukh; Pehchan na hona - vishwasghaat; Chhod dena - azaadi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Ghar jaana ka bhaav kya hai?",
+         "a": "umeed"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Saamaan dekhna ka bhaav kya hai?",
+         "a": "dukh"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Charan ke aadhaar par charan aur bhaav ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: yaadein vs saamaan aur vishwasghaat - 5 mark ka sawaal."
+  }
+ ]
+}

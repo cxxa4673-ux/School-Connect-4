@@ -1,0 +1,28 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Mathematics",
+  "tagline": "Bade akshar, rangeen chitra aur khel-khel me seekhna - NCERT ke adhyayon par aadharit (Maths)",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "coverArt": "books/assets/class1-maths-shapes-cover.jpg",
+ "howToUse": "Bade logon ke liye: har chapter chhote-chhote kadam me bata ho (pehle dekhna-ginna, phir likhna, phir sawaal). Har chapter me do jagah sawaal hain - \"Socho aur batao\" (padhte waqt muh se jawaab) aur \"Abhyas\" (likhne ke liye). Jawaab poore chapter ke baad \"Bade logon ke liye\" box me hain. Bachche ko rokna nahi, galti hone dena hai - phir dobara ginna sikhao.",
+ "chapters": [
+  "books/class1/maths/ch01-shapes-and-space.json",
+  "books/class1/maths/ch02-numbers-one-to-nine.json",
+  "books/class1/maths/ch03-addition.json",
+  "books/class1/maths/ch04-subtraction.json",
+  "books/class1/maths/ch05-numbers-ten-to-twenty.json",
+  "books/class1/maths/ch06-time.json",
+  "books/class1/maths/ch07-measurement.json",
+  "books/class1/maths/ch08-numbers-twenty-one-to-fifty.json",
+  "books/class1/maths/ch09-data-handling.json",
+  "books/class1/maths/ch10-patterns.json",
+  "books/class1/maths/ch11-numbers.json",
+  "books/class1/maths/ch12-money.json",
+  "books/class1/maths/ch13-how-many-times.json"
+ ]
+}

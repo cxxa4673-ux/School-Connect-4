@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Do Bailon ki Katha (Kahani)",
+  "level": "secondary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Do Bailon ki Katha (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Do Bailon ki Katha (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: bail, dosti, azaadi, daya",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Premchand ki kahani - do bail Hira aur Moti."
+  },
+  {
+   "type": "p",
+   "text": "Bailon ki dosti aur azaadi ki chah."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron me bhi bhaav aur samajh hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bandi (slavery) me rahna unhe manzoor nahi."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron ke prati daya (kindness) ka sandesh."
+  },
+  {
+   "type": "p",
+   "text": "Manushya aur pashu ke rishte ki gehrai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: bail, dosti, azaadi, daya",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: swatantrata, dosti aur karuna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bail",
+     "bullock"
+    ],
+    [
+     "Bandi",
+     "captivity"
+    ],
+    [
+     "Karuna",
+     "compassion"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Animal care",
+   "text": "Ek jaanvar ki madad karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bail",
+    "dosti",
+    "azaadi",
+    "daya"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Bail",
+     "bullock"
+    ],
+    [
+     "Bandi",
+     "captivity"
+    ],
+    [
+     "Karuna",
+     "compassion"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Bail - bullock; Bandi - captivity; Karuna - compassion",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Bail ka arth kya hai?",
+         "a": "bullock"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Bandi ka arth kya hai?",
+         "a": "captivity"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: patra ki bhaavna (emotion) likhna na bhoolo."
+  }
+ ]
+}

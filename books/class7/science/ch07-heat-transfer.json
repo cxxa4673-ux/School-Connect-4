@@ -1,0 +1,164 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Science",
+  "chapterNo": 7,
+  "chapterTitle": "Heat Transfer in Nature",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Heat Transfer in Nature",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Garmi ka safar - conduction, convection aur radiation!"
+  },
+  {
+   "type": "p",
+   "text": "Garam hota hamesha thande ki taraf jaata hai - ye vaigyanik niyam hai."
+  },
+  {
+   "type": "p",
+   "text": "Chaalakta (conduction): thos padarth me ushma ka safar - chamach garam hona."
+  },
+  {
+   "type": "p",
+   "text": "Sanvekshan (convection): drav/gas me garam hissa upar jaata hai, thanda neeche - paani ubalna, hawa ka chalna."
+  },
+  {
+   "type": "p",
+   "text": "Vikiran (radiation): bina madhyam ke ushma ka safar - sooraj ki garmi dharti tak pahunchti hai."
+  },
+  {
+   "type": "p",
+   "text": "Safed/chamakdar kapde garmi ko palat dete hain (garmi me aaram), kaale kapde sookh lete hain."
+  },
+  {
+   "type": "p",
+   "text": "Thermos flask garmi ko rokne ke liye teen tarike rokta hai - khaali deewarein, chamakdar coating aur dhakkan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Kahan",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Conduction",
+     "thos me",
+     "chamach garam"
+    ],
+    [
+     "Convection",
+     "drav/gas me",
+     "paani ubalna"
+    ],
+    [
+     "Radiation",
+     "bina madhyam",
+     "sooraj ki garmi"
+    ]
+   ],
+   "widths": [
+    150,
+    133,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ushma kis taraf jaati hai?",
+    "Conduction aur convection me kya farak hai?",
+    "Safed kapde garmi me achhe kyun hote hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Heat test",
+   "text": "Ek steel ka chamach aur ek lakdi ka chamach garam paani me rakho. 2 minute baad dono ko chhu kar dekho - kya farak hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ushma (heat)",
+    "chaalakta (conduction)",
+    "sanvekshan (convection)",
+    "vikiran (radiation)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chamach garam hona kaun sa tarika?",
+       "options": [
+        "conduction",
+        "convection",
+        "radiation"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sooraj ki garmi kis tarike se aati hai?",
+       "options": [
+        "radiation",
+        "conduction",
+        "convection"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Garmi kis taraf jaati hai?",
+       "options": [
+        "thande se garam",
+        "garam se thande",
+        "dono"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Convection ka ek udaharan do.",
+       "a": "Paani ubalna / hawa ka chalna."
+      },
+      {
+       "q": "Kaale kapde garmi me kyun bura lagta hai?",
+       "a": "Wo ushma sokh lete hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek thermos flask ka diagram banao aur likho wo garmi ko kaise rokta hai - 3 tarike.",
+       "a": "Khaali deewarein, chamakdar coating, dhakkan."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ushma hamesha garam se thande ki taraf - ye niyam yaad rakho."
+  }
+ ]
+}

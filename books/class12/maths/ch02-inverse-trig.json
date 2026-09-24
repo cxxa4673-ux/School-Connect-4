@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Inverse Trigonometric Functions",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Inverse Trigonometric Functions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Inverse Trigonometric Functions - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: inverse trigonometric functions",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sin, cos, tan ke inverse falan - sin^-1 x, cos^-1 x, tan^-1 x."
+  },
+  {
+   "type": "p",
+   "text": "Principal value branch - output ka mukhya antar (range) fix rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "sin^-1 x ka domain [-1, 1], range [-pi/2, pi/2]."
+  },
+  {
+   "type": "p",
+   "text": "cos^-1 x ka domain [-1, 1], range [0, pi]."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "tan^-1 x ka domain R, range (-pi/2, pi/2)."
+  },
+  {
+   "type": "p",
+   "text": "Mukhya sarvasamikayein (identities): sin^-1 x + cos^-1 x = pi/2."
+  },
+  {
+   "type": "p",
+   "text": "tan^-1 x + tan^-1 y = tan^-1 ((x+y)/(1-xy)) jab xy < 1."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: inverse trigonometric functions",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "2 tan^-1 x = tan^-1 (2x/(1-x^2))."
+  },
+  {
+   "type": "p",
+   "text": "Graphs yaad rakho - kaunsi rekha par kaunsa branch hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Falan",
+    "Domain",
+    "Range"
+   ],
+   "rows": [
+    [
+     "sin^-1",
+     "[-1,1]",
+     "[-pi/2, pi/2]"
+    ],
+    [
+     "cos^-1",
+     "[-1,1]",
+     "[0, pi]"
+    ],
+    [
+     "tan^-1",
+     "R",
+     "(-pi/2, pi/2)"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Angle hunt",
+   "text": "Apne ghar me 3 jagah 45°, 90° ka angle dhoondho - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "inverse trigonometric functions"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "sin^-1",
+     "[-1,1]"
+    ],
+    [
+     "cos^-1",
+     "[-1,1]"
+    ],
+    [
+     "tan^-1",
+     "R"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Falan: sin^-1 - [-1,1]; cos^-1 - [-1,1]; tan^-1 - R",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar sin^-1 ka domain kya hai?",
+         "a": "[-1,1]"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar cos^-1 ka domain kya hai?",
+         "a": "[-1,1]"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Falan ke aadhaar par falan aur domain ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: identities yaad rakho - sirf formula se 2-3 mark aa jaate hain."
+  }
+ ]
+}

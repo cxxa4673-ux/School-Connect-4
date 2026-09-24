@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 7,
+  "chapterTitle": "Psychology (Manovigyan)",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Psychology (Manovigyan)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Psychology (Manovigyan) - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: psychology (manovigyan)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Manovigyan - mann aur vyavhaar ka vigyan; Class 12 me vyavharik paksh."
+  },
+  {
+   "type": "p",
+   "text": "Vyaktitva (personality) - prakar aur mulyankan (tests)."
+  },
+  {
+   "type": "p",
+   "text": "Buddhi aur uske prakar: linguistic, logical, musical, kinesthetic."
+  },
+  {
+   "type": "p",
+   "text": "Mansik samasyayein: mansik taanav (stress) aur usse nibhana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mansik vikritiyan (disorders): anxiety, depression, schizophrenia."
+  },
+  {
+   "type": "p",
+   "text": "Chikitsa (therapy): psychotherapy aur dawa."
+  },
+  {
+   "type": "p",
+   "text": "Samajik manovigyan (social psychology) - drishtikon (attitudes) aur bhedbhav."
+  },
+  {
+   "type": "p",
+   "text": "Prasamuh (pro-social) vyavhaar aur madad karna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: psychology (manovigyan)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mansik swasthya - neend, sambandh aur khushi."
+  },
+  {
+   "type": "p",
+   "text": "Manovigyan ka upyog: swasthya, shiksha aur vyavsay."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Stress",
+     "exam ka darr"
+    ],
+    [
+     "Therapy",
+     "baatcheet se ilaaj"
+    ],
+    [
+     "Attitude",
+     "kisi cheez ke prati soch"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Calm minute",
+   "text": "Ek minute dhyan (meditation) karo aur kya mehsoos hua likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "psychology (manovigyan)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Stress",
+     "exam ka darr"
+    ],
+    [
+     "Therapy",
+     "baatcheet se ilaaj"
+    ],
+    [
+     "Attitude",
+     "kisi cheez ke prati soch"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Vishay: Stress - exam ka darr; Therapy - baatcheet se ilaaj; Attitude - kisi cheez ke prati soch",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Stress ka udaharan kya hai?",
+         "a": "exam ka darr"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Therapy ka udaharan kya hai?",
+         "a": "baatcheet se ilaaj"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Vishay ke aadhaar par vishay aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: stress aur therapy ke sawaal me example ke saath likho - poore marks."
+  }
+ ]
+}

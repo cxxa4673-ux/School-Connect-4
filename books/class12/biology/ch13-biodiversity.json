@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 13,
+  "chapterTitle": "Biodiversity and Conservation",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Biodiversity and Conservation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biodiversity and Conservation - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biodiversity and conservation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jaiv-vividhata (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata."
+  },
+  {
+   "type": "p",
+   "text": "Bharat mega-diverse desh - 2.4% dharti par 8% kilk (species)."
+  },
+  {
+   "type": "p",
+   "text": "Prakritik pattern: latitudinal aur altitudinal gradient - ameeri me zyada prakar."
+  },
+  {
+   "type": "p",
+   "text": "Kilk-vinash (extinction) - jaati ke khatm hone ke kaaran."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kilk-vinash ke kaaran: aawas ka nash, ati-shikar, pradushan, aakraman."
+  },
+  {
+   "type": "p",
+   "text": "Kilkon ka labh: khana, dawa, paryavaran santulan."
+  },
+  {
+   "type": "p",
+   "text": "Sanrakshan ke tarike: in-situ (national park, biosphere reserve) aur ex-situ (zoo, seed bank)."
+  },
+  {
+   "type": "p",
+   "text": "Hotspots - 34 hotspots, Bharat me 4 (Western Ghats, Himalaya, Indo-Burma, Sundaland/Nicobar)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: biodiversity and conservation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ramsar sthal (wetlands) aur unka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Hum sab mil kar bacha sakte hain - chhote kadam bade badlav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanrakshan",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "In-situ",
+     "national park, biosphere"
+    ],
+    [
+     "Ex-situ",
+     "zoo, seed bank"
+    ],
+    [
+     "Hotspot",
+     "Western Ghats"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bio survey",
+   "text": "Apne ghar ke aas-paas 10 jeev (paudhe/jaanvar) likho - 1 hafte me."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biodiversity and conservation"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "In-situ",
+     "national park, biosphere"
+    ],
+    [
+     "Ex-situ",
+     "zoo, seed bank"
+    ],
+    [
+     "Hotspot",
+     "Western Ghats"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sanrakshan: In-situ - national park, biosphere; Ex-situ - zoo, seed bank; Hotspot - Western Ghats",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar In-situ ka udaharan kya hai?",
+         "a": "national park, biosphere"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Ex-situ ka udaharan kya hai?",
+         "a": "zoo, seed bank"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Sanrakshan ke aadhaar par sanrakshan aur udaharan ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: hotspots, in-situ/ex-situ aur extinction ke kaaran - teenon yaad karo."
+  }
+ ]
+}

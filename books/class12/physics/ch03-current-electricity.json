@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 3,
+  "chapterTitle": "Current Electricity",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Current Electricity",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Current Electricity - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: current electricity",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta."
+  },
+  {
+   "type": "p",
+   "text": "Ohm ka niyam: V = IR (sthir taap par); R = rho L / A."
+  },
+  {
+   "type": "p",
+   "text": "Pratirodh (resistivity) padarth par nirbhar; taap badhne par dhatu ka rho badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Pratirodh ke sanyojan: shreni R = R1 + R2; samantar 1/R = 1/R1 + 1/R2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: current electricity"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kirchhoff ke niyam: sanrakshan (junction) aur volta chakra (loop) - kramsh."
+  },
+  {
+   "type": "p",
+   "text": "Wheatstone seet (bridge) santulit ho to P/Q = R/S."
+  },
+  {
+   "type": "p",
+   "text": "Potentiometer se EMF aur antar pratiridh (internal resistance) naapna."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut urja aur shakti: P = VI = I^2 R = V^2/R; bijli ka bill kWh me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Torch ki do battery (shreni) aur ek - kya farak dikhta hai? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Taap prabhav (heating effect) aur upyog: heater, bulb, fuse."
+  },
+  {
+   "type": "p",
+   "text": "Drift veg aur pratiridh ka sambandh - v_d = I / (n A e)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Ohm niyam",
+     "V = I R"
+    ],
+    [
+     "Pratirodh",
+     "rho L / A"
+    ],
+    [
+     "Shakti",
+     "V I = I^2 R"
+    ],
+    [
+     "Shreni R",
+     "R1 + R2"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Series-parallel",
+   "text": "Torch ki do battery (shreni) aur ek - kya farak dikhta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "current electricity"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Ohm niyam",
+     "V = I R"
+    ],
+    [
+     "Pratirodh",
+     "rho L / A"
+    ],
+    [
+     "Shakti",
+     "V I = I^2 R"
+    ],
+    [
+     "Shreni R",
+     "R1 + R2"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Ohm niyam - V = I R; Pratirodh - rho L / A; Shakti - V I = I^2 R; Shreni R - R1 + R2",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Ohm niyam ka sutra kya hai?",
+         "a": "V = I R"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Pratirodh ka sutra kya hai?",
+         "a": "rho L / A"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Ohm niyam, R ke sanyojan aur shakti ke numerical - har saal."
+  }
+ ]
+}

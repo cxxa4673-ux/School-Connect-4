@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Winds of Change | Canvas of Soil",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Winds of Change | Canvas of Soil",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 3"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: change, soil, conservation, harvest",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi."
+  },
+  {
+   "type": "p",
+   "text": "Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\""
+  },
+  {
+   "type": "p",
+   "text": "Gaon walon ne gaddhe khode, chhote bandh banaye, aur mitti ki upjaoo shakti badhai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: change, soil, conservation, harvest"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Agle saal baarish aayi - paani zameen me gaya, fasal lagi, aur gaon wapas hara bhara ho gaya."
+  },
+  {
+   "type": "p",
+   "text": "Badlav ki hawa (winds of change) chhote kadam se aayi thi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne aangan ya bagiche ki mitti lo. Paani ka ek glass daalo - kitni der me paani neeche gaya? Mitti ke bare me 5 line likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Canvas of Soil\": Mitti ek kala hai - usmein hamare puravajon ka pasina aur aane wale kal ke sapne chhupe hain. The poem ka saar: mitti ko samman do."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "winds of change",
+     "badlav ki hawa"
+    ],
+    [
+     "soil",
+     "mitti"
+    ],
+    [
+     "harvest",
+     "fasal"
+    ],
+    [
+     "conservation",
+     "sanrakshan"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Soil test",
+   "text": "Apne aangan ya bagiche ki mitti lo. Paani ka ek glass daalo - kitni der me paani neeche gaya? Mitti ke bare me 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "change",
+    "soil",
+    "conservation",
+    "harvest"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "winds of change",
+     "badlav ki hawa"
+    ],
+    [
+     "soil",
+     "mitti"
+    ],
+    [
+     "harvest",
+     "fasal"
+    ],
+    [
+     "conservation",
+     "sanrakshan"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: winds of change - badlav ki hawa; soil - mitti; harvest - fasal; conservation - sanrakshan",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar winds of change ka matlab kya hai?",
+         "a": "badlav ki hawa"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar soil ka matlab kya hai?",
+         "a": "mitti"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chhoti koshish se bada badlav aata hai."
+  }
+ ]
+}

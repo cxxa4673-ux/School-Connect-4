@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 16,
+  "chapterTitle": "Indian Art: Mughal and Rajput Miniature",
+  "level": "middle"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Indian Art: Mughal and Rajput Miniature",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Indian Art: Mughal and Rajput Miniature (Art Education) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Mughal chitrakala - darbar, shikar aur prakriti."
+  },
+  {
+   "type": "p",
+   "text": "Rajput chitrakala - radha-krishna aur ritiyan."
+  },
+  {
+   "type": "p",
+   "text": "Miniature chhote aakaar me badi detail."
+  },
+  {
+   "type": "p",
+   "text": "Pahad ki chitrakala - Basohli, Kangra."
+  },
+  {
+   "type": "p",
+   "text": "Sone ka rang aur minute detail unki pehchaan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shaili",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Mughal",
+     "darbar"
+    ],
+    [
+     "Rajput",
+     "bhakti"
+    ],
+    [
+     "Kangra",
+     "prakriti"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mughal chitrkala me kya dikhta hai?",
+    "Miniature ka matlab?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Miniature sketch",
+   "text": "Ek chhota miniature-style chitr banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mughal",
+    "rajput",
+    "miniature",
+    "kangra"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Indian Art: Mughal and Rajput Miniature ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Mughal chitrakala - darbar, shikar aur prakriti",
+        "Ye baat paath me nahi aati",
+        "Iska Indian Art: Mughal and Rajput Miniature se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Indian Art: Mughal and Rajput Miniature ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Rajput chitrakala - radha-krishna aur ritiyan",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Indian Art: Mughal and Rajput Miniature ke bare me ek line likho.",
+       "a": "Mughal chitrakala - darbar, shikar aur prakriti"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: mughal"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Indian Art: Mughal and Rajput Miniature par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

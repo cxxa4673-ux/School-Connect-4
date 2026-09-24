@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 15,
+  "chapterTitle": "Body Fluids and Circulation",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Body Fluids and Circulation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Body Fluids and Circulation - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: body fluids and circulation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets."
+  },
+  {
+   "type": "p",
+   "text": "RBC me haemoglobin - O2 ka parivahan; WBC - raksha; platelets - khun ka jamaav (clotting)."
+  },
+  {
+   "type": "p",
+   "text": "Rakt samooh (blood groups): A, B, AB, O - AB universal donor? Actually O donor, AB receiver."
+  },
+  {
+   "type": "p",
+   "text": "Hriday (heart) ke 4 kaksh: do atrika (atria) aur do nilay (ventricles)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hriday ki dhak-dhak (heartbeat) - SA node (pacemaker) se."
+  },
+  {
+   "type": "p",
+   "text": "Rakt-vahika (circulation): do chakra - hriday-phpus (pulmonary) aur shareerik (systemic)."
+  },
+  {
+   "type": "p",
+   "text": "Hriday ka cardiac cycle (0.8 s): systole aur diastole."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: body fluids and circulation",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Rakt chap (BP) 120/80 mmHg; ECG se hriday ka parikshan."
+  },
+  {
+   "type": "p",
+   "text": "Lympt (lymph) - uttak taral (tissue fluid) ka bahav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "RBC",
+     "O2 parivahan"
+    ],
+    [
+     "WBC",
+     "raksha"
+    ],
+    [
+     "Platelets",
+     "khun jamaav"
+    ],
+    [
+     "Plasma",
+     "poshan aur hormone"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Heart model",
+   "text": "Mitti/clay se hriday ka model banao aur 4 kaksh dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "body fluids and circulation"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "RBC",
+     "O2 parivahan"
+    ],
+    [
+     "WBC",
+     "raksha"
+    ],
+    [
+     "Platelets",
+     "khun jamaav"
+    ],
+    [
+     "Plasma",
+     "poshan aur hormone"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bhaag: RBC - O2 parivahan; WBC - raksha; Platelets - khun jamaav; Plasma - poshan aur hormone",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar RBC ka kaam kya hai?",
+         "a": "O2 parivahan"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar WBC ka kaam kya hai?",
+         "a": "raksha"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Bhaag ke aadhaar par bhaag aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: hriday ke kaksh, valve aur circulation ke chakra - diagram ke saath yaad karo."
+  }
+ ]
+}

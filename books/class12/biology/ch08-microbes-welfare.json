@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 8,
+  "chapterTitle": "Microbes in Human Welfare",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Microbes in Human Welfare",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Microbes in Human Welfare - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: microbes in human welfare",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sukshmjeev (microbes) - dhoomrapaan (invisible) par bahut upyogi."
+  },
+  {
+   "type": "p",
+   "text": "Ghar me: dahi, achaar, idli, dosa, cheese, bread - microbes se."
+  },
+  {
+   "type": "p",
+   "text": "Udyog me: alcohol, wine, beer, penicillin, citric acid."
+  },
+  {
+   "type": "p",
+   "text": "Sewage (gandhe paani) ka upchar - aerobic aur anaerobic microbes."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: microbes in human welfare"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Biogas (gobar gas) - Methanogens se."
+  },
+  {
+   "type": "p",
+   "text": "Biocontrol - keede ka dushman jeev (ladybird, Bacillus thuringiensis)."
+  },
+  {
+   "type": "p",
+   "text": "Bio-khaad (fertilizer) - Rhizobium, Azotobacter, cyanobacteria."
+  },
+  {
+   "type": "p",
+   "text": "Mushroom aur spirulina - poshak khana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ghar me dahi jamau - kitne ghante me jama? 5 line likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Mycorrhiza - paudhe aur fungus ka mitrata."
+  },
+  {
+   "type": "p",
+   "text": "Rog ka ilaaj aur janjivan me sukshmjeev ka yogdan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Utpad",
+    "Sukshmjeev"
+   ],
+   "rows": [
+    [
+     "Dahi",
+     "Lactobacillus"
+    ],
+    [
+     "Beer",
+     "Saccharomyces"
+    ],
+    [
+     "Penicillin",
+     "Penicillium"
+    ],
+    [
+     "Biogas",
+     "Methanogens"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Microbe kitchen",
+   "text": "Ghar me dahi jamau - kitne ghante me jama? 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "microbes in human welfare"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Dahi",
+     "Lactobacillus"
+    ],
+    [
+     "Beer",
+     "Saccharomyces"
+    ],
+    [
+     "Penicillin",
+     "Penicillium"
+    ],
+    [
+     "Biogas",
+     "Methanogens"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Utpad: Dahi - Lactobacillus; Beer - Saccharomyces; Penicillin - Penicillium; Biogas - Methanogens",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Dahi ka sukshmjeev kya hai?",
+         "a": "Lactobacillus"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Beer ka sukshmjeev kya hai?",
+         "a": "Saccharomyces"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Utpad ke aadhaar par utpad aur sukshmjeev ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: microbe-utpad ki jodi yaad rakho - table me likhna sabse aasan."
+  }
+ ]
+}

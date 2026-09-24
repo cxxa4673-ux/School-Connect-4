@@ -1,0 +1,370 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 9,
+  "chapterTitle": "Light - Reflection and Refraction",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Light - Reflection and Refraction",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Prakash ka niyam, darpan ka jadu aur lens ka hisaab."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, assertion-reason, numerical (darpan/lens formula), ray diagram, case study ke prashn aate hain.",
+    "Zaroori: darpan aur lens formula, aavardhan (magnification), prakash ka apvartan aur nimnja, refraction ke niyam aur lens ki power",
+    "Board me marks: 7-9"
+   ],
+   "lines": [
+    [
+     "Unit",
+     "Unit III - Natural Phenomena"
+    ],
+    [
+     "Marks in paper",
+     "7-9"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prakash seedhi line me chalta hai. Reflection ke niyam: aapattan kone = paravartan kone; kiran, normal aur paravartit kiran ek hi tal me."
+  },
+  {
+   "type": "p",
+   "text": "Samtal darpan: pratibimb aabhasi (virtual), seedha, barabar; gol darpan avatal (concave) aur uttal (convex) hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Vakrata trijya (R) = 2 x focus doori (f) - R = 2f."
+  },
+  {
+   "type": "p",
+   "text": "Darpan sutra: 1/v + 1/u = 1/f ; aavardhan m = -v/u (h'/h)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Refraction me kiran kyun mud jaati hai?",
+    "Lens ki power ka matlab kya hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Refraction ke niyam (Snell): sin i / sin r = n (apvartanank) - n = c/v."
+  },
+  {
+   "type": "p",
+   "text": "Lens sutra: 1/v - 1/u = 1/f; lens ki kshamta P = 1/f (meter me) - unit dioptre (D)."
+  },
+  {
+   "type": "p",
+   "text": "Chinh sanket (sign convention): doori darpan/lens ke pole se naapi jaati hai; aapatti kiran ki taraf ki doori negative."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Kis sthiti me sangam lens chhota aur ulta pratibimb banata hai?",
+    "Antar darpan ka upyog kahan-kahan hota hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Numerical ke liye: pehle diye gaye maan likho, unit meter me badlo, phir sutra me rakho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Yantra",
+    "f ka chinh",
+    "Pratibimb"
+   ],
+   "rows": [
+    [
+     "Avatal darpan",
+     "f negative",
+     "paas me bada, door me chhota/real"
+    ],
+    [
+     "Uttal darpan",
+     "f positive",
+     "chhota, virtual"
+    ],
+    [
+     "Convex lens",
+     "f positive",
+     "real/ virtual"
+    ],
+    [
+     "Concave lens",
+     "f negative",
+     "chhota, virtual"
+    ]
+   ],
+   "widths": [
+    170,
+    130,
+    183
+   ]
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Kiranon ka path - reflection aur refraction."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Reflection ke 2 niyam likho.",
+    "R aur f ka rishta likho.",
+    "Dioptre kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Lens focus",
+   "text": "Ek convex lens se dhoop ko kaagaz par jama karo - jahan sabse chhota bindu bane wahi focus hai. Doori naapo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "reflection",
+    "refraction",
+    "darpan sutra",
+    "lens sutra",
+    "dioptre"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "mistake",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Chinh (sign) convention galat lagana - saare doori darpan/lens ke saamne ki -ve hoti hain.",
+    "Formula me u aur v ki jagah badal dena - pehle likho \"kya diya hai, kya nikalna hai\".",
+    "Ray diagram me tirth bindu (F) galat jagah lagana."
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Samtal darpan",
+     "f = infinity, pratibimb aabhasi, same size"
+    ],
+    [
+     "Antar darpan",
+     "f -ve; paas ki cheez bada, door ki ulta chhota"
+    ],
+    [
+     "Sangam lens",
+     "f +ve; power +ve; microscope, door-drishti"
+    ],
+    [
+     "Darpan formula",
+     "1/v + 1/u = 1/f, m = -v/u"
+    ],
+    [
+     "Lens formula",
+     "1/v - 1/u = 1/f, P = 1/f (m)"
+    ],
+    [
+     "Snell ka niyam",
+     "sin i / sin r = n (fixed)"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given - To find - Formula - Solution - Answer (unit ke saath)\" likho; ray diagram pencil se aur seedha banao."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Assertion-Reason",
+     "marks": "1",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Assertion (A): Samtal darpan me bana pratibimb aabhasi aur seedha hota hai.   Reason (R): Samtal darpan se prakash ka paravartan hota hai aur pratibimb darpan ke peeche banta hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Antar (concave) darpan ka upyog daant ke doctor (dentist) karte hain.   Reason (R): Antar darpan paas rakhi cheez ka bada aur seedha pratibimb banata hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Sangam (convex) lens ki power negative hoti hai.   Reason (R): Sangam lens ki focal length positive hoti hai, isliye power bhi positive hoti hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Assertion (A): Kaanch (glass) se hawa me jaate prakash ki kiran abhilamb se door hatti hai.   Reason (R): Viraal (rarer) madhyam me jaate waqt kiran abhilamb se door hatti hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      }
+     ],
+     "instruction": "Dono kathan padho aur sahi vikalp chuno."
+    },
+    {
+     "name": "Section B. Bahut chhote uttar",
+     "marks": "1",
+     "items": [
+      {
+       "q": "Samtal darpan ka focal length kitna hota hai?",
+       "a": "Infinity (anant)."
+      },
+      {
+       "q": "Lens ki power ka SI maatrak likho.",
+       "a": "Dioptre (D)."
+      },
+      {
+       "q": "Prakash ki chaal nirvat me kitni hoti hai?",
+       "a": "3 x 10^8 m/s."
+      }
+     ]
+    },
+    {
+     "name": "Section C. Sankhyatmak prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Ek antar darpan ki focal length 15 cm hai. Vastu 30 cm par rakhi hai. Pratibimb kahan banega aur kaisa?",
+       "a": "1/v + 1/u = 1/f; u = -30, f = -15 -> v = -30 cm. Pratibimb darpan ke saamne 30 cm par, asli, ulta aur same size ka."
+      },
+      {
+       "q": "Ek sangam lens ki focal length 20 cm hai. Power nikalo.",
+       "a": "P = 1/f(m) = 1/0.20 = +5 D."
+      }
+     ],
+     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+    },
+    {
+     "name": "Section D. Laghu uttariya prashn",
+     "marks": "3",
+     "items": [
+      {
+       "q": "Refraction ke niyam likho aur ek udaharan do.",
+       "a": "Aapatn kiran, apvartit kiran aur abhilamb ek hi tal me hote hain; sin i / sin r = constant (Snell ka niyam). Udaharan: paani me rakhi pencil mudi dikhti hai."
+      },
+      {
+       "q": "Kis sthiti me sangam lens asli, ulta aur bada pratibimb banata hai? Chitr ke saath likho.",
+       "a": "Jab vastu 2F aur F ke beech ho - pratibimb 2F ke baahar, asli, ulta aur bada banta hai."
+      },
+      {
+       "q": "Lens aur darpan ke formula me kya farak hai? Chaar had (sign convention) likho.",
+       "a": "Darpan: 1/v + 1/u = 1/f; lens: 1/v - 1/u = 1/f. Chinh: doosri taraf ki doori +ve, saamne -ve, unchaai upar +ve."
+      }
+     ]
+    },
+    {
+     "name": "Section E. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Ek vidyarthi ne ek antar darpan (f = 10 cm) liya aur ek candle usse 5 cm door rakhi. Usne dekha ki pratibimb bada aur seedha bana. Phir usne candle 25 cm door rakhi.",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Pehli sthiti me pratibimb kaisa tha?",
+         "a": "Aabhasi, seedha aur bada (aavardhan > 1) - kyunki vastu F ke andar hai."
+        },
+        {
+         "label": "(b)",
+         "q": "Doosri sthiti me pratibimb kaisa hoga?",
+         "a": "Asli, ulta aur chhota - vastu F aur 2F ke baahar (2F se door) hai."
+        },
+        {
+         "label": "(c)",
+         "q": "Pehli sthiti me lens ka kaam kaise hota hai?",
+         "a": "Ye microscope (aavardhak) ki tarah kaam karta hai - chhoti cheez badi dikhti hai."
+        },
+        {
+         "label": "(d)",
+         "q": "Darpan ka aavardhan ka formula likho.",
+         "a": "m = -v/u (darpan), m = v/u (lens)."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section F. Prayog / practical adharit prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Prakash ke ek kiran ko lens se guzaarne par kinare se aane wali kiran ka rasta kaisa hota hai?",
+       "a": "Sangam lens me kiran abhilamb ki taraf murti hai aur focal point par milti hai."
+      }
+     ]
+    },
+    {
+     "name": "Section G. Kaushal (competency) adharit prashn",
+     "marks": "4",
+     "items": [
+      {
+       "q": "Dhoop me kaagaz jalane ke liye kaun sa lens chahiye aur kaise?",
+       "a": "Sangam (convex) lens - sooraj ki kiranein focal point par jama hoti hain, isliye wahan kaagaz garam hokar jal jaata hai."
+      },
+      {
+       "q": "PaanI ke pool me taire hue vyakti ki gehraai asli se kam dikhti hai - kyun?",
+       "a": "Prakash ke apvartan (refraction) ke karan - paani se hawa me aate waqt kiran abhilamb se door hatti hai, isliye aabhasi gehraai kam dikhti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: numerical me sign (+/-) likhna mat bhoolo - warna poora answer galat."
+  }
+ ]
+}

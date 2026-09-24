@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 20,
+  "chapterTitle": "Reedh ki Haddi (Ekanki - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Reedh ki Haddi (Ekanki - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Reedh ki Haddi (Ekanki - Kritika) - ekanki | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: dahej, ekanki, shiksha, sudhar",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Jagdish Chandra Mathur ki ekanki - dahej (dowry) ki samasya."
+  },
+  {
+   "type": "p",
+   "text": "Ladki ki shiksha aur swatantrata."
+  },
+  {
+   "type": "p",
+   "text": "Samajik kuriti (social evil) par vyang."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Patra ke samvad aur natak ka andaaz."
+  },
+  {
+   "type": "p",
+   "text": "Ekanki ka ant aur sandesh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: dahej, ekanki, shiksha, sudhar",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: samajik sudhar, dahej aur natak kala."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Ekanki",
+     "one-act play"
+    ],
+    [
+     "Dahej",
+     "dowry"
+    ],
+    [
+     "Kuriti",
+     "evil practice"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Anti-dowry pledge",
+   "text": "Dahej na lene ka sankalp likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dahej",
+    "ekanki",
+    "shiksha",
+    "sudhar"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Ekanki",
+     "one-act play"
+    ],
+    [
+     "Dahej",
+     "dowry"
+    ],
+    [
+     "Kuriti",
+     "evil practice"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Ekanki - one-act play; Dahej - dowry; Kuriti - evil practice",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Ekanki ka arth kya hai?",
+         "a": "one-act play"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Dahej ka arth kya hai?",
+         "a": "dowry"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: ekanki ke patra aur unke sambandh likho."
+  }
+ ]
+}

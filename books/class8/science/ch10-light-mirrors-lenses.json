@@ -1,0 +1,174 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 10,
+  "chapterTitle": "Light: Mirrors and Lenses",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Light: Mirrors and Lenses",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Parchhai se aage - mirror aur lens ka kamaal!"
+  },
+  {
+   "type": "p",
+   "text": "Prakash seedhi line me chalta hai; kisi cheez se takra kar palat jaata hai - reflection."
+  },
+  {
+   "type": "p",
+   "text": "Reflection ke 2 niyam: aapattan kone (i) = paravartan kone (r); aapatti kiran, paravartit kiran aur normal ek hi tal me hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Samtal darpan (plane mirror): seedha pratibimb, barabar aakar, par bayen-dahine palat jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Gol darpan: avatal (concave) andar dhansa - aakar bada dikhata hai (dentist ka mirror); uttal (convex) bahar ubhra - chhota par zyada jagah dikhata hai (gadi ka side mirror)."
+  },
+  {
+   "type": "p",
+   "text": "Lens: avatal lens (convex) prakashein ek jagah jama karta hai - aag lagane wala lens; avatal (concave) phailaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Prakash paani me tede (refraction) - isliye paani me pada sikka upar uthta dikhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Aankh: lens ki tarah kaam karti hai; myopia (door nahi dikhta) aur hypermetropia (paas nahi dikhta) - chashme se theek."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Yantra",
+    "Kaisa pratibimb",
+    "Upyog"
+   ],
+   "rows": [
+    [
+     "Samtal darpan",
+     "seedha, barabar",
+     "ghar, dukaan"
+    ],
+    [
+     "Avatal darpan",
+     "bada, sidha (paas se)",
+     "dentist, torch"
+    ],
+    [
+     "Uttal darpan",
+     "chhota, seedha",
+     "gadi ka side mirror"
+    ],
+    [
+     "Convex lens",
+     "aakar badla",
+     "chashma, microscope"
+    ]
+   ],
+   "widths": [
+    170,
+    170,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Reflection ke 2 niyam likho.",
+    "Gadi ka side mirror kaisa hota hai?",
+    "Myopia kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mirror maze",
+   "text": "Ek samtal darpan lo aur shabd ka image dekho. Ab darpan ke do tukde 90° par rakho - kitne image dikhte hain? Gino."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "reflection",
+    "concave",
+    "convex",
+    "lens",
+    "refraction"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "i = r kaunsa niyam?",
+       "options": [
+        "reflection",
+        "refraction",
+        "dispersion"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Side mirror kaisa darpan?",
+       "options": [
+        "uttal",
+        "avatal",
+        "samtal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Myopia me kya nahi dikhta?",
+       "options": [
+        "door",
+        "paas",
+        "rang"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Concave mirror ka ek upyog likho.",
+       "a": "Dentist ka mirror / torch."
+      },
+      {
+       "q": "Refraction kya hai?",
+       "a": "Prakash ka ek madhyam se doosre me jaate waqt mudna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek samtal darpan me apna image dekh kar 4 baatein likho (aakar, seedha/ulta, doori, bayen-dahina).",
+       "a": "Aakar barabar, seedha, darpan ke peeche barabar doori par, bayen-dahina palta hua."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Prakash seedhi chal kar mirror-lens par mudta hai."
+  }
+ ]
+}

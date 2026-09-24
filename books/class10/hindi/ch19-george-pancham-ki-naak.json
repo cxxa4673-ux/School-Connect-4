@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 19,
+  "chapterTitle": "George Pancham ki Naak (Kahani - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "George Pancham ki Naak (Kahani - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "George Pancham ki Naak (Kahani - Kritika) - kahani | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: george pancham, naak, vyang, rajneeti",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kamleshwar ki kahani - vyang aur samajik aakrosh."
+  },
+  {
+   "type": "p",
+   "text": "Netaji aur murti (statue) ke rajneeti ka vyang."
+  },
+  {
+   "type": "p",
+   "text": "Samasyaon se bhaagne ki manovritti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vyang (satire) ki tez dhaar."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me chust (crisp) aur halka-halka vyang."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: george pancham, naak, vyang, rajneeti",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishay: rajneeti, vyang aur samajik chinta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Vyang",
+     "satire"
+    ],
+    [
+     "Aakrosh",
+     "anger"
+    ],
+    [
+     "Manovritti",
+     "attitude"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Satire write",
+   "text": "Ek samajik samasya par vyang likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "george pancham",
+    "naak",
+    "vyang",
+    "rajneeti"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Kavi, rachna aur alankar",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Vyang",
+     "satire"
+    ],
+    [
+     "Aakrosh",
+     "anger"
+    ],
+    [
+     "Manovritti",
+     "attitude"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Vyang - satire; Aakrosh - anger; Manovritti - attitude",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Vyang ka arth kya hai?",
+         "a": "satire"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Aakrosh ka arth kya hai?",
+         "a": "anger"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vyang ka lakshya likhna zaroori hai - warna marks kam."
+  }
+ ]
+}

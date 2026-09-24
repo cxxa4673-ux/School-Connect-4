@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Mathematics",
+  "chapterNo": 14,
+  "chapterTitle": "How Big? How Heavy?",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "How Big? How Heavy?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek kilo loha aur ek kilo rui - dono barabar wazan ke!"
+  },
+  {
+   "type": "p",
+   "text": "Wazan aur aayatan (volume) alag cheezein hain. 1 litre paani ka wazan 1 kg hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Bade dabbe ka aayatan = lambai x chaurai x unchai."
+  },
+  {
+   "type": "p",
+   "text": "Mitti, ret, paani - inhe litre ya cubic metre me naapte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Wazan / Aayatan"
+   ],
+   "rows": [
+    [
+     "1 litre paani",
+     "1 kg"
+    ],
+    [
+     "10 litre paani",
+     "10 kg"
+    ],
+    [
+     "2 x 1 x 1 m dabba",
+     "2 cubic m"
+    ],
+    [
+     "1 m x 1 m x 1 m",
+     "1000 litre"
+    ]
+   ],
+   "widths": [
+    230,
+    253
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "1 litre paani ka wazan kitna?",
+    "Aayatan kaise nikalte hain?",
+    "Ek bada aur ek chhota bag - kaun bhara lagega?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Weight guess",
+   "text": "Ghar ki 5 cheezein uthao (kitab, aalu, chappal, bottle, kapda) aur andaza lagao. Phir tarazu se check karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "wazan (weight)",
+    "aayatan (volume)",
+    "litre",
+    "cubic metre"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 litre paani ka wazan?",
+       "options": [
+        "1 kg",
+        "100 g",
+        "10 kg"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2 m x 3 m x 1 m dabbe ka aayatan?",
+       "options": [
+        "6 cubic m",
+        "5 cubic m",
+        "7 cubic m"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Volume kaise nikalte hain?",
+       "options": [
+        "lambai x chaurai x unchai",
+        "lambai + chaurai",
+        "wazan x 2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "5 litre paani ka wazan kitna hoga?",
+       "a": "5 kg."
+      },
+      {
+       "q": "500 ml kitne litre hota hai?",
+       "a": "0.5 litre (aadha litre)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek tank 2 m x 1 m x 1 m hai. Usme kitna litre paani aa jayega? Kaise nikala - likho.",
+       "a": "2000 litre."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Wazan aur aayatan dono naap hain - par alag cheezon ke liye."
+  }
+ ]
+}

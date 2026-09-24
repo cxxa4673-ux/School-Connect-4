@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 13,
+  "chapterTitle": "Oscillations",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Oscillations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Oscillations - concept + numerical, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: oscillations",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dolan (oscillation) - bar-bar aage-peeche gati, ek samay (period T) me."
+  },
+  {
+   "type": "p",
+   "text": "Aavart kaal (period) T, aavritti (frequency) f = 1/T; konik aavritti omega = 2 pi f."
+  },
+  {
+   "type": "p",
+   "text": "Aavart gati (simple harmonic motion, SHM): tvaran a = -omega^2 x - bal visthapan ke samanupati aur ulta."
+  },
+  {
+   "type": "p",
+   "text": "SHM ke samikaran: x = A sin(omega t + phi); v = A omega cos(...); a = -A omega^2 sin(...)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Visthapan (velocity) adhiktam kendra par, tvaran adhiktam sira (extreme) par."
+  },
+  {
+   "type": "p",
+   "text": "Spring ka dolan: T = 2 pi sqrt(m/k)."
+  },
+  {
+   "type": "p",
+   "text": "Pendulum ka dolan: T = 2 pi sqrt(L/g) - chhote kone ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Urja: kul urja = (1/2) k A^2 - sthir; KE aur PE ke beech badalti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: oscillations",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ainakee (free) dolan, awamandit (damped) dolan (aayam kam hoti), aur majboor (forced) dolan (resonance)."
+  },
+  {
+   "type": "p",
+   "text": "Practical: ghadi (pendulum), sarangi ki taar, jhoola, aur dam ke paani ke dolan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vastu",
+    "Aavart kaal T"
+   ],
+   "rows": [
+    [
+     "Spring",
+     "2 pi sqrt(m/k)"
+    ],
+    [
+     "Pendulum",
+     "2 pi sqrt(L/g)"
+    ],
+    [
+     "SHM (any)",
+     "2 pi / omega"
+    ]
+   ],
+   "widths": [
+    170,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pendulum home lab",
+   "text": "Ek dhaage par sikka bandho, 20 dolan ka samay naapo, T nikaalo aur L badal kar dekho. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "oscillations"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Spring",
+     "2 pi sqrt(m/k)"
+    ],
+    [
+     "Pendulum",
+     "2 pi sqrt(L/g)"
+    ],
+    [
+     "SHM (any)",
+     "2 pi / omega"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Vastu: Spring - 2 pi sqrt(m/k); Pendulum - 2 pi sqrt(L/g); SHM (any) - 2 pi / omega",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Spring ka aavart kaal t kya hai?",
+         "a": "2 pi sqrt(m/k)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Pendulum ka aavart kaal t kya hai?",
+         "a": "2 pi sqrt(L/g)"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Vastu ke aadhaar par vastu aur aavart kaal t ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: SHM ke teen samikaran + spring/pendulum ka T - sabse zaroori."
+  }
+ ]
+}

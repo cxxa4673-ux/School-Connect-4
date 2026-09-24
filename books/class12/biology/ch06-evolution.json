@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 6,
+  "chapterTitle": "Evolution",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Evolution",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Evolution - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: evolution",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vikasvad (evolution) - jeevon me samay ke saath badlav."
+  },
+  {
+   "type": "p",
+   "text": "Charles Darwin - prakrutik vran (natural selection) ka siddhant; HMS Beagle ki yatra."
+  },
+  {
+   "type": "p",
+   "text": "Lamarck ka siddhant aur uski kami."
+  },
+  {
+   "type": "p",
+   "text": "Praman: jeevashm (fossils), homologous aur analogous ang."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Homologous ang - ek purvaj se alag kaam (haath, wing)."
+  },
+  {
+   "type": "p",
+   "text": "Analogous ang - alag purvaj se same kaam (pakshi ki wing, keede ki wing)."
+  },
+  {
+   "type": "p",
+   "text": "Karyavikas (adaptive radiation) - Darwin ke finches."
+  },
+  {
+   "type": "p",
+   "text": "Manav ka vikas (human evolution) - Ramapithecus, Australopithecus, Homo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: evolution",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hardy-Weinberg ka siddhant - population me gene frequency sthir."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"praman aur siddhant\" ke sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Praman",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Fossil",
+     "purane jeev ke avshesh"
+    ],
+    [
+     "Homologous",
+     "same dhanch, alag kaam"
+    ],
+    [
+     "Analogous",
+     "alag dhanch, same kaam"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fossil idea",
+   "text": "Ek ped ke patte ke nishan kaagaz par (leaf print) banao - fossil jaisa."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "evolution"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Fossil",
+     "purane jeev ke avshesh"
+    ],
+    [
+     "Homologous",
+     "same dhanch, alag kaam"
+    ],
+    [
+     "Analogous",
+     "alag dhanch, same kaam"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Praman: Fossil - purane jeev ke avshesh; Homologous - same dhanch, alag kaam; Analogous - alag dhanch, same kaam",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Fossil ka matlab kya hai?",
+         "a": "purane jeev ke avshesh"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Homologous ka matlab kya hai?",
+         "a": "same dhanch, alag kaam"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Praman ke aadhaar par praman aur matlab ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Darwin vs Lamarck aur homologous/analogous - 3-5 mark."
+  }
+ ]
+}

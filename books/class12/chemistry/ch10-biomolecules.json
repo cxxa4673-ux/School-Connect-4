@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 10,
+  "chapterTitle": "Biomolecules",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Biomolecules",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biomolecules - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biomolecules",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Biomolecules - carbohydrates, proteins, enzymes, vitamins, nucleic acids."
+  },
+  {
+   "type": "p",
+   "text": "Carbohydrates: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch)."
+  },
+  {
+   "type": "p",
+   "text": "Glucose ka dhanch (structure) - aldose; fructose ketose."
+  },
+  {
+   "type": "p",
+   "text": "Proteins - amino acid ke polymer; primary, secondary, tertiary structure."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: biomolecules"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Amino acid - zwitter ion aur peptide bond."
+  },
+  {
+   "type": "p",
+   "text": "Enzymes - biological catalyst; khaas (specific) aur lock-key model."
+  },
+  {
+   "type": "p",
+   "text": "Vitamins: A, B, C, D, E, K - kami se hone wali bimariyaan."
+  },
+  {
+   "type": "p",
+   "text": "Nucleic acid: DNA aur RNA - nucleotide (base + sugar + phosphate)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Ek din ke apne khaane ki list banao - kaunse biomolecules mile? 5 line."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "DNA ka double helix aur protein synthesis me uska role."
+  },
+  {
+   "type": "p",
+   "text": "Har cheez ke upyog aur santulit aahaar ka mahatva."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vitamin",
+    "Kami se bimari"
+   ],
+   "rows": [
+    [
+     "A",
+     "raat me nahi dikhna"
+    ],
+    [
+     "B1",
+     "beriberi"
+    ],
+    [
+     "C",
+     "scurvy"
+    ],
+    [
+     "D",
+     "ricket"
+    ],
+    [
+     "K",
+     "khoon na jama"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Food log",
+   "text": "Ek din ke apne khaane ki list banao - kaunse biomolecules mile? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biomolecules"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "A",
+     "raat me nahi dikhna"
+    ],
+    [
+     "B1",
+     "beriberi"
+    ],
+    [
+     "C",
+     "scurvy"
+    ],
+    [
+     "D",
+     "ricket"
+    ],
+    [
+     "K",
+     "khoon na jama"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Vitamin: A - raat me nahi dikhna; B1 - beriberi; C - scurvy; D - ricket",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar A ka kami se bimari kya hai?",
+         "a": "raat me nahi dikhna"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar B1 ka kami se bimari kya hai?",
+         "a": "beriberi"
+        },
+        {
+         "label": "(c)",
+         "q": "Table me D ke baad kaun sa vitamin aata hai?",
+         "a": "K"
+        },
+        {
+         "label": "(d)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Vitamin ke aadhaar par vitamin aur kami se bimari ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vitamin ki kami wali bimariyaan aur DNA/RNA - yaad rakho."
+  }
+ ]
+}

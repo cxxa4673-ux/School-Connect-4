@@ -1,0 +1,160 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 15,
+  "chapterTitle": "Clouds",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Clouds",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Badal aate hain, jaate hain, baarish laate hain. Ye kavita padho."
+  },
+  {
+   "type": "p",
+   "text": "White clouds in the sky"
+  },
+  {
+   "type": "p",
+   "text": "sailing soft and slow."
+  },
+  {
+   "type": "p",
+   "text": "Grey clouds with a big loud drum"
+  },
+  {
+   "type": "p",
+   "text": "tell us rain will flow."
+  },
+  {
+   "type": "p",
+   "text": "Down comes the happy rain"
+  },
+  {
+   "type": "p",
+   "text": "on the roofs and trees."
+  },
+  {
+   "type": "p",
+   "text": "Birds hide, flowers drink,"
+  },
+  {
+   "type": "p",
+   "text": "and cool blows the breeze."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Safed badal aasman me kaise chalte hain?",
+    "Kaale badal kiski khabar dete hain?",
+    "Baarish kis-kis par girti hai?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "cloud (badal)",
+    "sky",
+    "grey",
+    "rain",
+    "breeze (hawa)",
+    "drink"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Weather words"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "sunny - dhoop wala din",
+    "cloudy - badal wala din",
+    "rainy - baarish wala din",
+    "Bolo: Today it is a ___ day."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mausam chart",
+   "text": "Ek hafta tak roz raat ko likho: sunny, cloudy ya rainy. Hafta poora hone par dekho kis mausam ke din sabse zyada the."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "White clouds sail in the ___",
+       "options": [
+        "sea",
+        "sky",
+        "room"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Grey clouds tell us that ___ will come.",
+       "options": [
+        "rain",
+        "milk",
+        "sand"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who hide when it rains?",
+       "options": [
+        "birds",
+        "clouds",
+        "trees"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What do flowers do with the rain?",
+       "a": "They drink it."
+      },
+      {
+       "q": "How does the breeze blow during rain?",
+       "a": "Cool."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write two things you use in rain.",
+       "a": "Umbrella and raincoat."
+      },
+      {
+       "q": "Write: The clouds are in the ___.",
+       "a": "The clouds are in the sky."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Baarish me bheegne se bacha karo - thandi lag jaati hai."
+  }
+ ]
+}

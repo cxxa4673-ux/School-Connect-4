@@ -1,0 +1,174 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 5,
+  "chapterTitle": "Exploring Forces",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Exploring Forces",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Dhakka aur khinchav - force ke bina kuch nahi hilta!"
+  },
+  {
+   "type": "p",
+   "text": "Force matlab dhakka ya khinchav jo cheez ko hilata, rokta, modta ya aakar badalta hai."
+  },
+  {
+   "type": "p",
+   "text": "Contact force: muscular, friction, normal - jab cheezein chhooti hain."
+  },
+  {
+   "type": "p",
+   "text": "Non-contact force: gravitational, magnetic, electrostatic - door se bhi kaam karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Friction hamesha gati ke viruddh lagti hai; tel aur grease se kam hoti hai, gareeb (zameen) se badhti hai."
+  },
+  {
+   "type": "p",
+   "text": "Gravity hi hai jo seb neeche girti hai - iska maan 9.8 m/s^2 hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Balanced force se cheez ruk jati hai ya chal rahi rehti hai; unbalanced force se speed ya direction badalti hai."
+  },
+  {
+   "type": "p",
+   "text": "Force ki unit newton (N) hai - naam Galileo ke samakale scientist Isaac Newton ke naam par."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Contact?",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Muscular force",
+     "haan",
+     "gadda uthana"
+    ],
+    [
+     "Friction",
+     "haan",
+     "path par ghisatna"
+    ],
+    [
+     "Gravity",
+     "nahi",
+     "seb girna"
+    ],
+    [
+     "Magnetic",
+     "nahi",
+     "magneton ka khinchav"
+    ]
+   ],
+   "widths": [
+    150,
+    120,
+    213
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Force ki unit kya hai?",
+    "Friction kaise kam karte hain?",
+    "Non-contact force ka udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Friction test",
+   "text": "Ek pahi (ball) ko tile ke farsh par aur carpet par dhakel kar dekho - kahan door tak jaati hai? Kyun?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "force",
+    "friction",
+    "gravity",
+    "newton",
+    "balanced force"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Force ki unit?",
+       "options": [
+        "newton",
+        "joule",
+        "meter"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghisatne se kaun si force?",
+       "options": [
+        "friction",
+        "gravity",
+        "magnetic"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Seb neeche kyun girti hai?",
+       "options": [
+        "gravity",
+        "friction",
+        "muscular force"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Friction kam karne ka ek tarika likho.",
+       "a": "Tel ya grease lagana."
+      },
+      {
+       "q": "Contact aur non-contact force me ek farak likho.",
+       "a": "Contact me chhoote hain, non-contact me nahi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Roz school jaate waqt lagne wale 5 force likho aur batao wo contact hain ya non-contact.",
+       "a": "E.g. bag uthana (muscular), joote aur zameen (friction), bag ka bhaar (gravity)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Force sab jagah hai - chalo pehchaanein."
+  }
+ ]
+}

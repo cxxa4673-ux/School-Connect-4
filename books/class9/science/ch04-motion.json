@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 4,
+  "chapterTitle": "Describing Motion Around Us",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Describing Motion Around Us",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gati, chaal aur dravya - motion ka hisaab."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, gati, chaal, veg, tvaran",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gati (motion) tab hoti hai jab cheez ka sthan samay ke saath badalta hai; visham aur samaan gati bhi hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Doori (distance) aur visthapan (displacement) me farak: doori kul chal, visthapan seedha antar."
+  },
+  {
+   "type": "p",
+   "text": "Chaal (speed) = doori/samay; veg (velocity) = visthapan/samay (disha ke saath)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Tvaran (acceleration) = veg me badlav/samay - unit m/s^2."
+  },
+  {
+   "type": "p",
+   "text": "Samaan tvaran ke samikaran: v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as."
+  },
+  {
+   "type": "p",
+   "text": "Graph: samay-chaal graaf ka dhalan tvaran deta hai; samay-sthan graaf ka kshetrafal doori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: Solved example, gati, chaal, veg, tvaran",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Numerical tip: pehle u, v, a, t, s likho - phir jo chahiye uska samikaran chuno."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Ek bus 0 se 20 m/s tak 10 s me pahunchti hai. Tvaran aur doori nikaalo.",
+   "text": "a = (v - u)/t = 20/10 = 2 m/s^2; s = ut + (1/2)at^2 = 0 + (1/2)(2)(100) = 100 m."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Chinh",
+    "Unit"
+   ],
+   "rows": [
+    [
+     "Doori",
+     "s",
+     "meter"
+    ],
+    [
+     "Chaal/Veg",
+     "u, v",
+     "m/s"
+    ],
+    [
+     "Tvaran",
+     "a",
+     "m/s^2"
+    ],
+    [
+     "Samay",
+     "t",
+     "second"
+    ]
+   ],
+   "widths": [
+    140,
+    120,
+    183
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Motion log",
+   "text": "School jaane wale raste ki doori aur visthapan likho. Ghar se school ka samay naapo aur chaal nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gati",
+    "chaal",
+    "veg",
+    "tvaran",
+    "visthapan"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Doori",
+     "s"
+    ],
+    [
+     "Chaal/Veg",
+     "u, v"
+    ],
+    [
+     "Tvaran",
+     "a"
+    ],
+    [
+     "Samay",
+     "t"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Doori - s; Chaal/Veg - u, v; Tvaran - a; Samay - t",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Doori ka chinh kya hai?",
+         "a": "s"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Chaal/Veg ka chinh kya hai?",
+         "a": "u, v"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Rashi ke aadhaar par rashi aur chinh ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Numerical me pehle diya hua likho - aadha answer wahin mil jaata hai."
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 2,
+  "chapterTitle": "Input and Output Devices",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Input and Output Devices",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Input and Output Devices (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Input device - computer me jaankari daalte hain."
+  },
+  {
+   "type": "p",
+   "text": "Keyboard, mouse, scanner, mic, webcam - input."
+  },
+  {
+   "type": "p",
+   "text": "Output device - computer se jaankari milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Monitor, printer, speaker, projector - output."
+  },
+  {
+   "type": "p",
+   "text": "Kuch device dono kaam karte hain - touchscreen."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Device"
+   ],
+   "rows": [
+    [
+     "Input",
+     "keyboard, mouse"
+    ],
+    [
+     "Output",
+     "monitor, printer"
+    ],
+    [
+     "Both",
+     "touchscreen"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Input ke 4 udaharan?",
+    "Printer input hai ya output?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sort devices",
+   "text": "8 devices ko input/output me baanto."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "input",
+    "output",
+    "scanner",
+    "printer"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Input and Output Devices ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Input device - computer me jaankari daalte hain",
+        "Ye baat paath me nahi aati",
+        "Iska Input and Output Devices se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Input and Output Devices ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Keyboard, mouse, scanner, mic, webcam - input",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Input and Output Devices ke bare me ek line likho.",
+       "a": "Input device - computer me jaankari daalte hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: input"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Input and Output Devices par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

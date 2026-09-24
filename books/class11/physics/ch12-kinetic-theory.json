@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 12,
+  "chapterTitle": "Kinetic Theory",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Kinetic Theory",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kinetic Theory - concept + numerical, board pattern me."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: kinetic theory",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Gais ke anu (molecules) nirantar gatishil hote hain - yahi dabav aur taap banate hain."
+  },
+  {
+   "type": "p",
+   "text": "Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K)."
+  },
+  {
+   "type": "p",
+   "text": "Boyle ka niyam: T sthir par P V = sthir. Charles: P sthir par V ~ T."
+  },
+  {
+   "type": "p",
+   "text": "Gais ke anu ki ausat gati urja = (3/2) k T - taap hi yeh tay karti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Varg-mool (rms) chaal: v_rms = sqrt(3 R T / M); ausat chaal thodi kam hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Dalton ka aanshik (partial) dabav niyam: P = P1 + P2 + ..."
+  },
+  {
+   "type": "p",
+   "text": "Mean free path - anu ek takraav se doosre tak kitna chalta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishesh (specific) ooshma gais ke liye: Cp - Cv = R (Mayer ka sambandh)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: kinetic theory",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Cp/Cv = gamma; ek-parmanu (monatomic) gais ke liye gamma = 1.67, dviparmanu ke liye 1.4."
+  },
+  {
+   "type": "p",
+   "text": "Svabhavik (real) gais ka vya??pan (deviation) uchch dabav aur nich taap par zyada."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gais",
+    "gamma"
+   ],
+   "rows": [
+    [
+     "Ek-parmanu (He)",
+     "1.67"
+    ],
+    [
+     "Dviparmanu (O2)",
+     "1.4"
+    ],
+    [
+     "Bahuparmanu (CO2)",
+     "1.3"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Balloon heat",
+   "text": "Ek gubbaara fridge me aur ek sooraj me rakho - 10 min baad aayatan tulna karo. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kinetic theory"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Ek-parmanu (He)",
+     "1.67"
+    ],
+    [
+     "Dviparmanu (O2)",
+     "1.4"
+    ],
+    [
+     "Bahuparmanu (CO2)",
+     "1.3"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Gais: Ek-parmanu (He) - 1.67; Dviparmanu (O2) - 1.4; Bahuparmanu (CO2) - 1.3",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Ek-parmanu (He) ka gamma kya hai?",
+         "a": "1.67"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Dviparmanu (O2) ka gamma kya hai?",
+         "a": "1.4"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Gais ke aadhaar par gais aur gamma ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: PV = nRT aur v_rms - dono numerical me pakke karo."
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "Verghese Kurien - I Too Had A Dream",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Verghese Kurien - I Too Had A Dream",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 2 - Values and Dispositions"
+  },
+  {
+   "type": "p",
+   "text": "Gujarat ke Anand gaon me ek aadmi ne sapna dekha - \"Doodh bechne wale kisan khud maalik banenge.\""
+  },
+  {
+   "type": "p",
+   "text": "Verghese Kurien (1921-2012) ne gaon ki sahakari samiti ko joda - Amul brand bana, aur kisanon ko doodh ka poora daam mila."
+  },
+  {
+   "type": "p",
+   "text": "Pehle beecholiye (middleman) daam kha jaate the. Kurien ne logon ko kaha - \"Aap sab mil kar apna doodh bechein.\""
+  },
+  {
+   "type": "p",
+   "text": "Operation Flood (1970-1996) ne Bharat me doodh utpadan me kaanti (revolution) la di - \"White Revolution\"."
+  },
+  {
+   "type": "p",
+   "text": "Bharat duniya ka sabse bada doodh utpadak desh ban gaya."
+  },
+  {
+   "type": "p",
+   "text": "Kurien ki soch: ekta me shakti, aur technology gaon tak pahunchana."
+  },
+  {
+   "type": "p",
+   "text": "Unka sapna tha - \"Main bhi ek sapna dekhta tha, par usse poora karne me kaam kaat (labour) laga.\""
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "sahakari",
+     "cooperative"
+    ],
+    [
+     "middleman",
+     "beecholiya"
+    ],
+    [
+     "White Revolution",
+     "doodh utpadan me badlav"
+    ],
+    [
+     "Operation Flood",
+     "Bharat ka doodh program"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kurien ne kya sapna dekha?",
+    "Amul kis ke liye fayda laaya?",
+    "White Revolution kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cooperative maths",
+   "text": "Maan lo tumhare gaon ke 10 kisan har din 10 litre doodh dete hain. Beecholiye ke bajaye sahakari se 30 rupaye/litre mile - mahine ka kitna faayda?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sahakari",
+    "Amul",
+    "White Revolution",
+    "kisan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Amul kis rajya me shuru hua?",
+       "options": [
+        "Gujarat",
+        "Bihar",
+        "Punjab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "White Revolution kis se juda?",
+       "options": [
+        "doodh",
+        "gehoon",
+        "bijli"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kurien ka kaam?",
+       "options": [
+        "sahakari andolan",
+        "railway",
+        "fauj"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Beecholiye ka nuksaan kya tha?",
+       "a": "Kisan ko poora daam nahi milta tha."
+      },
+      {
+       "q": "Amul ka matlab kya hai?",
+       "a": "Anand Milk Union Limited."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Draught (kurien ke) soch ke 3 sabak likho.",
+       "a": "Ekta, mehnat, technology ka sahi istemaal."
+      },
+      {
+       "q": "Sahakari samiti kaise kaam karti hai - 6 line likho.",
+       "a": "sahakari ka arth: cooperative."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ek sapna + saath + mehnat = badlav."
+  }
+ ]
+}

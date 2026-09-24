@@ -1,0 +1,126 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 8,
+  "chapterTitle": "Reaching Grandmother's House",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Reaching Grandmother's House",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nani ke ghar pahunche - naya ghar, naye raste, aur nani ke haath ka khana!"
+  },
+  {
+   "type": "p",
+   "text": "Omana apni nani ke ghar pahunchi. Ghar ke aage chhota bagicha tha."
+  },
+  {
+   "type": "p",
+   "text": "Nani ne kaha, \"Chalo, tumhe mandir ka rasta dikhaun.\" Raste me ek bada bargad ka ped mila."
+  },
+  {
+   "type": "p",
+   "text": "Nani ne bataya, \"Yahan Harivansh ki dadi rehti hain, wahan Kusum ke chacha ka ghar hai.\""
+  },
+  {
+   "type": "p",
+   "text": "Omana ne dekha ki har ghar ke aage chhota chabutara tha - log wahan baith kar baatein karte the."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nani ke ghar ke aage kya tha?",
+    "Nani ne kaun sa bada ped dikhaya?",
+    "Nani ke ilaake me khaas kya tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera ilaaka",
+   "text": "Apne ilaake ke 5 khaas sthaan likho - mandir, chaupal, school, dukan, kuan. Naksha banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nani (grandmother)",
+    "ilaaka (neighbourhood)",
+    "chaupal",
+    "bargad (banyan)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Nani ke ghar ke aage kya tha?",
+       "options": [
+        "bagicha",
+        "nadi",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nani ne kaun sa bada ped dikhaya?",
+       "options": [
+        "bargad",
+        "aam",
+        "nimbu"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghar ke aage chabutare par log kya karte the?",
+       "options": [
+        "baatein",
+        "sote",
+        "khana banate"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Omana ne nani ke ilaake me kya notice kiya?",
+       "a": "Har ghar ke aage chabutara."
+      },
+      {
+       "q": "Nani ne raste me kya bataya?",
+       "a": "Kis ghar me kaun rehta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne nani-dadi ke ghar ki 4 khaas baatein likho.",
+       "a": "Apne shabdon me likho: Omana apni nani ke ghar pahunchi. Ghar ke aage chhota bagicha tha. Nani ne kaha, \"Chalo, tumhe mandir ka rasta dikhaun.\" Raste me ek bada bargad ka ped mila."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bade logon ke paas bahut kuch seekhne ko hota hai - unse poochho."
+  }
+ ]
+}

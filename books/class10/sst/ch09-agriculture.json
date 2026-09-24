@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 9,
+  "chapterTitle": "Agriculture",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Agriculture",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: kharif, rabi, Hari kraanti, MSP",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki aadhi se zyada jansankhya kheti par nirbhar hai - kheti hamari arthavyavastha ki reedh hai."
+  },
+  {
+   "type": "p",
+   "text": "Fasal ke prakar: kharif (monsson me - dhaan, makka), rabi (sardi me - gehoon, sarson), zaid (garmi me - tarbooz)."
+  },
+  {
+   "type": "p",
+   "text": "Kheti ke prakar: jhum (slash and burn), intensive, dry farming, plantation (chai-kaffee), mixed farming."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me gehoon, chawal, dal, ganna, kapas aur chai-kaffee ugte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Hari kraanti (Green Revolution) se gehoon-chawal ka utpadan badha."
+  },
+  {
+   "type": "p",
+   "text": "Kheti ki samasyaein: chhote khet, paani ki kami, karz, mausam par nirbharta, mandi ka sahi daam nahi."
+  },
+  {
+   "type": "p",
+   "text": "Sudhar: sinchai, beej, khaad, mandi, MSP aur fasal bima."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: kharif, rabi, Hari kraanti, MSP",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Aaj organic kheti aur drip sinchai - dono paani bachate aur mitti bachate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Fasal",
+    "Mausam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Kharif",
+     "monsoon",
+     "dhaan, makka"
+    ],
+    [
+     "Rabi",
+     "sardi",
+     "gehoon, chana"
+    ],
+    [
+     "Zaid",
+     "garmi",
+     "tarbooz, kheera"
+    ]
+   ],
+   "widths": [
+    130,
+    160,
+    193
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Seed to plate",
+   "text": "Ek fasal chuno (gehoon/chawal) aur uske 6 padav likho - beej se thaali tak."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kharif",
+    "rabi",
+    "Hari kraanti",
+    "MSP",
+    "organic"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Kharif",
+     "monsoon"
+    ],
+    [
+     "Rabi",
+     "sardi"
+    ],
+    [
+     "Zaid",
+     "garmi"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Fasal: Kharif - monsoon; Rabi - sardi; Zaid - garmi",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Kharif ka mausam kya hai?",
+         "a": "monsoon"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Rabi ka mausam kya hai?",
+         "a": "sardi"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Fasal ke aadhaar par fasal aur mausam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: fasal ke mausam aur kheti ke prakar - dono table me likho."
+  }
+ ]
+}

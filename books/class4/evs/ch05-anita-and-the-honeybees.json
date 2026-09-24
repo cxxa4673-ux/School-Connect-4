@@ -1,0 +1,147 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 5,
+  "chapterTitle": "Anita and the Honeybees",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Anita and the Honeybees",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Anita ne 5 madhumakkhi ke dabbe se shuru kiya - aur shahad ka dhandha bana!"
+  },
+  {
+   "type": "p",
+   "text": "Anita aathvi class me padhti thi. Usne madhumakkhi palne ka kaam seekha."
+  },
+  {
+   "type": "p",
+   "text": "Usne 5 madhumakkhi ke dabbe (bee boxes) se shuru kiya. Madhumakkhiyan phoolon se ras leti hain aur shahad banati hain."
+  },
+  {
+   "type": "p",
+   "text": "Shahad bech kar usne paise kamaye. Kabhi-kabhi dabbe ek jagah se doosri jagah le jaate hain - jahan phool zyada hon."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Anita ke kaam",
+    "Faayda"
+   ],
+   "rows": [
+    [
+     "Bee box rakhe",
+     "shahad mila"
+    ],
+    [
+     "Shahad becha",
+     "paise mile"
+    ],
+    [
+     "Phoolon ki dekhbhal",
+     "shahad zyada"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Anita ne kitne bee boxes se shuru kiya?",
+    "Shahad kaise banta hai?",
+    "Madhumakkhiyan se humein kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bee watch",
+   "text": "Kisi phool ke paas 5 minute door se baith kar madhumakkhi ko dekho - kaun se phool par zyada aati hai? Likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "madhumakkhi (honeybee)",
+    "shahad (honey)",
+    "phool (flower)",
+    "ras (nectar)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Shahad kis se banta hai?",
+       "options": [
+        "phool ke ras se",
+        "paani se",
+        "mitti se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anita ne kitne bee boxes se shuru kiya?",
+       "options": [
+        "5",
+        "2",
+        "10"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Madhumakkhiyan kya karti hain?",
+       "options": [
+        "parag (pollination)",
+        "khaana pakana",
+        "kapde silna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Shahad ke do faayde batao.",
+       "a": "Sehat ke liye achha; bech kar paise."
+      },
+      {
+       "q": "Bee box kis kaam aata hai?",
+       "a": "Usme madhumakkhiyan rehti hain aur shahad banati hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Anita ki tarah tum apne gaon me kaun sa kaam shuru kar sakte ho? 3 line likho.",
+       "a": "Apne shabdon me likho: Anita aathvi class me padhti thi. Usne madhumakkhi palne ka kaam seekha. Usne 5 madhumakkhi ke dabbe (bee boxes) se shuru kiya. Madhumakkhiyan phoolon se ras leti hain aur shahad banati hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chhoti shuruat se bada kaam banta hai."
+  }
+ ]
+}

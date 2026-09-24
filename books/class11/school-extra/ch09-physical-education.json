@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 9,
+  "chapterTitle": "Physical Education (Sharirik Shiksha)",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Physical Education (Sharirik Shiksha)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Physical Education (Sharirik Shiksha) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: physical education (sharirik shiksha)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sharirik shiksha - swasth sharir aur chetna ka vikas."
+  },
+  {
+   "type": "p",
+   "text": "Badalte taur-tarike (changing trends) - khel aur fitness ka badhta mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Olympic khelon ka itihaas aur moto (Citius, Altius, Fortius)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke rashtriya khel aur puraskar (Khel Ratna, Arjuna)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Yoga - ashtanga, aasan, pranayam aur labh."
+  },
+  {
+   "type": "p",
+   "text": "Sharirik shiksha me vyavsay (career): coach, teacher, physio."
+  },
+  {
+   "type": "p",
+   "text": "Dhyan (meditation) aur mansik swasthya."
+  },
+  {
+   "type": "p",
+   "text": "Aahar (diet) aur poshan - kheladi ke liye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: physical education (sharirik shiksha)",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Khel me niyam aur sportspersonship (fair play)."
+  },
+  {
+   "type": "p",
+   "text": "Vyayam ke prakar: aerobic, anaerobic, stretching."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aasan",
+    "Labh"
+   ],
+   "rows": [
+    [
+     "Vajrasana",
+     "pachan"
+    ],
+    [
+     "Bhujangasana",
+     "reer ki haddi"
+    ],
+    [
+     "Pranayam",
+     "saans aur mann"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fitness plan",
+   "text": "Saptah ka vyayam plan banao - roz 20 minute."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "physical education (sharirik shiksha)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Vajrasana",
+     "pachan"
+    ],
+    [
+     "Bhujangasana",
+     "reer ki haddi"
+    ],
+    [
+     "Pranayam",
+     "saans aur mann"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Aasan: Vajrasana - pachan; Bhujangasana - reer ki haddi; Pranayam - saans aur mann",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Vajrasana ka labh kya hai?",
+         "a": "pachan"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Bhujangasana ka labh kya hai?",
+         "a": "reer ki haddi"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Aasan ke aadhaar par aasan aur labh ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: aasan ka naam, labh aur vidhi - teenon likho."
+  }
+ ]
+}

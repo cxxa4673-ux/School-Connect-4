@@ -1,0 +1,30 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "tagline": "Bade numbers se samikaran tak - Ganita Prakash 7 ke adhyayon par apni writing",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class7/maths/ch01-large-numbers.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch02-arithmetic-expressions.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch03-beyond-the-point.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch04-letter-numbers.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch05-parallel-and-intersecting-lines.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch06-numbers-tell-us-things.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch07-three-intersecting-lines.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch08-working-with-fractions.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch09-geometric-twins.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch10-operations-with-integers.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch11-finding-common-ground.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch12-another-peek-beyond-the-point.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch13-connecting-the-dots.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch14-constructions-and-tilings.json",
+  "/home/user/School-Connect-4/books/class7/maths/ch15-finding-the-unknown.json"
+ ],
+ "coverArt": "books/assets/class1-maths-shapes-cover.jpg",
+ "howToUse": "Har chapter me pehle \"Socho aur batao\" muh se karo, phir activity, phir Abhyas likho. Hal karte samay har kadam likho - tabhi concept pakka hoga. Answer key chapter ke ant me hai."
+}

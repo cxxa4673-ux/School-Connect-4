@@ -1,0 +1,174 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 7,
+  "chapterTitle": "Factors of Production",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Factors of Production",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kaam, zameen, paisa aur dimaag - utpadan ke chaar stambh!"
+  },
+  {
+   "type": "p",
+   "text": "Kisi bhi vastu ke utpadan ke liye chaar sadhan chahiye: zameen (land), shram (labour), punji (capital), ushmata (entrepreneurship)."
+  },
+  {
+   "type": "p",
+   "text": "Zameen me mitti, paani, khanij aur jungle sab aate hain - iske badle lagaan/kirya milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Shram = mazdooron ka kaam; iske badle vetan/majduri milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Punji = mashin, auzaar, paisa, bhawan; iske badle byaaj/labh milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Ushmata (entrepreneur) wo hai jo sab jod kar kaam shuru karta hai aur jokhim uthaata hai; iske badle labh (profit) milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Utpadan ke kaarak ek doosre par nirbhar hain - ek kam ho to kaam nahi chalta."
+  },
+  {
+   "type": "p",
+   "text": "Uttpadan badhane ke tarike: achhi takneek, kaushal vikas, bijli-paani, sasti rinn (loan), bazaar ki jaankari."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaarak",
+    "Kya hai",
+    "Badla"
+   ],
+   "rows": [
+    [
+     "Zameen",
+     "mitti, paani, khanij",
+     "kirya/lagaan"
+    ],
+    [
+     "Shram",
+     "mazdoori ka kaam",
+     "vetan"
+    ],
+    [
+     "Punji",
+     "mashin, paisa, bhawan",
+     "byaaj/labh"
+    ],
+    [
+     "Ushmata",
+     "jokhim aur soch",
+     "labh"
+    ]
+   ],
+   "widths": [
+    140,
+    180,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Utpadan ke 4 kaarak likho.",
+    "Ushmata kya karta hai?",
+    "Punji ke 2 udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Start a business",
+   "text": "Socho tumhe 1000 rupaye me ek chhota dhandha shuru karna hai. 4 kaarak likho - kaun kya dega?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "utpadan",
+    "zameen",
+    "shram",
+    "punji",
+    "ushmata"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Utpadan ke kitne kaarak?",
+       "options": [
+        "4",
+        "3",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shram ka badla?",
+       "options": [
+        "vetan",
+        "byaaj",
+        "kirya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jokhim kaun uthaata hai?",
+       "options": [
+        "ushmata",
+        "mazdoor",
+        "kisan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Punji ka matlab kya hai?",
+       "a": "Mashin, auzaar, paisa aur bhawan."
+      },
+      {
+       "q": "Zameen ke badle kya milta hai?",
+       "a": "Kirya ya lagaan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek chhote dukaan ki kahani 5 line me likho - chaaron kaarak kaise kaam karte hain.",
+       "a": "Apne shabdon me likho: Kisi bhi vastu ke utpadan ke liye chaar sadhan chahiye: zameen (land), shram (labour), punji (capital), ushmata (entrepreneurship). Zameen me mitti, paani, khanij aur jungle sab aate hain - iske badle lagaan/kirya milti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chaaron kaarak mil kar hi utpadan hota hai."
+  }
+ ]
+}

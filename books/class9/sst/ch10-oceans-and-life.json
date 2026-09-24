@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 10,
+  "chapterTitle": "Oceans and Life",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Oceans and Life",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Samundar - duniya ka sabse bada jeevan kendra!"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: mahasagar, currents, salinity, pradushan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ki 71% satah samundar hai; Panch mahasagar: Pacific (sabse bada), Atlantic, Indian, Arctic, Southern."
+  },
+  {
+   "type": "p",
+   "text": "Samudra ki gehrai me alag-alag kshetra: shelf, slope, abyssal plain aur trench (sabse gehra)."
+  },
+  {
+   "type": "p",
+   "text": "Samudra ka taapman upar garam aur neeche thanda; lavaniya (salinity) alag-alag hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Samundar se milta hai: machhli, namak, khanij, oil, aur oxygen."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Samudra ki dhaarayein (currents) mausam ko badalti hain - garam dhaara aur thandi dhaara."
+  },
+  {
+   "type": "p",
+   "text": "Samudra pradushan: plastic, oil spill aur tezabikaran (acidification) - jeevon ko khatra."
+  },
+  {
+   "type": "p",
+   "text": "Samudra sanrakshan: plastic kam, sahi machhli (over-fishing rokna), aur samudri sanrakshit chetre."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: mahasagar, currents, salinity, pradushan",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke tat: Gujarat, Maharashtra, Goa, Karnataka, Kerala, Tamil Nadu, Andhra, Odisha, Bengal - machhli pakadna rozgaar hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mahasagar",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Pacific",
+     "sabse bada aur gehra"
+    ],
+    [
+     "Atlantic",
+     "vyapar ke raste"
+    ],
+    [
+     "Indian",
+     "Bharat ke charon taraf"
+    ],
+    [
+     "Arctic",
+     "sabse thanda"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ocean map",
+   "text": "Duniya ke naksha par 5 mahasagar aur 3 bade bandargah ke naam likho (Bharat ke 2 bandargah bhi)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mahasagar",
+    "currents",
+    "salinity",
+    "pradushan",
+    "sanrakshan"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Pacific",
+     "sabse bada aur gehra"
+    ],
+    [
+     "Atlantic",
+     "vyapar ke raste"
+    ],
+    [
+     "Indian",
+     "Bharat ke charon taraf"
+    ],
+    [
+     "Arctic",
+     "sabse thanda"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Mahasagar: Pacific - sabse bada aur gehra; Atlantic - vyapar ke raste; Indian - Bharat ke charon taraf; Arctic - sabse thanda",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Pacific ka khaas baat kya hai?",
+         "a": "sabse bada aur gehra"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Atlantic ka khaas baat kya hai?",
+         "a": "vyapar ke raste"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Mahasagar ke aadhaar par mahasagar aur khaas baat ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Samundar jeevan ka srot hai - saaf rakho."
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Bird Talk",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Bird Talk",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Socho agar chidiya bol sake to kya kahegi?"
+  },
+  {
+   "type": "p",
+   "text": "\"Think,\" said the robin, \"think,\" said the jay,"
+  },
+  {
+   "type": "p",
+   "text": "sitting in the garden and talking away."
+  },
+  {
+   "type": "p",
+   "text": "\"How do you do? How do you do?\""
+  },
+  {
+   "type": "p",
+   "text": "\"Very well, thank you, and how are you?\""
+  },
+  {
+   "type": "p",
+   "text": "We people cry, we people fight -"
+  },
+  {
+   "type": "p",
+   "text": "but birds just chirp from morn to night."
+  },
+  {
+   "type": "p",
+   "text": "If I were a bird, I would sing all day"
+  },
+  {
+   "type": "p",
+   "text": "and never have a cross word to say."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-parrot-peacock.jpg",
+   "caption": "Tota aur mor - rangeen pakshi.",
+   "frac": 0.86
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bird",
+    "Sound"
+   ],
+   "rows": [
+    [
+     "robin",
+     "cheer-cheer"
+    ],
+    [
+     "jay",
+     "jai-jai"
+    ],
+    [
+     "sparrow",
+     "chirp-chirp"
+    ],
+    [
+     "owl",
+     "hoo-hoo"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me kaun kaun se pakshi bol rahe hain?",
+    "Pakshi kya poochh rahe hain?",
+    "Kavita kehta hai hum log kya karte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bird watch",
+   "text": "Subah 10 minute khaidki par baitho. Kitni chidiyaan aayi? Unki awaaz likho - chirp, cheer, koo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "robin",
+    "jay",
+    "chirp",
+    "politely",
+    "cross word"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The robin and the jay were sitting in the ___",
+       "options": [
+        "garden",
+        "school",
+        "market"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The birds asked, \"How do you ___?\"",
+       "options": [
+        "do",
+        "go",
+        "see"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The poem says birds ___ all day.",
+       "options": [
+        "sing",
+        "cry",
+        "fight"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What do people do, according to the poem?",
+       "a": "They cry and fight."
+      },
+      {
+       "q": "What would the poet do if he were a bird?",
+       "a": "He would sing all day and never say a cross word."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write two good things you can learn from birds.",
+       "a": "To sing happily; to talk politely."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Narmi se baat karo - pakshi bhi isi liye mazedaar lagte hain."
+  }
+ ]
+}

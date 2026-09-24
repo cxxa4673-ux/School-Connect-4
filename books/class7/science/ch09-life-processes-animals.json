@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Science",
+  "chapterNo": 9,
+  "chapterTitle": "Life Processes in Animals",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Life Processes in Animals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Khaana, saans aur khun ka safar - jaanwar kaise zinda rehta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Pachan (digestion): khana mooh se pet tak jaata hai, wahan ras usse todte hain aur poshan khoon me jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Shwasan (respiration): oxygen lekar carbon dioxide chhodna. Kuch jaanwar phephde se saans lete hain (insaan, machhli - gills se), kuch twacha se."
+  },
+  {
+   "type": "p",
+   "text": "Rakt-pravaah (circulation): dil khoon pump karta hai. Insaan me chaar-kakshiya (4-chambered) dil hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Utsejan (excretion): gurda khoon saaf karta hai aur peshab banata hai. Pasina bhi ek tarika hai."
+  },
+  {
+   "type": "p",
+   "text": "Jaanwar me poshan ke prakar: shakahari, mansahari, sarvahari aur parjeevi (parasite)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Karya",
+    "Ang",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Pachan",
+     "pet, ant",
+     "khana todna"
+    ],
+    [
+     "Shwasan",
+     "phephde",
+     "oxygen lena"
+    ],
+    [
+     "Rakt-pravaah",
+     "dil",
+     "khoon pump"
+    ],
+    [
+     "Utsejan",
+     "gurda",
+     "khoon saaf"
+    ]
+   ],
+   "widths": [
+    150,
+    130,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pachan kahan se shuru hota hai?",
+    "Dil ka kaam kya hai?",
+    "Machhli kaise saans leti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pulse count",
+   "text": "Apni kalai par nabz (pulse) dhoondo. 1 minute me kitni baar dhadakti hai - likho. Daant ke baad dobara gino."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pachan (digestion)",
+    "shwasan (respiration)",
+    "utsejan (excretion)",
+    "rakt-pravaah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Oxygen lene ka kaam kis ang ka hai?",
+       "options": [
+        "phephde",
+        "dil",
+        "gurda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khoon saaf karne wala ang?",
+       "options": [
+        "gurda",
+        "pet",
+        "phephde"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Insaan ka dil kitne kaksh ka?",
+       "options": [
+        "4",
+        "2",
+        "3"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Pachan me laar ka kaam kya hai?",
+       "a": "Khana geela karke todna."
+      },
+      {
+       "q": "Do sarvahari jaanwar ke naam likho.",
+       "a": "Murgi, bhaloo, insaan (koi bhi do)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Khana mooh se peshab tak ka safar likho - 5 kadam.",
+       "a": "Muh -> food pipe -> pet -> ant -> gurda."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sehat ke liye khana achhe se chabao aur saans khul kar lo."
+  }
+ ]
+}

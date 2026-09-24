@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "Poets and Pancakes",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Poets and Pancakes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 6"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: poets and pancakes",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Asokamitran ki Gemini Studios ke anubhav par rachna."
+  },
+  {
+   "type": "p",
+   "text": "Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak."
+  },
+  {
+   "type": "p",
+   "text": "Pancakes ka wahi makeup - har artist par lagta tha."
+  },
+  {
+   "type": "p",
+   "text": "Sahitya (poetry) me ruchi - Subbu (adhikari), aur kavi ki bhent."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Subbu ki kriyatmakta (creativity) aur uski poetry."
+  },
+  {
+   "type": "p",
+   "text": "Lawley - British officer ke pita ka kissa; khiladi banna."
+  },
+  {
+   "type": "p",
+   "text": "MRA (Moral Re-Armament) ka daora aur studio me uski vibhinnata."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: poets and pancakes",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bhavna: film studio ka aantar bhaav, aur kavi ki aankh se dekha sansar."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"humour aur anubhav\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Lekhak",
+     "naukar se writer"
+    ],
+    [
+     "Subbu",
+     "creative assistant"
+    ],
+    [
+     "Pancake",
+     "makeup lepa"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Crew list",
+   "text": "Ek film banane me 5 tarah ke kaam likho (director, cameraman, etc.)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "poets and pancakes"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Lekhak",
+     "naukar se writer"
+    ],
+    [
+     "Subbu",
+     "creative assistant"
+    ],
+    [
+     "Pancake",
+     "makeup lepa"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Patra: Lekhak - naukar se writer; Subbu - creative assistant; Pancake - makeup lepa",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Lekhak ka khaas kya hai?",
+         "a": "naukar se writer"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Subbu ka khaas kya hai?",
+         "a": "creative assistant"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Patra ke aadhaar par patra aur khaas ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: studio ka varnan aur Subbu ka charitran - 5 mark me."
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "Pair of Linear Equations in Two Variables",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Pair of Linear Equations in Two Variables",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Do rekhayein, ek hal - graphical se algebraic tak."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, raikhiya samikaran, pratisthapan, vilopan, samantar rekhayein",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Do chalar wale do raikhiya samikaran ka solution wo (x, y) hai jo donon ko santusht kare."
+  },
+  {
+   "type": "p",
+   "text": "Graph me har samikaran ek seedhi rekha hai; solution unka kaatne ka bindu hai."
+  },
+  {
+   "type": "p",
+   "text": "Teen sambhavnayein: ek anokha hal (kaatt-ti rekhayein), koi hal nahi (samantar), anant hal (ek hi rekha)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: Solved example, raikhiya samikaran, pratisthapan, vilopan, samantar rekhayein"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Algebraic tarike: pratisthapan (substitution), vilopan (elimination) aur vajra-gunan (cross-multiplication)."
+  },
+  {
+   "type": "p",
+   "text": "Sharton me: a1/a2 != b1/b2 -> ek hal; a1/a2 = b1/b2 != c1/c2 -> koi hal nahi; a1/a2 = b1/b2 = c1/c2 -> anant hal."
+  },
+  {
+   "type": "p",
+   "text": "Shabd samasyaein: umar, number ke ankon, kaam-samay aur doori-chaal wali samasyaein aam hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "x + y = 5 aur x - y = 1 ka graaf banao. Kaun se bindu par mili? Hal likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board tip: samikaran banane se pehle chalar ka matlab likho - marks milte hain."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "2x + 3y = 12 aur x - y = 1 hal karo (elimination se).",
+   "text": "x = 1 + y rakho: 2(1+y) + 3y = 12 -> 2 + 5y = 12 -> y = 2, x = 3. Jawab: (3, 2)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shart",
+    "Graph",
+    "Hal"
+   ],
+   "rows": [
+    [
+     "a1/a2 != b1/b2",
+     "kaatt-ti rekhayein",
+     "ek anokha hal"
+    ],
+    [
+     "a1/a2 = b1/b2 != c1/c2",
+     "samantar",
+     "koi hal nahi"
+    ],
+    [
+     "a1/a2 = b1/b2 = c1/c2",
+     "ek hi rekha",
+     "anant hal"
+    ]
+   ],
+   "widths": [
+    200,
+    130,
+    153
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Graph jodi",
+   "text": "x + y = 5 aur x - y = 1 ka graaf banao. Kaun se bindu par mili? Hal likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "raikhiya samikaran",
+    "pratisthapan",
+    "vilopan",
+    "samantar rekhayein"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "a1/a2 != b1/b2",
+     "kaatt-ti rekhayein"
+    ],
+    [
+     "a1/a2 = b1/b2 != c1/c2",
+     "samantar"
+    ],
+    [
+     "a1/a2 = b1/b2 = c1/c2",
+     "ek hi rekha"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shart: a1/a2 != b1/b2 - kaatt-ti rekhayein; a1/a2 = b1/b2 != c1/c2 - samantar; a1/a2 = b1/b2 = c1/c2 - ek hi rekha",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar a1/a2 != b1/b2 ka graph kya hai?",
+         "a": "kaatt-ti rekhayein"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar a1/a2 = b1/b2 != c1/c2 ka graph kya hai?",
+         "a": "samantar"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Shart ke aadhaar par shart aur graph ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: graph ke saath shart wali table likho - full marks."
+  }
+ ]
+}

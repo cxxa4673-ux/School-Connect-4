@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "The Ghat of the Only World",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "The Ghat of the Only World",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Snapshots - 7"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: the ghat of the only world",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein."
+  },
+  {
+   "type": "p",
+   "text": "Shahid ko cancer tha - usne Amitav se kaha \"meri yaadein likho\"."
+  },
+  {
+   "type": "p",
+   "text": "Kashmir se America tak - Shahid ka jeevan aur kavi ki pehchaan."
+  },
+  {
+   "type": "p",
+   "text": "Maut ke kareeb bhi uski hasi (humour) aur kavita ka pyaar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Dosti (friendship), maut (death) aur saahitya (literature) ka sangam."
+  },
+  {
+   "type": "p",
+   "text": "Amitav ne dost ka wada nibhaya - yeh chapter usi yaad ka hissa hai."
+  },
+  {
+   "type": "p",
+   "text": "Kahani humein sikhati hai - yaadein jeevan ko amar (immortal) banati hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: the ghat of the only world",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me \"tribute aur friendship\" ka sawaal aata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay",
+    "Bhaav"
+   ],
+   "rows": [
+    [
+     "Dosti",
+     "vishwas"
+    ],
+    [
+     "Kavita",
+     "pehchaan"
+    ],
+    [
+     "Maut",
+     "shaanti"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Friend letter",
+   "text": "Apne purane dost ko ek chitthi likho (8 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the ghat of the only world"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Dosti",
+     "vishwas"
+    ],
+    [
+     "Kavita",
+     "pehchaan"
+    ],
+    [
+     "Maut",
+     "shaanti"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Vishay: Dosti - vishwas; Kavita - pehchaan; Maut - shaanti",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Dosti ka bhaav kya hai?",
+         "a": "vishwas"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Kavita ka bhaav kya hai?",
+         "a": "pehchaan"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Vishay ke aadhaar par vishay aur bhaav ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dosti aur yaadein - saar aur bhaav dono likho."
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 1,
+  "chapterTitle": "Understanding Social Science",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Understanding Social Science",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Samaj ko samajhne ka tareeka - social science kya hai?"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: social science, source, history, geography",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar."
+  },
+  {
+   "type": "p",
+   "text": "Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai kaam-dhandha kaise chalta hai."
+  },
+  {
+   "type": "p",
+   "text": "Ye chaaron jude hain - jaise badalti nadi (bhoogol) se kheti (arthashastra) aur gaon ka jeevan (samaj) badalta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: social science, source, history, geography"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Social science ke moolya: vividhta, samanta, sabhi ke liye samman aur satat vikas."
+  },
+  {
+   "type": "p",
+   "text": "Sources: purane granth, abhilekh (inscriptions), sikke, bhawan, murtiyan, mausam ka data, aur logon ke anubhav."
+  },
+  {
+   "type": "p",
+   "text": "Tareeke: sawaal poochhna, srot (source) padhna, tulanatmak sochna, aur nateeja nikaalna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Board me marks: 2-8 marks (chapter ka bhaar)",
+    "Apne parivar ke 3 buzurgon se poochho - unke samay me school, kaam aur tyohaar kaise the? 8 line likho."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Bharat me social science ki soch purani hai - Kautilya ka Arthashastra, Charak, Aryabhatta aur Al-Biruni."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay",
+    "Kya padhta hai",
+    "Sawaal"
+   ],
+   "rows": [
+    [
+     "Itihaas",
+     "beeti ghatnayein",
+     "kya hua?"
+    ],
+    [
+     "Bhoogol",
+     "prithvi aur log",
+     "kahan hai?"
+    ],
+    [
+     "Rajnitishastra",
+     "shasan aur adhikar",
+     "kaun chalata hai?"
+    ],
+    [
+     "Arthashastra",
+     "paisa aur kaam",
+     "kaise chalata hai?"
+    ]
+   ],
+   "widths": [
+    170,
+    150,
+    143
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family history",
+   "text": "Apne parivar ke 3 buzurgon se poochho - unke samay me school, kaam aur tyohaar kaise the? 8 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "social science",
+    "source",
+    "history",
+    "geography",
+    "economics"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Tithi, shabd aur avdharna",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Itihaas",
+     "beeti ghatnayein"
+    ],
+    [
+     "Bhoogol",
+     "prithvi aur log"
+    ],
+    [
+     "Rajnitishastra",
+     "shasan aur adhikar"
+    ],
+    [
+     "Arthashastra",
+     "paisa aur kaam"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Vishay: Itihaas - beeti ghatnayein; Bhoogol - prithvi aur log; Rajnitishastra - shasan aur adhikar; Arthashastra - paisa aur kaam",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Itihaas ka kya padhta hai kya hai?",
+         "a": "beeti ghatnayein"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Bhoogol ka kya padhta hai kya hai?",
+         "a": "prithvi aur log"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Vishay ke aadhaar par vishay aur kya padhta hai ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Social science = insaan + samaj ka adhyayan."
+  }
+ ]
+}

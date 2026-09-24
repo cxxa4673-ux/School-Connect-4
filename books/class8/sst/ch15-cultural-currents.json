@@ -1,0 +1,173 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 15,
+  "chapterTitle": "Cultural Currents: 13th to 17th Centuries",
+  "level": "middle"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Cultural Currents: 13th to 17th Centuries",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bhasha, kala aur bhakti - sab milkar bani saanjhi sanskriti!"
+  },
+  {
+   "type": "p",
+   "text": "13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, bhakti, sundar saahitya aur naye vichaar."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha: Sanskrit se aage badhkar Hindi, Awadhi, Braj, Bengali, Marathi, Tamil, Telugu jaise lok-bhashaayein ubhri."
+  },
+  {
+   "type": "p",
+   "text": "Bhakti andolan: Kabir, Mirabai, Tulsidas, Surdas, Namdev, Guru Nanak - bhakti ko lok-bhasha me gaate."
+  },
+  {
+   "type": "p",
+   "text": "Sufi anhdolan: Khwaja Moinuddin Chishti, Baba Farid, Amir Khusrau - prem aur insaniyat ki baatein."
+  },
+  {
+   "type": "p",
+   "text": "Saahitya: Tulsidas ki Ramcharitmanas, Surdas ka Sur Sagar, Mirabai ke pad, Tukaram ke abhang."
+  },
+  {
+   "type": "p",
+   "text": "Kala-sangeet: Kathak, Odissi jaise nritya; Dhrupad, Khayal jaise sangeet; miniature painting; sanjhi bhasha ka vikas (Urdu)."
+  },
+  {
+   "type": "p",
+   "text": "Saanjhi sanskriti: mandir-masjid ki kala, lok geet, tyohaar - sab ek doosre se milkar bani."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Pramukh naam",
+    "Yogdaan"
+   ],
+   "rows": [
+    [
+     "Bhakti (nirguna)",
+     "Kabir",
+     "dohe, samanata"
+    ],
+    [
+     "Bhakti (saguna)",
+     "Tulsidas",
+     "Ramcharitmanas"
+    ],
+    [
+     "Sufi",
+     "Amir Khusrau",
+     "sangeet, kavita"
+    ],
+    [
+     "Sangeet",
+     "Tansen",
+     "Mughal darbar"
+    ]
+   ],
+   "widths": [
+    180,
+    160,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bhakti andolan kya tha?",
+    "Kabir ki kavita ka khaas vishay kya tha?",
+    "Saanjhi sanskriti ka matlab kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bhakti songs",
+   "text": "Kabir ka ek doha ya Mirabai ka ek pad yaad karo aur apne shabdon me 5 line me matlab likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhakti",
+    "sufi",
+    "lok-bhasha",
+    "saanjhi sanskriti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ramcharitmanas kisne likhi?",
+       "options": [
+        "Tulsidas",
+        "Kabir",
+        "Mirabai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amir Khusrau kis kritya ke liye prasiddh?",
+       "options": [
+        "sangeet aur kavita",
+        "kheti",
+        "yuddh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhakti andolan me bhasha kaisi thi?",
+       "options": [
+        "lok-bhasha",
+        "sanskrit",
+        "farsi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek nirguna bhakti kavi ka naam likho.",
+       "a": "Kabir."
+      },
+      {
+       "q": "Sufi silsila kya tha?",
+       "a": "Prem aur ibadat ka marg, khangahon me charcha."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Bhakti andolan ne aam logon ko joda\" - 5 line me likho.",
+       "a": "Apne shabdon me likho: 13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, bhakti, sundar saahitya aur naye vichaar. Bhasha: Sanskrit se aage badhkar Hindi, Awadhi, Braj, Bengali, Marathi, Tamil, Telugu jaise lok-bhashaayein ubhri."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Saanjhi sanskriti hi Bharat ki asli pehchaan hai."
+  }
+ ]
+}

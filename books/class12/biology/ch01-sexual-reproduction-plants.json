@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 1,
+  "chapterTitle": "Sexual Reproduction in Flowering Plants",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Sexual Reproduction in Flowering Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sexual Reproduction in Flowering Plants - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: sexual reproduction in flowering plants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium."
+  },
+  {
+   "type": "p",
+   "text": "Purush (male) bhag: pumnishch (stamen) - paragkosh (anther) aur dandi."
+  },
+  {
+   "type": "p",
+   "text": "Stree (female) bhag: andpad (pistil) - vartikagr (stigma), vartika (style), beejandashay (ovary)."
+  },
+  {
+   "type": "p",
+   "text": "Paragkosh me sukshm-kon (microspore) se parag-kon (pollen grain) banta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Beejandashay me beejanda (ovule) - bhurntthali (embryo sac) banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Paragann (pollination) ke prakar: swayamparagann (self) aur parparagann (cross)."
+  },
+  {
+   "type": "p",
+   "text": "Paragann ke madhyam: hawa, paani, keede (insects), pakshi."
+  },
+  {
+   "type": "p",
+   "text": "Dvigun-pravan (double fertilisation) - ek shukranu beejanda se, doosra kendra se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: sexual reproduction in flowering plants",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Beej (seed) aur phal (fruit) ka banna; bhurntthali se apushpi (apomixis) bhi."
+  },
+  {
+   "type": "p",
+   "text": "Apushpi, parthenocarpy aur polyembryony - board me theory sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhag",
+    "Kagaz (part)"
+   ],
+   "rows": [
+    [
+     "Androecium",
+     "stamen"
+    ],
+    [
+     "Gynoecium",
+     "pistil"
+    ],
+    [
+     "Calyx",
+     "sepal"
+    ],
+    [
+     "Corolla",
+     "petal"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Flower study",
+   "text": "Ek phool lo, uske petals, stamens, pistil alag karo - 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sexual reproduction in flowering plants"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Term aur unke karya",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Androecium",
+     "stamen"
+    ],
+    [
+     "Gynoecium",
+     "pistil"
+    ],
+    [
+     "Calyx",
+     "sepal"
+    ],
+    [
+     "Corolla",
+     "petal"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bhag: Androecium - stamen; Gynoecium - pistil; Calyx - sepal; Corolla - petal",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Androecium ka kagaz (part) kya hai?",
+         "a": "stamen"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Gynoecium ka kagaz (part) kya hai?",
+         "a": "pistil"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Bhag ke aadhaar par bhag aur kagaz (part) ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: flower ka diagram aur double fertilisation - 3 mark me pakka."
+  }
+ ]
+}

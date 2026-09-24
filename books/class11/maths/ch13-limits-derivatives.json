@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 13,
+  "chapterTitle": "Limits and Derivatives",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Limits and Derivatives",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Limits and Derivatives - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: limits and derivatives",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai."
+  },
+  {
+   "type": "p",
+   "text": "Left-hand aur right-hand limit barabar ho to limit hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Limit ke niyam: jod, ghatav, guna aur bhaag me alag-alag lagte hain."
+  },
+  {
+   "type": "p",
+   "text": "Anishchit roop (0/0, infinity/infinity) ho to saralikaran ya sugandhan (rationalisation) karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Vishesh limits: lim (x -> 0) sin x / x = 1; lim (x -> 0) (e^x - 1)/x = 1."
+  },
+  {
+   "type": "p",
+   "text": "Avkalaj (derivative) = phalan ke badlav ki dar; f'(x) = lim (h -> 0) [f(x + h) - f(x)]/h."
+  },
+  {
+   "type": "p",
+   "text": "Mool niyam: d/dx (x^n) = n x^(n-1); d/dx (sin x) = cos x; d/dx (cos x) = -sin x."
+  },
+  {
+   "type": "p",
+   "text": "Jod-ghatav: alag-alag avkalaj; guna: product rule; bhaag: quotient rule."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: limits and derivatives",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Avkalaj ka upyog: veg (velocity) = sthaan ka avkalaj; tvaran = veg ka avkalaj."
+  },
+  {
+   "type": "p",
+   "text": "Graaf par avkalaj dhalan (slope) batata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Phalan",
+    "Avkalaj"
+   ],
+   "rows": [
+    [
+     "x^n",
+     "n x^(n-1)"
+    ],
+    [
+     "sin x",
+     "cos x"
+    ],
+    [
+     "cos x",
+     "-sin x"
+    ],
+    [
+     "e^x",
+     "e^x"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Speed graph",
+   "text": "Ek 10 minute chale aur har 2 minute par doori likho - ausat chaal nikaalo. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "limits and derivatives"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formula aur theorem",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "x^n",
+     "n x^(n-1)"
+    ],
+    [
+     "sin x",
+     "cos x"
+    ],
+    [
+     "cos x",
+     "-sin x"
+    ],
+    [
+     "e^x",
+     "e^x"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Phalan: x^n - n x^(n-1); sin x - cos x; cos x - -sin x; e^x - e^x",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar x^n ka avkalaj kya hai?",
+         "a": "n x^(n-1)"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar sin x ka avkalaj kya hai?",
+         "a": "cos x"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Phalan ke aadhaar par phalan aur avkalaj ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pehla siddhant wala avkalaj aur product-quotient rule - pakke karo."
+  }
+ ]
+}

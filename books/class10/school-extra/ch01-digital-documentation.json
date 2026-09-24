@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "IT 402: Digital Documentation (Advanced)",
+  "level": "secondary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "IT 402: Digital Documentation (Advanced)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT 402: Digital Documentation (Advanced) (Information Technology (IT 402)) - padho, samjho, karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: template, mail merge, toc, export",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Document ko style aur template se professional banao."
+  },
+  {
+   "type": "p",
+   "text": "Table of contents, index aur footnote lagao."
+  },
+  {
+   "type": "p",
+   "text": "Mail merge se ek hi patra kai logon ko."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Track changes aur comments se review."
+  },
+  {
+   "type": "p",
+   "text": "Document ko PDF me export karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: template, mail merge, toc, export",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Feature",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "TOC",
+     "suchi"
+    ],
+    [
+     "Mail merge",
+     "ek se anek"
+    ],
+    [
+     "Track changes",
+     "review"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mail merge",
+   "text": "10 students ko ek hi patra banao mail merge se."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "template",
+    "mail merge",
+    "toc",
+    "export"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Yaad rakhne wali baatein",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "TOC",
+     "suchi"
+    ],
+    [
+     "Mail merge",
+     "ek se anek"
+    ],
+    [
+     "Track changes",
+     "review"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Feature: TOC - suchi; Mail merge - ek se anek; Track changes - review",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar TOC ka kaam kya hai?",
+         "a": "suchi"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Mail merge ka kaam kya hai?",
+         "a": "ek se anek"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Feature ke aadhaar par feature aur kaam ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

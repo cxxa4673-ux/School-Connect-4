@@ -1,0 +1,156 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "Parallel and Intersecting Lines",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Parallel and Intersecting Lines",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rekhaon ke rishte - parallel, intersecting aur transversal!"
+  },
+  {
+   "type": "p",
+   "text": "Do lakeerein jab kabhi nahi milti to wo parallel hoti hain (jaise rail ki patriyan)."
+  },
+  {
+   "type": "p",
+   "text": "Jab wo ek bindu par milti hain to intersecting hoti hain; 90° par milein to perpendicular."
+  },
+  {
+   "type": "p",
+   "text": "Transversal ek lakeer hai jo do parallel lakeeron ko kaatti hai. Isse 8 kone bante hain."
+  },
+  {
+   "type": "p",
+   "text": "Aise kone: sangat kone (corresponding angles - barabar), ekantarik (alternate - barabar), aur andar ke kone (co-interior) ka jod 180° hota hai."
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Parallel lines, transversal aur unke kone."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kone",
+    "Rishta"
+   ],
+   "rows": [
+    [
+     "Sangat kone (corresponding)",
+     "barabar"
+    ],
+    [
+     "Ekantarik (alternate)",
+     "barabar"
+    ],
+    [
+     "Andar ke kone (co-interior)",
+     "jod 180°"
+    ]
+   ],
+   "widths": [
+    250,
+    233
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Parallel lakeerein kaisi hoti hain?",
+    "Transversal kya karti hai?",
+    "Co-interior kone ka jod kitna hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Angle pairs",
+   "text": "Kagaz par do parallel pattiyan chipkao aur ek patti tirchi rakho. Char kone naapo aur barabar jodiyan dhoondo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "parallel",
+    "intersecting",
+    "transversal",
+    "sangat kone"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Parallel lines kabhi ___",
+       "options": [
+        "nahi milti",
+        "mil jaati hain",
+        "gol hoti hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Alternate angles hote hain ___",
+       "options": [
+        "barabar",
+        "jod 90°",
+        "jod 180°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Co-interior angles ka jod?",
+       "options": [
+        "180°",
+        "90°",
+        "360°"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Perpendicular lines me kona kitna hota hai?",
+       "a": "90°."
+      },
+      {
+       "q": "Ek transversal 2 parallel lines ko kaatti hai - kitne kone bante hain?",
+       "a": "8 kone."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kagaz par parallel lines banao, transversal kheecho aur 4 barabar kone pairs ko rang do.",
+       "a": "Apne shabdon me likho: Do lakeerein jab kabhi nahi milti to wo parallel hoti hain (jaise rail ki patriyan). Jab wo ek bindu par milti hain to intersecting hoti hain; 90° par milein to perpendicular."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Parallel ka matlab: kabhi na milna, chahe kitna badhao."
+  }
+ ]
+}

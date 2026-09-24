@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "Hornbill Poems: A Photograph, The Laburnum Top, The Voice of the Rain, Childhood, Father to Son",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Hornbill Poems: A Photograph, The Laburnum Top, The Voice of the Rain, Childhood, Father to Son",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Poems"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: hornbill poems: a photograph, the laburnum top, the voice of the rain, childhood, father to son",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain."
+  },
+  {
+   "type": "p",
+   "text": "\"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket."
+  },
+  {
+   "type": "p",
+   "text": "\"The Voice of the Rain\" (Walt Whitman): barish ki awaaz kavi ko batati hai - main sookhi dharti ki beti hoon."
+  },
+  {
+   "type": "p",
+   "text": "\"Childhood\" (Markus Natten): bachpan kab gaya - kya 11 saal ya 12 saal par?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"Father to Son\" (Elizabeth Jennings): pita aur putra ke beech doori aur samajhne ki koshish."
+  },
+  {
+   "type": "p",
+   "text": "Sab kavitaon me bhaav (emotion), chitr (imagery) aur pratik (symbol) hain."
+  },
+  {
+   "type": "p",
+   "text": "Poem me rhyme, repetition aur metaphor ka istemal - poochha jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: hornbill poems: a photograph, the laburnum top, the voice of the rain, childhood, father to son",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Board me \"symbolism aur theme\" ke sawaal aate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Mool bhav"
+   ],
+   "rows": [
+    [
+     "A Photograph",
+     "yaadein aur khalish"
+    ],
+    [
+     "The Laburnum Top",
+     "jeevan aur chah"
+    ],
+    [
+     "Voice of the Rain",
+     "prakriti ka chakra"
+    ],
+    [
+     "Childhood",
+     "bachpan ki khoj"
+    ],
+    [
+     "Father to Son",
+     "doori aur pyaar"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Poem reading",
+   "text": "Ek kavita zor se padho aur uspar 5 line likho - kya mehsoos hua."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "hornbill poems: a photograph, the laburnum top, the voice of the rain, childhood, father to son"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "A Photograph",
+     "yaadein aur khalish"
+    ],
+    [
+     "The Laburnum Top",
+     "jeevan aur chah"
+    ],
+    [
+     "Voice of the Rain",
+     "prakriti ka chakra"
+    ],
+    [
+     "Childhood",
+     "bachpan ki khoj"
+    ],
+    [
+     "Father to Son",
+     "doori aur pyaar"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kavita: A Photograph - yaadein aur khalish; The Laburnum Top - jeevan aur chah; Voice of the Rain - prakriti ka chakra; Childhood - bachpan ki khoj",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar A Photograph ka mool bhav kya hai?",
+         "a": "yaadein aur khalish"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar The Laburnum Top ka mool bhav kya hai?",
+         "a": "jeevan aur chah"
+        },
+        {
+         "label": "(c)",
+         "q": "Table me Childhood ke baad kaun sa kavita aata hai?",
+         "a": "Father to Son"
+        },
+        {
+         "label": "(d)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Kavita ke aadhaar par kavita aur mool bhav ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: paanch poems ke kavi aur mool bhav - table bana kar yaad karo."
+  }
+ ]
+}

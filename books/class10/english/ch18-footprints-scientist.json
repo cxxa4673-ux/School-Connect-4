@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 18,
+  "chapterTitle": "Footprints without Feet & The Making of a Scientist",
+  "level": "senior"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Footprints without Feet & The Making of a Scientist",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Footprints without Feet - 5 & 6"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: invisible, curiosity, hard work, science",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "\"Footprints without Feet\" - ek scientist Griffin ne dawa se khud ko adrishya (invisible) kar liya."
+  },
+  {
+   "type": "p",
+   "text": "Wo London me bina kapdon ke ghoomta - logon ko sirf pairon ke nishaan (footprints) dikhte."
+  },
+  {
+   "type": "p",
+   "text": "Usne ek dukaandaar ka paisa chura liya - chori aur maar-peet ki."
+  },
+  {
+   "type": "p",
+   "text": "Ant me wo pakda gaya - adrishya hone se bhi wo bacha nahi paaya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sabak: shakti ka galat istemal apne hi liye khatra hota hai."
+  },
+  {
+   "type": "p",
+   "text": "\"The Making of a Scientist\" - Richard Ebright, ek bache ne titli (butterfly) ke collection se shuru kiya."
+  },
+  {
+   "type": "p",
+   "text": "Usne 22 nayi cheezein khoji; uske sah-karyakarta (team) ne mRNA ki khoj me madad ki."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: invisible, curiosity, hard work, science",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Uske teen gun: curiosity, mehnat, aur himmat - yahi scientist banate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Nayak",
+    "Sandesh"
+   ],
+   "rows": [
+    [
+     "Footprints",
+     "Griffin",
+     "shakti ka galat istemal"
+    ],
+    [
+     "Scientist",
+     "Richard Ebright",
+     "curiosity + mehnat"
+    ]
+   ],
+   "widths": [
+    150,
+    150,
+    183
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Collection",
+   "text": "Ek chhoti collection banao (patte, sikkay) aur 5 line likho - kya-kya samjhe."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "invisible",
+    "curiosity",
+    "hard work",
+    "science"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Footprints",
+     "Griffin"
+    ],
+    [
+     "Scientist",
+     "Richard Ebright"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": []
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Griffin (galat istemal) vs Richard (sahi mehnat) - tulna wala point."
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 16,
+  "chapterTitle": "The Thief's Story",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "The Thief's Story",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Footprints without Feet - 2"
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
+    "Zaroori: trust, honesty, redemption, kindness",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila."
+  },
+  {
+   "type": "p",
+   "text": "Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya."
+  },
+  {
+   "type": "p",
+   "text": "Ladka Anil ki nayi-kayi sikhayi hui baat (naya note pehchaanna) shuru kar chuka tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek raat usne Anil ke paise chura liye - station ki taraf bhaga."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Train ke samne usne socha - Anil ka vishwas aur uska vyavhaar."
+  },
+  {
+   "type": "p",
+   "text": "Usne paise wapas rakhe - anjaan dost ko bhi bola \"aaj Anil ko paisai ki khabar nahi\"."
+  },
+  {
+   "type": "p",
+   "text": "Subah Anil ne usko 50 rupee ka naya note diya - pyaar se. Ladke ne seekha - imaandaari."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Zaroori: trust, honesty, redemption, kindness",
+    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - vishwas (trust) se chor bhi badal jaata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mod",
+    "Ladke ka faisla"
+   ],
+   "rows": [
+    [
+     "Chori se pehle",
+     "lalach"
+    ],
+    [
+     "Chori ke baad",
+     "soch"
+    ],
+    [
+     "Wapas jaane par",
+     "imaandaari"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trust talk",
+   "text": "Kisi ne tumhe kaam dekar bharosa dikhaya - likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "trust",
+    "honesty",
+    "redemption",
+    "kindness"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Author, theme aur grammar point",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Chori se pehle",
+     "lalach"
+    ],
+    [
+     "Chori ke baad",
+     "soch"
+    ],
+    [
+     "Wapas jaane par",
+     "imaandaari"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Mod: Chori se pehle - lalach; Chori ke baad - soch; Wapas jaane par - imaandaari",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Table ke anusaar Chori se pehle ka ladke ka faisla kya hai?",
+         "a": "lalach"
+        },
+        {
+         "label": "(b)",
+         "q": "Table ke anusaar Chori ke baad ka ladke ka faisla kya hai?",
+         "a": "soch"
+        },
+        {
+         "label": "(c)",
+         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
+         "a": "Mod ke aadhaar par mod aur ladke ka faisla ka sambandh samajh aata hai."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: thief ke mann ka badlav - kahani ka mool bhav."
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 7,
+  "chapterTitle": "How do Organisms Reproduce?",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "How do Organisms Reproduce?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek se do, do se chaar - jeevan aage badhta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "board",
+   "title": "Bharat ke board paper ki drishti se",
+   "items": [
+    "Is chapter se aam taur par MCQ, assertion-reason, diagram, karan likhna, case study ke prashn aate hain.",
+    "Zaroori: asexual reproduction ke prakar, phool ke bhaag aur pollination, manav janan tantra, garbh-nirodhak (contraception) aur parivar kalyan",
+    "Board me marks: 5"
+   ],
+   "lines": [
+    [
+     "Unit",
+     "Unit II - World of Living"
+    ],
+    [
+     "Marks in paper",
+     "5"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Prajanan (reproduction): ashaiya (asexual - ek jeev se) aur laingik (sexual - do gamete se)."
+  },
+  {
+   "type": "p",
+   "text": "Asexual ke prakar: binaaj(n) viyojan (amoeba me binary fission), niroop buddin (yeast me budding), khanda (planaria), spore (Rhizopus), punarutpadan (Hydra), uparjanan (vegetative propagation - potato ke aankh)."
+  },
+  {
+   "type": "p",
+   "text": "Shukraanuo (sperm) purush se, andanuo (egg) stree se; unka milap = nourit (fertilisation) -> zygote -> bhroon (embryo)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (1)",
+   "items": [
+    "Ek jeev se do jeev banne ke kitne tarike hote hain?",
+    "Phool me pushti aur stree bhaag kahan hote hain?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Manav me purush janan tantra: vrishan (testis), shukraana (vas deferens), shishn; stree janan tantra: andashay (ovary), fallopian tube, garbhashay (uterus)."
+  },
+  {
+   "type": "p",
+   "text": "Antahsrav (puberty) me badan me kaee badlav - hormones ke karan."
+  },
+  {
+   "type": "p",
+   "text": "Garbh-nirodhak (contraception): condom, goli, loop, surgery; isse jansankhya aur bimari se bachav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Jaancho apne aap (2)",
+   "items": [
+    "Bachche me maa-pita ke gun kaise aate hain?",
+    "Parivar kalyan me garbh-nirodh ka kya yogdan hai?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Yeh chapter \"reproductive health\" ka bhi hai - safai, sahi jaankari aur samman."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Udaharan",
+    "Kaise"
+   ],
+   "rows": [
+    [
+     "Binary fission",
+     "Amoeba",
+     "do hisson me"
+    ],
+    [
+     "Budding",
+     "Yeast",
+     "dana banta hai"
+    ],
+    [
+     "Spore",
+     "Rhizopus",
+     "sporangium"
+    ],
+    [
+     "Vegetative",
+     "Potato",
+     "aankh se"
+    ]
+   ],
+   "widths": [
+    160,
+    140,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Asexual aur sexual reproduction me 2 farak likho.",
+    "Fertilisation kahan hoti hai (manav me)?",
+    "Contraception ke 2 tarike likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Yeast budding",
+   "text": "Cheeni aur garam paani me yeast daalo - 20 minute baad microscope/pane se dekho (bade lens). Kya dikha?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "asexual",
+    "sexual",
+    "fertilisation",
+    "zygote",
+    "contraception"
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "mistake",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Phool ke bhaagon ke naam galti se mix karna - pushti (stamen) aur stree (carpel).",
+    "Binary fission aur budding me confuse hona - budding me mukul banta hai.",
+    "Janan aur janan-swasthya ke prashn me sirf ek tarika likhna - do-teen tarike likho."
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "revision",
+   "title": "Ek nazar me - Formulae aur definitions",
+   "text": "Board se ek raat pehle sirf yahi table padho.",
+   "lines": [
+    [
+     "Asexual",
+     "Binary fission, budding, fragmentation, spore, regeneration"
+    ],
+    [
+     "Sexual (phool)",
+     "Stamen (pushti), Carpel (stree), paragkaran, nishedhan"
+    ],
+    [
+     "Manav (male)",
+     "Testes - shukraanu aur testosterone"
+    ],
+    [
+     "Manav (female)",
+     "Ovary - ande, oestrogen; uterus - garbh"
+    ],
+    [
+     "Contraception",
+     "Condom, goliyan, IUCD, surgery"
+    ],
+    [
+     "DNA",
+     "Janan ke samay maa-pita se aadha-aadha"
+    ]
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "tip",
+   "title": "Board presentation tip",
+   "text": "Janan ke prashn me chitr (phool ya manav janan tantra) banao aur label lagao - diagram-based prashn me yahi ankh dete hain."
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas - board pattern",
+   "sections": [
+    {
+     "name": "Section A. Assertion-Reason",
+     "marks": "1",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Assertion (A): Amoeba binary fission se vibhajit hota hai.   Reason (R): Amoeba ek single-celled jeev hai jo do samaan koshikaon me toot jaata hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Hydra me budding (mukul) se reproduction hota hai.   Reason (R): Hydra par chhoti mukul (bud) banti hai jo alag hokar naya jeev banta hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Phool ke pushti (male) bhaag se paragkosh (pollen) nikalti hai.   Reason (R): Phool ke pushti bhaag me pumang (stamen) hota hai jisme paragkosh bante hain.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assertion (A): Vibhedn (fragmentation) me ek jeev do ya adhik tukdon me toot kar naye jeev banata hai.   Reason (R): Spyrogyra aur fungus me fragmentation hota hai.",
+       "options": [
+        "Dono sahi aur R, A ki sahi vyakhya hai",
+        "Dono sahi par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "Dono galat hain"
+       ],
+       "answer": 0
+      }
+     ],
+     "instruction": "Dono kathan padho aur sahi vikalp chuno."
+    },
+    {
+     "name": "Section B. Bahut chhote uttar",
+     "marks": "1",
+     "items": [
+      {
+       "q": "Ek-asangam (asexual) reproduction ka ek tarika jo paudhon me hota hai.",
+       "a": "Kand (tuber), bulb, layering ya grafting."
+      },
+      {
+       "q": "Manav me garbh kitne din tak vikasit hota hai?",
+       "a": "Lagbhag 9 mahine (280 din)."
+      },
+      {
+       "q": "Stree ke janan tantra ka ek angh likho.",
+       "a": "Ovary, fallopian tube, uterus, vagina"
+      }
+     ]
+    },
+    {
+     "name": "Section C. Laghu uttariya prashn",
+     "marks": "3",
+     "items": [
+      {
+       "q": "Bin-janak (asexual) reproduction ke teen tarike likho, ek-ek udaharan.",
+       "a": "Binary fission (Amoeba), budding (Hydra), fragmentation (Spyrogyra), spore (Rhizopus)."
+      },
+      {
+       "q": "Paragkaran (pollination) kya hai? Do prakar likho.",
+       "a": "Paragkosh ka stigma tak pahunchana. Self-pollination (usi phool) aur cross-pollination (alag phool)."
+      },
+      {
+       "q": "Garbh-nirodhak (contraception) ke do tarike likho aur batao parivar kalyan me iska kya yogdan hai.",
+       "a": "Hormonal goliyan, condom, IUCD, surgery. Isse ghar ke size par control, maa-bachet ka swasthya - family welfare."
+      }
+     ]
+    },
+    {
+     "name": "Section D. Case / source adharit prashn",
+     "marks": "4",
+     "type": "case",
+     "items": [
+      {
+       "q": "Ek bagicha me do phool hain - ek khula (safed) aur ek band (bandh rang). Ek titli aakar safed phool par baithti hai aur phir band phool par. Kuch dino baad dono phoolon me phal bante hain.",
+       "parts": [
+        {
+         "label": "(a)",
+         "q": "Titli ka kaam kya tha?",
+         "a": "Paragkaran (pollination) - paragkosh ek phool se doosre tak le gayi."
+        },
+        {
+         "label": "(b)",
+         "q": "Donno phoolon me phal kyun bane?",
+         "a": "Pushti our stree gamete mil kar zygote bana, phir phal bana."
+        },
+        {
+         "label": "(c)",
+         "q": "Yadi titli na aati to kya hota?",
+         "a": "Cross-pollination nahi hoti; paudhe ko self-pollination ya hawa/paani par nirbhar rehna padta."
+        },
+        {
+         "label": "(d)",
+         "q": "Phal aur beej ka farak likho.",
+         "a": "Phal ovary se banta hai aur beej ovule (ande) se."
+        }
+       ]
+      }
+     ],
+     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+    },
+    {
+     "name": "Section E. Prayog / practical adharit prashn",
+     "marks": "2-3",
+     "items": [
+      {
+       "q": "Kand (potato) se naya paudha kaise paida karte hain?",
+       "a": "Kand par aankh (buds) hoti hain - kat kar mitti me lagane par naya paudha banta hai."
+      }
+     ]
+    },
+    {
+     "name": "Section F. Kaushal (competency) adharit prashn",
+     "marks": "4",
+     "items": [
+      {
+       "q": "kisan ko ek hi paudhe se bahut paudhe chahiye. Kaun sa tarika chunega?",
+       "a": "Kaya-vardhiya (vegetative propagation) - cutting, layering ya grafting, kyunki ye tez aur saman gun wale paudhe deta hai."
+      },
+      {
+       "q": "Bache ki janch me DNA test ka kya faayda hai?",
+       "a": "DNA maa aur pita dono se aadha-aadha aata hai - isliye test se rishta confirm hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: reproductive health ke sawaal me \"sahi jaankari + samman\" likhna mat bhoolo."
+  }
+ ]
+}
