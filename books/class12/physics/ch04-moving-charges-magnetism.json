@@ -24,8 +24,164 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Chumbkiya kshetra me aavesh par bal",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Chumbakiya kshetra B; dhaara lekar chalne wale taar ke aas-paas chumbakiya kshetra banta hai."
+   "text": "Kisi chumbkiya kshetra B me v veg se chalte aavesh q par bal F = q (v x B) lagta hai. Iska matlab: bal ve jaise aavesh ki gati ki disha aur kshetra dono ke lambvat (perpendicular) hota hai - isliye ye koi kaam nahi karta aur aavesh ki chaal nahi badalta, sirf disha badalta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Isi kaaran chumbkiya bal se particle ka path gol (circular) ban jaata hai: q v B = m v^2 / r -> r = mv/qB. Yahi siddhant cyclotron me kaam aata hai, jahan aaveshit particle ko baar-baar bade ghere me ghumaya jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Teen rashi ek doosre ke lambwat hone par bal ki disha Fleming ke left-hand niyam se nikalti hai. Bal ka maan F = q v B sin theta hota hai - gati kshetra ke samantar ho to bal zero.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Dhara-vahak chalak par bal aur do samantar taare",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Lambi seedhi taar se I dhara bahne par uske chaaron taraf chumbkiya kshetra B = mu0 I /(2 pi r) banta hai. Do samantar taaron me dhara ek hi disha me ho to ve ek doosre ko aakarshit karte hain aur vipreet disha me apkarshit - isi par ampere ki paribhasha tikki hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kshetra ki disha ke liye right-hand thumb rule: angutha dhara ki disha me rakho, ungliyan ghoom kar B ki disha batati hain.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Biot-Savart se seedha nateeje",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek chhote taar khand (element) ke karan kshetra dB = (mu0/4 pi) I dl sin theta / r^2 hota hai. Isi ko jod kar writtakar (circular) loop ke kendra par B = mu0 I /(2R) (ek chakkar) aur N chakkaron ke liye B = mu0 N I/(2R) milta hai. Solenoid ke andar B = mu0 n I - yahi electromagnet, relay aur MRI ka aadhaar hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ampere ka paripathiya niyam (Ampere circuital law) Gauss ke niyam ka chumbkiya roop hai: kisi band loop par B ka rasta-sanyojan mu0 x band dhara ke barabar hota hai - isse lambi taar aur solenoid ke kshetra bahut aasani se nikalte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Chumbkiya kshetra"
+   ],
+   "rows": [
+    [
+     "Lambi seedhi taar",
+     "B = mu0 I /(2 pi r)"
+    ],
+    [
+     "Writtakar loop ka kendra",
+     "B = mu0 N I /(2R)"
+    ],
+    [
+     "Solenoid (andar)",
+     "B = mu0 n I, n = per unit lambi ke chakkar"
+    ],
+    [
+     "Toroid (andar)",
+     "B = mu0 N I /(2 pi r)"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Galvanometer, ammeter aur voltmeter",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dhara-napak upakaran (moving coil galvanometer) me ek coil chumbkiya kshetra me latakti hai; usme dhara bhejne par aaghoorn lagta hai jo spring ke dhakke se santulit hota hai: tau = N I A B. Iske aavartn (deflection) se dhara padhi jaati hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ammeter badaane ke liye galvanometer ke saath chhota pratirodh (shunt) samantar me jodte hain, aur voltmeter ke liye bada pratirodh shreni me. Aadarsh ammeter ka pratirodh zero aur aadarsh voltmeter ka anant maana jaata hai - yahi board ka pasandeeda \"kya hota hai agar\" sawaal hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "10 mT ke chumbkiya kshetra me 5 cm trijya ke loop me 2 A dhara hai (200 chakkar). Loop ke kendra par B nikalo aur 10^-27 kg, 10^6 m/s wale proton ke path ki trijya batao (qB ke saath).",
+     ""
+    ],
+    [
+     "(1) B = mu0 N I/(2R) = (4 pi x 10^-7 x 200 x 2)/(2 x 0.05) = 5.03 x 10^-3 T.",
+     ""
+    ],
+    [
+     "(2) r = mv/qB = (1.6 x 10^-19 x ... ) -> r = (1.67 x 10^-27 x 10^6)/(1.6 x 10^-19 x 10^-2) = 1.04 m lagbhag.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Bal ka sutra likhte samay \"v x B\" (cross) likhna zaroori hai - yahi batata hai ki bal dono ke lambwat hai. Sirf \"F = qvB\" likhne par sin theta ka ansh chhoot jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Chumbkiya bal kaam kyun nahi karta?   (Uttar: Kyunki bal gati ki disha ke lambwat hota hai aur W = F s cos 90 = 0.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chumbakiya kshetra B; dhaara lekar chalne wale taar ke aas-paas chumbakiya kshetra banta hai.",
+    "Biot-Savart ka niyam: dB = (mu0/4pi) I dl sin theta / r^2.",
+    "Ampere ka paripath (circuital) niyam - phir se sammitata ka fayda.",
+    "Lamba sphai (straight) taar: B = mu0 I / 2 pi r.",
+    "Bala-kumbh (solenoid) ke andar B = mu0 n I.",
+    "Chumbakiya bal: F = q v B sin theta; F = B I L sin theta.",
+    "Fleming ka bayen haath ka niyam (motor ke liye) aur daayen haath ka niyam (generator).",
+    "Dhaara loop (current loop) chumbakiya dvi-dhruv ki tarah - moment m = N I A.",
+    "Galvanometer (dhaara naapak) aur uska conversion (ammeter, voltmeter).",
+    "Do samantar taar ke beech bal - same disha me aakarshan, vipreet me pratikarshan.",
+    "F = q(v x B), gativity = qvB sin theta; dhara wale chaalak par F = BIL sin theta; fleming ka baayan haath ka niyam.",
+    "v, B ke lambvat ho to r = mv/qB, T = 2 pi m/qB; kuch kone par path helix banata hai - cyclotron isi par kaam karta hai.",
+    "dB = (mu0/4pi) I dl x r /r^3; sidhi anant taar ke liye B = mu0 I/2 pi a; chakra ke kendra par B = mu0 I/2R.",
+    "Bheeta B . dl = mu0 I; solenoid ke andar B = mu0 n I; toroid ke liye bhi isi niyam se.",
+    "Samantar dhaaraayein aakarshit, vipreet dhaaraayein pratikarshit karti hain; F/L = mu0 I1 I2/2 pi d - ampere ki paribhasha ka aadhaar.",
+    "Dhara-path (current loop) chumbak ki sooi ghumata hai - galvanometer isi siddhant par; iska sensitivity badhane ke liye N, B, A badhate hain."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,22 +204,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Biot-Savart ka niyam: dB = (mu0/4pi) I dl sin theta / r^2."
-  },
-  {
-   "type": "p",
-   "text": "Ampere ka paripath (circuital) niyam - phir se sammitata ka fayda."
-  },
-  {
-   "type": "p",
-   "text": "Lamba sphai (straight) taar: B = mu0 I / 2 pi r."
-  },
-  {
-   "type": "p",
-   "text": "Bala-kumbh (solenoid) ke andar B = mu0 n I."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -78,26 +218,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Chumbakiya bal: F = q v B sin theta; F = B I L sin theta."
-  },
-  {
-   "type": "p",
-   "text": "Fleming ka bayen haath ka niyam (motor ke liye) aur daayen haath ka niyam (generator)."
-  },
-  {
-   "type": "p",
-   "text": "Dhaara loop (current loop) chumbakiya dvi-dhruv ki tarah - moment m = N I A."
-  },
-  {
-   "type": "p",
-   "text": "Galvanometer (dhaara naapak) aur uska conversion (ammeter, voltmeter)."
-  },
-  {
-   "type": "p",
-   "text": "Do samantar taar ke beech bal - same disha me aakarshan, vipreet me pratikarshan."
   },
   {
    "type": "table",
@@ -161,18 +281,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "F = q(v x B), gativity = qvB sin theta; dhara wale chaalak par F = BIL sin theta; fleming ka baayan haath ka niyam.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Chakri (circular) gati aur helices",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "v, B ke lambvat ho to r = mv/qB, T = 2 pi m/qB; kuch kone par path helix banata hai - cyclotron isi par kaam karta hai.",
    "tag": "vistaar"
   },
   {
@@ -181,18 +291,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "dB = (mu0/4pi) I dl x r /r^3; sidhi anant taar ke liye B = mu0 I/2 pi a; chakra ke kendra par B = mu0 I/2R.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Ampere ka paripath (circular) niyam",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Bheeta B . dl = mu0 I; solenoid ke andar B = mu0 n I; toroid ke liye bhi isi niyam se.",
    "tag": "vistaar"
   },
   {
@@ -201,18 +301,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Samantar dhaaraayein aakarshit, vipreet dhaaraayein pratikarshit karti hain; F/L = mu0 I1 I2/2 pi d - ampere ki paribhasha ka aadhaar.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Chumbakiya dvitiya aur galvanometer",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Dhara-path (current loop) chumbak ki sooi ghumata hai - galvanometer isi siddhant par; iska sensitivity badhane ke liye N, B, A badhate hain.",
    "tag": "vistaar"
   },
   {
@@ -405,5 +495,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Biot-Savart, Ampere aur bal ke sutra - numerical me pakke."
   }
- ]
+ ],
+ "deepened": true
 }

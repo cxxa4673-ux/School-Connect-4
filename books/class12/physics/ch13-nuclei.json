@@ -24,8 +24,173 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Nucleus ka aakaar aur uske bhaag",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Kendra (nucleus) = proton + neutron; tvaran kramank (atomic number) Z aur dravya sankhya (mass) A."
+   "text": "Nucleus me proton aur neutron (dono milkar nuklian kehte hain) hote hain. Iska vyas lagbhag 10^-15 m hota hai, aur nabhik trijya R = R0 A^(1/3) hoti hai, jahan A = mass sankhya (proton + neutron) aur R0 = 1.2 x 10^-15 m. Yani atom ki trh nucleus ka aakaar bahut chhota hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Nucleus ka ghanatva (density) lagbhag 2.3 x 10^17 kg/m^3 hota hai - ye paani se 10^14 guna zyada hai. Yahi kaaran hai ki neutron star ki ek chammach hi lakhs ton ki hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Nucleus me proton ek doosre ko dhakelte hain, phir bhi nucleus toota nahi - iska kaaran prabal nabhik bal (strong nuclear force) hai jo bahut kam doori tak lagta hai, par bahut prabal hota hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Dravyaman kshati aur bandhan urja",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Nucleus ka asli dravyaman uske bhaag ke dravyaman ke yog se kam hota hai - ye antar delta m dravyaman kshati (mass defect) kehlata hai, aur urja ke rup me nikala hota hai: E = delta m c^2 (Einstein ka samikaran). Isi urja ko bandhan urja (binding energy) kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Per nuklian bandhan urja sabse zyada iron-56 (lagbhag 8.8 MeV per nuklian) me hoti hai. Isliye halke nucleus ko jodna (sanyojan) aur bhaari nucleus ko todna (vibhajan) dono se urja nikalta hai - yahi sooraj aur nuclear reactor dono ka raaz hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Radio-aktivta (radioactivity)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jo nucleus sthir nahi hota wo apne aap urja chhodta hai - ise radio-aktivta kehte hain. Iske teen prakar hote hain:",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Alpha (alpha) kiran: 2 proton aur 2 neutron ka gunjaish (helium nucleus). Yah bahut bhaari hoti hai, kagaz se ruk jaati hai, par aavesh +2 hota hai. Z me 2 ki kami aur A me 4 ki kami hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Beta (beta) kiran: electron (ya positron). Kagaz se jaati hai par aluminium ki patti se ruk jaati hai. Isme neutron proton me badal jaata hai (ya ulta).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Gamma (gamma) kiran: bina aavesh, bina dravyaman ka photon. Bahut bhedi hoti hai - lakdi, metal ki moti parat se rukti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Radio-aktiv kshati ka niyam: N = N0 e^(-lambda t). Aadha jeevan kal (half life) T = 0.693/lambda hota hai. Iska upyog: carbon dating (purani cheezon ki umar), cancer treatment (cobalt-60), aur bijli utpadan (uranium) me hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Iyonic (ionising) kiran sharir ke DNA ko tod sakti hain - isliye X-ray ke samay lead apron pehnte hain aur radio-active padarth door se, sishe ke box me rakhe jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vibhajan",
+    "Kya nikalta hai",
+    "Rukta hai",
+    "Fusion/Fission"
+   ],
+   "rows": [
+    [
+     "Alpha kshati",
+     "Helium nucleus (2p + 2n)",
+     "Kagaz",
+     "Bhaari nucleus"
+    ],
+    [
+     "Beta kshati",
+     "Electron ya positron",
+     "Aluminium patti",
+     "Nucleus me n/ p badlav"
+    ],
+    [
+     "Gamma vibhajan",
+     "High energy photon",
+     "Moti lead parat",
+     "Bhaari nucleus"
+    ],
+    [
+     "Sanyojan (fusion)",
+     "Halke nucleus milte hain",
+     "-",
+     "Sooraj ki urja"
+    ],
+    [
+     "Vibhajan (fission)",
+     "Bhaari nucleus tootta hai",
+     "-",
+     "Nuclear reactor"
+    ]
+   ],
+   "widths": [
+    140,
+    180,
+    130,
+    123
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek radio-active padarth ki half life 20 minute hai. 80 minute me kitna hissa bachega?",
+     ""
+    ],
+    [
+     "80 minute = 4 half lives. N = N0 (1/2)^4 = N0/16 - matlab 1/16 hissa bachega (6.25%).",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Alpha aur beta kiran ke aavesh/chinh yaad rakho: alpha +2, beta -1 (positron +1), gamma 0. Sankhya badalne ki galti yahin hoti hai - alpha me Z - 2, A - 4."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kendra (nucleus) = proton + neutron; tvaran kramank (atomic number) Z aur dravya sankhya (mass) A.",
+    "Kendra ki trijya R = R0 A^(1/3); R0 = 1.2 x 10^-15 m.",
+    "Dravya vikriti (mass defect) aur bandhan urja (binding energy) - E = delta m c^2.",
+    "Prati-nucleon bandhan urja sabse zyada iron (Fe-56) ke paas - nuclear stability.",
+    "Vibhajan (fission): bhaari kendra toot-ta hai; urja nikalta hai (U-235).",
+    "Sanlagan (fusion): halke kendra judte hain (sooraj me hydrogen fusion).",
+    "Radio-aktiv (radioactive) kshaya ka niyam: N = N0 e^(-lambda t); ardha-ayush (half life).",
+    "Alpha, beta aur gamma kshaya ke gun aur unka bhedan shakti.",
+    "Upyog aur savdhani: bijli (reactor), dawa, carbon dating aur radiation safety.",
+    "Bohr ke model se hydrogen ki urja nikalte hain; nucleus ke andar bandhan urja atom ke electron ke bandhan se lakhon guna zyada hoti hai.",
+    "Nucleus me proton ke beech vidyut pratikarshann hota hai, par nuclear bal (short range, sabse prabal) use bandhe rakhta hai - 10^-15 m tak.",
+    "E = mc^2 (m kg me, E joule me); 1 u = 931.5 MeV; isse bandhan urja per nucleon ka graaf banate hain.",
+    "Fe ke aas-paas bandhan urja adhiktam - isliye halke nuclei ka sangalan aur bhaari nuclei ka vibhajan dono urja dete hain.",
+    "Carbon dating (14C ka ardha-aayu 5730 varsh), medical tracer, cancer ki upchaar (gamma), khanan (khajaano) ki jaanch.",
+    "Ionising radiation DNA todti hai; suraksha: lead shield, dosimeter, samay-doori-parada (time, distance, shielding) ke niyam."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +213,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Kendra ki trijya R = R0 A^(1/3); R0 = 1.2 x 10^-15 m."
-  },
-  {
-   "type": "p",
-   "text": "Dravya vikriti (mass defect) aur bandhan urja (binding energy) - E = delta m c^2."
-  },
-  {
-   "type": "p",
-   "text": "Prati-nucleon bandhan urja sabse zyada iron (Fe-56) ke paas - nuclear stability."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,26 +227,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Vibhajan (fission): bhaari kendra toot-ta hai; urja nikalta hai (U-235)."
-  },
-  {
-   "type": "p",
-   "text": "Sanlagan (fusion): halke kendra judte hain (sooraj me hydrogen fusion)."
-  },
-  {
-   "type": "p",
-   "text": "Radio-aktiv (radioactive) kshaya ka niyam: N = N0 e^(-lambda t); ardha-ayush (half life)."
-  },
-  {
-   "type": "p",
-   "text": "Alpha, beta aur gamma kshaya ke gun aur unka bhedan shakti."
-  },
-  {
-   "type": "p",
-   "text": "Upyog aur savdhani: bijli (reactor), dawa, carbon dating aur radiation safety."
   },
   {
    "type": "table",
@@ -157,18 +290,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Bohr ke model se hydrogen ki urja nikalte hain; nucleus ke andar bandhan urja atom ke electron ke bandhan se lakhon guna zyada hoti hai.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Nuclear bal aur sthirta",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Nucleus me proton ke beech vidyut pratikarshann hota hai, par nuclear bal (short range, sabse prabal) use bandhe rakhta hai - 10^-15 m tak.",
    "tag": "vistaar"
   },
   {
@@ -177,18 +300,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "E = mc^2 (m kg me, E joule me); 1 u = 931.5 MeV; isse bandhan urja per nucleon ka graaf banate hain.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Vibhajan aur sangalan ka urja",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Fe ke aas-paas bandhan urja adhiktam - isliye halke nuclei ka sangalan aur bhaari nuclei ka vibhajan dono urja dete hain.",
    "tag": "vistaar"
   },
   {
@@ -197,18 +310,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Carbon dating (14C ka ardha-aayu 5730 varsh), medical tracer, cancer ki upchaar (gamma), khanan (khajaano) ki jaanch.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Radiation ke jeev par prabhav aur suraksha",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Ionising radiation DNA todti hai; suraksha: lead shield, dosimeter, samay-doori-parada (time, distance, shielding) ke niyam.",
    "tag": "vistaar"
   },
   {
@@ -401,5 +504,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: half life aur bandhan urja ke numerical - pakke karo."
   }
- ]
+ ],
+ "deepened": true
 }

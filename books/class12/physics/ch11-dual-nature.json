@@ -24,8 +24,140 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Prakash ka kanika svaroop aur prakash-vidyut prabhav",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Prakash-vidyut prabhav (photoelectric effect) - dhaatu par roshni se electron nikalna."
+   "text": "Prakash kabhi tarang ki tarah vyavhar karta hai (vyatikan, vivartan) aur kabhi kanika (photon) ki tarah - isi ko prakash ka dvait prakriti kehte hain. Photon ki urja E = h nu = hc/lambda hoti hai, jahan h = 6.63 x 10^-34 J s Planck ka sthirank hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dhatu ki satah par roshni padne se electron nikalna prakash-vidyut prabhav (photoelectric effect) kehlata hai. Iske teen niyam yaad rakho: (i) dhara teevrata ke samanupati hoti hai, (ii) nikalne wale electron ki urja keval baarambarta (rang) par nirbhar karti hai, teevrata par nahi, (iii) har dhatu ke liye ek nirdisht dehli baarambarta hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Einstein ne ise samjhaya: ek photon, ek electron - h nu = phi0 + K_max, jahan phi0 karyafalan (work function) hai. Isi kaaran surkhab (red) roshni se kam karyafalan wali dhatu me electron nikal jaate hain, par hari roshni se zyada karyafalan wali me nahi nikalte - chahe roshni kitni tez ho.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kanika (particle) ka tarang svaroop",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "De Broglie ne ulta sawaal poochha: agar tarang kanika ki tarah vyavhar kar sakti hai, to kanika bhi tarang ki tarah karti hogi. Uska sutra lambda = h/p = h/(mv) hai - ise de Broglie wavelength kehte hain. Chalne wali gend me bhi tarang hoti hai, par uska lambda bahut chhota hota hai (10^-34 ke aas-paas), isliye wo dikhta nahi.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Electron microscope isi kaaran bana: electron ka lambda X-ray se bhi chhota hota hai, isliye bahut badi aavardhan aur spashtata milti hai - yahi virus aur chhoti cheezon ki photo leti hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Photocell aur uske upyog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dhara-napak photocell me ek photo-sensitiv satah (jaise caesium) hoti hai; roshni padne par dhara bahati hai. Iska upyog automatic door, TV remote, alarm, aur fire alarm me hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Ikai / note"
+   ],
+   "rows": [
+    [
+     "Photon ki urja",
+     "E = h nu = hc/lambda",
+     "Joule ya eV me"
+    ],
+    [
+     "Karyaphalan",
+     "phi0 = h nu0",
+     "Har dhatu ka apna"
+    ],
+    [
+     "Einstein ka samikaran",
+     "h nu = phi0 + K_max",
+     "Electron ki max gati urja"
+    ],
+    [
+     "Nirvartan vibhav",
+     "e V0 = K_max",
+     "Experiment me naapa jaata hai"
+    ],
+    [
+     "de Broglie tarang",
+     "lambda = h/mv",
+     "Electron microscope"
+    ]
+   ],
+   "widths": [
+    190,
+    190,
+    103
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek dhatu ka karyafalan 2.0 eV hai. 3.0 eV ke photon se nikalne wale electron ki max gati urja aur nirvartan vibhav nikalo.",
+     ""
+    ],
+    [
+     "K_max = 3.0 - 2.0 = 1.0 eV = 1.6 x 10^-19 J. Nirvartan vibhav V0 = K_max/e = 1.0 V. Chaaha jaaye to chaal v = root(2K/m) = 5.9 x 10^5 m/s.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "eV ko J me badalna bhoolna sabse bada nuksaan karta hai - 1 eV = 1.6 x 10^-19 J. Aur \"photon ki teevrata\" se electron ki urja nahi badalti, ye board ka trap sawaal hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prakash-vidyut prabhav (photoelectric effect) - dhaatu par roshni se electron nikalna.",
+    "Dehli (threshold) aavritti aur nirvachan (work function) - kam aavritti par kuch nahi hota.",
+    "Einstein ka samikaran: h nu = phi + KE(max).",
+    "Prakash ka kand (photon) - urja E = h nu = hc/lambda.",
+    "De Broglie tarang: lambda = h / p = h / mv.",
+    "Davisson-Germer pramey - electron ki tarang prakriti.",
+    "Prakash aur padarth dono ki dvi-prakriti (dual nature).",
+    "Upyog: solar cell, photodiode, aur electron microscope.",
+    "Metal par prakash daalne par electron nikalte hain; nikalne wale electron ki urja aavartti par nirbhar, prakash ki tibrata par nahi.",
+    "hv = phi_0 + K_max; phi_0 = niwartan karya; aavartti seema v_0 = phi_0/h; isse light ki kanik (particle) prakriti siddh hui.",
+    "Har kank ke saath tarang judi hoti hai: lambda = h/p = h/mv; electron-microscope isi siddhant par chalta hai.",
+    "Prakash vyatikaran/vivartan me tarang jaisa, photoelectric me kank jaisa - yeh dual nature hai; bade kank par tarang gun dikhte hain.",
+    "Alpha kank patli sone ki foil par - zyada kank seedha, kuch bade kone par vaapas: isse pata chala ki kendra chhota, ghan aur dhanatmak hai.",
+    "Electron keval nishchit kaka (orbit) me chalte hain: E_n = -13.6/n^2 eV (hydrogen); ek stara se doosre me jaane par photon nikalta ya sokhha jaata hai; 1/n^2 series."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +180,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Dehli (threshold) aavritti aur nirvachan (work function) - kam aavritti par kuch nahi hota."
-  },
-  {
-   "type": "p",
-   "text": "Einstein ka samikaran: h nu = phi + KE(max)."
-  },
-  {
-   "type": "p",
-   "text": "Prakash ka kand (photon) - urja E = h nu = hc/lambda."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,22 +194,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "De Broglie tarang: lambda = h / p = h / mv."
-  },
-  {
-   "type": "p",
-   "text": "Davisson-Germer pramey - electron ki tarang prakriti."
-  },
-  {
-   "type": "p",
-   "text": "Prakash aur padarth dono ki dvi-prakriti (dual nature)."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: solar cell, photodiode, aur electron microscope."
   },
   {
    "type": "table",
@@ -153,18 +257,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Metal par prakash daalne par electron nikalte hain; nikalne wale electron ki urja aavartti par nirbhar, prakash ki tibrata par nahi.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Einstein ka samikaran",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "hv = phi_0 + K_max; phi_0 = niwartan karya; aavartti seema v_0 = phi_0/h; isse light ki kanik (particle) prakriti siddh hui.",
    "tag": "vistaar"
   },
   {
@@ -173,18 +267,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Har kank ke saath tarang judi hoti hai: lambda = h/p = h/mv; electron-microscope isi siddhant par chalta hai.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Kank aur tarang dono",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Prakash vyatikaran/vivartan me tarang jaisa, photoelectric me kank jaisa - yeh dual nature hai; bade kank par tarang gun dikhte hain.",
    "tag": "vistaar"
   },
   {
@@ -193,18 +277,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Alpha kank patli sone ki foil par - zyada kank seedha, kuch bade kone par vaapas: isse pata chala ki kendra chhota, ghan aur dhanatmak hai.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Bohr ka model aur urja stara",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Electron keval nishchit kaka (orbit) me chalte hain: E_n = -13.6/n^2 eV (hydrogen); ek stara se doosre me jaane par photon nikalta ya sokhha jaata hai; 1/n^2 series.",
    "tag": "vistaar"
   },
   {
@@ -391,5 +465,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: photoelectric samikaran aur De Broglie - numerical me pakke."
   }
- ]
+ ],
+ "deepened": true
 }

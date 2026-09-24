@@ -24,8 +24,144 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Rutherford ka alpha-kanika prayog",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak."
+   "text": "Rutherford ne patli sona (gold) ki patti par alpha kanika (helium nucleus) daagi. Aashcharya ki baat: adhiktar kanika seedha nikal gayi, kuch thoda mud gayi aur bahut kam (lagbhag 1 in 20,000) wapas laut gayi. Iska matlab - atom ka poora dhanatmak aavesh ek bahut chhote kendra (nucleus) me hai, jo atom ke aakaar se lagbhag 10^5 guna chhota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Isi se Rutherford ka nabhik model bana: electron nucleus ke chaaron or ghoomte hain, jaise sooraj ke chaaron taraf grah. Iski samasya thi ki ghoomta hua electron urja chhodta rahega aur nucleus me gir jaayega - matlab atom sthir nahi hoga. Ye samasya Bohr ke model ne suljhai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Bohr ka model",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bohr ne teen shartein rakhi: (i) electron sirf kuch nirdisht kakshaon (orbits) me hi ghoom sakta hai jinme uska aaghoorn (angular momentum) h/2 pi ka poorn gunak hota hai, (ii) in kakshaon me ghoomte samay wo urja nahi chhodta, (iii) jab electron ek kaksha se doosri me chhalang (jump) lagata hai to nirdisht urja ka photon nikalta ya sokha jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hydrogen atom me nth kaksha ki trijya r_n = n^2 a0 aur urja E_n = -13.6/n^2 eV hoti hai. Isliye n = 1 ki urja -13.6 eV (aadharbhoot avastha), n = 2 par -3.4 eV, n = 3 par -1.51 eV. Jo urja kam (zyada rinatmak) hoti hai wo zyada bandhi hui avastha hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chhalang se nikalne wali roshni ki baarambarta nu = (E2 - E1)/h hoti hai. Isse spectrum me sirf kuch nirdisht rekhaayein banati hain - isliye hydrogen ka spectrum \"rekha spectrum\" kehlata hai, aur isi se Lyman, Balmer, Paschen series banti hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Series",
+    "Chhalang kahan se",
+    "Kshetra"
+   ],
+   "rows": [
+    [
+     "Lyman",
+     "n = 2, 3... se n = 1",
+     "ParA-violet (UV)"
+    ],
+    [
+     "Balmer",
+     "n = 3, 4... se n = 2",
+     "Drishya (H-alpha laal)"
+    ],
+    [
+     "Paschen",
+     "n = 4, 5... se n = 3",
+     "Infra-red"
+    ]
+   ],
+   "widths": [
+    150,
+    200,
+    133
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Hydrogen spectrum ka mahatva",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hydrogen ka line spectrum atom ke andar urja ke nirdisht star (level) hone ka seedha pramaan hai. Isi se quantum siddhant (quantum theory) ka janm hua. Yahi baad me laser, LED aur atomic clock ki taraf le gaya.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Board me aksar sawaal aata hai: \"hydrogen atom ki aadharbhoot avastha me urja kyun rinatmak hai?\" Iska answer: rinatmak chinh bandhan ko darshata hai - electron nucleus se bandha hua hai, aur use atom se alag karne ke liye 13.6 eV urja deni padti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Hydrogen atom me electron n = 3 se n = 2 par jaata hai. Photon ki urja aur baarambarta nikalo.",
+     ""
+    ],
+    [
+     "(1) E3 = -13.6/9 = -1.51 eV, E2 = -13.6/4 = -3.4 eV.",
+     ""
+    ],
+    [
+     "(2) deltaE = -1.51 - (-3.4) = 1.89 eV.",
+     ""
+    ],
+    [
+     "(3) lambda = 1240/deltaE (eV nm) = 1240/1.89 = 656 nm (laal H-alpha rekha).",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Exam me \"13.6 x (1/n1^2 - 1/n2^2)\" ka sutra seedha lagao - eV nikalne ke baad 1240/deltaE se lambda (nm) mil jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak.",
+    "Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum.",
+    "Bohr ka model: sthir kakshaayein (stationary orbits); urja ka quantization.",
+    "Kakhya ki trijya r_n = n^2 x 0.53 angstrom (hydrogen).",
+    "Urja: E_n = -13.6/n^2 eV.",
+    "Hydrogen spectrum ki shreniyaan: Lyman (UV), Balmer (visible), Paschen (IR).",
+    "Foton ka utsarg (emission) aur avshoshan (absorption) - spectrum me rekhaayein.",
+    "De Broglie aur Bohr model ka mel - tarang aur kan dono.",
+    "Upyog: laser, atomic clock aur spectroscopy.",
+    "Nucleus me proton + neutron; aakaar ~10^-15 m; atom ka 99.9% dravyaman kendra me; nuclear density lakshanik roop se sabhi nuclei me ek jaisi.",
+    "Nucleus ka dravyaman uske banne wale kankon se kam - yeh kami urja me badal jaati hai (E = mc^2); prati nucleon bandhan urja Fe-56 par adhiktam.",
+    "Alpha (He nucleus), beta (electron/positron), gamma (photon); kshaya niyam N = N0 e^(-lambda t); ardha-aayu T = 0.693/lambda.",
+    "Vibhajan (fission): bhaari nucleus tut-ta hai, urja nikalti hai (reactor, bomb). Sangalan (fusion): halke nucleus jurte hain (sooraj ki urja).",
+    "Fuel (U-235), moderator (heavy water/graphite - neutron dheme karta hai), control rod (cadmium/boron - neutron sokhhta hai), shield (radiation rokta hai), coolant.",
+    "Fission me nikle neutron aur nuclei toda - isliye vikriya khud chalti rehti hai; kritik dravyaman (critical mass) se kam par chain band."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +184,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum."
-  },
-  {
-   "type": "p",
-   "text": "Bohr ka model: sthir kakshaayein (stationary orbits); urja ka quantization."
-  },
-  {
-   "type": "p",
-   "text": "Kakhya ki trijya r_n = n^2 x 0.53 angstrom (hydrogen)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,26 +198,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Urja: E_n = -13.6/n^2 eV."
-  },
-  {
-   "type": "p",
-   "text": "Hydrogen spectrum ki shreniyaan: Lyman (UV), Balmer (visible), Paschen (IR)."
-  },
-  {
-   "type": "p",
-   "text": "Foton ka utsarg (emission) aur avshoshan (absorption) - spectrum me rekhaayein."
-  },
-  {
-   "type": "p",
-   "text": "De Broglie aur Bohr model ka mel - tarang aur kan dono."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: laser, atomic clock aur spectroscopy."
   },
   {
    "type": "table",
@@ -153,18 +257,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Nucleus me proton + neutron; aakaar ~10^-15 m; atom ka 99.9% dravyaman kendra me; nuclear density lakshanik roop se sabhi nuclei me ek jaisi.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Dravyaman ka kami (mass defect) aur bandhan urja",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Nucleus ka dravyaman uske banne wale kankon se kam - yeh kami urja me badal jaati hai (E = mc^2); prati nucleon bandhan urja Fe-56 par adhiktam.",
    "tag": "vistaar"
   },
   {
@@ -173,18 +267,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Alpha (He nucleus), beta (electron/positron), gamma (photon); kshaya niyam N = N0 e^(-lambda t); ardha-aayu T = 0.693/lambda.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Nuclear vikriya (fission aur fusion)",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Vibhajan (fission): bhaari nucleus tut-ta hai, urja nikalti hai (reactor, bomb). Sangalan (fusion): halke nucleus jurte hain (sooraj ki urja).",
    "tag": "vistaar"
   },
   {
@@ -193,18 +277,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Fuel (U-235), moderator (heavy water/graphite - neutron dheme karta hai), control rod (cadmium/boron - neutron sokhhta hai), shield (radiation rokta hai), coolant.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Shreni-baddh vikriya",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Fission me nikle neutron aur nuclei toda - isliye vikriya khud chalti rehti hai; kritik dravyaman (critical mass) se kam par chain band.",
    "tag": "vistaar"
   },
   {
@@ -397,5 +471,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: E_n = -13.6/n^2 aur spectrum shreniyaan - bahut poochha jaata hai."
   }
- ]
+ ],
+ "deepened": true
 }

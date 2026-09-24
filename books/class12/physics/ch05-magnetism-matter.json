@@ -24,8 +24,160 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Chumbak aur uske gun",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet aakarshit."
+   "text": "Kisi bhi chumbak ke do dhruv (poles) hote hain - uttari (N) aur dakshini (S). Samnaam dhruv apkarshit karte hain aur vipreet aakarshit. Kabhi bhi ek hi dhruv alag nahi milta - chumbak ko todne par har tukda phir do dhruv wala chumbak ban jaata hai (magnetic monopole nahi hota).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chumbak ka dvi-dhruv aaghoorn (magnetic dipole moment) m = N I A hota hai. Ek chumbak ko swatantr latka dein to wo uttar-dakshin disha me thaharta hai - yahi compass ka siddhant hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Prithvi ka chumbkatav",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi khud ek bada chumbak hai. Uska chumbkiya uttari dhruv (magnetic north) bhugol ke uttar me nahi, thoda alag jagah hai - isliye dekhln (declination), nata (dip) aur saamna kshetra (horizontal component) teeno napte hain: B_H = B cos delta aur B_V = B sin delta, tan delta = B_V/B_H.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ke chumbkiya kshetra ka ek bada faayda hai: sooraj se aane wale aaveshit kan (charges) isi kshetra se mod kar dhruviya pradesh (polar region) me le jaate hain aur wahan roshni ki sundar rekhaayein (aurora) banti hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Padarth me chumbkatav (dia, para, ferro)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Har padarth ke andar chhote chumbkiya dvi-dhruv (electron ke chakkar aur spin se) hote hain. Unke vyavhar ke anusaar padarth teen prakar ke hote hain:",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "1. Pratichumbkiya (diamagnetic): bahari kshetra ka halka virodh karte hain, kshetra ki taraf thoda dhakel diye jaate hain. Udaharan - bismuth, paani, copper. Inki chumbkiya pravritti (susceptibility) chi chhoti rinatmak hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "2. Anuchumbkiya (paramagnetic): bahari kshetra ki taraf kamzor aakarshan. Udaharan - aluminium, sodioom, oxygen. Inki susceptibility chhoti dhanatmak hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "3. Lalchumbkiya (ferromagnetic): bahut prabal aakarshan aur kshetra hatane par bhi chumbkatav bacha rehta hai. Udaharan - loha, cobalt, nickel. Curie taapman se upar ye bhi anuchumbkiya ban jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Vyavhar",
+    "Susceptibility (chi)",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Diamagnetic",
+     "Halka apkarshan",
+     "Chhoti, rinatmak",
+     "Bismuth, paani, copper"
+    ],
+    [
+     "Paramagnetic",
+     "Halka aakarshan",
+     "Chhoti, dhanatmak",
+     "Aluminium, oxygen"
+    ],
+    [
+     "Ferromagnetic",
+     "Prabal aakarshan",
+     "Bahut badi, dhanatmak",
+     "Loha, cobalt, nickel"
+    ]
+   ],
+   "widths": [
+    150,
+    150,
+    150,
+    133
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Histresis, chumbkiya padarth ka upyog aur loha ki visheshta",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ferromagnetic padarth me B aur H ka graafh ek band (loop) banata hai, jise histresis loop kehte hain. Iske andar urja ki hani hoti hai (kshetra badalne par urja chali jaati hai). Transformer aur motor me soft iron (jiska loop patla hota hai) lagta hai - isse urja ki hani kam hoti hai; aur sthayi chumbak ke liye steel (mota loop) chahiye.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Practice me chumbkiya padarth ka upyog: electromagnet, loudspeaker, MRI, tape/memory aur electric bell. Isi kaaran loha ke upkaran ko chumbak se door rakhna padta hai warna unki magnetic yaad (data) kharab ho sakti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek chumbak ka dvi-dhruv aaghoorn 0.5 A m^2 hai. Uske kendra se 20 cm door axial kshetra nikalo (mu0/4pi = 10^-7).",
+     ""
+    ],
+    [
+     "B = (mu0/4 pi) x 2m / r^3 = 10^-7 x 2 x 0.5 / (0.2)^3 = 10^-7 x 1 / 0.008 = 1.25 x 10^-5 T.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Board me \"chumbak todne par kya hoga?\" ka sahi answer: har tukra ek naya chhota chumbak banega - mono pole nahi milega."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet aakarshit.",
+    "Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar magnet).",
+    "Dharti ka chumbakiya kshetra - dhaatviya (declination), aavarti (dip) aur kshetriya ghanatva.",
+    "Padarth ke chumbakiya gun: pratchumbakiya (diamagnetic), anuchumbakiya (paramagnetic), lauh-chumbakiya (ferromagnetic).",
+    "Hysteresis - lauh-chumbakiya padarth ka chakra; sthir chumb (permanent magnet) isi se.",
+    "Chumbakiya parivesh (permeability) aur sanvedan-shilta (susceptibility).",
+    "Chumb (magnet) banana - steel se; aur Retentivity/coercivity ka matlab.",
+    "Chumbakiya padarth ke upyog: transformer core, hard disk, MRI, aur kompas.",
+    "Har chumbak me uttar-dakshin dhruv; chumbakiya dvitiya m = q_m x 2l; B ki rekhaayein bahar N se S ki or, andar S se N.",
+    "Bheeta B . dA = 0 - chumbakiya ekdhruvi (monopole) nahi hote, isliye B ki rekhaayein band hoti hain.",
+    "Diamagnetic (thoda vipreet, jaise bismuth), paramagnetic (thoda same disha me, aluminium), ferromagnetic (bahut zyada, loha) - taapman badhne par ferro, para ban jaata hai.",
+    "B aur H ka graaf loop banata hai; transformer ke core me kam kshetrafal (soft iron) chahiye, permanent magnet ke liye bada (steel).",
+    "Declination (dis ha ka kona), dip (kiran ka jhukav) aur horizontal component - yeh teen raashiyan prithvi ke kshetra ka varnan karti hain.",
+    "Permanent magnet: steel se; vidyut-chumbak: soft iron core + dhara - electromagnet ki dhara band karte hi chumbakiya khatam."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +200,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar magnet)."
-  },
-  {
-   "type": "p",
-   "text": "Dharti ka chumbakiya kshetra - dhaatviya (declination), aavarti (dip) aur kshetriya ghanatva."
-  },
-  {
-   "type": "p",
-   "text": "Padarth ke chumbakiya gun: pratchumbakiya (diamagnetic), anuchumbakiya (paramagnetic), lauh-chumbakiya (ferromagnetic)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,22 +214,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Hysteresis - lauh-chumbakiya padarth ka chakra; sthir chumb (permanent magnet) isi se."
-  },
-  {
-   "type": "p",
-   "text": "Chumbakiya parivesh (permeability) aur sanvedan-shilta (susceptibility)."
-  },
-  {
-   "type": "p",
-   "text": "Chumb (magnet) banana - steel se; aur Retentivity/coercivity ka matlab."
-  },
-  {
-   "type": "p",
-   "text": "Chumbakiya padarth ke upyog: transformer core, hard disk, MRI, aur kompas."
   },
   {
    "type": "table",
@@ -149,18 +273,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Har chumbak me uttar-dakshin dhruv; chumbakiya dvitiya m = q_m x 2l; B ki rekhaayein bahar N se S ki or, andar S se N.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Chumbakiya kshetra aur gauss ka niyam",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Bheeta B . dA = 0 - chumbakiya ekdhruvi (monopole) nahi hote, isliye B ki rekhaayein band hoti hain.",
    "tag": "vistaar"
   },
   {
@@ -169,18 +283,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Diamagnetic (thoda vipreet, jaise bismuth), paramagnetic (thoda same disha me, aluminium), ferromagnetic (bahut zyada, loha) - taapman badhne par ferro, para ban jaata hai.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Chumbakiya histeresis",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "B aur H ka graaf loop banata hai; transformer ke core me kam kshetrafal (soft iron) chahiye, permanent magnet ke liye bada (steel).",
    "tag": "vistaar"
   },
   {
@@ -189,18 +293,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Declination (dis ha ka kona), dip (kiran ka jhukav) aur horizontal component - yeh teen raashiyan prithvi ke kshetra ka varnan karti hain.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Permanent magnet aur vidyut-chumbak",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Permanent magnet: steel se; vidyut-chumbak: soft iron core + dhara - electromagnet ki dhara band karte hi chumbakiya khatam.",
    "tag": "vistaar"
   },
   {
@@ -389,5 +483,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: teen chumbakiya padarth aur hysteresis - dono yaad rakho."
   }
- ]
+ ],
+ "deepened": true
 }

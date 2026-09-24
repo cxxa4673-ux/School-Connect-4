@@ -24,8 +24,158 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Chumbkiya flux aur viddyut-chumbkiya pravartan",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Vidyut-chumbakiya preran (induction): badalte chumbakiya flux se EMF paida hota hai."
+   "text": "Kisi tal se guzarne wale chumbkiya kshetra ki matra ko chumbkiya flux (magnetic flux) kehte hain: phi = B A cos theta, jiska maatrak weber (Wb) hai. Theta kshetra aur tal ke lambwat ke beech ka kon hai - isliye tal ghoomane se flux badalta hai, chahe B same rahe.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Faraday ne dikhaya ki jab bhi flux badalta hai to loop me vidyut vahak bal (emf) paida hota hai: e = -d phi/dt. Isi ko electromagnetic induction kehte hain - bijli ghar ka generator, cycle ka dynamo, wireless charging aur induction chulha (stove) sab isi par chalte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Lenz ka niyam rinatmak chinh ki vyakhya karta hai: induit dhara ki disha hamesha aise hoti hai ki wo apne kaaran banne wale badlav ka virodh kare. Yahi urja sanrakshan ka nateeja hai - warna urja bina kaam ke mil jaati.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Emf paida karne ke tarike",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Emf char tarah se paida ho sakta hai: (i) chalak ko kshetra me hilana (motional emf e = B l v), (ii) chumbak ko coil ke paas-andar-bahar karana, (iii) kshetra ko khud badalna, (iv) coil ko ghoomana (AC generator). In sab me asli kaam hai - flux me badlav.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Motivational emf ka sutra e = B l v tab lagta hai jab chalak, kshetra aur gati teeno ek doosre ke lambwat hon. Coil me N chakkar hon to e = N B l v.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Swa-preran (self induction) aur anya-preran (mutual induction)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab kisi coil me dhara badalti hai to uske apne andar flux badalta hai aur virodhi emf paida hota hai: e = -L dI/dt. Ye L swa-prerank (self inductance) hai, jiska maatrak henry (H) hai. Solenoid ke liye L = mu0 N^2 A / l.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do coils paas-paas hon to ek me dhara badalne se doosre me emf paida hota hai: e2 = -M dI1/dt. Yahi anya-preran hai - transformer, induction coil aur wireless charging isi par chalte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Coil me sanchit chumbkiya urja U = 1/2 L I^2 hoti hai. Isliye bade inductance wale coil ka dhara turant band karna khatarnak hota hai - banne wala emf spark paida karta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Note"
+   ],
+   "rows": [
+    [
+     "Flux",
+     "phi = B A cos theta",
+     "1 Wb = 1 T m^2"
+    ],
+    [
+     "Faraday ka niyam",
+     "e = -N d phi/dt",
+     "Flux me badlav hi asli kaaran"
+    ],
+    [
+     "Motional emf",
+     "e = B l v",
+     "Lambi taar ki gati se"
+    ],
+    [
+     "Swa-prerank",
+     "e = -L dI/dt, U = 1/2 L I^2",
+     "Henry me naapte hain"
+    ],
+    [
+     "Anya-prerank",
+     "e2 = -M dI1/dt",
+     "Transformer ka aadhaar"
+    ]
+   ],
+   "widths": [
+    170,
+    200,
+    113
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek 200 chakkar ki coil ka kshetrafal 0.02 m^2 hai. Chumbkiya kshetra 0.5 s me 0.2 T se 0.6 T ho jaata hai. Induit emf nikalo.",
+     ""
+    ],
+    [
+     "d phi = A dB = 0.02 x 0.4 = 0.008 Wb. e = N dphi/dt = 200 x 0.008/0.5 = 3.2 V.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Lenz ka niyam bhoolna sabse aam galti hai - answer me likho ki induit dhara ka virodh karti hai, tabhi poore ankh milte hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar par karo",
+   "text": "Ek coil aur ek chumbak le kar coil ke siro par galvanometer (ya LED) jodo aur chumbak ko tez andar-bahar karo. Sui/LED ka hilna electromagnetic induction ka sabse aasan pramaan hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Vidyut-chumbakiya preran (induction): badalte chumbakiya flux se EMF paida hota hai.",
+    "Faraday ke niyam: e = -d(flux)/dt; Lenz ka niyam rit (opposing) disha batata hai.",
+    "Flux (phi) = B A cos theta; ek Weber = 1 T m^2.",
+    "Gati (motional) EMF: e = B v L.",
+    "Swapr (self) preran: e = -L dI/dt; inductance ka unit henry.",
+    "Paraspar (mutual) preran: ek coil me dhaara badalne se doosri coil me EMF.",
+    "Urja bhandar: U = (1/2) L I^2.",
+    "AC generator aur DC generator - kaam ka tarika.",
+    "Eddy currents aur unke upyog (induction heating) aur bachav (lamination).",
+    "phi = B . A = BA cos theta; flux ka unit weber; flux me parivartan hi emf paida karta hai.",
+    "Induced emf e = -d(phi)/dt; N phairo (turns) ke liye e = -N d(phi)/dt; rinatmak chinh = Lenz ka niyam.",
+    "Induced dhara aisi disha me hoti hai ki woh parivartan ka virodh kare; isi se chalit (kinetic) urja vidyut me badalti hai - urja sanrakshan ka roop.",
+    "Chhadi chalane par e = Bvl; isi siddhant par generator aur dynamo kaam karte hain.",
+    "Self-inductance e = -L dI/dt; solenoid ke liye L = mu0 N^2 A/l; do kundliyon me M (mutual inductance) - transformer ka aadhaar.",
+    "Thos chaalak me ghoomti dharaayein - isse induction furnace, speedometer chalta hai; nuksaan rok-ne ke liye laminations (patli paratein) lagate hain."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +198,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Faraday ke niyam: e = -d(flux)/dt; Lenz ka niyam rit (opposing) disha batata hai."
-  },
-  {
-   "type": "p",
-   "text": "Flux (phi) = B A cos theta; ek Weber = 1 T m^2."
-  },
-  {
-   "type": "p",
-   "text": "Gati (motional) EMF: e = B v L."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,26 +212,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Swapr (self) preran: e = -L dI/dt; inductance ka unit henry."
-  },
-  {
-   "type": "p",
-   "text": "Paraspar (mutual) preran: ek coil me dhaara badalne se doosri coil me EMF."
-  },
-  {
-   "type": "p",
-   "text": "Urja bhandar: U = (1/2) L I^2."
-  },
-  {
-   "type": "p",
-   "text": "AC generator aur DC generator - kaam ka tarika."
-  },
-  {
-   "type": "p",
-   "text": "Eddy currents aur unke upyog (induction heating) aur bachav (lamination)."
   },
   {
    "type": "table",
@@ -157,18 +275,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "phi = B . A = BA cos theta; flux ka unit weber; flux me parivartan hi emf paida karta hai.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Faraday ke niyam",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Induced emf e = -d(phi)/dt; N phairo (turns) ke liye e = -N d(phi)/dt; rinatmak chinh = Lenz ka niyam.",
    "tag": "vistaar"
   },
   {
@@ -177,18 +285,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Induced dhara aisi disha me hoti hai ki woh parivartan ka virodh kare; isi se chalit (kinetic) urja vidyut me badalti hai - urja sanrakshan ka roop.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Bhawan (motional) emf aur chaalak",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Chhadi chalane par e = Bvl; isi siddhant par generator aur dynamo kaam karte hain.",
    "tag": "vistaar"
   },
   {
@@ -197,18 +295,8 @@
    "tag": "vistaar"
   },
   {
-   "type": "p",
-   "text": "Self-inductance e = -L dI/dt; solenoid ke liye L = mu0 N^2 A/l; do kundliyon me M (mutual inductance) - transformer ka aadhaar.",
-   "tag": "vistaar"
-  },
-  {
    "type": "h3",
    "text": "Bhawan-dhara (eddy current) aur uske upyog",
-   "tag": "vistaar"
-  },
-  {
-   "type": "p",
-   "text": "Thos chaalak me ghoomti dharaayein - isse induction furnace, speedometer chalta hai; nuksaan rok-ne ke liye laminations (patli paratein) lagate hain.",
    "tag": "vistaar"
   },
   {
@@ -401,5 +489,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Faraday ka niyam aur motional EMF - numerical me pakka sawaal."
   }
- ]
+ ],
+ "deepened": true
 }

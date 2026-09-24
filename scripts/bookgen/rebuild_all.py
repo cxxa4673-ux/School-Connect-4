@@ -53,6 +53,7 @@ def main(only=None):
              ('board_enrich.py', ['--apply']),
              ('mapwork_add.py', ['--apply']),      # naksha (map) prashn for SST
              ('board_pack.py', ['--apply']),
+             ('deepen_hand.py', ['--apply']),     # hand-written depth (sections + solved examples)
              ('deepen.py', ['--apply']),
              ('illus_insert.py', ['--apply']),
              ('sample_paper.py', ['--apply'])]

@@ -564,8 +564,19 @@ class Book:
         self.y = top + height + 12
 
     def table(self, head, rows, widths=None, size=9.8):
-        cols = len(head)
-        widths = widths or [CONTENT_W / cols] * cols
+        rows = [list(r) for r in rows]
+        cols = max([len(head)] + [len(r) for r in rows])
+        if len(head) < cols:
+            head = list(head) + [''] * (cols - len(head))
+        rows = [r + [''] * (cols - len(r)) for r in rows]
+        widths = list(widths or [])
+        if len(widths) != cols:
+            widths = [CONTENT_W / cols] * cols
+        total = sum(widths) or 1.0
+        if abs(total - CONTENT_W) > 0.5:            # kabhi page ke bahar na jaaye
+            widths = [max(44.0, w * CONTENT_W / total) for w in widths]
+            scale = CONTENT_W / sum(widths)
+            widths = [w * scale for w in widths]
         head_h = 22
         self.need(head_h + 30)
         self.pdf.rect(MARGIN_X, self.y, CONTENT_W, head_h, fill=(0.16, 0.22, 0.36))
