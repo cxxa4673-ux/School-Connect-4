@@ -28,11 +28,18 @@
    "head": [
     "A",
     "Bahuvikalpiya prashn (MCQ)",
-    "20",
+    "18",
     "1",
-    "20"
+    "18"
    ],
    "rows": [
+    [
+     "A",
+     "Abhikathan aur kaaran",
+     "2",
+     "1",
+     "2"
+    ],
     [
      "B",
      "Ati laghu uttariya",
@@ -84,6 +91,12 @@
    "text": "Poora prashn-patra 80 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
   },
   {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "Kul 38 prashn, 80 ank. Khand A me Q1-Q18 bahuvikalpiya prashn aur Q19-Q20 abhikathan-kaaran (1 ank pratyek), Khand B me 5 prashn (2 ank), Khand C me 6 prashn (3 ank), Khand D me 4 prashn (5 ank) aur Khand E me 3 case study (4 ank, up-prashn 1+1+2 ank ke). Andar hi vikalp (internal choice) B, C aur D ke 2-2 prashnon me hai, aur Khand E ke saare 2-ank wale bhaagon me. Jahan zaroori ho wahan pi = 22/7 lena hai, aur calculator ki anumati nahi hai."
+  },
+  {
    "type": "h2",
    "text": "Abhyas prashn-patra 1"
   },
@@ -96,7 +109,7 @@
    "title": "Prashn-patra 1",
    "sections": [
     {
-     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "name": "A. Bahuvikalpiya prashn (MCQ) (18 x 1 = 18 ank)",
      "type": "mcq",
      "items": [
       {
@@ -260,24 +273,32 @@
         "A = 0"
        ],
        "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (2 x 1 = 2 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Bindu ke nirdeshank (coordinates): (x, y, z).\nKaaran (R): (b1 x b2)|/|b1 x b2|; samantar rekhayein ke liye alag sutra.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Identity matrix me?",
+       "q": "Abhikathan (A): Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein.\nKaaran (R): Order nikalne me rows x columns likho; \"possible hai ya nahi\" wale prashn me order check karo - yahin ank milte hain.",
        "options": [
-        "diagonal 1",
-        "sab 1",
-        "sab 0"
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0
-      },
-      {
-       "q": "A + B ke liye?",
-       "options": [
-        "saman order",
-        "saman row",
-        "kuch nahi"
-       ],
-       "answer": 0
+       "type": "ar"
       }
      ]
     },
@@ -454,8 +475,10 @@
     "Q16. (a) |ax1+by1+cz1-d|/|n|   [1]",
     "Q17. (a) |d|/|n|   [1]",
     "Q18. (a) A = A'   [1]",
-    "Q19. (a) diagonal 1   [1]",
-    "Q20. (a) saman order   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q19. (?)    [1]",
+    "Q20. (?)    [1]",
     "",
     "B. Ati laghu uttariya",
     "Q21. Rekha ki disha ke numbers.   [2]",
@@ -508,7 +531,7 @@
    "title": "Prashn-patra 2",
    "sections": [
     {
-     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "name": "A. Bahuvikalpiya prashn (MCQ) (18 x 1 = 18 ank)",
      "type": "mcq",
      "items": [
       {
@@ -672,24 +695,32 @@
         "A = 0"
        ],
        "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (2 x 1 = 2 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a).\nKaaran (R): d^2y/dx^2 se vakra (curve) ka golai (concavity); dheeraj (monotonicity) aur charam bindu (extremum) nikalne me use.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Identity matrix me?",
+       "q": "Abhikathan (A): Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein.\nKaaran (R): Order nikalne me rows x columns likho; \"possible hai ya nahi\" wale prashn me order check karo - yahin ank milte hain.",
        "options": [
-        "diagonal 1",
-        "sab 1",
-        "sab 0"
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0
-      },
-      {
-       "q": "A + B ke liye?",
-       "options": [
-        "saman order",
-        "saman row",
-        "kuch nahi"
-       ],
-       "answer": 0
+       "type": "ar"
       }
      ]
     },
@@ -862,8 +893,10 @@
     "Q16. (a) 1/x   [1]",
     "Q17. (a) continuous + differentiable   [1]",
     "Q18. (a) A = A'   [1]",
-    "Q19. (a) diagonal 1   [1]",
-    "Q20. (a) saman order   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q19. (?)    [1]",
+    "Q20. (?)    [1]",
     "",
     "B. Ati laghu uttariya",
     "Q21. f(a) = f(b) aur continuous + differentiable.   [2]",

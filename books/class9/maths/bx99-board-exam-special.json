@@ -28,11 +28,18 @@
    "head": [
     "A",
     "Bahuvikalpiya prashn (MCQ)",
-    "20",
+    "18",
     "1",
-    "20"
+    "18"
    ],
    "rows": [
+    [
+     "A",
+     "Abhikathan aur kaaran",
+     "2",
+     "1",
+     "2"
+    ],
     [
      "B",
      "Ati laghu uttariya",
@@ -96,7 +103,7 @@
    "title": "Prashn-patra 1",
    "sections": [
     {
-     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "name": "A. Bahuvikalpiya prashn (MCQ) (18 x 1 = 18 ank)",
      "type": "mcq",
      "items": [
       {
@@ -260,24 +267,32 @@
         "2"
        ],
        "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (2 x 1 = 2 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Heron's formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap).\nKaaran (R): Gola (sphere): aayatan = (4/3) pi r^3, prishth = 4 pi r^2.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "pi kaunsa?",
+       "q": "Abhikathan (A): Probability (sambhavna) kisi ghatna ke hone ke chances batati hai.\nKaaran (R): Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit.",
        "options": [
-        "aparimey",
-        "parimey",
-        "poorn"
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0
-      },
-      {
-       "q": "0.333... kis roop me?",
-       "options": [
-        "1/3",
-        "3/10",
-        "33/100"
-       ],
-       "answer": 0
+       "type": "ar"
       }
      ]
     },
@@ -462,8 +477,10 @@
     "Q16. (a) nishchit   [1]",
     "Q17. (a) 13   [1]",
     "Q18. (a) 1   [1]",
-    "Q19. (a) aparimey   [1]",
-    "Q20. (a) 1/3   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q19. (?)    [1]",
+    "Q20. (?)    [1]",
     "",
     "B. Ati laghu uttariya",
     "Q21. l x b x h.   [2]",
@@ -518,7 +535,7 @@
    "title": "Prashn-patra 2",
    "sections": [
     {
-     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "name": "A. Bahuvikalpiya prashn (MCQ) (18 x 1 = 18 ank)",
      "type": "mcq",
      "items": [
       {
@@ -682,24 +699,32 @@
         "33/100"
        ],
        "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (2 x 1 = 2 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai.\nKaaran (R): Rozana: jhoola (up-down), pankha (round-round), pahiye (rotation) - sab yahi hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "2^5?",
+       "q": "Abhikathan (A): Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey.\nKaaran (R): Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules).",
        "options": [
-        "32",
-        "10",
-        "25"
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0
-      },
-      {
-       "q": "sqrt ka ulta?",
-       "options": [
-        "varg",
-        "ghan",
-        "jod"
-       ],
-       "answer": 0
+       "type": "ar"
       }
      ]
     },
@@ -880,8 +905,10 @@
     "Q16. (a) 90   [1]",
     "Q17. (a) aparimey   [1]",
     "Q18. (a) 1/3   [1]",
-    "Q19. (a) 32   [1]",
-    "Q20. (a) varg   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q19. (?)    [1]",
+    "Q20. (?)    [1]",
     "",
     "B. Ati laghu uttariya",
     "Q21. 2 (square ke).   [2]",

@@ -109,3 +109,12 @@ mila, aur usse is book-series me kya badla.
   "Likha gaya..." line ab Devanagari me (pehle Roman me chhap rahi thi).
 - Baaki bache official SQPs (istory wali list): Mathematics (X, XII), Chemistry/Biology (XII),
   English (X/XII), Hindi (X/XII), Commerce (11-12) - inhe padh kar wahi soch lagani hai.
+
+### 5. Mathematics (041), Class X, 2025-26 — official paper (cbseacademic.nic.in)
+- **38 prashn, 80 ank.** Khand A: Q1-Q18 bahuvikalpiya prashn + **Q19-Q20 abhikathan-kaaran**
+  (1-1 ank); B: 5 x 2; C: 6 x 3; D: 4 x 5; E: **3 case study, 4 ank (up-prashn 1+1+2)**.
+- Andar hi vikalp (internal choice): B ke 2 prashn, C ke 2, D ke 2, aur E ke saare 2-ank bhaag.
+- Jahan na kaha ho wahan **pi = 22/7**; calculator ki anumati nahi. Chitra aur graph saaf banana hai.
+- Isse badla: `board_pack.py` ka `80-four` pattern ab A me 18 MCQ + 2 assertion-reason leta hai,
+  aur Mathematics ke packs me **"Prashn-patra ki banaawat (CBSE 2025-26)"** box jod diya gaya hai
+  (khand, ank, up-prashn ka baant, internal choice, pi aur calculator ki baat).

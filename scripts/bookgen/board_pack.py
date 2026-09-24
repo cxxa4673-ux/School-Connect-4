@@ -36,7 +36,10 @@ SLUG = 'bx99-board-exam-special'
 
 # section -> (label, marks, how many to pick)
 PATTERNS = {
-    '80-four': [('A', 'Bahuvikalpiya prashn (MCQ)', 'mcq', 1, 20),
+    # CBSE 2025-26 Mathematics (041), classes 10 and 12: 38 questions, 80 marks;
+    # A = 18 MCQ + 2 assertion-reason, B = 5x2, C = 6x3, D = 4x5, E = 3x4 case study
+    '80-four': [('A', 'Bahuvikalpiya prashn (MCQ)', 'mcq', 1, 18),
+                ('A', 'Abhikathan aur kaaran', 'ar', 1, 2),
                 ('B', 'Ati laghu uttariya', 'short', 2, 5),
                 ('C', 'Laghu uttariya', 'short', 3, 6),
                 ('D', 'Deergh uttariya', 'long', 5, 4),
@@ -239,9 +242,10 @@ def build_paper(chapters, pattern, seed):
     sections = []
     seen_letters = {}
     for letter, label, kind, marks, count in pattern:
-        seen_letters[letter] = seen_letters.get(letter, 0) + 1
-        if seen_letters[letter] > 1:
-            label = '%s (%s)' % (label, 'ii' if seen_letters[letter] == 2 else 'iii')
+        pair = (letter, label)
+        seen_letters[pair] = seen_letters.get(pair, 0) + 1
+        if seen_letters[pair] > 1:          # same letter AND same label: A (ii)
+            label = '%s (%s)' % (label, 'ii' if seen_letters[pair] == 2 else 'iii')
         if kind == 'ar':
             items = []
             for ch in order:
@@ -376,6 +380,14 @@ def build_blocks(chapters, cn, subject, total_marks, pattern):
                                'label - andar hi vikalp) aata hai. Ati laghu uttar 2 ank (40 shabd), '
                                'laghu uttar 3 ank (60 shabd), deergh uttar 5 ank (120 shabd), aur '
                                'strotaadharit prashn 4 ank ke hote hain.'})
+    if subject == 'maths' and cn in (10, 11, 12):
+        blocks.append({'type': 'box', 'kind': 'note', 'title': 'Prashn-patra ki banaawat (CBSE 2025-26)',
+                       'text': 'Kul 38 prashn, 80 ank. Khand A me Q1-Q18 bahuvikalpiya prashn aur Q19-Q20 '
+                               'abhikathan-kaaran (1 ank pratyek), Khand B me 5 prashn (2 ank), Khand C me '
+                               '6 prashn (3 ank), Khand D me 4 prashn (5 ank) aur Khand E me 3 case study '
+                               '(4 ank, up-prashn 1+1+2 ank ke). Andar hi vikalp (internal choice) B, C aur '
+                               'D ke 2-2 prashnon me hai, aur Khand E ke saare 2-ank wale bhaagon me. '
+                               'Jahan zaroori ho wahan pi = 22/7 lena hai, aur calculator ki anumati nahi hai.'})
     if subject == 'science' and cn == 10:
         blocks.append({'type': 'box', 'kind': 'note', 'title': 'Prashn-patra ki banaawat (CBSE 2025-26)',
                        'text': 'Is paper me 39 prashn hote hain aur khand vishay ke hisaab se bante hain - '
