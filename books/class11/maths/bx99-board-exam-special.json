@@ -282,22 +282,26 @@
      "items": [
       {
        "q": "Abhikathan (A): Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai.\nKaaran (R): f'(x) = lim (f(x + h) - f(x))/h; sparsh-rekha (tangent) ki dhaal; pehle siddhant (first principle) se nikalna poochha jata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Shanku (cone) ko kaatne se vritt (circle), paravalay (parabola), deerghavritt (ellipse) aur atiparavalay (hyperbola) bante hain.\nKaaran (R): Kendra, nabh, nirdeshika, up-kendra, aksh - har ek nilkaal kar dikhao; kisi bindu par sparsh-rekha (tangent) ka prashn bhi aata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -473,8 +477,8 @@
     "Q18. (a) cos x   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q19. (?)    [1]",
-    "Q20. (?)    [1]",
+    "Q19. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q20. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q21. Phalan ka nazdeeki maan.   [2]",
@@ -699,22 +703,26 @@
      "items": [
       {
        "q": "Abhikathan (A): Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b).\nKaaran (R): Jo reflexive + symmetric + transitive ho; jaise \"congruent\" ya \"same class me padhna\" - board me sabse zyada poochha jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Asamikaran (inequality) me <, >, <=, >= ke chinh hote hain.\nKaaran (R): Dono ki hal nikal kar prachhed (intersection) lo; graph se pata chalta hai ki hal khali hai ya nahi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -890,8 +898,8 @@
     "Q18. (a) f(g(x))   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q19. (?)    [1]",
-    "Q20. (?)    [1]",
+    "Q19. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q20. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q21. Domain = input, range = output.   [2]",

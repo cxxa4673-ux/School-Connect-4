@@ -260,11 +260,8 @@ def build_paper(chapters, pattern, seed):
                     used.add(sig)
                     items.append(item)
                     break
-            clean_ar = []
-            for it in items:
-                clean_ar.append({k: v for k, v in it.items() if k not in ('a', 'answer')})
             sec = {'name': '%s. %s (%d x %d = %d ank)' % (letter, label, count, marks, count * marks),
-                   'type': 'ar', 'items': clean_ar}
+                   'type': 'ar', 'items': items}      # answers stay: the marking scheme needs them
             sections.append(sec)
             continue
         if kind == 'mcq':

@@ -234,42 +234,50 @@
      "items": [
       {
        "q": "Abhikathan (A): KMnO4 aur K2Cr2O7 - do pramukh oksidran aabhaas (acidic medium me).\nKaaran (R): Jisme oxidation sankhya badalti hai; oxidation (electron nikalna) aur reduction (electron lena) dono saath - isliye \"redox\".",
+       "a": "a - Paath kehta hai: Jisme oxidation sankhya badalti hai; oxidation (electron nikalna) aur reduction (electron lena) dono saath - isliye \"redox\".",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): IUPAC naamkaran ke niyam - sabse lambi shrinkhala chuno aur number do.\nKaaran (R): Karbon 4 aabandh banata hai aur lambi zanjeerein (catenation) - isliye crore lakh organic yogik (compounds) hote hain.",
+       "a": "a - Paath kehta hai: Karbon 4 aabandh banata hai aur lambi zanjeerein (catenation) - isliye crore lakh organic yogik (compounds) hote hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha.\nKaaran (R): Ionisation enthalpy: pehla electron nikalne ki urja - daayein badhti, neeche ghatti.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Tel ki bundh par electron aavesh - isse electron ka aavesh (1.6 x 10^-19 C) tay hua; proton ka dravyaman electron se 1836 guna.\nKaaran (R): Kendra chhoti aur dhanatmak; par electron ke ghoomne se urja nikalna (radioactive kshaya) - isliye model tikaa nahi, aage Bohr aaya.",
+       "a": "a - Paath kehta hai: Kendra chhoti aur dhanatmak; par electron ke ghoomne se urja nikalna (radioactive kshaya) - isliye model tikaa nahi, aage Bohr aaya.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       }
      ]
@@ -420,10 +428,10 @@
     "Q12. (a) saath chalte hain   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q13. (?)    [1]",
-    "Q14. (?)    [1]",
-    "Q15. (?)    [1]",
-    "Q16. (?)    [1]",
+    "Q13. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q14. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q15. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q16. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q17. 4Fe + 3O2 -> 2Fe2O3.   [2]",
@@ -590,42 +598,50 @@
      "items": [
       {
        "q": "Abhikathan (A): Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha.\nKaaran (R): Ionisation enthalpy: pehla electron nikalne ki urja - daayein badhti, neeche ghatti.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Nikaay par ushma aa kar dhaatmik (q +), nikaay se jaaye to rinatmak (q -); nikaay par karya ho to + (w +).\nKaaran (R): Kul enthalpy parivartan rasta par nirbhar nahi, keval prarambhik aur antim stithi par - isliye palat (reverse) karne par chinh badalta hai.",
+       "a": "a - Paath kehta hai: Kul enthalpy parivartan rasta par nirbhar nahi, keval prarambhik aur antim stithi par - isliye palat (reverse) karne par chinh badalta hai.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Rasayan vigyan (chemistry) padarth (matter) ke gun, banaavat aur badlav ka adhyayan hai.\nKaaran (R): Sarthak ankh (significant figures) aur rasayanik hisaab me unke niyam.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Hydrocarbon = karbon + hydrogen; prakar: alkane, alkene, alkyne aur arene.\nKaaran (R): Sanyukta (saturated): substitution abhikriya (halogenation) sunlight me; combustion se urja; free radical mechanism.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -776,10 +792,10 @@
     "Q12. (a) badhti   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q13. (?)    [1]",
-    "Q14. (?)    [1]",
-    "Q15. (?)    [1]",
-    "Q16. (?)    [1]",
+    "Q13. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q14. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q15. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q16. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q17. Electron nikalne ke liye chahiye urja.   [2]",

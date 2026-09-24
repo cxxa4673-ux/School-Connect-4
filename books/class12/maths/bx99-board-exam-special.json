@@ -282,22 +282,26 @@
      "items": [
       {
        "q": "Abhikathan (A): Bindu ke nirdeshank (coordinates): (x, y, z).\nKaaran (R): (b1 x b2)|/|b1 x b2|; samantar rekhayein ke liye alag sutra.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein.\nKaaran (R): Order nikalne me rows x columns likho; \"possible hai ya nahi\" wale prashn me order check karo - yahin ank milte hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -477,8 +481,8 @@
     "Q18. (a) A = A'   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q19. (?)    [1]",
-    "Q20. (?)    [1]",
+    "Q19. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q20. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q21. Rekha ki disha ke numbers.   [2]",
@@ -704,22 +708,26 @@
      "items": [
       {
        "q": "Abhikathan (A): Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a).\nKaaran (R): d^2y/dx^2 se vakra (curve) ka golai (concavity); dheeraj (monotonicity) aur charam bindu (extremum) nikalne me use.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein.\nKaaran (R): Order nikalne me rows x columns likho; \"possible hai ya nahi\" wale prashn me order check karo - yahin ank milte hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -895,8 +903,8 @@
     "Q18. (a) A = A'   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q19. (?)    [1]",
-    "Q20. (?)    [1]",
+    "Q19. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q20. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q21. f(a) = f(b) aur continuous + differentiable.   [2]",

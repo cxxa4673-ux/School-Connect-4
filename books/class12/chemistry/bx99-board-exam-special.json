@@ -234,42 +234,50 @@
      "items": [
       {
        "q": "Abhikathan (A): Banane ke tarike: alkene se hydration, haloalkane se, aur carbonyl se reduction.\nKaaran (R): Alcohol ke gun: H-bond ke karan uchch kvaank; paani me ghol.",
+       "a": "a - Paath kehta hai: Alcohol ke gun: H-bond ke karan uchch kvaank; paani me ghol.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Upyog: formaldehyde (preservative), acetone (solvent), vinegar (acetic acid).\nKaaran (R): Aldehyde (-CHO) aur ketone (-CO-); carbonyl ka karbon dhruviya (polar) - isliye nucleophile aakraman karta hai.",
+       "a": "a - Paath kehta hai: Aldehyde (-CHO) aur ketone (-CO-); carbonyl ka karbon dhruviya (polar) - isliye nucleophile aakraman karta hai.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Arrhenius samikaran: k = A e^(-Ea/RT); log (k2/k1) = Ea/2.303R (1/T1 - 1/T2).\nKaaran (R): Ashkit (activation) urja - Ea kam karne me catalyst ki bhumika.",
+       "a": "a - Paath kehta hai: Ashkit (activation) urja - Ea kam karne me catalyst ki bhumika.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh.\nKaaran (R): DeltaG = -nFE; deltaG rinatmak ho, E dhanatmak ho to abhikriya khud chalti hai - board me siddh karne wala prashn.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -420,10 +428,10 @@
     "Q12. (a) solvent   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q13. (?)    [1]",
-    "Q14. (?)    [1]",
-    "Q15. (?)    [1]",
-    "Q16. (?)    [1]",
+    "Q13. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q14. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q15. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q16. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q17. Acid + alcohol -> ester + paani.   [2]",
@@ -590,42 +598,50 @@
      "items": [
       {
        "q": "Abhikathan (A): Arrhenius samikaran: k = A e^(-Ea/RT); log (k2/k1) = Ea/2.303R (1/T1 - 1/T2).\nKaaran (R): Ashkit (activation) urja - Ea kam karne me catalyst ki bhumika.",
+       "a": "a - Paath kehta hai: Ashkit (activation) urja - Ea kam karne me catalyst ki bhumika.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas.\nKaaran (R): Upyog: dawa (cis-platin), photography, metal extraction aur hard water test.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Vilayan (solution) = vilayak (solvent) + vilay (solute); do ya zyada padarth ka sammishran.\nKaaran (R): P_total = p1 + p2; p1 = p1^0 x1; adarsh vileen me dono Roault ka niyam maante hain; bhaap-dabav ke graaf se ashuddhta pakdi jaati hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Transition elements ke gun: ashuddh (variable) oxidation avastha, rang, chumbakatva, catalysing.\nKaaran (R): Electronic vinyas (n-1)d^1-10 ns^1-2 - isliye niyam ke apvaad.",
+       "a": "a - Paath kehta hai: Electronic vinyas (n-1)d^1-10 ns^1-2 - isliye niyam ke apvaad.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       }
      ]
@@ -776,10 +792,10 @@
     "Q12. (a) activation urja   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q13. (?)    [1]",
-    "Q14. (?)    [1]",
-    "Q15. (?)    [1]",
-    "Q16. (?)    [1]",
+    "Q13. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q14. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q15. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q16. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q17. Order prabandh (experimental), molecularity ganit.   [2]",

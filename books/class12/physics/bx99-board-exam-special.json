@@ -234,42 +234,50 @@
      "items": [
       {
        "q": "Abhikathan (A): Prakash-vidyut prabhav (photoelectric effect) - dhaatu par roshni se electron nikalna.\nKaaran (R): Alpha kank patli sone ki foil par - zyada kank seedha, kuch bade kone par vaapas: isse pata chala ki kendra chhota, ghan aur dhanatmak hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak.\nKaaran (R): Sangalan (fusion): halke nucleus jurte hain (sooraj ki urja).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Pravartti (alternating) dhaara ka maan aur disha samay ke saath badalti hai - I = I0 sin(omega t).\nKaaran (R): Prabhavi (step-up/down) transformer: V_s/V_p = N_s/N_p = I_p/I_s; ideal me 100% kshamta, aadhunik me kuch loss (core eddy + copper).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator).\nKaaran (R): p-type: trivalent (B, Al) - hole (electron ki khaali jagah) bahut.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -420,10 +428,10 @@
     "Q12. (a) 1/v + 1/u = 1/f   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q13. (?)    [1]",
-    "Q14. (?)    [1]",
-    "Q15. (?)    [1]",
-    "Q16. (?)    [1]",
+    "Q13. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q14. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q15. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q16. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q17. Electron nikalne ke liye chahiye nyuntam urja.   [2]",
@@ -590,42 +598,50 @@
      "items": [
       {
        "q": "Abhikathan (A): Har chumbak me uttar-dakshin dhruv; chumbakiya dvitiya m = q_m x 2l; B ki rekhaayein bahar N se S ki or, andar S se N.\nKaaran (R): dA = 0 - chumbakiya ekdhruvi (monopole) nahi hote, isliye B ki rekhaayein band hoti hain.",
+       "a": "a - Paath kehta hai: dA = 0 - chumbakiya ekdhruvi (monopole) nahi hote, isliye B ki rekhaayein band hoti hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta.\nKaaran (R): Santan stithi: P/Q = R/S; isi se unknown pratirodh naapa jata hai; metre bridge iska vyavhaarik roop hai - zero point se R nikala jata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi.\nKaaran (R): Shreni me q samaan, C_eq ka ulta joda; samantar me V samaan, C jodte hain - urja U = (1/2)CV^2 = (1/2)Q^2/C.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant.\nKaaran (R): Upyog: CD/DVD, anti-reflective coating aur holography.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -776,10 +792,10 @@
     "Q12. (a) h nu   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q13. (?)    [1]",
-    "Q14. (?)    [1]",
-    "Q15. (?)    [1]",
-    "Q16. (?)    [1]",
+    "Q13. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q14. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q15. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q16. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q17. m = pole strength x doori.   [2]",

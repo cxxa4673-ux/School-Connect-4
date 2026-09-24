@@ -264,42 +264,50 @@
      "items": [
       {
        "q": "Abhikathan (A): Ohm ka niyam: V = I x R (samyog taapman par) - V in volt, I in ampere, R in ohm.\nKaaran (R): Bijli ka bill unit me hota hai: 1 unit (kWh) = 1 kW x 1 ghanta = 3.6 x 10^6 J.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar.\nKaaran (R): Dhatukarma: ayask ka sadhan (concentration), bhoona (roasting) ya jalaana (calcination), apchayan (reduction), shuddhikaran (electrolysis).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract).\nKaaran (R): Vidyut chumbkiya preran hi generator, transformer aur induction stove ka aadhar hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Prajanan (reproduction): ashaiya (asexual - ek jeev se) aur laingik (sexual - do gamete se).\nKaaran (R): Yeh chapter \"reproductive health\" ka bhi hai - safai, sahi jaankari aur samman.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -489,10 +497,10 @@
     "Q16. (a) 3.6 x 10^6 J   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q17. (?)    [1]",
-    "Q18. (?)    [1]",
-    "Q19. (?)    [1]",
-    "Q20. (?)    [1]",
+    "Q17. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q18. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q19. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q20. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Laghu uttariya",
     "Q21. Oorja ke khapat ki dar - watt me.   [2]",
@@ -703,42 +711,50 @@
      "items": [
       {
        "q": "Abhikathan (A): Utsarjan (excretion): gurda (nephron) khoon se urine banate hain; paudhe me gutation aur patton ka girna.\nKaaran (R): Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combination poochha jaata hai.",
+       "a": "a - Paath kehta hai: Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combination poochha jaata hai.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar.\nKaaran (R): Dhatukarma: ayask ka sadhan (concentration), bhoona (roasting) ya jalaana (calcination), apchayan (reduction), shuddhikaran (electrolysis).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Prakash seedhi line me chalta hai.\nKaaran (R): Chinh sanket (sign convention): doori darpan/lens ke pole se naapi jaati hai; aapatti kiran ki taraf ki doori negative.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Equation likhne ke liye reactant (baai taraf) aur product (daai taraf) likhte hain; aar (arrow) ka matlab \"ban gaya\".\nKaaran (R): Balancing zaroori hai - dravyaman sanrakshan niyam (mass conservation) ke karan dono taraf har tatva ke parmaanu barabar hone chahiye.",
+       "a": "a - Paath kehta hai: Balancing zaroori hai - dravyaman sanrakshan niyam (mass conservation) ke karan dono taraf har tatva ke parmaanu barabar hone chahiye.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       }
      ]
@@ -924,10 +940,10 @@
     "Q16. (a) xylem   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q17. (?)    [1]",
-    "Q18. (?)    [1]",
-    "Q19. (?)    [1]",
-    "Q20. (?)    [1]",
+    "Q17. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q18. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q19. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q20. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
     "",
     "B. Laghu uttariya",
     "Q21. Amashaya me protein todne me madad aur keedu maarna.   [2]",

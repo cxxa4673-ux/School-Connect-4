@@ -234,42 +234,50 @@
      "items": [
       {
        "q": "Abhikathan (A): Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh.\nKaaran (R): Samtapman (isothermal): PV = constant.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Ek-anviya: 3 (translation), dvyanviya: 5, tryanviya: 6; f = 3 + rotation ke ansh.\nKaaran (R): Har swatantrata ke ansh ko (1/2)kT urja milti hai; Kul U = (f/2)nRT - isliye Cv = (f/2)R.",
+       "a": "a - Paath kehta hai: Har swatantrata ke ansh ko (1/2)kT urja milti hai; Kul U = (f/2)nRT - isliye Cv = (f/2)R.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2.\nKaaran (R): 24 ghante ka aavartan, prithvi ke ghoomne ki disha me, unchai ~35,786 km - isse satellite TV aur mausam ke prashn hote hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Anupraasthik (transverse) me kanp kiran ke lambvat (rope, light); anupraasthik (longitudinal) me kanp kiran ke samaanantar (sound in air).\nKaaran (R): Hawa me 343 m/s (0 C par 331 m/s); thos me sabse tez, gas me sabse dheemi - isliye patthar ki patri par train ki aahat door se pehle sunai deti hai.",
+       "a": "a - Paath kehta hai: Hawa me 343 m/s (0 C par 331 m/s); thos me sabse tez, gas me sabse dheemi - isliye patthar ki patri par train ki aahat door se pehle sunai deti hai.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       }
      ]
@@ -424,10 +432,10 @@
     "Q12. (a) rho g h   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q13. (?)    [1]",
-    "Q14. (?)    [1]",
-    "Q15. (?)    [1]",
-    "Q16. (?)    [1]",
+    "Q13. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q14. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q15. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q16. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q17. Ooshma khud se thande se garam nahi ja sakti.   [2]",
@@ -595,42 +603,50 @@
      "items": [
       {
        "q": "Abhikathan (A): W = F s cos theta; bal aur displacement ke beech 90 ho to karya shunya; 180 ho to karya rinatmak.\nKaaran (R): KE = (1/2)mv^2; karya-energy pramey: kul karya = KE me parivartan - gharshann wale prashn me sabse zyada use hota hai.",
+       "a": "a - Paath kehta hai: KE = (1/2)mv^2; karya-energy pramey: kul karya = KE me parivartan - gharshann wale prashn me sabse zyada use hota hai.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): A vector ko x, y (aur z) ghatakon me todo: A_x = A cos theta, A_y = A sin theta; components se jodna aasan hota hai.\nKaaran (R): Chaal constant, par disha badalti hai - isliye acceleration hota hai: a_c = v^2/r, kendra ki or.",
+       "a": "a - Paath kehta hai: Chaal constant, par disha badalti hai - isliye acceleration hota hai: a_c = v^2/r, kendra ki or.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle.\nKaaran (R): a = dv/dt; velocity-time graaf ki dhaal acceleration deti hai; area displacement deta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Taap ke 3 skel: Celsius, Fahrenheit, Kelvin; K = C + 273.15.\nKaaran (R): Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C par rehta hai.",
+       "a": "a - Paath kehta hai: Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C par rehta hai.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       }
      ]
@@ -781,10 +797,10 @@
     "Q12. (a) delta Q = delta U + delta W   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q13. (?)    [1]",
-    "Q14. (?)    [1]",
-    "Q15. (?)    [1]",
-    "Q16. (?)    [1]",
+    "Q13. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q14. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q15. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q16. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q17. Cheez ko utha kar chalna - bal upar, visthapan aage.   [2]",

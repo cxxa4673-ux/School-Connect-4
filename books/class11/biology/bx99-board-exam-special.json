@@ -234,42 +234,50 @@
      "items": [
       {
        "q": "Abhikathan (A): Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra.\nKaaran (R): Cortex se pericycle (vyatkram) aur phir secondary xylem (punarvibhedan) - poudhon me plastistyabhi (plasticity) hoti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Tantrika tantra (nervous system) - sandesh bhejna aur niyantran.\nKaaran (R): Achanak safed roshni me aankh band, garam chiz se haath hatta - spinal cord ka reflex arch brain se pehle jawab deta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Glomerulus me chhan-na (filtration), PCT me punravshoshan (reabsorption), Henle loop me sadhan (concentration), DCT me sraav (secretion).\nKaaran (R): Loop of Henle counter-current se mootr ko concentrate karta hai; ADH hormone paani reabsorb karata hai - isliye garmi me mootr kam aur gadi hoti hai.",
+       "a": "a - Paath kehta hai: Loop of Henle counter-current se mootr ko concentrate karta hai; ADH hormone paani reabsorb karata hai - isliye garmi me mootr kam aur gadi hoti hai.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): O2 haemoglobin se, CO2 mostly bicarbonate (70%) aur kuch haemoglobin se; alveoli me partial pressure se gas badalti hai.\nKaaran (R): Medulla ka shwasan kendra; CO2/H+ ka badh-na sabse strong signaal; isliye vyayam me shwasan tez hota hai.",
+       "a": "a - Paath kehta hai: Medulla ka shwasan kendra; CO2/H+ ka badh-na sabse strong signaal; isliye vyayam me shwasan tez hota hai.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       }
      ]
@@ -420,10 +428,10 @@
     "Q12. (a) Annelida   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q13. (?)    [1]",
-    "Q14. (?)    [1]",
-    "Q15. (?)    [1]",
-    "Q16. (?)    [1]",
+    "Q13. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q14. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q15. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q16. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q17. Sardi ka phool aane par prabhav.   [2]",
@@ -590,42 +598,50 @@
      "items": [
       {
        "q": "Abhikathan (A): Uttak (tissue) kya hai - saman koshikaon ka samooh.\nKaaran (R): Upper epidermis, palisade (zyada chloroplast), spongy ootak (samanantar), xylem-phloem wali shira; stomata aur guard cell.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids.\nKaaran (R): Michaelis-Menten (Km) se samajh; competitive aur non-competitive inhibition - doctori dawaon me iska upyog.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets.\nKaaran (R): ECG me P, QRS, T lehar; aarogyata ke liye vyayam, kam namak aur bina tambaku; hypertension aur atherosclerosis ke khatre.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Maanav me asthi-pinjar (206 haddiyaan) aur putaniyan; jod (joint) ke prakar: ball-socket, hinge, pivot - gati ko sambhav banate hain.\nKaaran (R): Osteocyte, collagen, calcium salt - haddi kathor, upasthi lacchadar; isliye kaan ki nok aur naak lachakdar hoti hai.",
+       "a": "a - Paath kehta hai: Osteocyte, collagen, calcium salt - haddi kathor, upasthi lacchadar; isliye kaan ki nok aur naak lachakdar hoti hai.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       }
      ]
@@ -780,10 +796,10 @@
     "Q12. (a) genus   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q13. (?)    [1]",
-    "Q14. (?)    [1]",
-    "Q15. (?)    [1]",
-    "Q16. (?)    [1]",
+    "Q13. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q14. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q15. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q16. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q17. Saman koshikaon ka samooh jo vishesh kaam karta hai.   [2]",

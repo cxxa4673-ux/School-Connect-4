@@ -276,22 +276,26 @@
      "items": [
       {
        "q": "Abhikathan (A): Heron's formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap).\nKaaran (R): Gola (sphere): aayatan = (4/3) pi r^3, prishth = 4 pi r^2.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Probability (sambhavna) kisi ghatna ke hone ke chances batati hai.\nKaaran (R): Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -479,8 +483,8 @@
     "Q18. (a) 1   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q19. (?)    [1]",
-    "Q20. (?)    [1]",
+    "Q19. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q20. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q21. l x b x h.   [2]",
@@ -708,22 +712,26 @@
      "items": [
       {
        "q": "Abhikathan (A): Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai.\nKaaran (R): Rozana: jhoola (up-down), pankha (round-round), pahiye (rotation) - sab yahi hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey.\nKaaran (R): Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -907,8 +915,8 @@
     "Q18. (a) 1/3   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q19. (?)    [1]",
-    "Q20. (?)    [1]",
+    "Q19. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q20. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q21. 2 (square ke).   [2]",

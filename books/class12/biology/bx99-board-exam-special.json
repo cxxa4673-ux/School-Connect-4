@@ -234,42 +234,50 @@
      "items": [
       {
        "q": "Abhikathan (A): Jeev ka anukulan (adaptation) - registan, pahad, samudra me.\nKaaran (R): Shikari ki sankhya shikar ke saath chakra (cycle) me badalti hai; isse paryavaran santulan banta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Prajanan swasthya - shaaririk, mansik aur samajik swasthya.\nKaaran (R): HIV se immunity kamzoor; charan (window period, positive, AIDS); bachav: safe sex, sterile syringe, tested blood.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Components: abhiotic (hawa, paani, mitti) aur biotic (paudhe, jaanvar, microbes).\nKaaran (R): Vann (forest), ghass-sthal (grassland), marusthal (desert), jaleeya (aquatic) aur manav-nirmit (crop field) - har ek ki apni visheshata.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Rog ke prakar: sankramak (infectious) aur asankramak.\nKaaran (R): Sankramak rog ke kaaran: bacteria, virus, fungi, protozoa, helminth.",
+       "a": "a - Paath kehta hai: Sankramak rog ke kaaran: bacteria, virus, fungi, protozoa, helminth.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 0,
        "type": "ar"
       }
      ]
@@ -420,10 +428,10 @@
     "Q12. (a) 3:1   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q13. (?)    [1]",
-    "Q14. (?)    [1]",
-    "Q15. (?)    [1]",
-    "Q16. (?)    [1]",
+    "Q13. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q14. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q15. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q16. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q17. Ghar aur kaam (role).   [2]",
@@ -590,42 +598,50 @@
      "items": [
       {
        "q": "Abhikathan (A): Anuvanshikta ka aadhar DNA; DNA ek polymer - nucleotide se banta.\nKaaran (R): Do helix, base pair A-T aur G-C (hydrogen bond se judte); 10 base pair per chakkar, 3.4 nm pitch; anti-parallel strands - board me chitra.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Prajanan swasthya - shaaririk, mansik aur samajik swasthya.\nKaaran (R): HIV se immunity kamzoor; charan (window period, positive, AIDS); bachav: safe sex, sterile syringe, tested blood.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Jaiv praudyogiki (biotechnology) - jeevon se upyogi cheez banana.\nKaaran (R): coli me do chain (A aur B) alag-alag banakar jodkar human insulin banaya - diabetes ke ilaaj me kranti.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium.\nKaaran (R): Swayamparagann (self) aur parparagann (cross); hawa (anemophily), paani, keet (entomophily) - sabhi ka varnan table me likhna aasan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -776,10 +792,10 @@
     "Q12. (a) Plasmodium   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q13. (?)    [1]",
-    "Q14. (?)    [1]",
-    "Q15. (?)    [1]",
-    "Q16. (?)    [1]",
+    "Q13. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q14. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q15. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q16. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q17. DNA se mRNA banna.   [2]",

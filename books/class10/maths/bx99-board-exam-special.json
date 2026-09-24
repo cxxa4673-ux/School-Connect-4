@@ -282,22 +282,26 @@
      "items": [
       {
        "q": "Abhikathan (A): Vritt-khand (segment) ka area = ttriya-khand ka area - trikon ka area.\nKaaran (R): Board tip: theta/360 ka anupat likhna mat bhoolo - warna poora kshetrafal galat aa jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Ghan (cube): kshetrafal 6a^2, aayatan a^3; dhanakaar (cuboid): 2(lb + bh + hl), aayatan lbh.\nKaaran (R): Mila hua aakar (jaise shanku + belan, goom + belan) me hisse alag-alag jodo.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -485,8 +489,8 @@
     "Q18. (a) 616 cm^2   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q19. (?)    [1]",
-    "Q20. (?)    [1]",
+    "Q19. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q20. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q21. (theta/360) x 2pir.   [2]",
@@ -714,22 +718,26 @@
      "items": [
       {
        "q": "Abhikathan (A): AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15...\nKaaran (R): Diagram tip: AP ka graaf binduon ki seedhi line banata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       },
       {
        "q": "Abhikathan (A): Do chalar wale do raikhiya samikaran ka solution wo (x, y) hai jo donon ko santusht kare.\nKaaran (R): Shabd samasyaein: umar, number ke ankon, kaam-samay aur doori-chaal wali samasyaein aam hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
         "Dono sahi hain aur R, A ki sahi vyakhya hai",
         "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
         "A galat hai, R sahi hai"
        ],
+       "answer": 1,
        "type": "ar"
       }
      ]
@@ -917,8 +925,8 @@
     "Q18. (a) n/2[2a+(n-1)d]   [1]",
     "",
     "A. Abhikathan aur kaaran",
-    "Q19. (?)    [1]",
-    "Q20. (?)    [1]",
+    "Q19. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q20. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
     "",
     "B. Ati laghu uttariya",
     "Q21. 19.   [2]",
