@@ -11,6 +11,10 @@ import type { ResourceItem } from '../types';
 export const STUDY_REPOSITORY_ITEMS: ResourceItem[] = [
   {
     id: 'repo_guide_ray_optics',
+    classLevel: 'Class 12',
+    chapter: 'Ray Optics and Optical Instruments',
+    chapterNumber: 9,
+    audience: 'global',
     title: 'Ray Optics: NCERT-to-JEE Study Guide',
     tag: 'JEE Main • Class 12',
     price: 'Free',
@@ -41,6 +45,10 @@ export const STUDY_REPOSITORY_ITEMS: ResourceItem[] = [
   },
   {
     id: 'repo_notes_electrostatics',
+    classLevel: 'Class 12',
+    chapter: 'Electric Charges and Fields',
+    chapterNumber: 1,
+    audience: 'global',
     title: 'Electrostatics Core Notes and Formula Links',
     tag: 'JEE Main • NEET',
     price: 'Free',
@@ -60,6 +68,8 @@ export const STUDY_REPOSITORY_ITEMS: ResourceItem[] = [
   },
   {
     id: 'repo_formula_physics_12',
+    classLevel: 'Class 12',
+    audience: 'global',
     title: 'Class 12 Physics Formula Sheet with Unit Checks',
     tag: 'Boards • JEE • NEET',
     price: 'Free',
@@ -79,6 +89,10 @@ export const STUDY_REPOSITORY_ITEMS: ResourceItem[] = [
   },
   {
     id: 'repo_guide_organic',
+    classLevel: 'Class 12',
+    chapter: 'Haloalkanes and Haloarenes',
+    chapterNumber: 6,
+    audience: 'global',
     title: 'Organic Chemistry Reaction-Mechanism Guide',
     tag: 'JEE • NEET • Class 12',
     price: 'Free',
@@ -98,6 +112,10 @@ export const STUDY_REPOSITORY_ITEMS: ResourceItem[] = [
   },
   {
     id: 'repo_map_organic',
+    classLevel: 'Class 12',
+    chapter: 'Haloalkanes and Haloarenes',
+    chapterNumber: 6,
+    audience: 'global',
     title: 'Organic Chemistry Functional-Group Concept Map',
     tag: 'JEE Main • NEET',
     price: 'Free',
@@ -118,6 +136,10 @@ export const STUDY_REPOSITORY_ITEMS: ResourceItem[] = [
   },
   {
     id: 'repo_guide_integration',
+    classLevel: 'Class 12',
+    chapter: 'Integrals',
+    chapterNumber: 7,
+    audience: 'global',
     title: 'Definite Integration Strategy Guide',
     tag: 'JEE Main & Advanced',
     price: 'Free',
@@ -137,6 +159,10 @@ export const STUDY_REPOSITORY_ITEMS: ResourceItem[] = [
   },
   {
     id: 'repo_notes_genetics',
+    classLevel: 'Class 12',
+    chapter: 'Molecular Basis of Inheritance',
+    chapterNumber: 5,
+    audience: 'global',
     title: 'Molecular Basis of Inheritance — NCERT Notes',
     tag: 'NEET • Class 12',
     price: 'Free',
@@ -156,6 +182,10 @@ export const STUDY_REPOSITORY_ITEMS: ResourceItem[] = [
   },
   {
     id: 'repo_map_human_physiology',
+    classLevel: 'Class 12',
+    chapter: 'Human Health and Disease',
+    chapterNumber: 8,
+    audience: 'global',
     title: 'Human Physiology Systems Concept Map',
     tag: 'NEET • Class 11',
     price: 'Free',

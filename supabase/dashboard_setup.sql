@@ -1008,6 +1008,19 @@ CREATE TABLE IF NOT EXISTS marketplace_items (
   url text
 );
 
+-- Library (2026-09-24): class -> subject -> chapter browse + school scoping.
+-- Purani rows chalti rahengi (sab nullable, default global audience).
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS subject text;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS description text;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS topics jsonb;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS sections jsonb;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS is_bundled boolean DEFAULT false;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS class_level text;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS chapter text;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS chapter_number integer;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS audience text DEFAULT 'global';
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS school_id text;
+
 ALTER TABLE marketplace_items ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "mi_select_auth" ON marketplace_items;

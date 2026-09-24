@@ -229,6 +229,9 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   marketplaceItems: [
     'id', 'title', 'tag', 'price', 'downloads', 'rating', 'authorName',
     'authorId', 'createdAt', 'contentType', 'url',
+    // Library browse metadata (class → subject → chapter, school scoping)
+    'subject', 'description', 'topics', 'sections', 'isBundled',
+    'classLevel', 'chapter', 'chapterNumber', 'audience', 'schoolId',
   ],
   exams: ['id', 'label', 'createdAt'],
   classes: ['id', 'label', 'createdAt'],

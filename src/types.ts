@@ -406,7 +406,18 @@ export interface ResourceItem {
   authorName: string;
   authorId?: string; // owning teacher (used for scoping / ownership checks)
   createdAt: string;
-  contentType: 'Notes' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set' | 'Concept Map' | 'Guide';
+  contentType:
+    | 'Notes'
+    | 'Course'
+    | 'Test Series'
+    | 'Formula Sheet'
+    | 'Practice Set'
+    | 'Concept Map'
+    | 'Guide'
+    // Library-only kinds: teacher/admin apni book ya revision paper bhi
+    // daal sakte hain (practice set se alag shelf par dikhte hain).
+    | 'Book'
+    | 'Revision Paper';
   /** Optional repository metadata. Teacher marketplace listings can omit it. */
   subject?: SubjectName;
   description?: string;
@@ -415,6 +426,21 @@ export interface ResourceItem {
   /** Bundled editorial resources are shared reference content, not user-owned rows. */
   isBundled?: boolean;
   url?: string;
+
+  /* ---- Library browse metadata -------------------------------------------
+   * Library is the single source of truth: yahi record Study Repository, AI
+   * suggestions aur dashboard par bhi dikhta hai, isliye class/subject/
+   * chapter yahin save hote hain (optional — purane rows chalte rahenge). */
+  /** 'Class 11' / 'Class 12' — student apni class dekhta hai, teacher sab. */
+  classLevel?: string;
+  /** Chapter jisme ye material padha jata hai (NCERT chapter title). */
+  chapter?: string;
+  chapterNumber?: number;
+  /** 'school' = kisi school ne apne bachon ke liye daala; undefined/global =
+   *  platform-wide (admin) material, jo independent learners ko bhi dikhega. */
+  audience?: 'school' | 'global';
+  /** Owning school (school uploads ko dusre school ke bachon se chhupata hai). */
+  schoolId?: string;
 }
 
 export interface AIChatMessage {

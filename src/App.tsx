@@ -57,6 +57,7 @@ const RevisionHub = lazy(() =>
   import('./components/study/RevisionHub').then((m) => ({ default: m.RevisionHub }))
 );
 const NCERTHub = lazy(() => import('./components/study/NCERTHub').then((m) => ({ default: m.NCERTHub })));
+const Library = lazy(() => import('./components/study/Library').then((m) => ({ default: m.Library })));
 const PYQExplorer = lazy(() => import('./components/pyq/PYQExplorer').then((m) => ({ default: m.PYQExplorer })));
 const TestSeriesList = lazy(() =>
   import('./components/test-engine/TestSeriesList').then((m) => ({ default: m.TestSeriesList }))
@@ -171,7 +172,7 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'revise':
       return <RevisionHub />;
     case 'ncert':
-      return <NCERTHub />;
+      return <Library />;
     case 'pyq':
       return <PYQExplorer />;
     case 'test-series':
