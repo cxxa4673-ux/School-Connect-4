@@ -26,6 +26,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { NCERTHub } from './NCERTHub';
+import { LibraryManage } from './LibraryManage';
 
 const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 const isSubject = (s: string): s is SubjectName =>
@@ -161,8 +162,27 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user }) => {
     [forScope, shelf],
   );
 
+  const [managing, setManaging] = useState(false);
+  const staff = isLibraryStaff(user);
+
   return (
     <section className="space-y-4">
+      {staff && (
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setManaging((v) => !v)}
+            className="px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/40 text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 transition"
+          >
+            {managing ? 'Band karo' : 'Upload / manage material'}
+          </button>
+          <span className="text-[10px] text-slate-500">
+            Yahan daala gaya material Study Repository me bhi dikhta hai.
+          </span>
+        </div>
+      )}
+      {managing && staff && <LibraryManage />}
+
       {/* Class → Subject → Chapter: NCERT website jaisa simple flow */}
       <div className="p-4 rounded-xl border border-slate-700 bg-slate-900/60 text-white space-y-3">
         <div className="flex flex-wrap items-center gap-2">

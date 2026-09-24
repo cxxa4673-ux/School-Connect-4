@@ -21,15 +21,35 @@ import {
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 
-type CollectionFilter = 'All Resources' | 'Guides' | 'Notes' | 'Concept Maps' | 'Formula Sheets' | 'Practice';
+type CollectionFilter =
+  | 'All Resources'
+  | 'Books'
+  | 'Guides'
+  | 'Notes'
+  | 'Concept Maps'
+  | 'Formula Sheets'
+  | 'Practice'
+  | 'Revision Papers';
 type SubjectFilter = 'All Subjects' | SubjectName;
 
-const COLLECTIONS: CollectionFilter[] = ['All Resources', 'Guides', 'Notes', 'Concept Maps', 'Formula Sheets', 'Practice'];
+const COLLECTIONS: CollectionFilter[] = [
+  'All Resources',
+  'Books',
+  'Guides',
+  'Notes',
+  'Concept Maps',
+  'Formula Sheets',
+  'Practice',
+  'Revision Papers',
+];
 const SUBJECTS: SubjectFilter[] = ['All Subjects', 'Physics', 'Chemistry', 'Mathematics', 'Biology'];
 
 const belongsToCollection = (item: ResourceItem, collection: CollectionFilter): boolean => {
   if (collection === 'All Resources') return true;
-  if (collection === 'Guides') return item.contentType === 'Guide' || item.contentType === 'Course';
+  // Library ke naye kinds bhi yahin dikhte hain (ek hi store, ek hi jagah).
+  if (collection === 'Books') return item.contentType === 'Book';
+  if (collection === 'Revision Papers') return item.contentType === 'Revision Paper';
+  if (collection === 'Guides') return item.contentType === 'Guide';
   if (collection === 'Notes') return item.contentType === 'Notes';
   if (collection === 'Concept Maps') return item.contentType === 'Concept Map';
   if (collection === 'Formula Sheets') return item.contentType === 'Formula Sheet';

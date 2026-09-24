@@ -13,11 +13,23 @@ const state = vi.hoisted(() => ({
     role: 'student',
     standardClass: 'Class 12',
     institutionId: '',
-  },
+  } as any,
   marketplaceItems: [] as ResourceItem[],
   ncertResources: [],
   triggerAIQuickPrompt: vi.fn(),
   launchAIFormulaSheet: vi.fn(),
+  addMarketplaceItem: (item: ResourceItem) => {
+    state.marketplaceItems = [item, ...state.marketplaceItems];
+  },
+  updateMarketplaceItem: (id: string, patch: Partial<ResourceItem>) => {
+    state.marketplaceItems = state.marketplaceItems.map((i) =>
+      i.id === id ? { ...i, ...patch } : i,
+    );
+    return true;
+  },
+  removeMarketplaceItem: (id: string) => {
+    state.marketplaceItems = state.marketplaceItems.filter((i) => i.id !== id);
+  },
 }));
 
 vi.mock('../../../context/AppContext', () => ({ useApp: () => state }));
@@ -132,5 +144,117 @@ describe('Library page', () => {
     expect(screen.queryByText('Ray Optics Practice Set')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /^Practice/ }));
     expect(screen.getByText('Ray Optics Practice Set')).toBeTruthy();
+  });
+
+  it('student ko upload/manage ka access nahi hai', () => {
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: 'School Library' }));
+    expect(screen.queryByRole('button', { name: 'Upload / manage material' })).toBeNull();
+  });
+
+  it('teacher Library me material publish kar sakta hai (Books shelf par)', () => {
+    state.currentUser = {
+      id: 't1',
+      name: 'Sharma Sir',
+      role: 'teacher',
+      standardClass: 'Class 12',
+      institutionId: 'sch-1',
+    };
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: 'School Library' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Upload / manage material' }));
+
+    fireEvent.change(screen.getByPlaceholderText(/Title —/), {
+      target: { value: 'School Physics Book' },
+    });
+    fireEvent.change(screen.getByDisplayValue('Notes'), { target: { value: 'Book' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Publish to Library' }));
+
+    expect(screen.getByText(/Library me publish ho gaya/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Class 12' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Books/ }));
+    expect(screen.getByText('School Physics Book')).toBeTruthy();
+  });
+
+  it('teacher ka material dusre school ke student ko nahi dikhta', () => {
+    state.currentUser = {
+      id: 's2',
+      name: 'B',
+      role: 'student',
+      standardClass: 'Class 12',
+      institutionId: 'sch-other',
+    };
+    state.marketplaceItems = [
+      item({
+        id: 'school-only',
+        title: 'Sirf sch-1 ke liye',
+        subject: 'Physics',
+        classLevel: 'Class 12',
+        schoolId: 'sch-1',
+        audience: 'school',
+      }),
+    ];
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: 'School Library' }));
+    expect(screen.queryByText('Sirf sch-1 ke liye')).toBeNull();
+  });
+
+  it('admin global material daal sakta hai jo independent student ko dikhe', () => {
+    state.currentUser = {
+      id: 'admin-1',
+      name: 'Admin',
+      role: 'institution_admin',
+      standardClass: 'Class 12',
+      institutionId: 'sch-1',
+    };
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: 'School Library' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Upload / manage material' }));
+    fireEvent.change(screen.getByPlaceholderText(/Title —/), {
+      target: { value: 'Global Revision Paper' },
+    });
+    fireEvent.change(screen.getByDisplayValue('Notes'), {
+      target: { value: 'Revision Paper' },
+    });
+    fireEvent.click(screen.getByLabelText('Sabhi (independent students bhi)'));
+    fireEvent.click(screen.getByRole('button', { name: 'Publish to Library' }));
+
+    const saved = state.marketplaceItems.find((i) => i.title === 'Global Revision Paper');
+    expect(saved?.audience).toBe('global');
+    expect(saved?.schoolId).toBeUndefined();
+  });
+
+  it('apna material edit aur delete ho sakta hai', () => {
+    state.currentUser = {
+      id: 't1',
+      name: 'Sharma Sir',
+      role: 'teacher',
+      standardClass: 'Class 12',
+      institutionId: 'sch-1',
+    };
+    state.marketplaceItems = [
+      item({
+        id: 'mine',
+        title: 'Purana naam',
+        subject: 'Physics',
+        classLevel: 'Class 12',
+        authorId: 't1',
+        schoolId: 'sch-1',
+        audience: 'school',
+      }),
+    ];
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: 'School Library' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Upload / manage material' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Purana naam' }));
+    fireEvent.change(screen.getByDisplayValue('Purana naam'), {
+      target: { value: 'Naya naam' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+    expect(state.marketplaceItems.find((i) => i.id === 'mine')?.title).toBe('Naya naam');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Delete Naya naam' }));
+    expect(state.marketplaceItems.find((i) => i.id === 'mine')).toBeUndefined();
   });
 });

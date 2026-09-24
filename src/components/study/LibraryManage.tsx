@@ -1,0 +1,366 @@
+import React, { useMemo, useState } from 'react';
+import { useApp } from '../../context/AppContext';
+import { ResourceItem, SubjectName } from '../../types';
+import { ncertChaptersFor } from '../../data/ncertBooks';
+import { isLibraryStaff } from '../../lib/libraryScope';
+import { Pencil, Plus, Trash2, X, CheckCircle2, AlertTriangle } from 'lucide-react';
+
+const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+const CLASSES = [6, 7, 8, 9, 10, 11, 12];
+
+const MATERIAL_TYPES: ResourceItem['contentType'][] = [
+  'Book',
+  'Guide',
+  'Notes',
+  'Concept Map',
+  'Formula Sheet',
+  'Practice Set',
+  'Revision Paper',
+  'Test Series',
+];
+
+type Draft = {
+  id: string | null;
+  title: string;
+  contentType: ResourceItem['contentType'];
+  classLevel: number;
+  subject: SubjectName;
+  chapter: string;
+  customChapter: string;
+  description: string;
+  url: string;
+  audience: 'school' | 'global';
+};
+
+const emptyDraft = (classLevel: number): Draft => ({
+  id: null,
+  title: '',
+  contentType: 'Notes',
+  classLevel,
+  subject: 'Physics',
+  chapter: '',
+  customChapter: '',
+  description: '',
+  url: '',
+  audience: 'school',
+});
+
+/**
+ * Library ka upload/manage panel.
+ *
+ * Yahan se teacher/admin jo bhi daalta hai wahi `marketplaceItems` store me
+ * jata hai — jo Study Repository, AI suggestions aur dashboard padhte hain.
+ * Isliye yahan ki ek entry poori website me dikhti hai; alag se kahin aur
+ * upload karne ki zarurat nahi.
+ */
+export const LibraryManage: React.FC = () => {
+  const {
+    currentUser,
+    marketplaceItems,
+    addMarketplaceItem,
+    updateMarketplaceItem,
+    removeMarketplaceItem,
+  } = useApp();
+
+  const staff = isLibraryStaff(currentUser);
+  const isAdmin = currentUser.role === 'institution_admin';
+  const defaultClass = useMemo(() => {
+    const n = parseInt(String(currentUser.standardClass || '').replace(/\D/g, ''), 10);
+    return Number.isFinite(n) && n >= 6 && n <= 12 ? n : 11;
+  }, [currentUser.standardClass]);
+
+  const [draft, setDraft] = useState<Draft>(() => emptyDraft(defaultClass));
+  const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+
+  const chapters = useMemo(
+    () => ncertChaptersFor(draft.classLevel, draft.subject),
+    [draft.classLevel, draft.subject],
+  );
+
+  const mine = useMemo(
+    () =>
+      marketplaceItems.filter(
+        (i) => i.authorId === currentUser.id || (!i.authorId && !i.isBundled),
+      ),
+    [marketplaceItems, currentUser.id],
+  );
+
+  if (!staff) return null;
+
+  const save = () => {
+    const title = draft.title.trim();
+    if (!title) {
+      setMsg({ kind: 'err', text: 'Title zaruri hai.' });
+      return;
+    }
+    const chapter = (draft.chapter === '__custom' ? draft.customChapter : draft.chapter).trim();
+    const payload = {
+      title,
+      contentType: draft.contentType,
+      subject: draft.subject,
+      classLevel: `Class ${draft.classLevel}`,
+      chapter: chapter || undefined,
+      description: draft.description.trim() || undefined,
+      url: draft.url.trim() || undefined,
+      audience: isAdmin ? draft.audience : ('school' as const),
+      schoolId: isAdmin && draft.audience === 'global' ? undefined : currentUser.institutionId,
+    };
+
+    if (draft.id) {
+      updateMarketplaceItem(draft.id, payload);
+      setMsg({ kind: 'ok', text: `"${title}" update ho gaya — poore app me dikhega.` });
+    } else {
+      addMarketplaceItem({
+        id: `lib_${Date.now()}`,
+        tag: `Class ${draft.classLevel} • ${draft.subject}`,
+        price: 'Free',
+        downloads: 0,
+        rating: 0,
+        authorName: currentUser.name || 'Teacher',
+        authorId: currentUser.id,
+        createdAt: new Date().toISOString(),
+        ...payload,
+      } as ResourceItem);
+      setMsg({ kind: 'ok', text: `"${title}" Library me publish ho gaya.` });
+    }
+    setDraft(emptyDraft(draft.classLevel));
+  };
+
+  const edit = (item: ResourceItem) => {
+    const n = parseInt(String(item.classLevel || '').replace(/\D/g, ''), 10);
+    const known = chapters.some((c) => c.title === item.chapter) || n !== draft.classLevel;
+    setDraft({
+      id: item.id,
+      title: item.title,
+      contentType: item.contentType,
+      classLevel: Number.isFinite(n) ? n : draft.classLevel,
+      subject: (item.subject || 'Physics') as SubjectName,
+      chapter: known ? item.chapter || '' : '__custom',
+      customChapter: known ? '' : item.chapter || '',
+      description: item.description || '',
+      url: item.url || '',
+      audience: item.audience === 'global' ? 'global' : 'school',
+    });
+    setMsg(null);
+  };
+
+  return (
+    <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 text-white space-y-3">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-sm font-black flex items-center gap-2">
+          <Plus className="w-4 h-4 text-emerald-300" />
+          {draft.id ? 'Material edit karo' : 'Naya material daalo'}
+        </h3>
+        {draft.id && (
+          <button
+            type="button"
+            onClick={() => setDraft(emptyDraft(draft.classLevel))}
+            className="text-[11px] text-slate-300 hover:text-white flex items-center gap-1"
+          >
+            <X className="w-3 h-3" /> cancel edit
+          </button>
+        )}
+      </div>
+
+      <div className="grid gap-2 sm:grid-cols-2">
+        <input
+          value={draft.title}
+          onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+          placeholder="Title — jaise 'Ray Optics Practice Set 2026'"
+          className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        />
+        <select
+          value={draft.contentType}
+          onChange={(e) =>
+            setDraft({ ...draft, contentType: e.target.value as ResourceItem['contentType'] })
+          }
+          className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        >
+          {MATERIAL_TYPES.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
+        <select
+          value={draft.classLevel}
+          onChange={(e) =>
+            setDraft({
+              ...draft,
+              classLevel: Number(e.target.value),
+              chapter: '',
+              customChapter: '',
+            })
+          }
+          className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        >
+          {CLASSES.map((c) => (
+            <option key={c} value={c}>
+              Class {c}
+            </option>
+          ))}
+        </select>
+        <select
+          value={draft.subject}
+          onChange={(e) =>
+            setDraft({
+              ...draft,
+              subject: e.target.value as SubjectName,
+              chapter: '',
+              customChapter: '',
+            })
+          }
+          className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        >
+          {SUBJECTS.map((s) => (
+            <option key={s} value={s}>
+              {s}
+            </option>
+          ))}
+        </select>
+        <select
+          value={draft.chapter}
+          onChange={(e) => setDraft({ ...draft, chapter: e.target.value })}
+          className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        >
+          <option value="">Chapter (optional)</option>
+          {chapters.map((c) => (
+            <option key={`${c.globalNo}-${c.title}`} value={c.title}>
+              Chapter {c.globalNo} · {c.title}
+            </option>
+          ))}
+          <option value="__custom">Apna chapter likho…</option>
+        </select>
+        {draft.chapter === '__custom' ? (
+          <input
+            value={draft.customChapter}
+            onChange={(e) => setDraft({ ...draft, customChapter: e.target.value })}
+            placeholder="Chapter ka naam"
+            className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          />
+        ) : (
+          <input
+            value={draft.url}
+            onChange={(e) => setDraft({ ...draft, url: e.target.value })}
+            placeholder="PDF / Drive / notes ka link"
+            className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          />
+        )}
+      </div>
+
+      {draft.chapter === '__custom' && (
+        <input
+          value={draft.url}
+          onChange={(e) => setDraft({ ...draft, url: e.target.value })}
+          placeholder="PDF / Drive / notes ka link"
+          className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        />
+      )}
+
+      <textarea
+        value={draft.description}
+        onChange={(e) => setDraft({ ...draft, description: e.target.value })}
+        placeholder="Thoda sa description (optional)"
+        rows={2}
+        className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+      />
+
+      {isAdmin && (
+        <div className="flex flex-wrap items-center gap-3 text-[11px]">
+          <span className="text-slate-400">Kaun dekhega:</span>
+          {(
+            [
+              ['school', 'Sirf mere school ke bacche'],
+              ['global', 'Sabhi (independent students bhi)'],
+            ] as const
+          ).map(([key, label]) => (
+            <label key={key} className="flex items-center gap-1.5 cursor-pointer">
+              <input
+                type="radio"
+                name="library-audience"
+                checked={draft.audience === key}
+                onChange={() => setDraft({ ...draft, audience: key })}
+                className="accent-emerald-500"
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+      )}
+
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={save}
+          className="px-4 py-2 rounded-lg bg-emerald-500 text-slate-900 text-xs font-bold hover:bg-emerald-400 transition"
+        >
+          {draft.id ? 'Save changes' : 'Publish to Library'}
+        </button>
+        <span className="text-[10px] text-slate-500">
+          {isAdmin
+            ? 'Admin: global material independent students ko bhi dikhega.'
+            : 'Teacher: material sirf aapke school ke bacchon ko dikhega.'}
+        </span>
+      </div>
+
+      {msg && (
+        <p
+          className={`text-[11px] flex items-center gap-1.5 ${
+            msg.kind === 'ok' ? 'text-emerald-300' : 'text-amber-300'
+          }`}
+        >
+          {msg.kind === 'ok' ? (
+            <CheckCircle2 className="w-3.5 h-3.5" />
+          ) : (
+            <AlertTriangle className="w-3.5 h-3.5" />
+          )}
+          {msg.text}
+        </p>
+      )}
+
+      {mine.length > 0 && (
+        <div className="pt-2 border-t border-slate-700/60">
+          <p className="text-[11px] uppercase tracking-wide text-slate-400 mb-2">
+            Mera material ({mine.length})
+          </p>
+          <ul className="space-y-1.5">
+            {mine.map((item) => (
+              <li
+                key={item.id}
+                className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900/70 border border-slate-700"
+              >
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold truncate">{item.title}</p>
+                  <p className="text-[10px] text-slate-500">
+                    {item.contentType}
+                    {item.classLevel ? ` · ${item.classLevel}` : ''}
+                    {item.chapter ? ` · ${item.chapter}` : ''}
+                    {item.audience === 'global' ? ' · global' : ''}
+                  </p>
+                </div>
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    aria-label={`Edit ${item.title}`}
+                    onClick={() => edit(item)}
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`Delete ${item.title}`}
+                    onClick={() => removeMarketplaceItem(item.id)}
+                    className="p-1.5 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
