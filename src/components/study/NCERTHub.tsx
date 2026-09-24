@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
 import {
@@ -35,16 +35,18 @@ interface NCERTChapterData {
 
 /** Kya ye source sach me PDF de raha hai? Timeout ke saath, taaki koi bhi
  *  latka hua source reader ko hang na kar de (Cloudflare 502 timeout page
- *  isi wajah se aata tha). */
-const probePdf = async (src: string) => {
+ *  isi wajah se aata tha).
+ *  'unknown' = CORS/network ne probe rok diya — iska matlab ye nahi ki source
+ *  kharaab hai, kyunki iframe me CORS lagu nahi hota. */
+const probePdf = async (src: string): Promise<'pdf' | 'no' | 'unknown'> => {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 5000);
+  const timer = setTimeout(() => ctrl.abort(), 6000);
   try {
     const res = await fetch(src, { signal: ctrl.signal });
     const ct = res.headers.get('content-type') || '';
-    return res.ok && ct.includes('pdf');
+    return res.ok && ct.includes('pdf') ? 'pdf' : 'no';
   } catch {
-    return false;
+    return 'unknown';
   } finally {
     clearTimeout(timer);
   }
@@ -70,6 +72,7 @@ export const NCERTHub: React.FC = () => {
   const [pdfSrc, setPdfSrc] = useState('');
   const [pdfLoading, setPdfLoading] = useState(false);
   const [pdfFallback, setPdfFallback] = useState(false);
+  const pdfTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const entry = NCERT_BOOKS.find((b) => b.id === book);
   const chapterUrl =
     chapter !== null && book ? ncertPdf(book, chapter) : null;
@@ -87,6 +90,12 @@ export const NCERTHub: React.FC = () => {
         r.data.chapter === n &&
         r.data.completed === true,
     );
+  useEffect(
+    () => () => {
+      if (pdfTimer.current) clearTimeout(pdfTimer.current);
+    },
+    [],
+  );
   const openBook = (id: string) => {
     setBook(id);
     setChapter(null);
@@ -119,17 +128,28 @@ export const NCERTHub: React.FC = () => {
     // Har probe ka timeout hai taaki koi bhi source latka rahe to reader
     // atka na rahe.
     void probePdf(proxied)
-      .then(async (proxyOk) => {
-        if (proxyOk) {
+      .then(async (proxyState) => {
+        if (proxyState === 'pdf') {
           setPdfFallback(false);
           setPdfSrc(proxied);
           return;
         }
-        const archiveOk = await probePdf(archived);
+        // NCERT ki site aksar down rehti hai (Cloudflare 502), isliye
+        // archive ko seedhi NCERT file par tarjeeh: sirf tabhi official
+        // file use karo jab archive ne saaf mana kar diya ho.
+        const archiveState = await probePdf(archived);
         setPdfFallback(true);
-        setPdfSrc(archiveOk ? archived : `${official}#page=1`);
+        setPdfSrc(
+          archiveState === 'no' ? `${official}#page=1` : archived,
+        );
       })
-      .finally(() => setPdfLoading(false));
+      .finally(() => {
+        // Spinner tabhi band jab iframe load ho (onLoad) ya 30s cap —
+        // archive cold snapshot thoda slow hota hai, blank screen se behtar
+        // hai "load ho raha hai".
+        if (pdfTimer.current) clearTimeout(pdfTimer.current);
+        pdfTimer.current = setTimeout(() => setPdfLoading(false), 30000);
+      });
   };
   const toggleRead = (completed: boolean) => {
     if (chapter === null) return;
@@ -647,16 +667,18 @@ export const NCERTHub: React.FC = () => {
                     PDF load ho raha hai…
                   </p>
                 )}
-                {pdfFallback && !pdfLoading && (
+                {pdfFallback && (
                   <p className="text-[11px] text-slate-500">
-                    Official NCERT file direct load ho rahi hai.{' '}
+                    {pdfSrc.includes('web.archive.org')
+                      ? 'NCERT ki archived copy (Internet Archive) load ho rahi hai.'
+                      : 'Official NCERT file direct load ho rahi hai.'}{' '}
                     <a
                       className="text-emerald-300 underline"
                       href={pdfSrc}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Official PDF ↗
+                      PDF naye tab me kholo ↗
                     </a>
                   </p>
                 )}
@@ -665,6 +687,11 @@ export const NCERTHub: React.FC = () => {
                     key={`${book}:${chapter}:${pdfSrc}`}
                     title={`${entry.name} Chapter ${chapter}`}
                     src={pdfSrc}
+                    referrerPolicy="no-referrer"
+                    onLoad={() => {
+                      if (pdfTimer.current) clearTimeout(pdfTimer.current);
+                      setPdfLoading(false);
+                    }}
                     className="w-full h-[70vh] rounded-xl bg-white border border-slate-700"
                   />
                 )}

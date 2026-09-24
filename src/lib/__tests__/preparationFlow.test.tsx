@@ -248,6 +248,36 @@ describe("connected preparation workflows", () => {
     vi.unstubAllGlobals();
   });
 
+  it("archive probe block ho (CORS) to bhi archive copy hi iframe me aati hai", async () => {
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
+    );
+    // proxy 502, archive CORS ki wajah se reject — iframe me CORS lagu nahi
+    // hota, isliye archive hi chuni jani chahiye (NCERT down hai aajkal)
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (src: string): Promise<unknown> => {
+        if (String(src).includes("web.archive.org")) throw new Error("CORS");
+        return {
+          ok: false,
+          status: 502,
+          headers: { get: () => "application/json" },
+        };
+      }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Chapter 4" }));
+    await waitFor(() =>
+      expect(
+        screen
+          .getByTitle("Physics XII · Part I Chapter 4")
+          .getAttribute("src"),
+      ).toContain("web.archive.org/web/2024id_/https://ncert.nic.in/textbook/pdf/leph104.pdf"),
+    );
+    vi.unstubAllGlobals();
+  });
+
   it("proxy fail hone par official NCERT PDF usi iframe me direct khulti hai", async () => {
     mount(<NCERTHub />);
     fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
