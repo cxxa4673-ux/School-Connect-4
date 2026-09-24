@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
-import { NCERT_BOOKS, ncertPdf } from '../../data/ncertBooks';
+import {
+  NCERT_BOOKS,
+  ncertPdf,
+  ncertChaptersFor,
+} from '../../data/ncertBooks';
 import {
   ncertClassesFor,
   ncertSubjectsFor,
@@ -66,13 +70,17 @@ export const NCERTHub: React.FC = () => {
     setBook(id);
     setChapter(null);
   };
-  const openChapter = (n: number) => {
+  const openChapter = (id: string, n: number) => {
+    setBook(id);
     setChapter(n);
-    put('reading', `${book}:${n}`, {
-      book,
+    put('reading', `${id}:${n}`, {
+      book: id,
       chapter: n,
-      completed: isChapterRead(book, n),
+      completed: isChapterRead(id, n),
     });
+    document
+      .getElementById('ncert-reader-panel')
+      ?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
   };
   const toggleRead = (completed: boolean) => {
     if (chapter === null) return;
@@ -394,6 +402,22 @@ export const NCERTHub: React.FC = () => {
 
   const allChapters = [...ncertChapters, ...fromContext];
 
+  // Poora NCERT chapter list of the selected class+subject — curated cards ke
+  // alawa baaki chapters compact rows me dikhte hain, PDF ek click me open.
+  const curatedForScope = allChapters.filter(
+    (c) =>
+      c.classLevel === `Class ${selectedClass}` && c.subject === selectedSubject,
+  );
+  const subjectChapters = ncertChaptersFor(selectedClass, selectedSubject);
+  const q = searchQuery.trim().toLowerCase();
+  const otherChapters = subjectChapters.filter((ref) => {
+    if (q && !ref.title.toLowerCase().includes(q)) return false;
+    const t = ref.title.toLowerCase();
+    return !curatedForScope.some((c) =>
+      c.title.toLowerCase().replace(/\s*\(chapter[^)]*\)\s*/i, '').includes(t),
+    );
+  });
+
   const filteredChapters = allChapters.filter((c) => {
     if (c.classLevel !== `Class ${selectedClass}`) return false;
     if (c.subject !== selectedSubject) return false;
@@ -535,13 +559,16 @@ export const NCERTHub: React.FC = () => {
         </div>
 
         {entry && (
-          <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2.5">
+          <div
+            id="ncert-reader-panel"
+            className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2.5"
+          >
             <h3 className="text-sm font-bold text-white">{entry.name}</h3>
             <div className="flex flex-wrap gap-1.5">
               {Array.from({ length: entry.chapters }, (_, i) => (
                 <button
                   key={i}
-                  onClick={() => openChapter(i + 1)}
+                  onClick={() => openChapter(book, i + 1)}
                   className={`px-3 py-1.5 rounded-lg border text-xs transition ${
                     chapter === i + 1
                       ? 'border-emerald-500 bg-emerald-600 text-white font-bold'
@@ -583,13 +610,15 @@ export const NCERTHub: React.FC = () => {
       </p>
 
       {/* Chapters Cards */}
-      {filteredChapters.length === 0 ? (
+      {filteredChapters.length === 0 && otherChapters.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
           <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
           <p className="text-slate-300 text-sm font-semibold">No chapters found for this filter.</p>
           <p className="text-slate-500 text-xs">Try selecting a different subject, class level, or clearing your search.</p>
         </div>
       ) : (
+        <>
+        {filteredChapters.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filteredChapters.map((ch) => (
             <div
@@ -646,6 +675,34 @@ export const NCERTHub: React.FC = () => {
             </div>
           ))}
         </div>
+        )}
+        {otherChapters.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {otherChapters.map((ref) => (
+              <div
+                key={`${ref.bookId}-${ref.fileNo}`}
+                className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition flex items-center justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <p className="text-[11px] text-slate-500">
+                    Chapter {ref.globalNo} · {ref.bookName}
+                  </p>
+                  <h4 className="text-sm font-bold text-white">
+                    {isChapterRead(ref.bookId, ref.fileNo) ? '✓ ' : ''}
+                    {ref.title}
+                  </h4>
+                </div>
+                <button
+                  onClick={() => openChapter(ref.bookId, ref.fileNo)}
+                  className="px-3 py-1.5 rounded-lg border border-emerald-500/50 text-emerald-300 text-xs font-bold hover:bg-emerald-600 hover:text-white transition whitespace-nowrap"
+                >
+                  Open PDF →
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+        </>
       )}
 
       {/* Reader Modal */}

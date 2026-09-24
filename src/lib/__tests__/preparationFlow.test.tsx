@@ -194,6 +194,25 @@ describe("connected preparation workflows", () => {
       screen.getByRole("button", { name: /1\/8 chapters read/ }),
     ).toBeTruthy();
   });
+
+  it("highlights me selected subject ke saare NCERT chapters dikhte hain", () => {
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
+    // curated rich card bhi hai aur baaki chapters compact rows me bhi
+    expect(screen.getByText("Electric Charges and Fields")).toBeTruthy();
+    expect(
+      screen.getByText(/Ray Optics and Optical Instruments/),
+    ).toBeTruthy();
+    // curated chapter compact list me duplicate nahi hota
+    expect(screen.getAllByText("Wave Optics").length).toBe(1);
+    // ek click me PDF app ke andar open
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Open PDF →" })[0],
+    );
+    expect(
+      screen.getByTitle("Physics XII · Part I Chapter 1"),
+    ).toBeTruthy();
+  });
   it("renders readiness with honest empty values and an actionable next step", () => {
     mount(<ReadinessOverview />);
     expect(
